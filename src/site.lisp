@@ -197,6 +197,10 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 figure { margin: 1rem 0; }
 figure > a { display: inline-block; max-width: 100%; }
 
+a.thumbnail { display: inline-block; vertical-align: top; }
+a.thumbnail img { width: 15rem; max-width: 60vw; }
+a.thumbnail:hover img, a.thumbnail:focus img { border-color: currentColor; }
+
 img {
   display: block;
   max-width: 100%;

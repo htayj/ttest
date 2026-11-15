@@ -164,7 +164,7 @@
           (true (search "<img src=\"exemplar.png\" alt=\"Fixture cursor jump as the original showed it\"" cup))
           (true (search "<a href=\"../../../../cards/xterm-102/dec-vt102.html#ecma-48-cursor-cup\">xterm acting as a VT102</a>" cup))
           (true (search "<a href=\"../../../../cards/tmux-in-xterm/dec-vt102.html#ecma-48-cursor-cup\">tmux inside xterm</a>" cup))
-          (true (search "<a href=\"../../../../cards/xterm-102/dec-vt102/ecma-48/cursor/cup--positions.png\">screenshot positions</a>" cup))
+          (true (search "<a class=\"thumbnail\" href=\"../../../../cards/xterm-102/dec-vt102/ecma-48/cursor/cup--positions.png\"><img src=\"../../../../cards/xterm-102/dec-vt102/ecma-48/cursor/cup--positions.png\" alt=\"screenshot positions\" width=\"240\" loading=\"lazy\"></a>" cup))
           (true (search "<a href=\"ecma-48/cursor/cup/index.html\">Fixture cursor jump</a>" library))
           (true (search "<h2 id=\"ecma-48\">" library))
           (loop for (path . text) in pages
