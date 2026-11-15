@@ -7,7 +7,7 @@
                  [--known PATH] [--tty PATH] [--timeout SECONDS]
        ttest validate
        ttest index ID
-       ttest score RUN-PATH [--known PATH]
+       ttest score RUN-PATH [--known PATH] [--format text|markdown]
        ttest known RUN-PATH [--out PATH]")
 
 (defun usage-fail (control &rest arguments)
@@ -56,6 +56,15 @@
 (defun scorecard-text (score)
   (with-output-to-string (stream)
     (print-scorecard score stream)))
+
+(defun scorecard-markdown (score)
+  (with-output-to-string (stream)
+    (print-markdown-scorecard score stream)))
+
+(defun scorecard-printer (format-name)
+  (cond ((or (null format-name) (string= format-name "text")) #'print-scorecard)
+        ((member format-name '("markdown" "md") :test #'string=) #'print-markdown-scorecard)
+        (t (usage-fail "--format must be text or markdown, not ~A" format-name))))
 
 (defun score-with-known (run catalog known)
   (let ((score (score-run run catalog)))
@@ -128,6 +137,7 @@
                   (card (scorecard-text score)))
              (write-run run out)
              (write-text-file (sibling-pathname out ".card.txt") card)
+             (write-text-file (sibling-pathname out ".card.md") (scorecard-markdown score))
              (write-string card)
              0)))))))
 
@@ -167,12 +177,13 @@
     0))
 
 (defun command-score (arguments)
-  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("known"))
+  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("known" "format"))
     (expect-positionals positionals 1 "score")
-    (let* ((run (read-run (user-pathname (first positionals))))
+    (let* ((printer (scorecard-printer (getf options :format)))
+           (run (read-run (user-pathname (first positionals))))
            (known (and (getf options :known) (read-known (user-pathname (getf options :known)))))
            (score (score-with-known run (load-catalog) known)))
-      (print-scorecard score *standard-output*)
+      (funcall printer score *standard-output*)
       (ratchet-exit-code score))))
 
 (defun command-known (arguments)

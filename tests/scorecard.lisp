@@ -90,6 +90,43 @@
       (true (search "known-gap ratchet: no mismatches"
                     (scorecard-text-of (append score (list :known-mismatches '()))))))))
 
+(defun scorecard-markdown-of (score)
+  (with-output-to-string (stream)
+    (t::print-markdown-scorecard score stream)))
+
+(define-test markdown-scorecard
+  :parent scorecard
+  (multiple-value-bind (run catalog) (scorecard-run :tmux-like t :da1 "?1;2;4c")
+    (let* ((score (t::score-run run catalog))
+           (markdown (scorecard-markdown-of score)))
+      (true (search "# ttest scorecard: xterm-102" markdown))
+      (true (search "against dec-vt102" markdown))
+      (true (search "## Headline set" markdown))
+      (true (search "## Provisional set" markdown))
+      (true (search "| row | det-score | coverage |" markdown))
+      (true (search "| dec-vt102 | — (6/9, n<10) | 90% (9/10) | 10 | 6 | 3 |" markdown))
+      (true (search "| DA1 | `?1;2;4c` |" markdown))
+      (true (search "| ❌ fail | `dec-vt100/wrap/decawm-pending-wrap` | verified-provisional |" markdown))
+      (true (search "| ❔ unobservable | `dec-vt100/cursor/cup-honours-origin-mode` |" markdown))
+      (true (search "overridden in dec-vt102" markdown))
+      (false (search "Known-gap ratchet" markdown))
+      (let ((ratchet (scorecard-markdown-of (append score (list :known-mismatches
+                                                                '(("a#b" :pass :fail)))))))
+        (true (search "## Known-gap ratchet" ratchet))
+        (true (search "| `a#b` | pass | fail |" ratchet)))
+      (true (search "No mismatches."
+                    (scorecard-markdown-of (append score (list :known-mismatches '()))))))))
+
+(define-test markdown-escaping
+  :parent scorecard
+  (is string= "a\\|b c" (t::markdown-cell (format nil "a|b~%c")))
+  (is string= "`x`" (t::markdown-code "x"))
+  (is string= "``a`b``" (t::markdown-code "a`b"))
+  (is string= "`>\\|XTerm`" (t::markdown-code ">|XTerm"))
+  (is string= "—" (t::markdown-code nil))
+  (is string= "✅ pass" (t::markdown-outcome :pass))
+  (is string= "missing" (t::markdown-outcome :missing)))
+
 (defun scorecard-main (&rest argv)
   (let ((code nil)
         (error-text nil))
@@ -129,6 +166,16 @@
       (multiple-value-bind (code output) (scorecard-main "score" (namestring run-path))
         (is = 0 code)
         (true (search "— (6/9, n<10)" output)))
+      (multiple-value-bind (code output)
+          (scorecard-main "score" (namestring run-path) "--format" "markdown")
+        (is = 0 code)
+        (true (search "# ttest scorecard: " output))
+        (true (search "| dec-vt102 | — (6/9, n<10) |" output)))
+      (multiple-value-bind (code output error-text)
+          (scorecard-main "score" (namestring run-path) "--format" "html")
+        (is = 2 code)
+        (is string= "" output)
+        (true (search "--format must be text or markdown" error-text)))
       (multiple-value-bind (code output)
           (scorecard-main "known" (namestring run-path) "--out" (namestring known-path))
         (is = 0 code)
@@ -188,6 +235,8 @@
                  (is equal '(24 80) (getf (t::run-probe run) :geometry)))
                (is string= output (uiop:read-file-string
                                    (t::sibling-pathname out ".card.txt")))
+               (true (search "# ttest scorecard: xterm-102"
+                             (uiop:read-file-string (t::sibling-pathname out ".card.md"))))
                (false (probe-file (t::sibling-pathname out ".error.txt"))))
           (setf (car stop) t)
           (sb-thread:join-thread server))))))

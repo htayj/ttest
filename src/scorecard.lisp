@@ -141,3 +141,73 @@
       (loop for (test-id expected actual) in mismatches
             do (format stream "  ~A expected ~(~A~), got ~(~A~)~%" test-id expected actual))))
   score)
+
+(defparameter *outcome-markers*
+  '((:pass . "✅") (:fail . "❌") (:deviant . "⚠️") (:unsupported . "🚫")
+    (:refused-by-policy . "🔒") (:unobservable . "❔") (:not-applicable . "➖") (:error . "💥")))
+
+(defun markdown-cell (text)
+  (with-output-to-string (stream)
+    (loop for character across (princ-to-string text)
+          do (case character
+               (#\| (write-string "\\|" stream))
+               (#\Newline (write-char #\Space stream))
+               (t (write-char character stream))))))
+
+(defun markdown-code (text)
+  (if text
+      (let ((fence (if (find #\` (princ-to-string text)) "``" "`")))
+        (format nil "~A~A~A" fence (markdown-cell text) fence))
+      "—"))
+
+(defun markdown-outcome (outcome)
+  (format nil "~@[~A ~]~(~A~)" (cdr (assoc outcome *outcome-markers*)) outcome))
+
+(defun print-markdown-rows (rows stream)
+  (format stream "| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |~%")
+  (format stream "|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|~%")
+  (dolist (row rows)
+    (format stream "| ~A | ~A | ~A | ~D | ~D | ~D | ~D | ~D | ~D | ~D | ~D |~%"
+            (markdown-cell (getf row :label))
+            (markdown-cell (format-det-score row)) (markdown-cell (format-coverage row))
+            (getf row :n) (getf row :pass) (getf row :fail) (getf row :deviant)
+            (getf row :unsupported) (getf row :unobservable)
+            (getf row :not-applicable) (getf row :error))))
+
+(defun print-markdown-probe (score stream)
+  (let ((probe (getf score :probe)))
+    (format stream "| | |~%|---|---|~%")
+    (format stream "| run | ~A |~%" (markdown-code (getf score :run-id)))
+    (format stream "| nixpkgs | ~A |~%" (markdown-code (getf score :nixpkgs)))
+    (format stream "| catalog | ~A |~%" (markdown-code (getf score :catalog-rev)))
+    (format stream "| DA1 | ~A |~%" (markdown-code (getf probe :da1)))
+    (format stream "| DA2 | ~A |~%" (markdown-code (getf probe :da2)))
+    (format stream "| XTVERSION | ~A |~%" (markdown-code (getf probe :xtversion)))
+    (format stream "| geometry | ~:[unknown~;~:*~{~D×~D~}~@[ (~(~A~))~]~] |~%"
+            (getf probe :geometry) (getf probe :geometry-source))
+    (format stream "| wire claims | DA1 ~A (reported, not scored) |~%"
+            (markdown-code (getf probe :da1)))))
+
+(defun print-markdown-scorecard (score stream)
+  (format stream "# ttest scorecard: ~A~@[ ~A~] against ~A~%~%"
+          (getf score :subject) (getf score :version) (getf score :standard))
+  (print-markdown-probe score stream)
+  (loop for (key label statuses) in *score-sets*
+        do (format stream "~%## ~@(~A~) set~%~%Statuses counted: ~{~(~A~)~^, ~}.~%~%" label statuses)
+           (print-markdown-rows (getf score key) stream))
+  (format stream "~%## Behaviours~%~%| outcome | behaviour | status |~%|---|---|---|~%")
+  (dolist (entry (getf score :behaviours))
+    (format stream "| ~A | ~A | ~(~A~)~@[, overridden in ~A~] |~%"
+            (markdown-outcome (getf entry :outcome)) (markdown-code (getf entry :id))
+            (getf entry :status) (getf entry :overridden-in)))
+  (let ((mismatches (getf score :known-mismatches :absent)))
+    (unless (eq mismatches :absent)
+      (format stream "~%## Known-gap ratchet~%~%")
+      (if mismatches
+          (progn
+            (format stream "| test | expected | got |~%|---|---|---|~%")
+            (loop for (test-id expected actual) in mismatches
+                  do (format stream "| ~A | ~(~A~) | ~(~A~) |~%"
+                             (markdown-code test-id) expected actual)))
+          (format stream "No mismatches.~%"))))
+  score)
