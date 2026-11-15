@@ -187,8 +187,11 @@
                                  :key (lambda (entry) (getf entry :id)) :test #'string=))))
       (dolist (key '(:plain-title :explain :you-should-see :exemplar))
         (setf (getf bare key) nil))
-      (let ((section (with-output-to-string (stream)
-                       (t::print-behaviour-section bare "x" "../../" nil stream))))
+      (let ((section (t::render-markdown
+                      (t::make-document :blocks (t::behaviour-section-blocks
+                                                 (list :subject "s" :standard "d" :subject-title "x")
+                                                 bare nil "results/card/"))
+                      '("results" "card"))))
         (true (search "## ✅ ecma-48/cursor/cup" section))
         (false (search "What you should see" section))))))
 
@@ -221,16 +224,19 @@
         (true (scorecard-before-p with-directory "cup--positions.svg)" "[Video of test positions]"))
         (true (scorecard-before-p with-directory "[Video of test positions]" "<details>"))))))
 
+(defun scorecard-failure-words (expected observed)
+  (t::render-markdown-inlines (t::failure-inlines expected observed) (constantly nil)))
+
 (define-test markdown-plain-words
   :parent scorecard
   (is string= "expected the terminal to report the cursor at row 3, column 7; it reported row 1, column 1"
-      (t::failure-text '(:cursor 3 7) '(:cursor 1 1)))
+      (scorecard-failure-words '(:cursor 3 7) '(:cursor 1 1)))
   (is string= "expected an answer like `ESC [ ? 6 c`; it gave no answer"
-      (t::failure-text '(:reply (:csi :private "?" :params (6) :final #\c)) '(:no-reply)))
+      (scorecard-failure-words '(:reply (:csi :private "?" :params (6) :final #\c)) '(:no-reply)))
   (is string= "expected no answer; it answered `ESC [ 1 ; 1 R`"
-      (t::failure-text '(:no-reply) '(:reply "CSI 1;1R")))
+      (scorecard-failure-words '(:no-reply) '(:reply "CSI 1;1R")))
   (is string= "expected an answer like `ESC [ ? 1 ; (0 or 2) c`; it answered `ESC [ ? 6 c`"
-      (t::failure-text '(:reply (:csi :private "?" :params (1 (:one-of 0 2)) :final #\c))
+      (scorecard-failure-words '(:reply (:csi :private "?" :params (1 (:one-of 0 2)) :final #\c))
                        '(:reply "CSI ?6c")))
   (is string= "ESC [ ? 1 ; n ; x ; … ; (0 or 2) c"
       (t::human-pattern '(:csi :private "?" :params (1 :int :any :* (:one-of 0 2)) :final #\c)))
@@ -238,10 +244,10 @@
   (is string= "ESC [ 1 2 ; 4 0 R" (t::human-pattern '(:csi :params (12 40) :final #\R)))
   (is string= "ESC P > | … ESC \\" (t::human-pattern '(:dcs :payload (:prefix ">|"))))
   (is string= "expected row 2 to read “ab”; row 2 read “a”; expected the cell at row 1, column 80 to hold an empty cell; the cell at row 1, column 80 held nothing (it is outside the screen)"
-      (t::failure-text '(:grid (:row 2 "ab") (:cursor 1 1) (:cell 1 80 " "))
+      (scorecard-failure-words '(:grid (:row 2 "ab") (:cursor 1 1) (:cell 1 80 " "))
                        '(:grid (:row 2 "a") (:cursor 1 1) (:cell 1 80 nil))))
   (is string= "expected the cursor at row 5, column 1; the cursor was at row 1, column 1"
-      (t::failure-text '(:grid (:cursor 5 1)) '(:grid (:cursor 1 1))))
+      (scorecard-failure-words '(:grid (:cursor 5 1)) '(:grid (:cursor 1 1))))
   (is string= "CSI ?1;n;x;…;0|2c"
       (t::pattern-text '(:csi :private "?" :params (1 :int :any :* (:one-of 0 2)) :final #\c)))
   (is string= "CSI …R" (t::pattern-text '(:csi :final #\R)))
@@ -254,9 +260,9 @@
   (is string= "ecma-48-cursor-cup" (t::behaviour-anchor "ecma-48/cursor/cup"))
   (is string= "a%20b%23c/d.png" (t::url-path "a b#c/d.png"))
   (is string= "x/README.md#in-y" (t::page-link "x/README.md" "in-y"))
-  (is string= "../../" (t::card-root-prefix nil))
-  (is string= "../../" (t::card-root-prefix (merge-pathnames "results/xterm-102/" (t::system-root))))
-  (is string= "../../../" (t::card-root-prefix (merge-pathnames "results/a/b/" (t::system-root))))
+  (is equal '("results" "card") (t::card-location nil))
+  (is equal '("results" "xterm-102") (t::card-location (merge-pathnames "results/xterm-102/" (t::system-root))))
+  (is equal '("results" "a" "b") (t::card-location (merge-pathnames "results/a/b/" (t::system-root))))
   (is string= "One." (t::first-sentence "One. Two."))
   (is string= "1 behaviour was scored: 1 pass."
       (t::outcome-count-sentence '((:outcome :pass))))
@@ -268,7 +274,7 @@
   (is string= "`x`" (t::markdown-code "x"))
   (is string= "``a`b``" (t::markdown-code "a`b"))
   (is string= "`>|XTerm`" (t::markdown-code ">|XTerm"))
-  (is string= "`>\\|XTerm`" (t::markdown-cell-code ">|XTerm"))
+  (is string= "`>\\|XTerm`" (t::markdown-cell (t::markdown-code ">|XTerm")))
   (is string= "—" (t::markdown-code nil))
   (is string= "✅ pass" (t::markdown-outcome :pass))
   (is string= "missing" (t::markdown-outcome :missing))

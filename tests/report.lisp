@@ -252,11 +252,13 @@
           (true (search "came out fail" (getf cup-import :problem)))
           (is = 1 (t::import-exit-code imports))
           (is eq :pass (getf (t::read-exemplar-provenance library "ecma-48/cursor/cup") :outcome)))
-        (let ((page (with-output-to-string (stream)
-                      (t::print-exemplar catalog '(:system "xterm-102" :stand-in t)
-                                         '(:system :xterm-102 :run "r" :test "a#b" :outcome :fail
-                                           :evidence ())
-                                         "alt" "" stream))))
+        (let ((page (t::render-markdown
+                    (t::make-document
+                     :blocks (t::exemplar-blocks catalog '(:system "xterm-102" :stand-in t)
+                                                 '(:system :xterm-102 :run "r" :test "a#b" :outcome :fail
+                                                   :evidence ())
+                                                 "alt" "ecma-48/cursor/cup" nil))
+                    '("library" "ecma-48" "cursor" "cup"))))
           (true (search "Captured on **xterm acting as a VT102 (stand-in)**" page))
           (true (search "**Warning:** this capture's test came out fail on the original" page)))))))
 

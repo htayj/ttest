@@ -10,7 +10,8 @@
        ttest score RUN-PATH [--known PATH] [--format text|markdown]
        ttest known RUN-PATH [--out PATH]
        ttest library [--out DIR] [--import-exemplars RUN-PATH]
-       ttest report [--out PATH]   (also rewrites each run's .card.md beside PATH)")
+       ttest report [--out PATH]   (also rewrites each run's .card.md beside PATH)
+       ttest site [--out DIR]     (the public HTML scorecard site; default _site/)")
 
 (defun usage-fail (control &rest arguments)
   (error 'usage-error :message (apply #'format nil control arguments)))
@@ -348,6 +349,20 @@
                 (length (rewrite-cards catalog root (uiop:pathname-directory-pathname out)))))
       0)))
 
+(defun command-site (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("out"))
+    (expect-positionals positionals 0 "site")
+    (let* ((root (system-root))
+           (out (uiop:ensure-directory-pathname
+                 (if (getf options :out)
+                     (user-pathname (getf options :out))
+                     (merge-pathnames "_site/" root)))))
+      (multiple-value-bind (pages files commit) (write-site (load-catalog root) root out)
+        (let ((html (count-if (lambda (path) (uiop:string-suffix-p path ".html")) pages)))
+          (format t "~A: ~D page~:P and ~D other file~:P written from commit ~A~%"
+                  (uiop:native-namestring out) html (+ (length files) (- (length pages) html)) commit)))
+      0)))
+
 (defun dispatch-command (argv)
   (let ((command (first argv))
         (arguments (rest argv)))
@@ -361,6 +376,7 @@
           ((string= command "known") (command-known arguments))
           ((string= command "library") (command-library arguments))
           ((string= command "report") (command-report arguments))
+          ((string= command "site") (command-site arguments))
           (t (usage-fail "unknown command ~A" command)))))
 
 (defun abort-on-signal (signal info context)

@@ -207,49 +207,12 @@
   score)
 
 
-(defparameter *outcome-markers*
-  '((:pass . "✅") (:fail . "❌") (:deviant . "⚠️") (:unsupported . "🚫")
-    (:refused-by-policy . "🔒") (:unobservable . "❔") (:not-applicable . "➖") (:error . "💥")))
-
 (defparameter *measure-explanations*
-  '("**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead."
-    "**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error."
-    "The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is larger and less certain."
-    "Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run)."
-    "The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored."))
-
-(defun outcome-marker (outcome)
-  (or (cdr (assoc outcome *outcome-markers*)) ""))
-
-(defun markdown-cell (text)
-  (with-output-to-string (stream)
-    (loop for character across (princ-to-string text)
-          do (case character
-               (#\| (write-string "\\|" stream))
-               (#\Newline (write-char #\Space stream))
-               (t (write-char character stream))))))
-
-(defun markdown-text (text)
-  (with-output-to-string (stream)
-    (loop for character across (princ-to-string text)
-          do (case character
-               ((#\\ #\* #\_ #\[ #\] #\`) (write-char #\\ stream) (write-char character stream))
-               (#\< (write-string "&lt;" stream))
-               (#\> (write-string "&gt;" stream))
-               (#\& (write-string "&amp;" stream))
-               (t (write-char character stream))))))
-
-(defun markdown-code (text)
-  (if text
-      (let ((fence (if (find #\` (princ-to-string text)) "``" "`")))
-        (format nil "~A~A~A" fence (substitute #\Space #\Newline (princ-to-string text)) fence))
-      "—"))
-
-(defun markdown-cell-code (text)
-  (markdown-cell (markdown-code text)))
-
-(defun markdown-outcome (outcome)
-  (format nil "~@[~A ~]~(~A~)" (cdr (assoc outcome *outcome-markers*)) outcome))
+  '(((:strong "Det-score") " is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.")
+    ((:strong "Coverage") " is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.")
+    ("The " (:strong "headline set") " counts only behaviours whose sources have been checked and verified; the " (:strong "provisional set") " also counts behaviours still being verified, so it is larger and less certain.")
+    ("Each table has one row for the whole standard and one row per standard its behaviours come from; " (:em "(own)") " marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: " (:em "n") " in the set, then " (:em "pass") ", " (:em "fail") ", " (:em "dev") " (deviates in a documented way), " (:em "unsup") " (a required feature is missing), " (:em "unobs") " (could not be observed), " (:em "n/a") " (does not apply to this terminal) and " (:em "err") " (the test could not run).")
+    ("The " (:strong "probe") " records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.")))
 
 (defun first-sentence (text)
   (let ((end (search ". " text)))
@@ -261,29 +224,11 @@
 (defun override-anchor (standard-id)
   (format nil "in-~A" standard-id))
 
-(defun url-path (path)
-  (with-output-to-string (stream)
-    (loop for octet across (sb-ext:string-to-octets path :external-format :utf-8)
-          for character = (code-char octet)
-          do (if (or (and (< octet 128) (alphanumericp character)) (find character "-._~/"))
-                 (write-char character stream)
-                 (format stream "%~2,'0X" octet)))))
-
-(defun parent-steps (depth)
-  (format nil "~{~A~}" (make-list depth :initial-element "../")))
-
-(defun card-root-prefix (card-directory)
+(defun card-location (card-directory)
   (let ((relative (and card-directory (uiop:subpathp card-directory (system-root)))))
     (if relative
-        (parent-steps (length (rest (pathname-directory relative))))
-        "../../")))
-
-(defun page-link (path &optional anchor)
-  (format nil "~A~@[#~A~]" (url-path path) anchor))
-
-(defun library-page-link (prefix behaviour-id &optional overridden-in)
-  (page-link (format nil "~Alibrary/~A/README.md" prefix behaviour-id)
-             (and overridden-in (override-anchor overridden-in))))
+        (rest (pathname-directory relative))
+        '("results" "card"))))
 
 (defun pattern-parameter-text (element)
   (cond ((integerp element) (princ-to-string element))
@@ -339,7 +284,7 @@
   (format nil "row ~A, column ~A" row col))
 
 (defun quoted-text (text)
-  (format nil "“~A”" (markdown-text text)))
+  (format nil "“~A”" text))
 
 (defun cell-text (text)
   (cond ((null text) "nothing (it is outside the screen)")
@@ -347,28 +292,32 @@
         ((string= text "") "the right half of a wide character")
         (t (quoted-text text))))
 
-(defun expected-grid-clause-text (clause)
+(defun expected-grid-clause-inlines (clause)
   (destructuring-bind (kind &rest arguments) clause
     (case kind
-      (:row (format nil "row ~A to read ~A" (first arguments) (quoted-text (second arguments))))
-      (:cell (format nil "the cell at ~A to hold ~A"
-                     (position-text (first arguments) (second arguments)) (cell-text (third arguments))))
-      (:cursor (format nil "the cursor at ~A" (position-text (first arguments) (second arguments))))
-      (t (markdown-code (prin1-to-string clause))))))
+      (:row (inlines (format nil "row ~A to read ~A" (first arguments) (quoted-text (second arguments)))))
+      (:cell (inlines (format nil "the cell at ~A to hold ~A"
+                              (position-text (first arguments) (second arguments))
+                              (cell-text (third arguments)))))
+      (:cursor (inlines (format nil "the cursor at ~A" (position-text (first arguments) (second arguments)))))
+      (t (inlines (list :code (prin1-to-string clause)))))))
 
-(defun observed-grid-clause-text (clause)
+(defun observed-grid-clause-inlines (clause)
   (destructuring-bind (kind &rest arguments) clause
     (case kind
       (:row (let ((text (second arguments)))
-              (cond ((null text) (format nil "row ~A is outside the screen" (first arguments)))
-                    ((string= text "") (format nil "row ~A was blank" (first arguments)))
-                    (t (format nil "row ~A read ~A" (first arguments) (quoted-text text))))))
-      (:cell (format nil "the cell at ~A held ~A"
-                     (position-text (first arguments) (second arguments)) (cell-text (third arguments))))
-      (:cursor (if (first arguments)
-                   (format nil "the cursor was at ~A" (position-text (first arguments) (second arguments)))
-                   "the cursor position was unknown"))
-      (t (markdown-code (prin1-to-string clause))))))
+              (inlines
+               (cond ((null text) (format nil "row ~A is outside the screen" (first arguments)))
+                     ((string= text "") (format nil "row ~A was blank" (first arguments)))
+                     (t (format nil "row ~A read ~A" (first arguments) (quoted-text text)))))))
+      (:cell (inlines (format nil "the cell at ~A held ~A"
+                              (position-text (first arguments) (second arguments))
+                              (cell-text (third arguments)))))
+      (:cursor (inlines (if (first arguments)
+                            (format nil "the cursor was at ~A"
+                                    (position-text (first arguments) (second arguments)))
+                            "the cursor position was unknown")))
+      (t (inlines (list :code (prin1-to-string clause)))))))
 
 (defun human-pattern-parameter (element)
   (cond ((integerp element) (spaced-characters (princ-to-string element)))
@@ -410,48 +359,52 @@
             (t (pattern-text pattern)))))
     (error () (pattern-text pattern))))
 
-(defun expectation-text (expected)
+(defun expectation-inlines (expected)
   (case (first expected)
-    (:cursor (format nil "the terminal to report the cursor at ~A"
-                     (position-text (second expected) (third expected))))
-    (:reply (format nil "an answer like ~A" (markdown-code (human-pattern (second expected)))))
-    (:no-reply "no answer")
-    (:grid (format nil "~{~A~^, and ~}" (mapcar #'expected-grid-clause-text (rest expected))))
-    (t (markdown-code (prin1-to-string expected)))))
+    (:cursor (inlines (format nil "the terminal to report the cursor at ~A"
+                              (position-text (second expected) (third expected)))))
+    (:reply (inlines "an answer like " (list :code (human-pattern (second expected)))))
+    (:no-reply (inlines "no answer"))
+    (:grid (join-inlines (mapcar #'expected-grid-clause-inlines (rest expected)) ", and "))
+    (t (inlines (list :code (prin1-to-string expected))))))
 
-(defun observation-text (observed)
+(defun observation-inlines (observed)
   (case (first observed)
-    (:cursor (format nil "it reported ~A" (position-text (second observed) (third observed))))
+    (:cursor (inlines (format nil "it reported ~A" (position-text (second observed) (third observed)))))
     (:reply (if (rest observed)
-                (format nil "it answered ~{~A~^, then ~}"
-                        (mapcar (lambda (reply) (markdown-code (human-reply reply))) (rest observed)))
-                "it gave no answer"))
-    (:no-reply "it gave no answer")
-    (:grid (format nil "~{~A~^, and ~}" (mapcar #'observed-grid-clause-text (rest observed))))
-    ((nil) "nothing was observed")
-    (t (markdown-code (prin1-to-string observed)))))
+                (inlines "it answered "
+                         (join-inlines (mapcar (lambda (reply) (list (list :code (human-reply reply))))
+                                               (rest observed))
+                                       ", then "))
+                (inlines "it gave no answer")))
+    (:no-reply (inlines "it gave no answer"))
+    (:grid (join-inlines (mapcar #'observed-grid-clause-inlines (rest observed)) ", and "))
+    ((nil) (inlines "nothing was observed"))
+    (t (inlines (list :code (prin1-to-string observed))))))
 
-(defun failure-text (expected observed)
-  (cond ((null expected) "the test failed")
+(defun failure-inlines (expected observed)
+  (cond ((null expected) (inlines "the test failed"))
         ((and (eq (first expected) :grid) (eq (first observed) :grid))
-         (format nil "~{~A~^; ~}"
-                 (loop for wanted in (rest expected)
-                       for found in (rest observed)
-                       unless (equal wanted found)
-                         collect (format nil "expected ~A; ~A" (expected-grid-clause-text wanted)
-                                         (observed-grid-clause-text found)))))
-        (t (format nil "expected ~A; ~A" (expectation-text expected) (observation-text observed)))))
+         (join-inlines (loop for wanted in (rest expected)
+                             for found in (rest observed)
+                             unless (equal wanted found)
+                               collect (inlines "expected " (expected-grid-clause-inlines wanted)
+                                                "; " (observed-grid-clause-inlines found)))
+                       "; "))
+        (t (inlines "expected " (expectation-inlines expected) "; " (observation-inlines observed)))))
 
-(defun result-problem-text (result)
-  (let ((note (and (result-note result) (markdown-text (result-note result)))))
-    (case (result-outcome result)
-      (:fail (failure-text (result-expected result) (result-observed result)))
-      (:unsupported "the terminal did not answer at all, so it does not support this")
-      (:unobservable (format nil "this could not be checked~@[: ~A~]" note))
-      (:error (format nil "the test could not run~@[: ~A~]" note))
-      (:deviant (format nil "the terminal deviates in a documented way~@[: ~A~]" note))
-      (:refused-by-policy (format nil "the terminal refused this by policy~@[: ~A~]" note))
-      (t (format nil "~(~A~)~@[: ~A~]" (result-outcome result) note)))))
+(defun result-problem-inlines (result)
+  (let ((note (result-note result)))
+    (flet ((with-note (text)
+             (inlines text (and note (inlines ": " note)))))
+      (case (result-outcome result)
+        (:fail (failure-inlines (result-expected result) (result-observed result)))
+        (:unsupported (inlines "the terminal did not answer at all, so it does not support this"))
+        (:unobservable (with-note "this could not be checked"))
+        (:error (with-note "the test could not run"))
+        (:deviant (with-note "the terminal deviates in a documented way"))
+        (:refused-by-policy (with-note "the terminal refused this by policy"))
+        (t (with-note (list :verbatim (format nil "~(~A~)" (result-outcome result)))))))))
 
 (defun test-slug-text (test-id)
   (let ((hash (position #\# test-id)))
@@ -473,43 +426,46 @@
                    (probe-file (merge-pathnames (uiop:parse-unix-namestring path) card-directory)))))
     (and file (uiop:read-file-string file :external-format :utf-8))))
 
-(defun code-fence (text)
-  (if (search "```" text) "````" "```"))
-
 (defparameter *drawn-evidence-caption*
   "Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.")
 
-(defun print-evidence (results alt card-directory stream)
+(defun evidence-target (score directory item)
+  (list :evidence (getf score :subject) (getf score :standard) directory (getf item :path)))
+
+(defun evidence-blocks (score results alt card-directory directory)
   (let ((items (evidence-items results)))
-    (unless items
-      (format stream "*No screenshot was captured for this behaviour in this run.*~%~%"))
-    (loop for (result . item) in items
-          for kind = (getf item :kind)
-          for path = (url-path (getf item :path))
-          for slug = (markdown-text (test-slug-text (result-test-id result)))
-          do (case kind
-               (:png (format stream "![~A (test ~A)](~A)~%~%" alt slug path))
-               (:svg (format stream "![~A (test ~A)](~A)~%~%*~A*~%~%" alt slug path *drawn-evidence-caption*))
-               (:mp4 (format stream "[Video of test ~A](~A)~%~%" slug path))
-               (:txt (let ((text (read-evidence-text card-directory (getf item :path))))
-                       (if text
-                           (let ((fence (code-fence text)))
-                             (format stream "<details><summary>The screen as text (test ~A)</summary>~%~%~A~%~A~&~A~%~%</details>~%~%"
-                                     slug fence text fence))
-                           (format stream "[The screen as text (test ~A)](~A)~%~%" slug path))))
-               (t (format stream "[Evidence ~(~A~) (test ~A)](~A)~%~%" kind slug path))))))
+    (append
+     (unless items
+       (list (list :paragraph (inlines (list :em "No screenshot was captured for this behaviour in this run.")))))
+     (loop for (result . item) in items
+           for kind = (getf item :kind)
+           for target = (evidence-target score directory item)
+           for slug = (test-slug-text (result-test-id result))
+           collect (case kind
+                     (:png (list :image target (format nil "~A (test ~A)" alt slug)))
+                     (:svg (list :image target (format nil "~A (test ~A)" alt slug)
+                                 :caption (inlines *drawn-evidence-caption*)))
+                     (:mp4 (list :paragraph (inlines (list :link target (format nil "Video of test ~A" slug)))))
+                     (:txt (let ((text (read-evidence-text card-directory (getf item :path))))
+                             (if text
+                                 (list :details (inlines (format nil "The screen as text (test ~A)" slug)) text)
+                                 (list :paragraph
+                                       (inlines (list :link target
+                                                      (format nil "The screen as text (test ~A)" slug)))))))
+                     (t (list :paragraph
+                              (inlines (list :link target
+                                             (format nil "Evidence ~(~A~) (test ~A)" kind slug))))))))))
 
 (defun entry-title (entry)
-  (markdown-text (or (getf entry :plain-title) (getf entry :id))))
+  (or (getf entry :plain-title) (getf entry :id)))
 
 (defparameter *wrong-outcomes* '(:fail :deviant :unsupported :error))
 
 (defparameter *picture-only-note* "the demo ran only to capture the screen")
 
-(defun print-test-lines (lines stream)
-  (loop for (result text) in lines
-        do (format stream "- Test *~A*: ~A~%" (markdown-text (test-slug-text (result-test-id result))) text))
-  (terpri stream))
+(defun test-lines-block (lines)
+  (list :list (loop for (result text) in lines
+                    collect (inlines "Test " (list :em (test-slug-text (result-test-id result))) ": " text))))
 
 (defun note-without-assumption (note)
   (let ((parts (loop for start = 0 then (+ end 2)
@@ -523,68 +479,88 @@
 (defun assumption-link (assumption)
   (let ((title (quoted-text (getf assumption :plain-title))))
     (if (getf assumption :scored)
-        (format nil "[~A](#~A)" title (behaviour-anchor (getf assumption :id)))
-        title)))
+        (inlines (list :link (format nil "#~A" (behaviour-anchor (getf assumption :id))) title))
+        (inlines title))))
 
 (defun assumption-sentence (assumptions)
-  (format nil "It depends on ~{~A~^ and ~}, so its own checks could not be trusted and were not scored."
-          (mapcar (lambda (assumption)
-                    (format nil "~A, which ~:[was not run~;~:*came out ~(~A~)~] on this terminal"
-                            (assumption-link assumption) (getf assumption :outcome)))
-                  assumptions)))
+  (inlines "It depends on "
+           (join-inlines (mapcar (lambda (assumption)
+                                   (inlines (assumption-link assumption)
+                                            (if (getf assumption :outcome)
+                                                (list :verbatim
+                                                      (format nil ", which came out ~(~A~) on this terminal"
+                                                              (getf assumption :outcome)))
+                                                ", which was not run on this terminal")))
+                                 assumptions)
+                         " and ")
+           ", so its own checks could not be trusted and were not scored."))
 
-(defun print-unscored (entry unscored stream)
+(defun unscored-blocks (entry unscored)
   (let* ((blocked (remove-if-not (lambda (result) (assumption-note-p (result-note result))) unscored))
          (lines (loop for result in unscored
                       for remainder = (if (member result blocked)
                                           (note-without-assumption (result-note result))
                                           :whole)
                       when (eq remainder :whole)
-                        collect (list result (result-problem-text result))
+                        collect (list result (result-problem-inlines result))
                       else when remainder
-                        collect (list result (markdown-text remainder)))))
-    (format stream "**Why this could not be scored**~%~%")
-    (when (and blocked (getf entry :unmet-assumptions))
-      (format stream "~A~%~%" (assumption-sentence (getf entry :unmet-assumptions))))
-    (when (some #'result-evidence unscored)
-      (format stream "The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.~%~%"))
-    (when lines
-      (print-test-lines lines stream))))
+                             collect (list result (inlines remainder)))))
+    (append
+     (list (list :paragraph (inlines (list :strong "Why this could not be scored"))))
+     (when (and blocked (getf entry :unmet-assumptions))
+       (list (list :paragraph (assumption-sentence (getf entry :unmet-assumptions)))))
+     (when (some #'result-evidence unscored)
+       (list (list :paragraph
+                   (inlines "The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against "
+                            (list :em "What you should see") "."))))
+     (when lines
+       (list (test-lines-block lines))))))
 
-(defun print-problems (entry stream)
+(defun problem-blocks (entry)
   (let* ((results (getf entry :results))
          (wrong (remove-if-not (lambda (result) (member (result-outcome result) *wrong-outcomes*)) results))
          (unscored (remove-if (lambda (result)
                                 (member (result-outcome result)
                                         (list* :pass :not-applicable *wrong-outcomes*)))
                               results)))
-    (when wrong
-      (format stream "**What went wrong**~%~%")
-      (print-test-lines (mapcar (lambda (result) (list result (result-problem-text result))) wrong)
-                        stream))
-    (when unscored
-      (print-unscored entry unscored stream))))
+    (append
+     (when wrong
+       (list (list :paragraph (inlines (list :strong "What went wrong")))
+             (test-lines-block (mapcar (lambda (result) (list result (result-problem-inlines result)))
+                                       wrong))))
+     (when unscored
+       (unscored-blocks entry unscored)))))
 
-(defun print-behaviour-section (entry subject-title library-prefix card-directory stream)
+(defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
-        (results (getf entry :results)))
-    (format stream "<a id=\"~A\"></a>~%~%## ~A ~A~%~%"
-            (behaviour-anchor id) (outcome-marker (getf entry :outcome)) (entry-title entry))
-    (when (getf entry :explain)
-      (format stream "~A~%~%" (markdown-text (getf entry :explain))))
-    (when (getf entry :you-should-see)
-      (format stream "**What you should see:** ~A~%~%" (markdown-text (getf entry :you-should-see))))
-    (print-evidence results (format nil "~A on ~A" (entry-title entry) (markdown-text subject-title))
-                    card-directory stream)
-    (print-problems entry stream)
-    (format stream "[Compare with the original](~A)~%~%"
-            (library-page-link library-prefix id (getf entry :overridden-in)))
-    (format stream "<sub>~A · status ~(~A~)~@[ · overridden in ~A~] · tests ~{~A~^, ~}</sub>~%~%"
-            (markdown-code id) (getf entry :status) (getf entry :overridden-in)
-            (mapcar (lambda (result)
-                      (format nil "~A ~A" (markdown-code (result-test-id result))
-                              (outcome-marker (result-outcome result))))
-                    results))))
+        (results (getf entry :results))
+        (overridden-in (getf entry :overridden-in))
+        (subject-title (or (getf score :subject-title) (getf score :subject))))
+    (append
+     (list (list :heading 2 (inlines (list :marker (getf entry :outcome)) " " (entry-title entry))
+                 :id (behaviour-anchor id)))
+     (when (getf entry :explain)
+       (list (list :paragraph (inlines (getf entry :explain)))))
+     (when (getf entry :you-should-see)
+       (list (list :paragraph (inlines '(:strong "What you should see:") " " (getf entry :you-should-see)))))
+     (evidence-blocks score results (format nil "~A on ~A" (entry-title entry) subject-title)
+                      card-directory directory)
+     (problem-blocks entry)
+     (list (list :paragraph
+                 (inlines (list :link (list :behaviour id (and overridden-in (override-anchor overridden-in)))
+                                "Compare with the original")))
+           (list :paragraph
+                 (inlines (list* :sub
+                                 (inlines (list :code id)
+                                          (list :verbatim
+                                                (format nil " · status ~(~A~)~@[ · overridden in ~A~] · tests "
+                                                        (getf entry :status) overridden-in))
+                                          (join-inlines (mapcar (lambda (result)
+                                                                  (inlines (list :code (result-test-id result))
+                                                                           " "
+                                                                           (list :marker (result-outcome result))))
+                                                                results)
+                                                        ", ")))))))))
 
 (defun outcome-count-sentence (behaviours)
   (let ((counts (loop for outcome in (append *tallied-outcomes* '(:not-applicable))
@@ -594,39 +570,29 @@
     (format nil "~D behaviour~:P ~:*~[were~;was~:;were~] scored~:[.~;: ~:*~{~A~^, ~}.~]"
             (length behaviours) counts)))
 
-(defun print-markdown-summary (behaviours stream)
-  (format stream "## Summary~%~%| outcome | behaviour | what it means |~%|---|---|---|~%")
-  (dolist (entry behaviours)
-    (format stream "| ~A | [~A](#~A) | ~A |~%"
-            (markdown-outcome (getf entry :outcome))
-            (markdown-cell (entry-title entry))
-            (behaviour-anchor (getf entry :id))
-            (markdown-cell (markdown-text (first-sentence (or (getf entry :explain) "")))))))
+(defun summary-blocks (behaviours)
+  (list (list :heading 2 (inlines "Summary"))
+        (list :table (list (inlines "outcome") (inlines "behaviour") (inlines "what it means"))
+              (loop for entry in behaviours
+                    collect (list (inlines (list :outcome (getf entry :outcome)))
+                                  (inlines (list :link (format nil "#~A" (behaviour-anchor (getf entry :id)))
+                                                 (entry-title entry)))
+                                  (inlines (first-sentence (or (getf entry :explain) ""))))))))
 
-(defun print-markdown-rows (rows stream)
-  (format stream "| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |~%")
-  (format stream "|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|~%")
-  (dolist (row rows)
-    (format stream "| ~A | ~A | ~A | ~D | ~D | ~D | ~D | ~D | ~D | ~D | ~D |~%"
-            (markdown-cell (getf row :label))
-            (markdown-cell (format-det-score row)) (markdown-cell (format-coverage row))
-            (getf row :n) (getf row :pass) (getf row :fail) (getf row :deviant)
-            (getf row :unsupported) (getf row :unobservable)
-            (getf row :not-applicable) (getf row :error))))
+(defun verbatim (control &rest arguments)
+  (inlines (list :verbatim (apply #'format nil control arguments))))
 
-(defun print-markdown-probe (score stream)
-  (let ((probe (getf score :probe)))
-    (format stream "| | |~%|---|---|~%")
-    (format stream "| run | ~A |~%" (markdown-cell-code (getf score :run-id)))
-    (format stream "| backend | ~A |~%"
-            (markdown-cell-code (and (getf score :backend) (string-downcase (getf score :backend)))))
-    (format stream "| nixpkgs | ~A |~%" (markdown-cell-code (getf score :nixpkgs)))
-    (format stream "| catalog | ~A |~%" (markdown-cell-code (getf score :catalog-rev)))
-    (format stream "| device attributes (DA1) | ~A |~%" (markdown-cell-code (getf probe :da1)))
-    (format stream "| secondary device attributes (DA2) | ~A |~%" (markdown-cell-code (getf probe :da2)))
-    (format stream "| version (XTVERSION) | ~A |~%" (markdown-cell-code (getf probe :xtversion)))
-    (format stream "| screen size | ~:[unknown~;~:*~{~D rows × ~D columns~}~@[, ~A~]~] |~%"
-            (getf probe :geometry) (geometry-source-text (getf probe :geometry-source)))))
+(defun score-table (rows)
+  (list :table
+        (mapcar #'inlines '("row" "det-score" "coverage" "n" "pass" "fail" "dev" "unsup" "unobs" "n/a" "err"))
+        (loop for row in rows
+              collect (list* (verbatim "~A" (getf row :label))
+                             (verbatim "~A" (format-det-score row))
+                             (verbatim "~A" (format-coverage row))
+                             (loop for key in '(:n :pass :fail :deviant :unsupported :unobservable
+                                                :not-applicable :error)
+                                   collect (verbatim "~D" (getf row key)))))
+        :align '(:left :left :left :right :right :right :right :right :right :right :right)))
 
 (defun geometry-source-text (source)
   (case source
@@ -635,44 +601,78 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
-(defun print-markdown-ratchet (score stream)
+(defun probe-table (score)
+  (let ((probe (getf score :probe)))
+    (flet ((row (label value) (list (inlines label) value))
+           (code (text) (inlines (list :code text))))
+      (list :table nil
+            (list (row "run" (code (getf score :run-id)))
+                  (row "backend" (code (and (getf score :backend) (string-downcase (getf score :backend)))))
+                  (row "nixpkgs" (code (getf score :nixpkgs)))
+                  (row "catalog" (code (getf score :catalog-rev)))
+                  (row "device attributes (DA1)" (code (getf probe :da1)))
+                  (row "secondary device attributes (DA2)" (code (getf probe :da2)))
+                  (row "version (XTVERSION)" (code (getf probe :xtversion)))
+                  (row "screen size"
+                       (verbatim "~:[unknown~;~:*~{~D rows × ~D columns~}~@[, ~A~]~]"
+                                 (getf probe :geometry)
+                                 (geometry-source-text (getf probe :geometry-source)))))))))
+
+(defun ratchet-blocks (score)
   (let ((mismatches (getf score :known-mismatches :absent)))
     (unless (eq mismatches :absent)
-      (format stream "~%### Known-gap ratchet~%~%The ratchet compares this run with the recorded known gaps; a mismatch means a test got better or worse than recorded.~%~%")
-      (if mismatches
-          (progn
-            (format stream "| test | expected | got |~%|---|---|---|~%")
-            (loop for (test-id expected actual) in mismatches
-                  do (format stream "| ~A | ~(~A~) | ~(~A~) |~%"
-                             (markdown-cell-code test-id) expected actual)))
-          (format stream "No mismatches.~%")))))
+      (list (list :heading 3 (inlines "Known-gap ratchet"))
+            (list :paragraph (inlines "The ratchet compares this run with the recorded known gaps; a mismatch means a test got better or worse than recorded."))
+            (if mismatches
+                (list :table (mapcar #'inlines '("test" "expected" "got"))
+                      (loop for (test-id expected actual) in mismatches
+                            collect (list (inlines (list :code test-id))
+                                          (verbatim "~(~A~)" expected)
+                                          (verbatim "~(~A~)" actual))))
+                (list :paragraph (inlines "No mismatches.")))))))
 
-(defun print-markdown-numbers (score stream)
-  (format stream "## The numbers~%~%~{~A~%~%~}" *measure-explanations*)
-  (loop for (key label statuses) in *score-sets*
-        do (format stream "### ~@(~A~) set~%~%Statuses counted: ~{~(~A~)~^, ~}.~%~%" label statuses)
-           (print-markdown-rows (getf score key) stream)
-           (terpri stream))
-  (format stream "### Probe~%~%")
-  (print-markdown-probe score stream)
-  (print-markdown-ratchet score stream))
+(defun numbers-blocks (score)
+  (append
+   (list (list :heading 2 (inlines "The numbers")))
+   (mapcar (lambda (explanation) (list :paragraph (inlines explanation))) *measure-explanations*)
+   (loop for (key label statuses) in *score-sets*
+         append (list (list :heading 3 (verbatim "~@(~A~) set" label))
+                      (list :paragraph (verbatim "Statuses counted: ~{~(~A~)~^, ~}." statuses))
+                      (score-table (getf score key))))
+   (list (list :heading 3 (inlines "Probe"))
+         (probe-table score))
+   (ratchet-blocks score)))
 
-(defun print-markdown-scorecard (score stream &key card-directory)
+(defun scorecard-title (score)
+  (format nil "How ~A did against ~A"
+          (or (getf score :subject-title) (getf score :subject))
+          (or (getf score :standard-name) (getf score :standard))))
+
+(defun scorecard-document (score &key card-directory (directory ""))
   (let ((behaviours (getf score :behaviours))
         (subject (getf score :subject)))
-    (format stream "# How ~A did against ~A~%~%"
-            (markdown-text (or (getf score :subject-title) subject))
-            (markdown-text (or (getf score :standard-name) (getf score :standard))))
-    (when (getf score :subject-explain)
-      (format stream "~A~%~%" (markdown-text (getf score :subject-explain))))
-    (format stream "~A~%~%" (outcome-count-sentence behaviours))
-    (format stream "<sub>ttest scorecard · terminal ~A~@[ ~A~] · standard ~A · run ~A</sub>~%~%"
-            (markdown-code subject) (and (getf score :version) (markdown-text (getf score :version)))
-            (markdown-code (getf score :standard)) (markdown-code (getf score :run-id)))
-    (print-markdown-summary behaviours stream)
-    (terpri stream)
-    (dolist (entry behaviours)
-      (print-behaviour-section entry (or (getf score :subject-title) subject)
-                               (card-root-prefix card-directory) card-directory stream))
-    (print-markdown-numbers score stream))
+    (make-document
+     :title (scorecard-title score)
+     :blocks
+     (append
+      (list (list :heading 1 (inlines (scorecard-title score))))
+      (when (getf score :subject-explain)
+        (list (list :paragraph (inlines (getf score :subject-explain)))))
+      (list (list :paragraph (inlines (outcome-count-sentence behaviours)))
+            (list :paragraph
+                  (inlines (list* :sub (inlines "ttest scorecard · terminal " (list :code subject)
+                                                (and (getf score :version) (inlines " " (getf score :version)))
+                                                " · standard " (list :code (getf score :standard))
+                                                " · run " (list :code (getf score :run-id)))))))
+      (summary-blocks behaviours)
+      (loop for entry in behaviours
+            append (behaviour-section-blocks score entry card-directory directory))
+      (numbers-blocks score)))))
+
+(defun print-markdown-scorecard (score stream &key card-directory)
+  (let ((location (card-location card-directory)))
+    (write-string (render-markdown (scorecard-document score :card-directory card-directory
+                                                             :directory (format nil "~{~A/~}" location))
+                                   location)
+                  stream))
   score)

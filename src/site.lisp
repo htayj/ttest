@@ -1,0 +1,444 @@
+(in-package #:ttest)
+
+(defparameter *site-commit-variable* "TTEST_SITE_COMMIT")
+
+(defparameter *site-generator-meta* "<meta name=\"generator\" content=\"ttest\">")
+
+(defparameter *site-navigation*
+  '((:overview "Overview" (:overview))
+    (:library "Library" (:library))
+    (:standards "Standards" (:standards))))
+
+(defparameter *site-css* "
+:root {
+  color-scheme: light dark;
+  --bg: #fcfcfb;
+  --fg: #1c1c21;
+  --muted: #565663;
+  --border: #d5d5dd;
+  --surface: #f1f1f5;
+  --code-bg: #ececf1;
+  --link: #0a55c4;
+  --link-visited: #6a3a9e;
+  --focus: #c25e00;
+  --screen-bg: #17181c;
+  --screen-fg: #e4e4e4;
+  --pass-bg: #e1f3e4;
+  --pass-fg: #135228;
+  --fail-bg: #fbe4e4;
+  --fail-fg: #8c1a1a;
+  --warn-bg: #fdf1d3;
+  --warn-fg: #6a4600;
+  --other-bg: #e9e9ef;
+  --other-fg: #33333d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15161a;
+    --fg: #e7e7ea;
+    --muted: #a5a5b2;
+    --border: #3a3b44;
+    --surface: #1e1f25;
+    --code-bg: #272830;
+    --link: #8ab4ff;
+    --link-visited: #c6a4f5;
+    --focus: #ffb454;
+    --screen-bg: #0d0e11;
+    --screen-fg: #e4e4e4;
+    --pass-bg: #163a22;
+    --pass-fg: #b8f0c6;
+    --fail-bg: #4a1c1c;
+    --fail-fg: #ffc9c9;
+    --warn-bg: #43350f;
+    --warn-fg: #ffe3a1;
+    --other-bg: #2c2d35;
+    --other-fg: #d9d9e2;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+
+a:focus-visible, summary:focus-visible, .table-wrap:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--bg);
+  color: var(--fg);
+  z-index: 1;
+}
+.skip:focus { left: 0.5rem; }
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header nav {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+}
+
+.site-header .brand { font-weight: 700; color: var(--fg); text-decoration: none; }
+
+.site-header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+
+.site-header li + li::before { content: \"·\"; color: var(--muted); margin-right: 0.5rem; }
+.site-header a[aria-current=\"page\"] { font-weight: 700; color: var(--fg); }
+
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.85rem; margin: 0.5rem 0 1rem; }
+h2 {
+  font-size: 1.35rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+
+p, ul { margin: 0.75rem 0; }
+li { margin: 0.25rem 0; }
+
+small { color: var(--muted); font-size: 0.85em; }
+
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, \"DejaVu Sans Mono\", \"Liberation Mono\", monospace;
+}
+
+code {
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+}
+
+p code, li code, figcaption code { overflow-wrap: anywhere; }
+td code, th code { overflow-wrap: normal; white-space: nowrap; }
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.75rem;
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+
+pre.screen {
+  background: var(--screen-bg);
+  color: var(--screen-fg);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  margin: 0.5rem 0 0;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+
+th, td {
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th { background: var(--surface); font-weight: 600; }
+tbody tr:last-child td { border-bottom: none; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+figure { margin: 1rem 0; }
+figure > a { display: inline-block; max-width: 100%; }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+figcaption { margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; font-style: italic; }
+
+details {
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+
+summary { cursor: pointer; font-weight: 600; }
+
+.outcome {
+  display: inline-block;
+  padding: 0 0.45em;
+  border: 1px solid currentColor;
+  border-radius: 0.35em;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: var(--other-bg);
+  color: var(--other-fg);
+}
+
+h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
+
+.outcome-pass { background: var(--pass-bg); color: var(--pass-fg); }
+.outcome-fail, .outcome-error { background: var(--fail-bg); color: var(--fail-fg); }
+.outcome-deviant, .outcome-unsupported, .outcome-unobservable { background: var(--warn-bg); color: var(--warn-fg); }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p { max-width: 62rem; margin: 0 auto; padding: 1rem; }
+")
+
+(defun site-commit (root)
+  (let ((given (uiop:getenv *site-commit-variable*)))
+    (if (and given (plusp (length given)))
+        given
+        (let ((sha (git-output root "rev-parse" "--short" "HEAD"))
+              (changes (git-output root "status" "--porcelain")))
+          (cond ((null sha) "unknown")
+                ((and changes (string/= changes "")) (format nil "~A-dirty" sha))
+                (t sha))))))
+
+(defun site-page-title (document)
+  (let ((title (document-title document)))
+    (if (string= title "ttest")
+        "ttest scorecard"
+        (format nil "~A · ttest scorecard" title))))
+
+(defun site-navigation-html (location current)
+  (let ((resolver (make-resolver :html location)))
+    (format nil "<ul>~{~A~}</ul>"
+            (loop for (key label target) in *site-navigation*
+                  collect (format nil "<li><a href=\"~A\"~:[~; aria-current=\"page\"~]>~A</a></li>"
+                                  (html-escape (funcall resolver target)) (eq key current) label)))))
+
+(defun site-page (document location commit &key current)
+  (let ((resolver (make-resolver :html location)))
+    (with-output-to-string (stream)
+      (format stream "<!doctype html>~%<html lang=\"en\">~%<head>~%<meta charset=\"utf-8\">~%")
+      (format stream "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">~%~A~%"
+              *site-generator-meta*)
+      (format stream "<title>~A</title>~%<link rel=\"stylesheet\" href=\"~A\">~%</head>~%<body>~%"
+              (html-escape (site-page-title document))
+              (html-escape (relative-href location "style.css")))
+      (format stream "<a class=\"skip\" href=\"#main\">Skip to the content</a>~%")
+      (format stream "<header class=\"site-header\"><nav aria-label=\"Site\"><a class=\"brand\" href=\"~A\">ttest scorecard</a>~A</nav></header>~%"
+              (html-escape (funcall resolver '(:overview)))
+              (site-navigation-html location current))
+      (format stream "<main id=\"main\">~%~A</main>~%" (render-html-body document location))
+      (format stream "<footer class=\"site-footer\"><p>Generated by ttest from commit <code>~A</code></p></footer>~%"
+              (html-escape commit))
+      (format stream "</body>~%</html>~%"))))
+
+(defun site-card-location (subject)
+  (list "cards" subject))
+
+(defun site-card-pages (catalog root runs commit)
+  (loop for scored in runs
+        for run = (getf scored :run)
+        for path = (getf scored :path)
+        for known-path = (probe-file (known-pathname-for root (run-subject run)))
+        for score = (score-with-known run catalog (and known-path (read-known known-path)))
+        for directory = (uiop:pathname-directory-pathname path)
+        collect (cons (card-site-path (run-subject run) (run-standard-id run))
+                      (site-page (scorecard-document score :card-directory directory
+                                                           :directory (getf scored :directory))
+                                 (site-card-location (run-subject run))
+                                 commit))))
+
+(defun site-card-files (runs)
+  (loop for scored in runs
+        for run = (getf scored :run)
+        for directory = (uiop:pathname-directory-pathname (getf scored :path))
+        append (loop for result in (run-results run)
+                     append (loop for item in (result-evidence result)
+                                  for source = (probe-file (merge-pathnames
+                                                            (uiop:parse-unix-namestring (getf item :path))
+                                                            directory))
+                                  when source
+                                    collect (cons (target-path (list :evidence (run-subject run)
+                                                                     (run-standard-id run) nil
+                                                                     (getf item :path))
+                                                               :html)
+                                                  source)))))
+
+(defun site-exemplar-files (catalog library-directory)
+  (loop for (id override-in) in (append (mapcar (lambda (behaviour) (list (behaviour-id behaviour) nil))
+                                                (all-behaviours catalog))
+                                        (mapcar (lambda (override)
+                                                  (list (override-of override) (override-in override)))
+                                                (all-overrides catalog)))
+        for directory = (merge-pathnames (uiop:parse-unix-namestring (exemplar-subdirectory id override-in))
+                                         library-directory)
+        append (loop for item in (getf (read-exemplar-provenance library-directory id override-in) :evidence)
+                     for source = (probe-file (merge-pathnames (uiop:parse-unix-namestring (getf item :path))
+                                                               directory))
+                     when source
+                       collect (cons (target-path (list :exemplar id override-in (getf item :path)) :html)
+                                     source))))
+
+(defun site-library-pages (catalog root library-directory commit)
+  (loop for (nil site-path location document current) in (library-documents catalog root library-directory)
+        collect (cons site-path (site-page document location commit :current current))))
+
+(defun site-contents (catalog root commit)
+  (let* ((library-directory (merge-pathnames "library/" root))
+         (runs (scored-runs catalog root))
+         (pages (append (list (cons "index.html"
+                                    (site-page (overview-document catalog runs) '() commit :current :overview))
+                              (cons "style.css" (string-left-trim '(#\Newline) *site-css*)))
+                        (site-card-pages catalog root runs commit)
+                        (site-library-pages catalog root library-directory commit)))
+         (files (remove-duplicates (append (site-card-files runs)
+                                           (site-exemplar-files catalog library-directory))
+                                   :key #'car :test #'string= :from-end t)))
+    (values (sort pages #'string< :key #'car)
+            (sort files #'string< :key #'car))))
+
+(defparameter *site-top-level-entries* '("index.html" "style.css" "cards/" "library/"))
+
+(defparameter *png-signature* #(137 80 78 71 13 10 26 10))
+
+(defparameter *png-metadata-chunks* '("tEXt" "iTXt" "zTXt" "eXIf" "tIME"))
+
+(defun read-octets (path)
+  (with-open-file (stream path :element-type '(unsigned-byte 8))
+    (let ((octets (make-array (file-length stream) :element-type '(unsigned-byte 8))))
+      (read-sequence octets stream)
+      octets)))
+
+(defun write-octets (path octets)
+  (with-open-file (stream path :direction :output :element-type '(unsigned-byte 8) :if-exists :supersede)
+    (write-sequence octets stream)))
+
+(defun big-endian-u32 (octets start)
+  (loop for index from start below (+ start 4)
+        for value = (aref octets index) then (+ (* value 256) (aref octets index))
+        finally (return value)))
+
+(defun png-without-metadata (octets)
+  (when (and (> (length octets) (length *png-signature*))
+             (every #'= *png-signature* (subseq octets 0 (length *png-signature*))))
+    (loop with position = (length *png-signature*)
+          with kept = (list (subseq octets 0 position))
+          while (< position (length octets))
+          do (when (> (+ position 12) (length octets))
+               (return nil))
+             (let ((end (+ position 12 (big-endian-u32 octets position)))
+                   (type (map 'string #'code-char (subseq octets (+ position 4) (+ position 8)))))
+               (when (> end (length octets))
+                 (return nil))
+               (unless (member type *png-metadata-chunks* :test #'string=)
+                 (push (subseq octets position end) kept))
+               (setf position end))
+          finally (return (apply #'concatenate '(vector (unsigned-byte 8)) (nreverse kept))))))
+
+(defun copy-site-file (source target)
+  (let ((stripped (and (string-equal (pathname-type source) "png")
+                       (png-without-metadata (read-octets source)))))
+    (if stripped
+        (write-octets target stripped)
+        (uiop:copy-file source target))))
+
+(defun previous-site-p (directory)
+  (let ((index (probe-file (merge-pathnames "index.html" directory))))
+    (and index (search *site-generator-meta* (uiop:read-file-string index :external-format :utf-8)))))
+
+(defun site-entry-name (entry)
+  (if (uiop:directory-pathname-p entry)
+      (format nil "~A/" (car (last (pathname-directory entry))))
+      (file-namestring entry)))
+
+(defun site-owned-entry-p (entry)
+  (let ((resolved (probe-file entry)))
+    (and (member (site-entry-name entry) *site-top-level-entries* :test #'string=)
+         resolved
+         (string= (uiop:native-namestring resolved) (uiop:native-namestring entry)))))
+
+(defun prepare-site-directory (directory)
+  (when (uiop:directory-exists-p directory)
+    (let* ((base (truename directory))
+           (entries (append (uiop:directory-files base) (uiop:subdirectories base))))
+      (when entries
+        (let ((foreign (remove-if #'site-owned-entry-p entries)))
+          (cond ((not (previous-site-p base))
+                 (error 'ttest-error
+                        :message (format nil "~A is not empty and does not hold a site ttest built; refusing to replace it"
+                                         (uiop:native-namestring directory))))
+                (foreign
+                 (error 'ttest-error
+                        :message (format nil "~A holds ~{~A~^, ~}, which a ttest site build does not write; refusing to replace it"
+                                         (uiop:native-namestring directory)
+                                         (mapcar #'site-entry-name foreign))))))
+        (dolist (entry entries)
+          (if (uiop:directory-pathname-p entry)
+              (uiop:delete-directory-tree entry :validate t)
+              (delete-file entry))))))
+  (ensure-directories-exist directory))
+
+(defun write-site (catalog root directory)
+  (let ((commit (site-commit root)))
+    (multiple-value-bind (pages files) (site-contents catalog root commit)
+      (prepare-site-directory directory)
+      (loop for (relative . text) in pages
+            do (write-text-file (merge-pathnames (uiop:parse-unix-namestring relative) directory) text))
+      (loop for (relative . source) in files
+            for target = (merge-pathnames (uiop:parse-unix-namestring relative) directory)
+            do (ensure-directories-exist target)
+               (copy-site-file source target))
+      (values (mapcar #'car pages) (mapcar #'car files) commit))))

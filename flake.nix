@@ -168,6 +168,45 @@
               mkdir -p "$out"
               cp -r "$generated/." "$out/"
             '';
+        site =
+          let
+            fileset = pkgs.lib.fileset;
+            pagesMedia = fileset.fileFilter
+              (file: builtins.any file.hasExt [ "lisp" "png" "svg" "mp4" "txt" ]) ./.;
+          in
+          pkgs.runCommand "ttest-site"
+            {
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep ];
+              src = fileset.toSource {
+                root = ./.;
+                fileset = fileset.unions [
+                  ./ttest.asd
+                  ./bin
+                  ./src
+                  ./standards
+                  ./subjects
+                  ./scripts/check-site.sh
+                  (fileset.intersection (fileset.maybeMissing ./results) pagesMedia)
+                  (fileset.intersection (fileset.maybeMissing ./library) pagesMedia)
+                ];
+              };
+              TTEST_SITE_COMMIT = self.shortRev or self.dirtyShortRev or "unknown";
+            }
+            ''
+              export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
+              cp -r "$src" source
+              chmod -R u+w source
+              cd source
+              sbcl --script bin/ttest site --out "$TMPDIR/site"
+              sbcl --script bin/ttest site --out "$TMPDIR/again" > /dev/null
+              diff -r "$TMPDIR/site" "$TMPDIR/again" || {
+                echo "ttest site is not deterministic: two builds differ" >&2
+                exit 1
+              }
+              bash scripts/check-site.sh "$TMPDIR/site"
+              mkdir -p "$out"
+              cp -r "$TMPDIR/site/." "$out/"
+            '';
       } // nixpkgs.lib.optionalAttrs (hasGhosttyVt pkgs) {
         ghostty-vt =
           pkgs.runCommand "ttest-ghostty-vt"

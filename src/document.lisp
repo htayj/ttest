@@ -1,0 +1,306 @@
+(in-package #:ttest)
+
+(defstruct document
+  (title "" :type string)
+  (blocks '() :type list)
+  (blank-line-at-end nil))
+
+(defparameter *outcome-markers*
+  '((:pass . "✅") (:fail . "❌") (:deviant . "⚠️") (:unsupported . "🚫")
+    (:refused-by-policy . "🔒") (:unobservable . "❔") (:not-applicable . "➖") (:error . "💥")))
+
+(defun outcome-marker (outcome)
+  (or (cdr (assoc outcome *outcome-markers*)) ""))
+
+(defun markdown-cell (text)
+  (with-output-to-string (stream)
+    (loop for character across (princ-to-string text)
+          do (case character
+               (#\| (write-string "\\|" stream))
+               (#\Newline (write-char #\Space stream))
+               (t (write-char character stream))))))
+
+(defun markdown-text (text)
+  (with-output-to-string (stream)
+    (loop for character across (princ-to-string text)
+          do (case character
+               ((#\\ #\* #\_ #\[ #\] #\`) (write-char #\\ stream) (write-char character stream))
+               (#\< (write-string "&lt;" stream))
+               (#\> (write-string "&gt;" stream))
+               (#\& (write-string "&amp;" stream))
+               (t (write-char character stream))))))
+
+(defun markdown-code (text)
+  (if text
+      (let ((fence (if (find #\` (princ-to-string text)) "``" "`")))
+        (format nil "~A~A~A" fence (substitute #\Space #\Newline (princ-to-string text)) fence))
+      "—"))
+
+(defun markdown-outcome (outcome)
+  (format nil "~@[~A ~]~(~A~)" (cdr (assoc outcome *outcome-markers*)) outcome))
+
+(defun url-path (path)
+  (with-output-to-string (stream)
+    (loop for octet across (sb-ext:string-to-octets path :external-format :utf-8)
+          for character = (code-char octet)
+          do (if (or (and (< octet 128) (alphanumericp character)) (find character "-._~/"))
+                 (write-char character stream)
+                 (format stream "%~2,'0X" octet)))))
+
+(defun parent-steps (depth)
+  (format nil "~{~A~}" (make-list depth :initial-element "../")))
+
+(defun page-link (path &optional anchor)
+  (format nil "~A~@[#~A~]" (url-path path) anchor))
+
+(defun inline-node-p (thing)
+  (and (consp thing) (keywordp (first thing))))
+
+(defun inlines (&rest parts)
+  (loop for part in parts
+        append (cond ((null part) '())
+                     ((or (stringp part) (inline-node-p part)) (list part))
+                     (t (copy-list part)))))
+
+(defun join-inlines (items separator)
+  (loop for (item . more) on items
+        append (inlines item (and more separator))))
+
+(defun split-path (path)
+  (loop for start = 0 then (1+ end)
+        for end = (position #\/ path :start start)
+        for part = (subseq path start end)
+        unless (string= part "") collect part
+        while end))
+
+(defun relative-href (from-directory path &optional anchor)
+  (let* ((parts (split-path path))
+         (directories (butlast parts))
+         (shared (or (mismatch from-directory directories :test #'string=)
+                     (length from-directory))))
+    (page-link (format nil "~A~{~A~^/~}"
+                       (parent-steps (- (length from-directory) shared))
+                       (nthcdr shared parts))
+               anchor)))
+
+(defun evidence-site-path (path)
+  (let ((parts (split-path path)))
+    (format nil "~{~A~^/~}"
+            (if (and (rest parts)
+                     (let ((first (first parts)))
+                       (and (> (length first) 9)
+                            (string= ".evidence" first :start2 (- (length first) 9)))))
+                (rest parts)
+                parts))))
+
+(defun card-site-path (subject standard)
+  (format nil "cards/~A/~A.html" subject standard))
+
+(defun target-path (target flavour)
+  (let ((markdown (eq flavour :markdown)))
+    (destructuring-bind (kind &rest arguments) target
+      (ecase kind
+        (:overview
+         (values (if markdown "README.md" "index.html") (first arguments)))
+        (:library
+         (values (if markdown "library/README.md" "library/index.html") (first arguments)))
+        (:standards
+         (values (if markdown "library/standards.md" "library/standards.html") (first arguments)))
+        (:behaviour
+         (destructuring-bind (id &optional anchor) arguments
+           (values (format nil "library/~A/~:[index.html~;README.md~]" id markdown) anchor)))
+        (:card
+         (destructuring-bind (subject standard markdown-path &optional anchor) arguments
+           (values (if markdown markdown-path (card-site-path subject standard)) anchor)))
+        (:evidence
+         (destructuring-bind (subject standard directory path) arguments
+           (if markdown
+               (concatenate 'string directory path)
+               (format nil "cards/~A/~A/~A" subject standard (evidence-site-path path)))))
+        (:exemplar
+         (destructuring-bind (id override-in path) arguments
+           (format nil "library/~A/~@[~A/~]~A" id (and override-in (override-anchor override-in)) path)))))))
+
+(defun make-resolver (flavour from-directory)
+  (lambda (target)
+    (if (stringp target)
+        target
+        (multiple-value-bind (path anchor) (target-path target flavour)
+          (and path (relative-href from-directory path anchor))))))
+
+(defun ensure-inlines (content)
+  (if (or (stringp content) (inline-node-p content)) (list content) content))
+
+(defun render-markdown-inlines (content resolver)
+  (with-output-to-string (stream)
+    (dolist (node (ensure-inlines content))
+      (if (stringp node)
+          (write-string (markdown-text node) stream)
+          (destructuring-bind (kind &rest arguments) node
+            (flet ((inner (items) (render-markdown-inlines items resolver)))
+              (ecase kind
+                (:verbatim (write-string (first arguments) stream))
+                (:strong (format stream "**~A**" (inner arguments)))
+                (:em (format stream "*~A*" (inner arguments)))
+                (:code (write-string (markdown-code (first arguments)) stream))
+                (:sub (format stream "<sub>~A</sub>" (inner arguments)))
+                (:br (write-string "<br>" stream))
+                (:marker (write-string (outcome-marker (first arguments)) stream))
+                (:outcome (write-string (markdown-outcome (first arguments)) stream))
+                (:link (let ((href (funcall resolver (first arguments)))
+                             (text (inner (rest arguments))))
+                         (if href
+                             (format stream "[~A](~A)" text href)
+                             (write-string text stream)))))))))))
+
+(defun code-fence (text)
+  (if (search "```" text) "````" "```"))
+
+(defun fresh-line-text (text)
+  (if (or (string= text "") (char= #\Newline (char text (1- (length text)))))
+      text
+      (format nil "~A~%" text)))
+
+(defun markdown-table-row (cells resolver)
+  (format nil "| ~{~A~^ | ~} |~%"
+          (mapcar (lambda (cell) (markdown-cell (render-markdown-inlines cell resolver))) cells)))
+
+(defun render-markdown-block (block resolver)
+  (destructuring-bind (kind &rest arguments) block
+    (flet ((text (content) (render-markdown-inlines content resolver)))
+      (ecase kind
+        (:heading
+         (destructuring-bind (level content &key id) arguments
+           (format nil "~@[<a id=\"~A\"></a>~%~%~]~A ~A~%"
+                   id (make-string level :initial-element #\#) (text content))))
+        (:paragraph
+         (destructuring-bind (content &key id) arguments
+           (format nil "~@[<a id=\"~A\"></a>~%~%~]~A~%" id (text content))))
+        (:table
+         (destructuring-bind (header rows &key align) arguments
+           (let ((columns (length (or header (first rows)))))
+             (with-output-to-string (stream)
+               (if header
+                   (write-string (markdown-table-row header resolver) stream)
+                   (format stream "|~{~A~}~%" (make-list columns :initial-element " |")))
+               (format stream "|~{~:[---~;--:~]|~}~%"
+                       (loop for index below columns
+                             collect (eq :right (nth index align))))
+               (dolist (row rows)
+                 (write-string (markdown-table-row row resolver) stream))))))
+        (:image
+         (destructuring-bind (target alt &key caption) arguments
+           (format nil "![~A](~A)~%~@[~%*~A*~%~]"
+                   (markdown-text alt) (funcall resolver target)
+                   (and caption (text caption)))))
+        (:details
+         (destructuring-bind (summary body) arguments
+           (let ((fence (code-fence body)))
+             (format nil "<details><summary>~A</summary>~%~%~A~%~A~A~%~%</details>~%"
+                     (text summary) fence (fresh-line-text body) fence))))
+        (:list
+         (format nil "~{- ~A~%~}" (mapcar #'text (first arguments))))
+        (:code-block
+         (let* ((body (first arguments))
+                (fence (code-fence body)))
+           (format nil "~A~%~A~A~%" fence (fresh-line-text body) fence)))))))
+
+(defun render-markdown (document from-directory)
+  (let ((resolver (make-resolver :markdown from-directory)))
+    (format nil "~{~A~^~%~}~:[~;~%~]"
+            (mapcar (lambda (block) (render-markdown-block block resolver))
+                    (document-blocks document))
+            (document-blank-line-at-end document))))
+
+(defun html-escape (text)
+  (with-output-to-string (stream)
+    (loop for character across (princ-to-string text)
+          do (case character
+               (#\& (write-string "&amp;" stream))
+               (#\< (write-string "&lt;" stream))
+               (#\> (write-string "&gt;" stream))
+               (#\" (write-string "&quot;" stream))
+               (#\' (write-string "&#39;" stream))
+               (t (write-char character stream))))))
+
+(defun html-outcome-badge (outcome)
+  (format nil "<span class=\"outcome outcome-~(~A~)\">~@[~A ~]~(~A~)</span>"
+          (html-escape (string-downcase (princ-to-string outcome)))
+          (cdr (assoc outcome *outcome-markers*))
+          (html-escape (princ-to-string outcome))))
+
+(defun render-html-inlines (content resolver)
+  (with-output-to-string (stream)
+    (dolist (node (ensure-inlines content))
+      (if (stringp node)
+          (write-string (html-escape node) stream)
+          (destructuring-bind (kind &rest arguments) node
+            (flet ((inner (items) (render-html-inlines items resolver)))
+              (ecase kind
+                (:verbatim (write-string (html-escape (first arguments)) stream))
+                (:strong (format stream "<strong>~A</strong>" (inner arguments)))
+                (:em (format stream "<em>~A</em>" (inner arguments)))
+                (:code (if (first arguments)
+                           (format stream "<code>~A</code>" (html-escape (first arguments)))
+                           (write-string "—" stream)))
+                (:sub (format stream "<small>~A</small>" (inner arguments)))
+                (:br (write-string "<br>" stream))
+                ((:marker :outcome) (write-string (html-outcome-badge (first arguments)) stream))
+                (:link (let ((href (funcall resolver (first arguments)))
+                             (text (inner (rest arguments))))
+                         (if href
+                             (format stream "<a href=\"~A\">~A</a>" (html-escape href) text)
+                             (write-string text stream)))))))))))
+
+(defun html-id-attribute (id)
+  (if id (format nil " id=\"~A\"" (html-escape id)) ""))
+
+(defun render-html-table (header rows align resolver)
+  (flet ((cells (tag cells)
+           (format nil "~{~A~}"
+                   (loop for cell in cells
+                         for index from 0
+                         collect (format nil "<~A~:[~; class=\"num\"~]~:[~; scope=\"col\"~]>~A</~A>"
+                                         tag (eq :right (nth index align)) (string= tag "th")
+                                         (render-html-inlines cell resolver) tag)))))
+    (with-output-to-string (stream)
+      (format stream "<div class=\"table-wrap\" tabindex=\"0\"><table>~%")
+      (when header
+        (format stream "<thead><tr>~A</tr></thead>~%" (cells "th" header)))
+      (format stream "<tbody>~%")
+      (dolist (row rows)
+        (format stream "<tr>~A</tr>~%" (cells "td" row)))
+      (format stream "</tbody></table></div>~%"))))
+
+(defun render-html-block (block resolver)
+  (destructuring-bind (kind &rest arguments) block
+    (flet ((text (content) (render-html-inlines content resolver)))
+      (ecase kind
+        (:heading
+         (destructuring-bind (level content &key id) arguments
+           (format nil "<h~D~A>~A</h~D>~%" level (html-id-attribute id) (text content) level)))
+        (:paragraph
+         (destructuring-bind (content &key id) arguments
+           (format nil "<p~A>~A</p>~%" (html-id-attribute id) (text content))))
+        (:table
+         (destructuring-bind (header rows &key align) arguments
+           (render-html-table header rows align resolver)))
+        (:image
+         (destructuring-bind (target alt &key caption) arguments
+           (let ((source (html-escape (funcall resolver target))))
+             (format nil "<figure><a href=\"~A\"><img src=\"~A\" alt=\"~A\" loading=\"lazy\"></a><figcaption>~@[~A · ~]<a href=\"~A\">Open full size</a></figcaption></figure>~%"
+                     source source (html-escape alt) (and caption (text caption)) source))))
+        (:details
+         (destructuring-bind (summary body) arguments
+           (format nil "<details><summary>~A</summary><pre class=\"screen\">~A</pre></details>~%"
+                   (text summary) (html-escape body))))
+        (:list
+         (format nil "<ul>~%~{<li>~A</li>~%~}</ul>~%" (mapcar #'text (first arguments))))
+        (:code-block
+         (format nil "<pre><code>~A</code></pre>~%" (html-escape (first arguments))))))))
+
+(defun render-html-body (document from-directory)
+  (let ((resolver (make-resolver :html from-directory)))
+    (format nil "~{~A~}"
+            (mapcar (lambda (block) (render-html-block block resolver))
+                    (document-blocks document)))))
