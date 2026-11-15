@@ -10,7 +10,7 @@ The title was set to ttest-first and saved, then changed to ttest-second, then t
 
 ![Saving the window title and putting it back later as the original showed it](exemplar.png)
 
-Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-title/title/title-stack-push-and-pop#demo`</sub>
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222105Z-2399`, 2026-11-15T22:21:05Z, test `xterm-title/title/title-stack-push-and-pop#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the title stack comes from, so it is the reference itself; the picture shows xterm's text area only, so the titles appear only as the terminal's answers.
 
@@ -18,10 +18,10 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193241Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T193241Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T193241Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.txt) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194425Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194425Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222106Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222106Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222106Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222042Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T222042Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png) |
 
 ## Sources
 

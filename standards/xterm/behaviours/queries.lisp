@@ -51,10 +51,10 @@
   :notes "The lists depend on the configuration, so the tests check the reply's form. ttest's probe uses the same two queries to record a subject's policy in the run header."
   :tests ((test :slug :allowed :kind :reply
             :steps ((:send (:osc "60"))
-                    (:expect-reply (:osc :payload (:prefix "60;")))))
+                    (:expect-reply (:osc :terminator :st :payload (:prefix "60;")))))
           (test :slug :disallowed :kind :reply
             :steps ((:send (:osc "61;allowWindowOps"))
-                    (:expect-reply (:osc :payload (:prefix "61;")))))
+                    (:expect-reply (:osc :terminator :st :payload (:prefix "61;")))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Asking which risky features the user has allowed")
@@ -65,6 +65,6 @@
                            (:csi "7;1" #\H)
                            (:text "The answer below may run over several lines. No answer is a failure."))
                     (:send (:osc "60"))
-                    (:expect-reply (:osc :payload (:prefix "60;")))
+                    (:expect-reply (:osc :terminator :st :payload (:prefix "60;")))
                     (:show-observation :at (9 1) :label "Terminal answered:   ")
                     (:snapshot)))))

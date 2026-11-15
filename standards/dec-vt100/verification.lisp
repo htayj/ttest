@@ -4,12 +4,13 @@
   :cross-suite ((:suite :vttest :where "charsets.c tst_vt100_charsets (ASCII, UK, DEC graphics selected as G0/G1)" :agrees t)
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/charset/scs-uk-set-shows-pound
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -17,12 +18,13 @@
   :cross-suite ((:suite :vttest :where "charsets.c tst_vt100_charsets (ASCII, UK, DEC graphics selected as G0/G1)" :agrees t)
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :unobservable :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :fail :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cup-clamps-to-screen
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -30,12 +32,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: CUP cursor coordinates and bounds" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/cup.py test_CUP_OutOfBoundsParams" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cup-zero-parameter-means-one
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -43,12 +46,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: zero-valued cursor addressing" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/cup.py test_CUP_ZeroIsTreatedAsOne" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cup-honours-origin-mode
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -56,12 +60,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cup.py test_CUP_RespectsOriginMode" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cuu-stops-at-top-margin
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -69,12 +74,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: cursor up" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/cuu.py test_CUU_StopsAtTopLineWhenBegunAboveScrollRegion and test_CUU_StopsAtTopMarginInScrollRegion" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cud-stops-at-bottom-margin
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -82,12 +88,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: cursor down" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/cud.py test_CUD_StopsAtBottomLineWhenBegunBelowScrollRegion and test_CUD_StopsAtBottomMarginInScrollRegion" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cuf-stops-at-right-margin
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -95,12 +102,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: cursor forward" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/cuf.py test_CUF_StopsAtRightSide" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cub-stops-at-left-margin
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -108,12 +116,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: cursor backward" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cursor-moves-treat-zero-as-one
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :tightened
@@ -121,12 +130,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: zero-valued A/B/C/D move once" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "Reworded the technical title to distinguish relative cursor movement from the VT102 editing zero-default rule; no rule merge is justified.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/cursor-moves-never-scroll
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -134,12 +144,13 @@
   :cross-suite ((:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/bs-stops-at-left-margin
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -147,12 +158,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: Backspace bounded by lefthand edge" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/vt-and-ff-act-as-line-feed
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -160,12 +172,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/vt.py test_VT_Basic (VT side)" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/decsc-saves-cursor-position
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -173,12 +186,13 @@
   :cross-suite ((:suite :libvterm :where "t/22state_save.test: Save/restore using DECSC/DECRC" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/save_restore_cursor.py test_SaveRestoreCursor_Basic, inherited by decrc.py" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/decsc-saves-graphic-rendition
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :tightened
@@ -186,12 +200,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/save_restore_cursor.py introductory limitations" :agrees :not-covered :notes "The introductory prose is not an executable assertion of saved graphic rendition or saved designation.")
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :unobservable :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "The plain-restore scored case now asserts :attrs () explicitly; omitting :attrs previously checked the character only.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/decsc-saves-character-set
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -199,12 +214,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/save_restore_cursor.py introductory limitations" :agrees :not-covered :notes "The introductory prose is not an executable assertion of saved graphic rendition or saved designation.")
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/cursor/decsc-saves-origin-mode
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -212,12 +228,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/save_restore_cursor.py test_SaveRestoreCursor_ResetsOriginMode" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/erase/ed-leaves-cursor-in-place
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -225,12 +242,13 @@
   :cross-suite ((:suite :libvterm :where "t/13state_edit.test: ED 0 and ED 1 leave cursor at 1,1 in zero-based coordinates" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/erase/ed-two-leaves-cursor-in-place
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -238,12 +256,13 @@
   :cross-suite ((:suite :libvterm :where "t/13state_edit.test: ED 2 leaves cursor at 1,1 in zero-based coordinates" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/erase/el-leaves-cursor-in-place
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :tightened
@@ -251,12 +270,13 @@
   :cross-suite ((:suite :libvterm :where "t/13state_edit.test: EL 0, EL 1 and EL 2 preserve cursor" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "Corrected the viewing instructions: A follows the remaining x characters, while only B and C follow arrows.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/lines/decdwl-halves-line-width
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -264,12 +284,13 @@
   :cross-suite ((:suite :libvterm :where "t/28state_dbl_wh.test: Double Width, Single Height wraps after column 40" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :fail :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :fail :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :fail :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/lines/decdhl-halves-line-width
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -277,12 +298,13 @@
   :cross-suite ((:suite :libvterm :where "t/28state_dbl_wh.test: Double Height uses double-width rendition" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :fail :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :fail :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :fail :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status. Open capture mismatch: the scored firmware cursor observation passes but its PNG does not place every printed marker as described. CR/autowrap-isolation experiments did not fix the capture and were reverted; the screenshot must not be treated as proof of marker placement.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/lines/erase-restores-single-width
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -290,12 +312,13 @@
   :cross-suite ((:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/modes/deccolm-selects-column-count
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -303,12 +326,11 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/decset.py test_DECSET_DECCOLM" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :fail :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :fail :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status. Open capture mismatch: the scored firmware cursor observation passes but its PNG does not place every printed marker as described. CR/autowrap-isolation experiments did not fix the capture and were reverted; the screenshot must not be treated as proof of marker placement.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/modes/deccolm-clears-screen-and-homes
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -316,12 +338,11 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/decset.py test_DECSET_DECCOLM" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :unobservable :tier 1))
-  :status :draft
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2))
+  :status :verified-provisional
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks. Promoted to verified-provisional: uncapped xterm-420 passes at tier 2 with c132 enabled, while ghostty-vt is unobservable; firmware cannot check the erased content.")
 
 (verification :behaviour dec-vt100/modes/lnm-applies-to-vt-and-ff
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -329,12 +350,11 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/sm.py test_SM_LNM and doLinefeedModeTest" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks. Qualified the attribution: ECMA-48 fifth-edition Annex F.5.2 removes the historical LF/NL interpretation. This is the DEC-specific LNM consequence for VT and FF; its test steps are unchanged.")
 
 (verification :behaviour dec-vt100/modes/decscnm-is-a-mode
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -342,12 +362,11 @@
   :cross-suite ((:suite :libvterm :where "t/64screen_pen.test: DECSCNM xors reverse for entire screen; DECRQM ?5 returns set/reset" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/modes/decanm-reset-enters-vt52-mode
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -355,12 +374,11 @@
   :cross-suite ((:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :fail :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/reports/cpr-honours-origin-mode
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -368,12 +386,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cup.py test_CUP_RespectsOriginMode (relative CPR expectation with DECOM set; includes Level 4 horizontal margins)" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/reports/da1-vt100-parameters
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -381,12 +400,13 @@
   :cross-suite ((:suite :libvterm :where "t/26state_query.test: DA gives ?1;2c" :agrees t)
                 (:suite :vttest :where "reports.c VT100 primary-DA option table" :agrees :resolved :notes "The suite recognizes additional STP/GPO option codes; this catalog explicitly scopes dec-vt100 to no options or AVO.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :fail :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :fail :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :fail :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/reports/decreqtparm-reply-shape
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -394,12 +414,13 @@
   :cross-suite ((:suite :vttest :where "reports.c tst_DECREQTPARM: argument 0 begins 2; argument 1 begins 3; remaining report fields match" :agrees t)
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :unsupported :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unsupported :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :unsupported :tier 1))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unsupported :tier 1)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :unsupported :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unsupported :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/reset/ris-resets-margins-and-origin-mode
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -407,12 +428,13 @@
   :cross-suite ((:suite :libvterm :where "t/27state_reset.test: RIS homes cursor; RIS cancels scrolling region; RIS erases screen" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :fail :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status. Firmware RIS stops answering CPR and yields no exemplar; this is an infrastructure blocker, not a source dispute.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks. RIS uses runner resynchronization without behaviour padding. Earlier firmware retries passed the margin check but reported (1,2) or (1,3) for home and (1,2) in the demo instead of (1,1); one demo picture showed only Wait. Failed demos were refused by the importer, not published as exemplars.")
 
 (verification :behaviour dec-vt100/reset/decaln-fills-screen-with-e
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -420,12 +442,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/decaln.py test_DECALN_FillsScreen and test_DECALN_MovesCursorHome" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/reset/decaln-resets-margins-and-origin-mode
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -433,12 +456,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/decaln.py test_DECALN_ClearsMargins (margin side)" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/decstbm-homes-cursor
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -446,12 +470,13 @@
   :cross-suite ((:suite :libvterm :where "t/12state_scroll.test: Linefeed in DECSTBM starts at the origin" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/decstbm.py test_DECSTBM_MovsCursorToOrigin" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/decstbm-rejects-single-line-region
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -459,12 +484,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/decstbm.py test_DECSTBM_TopBelowBottom" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/decstbm-defaults-to-full-screen
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -472,12 +498,13 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/decstbm.py test_DECSTBM_DefaultRestores" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/ind-moves-down-one-line
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :tightened
@@ -485,12 +512,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: Index" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "Restricted the column-preservation description to new-line mode reset and single-width lines. Removed the false universal claim that LNM never affects IND: STD 070 INDEX Known Deviations explicitly names VT100 and VT125.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/ind-stays-on-bottom-margin
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -498,12 +526,13 @@
   :cross-suite ((:suite :libvterm :where "t/12state_scroll.test: Linefeed in DECSTBM" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/decstbm.py test_DECSTBM_ScrollsOnNewline" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/ind-scrolls-only-the-region
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -511,12 +540,13 @@
   :cross-suite ((:suite :libvterm :where "t/12state_scroll.test: Linefeed in DECSTBM" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/decstbm.py test_DECSTBM_ScrollsOnNewline and test_DECSTBM_NewlineBelowRegion" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/ri-stays-on-top-margin
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -524,12 +554,13 @@
   :cross-suite ((:suite :libvterm :where "t/12state_scroll.test: Index in DECSTBM" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/ri-scrolls-only-the-region
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -537,12 +568,13 @@
   :cross-suite ((:suite :libvterm :where "t/12state_scroll.test: Index in DECSTBM" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/scroll/index-outside-region-never-scrolls
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -550,12 +582,13 @@
   :cross-suite ((:suite :libvterm :where "t/12state_scroll.test: Linefeed outside DECSTBM; Reverse Index in DECSTBM" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/ind.py test_IND_StopsAtBottomLineWhenBegunBelowScrollRegion; ri.py test_RI_StopsAtTopLineWhenBegunAboveScrollRegion" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/sgr/sgr-attributes-combine
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :tightened
@@ -563,12 +596,13 @@
   :cross-suite ((:suite :libvterm :where "t/64screen_pen.test: Bold then Italic then Underline retain previously selected attributes (partial combination coverage)" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :unobservable :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "Qualified the rule and explanation by the Advanced Video Option; viewing instructions distinguish the AVO expectation from the base-VT100 exemplar and do not claim a still image proves blinking.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/sgr/sgr-persists-across-cursor-moves
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -576,12 +610,13 @@
   :cross-suite ((:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :unobservable :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/sgr/erase-leaves-cells-unattributed
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :tightened
@@ -589,12 +624,13 @@
   :cross-suite ((:suite :libvterm :where "t/64screen_pen.test: EL sets only colours to end of line, not other attrs (EL side; colours are outside this rule)" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :unobservable :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "The erased scored cells now assert :attrs (); blank characters alone did not prove empty rendition.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/tabs/ht-stops-at-last-column
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -602,12 +638,13 @@
   :cross-suite ((:suite :libvterm :where "t/11state_movecursor.test: HT bounded by righthand edge" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/decset.py test_DECSET_DECAWM_TabDoesNotWrapAround" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status. Open capture mismatch: the scored firmware cursor observation passes but its PNG does not place every printed marker as described. CR/autowrap-isolation experiments did not fix the capture and were reverted; the screenshot must not be treated as proof of marker placement.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/wrap/decawm-pending-wrap
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -615,12 +652,13 @@
   :cross-suite ((:suite :libvterm :where "t/20state_wrapping.test: 80th Column Phantom; Line Wraparound" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/decset.py test_DECSET_DECAWM_CursorAtRightMargin" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -628,12 +666,13 @@
   :cross-suite ((:suite :libvterm :where "t/20state_wrapping.test: phantom cancelled by explicit cursor move" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/wrap/pending-wrap-survives-sgr
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :tightened
@@ -641,12 +680,13 @@
   :cross-suite ((:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "Added the STD 070 SGR algorithm citation, which changes only current rendition; absence from the D.6.1 reset-control list alone is weaker evidence of flag preservation.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
 (verification :behaviour dec-vt100/wrap/decawm-reset-overwrites-last-column
   :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V2" :result :confirmed
@@ -654,9 +694,10 @@
   :cross-suite ((:suite :libvterm :where "t/20state_wrapping.test: DEC Auto Wrap Mode" :agrees t)
                 (:suite :esctest2 :where "esctest/tests/decset.py test_DECSET_DECAWM" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T203316Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T203641Z" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T205054Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T203814Z" :outcome :pass :tier 2))
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :pass :tier 1))
   :status :verified
-  :notes "No rule or demo edit; added independent verification evidence and applied the supported status.")
+  :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")

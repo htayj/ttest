@@ -25,7 +25,7 @@
             :restore ((:send (:csi "80$" #\|))))
           (test :slug :demo :kind :cursor :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H) (:csi "132$" #\|) (:csi "2" #\J))
-                    (:send (:csi "1;1" #\H) (:text "Switching between 80 and 132 columns")
+                    (:send (:csi "1;1" #\H) (:text "Setting the page width to 80 or 132 columns without clearing the screen")
                            (:csi "3;1" #\H)
                            (:text "The screen was switched to 132 columns, and the sentence on row 8 was")
                            (:csi "4;1" #\H)

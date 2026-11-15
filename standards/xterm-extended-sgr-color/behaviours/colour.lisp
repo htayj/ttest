@@ -12,13 +12,13 @@
   :sources ((:doc :ctlseqs :where "Functions using CSI, CSI Pm m, Character Attributes (SGR), \"If 88- or 256-color support is compiled\": colons (standard) or semicolons (legacy) separate the subparameters; Ps = 3 8 : 5 : Ps and Ps = 4 8 : 5 : Ps")
             (:doc :ctlseqs :where "Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), m -> SGR"))
   :status :verified
-  :notes "The expected DECRQSS payload is xterm's: a leading 0 and the colour in colon form (0;38:5:196). ctlseqs only says the reply carries \"the corresponding CSI string\", so a terminal answering 0;38;5;196 is not wrong; the :sgr-set comparison cannot express colour groups yet (filed in the E8 report). Indexes below 16 are avoided because xterm reports them as the 30-37 / 90-97 codes."
+  :notes "SGR colour groups compare semantically across colon and semicolon reply spellings, with an optional initial 0. Indexes below 16 are avoided because xterm reports them as basic colour codes."
   :tests ((test :slug :indexed-foreground :kind :status
             :steps ((:send (:csi "38;5;196" #\m))
-                    (:expect-status "m" :params (0 (38 5 196)))))
+                    (:expect-status "m" :params (:sgr-set (38 5 196)))))
           (test :slug :indexed-background :kind :status
             :steps ((:send (:csi "48;5;21" #\m))
-                    (:expect-status "m" :params (0 (48 5 21)))))
+                    (:expect-status "m" :params (:sgr-set (48 5 21)))))
           (test :slug :demo :kind :status
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Picking text and background colours from a 256-colour palette")
@@ -37,7 +37,7 @@
                            (:csi "12;1" #\H)
                            (:text "Correct answer:      DECRQSS \"m\" answered \"0;38:5:196m\" (flag 1)")
                            (:csi "38;5;196" #\m))
-                    (:expect-status "m" :params (0 (38 5 196)))
+                    (:expect-status "m" :params (:sgr-set (38 5 196)))
                     (:send (:csi "0" #\m))
                     (:show-observation :at (13 1) :label "Terminal answered:   ")
                     (:snapshot)))))
@@ -56,13 +56,13 @@
   :sources ((:doc :ctlseqs :where "Functions using CSI, CSI Pm m, Character Attributes (SGR), \"This variation on ISO-8613-6 is supported for compatibility with KDE konsole\", Ps = 3 8 ; 2 ; Pr ; Pg ; Pb and Ps = 4 8 ; 2 ; Pr ; Pg ; Pb")
             (:doc :ctlseqs :where "Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), m -> SGR"))
   :status :verified
-  :notes "Origin Konsole per ctlseqs; the Konsole documentation is not among the fetched references. The expected payload is xterm's colon spelling with an empty colour-space field (see the indexed-colour behaviour's note); libvterm answers the same colour as 38:2:r:g:b without that field and no leading 0, which keeps the colour but fails the exact match, so the strictness is a known limit of the test, not a rule. A terminal without direct colour that maps to the nearest palette entry reports a 38:5 colour instead and fails here, which is right: it did not keep the colour asked for."
+  :notes "Origin Konsole per ctlseqs; the Konsole documentation is not among the fetched references. SGR colour groups compare the requested RGB components independently of reply spelling. Mapping to a palette entry instead does not preserve the requested direct colour."
   :tests ((test :slug :direct-foreground :kind :status
             :steps ((:send (:csi "38;2;10;20;30" #\m))
-                    (:expect-status "m" :params (0 (38 2 nil 10 20 30)))))
+                    (:expect-status "m" :params (:sgr-set (38 2 10 20 30)))))
           (test :slug :direct-background :kind :status
             :steps ((:send (:csi "48;2;200;100;50" #\m))
-                    (:expect-status "m" :params (0 (48 2 nil 200 100 50)))))
+                    (:expect-status "m" :params (:sgr-set (48 2 200 100 50)))))
           (test :slug :demo :kind :status
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Picking any colour by its red, green and blue amounts")
@@ -81,7 +81,7 @@
                            (:csi "12;1" #\H)
                            (:text "Correct answer:      DECRQSS \"m\" answered \"0;38:2::255:128:0m\" (flag 1)")
                            (:csi "38;2;255;128;0" #\m))
-                    (:expect-status "m" :params (0 (38 2 nil 255 128 0)))
+                    (:expect-status "m" :params (:sgr-set (38 2 255 128 0)))
                     (:send (:csi "0" #\m))
                     (:show-observation :at (13 1) :label "Terminal answered:   ")
                     (:snapshot)))))
@@ -104,13 +104,13 @@
   :notes "The origin document ITU-T T.416 (source :itu-t416) is not among the fetched references; the source audit should add its clause. xterm drops a 0 colour-space identifier when it reports the colour, so the direct-colour test accepts an empty or 0 field."
   :tests ((test :slug :indexed-colon :kind :status
             :steps ((:send (:csi "38:5:100" #\m))
-                    (:expect-status "m" :params (0 (38 5 100)))))
+                    (:expect-status "m" :params (:sgr-set (38 5 100)))))
           (test :slug :direct-empty-colour-space :kind :status
             :steps ((:send (:csi "38:2::10:20:30" #\m))
-                    (:expect-status "m" :params (0 (38 2 nil 10 20 30)))))
+                    (:expect-status "m" :params (:sgr-set (38 2 10 20 30)))))
           (test :slug :direct-colour-space-zero :kind :status
             :steps ((:send (:csi "48:2:0:200:100:50" #\m))
-                    (:expect-status "m" :params (0 (48 2 (:one-of nil 0) 200 100 50)))))
+                    (:expect-status "m" :params (:sgr-set (48 2 200 100 50)))))
           (test :slug :demo :kind :status
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Picking colours with the standard colon spelling")
@@ -129,7 +129,7 @@
                            (:csi "12;1" #\H)
                            (:text "Correct answer:      DECRQSS \"m\" answered \"0;38:5:100m\" (flag 1)")
                            (:csi "38:5:100" #\m))
-                    (:expect-status "m" :params (0 (38 5 100)))
+                    (:expect-status "m" :params (:sgr-set (38 5 100)))
                     (:send (:csi "0" #\m))
                     (:show-observation :at (13 1) :label "Terminal answered:   ")
                     (:snapshot)))))

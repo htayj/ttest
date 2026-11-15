@@ -728,7 +728,8 @@
 
 (defun exemplar-system-mentioned-p (exemplar)
   (let* ((system (t::exemplar-system exemplar))
-         (suffix (and system (position #\- system :from-end t)))
+         (suffix (and system (position #\- system :from-end
+                                       (not (uiop:string-prefix-p "xterm-" system)))))
          (name (if (and suffix
                         (or (digit-char-p (char system (1+ suffix)))
                             (search "vt" system :start2 (1+ suffix))))
@@ -772,3 +773,27 @@
                         (length (getf (rest step-form) :label)))
                      60)
                   "~A's observation has too little room on its line" id)))))))
+
+(define-test (catalog extended-status-and-cursor-report-options)
+  (dolist (step '((:expect-status "m" :params (:sgr-set 1 (38 5 196) (48 2 10 20 30)))
+                  (:expect-status "m" :params (:sgr-set (58 2 nil 10 20 30)))
+                  (:expect-status "m" :params (:sgr-set (38 2 0 10 20 30)))
+                  (:expect-cursor-report :protected t :ss2 nil :ss3 t)))
+    (false (t::step-problem step)))
+  (dolist (params '((:sgr-set (38 5)) (:sgr-set (38 3 1))
+                    (:sgr-set (38 2 1 10 20 30)) (:sgr-set (48 2 10 -1 30))
+                    (:sgr-set (1 2 3)) (:sgr-set :bold)))
+    (true (t::status-params-problem params))))
+
+(define-test (catalog exemplar-personality-names)
+  (true (exemplar-system-mentioned-p '(:system "xterm-220-8bit" :caveat "xterm as an eight-bit VT220")))
+  (false (exemplar-system-mentioned-p '(:system "xterm-220-8bit" :caveat "a different terminal"))))
+
+(define-test variadic-form-valid-p
+  (true (t::variadic-form-valid-p '(:c0 :bs :name "BS") #'t::c0-name-p 1))
+  (true (t::variadic-form-valid-p '(:bytes 27 91 :name "X")
+                                (lambda (x) (typep x '(unsigned-byte 8))) nil))
+  (false (t::variadic-form-valid-p '(:c0 :bs :cr :name "X") #'t::c0-name-p 1))
+  (false (t::variadic-form-valid-p '(:c0 :name "X") #'t::c0-name-p 1))
+  (dolist (form '((:bytes) (:bytes :name "X")))
+    (false (t::variadic-form-valid-p form (lambda (x) (typep x '(unsigned-byte 8))) nil))))

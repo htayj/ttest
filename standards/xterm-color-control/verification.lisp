@@ -8,8 +8,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/change_color.py doChangeColorTest / test_ChangeColor_Multiple: OSC 4 ; c ; ? is answered OSC 4 ; c ; rgb:RRRR/GGGG/BBBB" :agrees t)
                 (:suite :vttest :where "color.c does not query the palette" :agrees :not-covered)
                 (:suite :libvterm :where "no OSC 4 query" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T193313Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193314Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222110Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222112Z" :outcome :pass :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-color-control/colour/osc-four-sets-palette-colour
@@ -18,8 +18,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/change_color.py: rgb:8080/8080/8080 reads back as 8080/8080/8080 and #f0f0f0 as f0f0/f0f0/f0f0 (two-digit channels repeated), matching the #123456 -> 1212/3434/5656 expectation" :agrees t)
                 (:suite :vttest :where "no palette readback" :agrees :not-covered)
                 (:suite :libvterm :where "no OSC 4" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T193313Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193314Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222110Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222112Z" :outcome :pass :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-color-control/colour/osc-ten-eleven-set-default-colours
@@ -28,6 +28,6 @@
   :cross-suite ((:suite :esctest2 :where "tests/change_dynamic_color.py: OSC 10 ; spec then OSC 10 ; ? answers OSC 10 ; rgb:...; test_ChangeDynamicColor_Multiple sets 10 and 11 in one control and reads both" :agrees t)
                 (:suite :vttest :where "no dynamic-colour readback" :agrees :not-covered)
                 (:suite :libvterm :where "no OSC 10/11" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T193313Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193314Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222110Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222112Z" :outcome :pass :tier 1))
   :status :verified)

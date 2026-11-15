@@ -10,7 +10,7 @@ The alphabet is written between two columns of bars at columns 9 and 21: abcdefg
 
 ![Impossible side margins are ignored as the original showed it](exemplar.png)
 
-Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T195622Z-4c31`, 2026-11-15T19:56:22Z, test `dec-vt420/margins/decslrm-ignores-invalid-margins#demo`</sub>
+Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220018Z-2a5d`, 2026-11-15T22:00:18Z, test `dec-vt420/margins/decslrm-ignores-invalid-margins#demo`</sub>
 
 *Caveat:* Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.
 
@@ -18,10 +18,11 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT420 (DEC Level 4) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.txt) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T195621Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT420 (DEC Level 4) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T195621Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.png) |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.png) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT420 (DEC Level 4) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT420 (DEC Level 4) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.png) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.png) |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt420-margins-decslrm-ignores-invalid-margins) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.evidence/dec-vt420/margins/decslrm-ignores-invalid-margins--demo.png) |
 
 ## Sources
 

@@ -8,8 +8,8 @@
   :cross-suite ((:suite :vttest :where "xterm.c tst_xterm_VERSION: sends CSI > q and CSI > 0 q, accepts a DCS reply starting > |" :agrees t)
                 (:suite :libvterm :where "t/26state_query.test XTVERSION: CSI > q answered DCS > | libvterm(0.3) ST" :agrees t)
                 (:suite :esctest2 :where "no XTVERSION test" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222059Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222101Z" :outcome :pass :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-queries/queries/xtgettcap-answers-known-capability
@@ -18,8 +18,8 @@
   :cross-suite ((:suite :esctest2 :where "escutil.py GetIndexedColors: sends DCS + q 436F ST and reads the number of colours after the prefix 1+r436F= (upper-case request echoed in upper case)" :agrees t)
                 (:suite :vttest :where "no XTGETTCAP test" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTGETTCAP; no known-capability reply test in t/" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222059Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222101Z" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-queries/queries/xtgettcap-rejects-unknown-capability
@@ -28,8 +28,8 @@
   :cross-suite ((:suite :esctest2 :where "escutil.py GetIndexedColors falls back to 16 colours on an unexpected reply; the invalid form itself is not asserted" :agrees :not-covered)
                 (:suite :vttest :where "no XTGETTCAP test" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTGETTCAP; no unknown-capability reply test in t/" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222059Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222101Z" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-queries/queries/xtreportsgr-reports-common-attributes
@@ -38,8 +38,8 @@
   :cross-suite ((:suite :esctest2 :where "no XTREPORTSGR test" :agrees :not-covered)
                 (:suite :vttest :where "no XTREPORTSGR test" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTREPORTSGR; no matching test in t/" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222059Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222101Z" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-queries/checksum/xtchecksum-bit-one-stops-negation
@@ -48,6 +48,6 @@
   :cross-suite ((:suite :esctest2 :where "escutil.py AssertScreenCharsInRectEqual: with --xterm-checksum below 279 the single-cell checksum is read as 0x10000 minus the reply, i.e. the default recipe negates; later xterms are driven with the extension bits set" :agrees t)
                 (:suite :vttest :where "no XTCHECKSUM test" :agrees :not-covered)
                 (:suite :libvterm :where "no DECRQCRA" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222059Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222101Z" :outcome :unsupported :tier 1))
   :status :verified)

@@ -10,7 +10,7 @@ The terminal was asked two questions. For the size of the text area the line "Te
 
 ![Asking how big the text area and one character are in pixels as the original showed it](exemplar.png)
 
-Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#demo`</sub>
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-winops/winops/xtwinops-14-16-report-pixel-sizes#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. The pixel-size report began in Sun's SunView shelltool (14) and xterm added the character-cell report (16); xterm is the reference implementation here and the picture is xterm's own window.
 
@@ -18,9 +18,9 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.txt) |
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194420Z.lisp.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) | XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194420Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194420Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.txt) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222042Z.lisp.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T222042Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.png) |
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194419Z.lisp.card.md#xterm-winops-winops-xtwinops-14-16-report-pixel-sizes) | XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194419Z.lisp.evidence/xterm-winops/winops/xtwinops-14-16-report-pixel-sizes--demo.png) |
 
 ## Sources

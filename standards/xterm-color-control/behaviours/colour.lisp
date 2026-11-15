@@ -13,10 +13,13 @@
   :notes "The colour value depends on the terminal's palette, so the tests check the reply's form (OSC 4 ; c ; rgb: …). xterm answers with four hexadecimal digits per channel."
   :tests ((test :slug :colour-one :kind :reply
             :steps ((:send (:osc "4;1;?"))
-                    (:expect-reply (:osc :payload (:prefix "4;1;rgb:")))))
+                    (:expect-reply (:osc :terminator :st :payload (:prefix "4;1;rgb:")))))
+          (test :slug :bel-terminator :kind :reply
+            :steps ((:send (:bytes 27 93 52 59 49 59 63 7))
+                    (:expect-reply (:osc :terminator :bel :payload (:prefix "4;1;rgb:")))))
           (test :slug :colour-two-hundred :kind :reply
             :steps ((:send (:osc "4;200;?"))
-                    (:expect-reply (:osc :payload (:prefix "4;200;rgb:")))))
+                    (:expect-reply (:osc :terminator :st :payload (:prefix "4;200;rgb:")))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Asking what colour a palette entry really is")
@@ -28,7 +31,7 @@
                            (:text "Each colour is a group of hexadecimal digits; xterm's red is cdcd/0000/0000.")
                            (:csi "9;1" #\H) (:text "Other terminals have other reds. No answer is a failure."))
                     (:send (:osc "4;1;?"))
-                    (:expect-reply (:osc :payload (:prefix "4;1;rgb:")))
+                    (:expect-reply (:osc :terminator :st :payload (:prefix "4;1;rgb:")))
                     (:show-observation :at (6 1) :label "Terminal answered:   ")
                     (:snapshot)))))
 
@@ -48,11 +51,11 @@
   :notes "xterm reports each channel with four hexadecimal digits, the two-digit value repeated (#12 → 1212), as XParseColor scales it. Every test resets the entry with OSC 104 ; 1 in :restore."
   :tests ((test :slug :hash-form :kind :reply
             :steps ((:send (:osc "4;1;#123456") (:osc "4;1;?"))
-                    (:expect-reply (:osc :payload "4;1;rgb:1212/3434/5656")))
+                    (:expect-reply (:osc :terminator :st :payload "4;1;rgb:1212/3434/5656")))
             :restore ((:send (:osc "104;1"))))
           (test :slug :rgb-form :kind :reply
             :steps ((:send (:osc "4;1;rgb:ab/cd/ef") (:osc "4;1;?"))
-                    (:expect-reply (:osc :payload "4;1;rgb:abab/cdcd/efef")))
+                    (:expect-reply (:osc :terminator :st :payload "4;1;rgb:abab/cdcd/efef")))
             :restore ((:send (:osc "104;1"))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
@@ -67,7 +70,7 @@
                            (:text "Correct answer:      ESC ] 4 ; 1 ; r g b : 0 0 0 0 / 8 0 8 0 / f f f f ESC \\")
                            (:csi "12;1" #\H) (:text "Red text, or other digits, means the colour was not changed."))
                     (:send (:osc "4;1;rgb:00/80/ff") (:osc "4;1;?"))
-                    (:expect-reply (:osc :payload "4;1;rgb:0000/8080/ffff"))
+                    (:expect-reply (:osc :terminator :st :payload "4;1;rgb:0000/8080/ffff"))
                     (:show-observation :at (10 1) :label "Terminal answered:   ")
                     (:snapshot))
             :restore ((:send (:osc "104;1"))))))
@@ -89,11 +92,11 @@
   :notes "Setting before asking makes the expected value fixed; asking for the configured default only shows the form, and libghostty-vt answers it only once a default colour has been set. :restore resets both with OSC 110 and OSC 111."
   :tests ((test :slug :foreground :kind :reply
             :steps ((:send (:osc "10;#ff8800") (:osc "10;?"))
-                    (:expect-reply (:osc :payload "10;rgb:ffff/8888/0000")))
+                    (:expect-reply (:osc :terminator :st :payload "10;rgb:ffff/8888/0000")))
             :restore ((:send (:osc "110"))))
           (test :slug :background :kind :reply
             :steps ((:send (:osc "11;#102030") (:osc "11;?"))
-                    (:expect-reply (:osc :payload "11;rgb:1010/2020/3030")))
+                    (:expect-reply (:osc :terminator :st :payload "11;rgb:1010/2020/3030")))
             :restore ((:send (:osc "111"))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
@@ -110,10 +113,10 @@
                            (:csi "14;1" #\H)
                            (:text "The usual colours, or other digits, mean the change was ignored."))
                     (:send (:osc "10;#ffff00") (:osc "11;#000080") (:osc "10;?"))
-                    (:expect-reply (:osc :payload "10;rgb:ffff/ffff/0000"))
+                    (:expect-reply (:osc :terminator :st :payload "10;rgb:ffff/ffff/0000"))
                     (:show-observation :at (8 1) :label "Terminal answered:   ")
                     (:send (:osc "11;?"))
-                    (:expect-reply (:osc :payload "11;rgb:0000/0000/8080"))
+                    (:expect-reply (:osc :terminator :st :payload "11;rgb:0000/0000/8080"))
                     (:show-observation :at (12 1) :label "Terminal answered:   ")
                     (:snapshot))
             :restore ((:send (:osc "110") (:osc "111"))))))

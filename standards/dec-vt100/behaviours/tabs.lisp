@@ -4,13 +4,13 @@
   :plain-title "A tab past the last tab stop stops at the right edge"
   :explain "A tab moves the cursor to the next tab stop. When there are no more stops on the line, a DEC terminal moves the cursor to the last column and keeps it there, even with automatic wrapping on; it never continues onto the next line. Programs that line up columns with tabs depend on a tab never breaking a line."
   :you-should-see "On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row."
-  :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
+  :exemplar (:system :xterm-102 :stand-in t :caveat "Stand-in: xterm in VT102 mode, not genuine VT100 firmware. The terminal-simulator VT100 firmware capture passes its cursor checks but the digit 4 appears on row 9 instead of column 80 of row 8; xterm draws this demo correctly. The discrepancy persists after a two-second capture delay.")
   :sequences ((:c0 :ht) (:esc "H" :name "HTS") (:csi "3" #\g :name "TBC"))
   :area :tabs :observability (:cursor :grid) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.1, Table 3-10 Control Characters, HT (to the right margin if no further tab stops)")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.8 Auto Wrap, note (the tab character never moves the cursor to the next line)"))
-  :notes "Tests clear all stops (TBC 3) and set their own with HTS, then restore stops every 8 columns, the VT100 factory setting the per-test reset does not touch. Where HT goes between stops is ecma-48's."
+  :notes "Tests clear all stops (TBC 3) and set their own with HTS, then restore stops every 8 columns, the VT100 factory setting the per-test reset does not touch. Where HT goes between stops is ecma-48's. Firmware/simulator discrepancy (M2c G14): the digit 4 appears on row 9 instead of column 80 of row 8, although CPR passes. Captures at 200 ms and two seconds are identical; the xterm-102 stand-in supplies the exemplar instead."
   :status :verified
   :tests ((test :slug :no-stops :kind :cursor
             :steps ((:send (:csi "3" #\g) (:csi "3;1" #\H) (:c0 :ht))

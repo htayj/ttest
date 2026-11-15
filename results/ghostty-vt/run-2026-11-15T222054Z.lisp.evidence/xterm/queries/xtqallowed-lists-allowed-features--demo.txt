@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 33
++--------------------------------------------------------------------------------+
+|Asking which risky features the user has allowed                                |
+|                                                                                |
+|The terminal was asked which groups of optional features are allowed.           |
+|                                                                                |
+|Correct answer:      ESC ] 6 0 ; then names separated by commas, ESC \          |
+|                                                                                |
+|The answer below may run over several lines. No answer is a failure.            |
+|                                                                                |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -4,13 +4,13 @@
   :plain-title "Switching between 80 and 132 columns"
   :explain "A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. After the switch the cursor can reach the 132nd column; switching back gives the usual 80."
   :you-should-see "The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots."
-  :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
+  :exemplar (:system :xterm-102 :stand-in t :caveat "Stand-in: xterm in VT102 mode, not genuine VT100 firmware. The terminal-simulator VT100 firmware capture passes its cursor checks but the 132-column ruler is visibly short; xterm draws this demo correctly. The discrepancy persists after a two-second capture delay.")
   :sequences ((:csi "?3" #\h :name "DECCOLM"))
   :area :modes :observability (:cursor :grid) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply dec-vt100/cursor/cup-clamps-to-screen)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECCOLM (set: 132 columns; reset: 80 columns)")
             (:doc :dec-std-070 :where "Chapter 5, SET/RESET COLUMN MODE (DECCOLM)"))
-  :notes "Observed with the usable-width pattern (CUP to column 999, then CPR). xterm honours DECCOLM only with its allowColumns/c132 resource, which the xterm subjects do not set; DEC STD 070 treats 132-column mode as a Level 1 extension (1.6.3.3). A base VT100 without the Advanced Video Option has only 14 lines in 132-column mode (VT100 User Guide, Chapter 1, SET-UP features, Characters Per Line; seen on terminal-simulator), so nothing here goes below row 14."
+  :notes "Observed with the usable-width pattern (CUP to column 999, then CPR). xterm honours DECCOLM only with its allowColumns/c132 resource, which the xterm stand-ins now set; DEC STD 070 treats 132-column mode as a Level 1 extension (1.6.3.3). A base VT100 without the Advanced Video Option has only 14 lines in 132-column mode (VT100 User Guide, Chapter 1, SET-UP features, Characters Per Line; seen on terminal-simulator), so nothing here goes below row 14. Firmware/simulator discrepancy (M2c G14): the 132-column ruler is visibly short, although CPR passes. Captures at 200 ms and two seconds are identical; the xterm-102 stand-in supplies the exemplar instead."
   :status :verified
   :tests ((test :slug :set-gives-132 :kind :cursor
             :steps ((:send (:csi "?3" #\h) (:csi "1;999" #\H))
@@ -45,8 +45,8 @@
   :assumes (ecma-48/reports/cpr-reply dec-vt100/modes/deccolm-selects-column-count)
   :sources ((:doc :vt102-ug :where "Chapter 5, 5.5.2.7 Columns Per Line, note (the screen is erased and the scrolling region set to the full screen)")
             (:doc :dec-std-070 :where "Chapter 5, SET/RESET COLUMN MODE (DECCOLM), Description (display cleared, scrolling region eliminated, cursor to (1,1))"))
-  :notes "The VT100 User Guide does not mention the side effects; the VT102 User Guide and DEC STD 070 do. DEC STD 070 adds that this happens even when the terminal was already in the selected mode; that case is not tested here. A base VT100 without the Advanced Video Option shows only 14 lines in 132-column mode (terminal-simulator), so the tests and demo stay within the first 14 rows. Which backend observes it: terminal-simulator passes the cursor tests and its picture shows the cleared screen, but the clear itself needs the grid or checksum route together with a working DECCOLM; ghostty-vt does not switch to 132 columns and the xterm subjects lack *c132: true, so no M2 subject scores the content test. An xterm run with *c132: true (checksum route at Level 4) would."
-  :status :draft
+  :notes "The VT100 User Guide does not mention the side effects; the VT102 User Guide and DEC STD 070 do. DEC STD 070 adds that this happens even when the terminal was already in the selected mode; that case is not tested here. A base VT100 without the Advanced Video Option shows only 14 lines in 132-column mode (terminal-simulator), so the tests and demo stay within the first 14 rows. The clear itself needs grid or checksum readback together with working DECCOLM. The xterm stand-ins now enable *c132: true; xterm-420 at Level 4 can observe the content as well as the cursor. Ghostty-vt does not switch to 132 columns; terminal-simulator observes only the cursor."
+  :status :verified-provisional
   :tests ((test :slug :homes-cursor :kind :cursor
             :steps ((:send (:csi "10;10" #\H) (:csi "?3" #\h))
                     (:expect-cursor 1 1))
@@ -78,9 +78,9 @@
 
 (behaviour :id dec-vt100/modes/lnm-applies-to-vt-and-ff :origin :dec-vt100
   :title "With LNM set, VT and FF also move to column 1 of the next line"
-  :description "In new-line mode (LNM set), a received VT or FF, like LF, moves the cursor to the first column of the next line."
+  :description "On a VT100 in new-line mode (LNM set), a received VT or FF, like LF, moves the cursor to the first column of the next line."
   :plain-title "New-line mode also applies to vertical tab and form feed"
-  :explain "In new-line mode a line feed also returns the cursor to the start of the line. A DEC terminal treats vertical tab and form feed as line feeds, so in this mode they too go to the start of the next line."
+  :explain "On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. The terminal treats vertical tab and form feed as line feeds, so in this mode they too go to the start of the next line."
   :you-should-see "The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible."
   :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
   :sequences ((:csi "20" #\h :name "LNM") (:c0 :vt) (:c0 :ff))
@@ -88,8 +88,9 @@
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt102-ug :where "Chapter 5, 5.5.2.10 Linefeed/New Line, Table 5-8 (LF, FF, VT: cursor moves to the left margin of the next line)")
             (:doc :vt100-ug :where "Chapter 3, 3.3.1, Table 3-10 Control Characters (VT and FF interpreted as LF)")
-            (:doc :dec-std-070 :where "Chapter 5, LINE FEED (LF), note 4, and VERTICAL TAB (VT), FORM FEED (FF) (both call the line feed algorithm)"))
-  :notes "LNM's effect on LF is ecma-48's; this is the DEC consequence of VT and FF being line feeds."
+            (:doc :dec-std-070 :where "Chapter 5, LINE FEED (LF), note 4, and VERTICAL TAB (VT), FORM FEED (FF) (both call the line feed algorithm)")
+            (:doc :ecma-48-5 :where "Annex F.5.2 (LF/NL interpretation removed in the fifth edition; historical context only)"))
+  :notes "The LF/NL interpretation belonged to older editions of ECMA-48; fifth-edition Annex F.5.2 removes it. This behaviour states the DEC-specific LNM rule and its consequence for VT and FF, based on the DEC manuals, not a fifth-edition ECMA-48 requirement."
   :status :verified
   :tests ((test :slug :vt :kind :cursor
             :steps ((:send (:csi "20" #\h) (:csi "5;10" #\H) (:c0 :vt))
@@ -160,7 +161,7 @@
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECANM (reset: only VT52-compatible sequences are interpreted)")
             (:doc :vt100-ug :where "Chapter 3, 3.3.5 Valid VT52 Mode Control Sequences, Cursor Up and Enter ANSI Mode")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.2 ANSI/VT52 Compatibility, VT52 Mode (DECANM)"))
-  :notes "The VT52 commands themselves are dec-vt52's behaviours, reached from dec-vt100 through the DECANM context; this one only checks that the switch happens. Leaving VT52 mode with ESC < returns a DEC terminal to Level 1 operation (DEC STD 070, Appendix A, EXIT VT52 EMULATION MODE; xterm does the same), which would hide the Level 3-4 reports for the rest of a run, so each test restores the terminal's own level with a DECSCL."
+  :notes "The VT52 commands themselves are dec-vt52's behaviours, reached from dec-vt100 through the DECANM context; this one only checks that the switch happens. Leaving VT52 mode with ESC < returns a DEC terminal to Level 1 operation (DEC STD 070, Appendix A, EXIT VT52 EMULATION MODE; xterm does the same), which would hide the Level 3-4 reports for the rest of a run, so each test restores the terminal's own level with DECSCL above Level 1. At Level 1 the restore emits no DECSCL, avoiding a stray p on genuine VT100 firmware."
   :status :verified
   :tests ((test :slug :esc-a-moves-up :kind :cursor
             :steps ((:send (:csi "10;10" #\H) (:csi "?2" #\l) (:esc "A") (:esc "A") (:esc "<"))

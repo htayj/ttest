@@ -15,15 +15,17 @@
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing, Insert Characters (ICH)")
             (:doc :dec-vt510-doc :where "ICH—Insert Character"))
   :status :verified-provisional
-  :notes "Only the content is tested. ECMA-48 8.3.64 also moves the active position to the line home position after ICH, while the VT220 and VT510 manuals keep the cursor at the start of the blanks; that disagreement is recorded in the E1 report and the cursor is not checked here. What happens to characters pushed past the end of the line depends on SEE in ECMA-48; DEC's 'they are lost' is dec-vt220's rule. The content is read only through a library grid, never through DECRQCRA: xterm 412 does not move its per-cell record of the received character (charSeen, which its checksum reads) when it shifts characters within a line, so after ICH, DCH or insert mode its checksums describe the unshifted line while the screen shows the shifted one. On terminals without a grid the demo falls back to a cursor-addressing check so the picture can still be captured; the scored tests are unobservable there."
+  :notes "Only the content is tested. ECMA-48 8.3.64 also moves the active position to the line home position after ICH, while the VT220 and VT510 manuals keep the cursor at the start of the blanks; that disagreement is recorded in the E1 report and the cursor is not checked here. What happens to characters pushed past the end of the line depends on SEE in ECMA-48; DEC's 'they are lost' is dec-vt220's rule. Content is read through the library grid or calibrated DECRQCRA. Xterm checksum reads select the byte recipe, which observes shifted cells rather than stale received-character metadata. On terminals without either content route the demo falls back to a cursor-addressing check solely to capture the picture; the scored content tests remain unobservable there."
   :tests ((test :slug :by-count :kind :grid
             :setup ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJ")))
             :steps ((:send (:csi "5;3" #\H) (:csi "2" #\@))
-                    (:via (:grid (:expect-grid (:row 5 "AB  CDEFGHIJ"))))))
+                    (:via (:grid (:expect-grid (:row 5 "AB  CDEFGHIJ")))
+                          (:checksum (:expect-grid (:row 5 "AB  CDEFGHIJ"))))))
           (test :slug :no-parameter :kind :grid
             :setup ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJ")))
             :steps ((:send (:csi "5;3" #\H) (:csi "" #\@))
-                    (:via (:grid (:expect-grid (:row 5 "AB CDEFGHIJ"))))))
+                    (:via (:grid (:expect-grid (:row 5 "AB CDEFGHIJ")))
+                          (:checksum (:expect-grid (:row 5 "AB CDEFGHIJ"))))))
           (test :slug :demo :kind :grid
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Opening a gap in a row")
@@ -34,6 +36,7 @@
                            (:csi "10;1" #\H) (:text "The two lines above should match exactly."))
                     (:send (:csi "8;31" #\H) (:csi "5" #\@))
                     (:via (:grid (:expect-grid (:row 8 "Terminal's result:   ABCDEFGHI     JKLMNOPQRSTUVWXYZ")))
+                          (:checksum (:expect-grid (:row 8 "Terminal's result:   ABCDEFGHI     JKLMNOPQRSTUVWXYZ")))
                           (:cpr (:send (:csi "8;31" #\H)) (:expect-cursor 8 31)))
                     (:send (:csi "22;1" #\H))
                     (:snapshot)))))
@@ -55,15 +58,17 @@
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, Delete Character (DCH)")
             (:doc :dec-vt510-doc :where "DCH—Delete Character"))
   :status :verified-provisional
-  :notes "Only the content is tested, with nothing on the lines below, so ECMA-48's editing extent (SEE, default: the page) and DEC's line-only extent give the same result. Clamping a count larger than the rest of the line, and the cursor staying put, are DEC rules homed in dec-vt102. The content is read only through a library grid, never through DECRQCRA: xterm 412 does not move its per-cell record of the received character (charSeen, which its checksum reads) when it shifts characters within a line, so after ICH, DCH or insert mode its checksums describe the unshifted line while the screen shows the shifted one. On terminals without a grid the demo falls back to a cursor-addressing check so the picture can still be captured; the scored tests are unobservable there."
+  :notes "Only the content is tested, with nothing on the lines below, so ECMA-48's editing extent (SEE, default: the page) and DEC's line-only extent give the same result. Clamping a count larger than the rest of the line, and the cursor staying put, are DEC rules homed in dec-vt102. Content is read through the library grid or calibrated DECRQCRA. Xterm checksum reads select the byte recipe, which observes shifted cells rather than stale received-character metadata. On terminals without either content route the demo falls back to a cursor-addressing check solely to capture the picture; the scored content tests remain unobservable there."
   :tests ((test :slug :by-count :kind :grid
             :setup ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJ")))
             :steps ((:send (:csi "5;3" #\H) (:csi "2" #\P))
-                    (:via (:grid (:expect-grid (:row 5 "ABEFGHIJ") (:cell 5 10 " "))))))
+                    (:via (:grid (:expect-grid (:row 5 "ABEFGHIJ") (:cell 5 10 " ")))
+                          (:checksum (:expect-grid (:row 5 "ABEFGHIJ") (:cell 5 10 " "))))))
           (test :slug :no-parameter :kind :grid
             :setup ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJ")))
             :steps ((:send (:csi "5;3" #\H) (:csi "" #\P))
-                    (:via (:grid (:expect-grid (:row 5 "ABDEFGHIJ") (:cell 5 10 " "))))))
+                    (:via (:grid (:expect-grid (:row 5 "ABDEFGHIJ") (:cell 5 10 " ")))
+                          (:checksum (:expect-grid (:row 5 "ABDEFGHIJ") (:cell 5 10 " "))))))
           (test :slug :demo :kind :grid
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Deleting characters from a row")
@@ -74,6 +79,7 @@
                            (:csi "10;1" #\H) (:text "The two lines above should match exactly."))
                     (:send (:csi "8;31" #\H) (:csi "5" #\P))
                     (:via (:grid (:expect-grid (:row 8 "Terminal's result:   ABCDEFGHIOPQRSTUVWXYZ")))
+                          (:checksum (:expect-grid (:row 8 "Terminal's result:   ABCDEFGHIOPQRSTUVWXYZ")))
                           (:cpr (:send (:csi "8;31" #\H)) (:expect-cursor 8 31)))
                     (:send (:csi "22;1" #\H))
                     (:snapshot)))))
@@ -179,16 +185,18 @@
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.22 Inserting and Replacing Characters")
             (:doc :dec-vt510-doc :where "IRM—Insert/Replace Mode"))
   :status :verified-provisional
-  :notes "Only the content is tested, in the middle of a row. Characters pushed off the end of the line being lost, and IRM being reset by RIS or DECSTR, are DEC rules homed in dec-vt102. Every test switches insert mode off again afterwards, because the per-test reset does not touch it on terminals without DECSTR. The content is read only through a library grid, never through DECRQCRA: xterm 412 does not move its per-cell record of the received character (charSeen, which its checksum reads) when it shifts characters within a line, so after ICH, DCH or insert mode its checksums describe the unshifted line while the screen shows the shifted one. On terminals without a grid the demo falls back to a cursor-addressing check so the picture can still be captured; the scored tests are unobservable there."
+  :notes "Only the content is tested, in the middle of a row. Characters pushed off the end of the line being lost, and IRM being reset by RIS or DECSTR, are DEC rules homed in dec-vt102. Every test switches insert mode off again afterwards, independently of the common per-test reset. Content is read through the library grid or calibrated DECRQCRA. Xterm checksum reads select the byte recipe, which observes shifted cells rather than stale received-character metadata. On terminals without either content route the demo falls back to a cursor-addressing check solely to capture the picture; the scored content tests remain unobservable there."
   :tests ((test :slug :insert :kind :grid
             :setup ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJ")))
             :steps ((:send (:csi "4" #\h) (:csi "5;3" #\H) (:text "xy") (:csi "4" #\l))
-                    (:via (:grid (:expect-grid (:row 5 "ABxyCDEFGHIJ")))))
+                    (:via (:grid (:expect-grid (:row 5 "ABxyCDEFGHIJ")))
+                          (:checksum (:expect-grid (:row 5 "ABxyCDEFGHIJ")))))
             :restore ((:send (:csi "4" #\l))))
           (test :slug :reset-replaces :kind :grid
             :setup ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJ")))
             :steps ((:send (:csi "4" #\h) (:csi "4" #\l) (:csi "5;3" #\H) (:text "xy"))
-                    (:via (:grid (:expect-grid (:row 5 "ABxyEFGHIJ")))))
+                    (:via (:grid (:expect-grid (:row 5 "ABxyEFGHIJ")))
+                          (:checksum (:expect-grid (:row 5 "ABxyEFGHIJ")))))
             :restore ((:send (:csi "4" #\l))))
           (test :slug :demo :kind :grid
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
@@ -200,6 +208,7 @@
                            (:csi "10;1" #\H) (:text "The two lines above should match exactly."))
                     (:send (:csi "4" #\h) (:csi "8;32" #\H) (:text "123") (:csi "4" #\l))
                     (:via (:grid (:expect-grid (:row 8 "Terminal's result:   ABCDEFGHIJ123KLMNOPQRSTUVWXYZ")))
+                          (:checksum (:expect-grid (:row 8 "Terminal's result:   ABCDEFGHIJ123KLMNOPQRSTUVWXYZ")))
                           (:cpr (:send (:csi "8;32" #\H)) (:expect-cursor 8 32)))
                     (:send (:csi "22;1" #\H))
                     (:snapshot))

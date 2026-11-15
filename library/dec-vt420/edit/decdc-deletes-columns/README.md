@@ -8,7 +8,9 @@ Seven rows of the alphabet, one under another. On the five middle rows, which li
 
 ## The original
 
-No exemplar has been captured yet; it will come from **xterm acting as a VT420**.
+![Deleting columns as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220018Z-2a5d`, 2026-11-15T22:00:18Z, test `dec-vt420/edit/decdc-deletes-columns#demo`</sub>
 
 *Caveat:* Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.
 
@@ -16,10 +18,11 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT420**
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT420 (DEC Level 4) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.txt) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T195621Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT420 (DEC Level 4) | ❌ fail | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T195621Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.png) |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.png) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT420 (DEC Level 4) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT420 (DEC Level 4) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.png) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.png) |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt420-edit-decdc-deletes-columns) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | [screenshot demo](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.evidence/dec-vt420/edit/decdc-deletes-columns--demo.png) |
 
 ## Sources
 
@@ -30,4 +33,4 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT420**
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt420/edit/decdc-deletes-columns` · status draft · origin dec-vt420 · home `dec-vt420` · sequences `DECDC: CSI Pn' ~`</sub>
+<sub>`dec-vt420/edit/decdc-deletes-columns` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `DECDC: CSI Pn' ~`</sub>

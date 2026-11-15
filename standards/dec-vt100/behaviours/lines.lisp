@@ -41,13 +41,13 @@
   :plain-title "Double-height lines hold half as many characters"
   :explain "A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. Each of those rows holds only half as many characters as an ordinary line."
   :you-should-see "Rows 5 and 6 together show \"BIG\" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, \"BIG\" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen."
-  :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
+  :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in terminal-simulator, not physical hardware. Known drawing discrepancy: the lower Z appears on the next row instead of completing the double-height Z at the right edge, although the cursor checks pass. The picture is retained as firmware evidence, not as a visually correct demonstration; a two-second delay does not fix it.")
   :sequences ((:esc "#3" :name "DECDHL") (:esc "#4" :name "DECDHL"))
   :area :lines :observability (:cursor) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply dec-vt100/cursor/cup-clamps-to-screen)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECDHL (double-height double-width line; the use of double-width characters reduces the number of characters per line by half)")
             (:doc :dec-std-070 :where "Chapter 5, DOUBLE-HEIGHT LINE (DECDHLT, DECDHLB)"))
-  :notes "State only (usable-width pattern); the glyph shapes are deferred to pixel checks."
+  :notes "State only (usable-width pattern); the glyph shapes are deferred to pixel checks. Firmware/simulator discrepancy (M2c G14): the lower Z appears on the next row instead of completing the double-height Z, although CPR passes. Captures at 200 ms and two seconds are identical; the firmware picture is retained with an explicit visual-discrepancy caveat. The xterm-102 candidate also fails this demo (CUP on the double-height line reports column 80 rather than 40), so it is not substituted."
   :status :verified
   :tests ((test :slug :top-half :kind :cursor
             :steps ((:send (:csi "5;1" #\H) (:esc "#3") (:csi "5;999" #\H))

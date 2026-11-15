@@ -1,0 +1,31 @@
+ttest scorecard: xterm-102 412 against ecma-35
+run 2026-11-15T220511Z-f185  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-35                      —                  —                    0     0     0     0     0     0     0     0
+  ecma-35 (own)                —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-35                      —                  0% (0/4)             4     0     0     0     0     4     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+
+behaviours
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once verified-provisional
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out verified-provisional
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 verified-provisional
+  unobservable     ecma-35/designation/designation-survives-locking-shifts verified-provisional
+
+known-gap ratchet: 8 mismatches
+  ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics expected pass, got unobservable
+  ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again expected pass, got unobservable
+  ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so expected pass, got unobservable
+  ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so expected pass, got unobservable
+  ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si expected pass, got unobservable
+  ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts expected pass, got unobservable
+  ecma-35/designation/designation-survives-locking-shifts#after-several-shifts expected pass, got unobservable
+  ecma-35/designation/designation-survives-locking-shifts#until-redesignated expected pass, got unobservable

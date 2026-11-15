@@ -1,0 +1,86 @@
+ttest scorecard: xterm-420 412 against xterm
+run 2026-11-15T222042Z-aef4  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm                        100% (37/37)       100% (37/37)        37    37     0     0     0     0     0     0
+  xterm (own)                  — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-mouse (own)            — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  xterm-modified-keys (own)    — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  bracketed-paste (own)        — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  osc-52-clipboard (own)       — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  xterm-color-control (own)    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-extended-sgr-color (own) — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-alt-screen (own)       — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-title (own)            — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  xterm-queries (own)          — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-winops (own)           — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm                        100% (43/43)       91.5% (43/47)       47    43     0     0     0     4     0     0
+  xterm (own)                  — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-mouse (own)            — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  xterm-modified-keys (own)    — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  bracketed-paste (own)        — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  osc-52-clipboard (own)       — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  xterm-color-control (own)    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-extended-sgr-color (own) — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-alt-screen (own)       — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-title (own)            — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  xterm-queries (own)          — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-winops (own)           — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  ecma-48 (own)                — (6/6, n<10)      100% (6/6)           6     6     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/sgr/sgr-one-selects-bold                   verified-provisional
+  pass             ecma-48/sgr/sgr-four-selects-underline             verified-provisional
+  pass             ecma-48/sgr/sgr-five-selects-blink                 verified-provisional
+  pass             ecma-48/sgr/sgr-seven-selects-negative-image       verified-provisional
+  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        verified-provisional
+  pass             ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   verified-provisional
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once verified-provisional
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out verified-provisional
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 verified-provisional
+  unobservable     ecma-35/designation/designation-survives-locking-shifts verified-provisional
+  pass             xterm/modes/xtsave-xtrestore-private-modes         verified
+  pass             xterm/queries/xtsmgraphics-answers-in-same-form    verified
+  pass             xterm/queries/xtqallowed-lists-allowed-features    verified
+  pass             xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes    verified
+  pass             xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line verified
+  pass             xterm-mouse/modes/mouse-tracking-modes-are-stored  verified
+  pass             xterm-mouse/modes/mouse-protocols-are-mutually-exclusive verified
+  pass             xterm-mouse/modes/mouse-encodings-are-mutually-exclusive verified
+  pass             xterm-mouse/modes/focus-event-mode-is-stored       verified
+  pass             xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys verified
+  pass             xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss verified
+  pass             bracketed-paste/modes/bracketed-paste-mode-is-stored verified
+  pass             osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection verified
+  pass             xterm-color-control/colour/osc-four-reports-palette-colour verified
+  pass             xterm-color-control/colour/osc-four-sets-palette-colour verified
+  pass             xterm-color-control/colour/osc-ten-eleven-set-default-colours verified
+  pass             xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour verified
+  pass             xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour verified
+  pass             xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours verified
+  pass             xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor verified
+  pass             xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry verified
+  pass             xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit verified
+  pass             xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit verified
+  pass             xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor verified
+  pass             xterm-title/title/osc-two-sets-window-title        verified
+  pass             xterm-title/title/osc-zero-sets-title-and-icon-label verified
+  pass             xterm-title/title/title-stack-push-and-pop         verified
+  pass             xterm-title/title/xtsmtitle-reports-title-in-hexadecimal verified
+  pass             xterm-queries/checksum/xtchecksum-bit-one-stops-negation verified
+  pass             xterm-queries/queries/xtversion-reports-name-and-version verified
+  pass             xterm-queries/queries/xtgettcap-answers-known-capability verified
+  pass             xterm-queries/queries/xtgettcap-rejects-unknown-capability verified
+  pass             xterm-queries/queries/xtreportsgr-reports-common-attributes verified
+  pass             xterm-winops/winops/xtwinops-18-reports-text-area-in-characters verified
+  pass             xterm-winops/winops/xtwinops-19-reports-screen-in-characters verified
+  pass             xterm-winops/winops/xtwinops-14-16-report-pixel-sizes verified
+  pass             xterm-winops/winops/xtwinops-11-reports-window-state verified

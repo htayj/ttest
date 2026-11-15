@@ -41,6 +41,67 @@
                      (standard-rank catalog (run-standard-id right-run)))
                   (string< (run-subject left-run) (run-subject right-run))))))))
 
+(defun run-artifact-base (path root)
+  (let* ((relative (root-relative path root))
+         (marker (search ".lisp" relative)))
+    (when (and marker
+               (or (= (+ marker 5) (length relative))
+                   (char= #\. (char relative (+ marker 5)))))
+      (subseq relative 0 (+ marker 5)))))
+
+(defun run-prune-plan (catalog root)
+  (let ((keep (make-hash-table :test 'equal))
+        (groups (make-hash-table :test 'equal))
+        (runs (mapcar (lambda (path) (cons path (read-run path))) (run-pathnames root))))
+    (labels ((retain (path)
+               (when path
+                 (setf (gethash (root-relative path root) keep) t))))
+      (dolist (entry (latest-runs catalog root))
+        (retain (getf entry :path)))
+      (dolist (record (catalog-verifications catalog))
+        (dolist (entry (verification-record-reference record))
+          (retain (run-file-for root entry))))
+      (dolist (file (directory (merge-pathnames "library/**/exemplar.lisp" root)))
+        (let* ((provenance (rest (first (read-data-file file))))
+               (name (getf provenance :run))
+               (subject (or (getf provenance :subject) (getf provenance :system))))
+          (when (stringp name)
+            (dolist (entry runs)
+              (let ((path (car entry)) (run (cdr entry)))
+                (when (or (string= name (root-relative path root))
+                          (string= name (namestring path))
+                          (and subject
+                               (string= (catalog-id subject) (run-subject run))
+                               (or (string= name (file-namestring path))
+                                   (string= name (pathname-name path))
+                                   (string= name (run-id run)))))
+                  (retain path)))))))
+      (dolist (subject-directory (uiop:subdirectories (merge-pathnames "results/" root)))
+        (dolist (path (append (uiop:directory-files subject-directory)
+                             (uiop:subdirectories subject-directory)))
+          (let ((base (run-artifact-base path root)))
+            (when (and base (not (string= "known.lisp" (file-namestring (pathname base)))))
+              (push path (gethash base groups))))))
+      (values (sort (loop for base being the hash-keys of groups
+                          when (gethash base keep) collect base) #'string<)
+              (sort (loop for base being the hash-keys of groups
+                          unless (gethash base keep) collect base) #'string<)
+              groups))))
+
+(defun prune-runs (catalog root &key delete (stream *standard-output*))
+  (multiple-value-bind (kept removed groups) (run-prune-plan catalog root)
+    (dolist (base kept) (format stream "keep: ~A~%" base))
+    (dolist (base removed)
+      (format stream "~A: ~A~%" (if delete "delete" "would delete") base)
+      (when delete
+        (dolist (path (gethash base groups))
+          (if (uiop:directory-pathname-p path)
+              (uiop:delete-directory-tree path :validate t)
+              (delete-file path)))))
+    (format stream "~D kept; ~D ~A~%" (length kept) (length removed)
+            (if delete "deleted" "would be deleted (dry run)"))
+    (values kept removed)))
+
 (defun scored-run (catalog root entry)
   (let* ((run (getf entry :run))
          (path (getf entry :path))
@@ -633,6 +694,10 @@
                   (inlines "After a run, or after changing the catalog or a known file, refresh the generated pages and commit them ("
                            '(:code "bin/ttest report") " also rewrites every scorecard):"))
             (list :code-block (format nil "bin/ttest library~%bin/ttest report~%"))
+            (list :paragraph
+                  (inlines "Preview obsolete runs with " '(:code "bin/ttest prune-runs")
+                           "; add " '(:code "--delete")
+                           " to remove them and their sidecars. Verification references, exemplar provenance and the latest run per terminal and standard are kept."))
             (list :paragraph
                   (inlines '(:code "nix flake check") " (check " '(:code "report")
                            ") fails while they are out of date.")))))))

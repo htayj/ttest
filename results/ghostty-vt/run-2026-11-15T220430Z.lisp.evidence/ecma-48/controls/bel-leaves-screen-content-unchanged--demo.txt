@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Ringing the bell leaves the text alone                                          |
+|                                                                                |
+|The lower text was written before the bell rang. It must stay intact.           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|KEEP THIS TEXT                                                                  |
+|KEEP THIS TEXTA                                                                 |
+|                                                                                |
+|                                                                                |
+|A should cover the dot immediately after the lower text.                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

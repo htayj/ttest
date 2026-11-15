@@ -76,14 +76,14 @@
   :sources ((:doc :dec-vt420-doc :where "Chapter 12, Tertiary DA (VT400 Mode Only), p. 233 to 234")
             (:doc :dec-vt510-doc :where "DA3—Tertiary Device Attributes")
             (:doc :ctlseqs :where "CSI = Ps c, Send Device Attributes (Tertiary DA)"))
-  :notes "Homed in dec-vt420 because the registry gives DA3 origin dec-vt420 (the xterm-queries standard cannot home it under the home rule). The pattern checks the report's shape; the eight-hex-digit payload is checked by eye in the demo."
+  :notes "Homed in dec-vt420 because the registry gives DA3 origin dec-vt420 (the xterm-queries standard cannot home it under the home rule). The pattern checks DCS framing and exactly eight hexadecimal payload digits."
   :status :verified-provisional
   :tests ((test :slug :unit-id :kind :reply
             :steps ((:send (:csi "=" #\c))
-                    (:expect-reply (:dcs :intermediate "!" :final #\| :payload (:str)))))
+                    (:expect-reply (:dcs :intermediate "!" :final #\| :payload (:hex 8)))))
           (test :slug :explicit-zero :kind :reply
             :steps ((:send (:csi "=0" #\c))
-                    (:expect-reply (:dcs :intermediate "!" :final #\| :payload (:str)))))
+                    (:expect-reply (:dcs :intermediate "!" :final #\| :payload (:hex 8)))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Asking for the terminal's unit number")
@@ -93,7 +93,7 @@
                            (:text "that differ from one terminal to the next.")
                            (:csi "7;1" #\H) (:text "Correct answer:      ESC P ! | 0 0 0 0 0 0 0 0 ESC \\ (any digits)")
                            (:csi "=" #\c))
-                    (:expect-reply (:dcs :intermediate "!" :final #\| :payload (:str)))
+                    (:expect-reply (:dcs :intermediate "!" :final #\| :payload (:hex 8)))
                     (:show-observation :at (8 1) :label "Terminal answered:   ")
                     (:send (:csi "22;1" #\H))
                     (:snapshot)))))

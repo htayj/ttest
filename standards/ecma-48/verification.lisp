@@ -4,9 +4,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cup.py test_CUP_DefaultParams / RowOnly / ColumnOnly: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: addressed box and in-range cursor motions; HVP draws the top/bottom rows. Same geometry expectation; not importing the DEC boundary extensions." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Position: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -16,9 +16,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cup.py test_CUP_DefaultParams / RowOnly / ColumnOnly: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: addressed box and in-range cursor motions; HVP draws the top/bottom rows. Same geometry expectation; not importing the DEC boundary extensions." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Position: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -28,9 +28,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cuu.py test_CUU_DefaultParam / ExplicitParam: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: addressed box and in-range cursor motions; HVP draws the top/bottom rows. Same geometry expectation; not importing the DEC boundary extensions." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Up: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -40,9 +40,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cud.py test_CUD_DefaultParam / ExplicitParam: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: addressed box and in-range cursor motions; HVP draws the top/bottom rows. Same geometry expectation; not importing the DEC boundary extensions." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test, CSI B movement (heading Cursor Forward): matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -52,9 +52,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cuf.py test_CUF_DefaultParam / ExplicitParam: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: addressed box and in-range cursor motions; HVP draws the top/bottom rows. Same geometry expectation; not importing the DEC boundary extensions." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test, CSI C movement (heading Cursor Down): matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -64,9 +64,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cub.py test_CUB_DefaultParam / ExplicitParam: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: addressed box and in-range cursor motions; HVP draws the top/bottom rows. Same geometry expectation; not importing the DEC boundary extensions." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Backward: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -76,9 +76,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/hvp.py test_HVP_DefaultParams / RowOnly / ColumnOnly: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: addressed box and in-range cursor motions; HVP draws the top/bottom rows. Same geometry expectation; not importing the DEC boundary extensions." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test, Horizontal and Vertical Position: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -88,9 +88,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cha.py test_CHA_DefaultParam / ExplicitParam: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Horizonal Absolute: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -100,9 +100,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/hpa.py test_HPA_DefaultParams / DoesNotChangeRow: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Horizontal Position Absolute: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -112,9 +112,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/vpa.py test_VPA_DefaultParams / DoesNotChangeColumn: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Vertical Position Absolute: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -124,9 +124,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cnl.py test_CNL_DefaultParam / ExplicitParam: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Next Line: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -136,9 +136,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cpl.py test_CPL_DefaultParam / ExplicitParam: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Previous Line: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -148,9 +148,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/hpr.py test_HPR_DefaultParams / DoesNotChangeRow: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Horizontal Position Relative: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -160,9 +160,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/vpr.py test_VPR_DefaultParams / DoesNotChangeColumn: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Vertical Position Relative: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -172,9 +172,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cht.py test_CHT_OneTabStopByDefault / ExplicitParameter: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Horizontal Tab: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -184,9 +184,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cbt.py test_CBT_OneTabStopByDefault / ExplicitParameter: same in-range addressing or default/count expectation; DEC zero/clamping/margin extensions are not part of this comparison." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/11state_movecursor.test, Cursor Backward Tab: matching addressing or counted movement; its zero/default and edge extensions are compared only where this behaviour asserts them." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -196,9 +196,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/ich.py test_ICH_DefaultParam / ExplicitParam: same blank insertion or gap-closing content shift." :agrees t)
                 (:suite :vttest :where "main.c tst_insdel: line accordion, inserted characters and insert-mode text, then deletion closing the gap; same content expectation." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, ICH: same content displacement and erasure. It also preserves the ICH cursor, unlike ECMA-48 line-home relocation; this behaviour explicitly excludes cursor relocation and only checks shifted content." :agrees :resolved :notes "Content assertions agree; cursor relocation is excluded from this behaviour, so the differing ICH cursor convention is not imposed on ECMA-48."))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction. Scored content is grid-only because the xterm checksum path does not reliably reflect horizontal shifts; its passing screenshot demo is not counted as a scored content pass.")
 
@@ -208,9 +208,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/dch.py test_DCH_DefaultParam / ExplicitParam: same blank insertion or gap-closing content shift." :agrees t)
                 (:suite :vttest :where "main.c tst_insdel: line accordion, inserted characters and insert-mode text, then deletion closing the gap; same content expectation." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, DCH: same content displacement and erasure." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction. Scored content is grid-only because the xterm checksum path does not reliably reflect horizontal shifts; its passing screenshot demo is not counted as a scored content pass.")
 
@@ -220,9 +220,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/il.py test_IL_DefaultParam / ExplicitParam: same blank insertion or gap-closing content shift." :agrees t)
                 (:suite :vttest :where "main.c tst_insdel: line accordion, inserted characters and insert-mode text, then deletion closing the gap; same content expectation." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, IL: same content displacement and erasure." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -232,9 +232,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/dl.py test_DL_DefaultParam / ExplicitParam: same blank insertion or gap-closing content shift." :agrees t)
                 (:suite :vttest :where "main.c tst_insdel: line accordion, inserted characters and insert-mode text, then deletion closing the gap; same content expectation." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, DL: same content displacement and erasure." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -244,9 +244,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/sm.py test_SM_IRM: inserted text shifts existing characters instead of replacing them." :agrees t)
                 (:suite :vttest :where "main.c tst_insdel: line accordion, inserted characters and insert-mode text, then deletion closing the gap; same content expectation." :agrees t)
                 (:suite :libvterm :where "t/15state_mode.test, Insert/Replace Mode: normal writes replace, IRM writes move existing cells before insertion." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction. Scored content is grid-only because the xterm checksum path does not reliably reflect horizontal shifts; its passing screenshot demo is not counted as a scored content pass.")
 
@@ -256,9 +256,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/ed.py test_ED_0: same inclusive erase range, retaining content outside it." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: ED 0/1 and EL 0/1/2 carve a box out of an alignment pattern; erasure includes the cursor position." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, ED 0: matching erase region." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -268,9 +268,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/ed.py test_ED_1: same inclusive erase range, retaining content outside it." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: ED 0/1 and EL 0/1/2 carve a box out of an alignment pattern; erasure includes the cursor position." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, ED 1: matching erase region." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -280,9 +280,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/ed.py test_ED_2: same inclusive erase range, retaining content outside it." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: ED 0/1 and EL 0/1/2 carve a box out of an alignment pattern; erasure includes the cursor position." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, ED 2: matching erase region." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -292,9 +292,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/el.py test_EL_0: same inclusive erase range, retaining content outside it." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: ED 0/1 and EL 0/1/2 carve a box out of an alignment pattern; erasure includes the cursor position." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, EL 0: matching erase region." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -304,9 +304,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/el.py test_EL_1: same inclusive erase range, retaining content outside it." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: ED 0/1 and EL 0/1/2 carve a box out of an alignment pattern; erasure includes the cursor position." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, EL 1: matching erase region." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -316,9 +316,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/el.py test_EL_2: same inclusive erase range, retaining content outside it." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: ED 0/1 and EL 0/1/2 carve a box out of an alignment pattern; erasure includes the cursor position." :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test, EL 2: matching erase region." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -328,9 +328,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/ech.py test_ECH_DefaultParam / ExplicitParam: same inclusive erase range, retaining content outside it." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/13state_edit.test, ECH: matching erase region." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -340,9 +340,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/cup.py and movement modules use GetCursorPosition for CPR-backed addressed-position checks; no separate generic CPR module." :agrees t)
                 (:suite :vttest :where "reports.c tst_DSR, request 6: at row 5 column 1 expects a corresponding CPR; origin-mode extensions excluded." :agrees t)
                 (:suite :libvterm :where "t/26state_query.test, CPR: reports 1;1 then 10;10 after an addressed move." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -352,9 +352,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/da.py test_DA_NoParameter / DA_0: both requests solicit an identity; DEC-specific capability contents are outside this ECMA behaviour." :agrees t)
                 (:suite :vttest :where "reports.c device-attributes tests are DEC-specific; no generic arbitrary-identity assertion isolated in this comparison." :agrees :not-covered)
                 (:suite :libvterm :where "t/26state_query.test, DA: answers the default request with a private device identity." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -364,9 +364,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/decdsr.py covers private DEC status reports, not this nonprivate operating-status request." :agrees :not-covered)
                 (:suite :vttest :where "reports.c tst_DSR accepts 0n or 3n, the DEC subset. ECMA-48 8.3.35 additionally permits 1n, 2n and 4n; resolved by retaining all ECMA statuses rather than imposing the DEC subset." :agrees :resolved :notes "The DEC-specific accepted subset is narrower than ECMA-48; retain every ECMA status 0-4, not only the DEC subset.")
                 (:suite :libvterm :where "t/26state_query.test, DSR: answers status request 5 with ready status 0 (one allowed status, not a restriction to it)." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -376,9 +376,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/su.py test_SU_DefaultParam / ExplicitParam: same in-range movement; boundary scrolling extensions excluded." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/12state_scroll.test, CSI S (heading Scroll Down): upward displacement and unchanged cursor." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -388,9 +388,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/sd.py test_SD_DefaultParam / ExplicitParam: same in-range movement; boundary scrolling extensions excluded." :agrees t)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/12state_scroll.test, CSI T (heading Scroll Up): downward displacement and unchanged cursor." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 2))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -400,9 +400,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/su.py and sd.py inspect content, not a matching independent cursor-preservation assertion." :agrees :not-covered)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/12state_scroll.test, CSI S/T sections (headings Scroll Down/Up are inverted): both explicitly keep cursor 0,0." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -412,9 +412,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/nel.py test_NEL_Basic: same in-range movement; boundary scrolling extensions excluded." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: NEL and RI build the vertical border with the expected next/previous-line movement." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test Newline: ESC E reaches the following line at column zero." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -424,9 +424,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/ri.py test_RI_Basic: same in-range movement; boundary scrolling extensions excluded." :agrees t)
                 (:suite :vttest :where "main.c tst_movements: NEL and RI build the vertical border with the expected next/previous-line movement." :agrees t)
                 (:suite :libvterm :where "t/11state_movecursor.test Reverse Index and t/12state_scroll.test Reverse Index: preceding line at same column." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -436,9 +436,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/sgr.py test_SGR_Bold: prior character stays plain and subsequent character has bold." :agrees t)
                 (:suite :vttest :where "main.c tst_screen: SGR 0/1/4/5/7 rendition samples, clearing styles for the ordinary text; same visual rendition expectation." :agrees t)
                 (:suite :libvterm :where "t/30state_pen.test, Bold: matching pen attributes and selective cancellation; not a proof of visible blink timing." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar; a still frame cannot establish blinking over time. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -448,9 +448,9 @@
   :cross-suite ((:suite :esctest2 :where "Inspected esctest/tests/sgr.py: only bold has a direct assertion; no matching assertion for this rendition in that module." :agrees :not-covered)
                 (:suite :vttest :where "main.c tst_screen: SGR 0/1/4/5/7 rendition samples, clearing styles for the ordinary text; same visual rendition expectation." :agrees t)
                 (:suite :libvterm :where "t/30state_pen.test, Underline: matching pen attributes and selective cancellation; not a proof of visible blink timing." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar; a still frame cannot establish blinking over time. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -460,9 +460,9 @@
   :cross-suite ((:suite :esctest2 :where "Inspected esctest/tests/sgr.py: only bold has a direct assertion; no matching assertion for this rendition in that module." :agrees :not-covered)
                 (:suite :vttest :where "main.c tst_screen: SGR 0/1/4/5/7 rendition samples, clearing styles for the ordinary text; same visual rendition expectation." :agrees t)
                 (:suite :libvterm :where "t/30state_pen.test, Blink: matching pen attributes and selective cancellation; not a proof of visible blink timing." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar; a still frame cannot establish blinking over time. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -472,9 +472,9 @@
   :cross-suite ((:suite :esctest2 :where "Inspected esctest/tests/sgr.py: only bold has a direct assertion; no matching assertion for this rendition in that module." :agrees :not-covered)
                 (:suite :vttest :where "main.c tst_screen: SGR 0/1/4/5/7 rendition samples, clearing styles for the ordinary text; same visual rendition expectation." :agrees t)
                 (:suite :libvterm :where "t/30state_pen.test, Reverse: matching pen attributes and selective cancellation; not a proof of visible blink timing." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar; a still frame cannot establish blinking over time. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -484,9 +484,9 @@
   :cross-suite ((:suite :esctest2 :where "Inspected esctest/tests/sgr.py: only bold has a direct assertion; no matching assertion for this rendition in that module." :agrees :not-covered)
                 (:suite :vttest :where "main.c tst_screen: SGR 0/1/4/5/7 rendition samples, clearing styles for the ordinary text; same visual rendition expectation." :agrees t)
                 (:suite :libvterm :where "t/30state_pen.test, Reset: matching pen attributes and selective cancellation; not a proof of visible blink timing." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar; a still frame cannot establish blinking over time. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -496,9 +496,9 @@
   :cross-suite ((:suite :esctest2 :where "Inspected esctest/tests/sgr.py: only bold has a direct assertion; no matching assertion for this rendition in that module." :agrees :not-covered)
                 (:suite :vttest :where "Inspected main.c tst_movements, tst_screen, tst_insdel and reports.c: no matching independent assertion in these sections." :agrees :not-covered)
                 (:suite :libvterm :where "t/30state_pen.test, Bold/Underline/Blink/Reverse (22/24/25/27): matching pen attributes and selective cancellation; not a proof of visible blink timing." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar; a still frame cannot establish blinking over time. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -508,9 +508,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/hts.py test_HTS_Basic: matching stop setup or removal and following HT destination." :agrees t)
                 (:suite :vttest :where "main.c tst_screen: HTS/TBC tab-stop setup and clearing; no separately isolated omitted-TBC assertion here." :agrees t)
                 (:suite :libvterm :where "t/21state_tabstops.test, HTS: matching next-stop destination." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -520,9 +520,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/tbc.py test_TBC_0: matching stop setup or removal and following HT destination." :agrees t)
                 (:suite :vttest :where "main.c tst_screen: HTS/TBC tab-stop setup and clearing; no separately isolated omitted-TBC assertion here." :agrees t)
                 (:suite :libvterm :where "t/21state_tabstops.test, TBC 0 (the sent sequence has no parameter): matching next-stop destination." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -532,9 +532,9 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/tbc.py test_TBC_Default: matching stop setup or removal and following HT destination." :agrees t)
                 (:suite :vttest :where "main.c tst_screen: HTS/TBC tab-stop setup and clearing; no separately isolated omitted-TBC assertion here." :agrees :not-covered)
                 (:suite :libvterm :where "t/21state_tabstops.test, TBC 0 (the sent sequence has no parameter): matching next-stop destination." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :fail :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar. ghostty-vt fails the omitted-parameter form while explicit TBC 0 works; VT100, xterm, ECMA-48 and the independent suites support the rule.")
 
@@ -544,8 +544,93 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/tbc.py test_TBC_3: matching stop setup or removal and following HT destination." :agrees t)
                 (:suite :vttest :where "main.c tst_screen: HTS/TBC tab-stop setup and clearing; no separately isolated omitted-TBC assertion here." :agrees t)
                 (:suite :libvterm :where "t/21state_tabstops.test, TBC 3: matching next-stop destination." :agrees t))
-  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T211059Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T211220Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T211216Z" :outcome :pass :tier 1))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
+
+(verification :behaviour ecma-48/controls/bs-moves-back-one-position
+  :source-audit (:date "2026-11-15" :agent "GPT-6 Astra, independent second check" :result :tightened
+                 :notes "Confirmed 8.3.5 BS - BACKSPACE, p. 34: one character position opposite implicit movement in the data component. Forward movement is the stated precondition. Origin ecma-48 and level 1 match the registry. Qualified the plain explanation for the left-to-right example; expanded the citation name.")
+  :cross-suite ((:suite :esctest2 :where "esctest/tests/bs.py test_BS_Basic" :agrees t
+                 :notes "Interior backspace reduces the column by one without changing the row.")
+                (:suite :vttest :where "main.c tst_movements, cursor-control characters inside ESC sequences" :agrees t
+                 :notes "The equal-row drawing relies on BS moving left once before CUF moves right twice.")
+                (:suite :libvterm :where "t/11state_movecursor.test Backspace" :agrees t
+                 :notes "Backspace after three characters reduces the column by one.")
+                (:suite :independent-audit :where "2026-11-15, GPT-6 Astra, M2c-1 independent second check" :agrees t
+                 :notes "Audited the primary source, registry, cross-suite expectations, DEC duplicates and PNG independently before opening the authoring job notes. Fresh reference runs replace stale evidence."))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+  :status :verified
+  :notes "Distinct from dec-vt100/cursor/bs-stops-at-left-margin: this is interior movement, not boundary clamping. Read inspected exemplar: A covers row 8 column 19 and the displayed CPR agrees; a missed move leaves the dot.")
+
+(verification :behaviour ecma-48/controls/cr-moves-to-line-home
+  :source-audit (:date "2026-11-15" :agent "GPT-6 Astra, independent second check" :result :tightened
+                 :notes "Confirmed 8.3.15 CR - CARRIAGE RETURN, p. 35: with SIMD 0, the active position moves to the same line home in the selected component. The stated line-home-at-column-1 precondition is essential. Origin ecma-48 and level 1 match the registry. Qualified the plain explanation and expanded the citation name.")
+  :cross-suite ((:suite :esctest2 :where "esctest/tests/cr.py test_CR_Basic" :agrees t
+                 :notes "Interior CR reaches column one without changing the row.")
+                (:suite :vttest :where "main.c tst_movements, CR within CUF sequences" :agrees t
+                 :notes "Equal output rows rely on CR returning to the line start before the horizontal move.")
+                (:suite :libvterm :where "t/11state_movecursor.test Carriage Return" :agrees t
+                 :notes "CR returns the column to zero in zero-based coordinates, keeping the row.")
+                (:suite :independent-audit :where "2026-11-15, GPT-6 Astra, M2c-1 independent second check" :agrees t
+                 :notes "Audited the primary source, registry, cross-suite expectations, DEC duplicates and PNG independently before opening the authoring job notes. Fresh reference runs replace stale evidence."))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+  :status :verified
+  :notes "No duplicate among the DEC BS, VT/FF fallback or LNM rules. Read inspected exemplar: A covers row 8 column 1 and the displayed CPR agrees; a missed return leaves the dot.")
+
+(verification :behaviour ecma-48/controls/lf-moves-to-following-line
+  :source-audit (:date "2026-11-15" :agent "GPT-6 Astra, independent second check" :result :confirmed
+                 :notes "Confirmed 8.3.74 LF - LINE FEED, p. 49: the corresponding character position on the following line, in the component selected by DCSM. No scrolling rule is asserted. Annex F.5.2 removes LF/NL mode; resetting mode 20 is DEC-compatible setup, not a fifth-edition rule. Origin ecma-48 and level 1 match the registry. Expanded the citation name.")
+  :cross-suite ((:suite :esctest2 :where "esctest/tests/lf.py test_LF_Basic" :agrees t
+                 :notes "LF advances one row from an interior non-first column while keeping that column.")
+                (:suite :vttest :where "main.c tst_movements; reports.c tst_NLM" :agrees :not-covered
+                 :notes "Movement drawings use newlines, but do not isolate this exact interior non-first-column LF assertion. tst_NLM tests Return-key output rather than received LF.")
+                (:suite :libvterm :where "t/15state_mode.test Newline/Linefeed mode" :agrees t
+                 :notes "With default mode, LF at a non-first column advances one row without returning left; the set-mode case is outside this rule.")
+                (:suite :independent-audit :where "2026-11-15, GPT-6 Astra, M2c-1 independent second check" :agrees t
+                 :notes "Audited the primary source, registry, cross-suite expectations, DEC duplicates and PNG independently before opening the authoring job notes. Fresh reference runs replace stale evidence."))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+  :status :verified
+  :notes "Distinct from DEC scrolling-at-margin rules, VT/FF fallback, and set-LNM behaviour. Read inspected exemplar: A covers row 9 column 20 and the displayed CPR agrees; a return-left or missed move leaves the dot.")
+
+(verification :behaviour ecma-48/controls/vt-preserves-character-position
+  :source-audit (:date "2026-11-15" :agent "GPT-6 Astra, independent second check" :result :tightened
+                 :notes "Confirmed only the character-position invariant in 8.3.161 VT - LINE TABULATION, p. 74. ECMA specifies the following line tabulation stop in the presentation component, not the next row. The test intentionally does not establish that destination, and a no-op passes. Origin ecma-48 and level 1 match the registry. Clarified that the viewing instructions require no particular row; expanded the citation name.")
+  :cross-suite ((:suite :esctest2 :where "esctest/tests/vt.py test_VT_Basic" :agrees :resolved
+                 :notes "Expects the DEC one-row move with the same column. The column agrees; its destination differs from ECMA line tabulation and is expressly outside this partial rule.")
+                (:suite :vttest :where "main.c tst_movements, VT within CUU sequences" :agrees :resolved
+                 :notes "The drawing relies on VT moving down one row without moving sideways, cancelled vertically by CUU. This corroborates the column only, not ECMA tab-stop destination semantics.")
+                (:suite :libvterm :where "t/90vttest_01-movement-3.test" :agrees :resolved
+                 :notes "The vttest-derived expected aligned row corroborates unchanged columns under the DEC one-row fallback. It is not an independent implementation of ECMA line tabulation.")
+                (:suite :independent-audit :where "2026-11-15, GPT-6 Astra, M2c-1 independent second check" :agrees t
+                 :notes "Audited the primary source, registry, cross-suite expectations, DEC duplicates and PNG independently before opening the authoring job notes. Fresh reference runs replace stale evidence."))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+  :status :verified
+  :notes "Distinct from dec-vt100/cursor/vt-and-ff-act-as-line-feed: that rule requires the next row; this requires only the corresponding column. Set-LNM returning to column 1 is a separate DEC case excluded by setup. Read inspected exemplar: A aligns with both bars on row 9; the visible reply ends in 20 R. Wrong-column output is visibly off-axis. Full destination coverage remains deferred; this pass must not be read as full VT conformance.")
+
+(verification :behaviour ecma-48/controls/ff-preserves-character-position
+  :source-audit (:date "2026-11-15" :agent "GPT-6 Astra, independent second check" :result :tightened
+                 :notes "Confirmed only the character-position invariant in 8.3.51 FF - FORM FEED, p. 44. ECMA specifies the page home line of the next form or page in the presentation component, not the next row. The test intentionally does not establish that transition, and a no-op passes. Origin ecma-48 and level 1 match the registry. Clarified that the viewing instructions require no particular row; expanded the citation name.")
+  :cross-suite ((:suite :esctest2 :where "esctest/tests/ff.py test_FF_Basic" :agrees :resolved
+                 :notes "Expects the DEC one-row move with the same column. The column agrees; the destination differs from ECMA next-page semantics and is expressly outside this partial rule.")
+                (:suite :vttest :where "main.c tst_movements; printer.c form-feed mode tests" :agrees :not-covered
+                 :notes "No corresponding received-FF column assertion found. Printer page-eject controls are not this screen-position rule.")
+                (:suite :libvterm :where "doc/seqs.txt C0 controls; t/*.test" :agrees :not-covered
+                 :notes "Lists FF support, but no dedicated received-FF character-position expectation was found in the fetched tests.")
+                (:suite :independent-audit :where "2026-11-15, GPT-6 Astra, M2c-1 independent second check" :agrees t
+                 :notes "Audited the primary source, registry, cross-suite expectations, DEC duplicates and PNG independently before opening the authoring job notes. Fresh reference runs replace stale evidence."))
+  :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+  :status :verified
+  :notes "Distinct from dec-vt100/cursor/vt-and-ff-act-as-line-feed: that rule requires the next row; this requires only the corresponding column. Set-LNM returning to column 1 is a separate DEC case excluded by setup. Read inspected exemplar: A aligns with both bars on row 9; the visible reply ends in 20 R. Wrong-column output is visibly off-axis. Full destination coverage remains deferred; this pass must not be read as full FF conformance.")

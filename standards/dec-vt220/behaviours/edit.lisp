@@ -14,7 +14,7 @@
             (:doc :dec-vt510-doc :where "ICH—Insert Character, Description")
             (:doc :ecma-48-5 :where "8.3.64 ICH, p. 46"))
   :status :verified-provisional
-  :notes "A DEC concrete choice that departs from ECMA-48 5th edition 8.3.64, which moves the active position to the line home position after ICH; STD 070 Note 3 says the Active Position is not affected. The content side (blanks inserted, the rest shifted right, characters pushed past the margin lost) is ECMA-48's and belongs in ecma-48/edit. The demo checks only the cursor: on xterm 412 a DECRQCRA readback of a row after ICH does not match the picture (it sums the row as if only the cell at the cursor had been blanked and nothing shifted), so a content check there would misreport the row; the picture shows the content."
+  :notes "A DEC concrete choice that departs from ECMA-48 5th edition 8.3.64, which moves the active position to the line home position after ICH; STD 070 Note 3 says the Active Position is not affected. The content side (blanks inserted, the rest shifted right, characters pushed past the margin lost) is ECMA-48's and belongs in ecma-48/edit. The demo checks the cursor; the separate zero-parameter behaviour checks insertion content using grid or calibrated checksum readback."
   :tests ((test :slug :cursor :kind :cursor
             :steps ((:send (:csi "5;10" #\H) (:csi "3" #\@))
                     (:expect-cursor 5 10)
@@ -53,10 +53,11 @@
             (:doc :dec-std-070 :where "Chapter 5, INSERT CHARACTER ICH, p. 5-142")
             (:doc :ecma-48-5 :where "8.3.64 ICH, p. 46"))
   :status :verified-provisional
-  :notes "ECMA-48 gives only the default (1) for an omitted parameter; 0 meaning 1 is the VT220 manual's rule (\"A parameter of 0 or 1 inserts one blank character\"), repeated by STD 070 (\"A parameter value of zero or one causes a single empty character to be inserted\"). The omitted-parameter case is ecma-48/edit/ich-inserts-blank-characters's. Grid route only: on xterm 412 a DECRQCRA readback of a row after ICH does not match the picture (it sums the row as if only the cell at the cursor had been blanked and nothing shifted; observed in the 2026-11-15 xterm-420 run, where the screenshot showed 0123 456789 and the checksum read 0123 56789), so the checksum route would report a false failure."
+  :notes "ECMA-48 gives only the default (1) for an omitted parameter; 0 meaning 1 is the VT220 manual's rule (\"A parameter of 0 or 1 inserts one blank character\"), repeated by STD 070 (\"A parameter value of zero or one causes a single empty character to be inserted\"). The omitted-parameter case is ecma-48/edit/ich-inserts-blank-characters's. Content uses grid or calibrated checksum readback; capped Level 1/2 runs still hide the later checksum report."
   :tests ((test :slug :zero :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "abcdef") (:csi "3;2" #\H) (:csi "0" #\@))
-                    (:via (:grid (:expect-grid (:row 3 "a bcdef"))))))
+                    (:via (:grid (:expect-grid (:row 3 "a bcdef")))
+                          (:checksum (:expect-grid (:row 3 "a bcdef"))))))
           (test :slug :demo :kind :grid
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Making room for \"zero\" characters makes room for one")
@@ -66,6 +67,7 @@
                            (:text "characters was opened. Row 6 must read 0123 456789.")
                            (:csi "6;1" #\H) (:text "0123456789")
                            (:csi "6;5" #\H) (:csi "0" #\@))
-                    (:via (:grid (:expect-grid (:row 6 "0123 456789"))))
+                    (:via (:grid (:expect-grid (:row 6 "0123 456789")))
+                          (:checksum (:expect-grid (:row 6 "0123 456789"))))
                     (:send (:csi "8;1" #\H))
                     (:snapshot)))))

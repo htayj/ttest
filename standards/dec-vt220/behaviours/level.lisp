@@ -128,16 +128,16 @@
   :plain-title "The one-byte form of the command prefix works"
   :explain "Most terminal commands start with the two characters ESC and [. VT220-class terminals also accept a single special byte that means the same thing, which 8-bit programs use to save a character per command. A terminal with this ability must treat the one-byte form exactly like the two-character one."
   :you-should-see "The cursor was moved with the one-byte form of the command prefix to row 6, column 40, and a * was written there, so it covers the dot after \"one-byte jump here ->\". The line \"Terminal answered:\" must match \"Correct answer: row 6, column 41\", the place after the *. A terminal that does not accept the one-byte form prints the rest of the command as text, \"6;40H\", near the top-left, and the * lands next to it."
-  :exemplar (:system :xterm-220 :stand-in t
-             :caveat "Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware.")
-  :sequences ((:bytes 155))
+  :exemplar (:system :xterm-220-8bit :stand-in t
+             :caveat "Stand-in: xterm configured as a VT220 with UTF-8 disabled for raw eight-bit controls, not DEC VT220 firmware.")
+  :sequences ((:bytes 155 :name "CSI"))
   :area :level :level 2 :observability (:cursor :grid) :encoding-axis :8-bit :detection :none
   :assumes (ecma-48/reports/cpr-reply ecma-48/cursor/cup)
   :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.2 Control Characters, Table 4-2 C1 Control Characters Recognized, CSI")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.3 Compatibility Level (DECSCL), Table 4-3, 7 or 8 bits")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.5 Select C1 Controls (\"The terminal always accepts 7-bit or 8-bit forms for C1 controls\")"))
   :status :verified-provisional
-  :notes "The byte is sent raw (8-bit environment). A terminal decoding its input as UTF-8 sees an invalid byte instead of a C1 control, so this behaviour is on the 8-bit encoding axis. The registry cannot name a (:bytes …) form yet (M2a fixer deferral b), so it names no function; CSI's registry entry notes that Level 1 has only ESC [."
+  :notes "The byte is sent raw (8-bit environment). A terminal decoding its input as UTF-8 sees an invalid byte instead of a C1 control, so this behaviour is on the 8-bit encoding axis. The raw byte form names CSI in the registry. Level 1 has only ESC [; this single-byte form requires Level 2, which justifies the higher behaviour level. The xterm-220-8bit reference disables UTF-8 for this input axis."
   :tests ((test :slug :cup :kind :cursor
             :steps ((:send (:csi "1;1" #\H) (:bytes 155) (:text "5;10H"))
                     (:expect-cursor 5 10)))
@@ -157,3 +157,118 @@
                     (:show-observation :at (10 1) :label "Terminal answered:   ")
                     (:send (:csi "12;1" #\H))
                     (:snapshot)))))
+
+(behaviour :id dec-vt220/level/s7c1t-selects-seven-bit-replies :origin :dec-vt220
+  :title "S7C1T converts reply prefixes to seven-bit escape sequences"
+  :description "S7C1T controls whether replies introduce control sequences with ESC [ or the single CSI byte. The check compares raw introducer bytes as well as the reported cursor position."
+  :plain-title "Seven-bit replies use a two-byte command prefix"
+  :explain "A terminal can send the same answer with a two-byte command prefix or a one-byte prefix. Programs that expect one form may not understand the other, so the terminal must honor the selected reply format."
+  :you-should-see "The heading and explanation remain on screen. The terminal was asked for the cursor position at row 5, column 17; the answer is displayed below. The scored check also verifies its two-byte ESC [ prefix, which is not itself a visible mark on the screen. The displayed answer normalizes both prefix forms to ESC [; only the scored raw-byte check distinguishes them."
+  :exemplar (:system :xterm-220-8bit :stand-in t
+             :caveat "Stand-in: xterm configured as an eight-bit VT220, not DEC VT220 firmware.")
+  :sequences ((:esc " F" :name "S7C1T"))
+  :area :level :level 2 :observability (:reply) :encoding-axis :any :detection :none
+  :assumes (dec-vt220/level/s8c1t-selects-eight-bit-replies)
+  :sources ((:doc :dec-std-070 :where "Chapter 3, S7C1T, p. 3-71")
+            (:doc :dec-vt220-doc :where "Chapter 4, 4.5.1"))
+  :status :verified-provisional
+  :notes "Raw introducer matching distinguishes seven-bit and eight-bit replies independently of parser normalization. STD 070 supplies the bytes: ESC SP F is S7C1T and ESC SP G is S8C1T; the VT220 manual reverses the printed byte-column labels. S8C1T requires an eight-bit host-port environment. Restores return transmission to seven-bit and the probed level."
+  :tests ((test :slug :reply-prefix :kind :reply
+            :steps ((:send (:esc " G") (:esc " F") (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :7-bit)))
+            :restore ((:send (:esc " F") (:decscl :probed))))
+
+          (test :slug :demo :kind :reply
+            :steps ((:send (:csi "2" #\J) (:csi "" #\H))
+                    (:send (:csi "1;1" #\H) (:text "Seven-bit replies use a two-byte command prefix")
+                           (:csi "3;1" #\H) (:text "Cursor answer requested at row 5, column 17.")
+                           (:csi "4;1" #\H) (:text "The scored check also checks the invisible reply prefix.")
+                           (:esc " G") (:esc " F") (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :7-bit))
+                    (:show-observation :at (8 1) :label "Terminal answered: ")
+                    (:send (:csi "10;1" #\H))
+                    (:snapshot))
+            :restore ((:send (:esc " F") (:decscl :probed))))))
+
+(behaviour :id dec-vt220/level/s8c1t-selects-eight-bit-replies :origin :dec-vt220
+  :title "S8C1T transmits replies using single-byte C1 controls"
+  :description "S8C1T controls whether replies introduce control sequences with ESC [ or the single CSI byte. The check compares raw introducer bytes as well as the reported cursor position."
+  :plain-title "Eight-bit replies use a one-byte command prefix"
+  :explain "A terminal can send the same answer with a two-byte command prefix or a one-byte prefix. Programs that expect one form may not understand the other, so the terminal must honor the selected reply format."
+  :you-should-see "The heading and explanation remain on screen. The terminal was asked for the cursor position at row 5, column 17; the answer is displayed below. The scored check also verifies its one-byte CSI prefix, which is not itself a visible mark on the screen. The displayed answer normalizes both prefix forms to ESC [; only the scored raw-byte check distinguishes them."
+  :exemplar (:system :xterm-220-8bit :stand-in t
+             :caveat "Stand-in: xterm configured as an eight-bit VT220, not DEC VT220 firmware.")
+  :sequences ((:esc " G" :name "S8C1T"))
+  :area :level :level 2 :observability (:reply) :encoding-axis :any :detection :none
+  :sources ((:doc :dec-std-070 :where "Chapter 3, S8C1T, p. 3-72")
+            (:doc :dec-vt220-doc :where "Chapter 4, 4.5.2"))
+  :status :verified-provisional
+  :notes "Raw introducer matching distinguishes seven-bit and eight-bit replies independently of parser normalization. STD 070 supplies the bytes: ESC SP F is S7C1T and ESC SP G is S8C1T; the VT220 manual reverses the printed byte-column labels. S8C1T requires an eight-bit host-port environment. Restores return transmission to seven-bit and the probed level."
+  :tests ((test :slug :reply-prefix :kind :reply
+            :steps ((:send (:esc " F") (:esc " G") (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :8-bit)))
+            :restore ((:send (:esc " F") (:decscl :probed))))
+
+          (test :slug :demo :kind :reply
+            :steps ((:send (:csi "2" #\J) (:csi "" #\H))
+                    (:send (:csi "1;1" #\H) (:text "Eight-bit replies use a one-byte command prefix")
+                           (:csi "3;1" #\H) (:text "Cursor answer requested at row 5, column 17.")
+                           (:csi "4;1" #\H) (:text "The scored check also checks the invisible reply prefix.")
+                           (:esc " F") (:esc " G") (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :8-bit))
+                    (:show-observation :at (8 1) :label "Terminal answered: ")
+                    (:send (:csi "10;1" #\H))
+                    (:snapshot))
+            :restore ((:send (:esc " F") (:decscl :probed))))))
+
+(behaviour :id dec-vt220/level/decscl-pc-selects-reply-form :origin :dec-vt220
+  :title "DECSCL Pc chooses seven-bit or eight-bit reply encoding"
+  :description "DECSCL controls whether replies introduce control sequences with ESC [ or the single CSI byte. The check compares raw introducer bytes as well as the reported cursor position."
+  :plain-title "The compatibility command chooses the reply prefix"
+  :explain "A terminal can send the same answer with a two-byte command prefix or a one-byte prefix. Programs that expect one form may not understand the other, so the terminal must honor the selected reply format."
+  :you-should-see "The heading and explanation remain on screen. The terminal was asked for the cursor position at row 5, column 17; the answer is displayed below. The scored check also verifies its one-byte CSI prefix, which is not itself a visible mark on the screen. The displayed answer normalizes both prefix forms to ESC [; only the scored raw-byte check distinguishes them."
+  :exemplar (:system :xterm-220-8bit :stand-in t
+             :caveat "Stand-in: xterm configured as an eight-bit VT220, not DEC VT220 firmware.")
+  :sequences ((:csi "Pl;Pc\"" #\p :name "DECSCL"))
+  :area :level :level 2 :observability (:reply) :encoding-axis :any :detection :none
+  :sources ((:doc :dec-std-070 :where "Chapter 4, DECSCL, p. 22")
+            (:doc :dec-vt220-doc :where "Chapter 4, 4.3"))
+  :status :verified-provisional
+  :notes "Raw introducer matching distinguishes seven-bit and eight-bit replies independently of parser normalization. Pc 1 selects seven-bit; Pc 0, 2 and omitted select eight-bit at Level 2. Restores return transmission to seven-bit and the probed level."
+  :tests ((test :slug :pc-1 :kind :reply
+            :steps ((:send (:csi "62;1\"" #\p) (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :7-bit)))
+            :restore ((:send (:esc " F") (:decscl :probed))))
+          (test :slug :pc-0 :kind :reply
+            :steps ((:send (:csi "62;0\"" #\p) (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :8-bit)))
+            :restore ((:send (:esc " F") (:decscl :probed))))
+          (test :slug :pc-2 :kind :reply
+            :steps ((:send (:csi "62;2\"" #\p) (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :8-bit)))
+            :restore ((:send (:esc " F") (:decscl :probed))))
+          (test :slug :pc-omitted :kind :reply
+            :steps ((:send (:csi "62\"" #\p) (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :8-bit)))
+            :restore ((:send (:esc " F") (:decscl :probed))))
+
+          (test :slug :demo :kind :reply
+            :steps ((:send (:csi "2" #\J) (:csi "" #\H))
+                    (:send (:csi "1;1" #\H) (:text "The compatibility command chooses the reply prefix")
+                           (:csi "3;1" #\H) (:text "Cursor answer requested at row 5, column 17.")
+                           (:csi "4;1" #\H) (:text "The scored check also checks the invisible reply prefix.")
+                           (:csi "62;0\"" #\p) (:csi "5;17" #\H))
+                    (:send (:csi "6" #\n))
+                    (:expect-reply (:csi :params (5 17) :final #\R :introducer :8-bit))
+                    (:show-observation :at (8 1) :label "Terminal answered: ")
+                    (:send (:csi "10;1" #\H))
+                    (:snapshot))
+            :restore ((:send (:esc " F") (:decscl :probed))))))

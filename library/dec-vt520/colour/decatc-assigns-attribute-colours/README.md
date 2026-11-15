@@ -8,16 +8,19 @@ The terminal was told to show reverse text as colour 1 (red) on colour 6 (cyan) 
 
 ## The original
 
-No exemplar has been captured yet; it will come from **xterm acting as a VT520**.
+![Colours for bold, underlined or reverse text (VT525) as the original showed it](exemplar.png)
 
-*Caveat:* Stand-in: no VT525 emulator is available, so this is xterm 412 configured as a VT520 (decTerminalID 520), not DEC firmware. xterm implements the VT525 colour functions only when configured as a VT525 (decTerminalID 525), so this capture shows them missing.
+Captured on **xterm acting as a colour VT525 (stand-in)** <sub>`xterm-525 412` · run `2026-11-15T221942Z-ea3b`, 2026-11-15T22:19:42Z, test `dec-vt520/colour/decatc-assigns-attribute-colours#demo`</sub>
+
+*Caveat:* Stand-in: xterm 412 configured as a VT525 (decTerminalID 525), not DEC firmware. Checksum reads are refused; this setting is read through DECRQSS.
 
 ## How scored terminals did
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt520-colour-decatc-assigns-attribute-colours) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.txt) |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt520-colour-decatc-assigns-attribute-colours) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.png) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md#dec-vt520-colour-decatc-assigns-attribute-colours) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.txt) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt520-colour-decatc-assigns-attribute-colours) | DEC VT520 / VT525 (DEC Level 5) | 🚫 unsupported | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.png) |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt520-colour-decatc-assigns-attribute-colours) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.png) |
 
 ## Sources
 
@@ -28,4 +31,4 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT520**
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt520/colour/decatc-assigns-attribute-colours` · status draft · origin dec-vt520 · home `dec-vt520` · sequences `DECATC: CSI Ps1;Pf;Pb, }`</sub>
+<sub>`dec-vt520/colour/decatc-assigns-attribute-colours` · status verified-provisional · origin dec-vt520 · home `dec-vt520` · sequences `DECATC: CSI Ps1;Pf;Pb, }`</sub>

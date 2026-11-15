@@ -12,7 +12,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.11, INSERT COLUMN DECIC, p. 5-150")
             (:doc :dec-std-070 :where "Chapter 5, 5.4.3, Margins And Scrolling, table of controls affected by the margins, p. 5-24")
             (:doc :dec-vt510-doc :where "DECIC—Insert Column"))
-  :status :draft
+  :status :verified-provisional
   :tests ((test :slug :insert :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "ABCDEFGHIJ") (:csi "4;1" #\H) (:text "ABCDEFGHIJ")
                            (:csi "5;1" #\H) (:text "ABCDEFGHIJ") (:csi "4;3" #\H))
@@ -69,7 +69,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.11, DELETE COLUMN DECDC, p. 5-151")
             (:doc :dec-std-070 :where "Chapter 5, 5.4.3, Margins And Scrolling, table of controls affected by the margins, p. 5-24")
             (:doc :dec-vt510-doc :where "DECDC—Delete Column"))
-  :status :draft
+  :status :verified-provisional
   :tests ((test :slug :delete :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "ABCDEFGHIJ") (:csi "4;1" #\H) (:text "ABCDEFGHIJ")
                            (:csi "5;1" #\H) (:text "ABCDEFGHIJ") (:csi "4;3" #\H))

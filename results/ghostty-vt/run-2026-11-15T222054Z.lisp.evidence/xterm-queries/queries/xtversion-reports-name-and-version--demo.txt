@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 57
++--------------------------------------------------------------------------------+
+|Asking the terminal for its name and version                                    |
+|                                                                                |
+|The terminal was asked which program it is and which version it runs.           |
+|The reply starts with ESC P > |, names the terminal and ends with ESC \.        |
+|                                                                                |
+|Correct answer:      ESC P > | X T e r m ( 4 1 2 ) ESC \   (xterm 412)          |
+|Terminal answered:   ESC P > | l i b g h o s t t y ESC \                        |
+|                                                                                |
+|Another terminal names itself instead of XTerm(412); no answer is a failure.    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

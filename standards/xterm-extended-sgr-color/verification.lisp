@@ -9,8 +9,8 @@
                  :notes "libvterm agrees that the colour is kept and reported in colon form; the leading 0 is xterm's spelling and the test's exact match is a known strictness limit (filed), not a disagreement about the rule.")
                 (:suite :esctest2 :where "tests/sgr.py has no 38;5 readback" :agrees :not-covered)
                 (:suite :vttest :where "color.c shows 256-colour output by eye" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T193307Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193309Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222116Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour
@@ -20,8 +20,8 @@
                  :notes "libvterm keeps and reports the colour; it spells the reply without the empty colour-space field and without the leading 0, both of which the exact match requires (filed as a test-strictness limit). Not a disagreement about the rule.")
                 (:suite :esctest2 :where "no direct-colour readback" :agrees :not-covered)
                 (:suite :vttest :where "no direct-colour readback" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T193307Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193309Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222116Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours
@@ -30,6 +30,6 @@
   :cross-suite ((:suite :libvterm :where "t/26state_query.test: 38:5:56 and 38:2:24:68:112 are accepted and reported in colon form; t/30state_pen.test pushes 38:2:10:20:30 and 38:5:1" :agrees t)
                 (:suite :esctest2 :where "no colon-form test" :agrees :not-covered)
                 (:suite :vttest :where "no colon-form readback" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T193307Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193309Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222116Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1))
   :status :verified)

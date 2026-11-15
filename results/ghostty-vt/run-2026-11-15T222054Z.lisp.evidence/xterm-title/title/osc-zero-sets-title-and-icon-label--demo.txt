@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 59
++--------------------------------------------------------------------------------+
+|Setting the window title and the icon name together                             |
+|                                                                                |
+|Both names were set to ttest-both at once, then each was asked for.             |
+|                                                                                |
+|The icon name (capital L):                                                      |
+|Correct answer:      ESC ] L t t e s t - b o t h ESC \                          |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|The window title (small l):                                                     |
+|Correct answer:      ESC ] l t t e s t - b o t h ESC \                          |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|Each pair of lines should match; a different name means one was not set.        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

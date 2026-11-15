@@ -16,7 +16,7 @@
   :notes "Reporting the title is a window operation that xterm disables unless allowWindowOps is set (GetWinTitle is in the default disallowedWindowOps); a terminal that sets titles but never reports them is unsupported here because the setting cannot be observed in-band."
   :tests ((test :slug :reported :kind :reply
             :steps ((:send (:osc "2;ttest window title") (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "lttest window title"))))
+                    (:expect-reply (:osc :terminator :st :payload "lttest window title"))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Setting the window title")
@@ -28,7 +28,7 @@
                            (:csi "9;1" #\H)
                            (:text "The small l marks a window title. Another title, or no answer, is a failure."))
                     (:send (:osc "2;ttest-title") (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "lttest-title"))
+                    (:expect-reply (:osc :terminator :st :payload "lttest-title"))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:snapshot)))))
 
@@ -49,10 +49,10 @@
   :status :verified
   :tests ((test :slug :icon-label :kind :reply
             :steps ((:send (:osc "0;ttest both names") (:csi "20" #\t))
-                    (:expect-reply (:osc :payload "Lttest both names"))))
+                    (:expect-reply (:osc :terminator :st :payload "Lttest both names"))))
           (test :slug :window-title :kind :reply
             :steps ((:send (:osc "0;ttest both names") (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "lttest both names"))))
+                    (:expect-reply (:osc :terminator :st :payload "lttest both names"))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Setting the window title and the icon name together")
@@ -65,10 +65,10 @@
                            (:csi "13;1" #\H)
                            (:text "Each pair of lines should match; a different name means one was not set."))
                     (:send (:osc "0;ttest-both") (:csi "20" #\t))
-                    (:expect-reply (:osc :payload "Lttest-both"))
+                    (:expect-reply (:osc :terminator :st :payload "Lttest-both"))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:send (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "lttest-both"))
+                    (:expect-reply (:osc :terminator :st :payload "lttest-both"))
                     (:show-observation :at (11 1) :label "Terminal answered:   ")
                     (:snapshot)))))
 
@@ -89,9 +89,9 @@
   :notes "Pushes and pops are balanced within each test so the stack is empty again afterwards."
   :tests ((test :slug :pop-restores :kind :reply
             :steps ((:send (:osc "2;ttest first") (:csi "22;0" #\t) (:osc "2;ttest second") (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "lttest second"))
+                    (:expect-reply (:osc :terminator :st :payload "lttest second"))
                     (:send (:csi "23;0" #\t) (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "lttest first"))))
+                    (:expect-reply (:osc :terminator :st :payload "lttest first"))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Saving the window title and putting it back later")
@@ -104,10 +104,10 @@
                            (:csi "13;1" #\H)
                            (:text "Each pair of lines should match; ttest-second at the end is a failure."))
                     (:send (:osc "2;ttest-first") (:csi "22;0" #\t) (:osc "2;ttest-second") (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "lttest-second"))
+                    (:expect-reply (:osc :terminator :st :payload "lttest-second"))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:send (:csi "23;0" #\t) (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "lttest-first"))
+                    (:expect-reply (:osc :terminator :st :payload "lttest-first"))
                     (:show-observation :at (11 1) :label "Terminal answered:   ")
                     (:snapshot)))))
 
@@ -131,9 +131,9 @@
   :notes "Every test resets the feature in :restore so later title reports are plain text again. ctlseqs lists > Pm t as a DECRQSS selector and says the reply carries the corresponding CSI string; that xterm answers > 1 t with 1 or 0 in place of the feature number (DCS 1 $ r > 1 t ST while the feature is set, > 0 t when reset) is its implementation (misc.c, patch 412), which the status-report test pins down."
   :tests ((test :slug :hex-report :kind :reply
             :steps ((:send (:osc "2;abc") (:csi ">1" #\t) (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "l616263"))
+                    (:expect-reply (:osc :terminator :st :payload "l616263"))
                     (:send (:csi ">1" #\T) (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "labc")))
+                    (:expect-reply (:osc :terminator :st :payload "labc")))
             :restore ((:send (:csi ">1" #\T))))
           (test :slug :status-report :kind :status
             :steps ((:send (:csi ">1" #\t))
@@ -152,10 +152,10 @@
                            (:csi "11;1" #\H)
                            (:text "61, 62 and 63 are the codes of a, b and c. Each pair of lines should match."))
                     (:send (:osc "2;abc") (:csi ">1" #\t) (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "l616263"))
+                    (:expect-reply (:osc :terminator :st :payload "l616263"))
                     (:show-observation :at (5 1) :label "Terminal answered:   ")
                     (:send (:csi ">1" #\T) (:csi "21" #\t))
-                    (:expect-reply (:osc :payload "labc"))
+                    (:expect-reply (:osc :terminator :st :payload "labc"))
                     (:show-observation :at (9 1) :label "Terminal answered:   ")
                     (:snapshot))
             :restore ((:send (:csi ">1" #\T))))))

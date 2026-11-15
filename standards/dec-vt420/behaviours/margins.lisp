@@ -342,7 +342,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.4.3, Margins And Scrolling, p. 5-23 to 5-24")
             (:doc :dec-std-070 :where "Chapter 5, 5.4.3, INDEX IND, algorithm, p. 5-34")
             (:doc :dec-std-070 :where "Chapter 5, 5.14.2, Scroll Up, p. 5-210"))
-  :status :draft
+  :status :verified-provisional
   :tests ((test :slug :index :kind :grid
             :steps ((:send (:csi "2;1" #\H) (:repeat 30 (:text "B")) (:csi "3;1" #\H) (:repeat 30 (:text "C"))
                            (:csi "4;1" #\H) (:repeat 30 (:text "D")) (:csi "5;1" #\H) (:repeat 30 (:text "E"))
@@ -408,7 +408,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.11, INSERT CHARACTER ICH, Notes 1-2, p. 5-142")
             (:doc :dec-std-070 :where "Chapter 5, 5.11, DELETE CHARACTER DCH, Notes 2-3 and algorithm, p. 5-144 to 5-145")
             (:doc :dec-std-070 :where "Chapter 5, 5.4.3, Margins And Scrolling, table of controls affected by the margins, p. 5-24"))
-  :status :draft
+  :status :verified-provisional
   :tests ((test :slug :insert :kind :grid
             :steps ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123"))
                     (:send (:csi "?69" #\h) (:csi "10;20" #\s) (:csi "5;12" #\H) (:csi "2" #\@))
@@ -463,7 +463,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.11, DELETE LINE DL, Description and algorithm, p. 5-148 to 5-149")
             (:doc :dec-std-070 :where "Chapter 5, 5.14.2, Scroll Up and 5.14.3 Scroll Down, p. 5-210 to 5-211"))
   :notes "STD 070 also moves the cursor to the left margin after IL and DL; that cursor rule is not tested here."
-  :status :draft
+  :status :verified-provisional
   :tests ((test :slug :insert :kind :grid
             :steps ((:send (:csi "2;1" #\H) (:repeat 30 (:text "B")) (:csi "3;1" #\H) (:repeat 30 (:text "C"))
                            (:csi "4;1" #\H) (:repeat 30 (:text "D")) (:csi "5;1" #\H) (:repeat 30 (:text "E"))

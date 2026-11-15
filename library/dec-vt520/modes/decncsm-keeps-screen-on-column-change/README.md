@@ -10,7 +10,7 @@ The whole top part of the screen, from the title down to the row of digit groups
 
 ![Keeping the screen when switching between 80 and 132 columns as the original showed it](exemplar.png)
 
-Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T193234Z-2963`, 2026-11-15T19:32:34Z, test `dec-vt520/modes/decncsm-keeps-screen-on-column-change#demo`</sub>
+Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt520/modes/decncsm-keeps-screen-on-column-change#demo`</sub>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware. xterm changes its window size to switch to 132 columns.
 
@@ -18,8 +18,9 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | 🚫 unsupported |  |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | 🚫 unsupported |  |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png) |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | [screenshot demo](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png) |
 
 ## Sources
 

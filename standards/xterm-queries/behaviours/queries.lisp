@@ -13,10 +13,10 @@
   :notes "ctlseqs fixes only the reply's frame (DCS > | text ST); the name(version) spelling inside it is xterm's own, so the scored tests accept any text."
   :tests ((test :slug :no-parameter :kind :reply
             :steps ((:send (:csi ">" #\q))
-                    (:expect-reply (:dcs :private ">" :final #\| :payload (:str)))))
+                    (:expect-reply (:dcs :terminator :st :private ">" :final #\| :payload (:str)))))
           (test :slug :zero-parameter :kind :reply
             :steps ((:send (:csi ">0" #\q))
-                    (:expect-reply (:dcs :private ">" :final #\| :payload (:str)))))
+                    (:expect-reply (:dcs :terminator :st :private ">" :final #\| :payload (:str)))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Asking the terminal for its name and version")
@@ -29,7 +29,7 @@
                            (:csi "9;1" #\H)
                            (:text "Another terminal names itself instead of XTerm(412); no answer is a failure."))
                     (:send (:csi ">0" #\q))
-                    (:expect-reply (:dcs :private ">" :final #\| :payload (:str)))
+                    (:expect-reply (:dcs :terminator :st :private ">" :final #\| :payload (:str)))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:snapshot)))))
 
@@ -48,10 +48,10 @@
   :notes "The tests check the validity flag 1 and the echoed name; the value depends on the terminal's configuration (xterm 412 answers Co=256 and TN=xterm). ctlseqs does not say whether the hexadecimal digits are upper or lower case; xterm echoes the name as it was sent, so the requests use lower case."
   :tests ((test :slug :colours :kind :reply
             :steps ((:send (:dcs "+q436f"))
-                    (:expect-reply (:dcs :params (1) :intermediate "+" :final #\r :payload (:prefix "436f=")))))
+                    (:expect-reply (:dcs :terminator :st :params (1) :intermediate "+" :final #\r :payload (:prefix "436f=")))))
           (test :slug :terminal-name :kind :reply
             :steps ((:send (:dcs "+q544e"))
-                    (:expect-reply (:dcs :params (1) :intermediate "+" :final #\r :payload (:prefix "544e=")))))
+                    (:expect-reply (:dcs :terminator :st :params (1) :intermediate "+" :final #\r :payload (:prefix "544e=")))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Asking the terminal for one of its capabilities by name")
@@ -66,7 +66,7 @@
                            (:csi "10;1" #\H)
                            (:text "number may differ, but ESC P 1 + r 4 3 6 f = must be there."))
                     (:send (:dcs "+q436f"))
-                    (:expect-reply (:dcs :params (1) :intermediate "+" :final #\r :payload (:prefix "436f=")))
+                    (:expect-reply (:dcs :terminator :st :params (1) :intermediate "+" :final #\r :payload (:prefix "436f=")))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:snapshot)))))
 
@@ -85,7 +85,7 @@
   :notes "The test does not constrain the payload: ctlseqs shows none, and some later implementers echo the name after the r."
   :tests ((test :slug :unknown-name :kind :reply
             :steps ((:send (:dcs "+q7a7a"))
-                    (:expect-reply (:dcs :params (0) :intermediate "+" :final #\r))))
+                    (:expect-reply (:dcs :terminator :st :params (0) :intermediate "+" :final #\r))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Being told plainly that a capability is unknown")
@@ -98,7 +98,7 @@
                            (:csi "9;1" #\H)
                            (:text "The 0 means \"not known\". A 1 there, or no answer at all, is a failure."))
                     (:send (:dcs "+q7a7a"))
-                    (:expect-reply (:dcs :params (0) :intermediate "+" :final #\r))
+                    (:expect-reply (:dcs :terminator :st :params (0) :intermediate "+" :final #\r))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:snapshot)))))
 

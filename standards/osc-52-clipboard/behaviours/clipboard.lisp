@@ -14,10 +14,10 @@
   :notes "Reading the selection is GetSelection, one of the window operations xterm disallows by default; a terminal that copies but refuses to report is unsupported here because the copy cannot be observed in-band. xterm 412 crashed (segmentation fault, under Xvfb) on OSC 52 ; c ; ! — data that is neither base64 nor ?, which ctlseqs says clears the selection — so no test sends it."
   :tests ((test :slug :clipboard :kind :reply
             :steps ((:send (:osc "52;c;aGVsbG8=") (:osc "52;c;?"))
-                    (:expect-reply (:osc :payload "52;c;aGVsbG8="))))
+                    (:expect-reply (:osc :terminator :st :payload "52;c;aGVsbG8="))))
           (test :slug :primary :kind :reply
             :steps ((:send (:osc "52;p;d29ybGQ=") (:osc "52;p;?"))
-                    (:expect-reply (:osc :payload "52;p;d29ybGQ="))))
+                    (:expect-reply (:osc :terminator :st :payload "52;p;d29ybGQ="))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Copying to the clipboard from a program, and reading it back")
@@ -29,6 +29,6 @@
                            (:csi "9;1" #\H)
                            (:text "Other letters after c ; mean the clipboard holds something else."))
                     (:send (:osc "52;c;dHRlc3Q=") (:osc "52;c;?"))
-                    (:expect-reply (:osc :payload "52;c;dHRlc3Q="))
+                    (:expect-reply (:osc :terminator :st :payload "52;c;dHRlc3Q="))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:snapshot)))))

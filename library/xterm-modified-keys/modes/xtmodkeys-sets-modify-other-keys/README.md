@@ -10,7 +10,7 @@ The extended keyboard setting (number 4) was set to level 2 and the terminal was
 
 ![Asking the keyboard to report Ctrl and Alt combinations in full as the original showed it](exemplar.png)
 
-Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#demo`</sub>
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where modifyOtherKeys comes from, so it is the reference itself; the picture is xterm's own window.
 
@@ -18,9 +18,9 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.card.md#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.txt) |
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194449Z.lisp.card.md#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194449Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194449Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.txt) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222042Z.lisp.card.md#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T222042Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.png) |
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194448Z.lisp.card.md#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194448Z.lisp.evidence/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys--demo.png) |
 
 ## Sources

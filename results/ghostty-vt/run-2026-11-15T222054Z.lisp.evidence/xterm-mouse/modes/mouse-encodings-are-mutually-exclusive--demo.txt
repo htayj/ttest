@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 50
++--------------------------------------------------------------------------------+
+|Choosing how mouse reports are spelled                                          |
+|                                                                                |
+|The modern spelling (setting 1006) was chosen. Is it on?                        |
+|Correct answer:      DECRQM says ?1006 is set (1)                               |
+|Terminal answered:   DECRQM says ?1006 is set (1)                               |
+|                                                                                |
+|Then another spelling (setting 1015) was chosen. Is 1006 still on?              |
+|Correct answer:      DECRQM says ?1006 is reset (2)                             |
+|Terminal answered:   DECRQM says ?1006 is set (1)                               |
+|                                                                                |
+|Each pair of lines should match.                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

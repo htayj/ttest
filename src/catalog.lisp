@@ -378,6 +378,16 @@
            (eq (first options) :name)
            (stringp (second options)))))
 
+(defun variadic-form-valid-p (form element-p named-count)
+  (let* ((arguments (rest form))
+         (position (position :name arguments))
+         (elements (if position (subseq arguments 0 position) arguments)))
+    (and elements
+         (every element-p elements)
+         (or (null position)
+             (and (name-options-p (nthcdr position arguments))
+                  (or (null named-count) (= named-count (length elements))))))))
+
 (defun sequence-form-problem (form)
   (if (not (and (consp form) (proper-list-p form)))
       (format nil "~S is not a sequence form" form)
@@ -395,9 +405,8 @@
                                        (stringp (second form))
                                        (name-options-p (cddr form))))
                 (:text (and (= 2 (length form)) (stringp (second form))))
-                (:c0 (and (rest form) (every #'c0-name-p (rest form))))
-                (:bytes (and (rest form)
-                             (every (lambda (x) (typep x '(unsigned-byte 8))) (rest form))))
+                (:c0 (variadic-form-valid-p form #'c0-name-p 1))
+                (:bytes (variadic-form-valid-p form (lambda (x) (typep x '(unsigned-byte 8))) nil))
                 (:repeat (and (<= 3 (length form)) (typep (second form) '(integer 0))))
                 (:decscl (decscl-form-p form))
                 (t (return-from sequence-form-problem
@@ -530,8 +539,22 @@
 
 (defun status-params-problem (params)
   (cond ((and (consp params) (eq :sgr-set (first params)))
-         (unless (every (lambda (n) (typep n '(integer 0))) (rest params))
-           (format nil ":params (:sgr-set …) takes SGR numbers, not ~S" params)))
+         (unless (and (proper-list-p params)
+                      (every (lambda (item)
+                               (or (typep item '(integer 0))
+                                   (and (consp item) (proper-list-p item)
+                                        (member (first item) '(38 48 58))
+                                        (case (second item)
+                                          (5 (and (= 3 (length item))
+                                                  (typep (third item) '(integer 0))))
+                                          (2 (and (or (= 5 (length item))
+                                                      (and (= 6 (length item))
+                                                           (member (third item) '(nil 0))))
+                                                  (every (lambda (n) (typep n '(integer 0)))
+                                                         (if (= 6 (length item))
+                                                             (cdddr item) (cddr item)))))))))
+                             (rest params)))
+           (format nil ":params (:sgr-set …) takes SGR numbers or colour groups, not ~S" params)))
         (t (handler-case (progn (check-pattern (list :csi :params params)) nil)
              (protocol-error (condition) (ttest-error-message condition))))))
 
@@ -553,14 +576,14 @@
 
 (defun cursor-report-problem (step-form arguments)
   (if (not (and arguments
-                (keyword-arguments-p arguments '(:row :col :page :origin :pending-wrap :attrs :gl :gr
+                (keyword-arguments-p arguments '(:row :col :page :origin :pending-wrap :protected :ss2 :ss3 :attrs :gl :gr
                                                  :g0 :g1 :g2 :g3 :charset-sizes))))
-      (format nil "~S takes one or more of :row :col :page :origin :pending-wrap :attrs :gl :gr :g0 :g1 :g2 :g3 :charset-sizes"
+      (format nil "~S takes one or more of :row :col :page :origin :pending-wrap :protected :ss2 :ss3 :attrs :gl :gr :g0 :g1 :g2 :g3 :charset-sizes"
               step-form)
       (destructuring-bind (&key (row 1) (col 1) (page 1) origin pending-wrap attrs (gl 0) (gr 0)
-                             g0 g1 g2 g3 charset-sizes)
+                             g0 g1 g2 g3 charset-sizes protected ss2 ss3)
           arguments
-        (declare (ignore origin pending-wrap))
+        (declare (ignore origin pending-wrap protected ss2 ss3))
         (cond ((not (and (cursor-position-spec-p row) (cursor-position-spec-p col)))
                (format nil "~S: :row and :col take position specs" step-form))
               ((not (typep page '(integer 1)))

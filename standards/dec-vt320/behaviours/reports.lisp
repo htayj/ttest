@@ -411,10 +411,10 @@
   :notes "Disputed. The VT320 user guide, the VT3xx Text Programming manual and the VT510 manual all print 0 = valid, 1 = invalid. DEC STD 070 (p. 5-197) prints 1 = successful, 0 = unknown, and says the unknown reply is always DCS 0 $ r ST. vttest's source records that a real VT420 sent DCS 1 $ r for valid requests (contrary to the VT420 manual); xterm and libvterm follow the hardware. No VT320 observation is known. This behaviour states the VT320 manuals' rule and is :disputed: esctest2, vttest and libvterm all expect 1 for a valid request, and xterm-320 and ghostty-vt both answer that way. Verification notes: the VT3xx Text Programming manual (p. 228) and the VT510 manual print the same 0 = valid examples, so DEC's own manuals agree with each other against STD 070 and the VT420 hardware; the dispute cannot be settled without a VT320 or VT420 observation."
   :tests ((test :slug :valid :kind :reply
             :steps ((:send (:dcs "$qm"))
-                    (:expect-reply (:dcs :params (0) :intermediate "$" :final #\r :payload (:str)))))
+                    (:expect-reply (:dcs :terminator :st :params (0) :intermediate "$" :final #\r :payload (:str)))))
           (test :slug :invalid :kind :reply
             :steps ((:send (:dcs "$qz"))
-                    (:expect-reply (:dcs :params (1) :intermediate "$" :final #\r :payload ""))))
+                    (:expect-reply (:dcs :terminator :st :params (1) :intermediate "$" :final #\r :payload ""))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H)
@@ -430,10 +430,10 @@
                            (:csi "15;1" #\H)
                            (:text "DEC's later documents and xterm swap the two digits; this is disputed.")
                            (:dcs "$qm"))
-                    (:expect-reply (:dcs :params (0) :intermediate "$" :final #\r :payload (:str)))
+                    (:expect-reply (:dcs :terminator :st :params (0) :intermediate "$" :final #\r :payload (:str)))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:send (:dcs "$qz"))
-                    (:expect-reply (:dcs :params (1) :intermediate "$" :final #\r :payload ""))
+                    (:expect-reply (:dcs :terminator :st :params (1) :intermediate "$" :final #\r :payload ""))
                     (:show-observation :at (13 1) :label "Terminal answered:   ")
                     (:send (:csi "17;1" #\H))
                     (:snapshot)))))
@@ -496,8 +496,18 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.13.2 Terminal State Interrogation, DECCIR, Sflag, p. 5-201")
             (:doc :ctlseqs :where "CSI Ps $ w"))
   :status :verified-provisional
-  :notes "Observable only where DECRQPSR is answered (xterm at decTerminalID 320 and up; not ghostty-vt). The SS2/SS3 bits of Sflag are not checked: the runner's DECCIR decoding has no key for them (an SS2 sent just before DECRQPSR would leave one pending)."
-  :tests ((test :slug :pending-wrap :kind :presentation
+  :notes "Observable only where DECRQPSR is answered (xterm at decTerminalID 320 and up; not ghostty-vt). Pending SS2 and SS3 are checked before and after a printable character consumes the shift."
+  :tests ((test :slug :pending-ss2 :kind :presentation
+            :steps ((:send (:esc "N"))
+                    (:expect-cursor-report :ss2 t :ss3 nil)
+                    (:send (:text "A"))
+                    (:expect-cursor-report :ss2 nil :ss3 nil)))
+          (test :slug :pending-ss3 :kind :presentation
+            :steps ((:send (:esc "O"))
+                    (:expect-cursor-report :ss2 nil :ss3 t)
+                    (:send (:text "A"))
+                    (:expect-cursor-report :ss2 nil :ss3 nil)))
+          (test :slug :pending-wrap :kind :presentation
             :steps ((:send (:csi "?7" #\h) (:csi "3;999" #\H) (:text "x"))
                     (:expect-cursor-report :pending-wrap t)
                     (:send (:csi "3;1" #\H))
@@ -549,7 +559,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.13.2 Terminal State Interrogation, DECCIR, Srend, p. 5-200")
             (:doc :ctlseqs :where "CSI Ps $ w"))
   :status :verified-provisional
-  :notes "Observable only where DECRQPSR is answered (xterm at decTerminalID 320 and up; not ghostty-vt). The VT3xx manual also lists an invisible bit (bit 5) in Srend; STD 070 (p. 5-200) says bit 5 is always 0, so it is not checked. Satt (selective erase) is not checked: the runner does not decode it, and xterm reports its protection mode there rather than the current attribute."
+  :notes "Observable only where DECRQPSR is answered (xterm at decTerminalID 320 and up; not ghostty-vt). The VT3xx manual also lists an invisible bit (bit 5) in Srend; STD 070 (p. 5-200) says bit 5 is always 0, so it is not checked. Satt bit 0 is checked separately by deccir-reports-character-protection."
   :tests ((test :slug :bold-underline :kind :presentation
             :steps ((:send (:csi "1;4" #\m))
                     (:expect-cursor-report :attrs (:bold :underline))))
@@ -731,7 +741,7 @@
   :description "CSI & u asks for the user-preferred supplemental set; the terminal answers with DECAUPSS, DCS 0 ! u % 5 ST for DEC Supplemental Graphic (the factory setting) or DCS 1 ! u A ST for ISO Latin-1 Supplemental."
   :plain-title "Asking which set of accented letters the user prefers"
   :explain "A VT320 has two extra character sets for accented letters and symbols, DEC's own and the international Latin-1 set; the user picks one in the terminal's settings, and DEC's is the factory choice. A program can ask which one is picked, so that it sends accented letters in the codes the terminal will show correctly."
-  :you-should-see "The terminal, with its factory settings, was asked which extra character set the user prefers. The line \"Terminal answered:\" must match the correct answer above it, ESC P 0 ! u % 5 ESC \\, which names DEC's own set. ESC P 1 ! u A ESC \\ would name the Latin-1 set, right only if the user changed the setting; any other letters after the u name a set that is not a supplemental set at all; \"(no answer)\" means the terminal does not answer the question."
+  :you-should-see "The terminal, with its factory settings, was asked which extra character set the user prefers. The line \"Terminal answered:\" must match the correct answer above it, ESC P 0 ! u % 5 ESC \\, which names DEC's own set. ESC P 1 ! u A ESC \\ names the equally valid Latin-1 preference; any other letters after the u name a set that is not a supplemental set at all; \"(no answer)\" means the terminal does not answer the question."
   :exemplar (:system :xterm-320 :stand-in t
              :caveat "Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware. In UTF-8 xterm reports ASCII here, so its picture shows a wrong answer.")
   :sequences ((:csi "&" #\u :name "DECRQUPSS")
@@ -743,10 +753,11 @@
             (:doc :dec-std-070 :where "Chapter 5, DECRQUPSS, p. 5-125")
             (:doc :ctlseqs :where "CSI & u"))
   :status :draft
-  :notes "The test expects the factory setting, DEC Supplemental; a terminal whose user picked Latin-1 rightly answers DCS 1 ! u A ST and fails here (the matcher cannot accept either pair while rejecting mixed ones). xterm 412 in UTF-8 answers DCS 0 ! u B ST (ASCII), which is neither documented answer."
+  :notes "The test accepts DEC Supplemental (flag 0, designation %5) or ISO Latin-1 Supplemental (flag 1, designation A), pairing each flag with its documented designation. xterm 412 in UTF-8 answers DCS 0 ! u B ST (ASCII), which is neither documented answer."
   :tests ((test :slug :factory-default :kind :reply
             :steps ((:send (:csi "&" #\u))
-                    (:expect-reply (:dcs :params (0) :intermediate "!" :final #\u :payload "%5"))))
+                    (:expect-reply (:or (:dcs :params (0) :intermediate "!" :final #\u :payload "%5" :terminator :st)
+                                       (:dcs :params (1) :intermediate "!" :final #\u :payload "A" :terminator :st)))))
           (test :slug :demo :kind :reply
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Asking which set of accented letters the user prefers")
@@ -758,7 +769,43 @@
                            (:text "ESC P 1 ! u A ESC \\ would name the Latin-1 set instead; any other letters")
                            (:csi "10;1" #\H) (:text "after the u name no supplemental set at all.")
                            (:csi "&" #\u))
-                    (:expect-reply (:dcs :params (0) :intermediate "!" :final #\u :payload "%5"))
+                    (:expect-reply (:or (:dcs :params (0) :intermediate "!" :final #\u :payload "%5" :terminator :st)
+                                       (:dcs :params (1) :intermediate "!" :final #\u :payload "A" :terminator :st)))
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:send (:csi "12;1" #\H))
+                    (:snapshot)))))
+
+(behaviour :id dec-vt320/reports/deccir-reports-character-protection :origin :dec-vt320
+  :title "DECCIR Satt reports the selective-erase attribute"
+  :description "Satt bit 0 is set when the current character attribute is protected from selective erase."
+  :plain-title "Asking whether saved-cursor text is protected from erasing"
+  :explain "The full cursor report includes whether newly written text is protected from selective erasing. A program saving this report needs that flag to restore the protection correctly."
+  :you-should-see "Protection is switched on and then off. The two answers should say protected T and protected NIL respectively. A second T means the report kept protection switched on after it was cleared."
+  :exemplar (:system :xterm-320 :stand-in t
+             :caveat "Stand-in: xterm configured as a VT320, not DEC firmware. xterm keeps the report's protection bit set after protection is cleared, so this picture shows a failing answer.")
+  :sequences ((:csi "1$" #\w :name "DECRQPSR")
+              (:dcs "1$uPr;Pc;Pp;Srend;Satt;Sflag;Pgl;Pgr;Scss;Sdesig" :name "DECCIR")
+              (:csi "Ps\"" #\q :name "DECSCA"))
+  :area :reports :observability (:presentation) :encoding-axis :any :detection :none :level 3
+  :sources ((:doc :dec-vt330-vt340-doc :where "Chapter 12, Cursor Information Report (DECCIR), Satt, p. 213")
+            (:doc :dec-std-070 :where "Chapter 5, 5.13.2 Terminal State Interrogation, DECCIR, Satt, p. 5-200"))
+  :status :draft
+  :notes "xterm reports its protection mode rather than the current attribute: clearing DECSCA leaves Satt bit 0 set. Kept separate from Srend rendition coverage because that independent check passes. No passing reference is available."
+  :tests ((test :slug :on-and-off :kind :presentation
+            :steps ((:send (:csi "1\"" #\q))
+                    (:expect-cursor-report :protected t)
+                    (:send (:csi "0\"" #\q))
+                    (:expect-cursor-report :protected nil)))
+          (test :slug :demo :kind :presentation
+            :steps ((:send (:csi "2" #\J) (:csi "" #\H)
+                           (:text "Asking whether saved-cursor text is protected from erasing")
+                           (:csi "3;1" #\H) (:text "Protection switched on, then off; the report should follow it.")
+                           (:csi "5;1" #\H) (:text "Correct answer:      DECCIR reports protected T")
+                           (:csi "8;1" #\H) (:text "Correct answer:      DECCIR reports protected NIL")
+                           (:csi "1\"" #\q))
+                    (:expect-cursor-report :protected t)
+                    (:send (:csi "0\"" #\q))
+                    (:show-observation :at (6 1) :label "Terminal answered:   ")
+                    (:expect-cursor-report :protected nil)
+                    (:show-observation :at (9 1) :label "Terminal answered:   ")
                     (:snapshot)))))

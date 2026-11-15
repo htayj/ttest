@@ -14,6 +14,7 @@
        ttest known RUN-PATH [--out PATH]
        ttest library [--out DIR] [--import-exemplars RUN-PATH]
        ttest report [--out PATH]   (also rewrites each run's .card.md beside PATH)
+       ttest prune-runs [--delete] (dry run by default)
        ttest site [--out DIR]     (the public HTML scorecard site; default _site/)")
 
 (defun usage-fail (control &rest arguments)
@@ -444,6 +445,13 @@
                    1
                    0)))))))
 
+(defun command-prune-runs (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments :flags '("delete"))
+    (expect-positionals positionals 0 "prune-runs")
+    (let ((root (system-root)))
+      (prune-runs (load-catalog root) root :delete (getf options :delete)))
+    0))
+
 (defun dispatch-command (argv)
   (let ((command (first argv))
         (arguments (rest argv)))
@@ -457,6 +465,7 @@
           ((string= command "known") (command-known arguments))
           ((string= command "library") (command-library arguments))
           ((string= command "report") (command-report arguments))
+          ((string= command "prune-runs") (command-prune-runs arguments))
           ((string= command "site") (command-site arguments))
           ((string= command "functions") (command-functions arguments))
           ((string= command "verify") (command-verify arguments))

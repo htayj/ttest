@@ -8,8 +8,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/xterm_save.py test_XtermSave_SaveSetState / SaveResetState: DECAWM saved set (or reset), toggled, restored, observed through wrapping" :agrees t)
                 (:suite :vttest :where "no XTSAVE test" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTSAVE and XTRESTORE; no matching test in t/" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :pass :tier 1))
   :status :verified)
 
 (verification :behaviour xterm/queries/xtsmgraphics-answers-in-same-form
@@ -18,8 +18,8 @@
   :cross-suite ((:suite :esctest2 :where "no XTSMGRAPHICS test" :agrees :not-covered)
                 (:suite :vttest :where "sixel.c draws, no attribute query" :agrees :not-covered)
                 (:suite :libvterm :where "no graphics" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm/queries/xtqallowed-lists-allowed-features
@@ -28,8 +28,8 @@
   :cross-suite ((:suite :esctest2 :where "no OSC 60/61 test" :agrees :not-covered)
                 (:suite :vttest :where "no OSC 60/61 test" :agrees :not-covered)
                 (:suite :libvterm :where "no OSC 60/61" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes
@@ -38,8 +38,8 @@
   :cross-suite ((:suite :esctest2 :where "no XTPUSHSGR test" :agrees :not-covered)
                 (:suite :vttest :where "no XTPUSHSGR test" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTPUSHSGR and XTPOPSGR; no matching test in t/" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :fail :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :fail :tier 1))
   :notes "libghostty-vt (cross-check) does not implement the stack and fails rather than scoring unsupported, since the DECRQSS route cannot tell an ignored push from a wrong pop."
   :status :verified)
 
@@ -51,6 +51,6 @@
                  :notes "That test predates the 383 split: esccmd.ReverseWraparound() switches to mode 1045 (XTREVWRAP2) for xterm 383 and later, and bs.py encodes the wrapped-line condition for 45. This behaviour only backs up across a line that wrapped, which both readings cover.")
                 (:suite :vttest :where "main.c resets ?45 before the movement tests; no reverse-wrap test" :agrees :not-covered)
                 (:suite :libvterm :where "t/20state_wrapping.test has no reverse wrap" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :pass :tier 2))
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :pass :tier 2))
   :status :verified)

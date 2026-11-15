@@ -14,17 +14,21 @@
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, Delete Character (DCH)")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing, Delete Character (DCH)"))
   :status :verified-provisional
-  :notes "Only DEC STD 070 states the clamp: its algorithm limits n to the distance from the cursor to the right margin (n = margin - column + 1). The VT102 User Guide and the VT220 manual describe the deletion and the blanks that enter at the right margin without saying what an oversized count does; they are cited for the base effect only. ECMA-48 8.3.26 leaves the case open, so the rule is DEC's. Content is read on the grid route only: xterm 412's DECRQCRA reports the characters cells held before a character shift (ScrnInsertChar/ScrnDeleteChar in screen.c do not move the charSeen array the checksum reads), so the checksum route misreads shifted cells; on the xterm-102 stand-in at Level 1 the scored tests are therefore unobservable and the evidence is ghostty-vt's pass plus the xterm picture."
+  :notes "Only DEC STD 070 states the clamp: its algorithm limits n to the distance from the cursor to the right margin (n = margin - column + 1). The VT102 User Guide and the VT220 manual describe the deletion and the blanks that enter at the right margin without saying what an oversized count does; they are cited for the base effect only. ECMA-48 8.3.26 leaves the case open, so the rule is DEC's. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report."
   :tests ((test :slug :past-line-end :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "ABCDEFGHIJ")
                            (:csi "4;1" #\H) (:text "next row")
                            (:csi "3;5" #\H) (:csi "99" #\P))
-                    (:via (:grid (:expect-grid (:row 3 "ABCD") (:row 4 "next row") (:cursor 3 5))))))
+                    (:via (:grid (:expect-grid (:row 3 "ABCD") (:row 4 "next row") (:cursor 3 5)))
+                          (:checksum (:expect-grid (:row 3 "ABCD") (:row 4 "next row") (:cursor 3 5))))))
           (test :slug :near-right-edge :kind :grid
             :steps ((:send (:csi "3;999" #\H) (:csi "4" #\D) (:text "ABCDE")
                            (:csi "4;1" #\H) (:text "next row")
                            (:csi "3;999" #\H) (:csi "2" #\D) (:csi "9" #\P))
                     (:via (:grid (:expect-grid (:cell 3 (:cols -3) "B") (:cell 3 (:cols -2) " ")
+                                  (:cell 3 (:cols -1) " ") (:cell 3 (:cols) " ")
+                                  (:row 4 "next row") (:cursor 3 (:cols -2))))
+                          (:checksum (:expect-grid (:cell 3 (:cols -3) "B") (:cell 3 (:cols -2) " ")
                                   (:cell 3 (:cols -1) " ") (:cell 3 (:cols) " ")
                                   (:row 4 "next row") (:cursor 3 (:cols -2)))))))
           (test :slug :demo :kind :grid
@@ -48,6 +52,9 @@
                     (:via (:grid (:expect-grid (:row 6 "ABCD")
                                   (:row 7 "Row 7 must stay as it is: the deletion stops at the end of row 6.")
                                   (:cursor 6 5)))
+                          (:checksum (:expect-grid (:row 6 "ABCD")
+                                  (:row 7 "Row 7 must stay as it is: the deletion stops at the end of row 6.")
+                                  (:cursor 6 5)))
                           (:cpr (:expect-cursor 6 5)))
                     (:snapshot)))))
 
@@ -66,11 +73,12 @@
   :sources ((:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, DELETE CHARACTER (DCH), Levels 1X, 2-4, p. 5-144, Note 4")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, Delete Character (DCH)"))
   :status :verified-provisional
-  :notes "STD 070 states the rule outright (Note 4: the Active Position is not affected); the VT102 User Guide only implies it by describing the deletion as starting at, and the shift as moving characters towards, the cursor position. A ctlseqs citation was dropped by the source audit: its DCH entry names the function and says nothing about the cursor. Content is read on the grid route only: xterm 412's DECRQCRA reports the characters cells held before a character shift (ScrnInsertChar/ScrnDeleteChar in screen.c do not move the charSeen array the checksum reads), so the checksum route misreads shifted cells; the cursor side is CPR-observable everywhere."
+  :notes "STD 070 states the rule outright (Note 4: the Active Position is not affected); the VT102 User Guide only implies it by describing the deletion as starting at, and the shift as moving characters towards, the cursor position. A ctlseqs citation was dropped by the source audit: its DCH entry names the function and says nothing about the cursor. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report."
   :tests ((test :slug :mid-line :kind :cursor
             :steps ((:send (:csi "5;1" #\H) (:text "abcdefghij") (:csi "5;3" #\H) (:csi "2" #\P))
                     (:expect-cursor 5 3)
                     (:via (:grid (:expect-grid (:row 5 "abefghij") (:cursor 5 3)))
+                          (:checksum (:expect-grid (:row 5 "abefghij") (:cursor 5 3)))
                           (:cpr (:expect-cursor 5 3)))))
           (test :slug :past-line-end :kind :cursor
             :steps ((:send (:csi "5;10" #\H) (:csi "200" #\P))
@@ -115,10 +123,11 @@
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.6 Cursor Positioning, note on Pn")
             (:doc :ecma-48-5 :where "F.4.2 ZDM, note 1 (zero as default in the first edition)"))
   :status :draft
-  :notes "Origin is the ECMA-48 1st-edition rule (a parameter of 0 means the default), withdrawn by the 5th edition but kept by every DEC terminal; the same origin as dec-vt100/cursor/cup-zero-parameter-means-one, and it is homed here because the VT102 is the first DEC terminal with DCH, IL and DL. The VT102 User Guide states the rule only in its cursor-positioning note (its editing section is silent); DEC STD 070 states it for each of DCH, IL and DL at Level 1X, and the VT220 manual repeats it for its editing section. Content is read on the grid route only: xterm 412's DECRQCRA reports the characters cells held before a character shift (ScrnInsertChar/ScrnDeleteChar in screen.c do not move the charSeen array the checksum reads), so the checksum route misreads shifted cells. Still :draft after verification: the xterm-102 stand-in at Level 1 cannot observe the content, and libghostty-vt (the cross-check) fails all three tests, treating an explicit 0 as 'delete or insert nothing'; the manuals are unambiguous, so that is recorded as the emulator's deviation, not a doubt about the rule."
+  :notes "Origin is the ECMA-48 1st-edition rule (a parameter of 0 means the default), withdrawn by the 5th edition but kept by every DEC terminal; the same origin as dec-vt100/cursor/cup-zero-parameter-means-one, and it is homed here because the VT102 is the first DEC terminal with DCH, IL and DL. The VT102 User Guide states the rule only in its cursor-positioning note (its editing section is silent); DEC STD 070 states it for each of DCH, IL and DL at Level 1X, and the VT220 manual repeats it for its editing section. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report. Retained :draft: the planned xterm-102 reference cannot observe the content and ghostty-vt treats an explicit zero as no edit. A passing unplanned xterm-420 checksum observer alone does not meet the promotion rule."
   :tests ((test :slug :dch :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "ABCDEF") (:csi "3;2" #\H) (:csi "0" #\P))
-                    (:via (:grid (:expect-grid (:row 3 "ACDEF"))))))
+                    (:via (:grid (:expect-grid (:row 3 "ACDEF")))
+                          (:checksum (:expect-grid (:row 3 "ACDEF"))))))
           (test :slug :il :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "one") (:csi "4;1" #\H) (:text "two")
                            (:csi "5;1" #\H) (:text "three") (:csi "4;1" #\H) (:csi "0" #\L))
@@ -154,6 +163,11 @@
                                   (:row 14 "    D") (:row 15 "    E")
                                   (:row 17 "Correct: 1234 has no gap, a blank row separates A from B, and the X line")
                                   (:cursor 15 1)))
+                          (:checksum (:expect-grid (:row 5 "Delete one character at the X:   1234")
+                                  (:row 8 "    A") (:row 9 "") (:row 10 "    B") (:row 11 "    C")
+                                  (:row 14 "    D") (:row 15 "    E")
+                                  (:row 17 "Correct: 1234 has no gap, a blank row separates A from B, and the X line")
+                                  (:cursor 15 1)))
                           (:cpr (:expect-cursor 15 1)))
                     (:send (:csi "20;1" #\H))
                     (:snapshot)))))
@@ -176,7 +190,7 @@
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, introduction (\"The cursor position does not change when inserting or deleting lines\" — says otherwise)")
             (:doc :ecma-48-5 :where "8.3.67 IL and 8.3.32 DL (\"moved to the line home position in the active line\")"))
   :status :draft
-  :notes "Disputed, and left :draft by verification (the verification record carries the libvterm disagreement; :status :disputed would keep the behaviour out of every run and exemplar import, so the design's rule for a disputed source — stay :draft — applies). For the rule: DEC STD 070 places IL and DL in the Level 1 editing extension (Levels 1X, 2-4) and both its Note 2 and its algorithms set the Active Position to the left margin of the active line; the VT220 manual's IL and DL table entries say the cursor is reset to the first column; ECMA-48 5th edition moves it to the line home position. Against it: the VT102 User Guide's introduction to 5.5.2.21 — the home standard's own document — says the cursor position does not change when inserting or deleting lines, and the VT220 manual copies that sentence into its 4.11 introduction, contradicting its own table; libvterm's state tests assert that IL leaves the cursor where it was and note that xterm and xfce4-terminal do the same (xterm 412 no longer does: util.c InsertLine/DeleteLine set the column to the left margin before shifting, and the xterm-102 stand-in passes). No VT102 firmware run exists to settle it; MAME's vt102 driver with user-supplied ROMs would. The tests assert the STD 070 / VT220 / ECMA-48 reading."
+  :notes "Retained :draft because the source audit is contradicted, not because disputed behaviours cannot run (they now run under --include-draft). The home manual conflicts with the asserted rule; the verification policy supports :draft for a contradicted source audit even though both emulators pass the competing reading. For the rule: DEC STD 070 places IL and DL in the Level 1 editing extension (Levels 1X, 2-4) and both its Note 2 and its algorithms set the Active Position to the left margin of the active line; the VT220 manual's IL and DL table entries say the cursor is reset to the first column; ECMA-48 5th edition moves it to the line home position. Against it: the VT102 User Guide's introduction to 5.5.2.21 — the home standard's own document — says the cursor position does not change when inserting or deleting lines, and the VT220 manual copies that sentence into its 4.11 introduction, contradicting its own table; libvterm's state tests assert that IL leaves the cursor where it was and note that xterm and xfce4-terminal do the same (xterm 412 no longer does: util.c InsertLine/DeleteLine set the column to the left margin before shifting, and the xterm-102 stand-in passes). No VT102 firmware run exists to settle it; MAME's vt102 driver with user-supplied ROMs would. The tests assert the STD 070 / VT220 / ECMA-48 reading."
   :tests ((test :slug :il :kind :cursor
             :steps ((:send (:csi "5;10" #\H) (:csi "" #\L))
                     (:expect-cursor 5 1)))
@@ -237,7 +251,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, INSERT LINE (IL), p. 5-146 and algorithm p. 5-147")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing, Insert Line (IL)"))
   :status :verified-provisional
-  :notes "The VT102 User Guide says lines moved past the bottom margin are lost; STD 070's algorithm limits the count to the lines left between the cursor line and the bottom margin and scrolls only the scroll area; the VT220 manual says the lesser number is inserted and that lines within the scrolling region move. The region itself (DECSTBM) is dec-vt100's. Grid route only (no checksum group: the shift is by whole lines, which xterm 412's checksum does follow, but the region tests need rows the stand-in cannot read at Level 1 anyway); on the xterm-102 stand-in the scored tests are unobservable and the evidence is ghostty-vt's pass plus the xterm picture."
+  :notes "The VT102 User Guide says lines moved past the bottom margin are lost; STD 070's algorithm limits the count to the lines left between the cursor line and the bottom margin and scrolls only the scroll area; the VT220 manual says the lesser number is inserted and that lines within the scrolling region move. The region itself (DECSTBM) is dec-vt100's. Content uses grid or calibrated checksum readback; capped Level 1/2 runs still hide the later checksum report."
   :tests ((test :slug :two-lines :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "r3") (:csi "4;1" #\H) (:text "r4")
                            (:csi "5;1" #\H) (:text "r5") (:csi "6;1" #\H) (:text "r6")
@@ -299,7 +313,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, DELETE LINE (DL), p. 5-148 and algorithm p. 5-149")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing, Delete Line (DL)"))
   :status :verified-provisional
-  :notes "The VT102 User Guide says the lines added \"to bottom of screen\" are blank (it does not say \"bottom margin\" here, though its IL entry does); the VT220 manual says blank lines are added at the bottom of the scrolling region and the lesser number is deleted, and STD 070's algorithm scrolls up only the scroll area and clamps the count. The region itself (DECSTBM) is dec-vt100's. Grid route only; on the xterm-102 stand-in the scored tests are unobservable and the evidence is ghostty-vt's pass plus the xterm picture."
+  :notes "The VT102 User Guide says the lines added \"to bottom of screen\" are blank (it does not say \"bottom margin\" here, though its IL entry does); the VT220 manual says blank lines are added at the bottom of the scrolling region and the lesser number is deleted, and STD 070's algorithm scrolls up only the scroll area and clamps the count. The region itself (DECSTBM) is dec-vt100's. Content uses grid or calibrated checksum readback; capped Level 1/2 runs still hide the later checksum report."
   :tests ((test :slug :two-lines :kind :grid
             :steps ((:send (:csi "4;1" #\H) (:text "r4") (:csi "5;1" #\H) (:text "r5")
                            (:csi "6;1" #\H) (:text "r6") (:csi "7;1" #\H) (:text "r7")
@@ -429,13 +443,16 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, INSERT OR REPLACE GRAPHIC CHARACTER, p. 5-139, Note 1 (continued p. 5-140)")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.6.4 Insert/Replace Mode (IRM) (\"Characters moved past the right margin are lost\")"))
   :status :verified-provisional
-  :notes "ECMA-48 7.2.10 says only that the character is inserted; that the shifted-out character is lost at the right margin is DEC's (VT102 User Guide: characters moved past the right margin are lost). IRM itself shifting the line is ecma-48's rule. Content is read on the grid route only: xterm 412's DECRQCRA reports the characters cells held before a character shift (ScrnInsertChar/ScrnDeleteChar in screen.c do not move the charSeen array the checksum reads), so the checksum route misreads shifted cells."
+  :notes "ECMA-48 7.2.10 says only that the character is inserted; that the shifted-out character is lost at the right margin is DEC's (VT102 User Guide: characters moved past the right margin are lost). IRM itself shifting the line is ecma-48's rule. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report."
   :tests ((test :slug :at-right-edge :kind :grid
             :steps ((:send (:csi "3;999" #\H) (:csi "4" #\D) (:text "ABCDE")
                            (:csi "4;1" #\H) (:text "next row")
                            (:csi "3;999" #\H) (:csi "4" #\D)
                            (:csi "4" #\h) (:text "xy") (:csi "4" #\l))
                     (:via (:grid (:expect-grid (:cell 3 (:cols -4) "x") (:cell 3 (:cols -3) "y")
+                                  (:cell 3 (:cols -2) "A") (:cell 3 (:cols -1) "B") (:cell 3 (:cols) "C")
+                                  (:row 4 "next row")))
+                          (:checksum (:expect-grid (:cell 3 (:cols -4) "x") (:cell 3 (:cols -3) "y")
                                   (:cell 3 (:cols -2) "A") (:cell 3 (:cols -1) "B") (:cell 3 (:cols) "C")
                                   (:row 4 "next row")))))
             :restore ((:send (:csi "4" #\l))))
@@ -444,6 +461,8 @@
                            (:csi "4;1" #\H) (:text "next row")
                            (:csi "3;1" #\H) (:csi "4" #\h) (:text "123") (:csi "4" #\l))
                     (:via (:grid (:expect-grid (:cell 3 1 "1") (:cell 3 4 "a") (:cell 3 6 "c") (:cell 3 (:cols) " ")
+                                  (:row 4 "next row")))
+                          (:checksum (:expect-grid (:cell 3 1 "1") (:cell 3 4 "a") (:cell 3 6 "c") (:cell 3 (:cols) " ")
                                   (:row 4 "next row")))))
             :restore ((:send (:csi "4" #\l))))
           (test :slug :demo :kind :grid
@@ -466,6 +485,8 @@
                     (:expect-cursor 7 77)
                     (:via (:grid (:expect-grid (:row 7 "Row 7 ends at the right edge ->                                         1234ABCD")
                                   (:row 8 "Row 8 must stay exactly like this.")))
+                          (:checksum (:expect-grid (:row 7 "Row 7 ends at the right edge ->                                         1234ABCD")
+                                  (:row 8 "Row 8 must stay exactly like this.")))
                           (:cpr (:expect-cursor 7 77)))
                     (:send (:csi "13;1" #\H))
                     (:snapshot))
@@ -487,12 +508,13 @@
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.22 Inserting and Replacing Characters, Insertion-Replacement Mode (IRM)")
             (:doc :dec-std-070 :where "Appendix D, D.6 Auto Wrap Mode, D.6.1 Description (the Last Column Flag), p. D-13"))
   :status :verified-provisional
-  :notes "STD 070 uses one procedure for replace and insert: the mode changes only whether the line shifts, then the Active Position advances (or sets the Last Column Flag) the same way. The VT102 User Guide describes insert mode only as moving the old characters right; it does not state the cursor rule, and is cited as the VT102's description of the mode. Content is read on the grid route only: xterm 412's DECRQCRA reports the characters cells held before a character shift (ScrnInsertChar/ScrnDeleteChar in screen.c do not move the charSeen array the checksum reads), so the checksum route misreads shifted cells."
+  :notes "STD 070 uses one procedure for replace and insert: the mode changes only whether the line shifts, then the Active Position advances (or sets the Last Column Flag) the same way. The VT102 User Guide describes insert mode only as moving the old characters right; it does not state the cursor rule, and is cited as the VT102's description of the mode. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report."
   :tests ((test :slug :advance :kind :cursor
             :steps ((:send (:csi "5;1" #\H) (:text "abcdef") (:csi "5;3" #\H)
                            (:csi "4" #\h) (:text "XYZ") (:csi "4" #\l))
                     (:expect-cursor 5 6)
                     (:via (:grid (:expect-grid (:row 5 "abXYZcdef") (:cursor 5 6)))
+                          (:checksum (:expect-grid (:row 5 "abXYZcdef") (:cursor 5 6)))
                           (:cpr (:expect-cursor 5 6))))
             :restore ((:send (:csi "4" #\l))))
           (test :slug :last-column :kind :cursor
@@ -501,6 +523,7 @@
                     (:send (:text "y") (:csi "4" #\l))
                     (:expect-cursor 6 2)
                     (:via (:grid (:expect-grid (:cell 5 (:cols) "x") (:cell 6 1 "y") (:cursor 6 2)))
+                          (:checksum (:expect-grid (:cell 5 (:cols) "x") (:cell 6 1 "y") (:cursor 6 2)))
                           (:cpr (:expect-cursor 6 2))))
             :restore ((:send (:csi "4" #\l))))
           (test :slug :demo :kind :cursor

@@ -135,7 +135,7 @@
             (:doc :dec-std-070 :where "Chapter 5, DECSERA, p. 5-172")
             (:doc :dec-vt510-doc :where "DECSERA—Selective Erase Rectangular Area"))
   :notes "On the checksum route the protected cells are expected with the protection attribute (DECRQCRA adds 4 for a protected cell); the grid route reads characters only."
-  :status :draft
+  :status :verified-provisional
   :tests ((test :slug :selective :kind :grid
             :steps ((:send (:csi "0\"" #\q) (:csi "5;10" #\H) (:text "AAAAA") (:csi "1\"" #\q) (:text "PPPPP")
                            (:csi "0\"" #\q) (:text "AAAAA") (:csi "20;1" #\H))

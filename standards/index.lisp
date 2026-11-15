@@ -113,7 +113,7 @@
   :includes ((:dec-vt102)
              (:ecma-48 :functions (ICH ECH))
              (:ecma-35 :functions (LS2 LS3 LS1R LS2R LS3R SS2 SS3 S7C1T S8C1T)))
-  :reference-impl (:subjects (:xterm-220) :max-level 2 :stand-in t :cross-check (:ghostty-vt)
+  :reference-impl (:subjects (:xterm-220 :xterm-220-8bit) :max-level 2 :stand-in t :cross-check (:ghostty-vt)
                    :notes "No VT220 emulator runs without ROMs; xterm with decTerminalID 220 stands in (MAME vt240 later).")
   :sources ((:doc :dec-vt220-doc)))
 
@@ -163,7 +163,7 @@
 (standard :id :dec-vt520 :kind :hardware :tier 1 :level 5 :status :draft
   :name "DEC VT520 / VT525 (DEC Level 5)"
   :includes (:dec-vt510)
-  :reference-impl (:subjects (:xterm-520) :max-level 5 :stand-in t :cross-check (:ghostty-vt)
+  :reference-impl (:subjects (:xterm-520 :xterm-525) :max-level 5 :stand-in t :cross-check (:ghostty-vt)
                    :notes "No VT520 emulator runs; xterm with decTerminalID 520 stands in.")
   :sources ((:doc :dec-vt520-doc)))
 

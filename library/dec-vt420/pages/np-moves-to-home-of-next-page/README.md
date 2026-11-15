@@ -16,10 +16,11 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT420**
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT420 (DEC Level 4) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.evidence/dec-vt420/pages/np-moves-to-home-of-next-page--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.evidence/dec-vt420/pages/np-moves-to-home-of-next-page--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT520 / VT525 (DEC Level 5) | ➖ not-applicable |  |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T195621Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT420 (DEC Level 4) | ➖ not-applicable |  |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT520 / VT525 (DEC Level 5) | ➖ not-applicable |  |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT420 (DEC Level 4) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt420/pages/np-moves-to-home-of-next-page--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt420/pages/np-moves-to-home-of-next-page--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt420/pages/np-moves-to-home-of-next-page--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt420/pages/np-moves-to-home-of-next-page--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT420 (DEC Level 4) | ➖ not-applicable |  |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT520 / VT525 (DEC Level 5) | ➖ not-applicable |  |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt420-pages-np-moves-to-home-of-next-page) | DEC VT520 / VT525 (DEC Level 5) | ➖ not-applicable |  |
 
 ## Sources
 

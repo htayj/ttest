@@ -4,8 +4,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqm.py test_DECRQM_ANSI_IRM, test_DECRQM_ANSI_LNM (modifiable ANSI modes report 1 after SM and 2 after RM)" :agrees t)
                 (:suite :vttest :where "vt320.c tst_ISO_DECRPM (interactive table, no fixed expectation)" :agrees :not-covered)
                 (:suite :libvterm :where "t/15state_mode.test has DECRQM only for DEC modes" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset
@@ -14,8 +14,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqm.py doModifiableDecTest (DECSET/DECRESET then 1/2), applied to DECOM and DECAWM among others" :agrees t)
                 (:suite :vttest :where "vt320.c tst_DEC_DECRPM (interactive)" :agrees :not-covered)
                 (:suite :libvterm :where "t/15state_mode.test: DECRQM on DECOM answers ?6;1 after set and ?6;2 after reset" :agrees t))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/decrqm-unknown-mode-answers-zero
@@ -24,8 +24,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqm.py has no unknown-mode test" :agrees :not-covered)
                 (:suite :vttest :where "vt320.c any_RQM shows replies, no unknown-mode expectation" :agrees :not-covered)
                 (:suite :libvterm :where "t/15state_mode.test" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/decrqm-hem-answers-permanently-reset
@@ -34,8 +34,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqm.py test_DECRQM_ANSI_HEM expects Ps 4 (permanently reset)" :agrees t)
                 (:suite :vttest :where "vt320.c tst_ISO_DECRPM (interactive)" :agrees :not-covered)
                 (:suite :libvterm :where "no ANSI-mode DECRQM tests" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/decrqss-reports-top-and-bottom-margins
@@ -44,8 +44,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_DECSTBM expects the payload 5;6r after DECSTBM 5;6 (validity digit aside)" :agrees t)
                 (:suite :vttest :where "vt320.c tst_vt320_DECRQSS, DECSTBM r (shows the reply; valid/invalid only)" :agrees :not-covered)
                 (:suite :libvterm :where "t/26state_query.test has no DECRQSS r case" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/decrqss-reports-graphic-rendition
@@ -54,8 +54,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_SGR expects 0;1m after SGR 1" :agrees t)
                 (:suite :vttest :where "vt320.c tst_vt320_DECRQSS, SGR m (shows the reply)" :agrees :not-covered)
                 (:suite :libvterm :where "t/26state_query.test: DECRQSS on SGR after 1;5;7 answers 1;5;7m (no leading 0; the order-insensitive comparison drops it)" :agrees t))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/decrqss-reports-conformance-level
@@ -64,8 +64,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_DECSCL expects 6<max level>;1\"p after DECSCL 6N;1" :agrees t)
                 (:suite :vttest :where "vt320.c tst_vt320_DECRQSS, DECSCL \" p (shows the reply)" :agrees :not-covered)
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional
   :notes "ghostty-vt came out unobservable because the assumed dec-vt220/level/decscl-performs-soft-reset fails there; in run-2026-11-15T192459Z it answered DECRQSS \" p with an empty payload (selector not reported).")
 
@@ -75,10 +75,10 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_DECSCA expects 1\"q after DECSCA 1" :agrees t)
                 (:suite :vttest :where "vt320.c tst_vt320_DECRQSS, DECSCA \" q (shows the reply)" :agrees :not-covered)
                 (:suite :libvterm :where "no DECSCA support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :fail :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unsupported :tier 1))
   :status :verified-provisional
-  :notes "ghostty-vt answers DECRQSS \" q with an empty payload (unknown selector); the fail means 'not reported', not a wrong value.")
+  :notes "ghostty-vt answers DECRQSS \" q with an empty payload (unknown selector); M2c-1 scores this unsupported, not a wrong-value failure.")
 
 (verification :behaviour dec-vt320/reports/decrqss-unknown-request-has-no-data
   :source-audit (:date "2026-11-15" :agent "V5 (dec-vt320 verification, Claude)" :result :confirmed
@@ -86,8 +86,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqss.py has no unknown-selector test" :agrees :not-covered)
                 (:suite :vttest :where "vt320.c any_decrqss2 classifies a reply without data as \"invalid request\"" :agrees t)
                 (:suite :libvterm :where "t/26state_query.test has no unknown-selector case" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/decrpss-valid-flag-is-zero
@@ -96,10 +96,10 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqss.py: every valid request is expected to answer 1$r... (test_DECRQSS_SGR, _DECSTBM, _DECSCA, _DECSCL)" :agrees nil :notes "esctest2 follows xterm and the VT420 hardware: 1 = valid.")
                 (:suite :vttest :where "vt320.c any_decrqss2 comment: the VT420 manual says a valid response begins DCS 0 $ r but a real VT420 consistently sends DCS 1 $ r (1996); vttest reports 1 as \"ok (valid request)\" and 0 as \"invalid request\"" :agrees nil :notes "vttest follows the hardware observation, not the manuals.")
                 (:suite :libvterm :where "t/26state_query.test: every DECRQSS answer is \\eP1$r..." :agrees nil :notes "libvterm follows xterm."))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T191339Z" :max-level 3 :outcome :fail :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T191404Z" :outcome :fail :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :fail :tier 1))
   :status :disputed
-  :notes "Disputed as designed (m2-design §1.1, §2.4). No VT320 or VT420 is available to observe; xterm-320 and ghostty-vt both fail it because they use the STD 070 / hardware coding. Resolution needs a DEC-firmware observation (MAME tv990 VT320 personality, or a VT420 ROM). The :reference entries come from the runs made while the behaviour was still :draft (run-2026-11-15T191339Z, run-2026-11-15T191404Z): a :disputed behaviour is not runnable (runner.lisp runnable-p), so later runs omit it and no exemplar can be imported for it.")
+  :notes "Disputed as designed (m2-design §1.1, §2.4). No VT320 or VT420 is available to observe; xterm-320 and ghostty-vt both fail it because they use the STD 070 / hardware coding. Resolution needs a DEC-firmware observation (MAME tv990 VT320 personality, or a VT420 ROM). M2c-1 runs it under --include-draft while keeping it disputed and unscored. The demo captures the contrary digit; the regular exemplar importer refuses failing demos, so a working exemplar remains blocked.")
 
 (verification :behaviour dec-vt320/reports/deccir-reports-cursor-position
   :source-audit (:date "2026-11-15" :agent "V5 (dec-vt320 verification, Claude)" :result :confirmed
@@ -107,8 +107,8 @@
   :cross-suite ((:suite :esctest2 :where "no DECRQPSR tests" :agrees :not-covered)
                 (:suite :vttest :where "vt320.c any_decrqpsr/show_DECCIR prints Cursor (row,col), page (interactive; checks only the DCS 1 $ u shape)" :agrees :not-covered)
                 (:suite :libvterm :where "no DECRQPSR support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/deccir-reports-origin-and-wrap-flags
@@ -117,8 +117,8 @@
   :cross-suite ((:suite :esctest2 :where "no DECRQPSR tests" :agrees :not-covered)
                 (:suite :vttest :where "vt320.c show_DECCIR decodes aw_pending and origin_mode from Sflag with the same bit layout (no fixed expectation)" :agrees t)
                 (:suite :libvterm :where "no DECRQPSR support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/deccir-reports-graphic-rendition
@@ -127,8 +127,8 @@
   :cross-suite ((:suite :esctest2 :where "no DECRQPSR tests" :agrees :not-covered)
                 (:suite :vttest :where "vt320.c show_DECCIR decodes reverse/blinking/underline/bold from Srend with the same layout (no fixed expectation)" :agrees t)
                 (:suite :libvterm :where "no DECRQPSR support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/deccir-reports-character-sets
@@ -137,8 +137,8 @@
   :cross-suite ((:suite :esctest2 :where "no DECRQPSR tests" :agrees :not-covered)
                 (:suite :vttest :where "vt320.c parse_DECCIR reads Pgl/Pgr and the Sdesig tail (charsets.c comment on the tail)" :agrees :not-covered)
                 (:suite :libvterm :where "no DECRQPSR support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/dectabsr-lists-tab-stops
@@ -147,8 +147,8 @@
   :cross-suite ((:suite :esctest2 :where "no DECRQPSR tests" :agrees :not-covered)
                 (:suite :vttest :where "vt320.c show_DECTABSR prints the reported stops (interactive)" :agrees :not-covered)
                 (:suite :libvterm :where "no DECRQPSR support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/reports/decrsps-restores-tab-stops
@@ -157,8 +157,8 @@
   :cross-suite ((:suite :esctest2 :where "no DECRSPS tests" :agrees :not-covered)
                 (:suite :vttest :where "vt320.c tst_DECRSPS_cursor restores the cursor report only; no tab-stop restore test" :agrees :not-covered)
                 (:suite :libvterm :where "no DECRSPS support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :fail :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :fail :tier 1))
   :status :verified-provisional
   :notes "ghostty-vt fails (cursor goes to column 80: DECRSPS not implemented); the tab-walk route makes that a genuine fail rather than unobservable.")
 
@@ -168,8 +168,8 @@
   :cross-suite ((:suite :esctest2 :where "no DECRQUPSS test" :agrees :not-covered)
                 (:suite :vttest :where "charsets.c tst_DECRQUPSS parses 0/1 ! u and the set name, accepting any known set (no fixed expectation)" :agrees :not-covered)
                 (:suite :libvterm :where "no DECRQUPSS support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :fail :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unsupported :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unsupported :tier 1))
   :status :draft
   :notes "Stays :draft: xterm-320 in UTF-8 answers DCS 0 ! u B ST (ASCII, neither documented reply) and ghostty-vt does not answer, so no reference pass exists. A real VT320 or xterm started with a Latin-1 locale would be needed.")
 
@@ -179,8 +179,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/da.py checks the DA reply at the configured maximum level only; no DECSCL-then-DA test" :agrees :not-covered)
                 (:suite :vttest :where "no DECSCL-then-DA test" :agrees :not-covered)
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :verified-provisional
   :notes "ghostty-vt came out unobservable because the assumed dec-vt220/level/decscl-performs-soft-reset fails there; in the earlier run (run-2026-11-15T192459Z) it answered ?62 at every level, a fail about the expected 63 rather than about the rule. dec-vt520 overrides this behaviour.")
 
@@ -190,8 +190,8 @@
   :cross-suite ((:suite :esctest2 :where "tests/decscl.py test_DECSCL_Level2DoesntSupportDECRQM expects no $y reply to an ANSI DECRQM after DECSCL 62 (xterm level 2, not the VT320, where 62 is VT300 mode); no DEC-mode or DECRQPSR case" :agrees :not-covered :notes "Different level and different device model; not the same rule.")
                 (:suite :vttest :where "no level-gated report test" :agrees :not-covered)
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :fail :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :draft
   :notes "Stays :draft: xterm-320 answers DEC-mode DECRQM at every decTerminalID (misc.c do_dec_rqm has no level gate) while gating DECRQPSR and ANSI DECRQM, so the stand-in fails the decrqm-dec test. Splitting the DEC-mode case out would let the other two reach provisional; not done, since the rule is one rule in the manuals and the split would only reward xterm's partial gate.")
 
@@ -201,7 +201,16 @@
   :cross-suite ((:suite :esctest2 :where "tests/da.py expects 63 as the first parameter when the maximum level is 3" :agrees t)
                 (:suite :vttest :where "main.c tst_DA decodes 63 as VT320/VT340 class (interactive)" :agrees :not-covered)
                 (:suite :libvterm :where "t/26state_query.test answers ?1;2c (a VT100 class device; not a VT320 claim)" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T193036Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T193117Z" :outcome :fail :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :fail :tier 1))
   :status :verified-provisional
   :notes "Without this override the dec-vt102 ?6c override applied to the VT320 through the include chain; the demo and test check only the service class 63.")
+
+(verification :behaviour dec-vt320/reports/deccir-reports-character-protection
+  :source-audit (:date "2026-11-15" :agent "M2c-1" :result :confirmed
+                 :notes "VT3xx Text Programming p. 213 defines Satt bit 1 (value 1) as whether the DECSCA attribute is currently on for writing, over the base byte 0x40. Testing both enabled and cleared states distinguishes the current attribute from xterm's persistent protection mode.")
+  :cross-suite ((:suite :vttest :where "DECCIR report display does not assert the current protection attribute" :agrees :not-covered))
+  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
+  :status :draft
+  :notes "xterm retains Satt protection after DECSCA is cleared; no available reference passes both states.")

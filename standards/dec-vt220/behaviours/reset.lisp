@@ -256,12 +256,10 @@
   :notes "Grid route only: DECRQCRA reports the character code, not the glyph, so a checksum cannot tell a line-drawing q from a letter q. In M2 only ghostty-vt has grid readback, and the pinned libghostty-vt ignores DECSTR, so no subject can both observe this and pass; the exemplar (an xterm-220 screenshot, whose picture does show the glyphs) waits for a capture that can be imported."
   :tests ((test :slug :g0-designation :kind :grid
             :steps ((:send (:esc "(0") (:csi "!" #\p) (:csi "3;1" #\H) (:text "qx"))
-                    (:via (:grid (:expect-grid (:row 3 "qx")))))
-            :restore ((:send (:c0 :si) (:esc "(B") (:esc ")B"))))
+                    (:via (:grid (:expect-grid (:row 3 "qx"))))))
           (test :slug :locking-shift :kind :grid
             :steps ((:send (:esc ")0") (:c0 :so) (:csi "!" #\p) (:csi "3;1" #\H) (:text "qx"))
-                    (:via (:grid (:expect-grid (:row 3 "qx")))))
-            :restore ((:send (:c0 :si) (:esc "(B") (:esc ")B"))))
+                    (:via (:grid (:expect-grid (:row 3 "qx"))))))
           (test :slug :demo :kind :grid
             :steps ((:send (:c0 :si) (:esc "(B") (:esc ")B") (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "A soft reset brings back ordinary letters")
@@ -277,5 +275,4 @@
                     (:via (:grid (:expect-grid (:row 8 "After a soft reset:  lqqk")
                                                (:row 9 "Again, on row 9:     lqqk"))))
                     (:send (:c0 :si) (:esc "(B") (:esc ")B") (:csi "13;1" #\H))
-                    (:snapshot))
-            :restore ((:send (:c0 :si) (:esc "(B") (:esc ")B"))))))
+                    (:snapshot)))))

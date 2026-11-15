@@ -13,7 +13,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.4.3, FORWARD INDEX DECFI, p. 5-37 to 5-38")
             (:doc :dec-vt510-doc :where "DECFI—Forward Index"))
   :notes "The VT420 and VT510 descriptions also say this function is not affected by margins, despite specifying scrolling at a side margin. The tests follow the explicit margin-scrolling rule and STD 070's algorithm; outside a side margin it moves the cursor without scrolling, and at the page edge it is ignored."
-  :status :draft
+  :status :verified-provisional
   :tests ((test :slug :moves-right :kind :cursor
             :steps ((:send (:csi "5;10" #\H) (:esc "9"))
                     (:expect-cursor 5 11)))
@@ -67,7 +67,7 @@
             (:doc :dec-std-070 :where "Chapter 5, 5.4.3, BACK INDEX DECBI, p. 5-39")
             (:doc :dec-vt510-doc :where "DECBI—Back Index"))
   :notes "The VT420 and VT510 descriptions also say this function is not affected by margins, despite specifying scrolling at a side margin. The tests follow the explicit margin-scrolling rule and STD 070's algorithm; outside a side margin it moves the cursor without scrolling, and at the page edge it is ignored."
-  :status :draft
+  :status :verified-provisional
   :tests ((test :slug :moves-left :kind :cursor
             :steps ((:send (:csi "5;10" #\H) (:esc "6"))
                     (:expect-cursor 5 9)))
