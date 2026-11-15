@@ -21,7 +21,8 @@
   (ms 0)
   judge
   note
-  leaked)
+  leaked
+  (evidence '() :type list))
 
 (defstruct run
   id
@@ -30,6 +31,7 @@
   nixpkgs
   catalog-rev
   (backend :tty)
+  capture-command
   probe
   standard-id
   (results '() :type list))
@@ -173,26 +175,86 @@
 (defun step-tier (test-step)
   (if (eq (first test-step) :expect-grid) 2 1))
 
-(defun perform-steps (session steps geometry required)
-  (let ((outcome :pass) (tier 1) observed expected note skipped)
-    (dolist (test-step steps)
-      (multiple-value-bind (step-outcome step-observed step-expected step-note)
-          (perform-step session test-step geometry required)
-        (cond ((eq step-outcome :no-grid)
-               (setf skipped step-note))
-              (t
-               (when step-expected
-                 (setf observed step-observed
-                       expected step-expected)
-                 (when (member step-outcome '(:pass :fail))
-                   (setf tier (max tier (step-tier test-step)))))
-               (unless (eq step-outcome :pass)
-                 (setf outcome step-outcome
-                       note step-note)
-                 (return))))))
-    (if (and skipped (eq outcome :pass) (null expected))
-        (values :unobservable nil nil skipped tier)
-        (values outcome observed expected (or note skipped) tier))))
+(defun step-options-p (arguments keys)
+  (and (well-formed-list-p arguments)
+       (evenp (length arguments))
+       (loop for key in arguments by #'cddr
+             always (member key keys))))
+
+(defun show-observation-arguments-p (arguments)
+  (and (step-options-p arguments '(:at :label))
+       (destructuring-bind (&key at (label "")) arguments
+         (and (consp at) (well-formed-list-p at) (= 2 (length at)) (stringp label)))))
+
+(defparameter *not-checked-observation* "(not checked: an earlier step failed)")
+
+(defun show-observation (session arguments shown geometry)
+  (unless (show-observation-arguments-p arguments)
+    (step-fail ":show-observation takes :at (ROW COL) and :label TEXT, not ~S" arguments))
+  (destructuring-bind (&key at (label "")) arguments
+    (let ((row (resolve-position (first at) geometry))
+          (col (resolve-position (second at) geometry)))
+      (when (and row col)
+        (session-send session
+                      (list :csi (format nil "~D;~D" row col) #\H)
+                      (list :text (concatenate 'string label
+                                               (if (eq shown :not-checked)
+                                                   *not-checked-observation*
+                                                   (human-observation shown)))))))))
+
+(defun perform-snapshot (session arguments case)
+  (unless (step-options-p arguments '(:name :video))
+    (step-fail ":snapshot takes :name STRING and :video MS, not ~S" arguments))
+  (destructuring-bind (&key name video) arguments
+    (unless (and (typep name '(or null string)) (typep video '(or null (integer 1))))
+      (step-fail ":snapshot takes :name STRING and :video MS, not ~S" arguments))
+    (take-snapshot session (and case (ttest-case-id case)) :name name :video video)))
+
+(defun snapshot-ahead-p (steps)
+  (find :snapshot steps :key (lambda (test-step) (and (consp test-step) (first test-step)))))
+
+(defun join-notes (notes)
+  (let ((present (remove nil notes)))
+    (and present (format nil "~{~A~^; ~}" present))))
+
+(defun perform-steps (session steps geometry required &optional case)
+  (let ((outcome :pass) (tier 1) observed expected note skipped evidence capture-notes decided shown)
+    (loop for (test-step . later) on steps
+          for kind = (and (consp test-step) (first test-step))
+          do (cond ((eq kind :show-observation)
+                    (show-observation session (rest test-step) shown geometry))
+                   ((eq kind :snapshot)
+                    (multiple-value-bind (items capture-note)
+                        (perform-snapshot session (rest test-step) case)
+                      (setf evidence (append evidence items))
+                      (when capture-note
+                        (push capture-note capture-notes))))
+                   ((not decided)
+                    (multiple-value-bind (step-outcome step-observed step-expected step-note)
+                        (perform-step session test-step geometry required)
+                      (cond ((eq step-outcome :no-grid)
+                             (setf skipped step-note))
+                            (t
+                             (when step-expected
+                               (setf observed step-observed
+                                     expected step-expected
+                                     shown step-observed)
+                               (when (member step-outcome '(:pass :fail))
+                                 (setf tier (max tier (step-tier test-step)))))
+                             (unless (eq step-outcome :pass)
+                               (setf outcome step-outcome
+                                     note step-note
+                                     decided t))))))
+                   ((eq kind :send)
+                    (perform-step session test-step geometry required))
+                   (t (setf shown :not-checked)))
+          until (and decided (not (snapshot-ahead-p later))))
+    (let ((capture-note (join-notes (reverse capture-notes))))
+      (if (and skipped (eq outcome :pass) (null expected))
+          (values :unobservable nil nil (join-notes (list skipped capture-note)) tier evidence)
+          (values outcome observed expected
+                  (join-notes (list (if decided note skipped) capture-note))
+                  tier evidence)))))
 
 (defun case-geometry (case probe)
   (let ((declared (ttest-case-geometry case))
@@ -212,17 +274,18 @@
         (perform-steps session
                        (append (ttest-case-setup case) (ttest-case-steps case))
                        geometry
-                       required)
+                       required
+                       case)
       (when exit
         (session-send session exit)))))
 
 (defun run-case (session case probe &key (required t) context)
   (let ((start (get-internal-real-time)))
     (session-clear-transcript session)
-    (multiple-value-bind (outcome observed expected note tier)
+    (multiple-value-bind (outcome observed expected note tier evidence)
         (handler-case (perform-case session case probe required context)
           (ttest-error (condition)
-            (values :error nil nil (ttest-error-message condition) 1)))
+            (values :error nil nil (ttest-error-message condition) 1 '())))
       (make-result :test-id (ttest-case-id case)
                    :behaviour-id (case-behaviour-id case)
                    :outcome outcome
@@ -231,7 +294,8 @@
                    :expected expected
                    :transcript (session-transcript-octets session)
                    :ms (elapsed-ms start)
-                   :note note))))
+                   :note note
+                   :evidence evidence))))
 
 (defun skipped-results (tests outcome note)
   (mapcar (lambda (case)
@@ -285,14 +349,47 @@
   (let ((minimum (behaviour-min-version behaviour)))
     (and minimum version (minusp (version-compare version minimum)))))
 
+(defun demo-case-p (case)
+  (snapshot-ahead-p (append (ttest-case-setup case) (ttest-case-steps case))))
+
+(defun picture-only-result (result note)
+  (setf (result-outcome result) :unobservable
+        (result-tier result) 1
+        (result-observed result) nil
+        (result-expected result) nil
+        (result-note result) (join-notes (list note "the demo ran only to capture the screen"
+                                               (result-note result))))
+  result)
+
+(defun run-unobservable-behaviour (session entry probe note)
+  (let ((behaviour (resolved-behaviour entry)))
+    (mapcar (lambda (case)
+              (if (demo-case-p case)
+                  (picture-only-result (reset-then-run-case session case probe
+                                                            (behaviour-required behaviour)
+                                                            (resolved-context entry))
+                                       note)
+                  (first (skipped-results (list case) :unobservable note))))
+            (resolved-tests entry))))
+
+(defparameter *assumption-note-prefix* "assumes ")
+
+(defun assumption-note (assumed outcome)
+  (format nil "~A~A, which ~:[was not run~;came out ~:*~(~A~)~]" *assumption-note-prefix* assumed outcome))
+
+(defun assumption-note-p (note)
+  (and (stringp note)
+       (>= (length note) (length *assumption-note-prefix*))
+       (string= *assumption-note-prefix* note :end2 (length *assumption-note-prefix*))))
+
 (defun run-behaviour (session entry probe outcomes version)
   (let* ((behaviour (resolved-behaviour entry))
          (tests (resolved-tests entry)))
     (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
       (cond (assumed
-             (skipped-results tests :unobservable
-                              (format nil "assumes ~A, which ~:[was not run~;came out ~:*~(~A~)~]"
-                                      assumed assumed-outcome)))
+             (run-unobservable-behaviour
+              session entry probe
+              (assumption-note assumed assumed-outcome)))
             ((below-min-version-p behaviour version)
              (skipped-results tests :not-applicable
                               (format nil "subject version ~A is below :min-version ~A"

@@ -244,10 +244,33 @@
          (cons :disputed (data-ids (cdr origin) file form)))
         (t (data-id origin file form))))
 
+(defun presentation-text (plist key file form)
+  (let ((text (getf plist key)))
+    (unless (or (null text) (and (stringp text) (string/= "" (string-trim " " text))))
+      (data-fail file form "~S must be a non-empty string, not ~S" key text))
+    text))
+
+(defun parse-exemplar (exemplar file form)
+  (when exemplar
+    (unless (proper-list-p exemplar)
+      (data-fail file form ":exemplar must be (:system SUBJECT-ID :caveat \"…\" :stand-in BOOLEAN), not ~S"
+                 exemplar))
+    (check-plist exemplar '(:system :caveat :stand-in) file form)
+    (let ((system (getf exemplar :system))
+          (caveat (getf exemplar :caveat)))
+      (unless system
+        (data-fail file form ":exemplar needs :system, the subject whose capture is the exemplar"))
+      (unless (typep caveat '(or null string))
+        (data-fail file form ":caveat of an :exemplar must be a string, not ~S" caveat))
+      (append (list :system (data-id system file form))
+              (and caveat (list :caveat caveat))
+              (and (getf exemplar :stand-in) (list :stand-in t))))))
+
 (defun parse-behaviour (plist file form)
   (check-plist plist '(:id :origin :alternative-to :title :description :sequences :area
                        :observability :encoding-axis :detection :required :when :level
-                       :min-version :requires-config :assumes :sources :status :tests :notes)
+                       :min-version :requires-config :assumes :sources :status :tests :notes
+                       :plain-title :explain :you-should-see :exemplar)
                file form)
   (require-keys plist '(:id :origin) file form)
   (let* ((id (data-id (getf plist :id) file form))
@@ -272,10 +295,16 @@
                     :sources (getf plist :sources)
                     :status (getf plist :status)
                     :tests (parse-tests (getf plist :tests) id file form)
-                    :notes (getf plist :notes))))
+                    :notes (getf plist :notes)
+                    :plain-title (presentation-text plist :plain-title file form)
+                    :explain (presentation-text plist :explain file form)
+                    :you-should-see (presentation-text plist :you-should-see file form)
+                    :exemplar (parse-exemplar (getf plist :exemplar) file form))))
 
 (defun parse-override (plist file form)
-  (check-plist plist '(:of :in :description :tests :notes) file form)
+  (check-plist plist '(:of :in :description :tests :notes :sources
+                       :plain-title :explain :you-should-see :exemplar)
+               file form)
   (require-keys plist '(:of :in) file form)
   (let ((of (data-id (getf plist :of) file form)))
     (behaviour-id-home of file form)
@@ -283,11 +312,16 @@
                    :in (data-id (getf plist :in) file form)
                    :description (getf plist :description)
                    :tests (parse-tests (getf plist :tests) of file form)
-                   :notes (getf plist :notes))))
+                   :notes (getf plist :notes)
+                   :sources (getf plist :sources)
+                   :plain-title (presentation-text plist :plain-title file form)
+                   :explain (presentation-text plist :explain file form)
+                   :you-should-see (presentation-text plist :you-should-see file form)
+                   :exemplar (parse-exemplar (getf plist :exemplar) file form))))
 
 (defun parse-subject (plist file form)
   (check-plist plist '(:id :program :nixpkgs-attr :version :declared-claims :config :launch
-                       :no-probe :notes)
+                       :no-probe :reference :notes :plain-title :explain)
                file form)
   (require-keys plist '(:id) file form)
   (let ((version (getf plist :version)))
@@ -301,7 +335,10 @@
                   :config (getf plist :config)
                   :launch (getf plist :launch)
                   :no-probe (and (getf plist :no-probe) t)
-                  :notes (getf plist :notes))))
+                  :reference (and (getf plist :reference) t)
+                  :notes (getf plist :notes)
+                  :plain-title (presentation-text plist :plain-title file form)
+                  :explain (presentation-text plist :explain file form))))
 
 (defun parse-source (plist file form)
   (check-plist plist '(:id :title :url :edition :retrieved :local) file form)

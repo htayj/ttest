@@ -19,6 +19,9 @@
              :tests ((test :slug ,slug :kind :reply :steps ((:send (:csi "" #\c)))))))
 
 (defun catalog-of (&rest forms)
+  (t::catalog-from-forms forms :require-presentation nil))
+
+(defun presented-catalog-of (&rest forms)
   (t::catalog-from-forms forms))
 
 (defun eff-ids (catalog id &rest arguments)
@@ -412,7 +415,8 @@
                      :key (lambda (entry) (t::behaviour-id (t::resolved-behaviour entry)))
                      :test #'string=)))
       (is equal "dec-vt102" (t::resolved-overridden-in da1))
-      (is equal '("dec-vt100/reports/da1-vt100-parameters#da1")
+      (is equal '("dec-vt100/reports/da1-vt100-parameters#da1"
+                  "dec-vt100/reports/da1-vt100-parameters#demo")
           (mapcar #'t::ttest-case-id (t::resolved-tests da1)))
       (is equal '((:send (:csi "" #\c))
                   (:expect-reply (:csi :private "?" :params (6) :final #\c)))
@@ -481,3 +485,256 @@
   (is = -1 (t::version-compare "0-unstable-2026-11-08" "1"))
   (false (t::below-min-version-p (t::make-behaviour :min-version "3.8.0") "3.8"))
   (true (t::below-min-version-p (t::make-behaviour :min-version "3.8.1") "3.8")))
+
+(defparameter *demo-steps*
+  '((:send (:csi "2" #\J) (:csi "" #\H) (:text "Title"))
+    (:send (:csi "" #\c))
+    (:expect-reply (:csi :private :any :final #\c))
+    (:show-observation :at (3 1) :label "Terminal answered: ")
+    (:snapshot)))
+
+(defun presented-behaviour-form (id &key (status :draft) (exemplar '(:system :viewer :caveat "c"))
+                                      (tests `((test :slug :demo :kind :reply :steps ,*demo-steps*)))
+                                      (omit '()))
+  `(behaviour :id ,id :origin ,(subseq id 0 (position #\/ id)) :status ,status
+              :sequences ((:csi "" #\c :name "DA"))
+              ,@(loop for (key value) on (list :plain-title "Asking who it is"
+                                               :explain "It says what it is."
+                                               :you-should-see "The answer on line 3."
+                                               :exemplar exemplar)
+                      by #'cddr
+                      unless (member key omit)
+                        append (list key value))
+              :tests ,tests))
+
+(defun presented-override-form (of in &rest fields)
+  `(override :of ,of :in ,in
+             ,@fields
+             :tests ((test :slug :demo :kind :reply :steps ,*demo-steps*))))
+
+(defparameter *viewer-subject*
+  '(subject :id :viewer :program "v" :plain-title "A viewer" :explain "Shows things."))
+
+(define-test (catalog presentation-fields)
+  (let ((behaviour (parse '(behaviour :id "a/g/s" :origin :a
+                            :plain-title "Plain" :explain "Why." :you-should-see "Dots."
+                            :exemplar (:system :Terminal-Simulator-VT100 :caveat "Emulated."))))
+        (bare (parse '(behaviour :id "a/g/s" :origin :a)))
+        (override (parse '(override :of "a/g/s" :in :b :plain-title "Other"
+                           :exemplar (:system "xterm-102" :stand-in t)
+                           :sources ((:doc :vt102-ug :where "DA")))))
+        (subject (parse '(subject :id :ref :program "p" :reference t
+                          :plain-title "Reference" :explain "The original."))))
+    (is equal "Plain" (t::behaviour-plain-title behaviour))
+    (is equal "Why." (t::behaviour-explain behaviour))
+    (is equal "Dots." (t::behaviour-you-should-see behaviour))
+    (is equal '(:system "terminal-simulator-vt100" :caveat "Emulated.")
+        (t::behaviour-exemplar behaviour))
+    (is equal "terminal-simulator-vt100" (t::exemplar-system (t::behaviour-exemplar behaviour)))
+    (is equal "Emulated." (t::exemplar-caveat (t::behaviour-exemplar behaviour)))
+    (false (t::behaviour-plain-title bare))
+    (false (t::behaviour-exemplar bare))
+    (is equal "Other" (t::override-plain-title override))
+    (false (t::override-explain override))
+    (is equal '(:system "xterm-102" :stand-in t) (t::override-exemplar override))
+    (true (t::exemplar-stand-in (t::override-exemplar override)))
+    (false (t::exemplar-stand-in (t::behaviour-exemplar behaviour)))
+    (false (t::exemplar-caveat (t::override-exemplar override)))
+    (is equal '((:doc :vt102-ug :where "DA")) (t::override-sources override))
+    (true (t::subject-reference subject))
+    (is equal "Reference" (t::subject-plain-title subject))
+    (is equal "The original." (t::subject-explain subject))
+    (false (t::subject-reference (parse '(subject :id :plain :program "p")))))
+  (fail (parse '(behaviour :id "a/g/s" :origin :a :plain-title 3)) 't::data-error)
+  (fail (parse '(behaviour :id "a/g/s" :origin :a :explain "  ")) 't::data-error)
+  (fail (parse '(behaviour :id "a/g/s" :origin :a :you-should-see :dots)) 't::data-error)
+  (fail (parse '(behaviour :id "a/g/s" :origin :a :exemplar "xterm")) 't::data-error)
+  (fail (parse '(behaviour :id "a/g/s" :origin :a :exemplar (:caveat "no system"))) 't::data-error)
+  (fail (parse '(behaviour :id "a/g/s" :origin :a :exemplar (:system :x :colour 1))) 't::data-error)
+  (fail (parse '(behaviour :id "a/g/s" :origin :a :exemplar (:system :x :caveat 1))) 't::data-error)
+  (fail (parse '(override :of "a/g/s" :in :b :exemplar (:system))) 't::data-error)
+  (fail (parse '(override :of "a/g/s" :in :b :plain-title nil :plain-title "x")) 't::data-error)
+  (fail (parse '(subject :id :s :plain-title "")) 't::data-error))
+
+(define-test (catalog presentation-required)
+  (is equal '() (error-messages (presented-catalog-of (standard-form :a) *viewer-subject*
+                                                      (presented-behaviour-form "a/reports/da"))))
+  (let ((catalog (presented-catalog-of (standard-form :a) *viewer-subject*
+                                       (behaviour-form "a/reports/bare"))))
+    (dolist (fragment '("missing :plain-title" "missing :explain" "missing :you-should-see"
+                        "missing :exemplar" "no demo test"))
+      (true (has-error-p catalog fragment) "expected an error mentioning ~S" fragment))
+    (is equal "a/reports/bare"
+        (t::problem-where (find-if (lambda (problem) (search "no demo test" (t::problem-message problem)))
+                                   (t::validate-catalog catalog))))
+    (fail (t::check-catalog catalog) 't::catalog-error))
+  (let ((catalog (presented-catalog-of (standard-form :a) *viewer-subject*
+                                       (presented-behaviour-form "a/reports/da" :omit '(:explain)))))
+    (is equal '("missing :explain: every behaviour that is not a :stub needs :plain-title, :explain, :you-should-see and :exemplar")
+        (error-messages catalog)))
+  (is equal '() (error-messages (presented-catalog-of (standard-form :a)
+                                                      (behaviour-form "a/reports/stub" :status :stub))))
+  (is equal '() (error-messages (catalog-of (standard-form :a) (behaviour-form "a/reports/bare"))))
+  (true (has-error-p (presented-catalog-of (standard-form :a) *viewer-subject*
+                                           (presented-behaviour-form "a/reports/da"
+                                                                     :exemplar '(:system :ghost)))
+                     ":exemplar :system ghost is not a subject in subjects/"))
+  (true (has-error-p (catalog-of (standard-form :a)
+                                 (presented-behaviour-form "a/reports/da" :exemplar '(:system :ghost)))
+                     ":exemplar :system ghost is not a subject"))
+  (true (has-error-p (presented-catalog-of
+                      (standard-form :a) *viewer-subject*
+                      (presented-behaviour-form
+                       "a/reports/da"
+                       :tests '((test :slug :demo :kind :reply
+                                  :steps ((:send (:text "look")) (:snapshot))))))
+                     "the demo test makes no assertion"))
+  (true (has-error-p (presented-catalog-of
+                      (standard-form :a) *viewer-subject*
+                      (presented-behaviour-form
+                       "a/reports/da"
+                       :tests '((test :slug :plain :kind :reply
+                                  :steps ((:send (:csi "" #\c))
+                                          (:expect-reply (:csi :private :any :final #\c)))))))
+                     "no demo test"))
+  (true (has-error-p (presented-catalog-of (standard-form :a) '(subject :id :viewer :program "v")
+                                           (presented-behaviour-form "a/reports/da"))
+                     "missing :plain-title or :explain: every subject needs both"))
+  (is equal '() (error-messages (catalog-of (standard-form :a) '(subject :id :viewer :program "v")
+                                            (presented-behaviour-form "a/reports/da")))))
+
+(define-test (catalog override-presentation)
+  (let* ((base (list (standard-form :a) (standard-form :b :includes '(:a))
+                     *viewer-subject* '(subject :id :stand-in :program "s" :plain-title "A stand-in"
+                                        :explain "Stands in.")
+                     (presented-behaviour-form "a/reports/da")))
+         (bare (apply #'presented-catalog-of
+                      (append base (list (override-form "a/reports/da" :b :x)))))
+         (presented (apply #'presented-catalog-of
+                           (append base (list (presented-override-form
+                                               "a/reports/da" :b
+                                               :plain-title "Asking who it is, again"
+                                               :explain "It says it is a b."
+                                               :you-should-see "A b answer on line 3."
+                                               :exemplar '(:system :stand-in :caveat "Stand-in.")))))))
+    (dolist (fragment '("missing :plain-title" "missing :exemplar" "no demo test"))
+      (true (has-error-p bare fragment) "expected an error mentioning ~S" fragment))
+    (true (find "override of a/reports/da in b" (t::validate-catalog bare)
+                :key #'t::problem-where :test #'equal))
+    (is equal '() (error-messages presented))
+    (let ((in-a (resolved-entry presented :a "a/reports/da"))
+          (in-b (resolved-entry presented :b "a/reports/da")))
+      (is equal "Asking who it is" (t::resolved-plain-title in-a))
+      (is equal "The answer on line 3." (t::resolved-you-should-see in-a))
+      (is equal '(:system "viewer" :caveat "c") (t::resolved-exemplar in-a))
+      (is equal "Asking who it is, again" (t::resolved-plain-title in-b))
+      (is equal "It says it is a b." (t::resolved-explain in-b))
+      (is equal '(:system "stand-in" :caveat "Stand-in.") (t::resolved-exemplar in-b))))
+  (let ((partial (catalog-of (standard-form :a) (standard-form :b :includes '(:a)) *viewer-subject*
+                             (presented-behaviour-form "a/reports/da")
+                             '(override :of "a/reports/da" :in :b :plain-title "Only the title"))))
+    (is equal "Only the title" (t::resolved-plain-title (resolved-entry partial :b "a/reports/da")))
+    (is equal "It says what it is." (t::resolved-explain (resolved-entry partial :b "a/reports/da")))
+    (is equal '(:demo) (mapcar #'t::ttest-case-slug
+                               (t::resolved-tests (resolved-entry partial :b "a/reports/da"))))
+    (is equal '() (error-messages partial)))
+  (true (has-error-p (catalog-of (standard-form :a) (standard-form :b :includes '(:a)) *viewer-subject*
+                                 (presented-behaviour-form "a/reports/da")
+                                 '(override :of "a/reports/da" :in :b :sources ((:doc :nowhere))))
+                     "source :doc nowhere is not in sources.lisp")))
+
+(define-test (catalog demo-step-shapes)
+  (dolist (good '((:snapshot)
+                  (:snapshot :name "after-wrap")
+                  (:snapshot :video 1500)
+                  (:snapshot :name "x_1" :video 1)
+                  (:show-observation :at (9 1))
+                  (:show-observation :at (24 80) :label "Terminal answered: ")
+                  (:show-observation :at ((:rows -2) 1) :label "")))
+    (false (t::step-problem good) "~S should be a valid step" good))
+  (dolist (bad '((:snapshot "name")
+                 (:snapshot :name)
+                 (:snapshot :name "")
+                 (:snapshot :name "has#hash")
+                 (:snapshot :name "a/b")
+                 (:snapshot :video 0)
+                 (:snapshot :video 1.5)
+                 (:snapshot :colour :red)
+                 (:show-observation)
+                 (:show-observation :label "x")
+                 (:show-observation :at (9))
+                 (:show-observation :at ("9" 1))
+                 (:show-observation :at ((:lines) 1))
+                 (:show-observation :at (9 1) :label :x)
+                 (:show-observation :at (9 1) :colour :red)))
+    (true (t::step-problem bad) "~S should be rejected" bad))
+  (flet ((with-steps (steps)
+           (catalog-of (standard-form :a)
+                       (behaviour-form "a/reports/da" :tests `((test :slug :demo :kind :reply
+                                                                 :steps ,steps))))))
+    (is equal '() (error-messages (with-steps *demo-steps*)))
+    (true (has-error-p (with-steps '((:show-observation :at (3 1)) (:send (:csi "" #\c))
+                                     (:expect-reply (:csi :private :any :final #\c)) (:snapshot)))
+                       "comes before any assertion"))
+    (true (has-error-p (with-steps '((:snapshot :name "a b"))) ":name must be"))
+    (dolist (steps '(((:expect-cursor 1 1) (:snapshot) (:snapshot))
+                     ((:expect-cursor 1 1) (:snapshot :name "x") (:snapshot :video 9 :name "x"))))
+      (true (has-error-p (with-steps steps) "would write the same capture file")
+            "~S should be rejected" steps))
+    (is equal '() (error-messages (with-steps '((:expect-cursor 1 1) (:snapshot)
+                                                (:snapshot :name "after")))))))
+
+(defun demo-texts (forms)
+  (loop for form in forms
+        append (case (first form)
+                 (:text (list (second form)))
+                 (:repeat (demo-texts (cddr form))))))
+
+(define-test (catalog repository-presentation)
+  (let* ((catalog (t::load-catalog))
+         (effective (t::effective-behaviours catalog :dec-vt102))
+         (overrides (t::all-overrides catalog)))
+    (is = 10 (length (t::all-behaviours catalog)))
+    (dolist (behaviour (t::all-behaviours catalog))
+      (let ((id (t::behaviour-id behaviour))
+            (exemplar (t::behaviour-exemplar behaviour)))
+        (true (t::behaviour-plain-title behaviour) "~A has no :plain-title" id)
+        (true (t::behaviour-explain behaviour) "~A has no :explain" id)
+        (true (t::behaviour-you-should-see behaviour) "~A has no :you-should-see" id)
+        (is equal "terminal-simulator-vt100" (t::exemplar-system exemplar) "~A exemplar" id)
+        (true (search "without the Advanced Video Option" (t::exemplar-caveat exemplar)))
+        (true (search "not the physical terminal" (t::exemplar-caveat exemplar)))
+        (is eq (string= "ecma-48" (t::behaviour-home behaviour))
+            (and (search "ECMA-48" (t::exemplar-caveat exemplar)) t)
+            "~A: only ecma-48 caveats name the standard" id)
+        (dolist (name (t::sequence-names (t::behaviour-sequences behaviour)))
+          (false (search name (t::behaviour-plain-title behaviour))
+                 "~A's plain title uses the mnemonic ~A" id name))))
+    (is = 1 (length overrides))
+    (let ((da1 (first overrides)))
+      (is equal "Identifying as a VT102" (t::override-plain-title da1))
+      (is equal "xterm-102" (t::exemplar-system (t::override-exemplar da1)))
+      (true (search "no VT102 emulator" (t::exemplar-caveat (t::override-exemplar da1)))))
+    (is equal "Identifying as a VT102"
+        (t::resolved-plain-title (resolved-entry catalog :dec-vt102
+                                                 "dec-vt100/reports/da1-vt100-parameters")))
+    (is equal "Identifying as a VT100"
+        (t::resolved-plain-title (resolved-entry catalog :dec-vt100
+                                                 "dec-vt100/reports/da1-vt100-parameters")))
+    (dolist (entry effective)
+      (let* ((id (t::behaviour-id (t::resolved-behaviour entry)))
+             (demo (find :demo (t::resolved-tests entry) :key #'t::ttest-case-slug))
+             (steps (and demo (t::ttest-case-steps demo))))
+        (true demo "~A has no :demo test" id)
+        (is equal '(:send (:csi "2" #\J) (:csi "" #\H)) (subseq (first steps) 0 3)
+            "~A's demo does not start by clearing the screen" id)
+        (is equal '(:snapshot) (car (last steps)) "~A's demo does not end with (:snapshot)" id)
+        (true (some #'t::assertion-step-p steps))
+        (dolist (text (demo-texts (t::send-forms steps)))
+          (true (< (length text) 80) "~A's demo line ~S does not fit in 79 columns" id text))
+        (dolist (step-form steps)
+          (when (eq :show-observation (first step-form))
+            (true (< (+ (second (getf (rest step-form) :at))
+                        (length (getf (rest step-form) :label)))
+                     60)
+                  "~A's observation has too little room on its line" id)))))))

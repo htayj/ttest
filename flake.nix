@@ -29,6 +29,10 @@
             pkgs.xterm
             pkgs.tmux
             pkgs.xvfb-run
+            pkgs.imagemagick
+            pkgs.ffmpeg-full
+            pkgs.xdotool
+            pkgs.xwininfo
           ] ++ pkgs.lib.optionals (hasGhosttyVt pkgs) [
             pkgs.libghostty-vt
           ];
@@ -41,6 +45,8 @@
 
       packages = forAllSystems (pkgs: {
         nine-front-image = pkgs.callPackage ./nix/9front.nix { };
+      } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
       });
 
       checks = forAllSystems (pkgs: {
@@ -97,6 +103,70 @@
               [ "$status" -eq 0 ] || exit "$status"
               mkdir -p "$out"
               cp "$TMPDIR/validate.txt" "$out/"
+            '';
+        report =
+          let
+            fileset = pkgs.lib.fileset;
+            dataPagesAndMedia = fileset.fileFilter
+              (file: builtins.any file.hasExt [ "lisp" "md" "png" "svg" "mp4" "txt" ]) ./.;
+          in
+          pkgs.runCommand "ttest-report"
+            {
+              nativeBuildInputs = [ (lispFor pkgs) ];
+              src = fileset.toSource {
+                root = ./.;
+                fileset = fileset.unions [
+                  ./ttest.asd
+                  ./bin
+                  ./src
+                  ./standards
+                  ./subjects
+                  (fileset.maybeMissing ./README.md)
+                  (fileset.intersection (fileset.maybeMissing ./results) dataPagesAndMedia)
+                  (fileset.intersection (fileset.maybeMissing ./library) dataPagesAndMedia)
+                ];
+              };
+            }
+            ''
+              export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
+              cp -r "$src" source
+              chmod -R u+w source
+              cd source
+              generated="$TMPDIR/generated"
+              mkdir -p "$generated/library"
+              if [ -d library ]; then
+                cp -r library/. "$generated/library/"
+                find "$generated/library" -name '*.md' -delete
+              fi
+              sbcl --script bin/ttest library --out "$generated/library" > "$TMPDIR/library.txt" || {
+                echo "ttest library failed (a page links to a picture that is not in the repository?):" >&2
+                cat "$TMPDIR/library.txt" >&2
+                exit 1
+              }
+              sbcl --script bin/ttest report --out "$generated/README.md" > /dev/null
+              stale=()
+              while IFS= read -r page; do
+                cmp -s "$generated/$page" "$page" || stale+=("$page")
+              done < <(cd "$generated" && find README.md library results -name '*.md' 2>/dev/null | sort)
+              while IFS= read -r page; do
+                [ -e "$generated/$page" ] || stale+=("$page")
+              done < <(find library results -name '*.md' 2>/dev/null | sort)
+              if [ "''${#stale[@]}" -gt 0 ]; then
+                echo "Generated pages are out of date; run bin/ttest library && bin/ttest report and commit:" >&2
+                for page in "''${stale[@]}"; do
+                  if [ ! -e "$page" ]; then
+                    echo "  $page (missing from the repository)" >&2
+                  elif [ ! -e "$generated/$page" ]; then
+                    echo "  $page (no longer generated)" >&2
+                  else
+                    echo "  $page" >&2
+                    diff -u "$page" "$generated/$page" | head -n 40 >&2 || true
+                  fi
+                done
+                exit 1
+              fi
+              mkdir -p "$out"
+              cp -r "$generated/." "$out/"
             '';
       } // nixpkgs.lib.optionalAttrs (hasGhosttyVt pkgs) {
         ghostty-vt =

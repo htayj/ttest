@@ -8,7 +8,9 @@
        ttest validate
        ttest index ID | --graph ID | --snapshot [--file PATH] | --diff [--file PATH]
        ttest score RUN-PATH [--known PATH] [--format text|markdown]
-       ttest known RUN-PATH [--out PATH]")
+       ttest known RUN-PATH [--out PATH]
+       ttest library [--out DIR] [--import-exemplars RUN-PATH]
+       ttest report [--out PATH]   (also rewrites each run's .card.md beside PATH)")
 
 (defun usage-fail (control &rest arguments)
   (error 'usage-error :message (apply #'format nil control arguments)))
@@ -57,13 +59,15 @@
   (with-output-to-string (stream)
     (print-scorecard score stream)))
 
-(defun scorecard-markdown (score)
+(defun scorecard-markdown (score &key card-directory)
   (with-output-to-string (stream)
-    (print-markdown-scorecard score stream)))
+    (print-markdown-scorecard score stream :card-directory card-directory)))
 
-(defun scorecard-printer (format-name)
+(defun scorecard-printer (format-name &optional card-directory)
   (cond ((or (null format-name) (string= format-name "text")) #'print-scorecard)
-        ((member format-name '("markdown" "md") :test #'string=) #'print-markdown-scorecard)
+        ((member format-name '("markdown" "md") :test #'string=)
+         (lambda (score stream)
+           (print-markdown-scorecard score stream :card-directory card-directory)))
         (t (usage-fail "--format must be text or markdown, not ~A" format-name))))
 
 (defun score-with-known (run catalog known)
@@ -117,18 +121,20 @@
                           (library-geometry-initargs subject))
                    :ghostty-vt)))))
 
-(defun perform-run (catalog options run-id timeout)
+(defun perform-run (catalog options run-id timeout out)
   (let* ((root (catalog-root catalog))
          (standard (find-standard catalog (getf options :standard)))
          (versions (catalog-versions catalog))
          (nixpkgs (or (locked-nixpkgs-revision root)
                       (and versions (versions-nixpkgs versions))))
-         (catalog-rev (catalog-revision root)))
+         (catalog-rev (catalog-revision root))
+         (capture (environment-capture out)))
     (multiple-value-bind (unopened backend) (backend-transport catalog options)
       (with-transport (transport unopened)
         (let ((run (run-standard catalog (getf options :subject) (standard-id standard)
                                  (apply #'make-instance 'session
                                         :transport transport
+                                        :capture capture
                                         :encoding (find-encoding (standard-encoding standard))
                                         (and timeout (list :timeout timeout)))
                                  :include-draft (getf options :include-draft)
@@ -136,7 +142,10 @@
                                  :run-id run-id
                                  :nixpkgs nixpkgs
                                  :catalog-rev catalog-rev)))
-          (setf (run-backend run) backend)
+          (setf (run-backend run) backend
+                (run-capture-command run) (and (eq backend :tty)
+                                               (provenance-capture-command (capture-command capture)
+                                                                           root)))
           run)))))
 
 (defun call-with-error-file (pathname function)
@@ -168,12 +177,14 @@
                            (read-known (user-pathname (getf options :known))))))
            (find-subject catalog subject-id)
            (find-standard catalog standard-id)
-           (let* ((run (perform-run catalog options run-id timeout))
+           (let* ((run (perform-run catalog options run-id timeout out))
                   (score (score-with-known run catalog known))
                   (card (scorecard-text score)))
              (write-run run out)
              (write-text-file (sibling-pathname out ".card.txt") card)
-             (write-text-file (sibling-pathname out ".card.md") (scorecard-markdown score))
+             (write-text-file (sibling-pathname out ".card.md")
+                              (scorecard-markdown score :card-directory
+                                                  (uiop:pathname-directory-pathname out)))
              (write-string card)
              0)))))))
 
@@ -241,8 +252,10 @@
 (defun command-score (arguments)
   (multiple-value-bind (positionals options) (parse-arguments arguments :options '("known" "format"))
     (expect-positionals positionals 1 "score")
-    (let* ((printer (scorecard-printer (getf options :format)))
-           (run (read-run (user-pathname (first positionals))))
+    (let* ((run-path (user-pathname (first positionals)))
+           (printer (scorecard-printer (getf options :format)
+                                       (uiop:pathname-directory-pathname run-path)))
+           (run (read-run run-path))
            (known (and (getf options :known) (read-known (user-pathname (getf options :known)))))
            (score (score-with-known run (load-catalog) known)))
       (funcall printer score *standard-output*)
@@ -264,6 +277,77 @@
       (format t "~A: ~D known gap~:P~%" (uiop:native-namestring out) (length (known-entries known)))
       0)))
 
+(defun print-imports (imports stream)
+  (dolist (import imports)
+    (format stream "~A~@[ in ~A~]: ~:[~A~;~:*~{~A~^, ~}~*~]~{ (missing ~A)~}~%"
+            (getf import :behaviour) (getf import :override-in)
+            (mapcar (lambda (item) (getf item :path)) (getf import :files))
+            (or (getf import :problem) "no files")
+            (getf import :missing)))
+  (format stream "~D exemplar~:P imported~%" (imported-count imports)))
+
+(defun imported-count (imports)
+  (count-if (lambda (import) (getf import :files)) imports))
+
+(defun import-exit-code (imports)
+  (if (or (some #'import-problem-p imports) (zerop (imported-count imports))) 1 0))
+
+(defun command-library (arguments)
+  (multiple-value-bind (positionals options)
+      (parse-arguments arguments :options '("out" "import-exemplars"))
+    (expect-positionals positionals 0 "library")
+    (let* ((root (system-root))
+           (catalog (load-catalog root))
+           (out (truename (ensure-directories-exist
+                           (uiop:ensure-directory-pathname
+                            (if (getf options :out)
+                                (user-pathname (getf options :out))
+                                (merge-pathnames "library/" root))))))
+           (importing (getf options :import-exemplars))
+           (imports (and importing
+                         (import-exemplars catalog (user-pathname importing) out))))
+      (when importing
+        (print-imports imports *standard-output*))
+      (multiple-value-bind (written stale) (write-library catalog root out)
+        (format t "~A: ~D page~:P written~%" (uiop:native-namestring out) (length written))
+        (dolist (page stale)
+          (format t "stale: ~A is no longer generated~%" page)))
+      (let ((missing (missing-media catalog root out)))
+        (dolist (path missing)
+          (format t "missing: ~A is referenced but not on disk~%" path))
+        (if (or missing (and importing (= 1 (import-exit-code imports)))) 1 0)))))
+
+(defun known-pathname-for (root subject-id)
+  (merge-pathnames (make-pathname :directory (list :relative "results" subject-id)
+                                  :name "known" :type "lisp")
+                   root))
+
+(defun rewrite-cards (catalog root out-directory)
+  (loop for path in (run-pathnames root)
+        for run = (read-run path)
+        for known-path = (probe-file (known-pathname-for root (run-subject run)))
+        for score = (score-with-known run catalog (and known-path (read-known known-path)))
+        for card = (merge-pathnames (uiop:parse-unix-namestring
+                                     (root-relative (sibling-pathname path ".card.md") root))
+                                    out-directory)
+        do (write-text-file card (scorecard-markdown score :card-directory
+                                                     (uiop:pathname-directory-pathname path)))
+        collect card))
+
+(defun command-report (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("out"))
+    (expect-positionals positionals 0 "report")
+    (let* ((root (system-root))
+           (out (if (getf options :out)
+                    (user-pathname (getf options :out))
+                    (merge-pathnames "README.md" root))))
+      (let ((catalog (load-catalog root)))
+        (write-text-file out (readme-text catalog root))
+        (format t "~A written~%" (uiop:native-namestring out))
+        (format t "~D scorecard~:P rewritten~%"
+                (length (rewrite-cards catalog root (uiop:pathname-directory-pathname out)))))
+      0)))
+
 (defun dispatch-command (argv)
   (let ((command (first argv))
         (arguments (rest argv)))
@@ -275,6 +359,8 @@
           ((string= command "index") (command-index arguments))
           ((string= command "score") (command-score arguments))
           ((string= command "known") (command-known arguments))
+          ((string= command "library") (command-library arguments))
+          ((string= command "report") (command-report arguments))
           (t (usage-fail "unknown command ~A" command)))))
 
 (defun abort-on-signal (signal info context)

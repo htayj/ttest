@@ -3,7 +3,7 @@
 (defparameter *standard-statuses* '(:stub :draft :active))
 
 (defparameter *behaviour-statuses*
-  '(:draft :verified :verified-provisional :disputed :misattributed))
+  '(:stub :draft :verified :verified-provisional :disputed :misattributed))
 
 (defparameter *c0-names*
   '(:nul :bel :bs :ht :lf :vt :ff :cr :so :si :can :sub :esc :del))
@@ -81,8 +81,8 @@
           do (setf (subject-version subject) (resolve-subject-version catalog subject)))
   catalog)
 
-(defun catalog-from-forms (forms)
-  (let ((catalog (make-catalog)))
+(defun catalog-from-forms (forms &key (require-presentation t))
+  (let ((catalog (make-catalog :require-presentation require-presentation)))
     (dolist (form forms)
       (catalog-add catalog (parse-data-form form nil)))
     (finish-catalog catalog)))
@@ -283,12 +283,12 @@
                           (or context (and (edge-under edge) edge))))))
     (setf (gethash id memo) (nreverse result))))
 
-(defun nearest-override (catalog behaviour-id order)
+(defun applicable-overrides (catalog behaviour-id order)
   (loop for standard-id in order
         for override = (find behaviour-id (gethash standard-id (catalog-overrides catalog))
                              :key #'override-of :test #'string=)
         when override
-          return override))
+          collect override))
 
 (defun override-conflicts (catalog id)
   (let* ((order (linearize catalog id))
@@ -342,14 +342,22 @@
                                #'rank<
                                :key (lambda (entry) (authoring-rank catalog (first entry) order)))))
     (loop for (behaviour provenance context) in entries
-          for override = (nearest-override catalog (behaviour-id behaviour) order)
-          collect (make-resolved :behaviour behaviour
-                                 :tests (if override
-                                            (override-tests override)
-                                            (behaviour-tests behaviour))
-                                 :provenance provenance
-                                 :overridden-in (and override (override-in override))
-                                 :context context))))
+          for overrides = (applicable-overrides catalog (behaviour-id behaviour) order)
+          collect (flet ((nearest (override-field behaviour-field)
+                           (or (some override-field overrides)
+                               (funcall behaviour-field behaviour))))
+                    (make-resolved :behaviour behaviour
+                                   :tests (nearest #'override-tests #'behaviour-tests)
+                                   :provenance provenance
+                                   :overridden-in (and overrides (override-in (first overrides)))
+                                   :context context
+                                   :plain-title (nearest #'override-plain-title
+                                                         #'behaviour-plain-title)
+                                   :explain (nearest #'override-explain #'behaviour-explain)
+                                   :you-should-see (nearest #'override-you-should-see
+                                                            #'behaviour-you-should-see)
+                                   :exemplar (nearest #'override-exemplar
+                                                      #'behaviour-exemplar))))))
 
 (defun c0-name-p (x)
   (member x *c0-names*))
@@ -386,7 +394,10 @@
         (cond ((not valid) (format nil "malformed ~A form ~S" (first form) form))
               ((eq (first form) :repeat) (some #'sequence-form-problem (cddr form)))))))
 
-(defparameter *step-kinds* '(:send :expect-cursor :expect-reply :expect-no-reply :expect-grid))
+(defparameter *step-kinds*
+  '(:send :expect-cursor :expect-reply :expect-no-reply :expect-grid :snapshot :show-observation))
+
+(defparameter *assertion-step-kinds* '(:expect-cursor :expect-reply :expect-no-reply :expect-grid))
 
 (defun send-forms (steps)
   (loop for step-form in steps
@@ -431,6 +442,67 @@
                              (string= "" (fourth clause))))
                       (rest step-form))))
 
+(defun snapshot-name-p (name)
+  (and (stringp name)
+       (plusp (length name))
+       (every (lambda (char) (or (alphanumericp char) (find char "-_"))) name)))
+
+(defun snapshot-problem (step-form arguments)
+  (if (not (and (evenp (length arguments))
+                (loop for (key) on arguments by #'cddr always (member key '(:name :video)))))
+      (format nil "~S takes only :name \"NAME\" and :video MS" step-form)
+      (destructuring-bind (&key (name nil name-p) (video nil video-p)) arguments
+        (cond ((and name-p (not (snapshot-name-p name)))
+               (format nil "~S: :name must be a non-empty string of letters, digits, - and _"
+                       step-form))
+              ((and video-p (not (typep video '(integer 1))))
+               (format nil "~S: :video must be a positive number of milliseconds" step-form))))))
+
+(defun show-observation-problem (step-form arguments)
+  (if (not (and (evenp (length arguments))
+                (loop for (key) on arguments by #'cddr always (member key '(:at :label)))))
+      (format nil "~S takes :at (ROW COL) and :label \"TEXT\"" step-form)
+      (destructuring-bind (&key (at nil at-p) (label "")) arguments
+        (cond ((not (and at-p
+                         (proper-list-p at)
+                         (= 2 (length at))
+                         (every #'cursor-position-spec-p at)))
+               (format nil "~S needs :at (ROW COL), each an integer or (:rows [N]) / (:cols [N])"
+                       step-form))
+              ((not (stringp label))
+               (format nil "~S: :label must be a string" step-form))))))
+
+(defun assertion-step-p (step-form)
+  (and (consp step-form) (member (first step-form) *assertion-step-kinds*)))
+
+(defun snapshot-step-p (step-form)
+  (and (consp step-form) (eq (first step-form) :snapshot)))
+
+(defun case-steps (test)
+  (append (ttest-case-setup test) (ttest-case-steps test)))
+
+(defun demo-test-p (test)
+  (some #'snapshot-step-p (case-steps test)))
+
+(defun snapshot-names (test)
+  (loop for step-form in (case-steps test)
+        when (snapshot-step-p step-form)
+          collect (getf (rest step-form) :name)))
+
+(defun duplicate-snapshot-problem (test)
+  (loop for (name . later) on (snapshot-names test)
+        when (member name later :test #'equal)
+          return (format nil "two (:snapshot~@[ :name ~S~]) steps would write the same capture file; ~
+                              give each snapshot in a test its own :name"
+                         name)))
+
+(defun observation-order-problem (test)
+  (loop for step-form in (case-steps test)
+        for asserted = (assertion-step-p step-form) then (or asserted (assertion-step-p step-form))
+        when (and (consp step-form) (eq (first step-form) :show-observation) (not asserted))
+          return (format nil "~S comes before any assertion, so there is nothing to show"
+                         step-form)))
+
 (defun step-problem (step-form)
   (if (not (and (consp step-form) (proper-list-p step-form)
                 (member (first step-form) *step-kinds*)))
@@ -453,7 +525,9 @@
           (:expect-grid
            (unless (and arguments (every #'grid-clause-p arguments))
              (format nil "~S needs one or more (:row R TEXT), (:cell R C TEXT) or (:cursor R C) clauses"
-                     step-form)))))))
+                     step-form)))
+          (:snapshot (snapshot-problem step-form arguments))
+          (:show-observation (show-observation-problem step-form arguments))))))
 
 (defun doc-citation-ids (sources)
   (loop for citation in (if (proper-list-p sources) sources (list sources))
@@ -503,6 +577,9 @@
                    (when (member (ttest-case-slug test) slugs)
                      (error-at where "duplicate test slug ~S" (ttest-case-slug test)))
                    (push (ttest-case-slug test) slugs)
+                   (dolist (problem (list (observation-order-problem test)
+                                          (duplicate-snapshot-problem test)))
+                     (when problem (error-at (ttest-case-id test) "~A" problem)))
                    (dolist (step-form (append (ttest-case-setup test) (ttest-case-steps test)))
                      (let ((problem (step-problem step-form)))
                        (when problem (error-at (ttest-case-id test) "~A" problem)))
@@ -512,6 +589,29 @@
                                clause)))
                    (check-forms (ttest-case-id test) (send-forms (ttest-case-setup test)))
                    (check-forms (ttest-case-id test) (send-forms (ttest-case-steps test))))))
+             (check-exemplar (where exemplar)
+               (let ((system (exemplar-system exemplar)))
+                 (when (and system (not (gethash system (catalog-subjects catalog))))
+                   (error-at where ":exemplar :system ~A is not a subject in subjects/" system))))
+             (check-presentation (where plain-title explain you-should-see exemplar tests)
+               (when (catalog-require-presentation catalog)
+                 (loop for (key value) on (list :plain-title plain-title
+                                                :explain explain
+                                                :you-should-see you-should-see
+                                                :exemplar exemplar)
+                       by #'cddr
+                       unless value
+                         do (error-at where "missing ~(~S~): every behaviour that is not a :stub needs ~
+                                             :plain-title, :explain, :you-should-see and :exemplar"
+                                      key))
+                 (let ((demos (remove-if-not #'demo-test-p tests)))
+                   (if (null demos)
+                       (error-at where "no demo test: no test has a (:snapshot …) step")
+                       (dolist (demo demos)
+                         (unless (some #'assertion-step-p (case-steps demo))
+                           (error-at (ttest-case-id demo)
+                                     "the demo test makes no assertion (~{~(~S~)~^, ~})"
+                                     *assertion-step-kinds*)))))))
              (check-eff (where id)
                (handler-case (progn (effective-behaviours catalog id) t)
                  (catalog-error (condition)
@@ -566,6 +666,11 @@
             (report :warning id "behaviour has no tests"))
           (check-forms id (behaviour-sequences behaviour))
           (check-tests id (behaviour-tests behaviour))
+          (check-exemplar id (behaviour-exemplar behaviour))
+          (unless (eq :stub (behaviour-status behaviour))
+            (check-presentation id (behaviour-plain-title behaviour) (behaviour-explain behaviour)
+                                (behaviour-you-should-see behaviour) (behaviour-exemplar behaviour)
+                                (behaviour-tests behaviour)))
           (when (and (uses-grid-steps-p (behaviour-tests behaviour))
                      (not (member :grid (behaviour-observability behaviour))))
             (error-at id "tests use :expect-grid but :observability ~S does not list :grid"
@@ -590,12 +695,21 @@
                                    :key (lambda (entry) (behaviour-id (resolved-behaviour entry)))
                                    :test #'string=)
                        (error-at where "~A is not in eff(~A)" of in)))))
-          (check-tests where (override-tests override))))
+          (check-tests where (override-tests override))
+          (check-sources where (override-sources override))
+          (check-exemplar where (override-exemplar override))
+          (when (override-tests override)
+            (check-presentation where (override-plain-title override) (override-explain override)
+                                (override-you-should-see override) (override-exemplar override)
+                                (override-tests override)))))
       (loop for id being the hash-keys of (catalog-subjects catalog)
               using (hash-value subject)
             do (dolist (claim (subject-declared-claims subject))
                  (unless (known-standard-p claim)
-                   (error-at id "declared claim ~A is not a standard" claim)))))
+                   (error-at id "declared claim ~A is not a standard" claim)))
+               (when (and (catalog-require-presentation catalog)
+                          (not (and (subject-plain-title subject) (subject-explain subject))))
+                 (error-at id "missing :plain-title or :explain: every subject needs both, so pages can say what it is"))))
     (append (nreverse problems) (graph-problems catalog))))
 
 (defun check-catalog (catalog)

@@ -96,6 +96,7 @@
         :nixpkgs ,(run-nixpkgs run)
         :catalog-rev ,(run-catalog-rev run)
         :backend ,(run-backend run)
+        ,@(and (run-capture-command run) (list :capture-command (run-capture-command run)))
         :probe ,(run-probe run)
         :standard ,(data-keyword (run-standard-id run))))
 
@@ -111,6 +112,7 @@
            :transcript ,(coerce (result-transcript result) 'simple-vector)
            :ms ,(result-ms result)
            :judge ,(result-judge result)
+           ,@(and (result-evidence result) (list :evidence (result-evidence result)))
            ,@(and (result-note result) (list :note (result-note result)))
            ,@(and (result-leaked result) (list :leaked t))))
 
@@ -133,6 +135,12 @@
     (data-fail file form ":transcript must be a vector of octets"))
   (coerce x 'octet-vector))
 
+(defun parse-evidence (x file form)
+  (unless (and (proper-list-p x) (every #'evidence-item-p x))
+    (data-fail file form ":evidence must be a list of (:kind ~{~(~S~)~^|~} :path \"PATH\"), not ~S"
+               *evidence-kinds* x))
+  x)
+
 (defun parse-outcome (x file form)
   (unless (member x *outcomes*)
     (data-fail file form "unknown outcome ~S" x))
@@ -140,7 +148,8 @@
 
 (defun parse-run-header (form file)
   (let ((plist (data-form-plist form "RUN" file)))
-    (check-plist plist '(:id :subject :version :nixpkgs :catalog-rev :backend :probe :standard)
+    (check-plist plist '(:id :subject :version :nixpkgs :catalog-rev :backend :capture-command :probe
+                         :standard)
                  file form)
     (require-keys plist '(:id :subject :standard) file form)
     (make-run :id (getf plist :id)
@@ -149,13 +158,14 @@
               :nixpkgs (getf plist :nixpkgs)
               :catalog-rev (getf plist :catalog-rev)
               :backend (getf plist :backend)
+              :capture-command (getf plist :capture-command)
               :probe (getf plist :probe)
               :standard-id (data-id (getf plist :standard) file form))))
 
 (defun parse-result (form file)
   (let ((plist (data-form-plist form "RESULT" file)))
     (check-plist plist '(:test :behaviour :subject :run :outcome :tier :observed :expected
-                         :transcript :ms :judge :note :leaked)
+                         :transcript :ms :judge :evidence :note :leaked)
                  file form)
     (require-keys plist '(:test :behaviour :outcome) file form)
     (make-result :test-id (getf plist :test)
@@ -170,7 +180,8 @@
                  :ms (getf plist :ms 0)
                  :judge (getf plist :judge)
                  :note (getf plist :note)
-                 :leaked (and (getf plist :leaked) t))))
+                 :leaked (and (getf plist :leaked) t)
+                 :evidence (parse-evidence (getf plist :evidence) file form))))
 
 (defun read-run (pathname)
   (let ((forms (read-data-file pathname)))

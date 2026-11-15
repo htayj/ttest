@@ -76,3 +76,52 @@
     (is equal '() (t::compare-known run known))
     (is equal '(24 80) (getf (t::run-probe run) :geometry))
     (true (some (lambda (result) (= 2 (t::result-tier result))) (t::run-results run)))))
+
+(defun ghostty-snapshot (directory steps &key (rows 4) (cols 8))
+  (with-ghostty-transport (transport :rows rows :cols cols)
+    (let ((session (make-instance 't::session
+                                  :transport transport
+                                  :capture (t::make-capture :run-file (capture-run-file directory)))))
+      (t::run-case session (runner-case "s/g/b#demo" steps) (list :geometry (list rows cols))))))
+
+(define-test ghostty-vt-snapshot-writes-text-and-svg
+  :parent ghostty-vt
+  (with-capture-directory (directory)
+    (let ((result (ghostty-snapshot directory '((:send (:csi "2" #\J) (:csi "" #\H) (:text "a<b&\"c"))
+                                                (:send (:csi "3;2" #\H) (:text "漢x"))
+                                                (:expect-cursor 3 5)
+                                                (:snapshot)))))
+      (is eq :pass (t::result-outcome result))
+      (is eq nil (t::result-note result))
+      (is equal '((:kind :txt :path "run-x.lisp.evidence/s/g/b--demo.txt")
+                  (:kind :svg :path "run-x.lisp.evidence/s/g/b--demo.svg"))
+          (t::result-evidence result))
+      (is string= (format nil "4 rows x 8 columns; cursor at row 3, column 5~%~
+                               +--------+~%|a<b&\"c  |~%|        |~%| 漢x    |~%|        |~%+--------+~%")
+          (capture-file-text directory "run-x.lisp.evidence/s/g/b--demo.txt"))
+      (let ((svg (capture-file-text directory "run-x.lisp.evidence/s/g/b--demo.svg"))
+            (first-svg nil))
+        (true (search "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"" svg))
+        (true (search "<rect width=\"96\" height=\"96\" fill=\"#1d1f21\"/>" svg))
+        (true (search "<rect x=\"48\" y=\"48\" width=\"10\" height=\"20\" fill=\"#e0e0e0\"/>" svg))
+        (true (search "<text x=\"18\" y=\"23\" fill=\"#e0e0e0\" xml:space=\"preserve\">&lt;</text>" svg))
+        (true (search ">&amp;</text>" svg))
+        (true (search ">&quot;</text>" svg))
+        (true (search "<text x=\"18\" y=\"63\" fill=\"#e0e0e0\" xml:space=\"preserve\">漢</text>" svg))
+        (true (search "<text x=\"38\" y=\"63\" fill=\"#e0e0e0\" xml:space=\"preserve\">x</text>" svg))
+        (is = 8 (occurrences "<text " svg))
+        (setf first-svg svg)
+        (ghostty-snapshot directory '((:send (:csi "2" #\J) (:csi "" #\H) (:text "a<b&\"c"))
+                                      (:send (:csi "3;2" #\H) (:text "漢x"))
+                                      (:snapshot)))
+        (is string= first-svg (capture-file-text directory "run-x.lisp.evidence/s/g/b--demo.svg"))))))
+
+(define-test ghostty-vt-snapshot-marks-the-cursor-cell
+  :parent ghostty-vt
+  (with-capture-directory (directory)
+    (ghostty-snapshot directory '((:send (:csi "2" #\J) (:csi "1;1" #\H) (:text "ab") (:csi "1;2" #\H))
+                                  (:snapshot :name "cursor")))
+    (let ((svg (capture-file-text directory "run-x.lisp.evidence/s/g/b--demo-cursor.svg")))
+      (true (search "<rect x=\"18\" y=\"8\" width=\"10\" height=\"20\" fill=\"#e0e0e0\"/>" svg))
+      (true (search "<text x=\"18\" y=\"23\" fill=\"#1d1f21\" xml:space=\"preserve\">b</text>" svg))
+      (true (search "<text x=\"8\" y=\"23\" fill=\"#e0e0e0\" xml:space=\"preserve\">a</text>" svg)))))

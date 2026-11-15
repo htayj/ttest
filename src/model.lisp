@@ -68,7 +68,11 @@
   sources
   status
   (tests '() :type list)
-  notes)
+  notes
+  plain-title
+  explain
+  you-should-see
+  exemplar)
 
 (defstruct ttest-case
   (id "" :type string)
@@ -84,7 +88,21 @@
   (in "" :type string)
   description
   (tests '() :type list)
-  notes)
+  notes
+  sources
+  plain-title
+  explain
+  you-should-see
+  exemplar)
+
+(defun exemplar-system (exemplar)
+  (getf exemplar :system))
+
+(defun exemplar-caveat (exemplar)
+  (getf exemplar :caveat))
+
+(defun exemplar-stand-in (exemplar)
+  (getf exemplar :stand-in))
 
 (defstruct subject
   (id "" :type string)
@@ -95,7 +113,10 @@
   config
   launch
   no-probe
-  notes)
+  reference
+  notes
+  plain-title
+  explain)
 
 (defstruct source
   (id "" :type string)
@@ -119,13 +140,18 @@
   (tests '() :type list)
   (provenance '() :type list)
   overridden-in
-  context)
+  context
+  plain-title
+  explain
+  you-should-see
+  exemplar)
 
 (defun make-id-table ()
   (make-hash-table :test 'equal))
 
 (defstruct catalog
   (root nil)
+  (require-presentation t)
   (standards (make-id-table) :type hash-table)
   (behaviours (make-id-table) :type hash-table)
   (overrides (make-id-table) :type hash-table)

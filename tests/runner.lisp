@@ -378,12 +378,14 @@
       (is = 1 (t::result-tier result))
       (is equal '(:cursor 3 7) (t::result-observed result))
       (true (search "grid readback" (t::result-note result))))
-    (is eq :fail (t::result-outcome
-                  (t::run-case session
+    (let ((result (t::run-case session
                                (runner-case "s/g/g#case" '((:send (:csi "3;7" #\H))
                                                            (:expect-grid (:cursor 3 7))
                                                            (:expect-cursor 4 7)))
-                               *runner-probe*)))))
+                               *runner-probe*)))
+      (is eq :fail (t::result-outcome result))
+      (is equal '(:cursor 3 7) (t::result-observed result))
+      (is eq nil (t::result-note result)))))
 
 (define-test expect-grid-validation
   :parent runner
@@ -399,11 +401,14 @@
               :tests ((test :slug :e :kind :cursor
                         :steps ((:send (:csi "1;1" #\H)) (:expect-grid ,clause))))))
 
+(defun grid-catalog-of (&rest forms)
+  (t::catalog-from-forms forms :require-presentation nil))
+
 (define-test spacer-cell-clauses-warn
   :parent runner
   (is equal '((:cell 1 2 "")) (t::spacer-cell-clauses '(:expect-grid (:cell 1 1 "x") (:cell 1 2 ""))))
   (is equal '() (t::spacer-cell-clauses '(:expect-grid (:cell 1 1 " ") (:row 1 ""))))
-  (let* ((catalog (catalog-of (standard-form :a) (grid-behaviour-form '(:grid) '(:cell 1 1 ""))))
+  (let* ((catalog (grid-catalog-of (standard-form :a) (grid-behaviour-form '(:grid) '(:cell 1 1 ""))))
          (problems (t::validate-catalog catalog)))
     (is equal '() (error-messages catalog))
     (true (find-if (lambda (problem)
@@ -413,8 +418,250 @@
 
 (define-test grid-steps-need-grid-observability
   :parent runner
-  (is equal '() (error-messages (catalog-of (standard-form :a)
-                                            (grid-behaviour-form '(:cursor :grid) '(:cell 1 1 " ")))))
-  (true (has-error-p (catalog-of (standard-form :a)
-                                 (grid-behaviour-form '(:cursor) '(:cell 1 1 " ")))
+  (is equal '() (error-messages (grid-catalog-of (standard-form :a)
+                                                 (grid-behaviour-form '(:cursor :grid)
+                                                                      '(:cell 1 1 " ")))))
+  (true (has-error-p (grid-catalog-of (standard-form :a)
+                                      (grid-behaviour-form '(:cursor) '(:cell 1 1 " ")))
                      "tests use :expect-grid but :observability (:CURSOR) does not list :grid")))
+
+(defun capture-scratch-directory ()
+  (uiop:ensure-directory-pathname
+   (merge-pathnames (format nil "ttest-capture-~36R" (random (expt 36 8) (make-random-state t)))
+                    (uiop:temporary-directory))))
+
+(defmacro with-capture-directory ((directory) &body body)
+  `(let ((,directory (capture-scratch-directory)))
+     (unwind-protect (progn (ensure-directories-exist ,directory) ,@body)
+       (uiop:delete-directory-tree ,directory :validate t :if-does-not-exist :ignore))))
+
+(defparameter *fake-capture-script*
+  "if [ \"$1\" = --video ]; then printf 'video %s\\n' \"$2\" > \"$3.mp4\"; else printf 'still\\n' > \"$1.png\"; fi
+")
+
+(defun fake-capture-command (directory)
+  (let ((script (merge-pathnames "capture.sh" directory)))
+    (with-open-file (stream script :direction :output :if-exists :supersede)
+      (write-string *fake-capture-script* stream))
+    (format nil "sh '~A'" (uiop:native-namestring script))))
+
+(defun capture-run-file (directory)
+  (merge-pathnames "run-x.lisp" directory))
+
+(defun capturing-session (directory &key (command (fake-capture-command directory)))
+  (let ((session (make-fake-session)))
+    (setf (t::session-capture session)
+          (t::make-capture :run-file (capture-run-file directory) :command command :settle-ms 0))
+    session))
+
+(defun capture-file-text (directory relative-path)
+  (uiop:read-file-string (merge-pathnames relative-path directory)))
+
+(defun occurrences (needle haystack)
+  (loop for start = (search needle haystack) then (search needle haystack :start2 (1+ start))
+        while start
+        count t))
+
+(defun transcript-text (result)
+  (map 'string #'code-char (t::result-transcript result)))
+
+(define-test human-observation
+  :parent runner
+  (is string= "ESC [ ? 1 ; 2 c" (t::human-observation '(:reply "CSI ?1;2c")))
+  (is string= "ESC [ 3 ; 7 R, ESC [ ? 6 c" (t::human-observation '(:reply "CSI 3;7R" "CSI ?6c")))
+  (is string= "ESC P > | X T e r m ESC \\" (t::human-observation '(:reply "DCS >|XTerm")))
+  (is string= "ESC P 1 $ r 0 ; 1 0x9B m BEL CR DEL ESC \\"
+      (t::human-observation (list :reply (format nil "DCS 1$r0;1~Cm~C~C~C" (code-char #x9b)
+                                                 (code-char 7) (code-char 13) (code-char 127)))))
+  (is string= "row 3, column 7" (t::human-observation '(:cursor 3 7)))
+  (is string= "(no answer)" (t::human-observation '(:no-reply)))
+  (is string= "(no answer)" (t::human-observation '(:reply)))
+  (is string= "(no answer)" (t::human-observation nil))
+  (is string= "row 1 reads \"ab\"; cursor at row 2, column 4"
+      (t::human-observation '(:grid (:row 1 "ab") (:cursor 2 4)))))
+
+(define-test evidence-stem
+  :parent runner
+  (is string= "ecma-48/cursor/cup--demo" (t::evidence-stem "ecma-48/cursor/cup#demo" nil))
+  (is string= "ecma-48/cursor/cup--demo-after-wrap"
+      (t::evidence-stem "ecma-48/cursor/cup#demo" "after wrap"))
+  (is string= "a/b/c--d-x-y-" (t::evidence-stem "a/b/c#d" "x#y/"))
+  (is string= "run-x.lisp.evidence/a/b/c--d.png"
+      (t::evidence-relative-path #p"/r/run-x.lisp" "a/b/c--d" :png)))
+
+(define-test snapshot-runs-the-capture-command
+  :parent runner
+  (with-capture-directory (directory)
+    (let* ((session (capturing-session directory))
+           (result (t::run-case session
+                                (runner-case "s/g/b#demo"
+                                             '((:send (:csi "2" #\J) (:csi "" #\H) (:text "hi"))
+                                               (:expect-cursor 1 3)
+                                               (:show-observation :at (5 1) :label "Cursor: ")
+                                               (:snapshot)))
+                                *runner-probe*)))
+      (is eq :pass (t::result-outcome result))
+      (is equal '((:kind :png :path "run-x.lisp.evidence/s/g/b--demo.png")) (t::result-evidence result))
+      (is string= (format nil "still~%") (capture-file-text directory "run-x.lisp.evidence/s/g/b--demo.png"))
+      (true (search (format nil "~C[5;1HCursor: row 1, column 3" #\Esc) (transcript-text result)))
+      (is eq nil (t::result-note result)))))
+
+(define-test snapshot-after-a-failed-assertion
+  :parent runner
+  (with-capture-directory (directory)
+    (let* ((session (capturing-session directory))
+           (result (t::run-case session
+                                (runner-case "s/g/b#demo"
+                                             '((:send (:csi "3;7" #\H))
+                                               (:expect-cursor 9 9)
+                                               (:expect-cursor 3 7)
+                                               (:send (:text "after"))
+                                               (:show-observation :at (1 1) :label "At ")
+                                               (:snapshot :name "end" :video 300)))
+                                *runner-probe*)))
+      (is eq :fail (t::result-outcome result))
+      (is equal '(:cursor 3 7) (t::result-observed result))
+      (is equal '(:cursor 9 9) (t::result-expected result))
+      (is equal '((:kind :mp4 :path "run-x.lisp.evidence/s/g/b--demo-end.mp4")) (t::result-evidence result))
+      (is string= (format nil "video 300~%")
+          (capture-file-text directory "run-x.lisp.evidence/s/g/b--demo-end.mp4"))
+      (true (search "after" (transcript-text result)))
+      (true (search "At (not checked: an earlier step failed)" (transcript-text result)))
+      (false (search "At row 3, column 7" (transcript-text result)))
+      (is = 1 (occurrences (format nil "~C[6n" #\Esc) (transcript-text result)))))
+  (with-capture-directory (directory)
+    (let ((result (t::run-case (capturing-session directory)
+                               (runner-case "s/g/b#demo"
+                                            '((:send (:csi "3;7" #\H))
+                                              (:expect-cursor 3 7)
+                                              (:show-observation :at (1 1) :label "First ")
+                                              (:expect-cursor 9 9)
+                                              (:show-observation :at (2 1) :label "Second ")
+                                              (:snapshot)))
+                               *runner-probe*)))
+      (is eq :fail (t::result-outcome result))
+      (true (search "First row 3, column 7" (transcript-text result)))
+      (true (search "Second row 1, column 22" (transcript-text result)))))
+  (let ((result (t::run-case (make-fake-session)
+                             (runner-case "s/g/b#plain" '((:expect-cursor 9 9) (:send (:text "after"))))
+                             *runner-probe*)))
+    (is eq :fail (t::result-outcome result))
+    (false (search "after" (transcript-text result)))))
+
+(define-test capture-never-fails-a-test
+  :parent runner
+  (with-capture-directory (directory)
+    (flet ((run (command steps)
+             (t::run-case (capturing-session directory :command command)
+                          (runner-case "s/g/b#demo" steps)
+                          *runner-probe*)))
+      (let ((result (run "echo boom >&2; exit 3; true" '((:expect-cursor 1 1) (:snapshot)))))
+        (is eq :pass (t::result-outcome result))
+        (is equal '() (t::result-evidence result))
+        (true (search "capture failed: the capture command exited 3: boom" (t::result-note result))))
+      (let ((result (run "true" '((:expect-cursor 1 1) (:snapshot)))))
+        (is eq :pass (t::result-outcome result))
+        (true (search "wrote no run-x.lisp.evidence/s/g/b--demo.png" (t::result-note result))))
+      (let ((result (run "true" '((:expect-cursor 9 9) (:snapshot)))))
+        (is eq :fail (t::result-outcome result))
+        (true (search "capture failed" (t::result-note result))))
+      (is eq :error (t::result-outcome (run "true" '((:snapshot :name 7)))))
+      (is eq :error (t::result-outcome (run "true" '((:snapshot :colour "red")))))
+      (is eq :error (t::result-outcome (run "true" '((:show-observation :at 3)))))))
+  (let ((result (t::run-case (make-fake-session)
+                             (runner-case "s/g/b#demo" '((:expect-cursor 1 1) (:snapshot)))
+                             *runner-probe*)))
+    (is eq :pass (t::result-outcome result))
+    (is equal '() (t::result-evidence result))
+    (is string= "snapshot skipped: no capture configured" (t::result-note result))))
+
+(define-test snapshot-flushes-before-capturing
+  :parent runner
+  (with-capture-directory (directory)
+    (multiple-value-bind (session fake) (make-fake-session)
+      (setf (t::session-capture session)
+            (t::make-capture :run-file (capture-run-file directory)
+                             :command "printf '%s' \"$1\" > \"$1.png\"; true"
+                             :settle-ms 0))
+      (t::run-case session (runner-case "s/g/b#demo" '((:send (:text "x")) (:snapshot)))
+                   *runner-probe*)
+      (true (find-if (lambda (octets) (search (t::encode-form '(:csi "" #\c)) octets))
+                     (fake-received fake))))))
+
+(define-test snapshot-on-a-grid-backend
+  :parent runner
+  (with-capture-directory (directory)
+    (let ((session (make-gridded-session (grid-from-lines '("a<b " "  & ") '(2 3)))))
+      (setf (t::session-capture session)
+            (t::make-capture :run-file (capture-run-file directory) :command "exit 9"))
+      (let ((result (t::run-case session (runner-case "s/g/b#demo" '((:snapshot)))
+                                 '(:geometry (2 4)))))
+        (is eq :pass (t::result-outcome result))
+        (is equal '((:kind :txt :path "run-x.lisp.evidence/s/g/b--demo.txt")
+                    (:kind :svg :path "run-x.lisp.evidence/s/g/b--demo.svg"))
+            (t::result-evidence result))
+        (is string= (format nil "2 rows x 4 columns; cursor at row 2, column 3~%+----+~%|a<b |~%|  & |~%+----+~%")
+            (capture-file-text directory "run-x.lisp.evidence/s/g/b--demo.txt"))
+        (let ((svg (capture-file-text directory "run-x.lisp.evidence/s/g/b--demo.svg")))
+          (true (search ">a</text>" svg))
+          (true (search ">&lt;</text>" svg))
+          (true (search ">&amp;</text>" svg))
+          (true (search "<rect x=\"28\" y=\"28\" width=\"10\" height=\"20\"" svg)))))))
+
+(define-test provenance-capture-command
+  :parent runner
+  (is string= "scripts/capture-x11.sh"
+      (t::provenance-capture-command "/home/u/my repo/scripts/capture-x11.sh" #p"/home/u/my repo/"))
+  (is string= "scripts/capture-x11.sh" (t::provenance-capture-command "scripts/capture-x11.sh" #p"/r/"))
+  (is string= "/elsewhere/capture.sh" (t::provenance-capture-command "/elsewhere/capture.sh" #p"/r/"))
+  (is eq nil (t::provenance-capture-command nil #p"/r/")))
+
+(define-test environment-capture
+  :parent runner
+  (let ((saved-command (uiop:getenv "TTEST_CAPTURE_CMD"))
+        (saved-settle (uiop:getenv "TTEST_CAPTURE_SETTLE_MS")))
+    (unwind-protect
+         (progn
+           (sb-posix:setenv "TTEST_CAPTURE_CMD" "scripts/capture-x11.sh" 1)
+           (sb-posix:setenv "TTEST_CAPTURE_SETTLE_MS" "50" 1)
+           (let ((capture (t::environment-capture #p"/r/run.lisp")))
+             (is string= "scripts/capture-x11.sh" (t::capture-command capture))
+             (is = 50 (t::capture-settle-ms capture)))
+           (sb-posix:unsetenv "TTEST_CAPTURE_CMD")
+           (sb-posix:setenv "TTEST_CAPTURE_SETTLE_MS" "soon" 1)
+           (let ((capture (t::environment-capture #p"/r/run.lisp")))
+             (is eq nil (t::capture-command capture))
+             (is = 200 (t::capture-settle-ms capture))))
+      (if saved-command
+          (sb-posix:setenv "TTEST_CAPTURE_CMD" saved-command 1)
+          (sb-posix:unsetenv "TTEST_CAPTURE_CMD"))
+      (if saved-settle
+          (sb-posix:setenv "TTEST_CAPTURE_SETTLE_MS" saved-settle 1)
+          (sb-posix:unsetenv "TTEST_CAPTURE_SETTLE_MS")))))
+
+(define-test unmet-assumption-still-captures-the-demo
+  :parent runner
+  (with-capture-directory (directory)
+    (let* ((session (capturing-session directory))
+           (outcomes (make-hash-table :test 'equal))
+           (demo (runner-case "s/g/u#demo" '((:send (:csi "2" #\J) (:text "picture"))
+                                             (:expect-cursor 9 9)
+                                             (:snapshot))))
+           (plain (runner-case "s/g/u#plain" '((:send (:text "never")) (:expect-cursor 1 1))))
+           (results (t::run-behaviour session
+                                      (runner-resolved (runner-behaviour "s/g/u" :assumes '("s/g/bad"))
+                                                       demo plain)
+                                      *runner-probe* outcomes nil)))
+      (destructuring-bind (demo-result plain-result) results
+        (is eq :unobservable (t::result-outcome demo-result))
+        (is eq nil (t::result-observed demo-result))
+        (is eq nil (t::result-expected demo-result))
+        (is string= "assumes s/g/bad, which was not run; the demo ran only to capture the screen"
+            (t::result-note demo-result))
+        (true (t::assumption-note-p (t::result-note demo-result)))
+        (false (t::assumption-note-p "the demo ran only to capture the screen"))
+        (is equal '((:kind :png :path "run-x.lisp.evidence/s/g/u--demo.png")) (t::result-evidence demo-result))
+        (true (search "picture" (transcript-text demo-result)))
+        (is eq :unobservable (t::result-outcome plain-result))
+        (is = 0 (length (t::result-transcript plain-result)))
+        (is equal '() (t::result-evidence plain-result))))))

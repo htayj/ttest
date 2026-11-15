@@ -137,13 +137,32 @@
 
 (define-test query
   :parent session
+  (let ((session (make-fake-session :xtversion "Fake(1)")))
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\q)))
+      (true seen)
+      (is = 1 (length replies))
+      (is eq :dcs (t::control-kind (first replies))))
+    (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[c" #\Esc))))
+    (false (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[6n" #\Esc))))))
+
+(define-test da2-request-uses-cpr-sentinel
+  :parent session
   (let ((session (make-fake-session)))
     (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\c)))
       (true seen)
       (is = 1 (length replies))
       (is string= ">" (t::control-private (first replies))))
-    (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[c" #\Esc))))
-    (false (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[6n" #\Esc))))))
+    (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[6n" #\Esc))))))
+
+(define-test probe-survives-da2-answered-as-da1
+  :parent session
+  (let ((session (make-fake-session :da1 "?1;0c" :da2 "?1;0c" :answers-window-size nil
+                                    :chunk-size 1)))
+    (let ((probe (t::session-probe session)))
+      (is string= "?1;0c" (getf probe :da1))
+      (false (getf probe :da2))
+      (is equal '(24 80) (getf probe :geometry))
+      (is eq :cpr (getf probe :geometry-source)))))
 
 (define-test da1-request-switches-sentinel
   :parent session
@@ -179,7 +198,7 @@
                                       (session-ascii (format nil "~C[>1;2c" #\Esc))))))
          (session (make-instance 't::session :transport transport :timeout 0.05)))
     (t::transport-open transport)
-    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\c)))
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\q)))
       (true seen)
       (is equal '(:csi) (mapcar #'t::control-kind replies)))))
 
@@ -375,7 +394,7 @@
                                       (t::empty-octets)))))
          (session (make-instance 't::session :transport transport :timeout 0.05)))
     (t::transport-open transport)
-    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\c)))
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\q)))
       (true seen)
       (false replies)))
   (let* ((transport (make-instance 't::scripted-transport

@@ -94,38 +94,185 @@
   (with-output-to-string (stream)
     (t::print-markdown-scorecard score stream)))
 
+(defun scorecard-fixture-text (catalog)
+  (let ((cup (t::find-behaviour catalog "ecma-48/cursor/cup"))
+        (wrap (t::find-behaviour catalog "dec-vt100/wrap/decawm-pending-wrap"))
+        (cpr (t::find-behaviour catalog "ecma-48/reports/cpr-reply"))
+        (da1 (t::find-override catalog "dec-vt100/reports/da1-vt100-parameters" "dec-vt102")))
+    (setf (t::behaviour-plain-title cup) "Fixture cursor jump"
+          (t::behaviour-explain cup) "Moves the cursor. Second sentence."
+          (t::behaviour-you-should-see cup) "A box with [brackets]."
+          (t::behaviour-plain-title wrap) "Fixture wrap"
+          (t::behaviour-plain-title cpr) nil
+          (t::behaviour-explain cpr) nil
+          (t::behaviour-you-should-see cpr) nil
+          (t::override-plain-title da1) "Fixture VT102 identity"
+          (t::override-explain da1) "Answers as a VT102.")
+    catalog))
+
+(defun scorecard-fixture-score (&rest fake-initargs)
+  (let ((catalog (scorecard-fixture-text (t::load-catalog))))
+    (values (t::score-run (apply #'runner-run catalog fake-initargs) catalog) catalog)))
+
+(defun scorecard-result (score test-id)
+  (loop for entry in (getf score :behaviours)
+        thereis (find test-id (getf entry :results) :key #'t::result-test-id :test #'string=)))
+
+(defun scorecard-before-p (text earlier later)
+  (let ((first (search earlier text))
+        (second (search later text)))
+    (and first second (< first second))))
+
 (define-test markdown-scorecard
   :parent scorecard
-  (multiple-value-bind (run catalog) (scorecard-run :tmux-like t :da1 "?1;2;4c")
-    (let* ((score (t::score-run run catalog))
-           (markdown (scorecard-markdown-of score)))
-      (true (search "# ttest scorecard: xterm-102" markdown))
-      (true (search "against dec-vt102" markdown))
-      (true (search "## Headline set" markdown))
-      (true (search "## Provisional set" markdown))
-      (true (search "| row | det-score | coverage |" markdown))
-      (true (search "| dec-vt102 | — (6/9, n<10) | 90% (9/10) | 10 | 6 | 3 |" markdown))
-      (true (search "| DA1 | `?1;2;4c` |" markdown))
-      (true (search "| ❌ fail | `dec-vt100/wrap/decawm-pending-wrap` | verified-provisional |" markdown))
-      (true (search "| ❔ unobservable | `dec-vt100/cursor/cup-honours-origin-mode` |" markdown))
-      (true (search "overridden in dec-vt102" markdown))
-      (false (search "Known-gap ratchet" markdown))
-      (let ((ratchet (scorecard-markdown-of (append score (list :known-mismatches
-                                                                '(("a#b" :pass :fail)))))))
-        (true (search "## Known-gap ratchet" ratchet))
-        (true (search "| `a#b` | pass | fail |" ratchet)))
-      (true (search "No mismatches."
-                    (scorecard-markdown-of (append score (list :known-mismatches '()))))))))
+  (let* ((score (scorecard-fixture-score :tmux-like t :da1 "?1;2;4c"))
+         (markdown (scorecard-markdown-of score)))
+    (true (search "# How xterm acting as a VT102 did against DEC VT102" markdown))
+    (true (search "set to identify itself as a DEC VT102" markdown))
+    (true (search "<sub>ttest scorecard · terminal `xterm-102`" markdown))
+    (true (search "10 behaviours were scored: 6 pass, 3 fail, 1 unobservable." markdown))
+    (true (scorecard-before-p markdown "## Summary" "<a id=\"ecma-48-cursor-cup\"></a>"))
+    (true (scorecard-before-p markdown "<a id=\"ecma-48-cursor-cup\"></a>" "## The numbers"))
+    (true (search "| ✅ pass | [Fixture cursor jump](#ecma-48-cursor-cup) | Moves the cursor. |" markdown))
+    (true (search "| ❌ fail | [Fixture wrap](#dec-vt100-wrap-decawm-pending-wrap) |" markdown))
+    (true (search (format nil "<a id=\"ecma-48-cursor-cup\"></a>~%~%## ✅ Fixture cursor jump~%~%Moves the cursor. Second sentence.~%~%**What you should see:** A box with \\[brackets\\].")
+                  markdown))
+    (true (search "*No screenshot was captured for this behaviour in this run.*" markdown))
+    (true (search "- Test *advance*: expected the terminal to report the cursor at row 1, column 80; it reported row 1, column 81" markdown))
+    (true (search "## ❌ Fixture VT102 identity" markdown))
+    (true (search "Answers as a VT102." markdown))
+    (true (search "- Test *da1*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 1 ; 2 ; 4 c`" markdown))
+    (true (search "[Compare with the original](../../library/ecma-48/cursor/cup/README.md)" markdown))
+    (true (search "[Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102)"
+                  markdown))
+    (true (search "<sub>`ecma-48/cursor/cup` · status verified-provisional · tests `ecma-48/cursor/cup#positions` ✅"
+                  markdown))
+    (true (search "overridden in dec-vt102 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌" markdown))
+    (true (search "## ❔ " markdown))
+    (true (search (format nil "## ❔ Cursor jumps inside a scrolling region (origin mode)") markdown))
+    (true (search (format nil "**Why this could not be scored**~%~%It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal, so its own checks could not be trusted and were not scored.")
+                  markdown))
+    (false (search "assumes dec-vt100/reports/cpr-honours-origin-mode" markdown))
+    (true (scorecard-before-p markdown "(#ecma-48-reports-cpr-reply)" "(#dec-vt100-cursor-cup-clamps-to-screen)"))
+    (true (scorecard-before-p markdown "(#ecma-48-reports-da-request-answered)" "(#dec-vt100-cursor-cup-clamps-to-screen)"))
+    (true (search "**Det-score** is" markdown))
+    (true (search "**Coverage** is" markdown))
+    (true (search "The **headline set**" markdown))
+    (true (search "The **probe**" markdown))
+    (true (search "### Headline set" markdown))
+    (true (search "### Provisional set" markdown))
+    (true (search "| row | det-score | coverage |" markdown))
+    (true (search "| dec-vt102 | — (6/9, n<10) | 90% (9/10) | 10 | 6 | 3 |" markdown))
+    (true (search "| device attributes (DA1) | `?1;2;4c` |" markdown))
+    (true (search "| screen size | 24 rows × 80 columns" markdown))
+    (true (search "*(own)* marks" markdown))
+    (false (search "Known-gap ratchet" markdown))
+    (let ((ratchet (scorecard-markdown-of (append score (list :known-mismatches
+                                                              '(("a#b" :pass :fail)))))))
+      (true (search "### Known-gap ratchet" ratchet))
+      (true (search "| `a#b` | pass | fail |" ratchet)))
+    (true (search "No mismatches."
+                  (scorecard-markdown-of (append score (list :known-mismatches '())))))))
+
+(define-test markdown-scorecard-falls-back-to-technical-text
+  :parent scorecard
+  (let* ((score (scorecard-fixture-score))
+         (markdown (scorecard-markdown-of score))
+         (catalog (t::load-catalog))
+         (cpr (t::find-behaviour catalog "ecma-48/reports/cpr-reply")))
+    (true (search (format nil "## ✅ ~A~%~%~A" (t::markdown-text (t::behaviour-title cpr))
+                          (t::markdown-text (t::behaviour-description cpr)))
+                  markdown))
+    (let ((bare (copy-list (find "ecma-48/cursor/cup" (getf score :behaviours)
+                                 :key (lambda (entry) (getf entry :id)) :test #'string=))))
+      (dolist (key '(:plain-title :explain :you-should-see :exemplar))
+        (setf (getf bare key) nil))
+      (let ((section (with-output-to-string (stream)
+                       (t::print-behaviour-section bare "x" "../../" nil stream))))
+        (true (search "## ✅ ecma-48/cursor/cup" section))
+        (false (search "What you should see" section))))))
+
+(define-test markdown-scorecard-evidence
+  :parent scorecard
+  (with-results-directory (directory)
+    (let* ((score (scorecard-fixture-score))
+           (cup (scorecard-result score "ecma-48/cursor/cup#positions"))
+           (grid-path "run.lisp.evidence/ecma-48/cursor/cup--positions.txt"))
+      (t::write-text-file (merge-pathnames grid-path directory)
+                          (format nil "+----+~%|ab  |~%+----+~%cursor at row 1, column 3~%"))
+      (setf (t::result-evidence cup)
+            (list (list :kind :svg :path "run.lisp.evidence/ecma-48/cursor/cup--positions.svg")
+                  (list :kind :txt :path grid-path)
+                  (list :kind :png :path "run.lisp.evidence/ecma-48/cursor/cup--positions name.png")
+                  (list :kind :mp4 :path "run.lisp.evidence/ecma-48/cursor/cup--positions.mp4")))
+      (let ((with-directory (with-output-to-string (stream)
+                              (t::print-markdown-scorecard score stream :card-directory directory)))
+            (without-directory (scorecard-markdown-of score)))
+        (true (search (format nil "![Fixture cursor jump on xterm acting as a VT102 (test positions)](run.lisp.evidence/ecma-48/cursor/cup--positions.svg)~%~%*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*")
+                      with-directory))
+        (true (search (format nil "<details><summary>The screen as text (test positions)</summary>~%~%```~%+----+~%|ab  |~%+----+~%cursor at row 1, column 3~%```~%~%</details>")
+                      with-directory))
+        (true (search "(run.lisp.evidence/ecma-48/cursor/cup--positions%20name.png)" with-directory))
+        (true (search "[Video of test positions](run.lisp.evidence/ecma-48/cursor/cup--positions.mp4)"
+                      with-directory))
+        (true (search "[The screen as text (test positions)](run.lisp.evidence/ecma-48/cursor/cup--positions.txt)"
+                      without-directory))
+        (true (scorecard-before-p with-directory "cup--positions%20name.png)" "cup--positions.svg)"))
+        (true (scorecard-before-p with-directory "cup--positions.svg)" "[Video of test positions]"))
+        (true (scorecard-before-p with-directory "[Video of test positions]" "<details>"))))))
+
+(define-test markdown-plain-words
+  :parent scorecard
+  (is string= "expected the terminal to report the cursor at row 3, column 7; it reported row 1, column 1"
+      (t::failure-text '(:cursor 3 7) '(:cursor 1 1)))
+  (is string= "expected an answer like `ESC [ ? 6 c`; it gave no answer"
+      (t::failure-text '(:reply (:csi :private "?" :params (6) :final #\c)) '(:no-reply)))
+  (is string= "expected no answer; it answered `ESC [ 1 ; 1 R`"
+      (t::failure-text '(:no-reply) '(:reply "CSI 1;1R")))
+  (is string= "expected an answer like `ESC [ ? 1 ; (0 or 2) c`; it answered `ESC [ ? 6 c`"
+      (t::failure-text '(:reply (:csi :private "?" :params (1 (:one-of 0 2)) :final #\c))
+                       '(:reply "CSI ?6c")))
+  (is string= "ESC [ ? 1 ; n ; x ; … ; (0 or 2) c"
+      (t::human-pattern '(:csi :private "?" :params (1 :int :any :* (:one-of 0 2)) :final #\c)))
+  (is string= "ESC [ … R" (t::human-pattern '(:csi :final #\R)))
+  (is string= "ESC [ 1 2 ; 4 0 R" (t::human-pattern '(:csi :params (12 40) :final #\R)))
+  (is string= "ESC P > | … ESC \\" (t::human-pattern '(:dcs :payload (:prefix ">|"))))
+  (is string= "expected row 2 to read “ab”; row 2 read “a”; expected the cell at row 1, column 80 to hold an empty cell; the cell at row 1, column 80 held nothing (it is outside the screen)"
+      (t::failure-text '(:grid (:row 2 "ab") (:cursor 1 1) (:cell 1 80 " "))
+                       '(:grid (:row 2 "a") (:cursor 1 1) (:cell 1 80 nil))))
+  (is string= "expected the cursor at row 5, column 1; the cursor was at row 1, column 1"
+      (t::failure-text '(:grid (:cursor 5 1)) '(:grid (:cursor 1 1))))
+  (is string= "CSI ?1;n;x;…;0|2c"
+      (t::pattern-text '(:csi :private "?" :params (1 :int :any :* (:one-of 0 2)) :final #\c)))
+  (is string= "CSI …R" (t::pattern-text '(:csi :final #\R)))
+  (is string= "DCS >|…" (t::pattern-text '(:dcs :payload (:prefix ">|"))))
+  (is string= "CUP: CSI Pl;Pc H" (t::sequence-text '(:csi "Pl;Pc" #\H :name "CUP")))
+  (is string= "DA: CSI c" (t::sequence-text '(:csi "" #\c :name "DA")))
+  (is string= "ESC 7" (t::sequence-text '(:esc "7")))
+  (is string= "CR LF" (t::sequence-text '(:c0 :cr :lf)))
+  (is string= "3 × (\"x\")" (t::sequence-text '(:repeat 3 (:text "x"))))
+  (is string= "ecma-48-cursor-cup" (t::behaviour-anchor "ecma-48/cursor/cup"))
+  (is string= "a%20b%23c/d.png" (t::url-path "a b#c/d.png"))
+  (is string= "x/README.md#in-y" (t::page-link "x/README.md" "in-y"))
+  (is string= "../../" (t::card-root-prefix nil))
+  (is string= "../../" (t::card-root-prefix (merge-pathnames "results/xterm-102/" (t::system-root))))
+  (is string= "../../../" (t::card-root-prefix (merge-pathnames "results/a/b/" (t::system-root))))
+  (is string= "One." (t::first-sentence "One. Two."))
+  (is string= "1 behaviour was scored: 1 pass."
+      (t::outcome-count-sentence '((:outcome :pass))))
+  (is string= "0 behaviours were scored." (t::outcome-count-sentence '())))
 
 (define-test markdown-escaping
   :parent scorecard
   (is string= "a\\|b c" (t::markdown-cell (format nil "a|b~%c")))
   (is string= "`x`" (t::markdown-code "x"))
   (is string= "``a`b``" (t::markdown-code "a`b"))
-  (is string= "`>\\|XTerm`" (t::markdown-code ">|XTerm"))
+  (is string= "`>|XTerm`" (t::markdown-code ">|XTerm"))
+  (is string= "`>\\|XTerm`" (t::markdown-cell-code ">|XTerm"))
   (is string= "—" (t::markdown-code nil))
   (is string= "✅ pass" (t::markdown-outcome :pass))
-  (is string= "missing" (t::markdown-outcome :missing)))
+  (is string= "missing" (t::markdown-outcome :missing))
+  (is string= "ESC \\[ 6 n &lt;b&gt; a\\_b \\*x\\* &amp;" (t::markdown-text "ESC [ 6 n <b> a_b *x* &")))
 
 (defun scorecard-main (&rest argv)
   (let ((code nil)
@@ -162,6 +309,8 @@
   (with-results-directory (directory)
     (let ((run-path (merge-pathnames "run.lisp" directory))
           (known-path (merge-pathnames "known.lisp" directory)))
+      (let ((gaps (count :pass (t::run-results (scorecard-run :tmux-like t :da1 "?1;2;4c"))
+                         :key #'t::result-outcome :test-not #'eq)))
       (t::write-run (scorecard-run :tmux-like t :da1 "?1;2;4c") run-path)
       (multiple-value-bind (code output) (scorecard-main "score" (namestring run-path))
         (is = 0 code)
@@ -169,7 +318,7 @@
       (multiple-value-bind (code output)
           (scorecard-main "score" (namestring run-path) "--format" "markdown")
         (is = 0 code)
-        (true (search "# ttest scorecard: " output))
+        (true (search "# How " output))
         (true (search "| dec-vt102 | — (6/9, n<10) |" output)))
       (multiple-value-bind (code output error-text)
           (scorecard-main "score" (namestring run-path) "--format" "html")
@@ -179,7 +328,7 @@
       (multiple-value-bind (code output)
           (scorecard-main "known" (namestring run-path) "--out" (namestring known-path))
         (is = 0 code)
-        (true (search "8 known gaps" output)))
+        (true (search (format nil "~D known gaps" gaps) output)))
       (multiple-value-bind (code output)
           (scorecard-main "score" (namestring run-path) "--known" (namestring known-path))
         (is = 0 code)
@@ -194,7 +343,7 @@
       (multiple-value-bind (code output)
           (scorecard-main "score" (namestring run-path) "--known" (namestring known-path))
         (is = 1 code)
-        (true (search "8 mismatches" output))))))
+        (true (search (format nil "~D mismatches" gaps) output)))))))
 
 (defun scorecard-serve-fake (master fake stop)
   (loop until (car stop)
@@ -228,14 +377,17 @@
                (is = 0 code)
                (true (search "100% (10/10)" output))
                (true (search "ecma-48/cursor/cup#positions expected fail, got pass" output))
-               (let ((run (t::read-run out)))
-                 (is = 24 (length (t::run-results run)))
+               (let ((run (t::read-run out))
+                     (catalog (t::load-catalog)))
+                 (is = (loop for entry in (t::effective-behaviours catalog "dec-vt102")
+                             sum (length (t::resolved-tests entry)))
+                     (length (t::run-results run)))
                  (true (every (lambda (result) (eq :pass (t::result-outcome result)))
                               (t::run-results run)))
                  (is equal '(24 80) (getf (t::run-probe run) :geometry)))
                (is string= output (uiop:read-file-string
                                    (t::sibling-pathname out ".card.txt")))
-               (true (search "# ttest scorecard: xterm-102"
+               (true (search "<sub>ttest scorecard · terminal `xterm-102`"
                              (uiop:read-file-string (t::sibling-pathname out ".card.md"))))
                (false (probe-file (t::sibling-pathname out ".error.txt"))))
           (setf (car stop) t)

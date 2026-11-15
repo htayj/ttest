@@ -16,6 +16,7 @@
   (t::make-run
    :id "2026-11-15T201405Z-7f3a" :subject "tmux-in-xterm" :version "3.8"
    :nixpkgs "d5cc683" :catalog-rev "uncommitted" :backend :tty
+   :capture-command "scripts/capture-x11.sh"
    :probe '(:da1 "?1;2;4c" :da2 ">84;0;0c" :xtversion nil :geometry (24 80)
             :geometry-source :18t :da1-pp 1)
    :standard-id "dec-vt102"
@@ -25,7 +26,8 @@
                                   :outcome :fail :observed '(:cursor 1 81)
                                   :expected '(:cursor 1 80)
                                   :transcript (t::encode-form '(:csi "1;999" #\H))
-                                  :ms 11)
+                                  :ms 11
+                                  :evidence '((:kind :png :path "run.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--advance.png")))
                   (t::make-result :test-id "dec-vt100/reports/da1-vt100-parameters#da1"
                                   :behaviour-id "dec-vt100/reports/da1-vt100-parameters"
                                   :subject "tmux-in-xterm" :run-id "2026-11-15T201405Z-7f3a"
@@ -55,10 +57,15 @@
         (is = 4 (length lines))
         (true (search "(run :id \"2026-11-15T201405Z-7f3a\" :subject :tmux-in-xterm" (first lines)))
         (true (search ":standard :dec-vt102" (first lines)))
+        (true (search ":capture-command \"scripts/capture-x11.sh\"" (first lines)))
         (true (search ":transcript #(27 91 49 59 57 57 57 72)" (second lines)))
+        (true (search ":evidence ((:kind :png :path \"run.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--advance.png\"))"
+                      (second lines)))
+        (false (search ":evidence" (third lines)))
         (is = 4 (length (t::read-data-file pathname)))
         (dolist (accessor (list #'t::run-id #'t::run-subject #'t::run-version #'t::run-nixpkgs
-                                #'t::run-catalog-rev #'t::run-backend #'t::run-probe
+                                #'t::run-catalog-rev #'t::run-backend #'t::run-capture-command
+                                #'t::run-probe
                                 #'t::run-standard-id))
           (is equal (funcall accessor run) (funcall accessor copy)))
         (is = 3 (length (t::run-results copy)))
@@ -69,7 +76,7 @@
                                          #'t::result-outcome #'t::result-tier
                                          #'t::result-observed #'t::result-expected
                                          #'t::result-ms #'t::result-judge #'t::result-note
-                                         #'t::result-leaked))
+                                         #'t::result-leaked #'t::result-evidence))
                    (is equal (funcall accessor original) (funcall accessor read)))
                  (is equalp (t::result-transcript original) (t::result-transcript read))
                  (true (typep (t::result-transcript read) 't::octet-vector)))))))
@@ -90,6 +97,9 @@
         (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :great)"))
         (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :transcript #(1 300))"))
         (true (rejected-p "(run :id #.(error \"no\") :subject :s :standard :d)"))
+        (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :evidence ((:kind :gif :path \"a.gif\")))"))
+        (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :evidence (:kind :png :path \"a.png\"))"))
+        (false (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :evidence ((:kind :svg :path \"a.svg\") (:kind :txt :path \"a.txt\")))"))
         (false (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass)")))
       (fail (t::write-run (t::make-run :id "r" :subject "s" :standard-id "d"
                                        :probe (list :da1-control (t::make-control :kind :csi)))
