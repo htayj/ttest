@@ -6,7 +6,7 @@
 
 (defparameter *default-capture-settle-ms* 200)
 
-(defparameter *evidence-kinds* '(:png :mp4 :svg :txt))
+(defparameter *evidence-kinds* '(:gif :png :mp4 :svg :txt))
 
 (defstruct capture
   run-file
@@ -63,12 +63,46 @@
 (defun evidence-item (kind relative-path)
   (list :kind kind :path relative-path))
 
+(defparameter *picture-evidence-kinds* '(:gif :png :svg))
+
+(defun animation-analysis-p (value)
+  (and (recognized-plist-p value '(:frames :interval-ms :duration-ms :period-ms :region
+                                   :distinct-frames :changed-pixels :window-changed-pixels :status))
+       (animation-options-p (loop for key in '(:frames :interval-ms :period-ms :region)
+                                 append (list key (getf value key))))
+       (typep (getf value :duration-ms) '(integer 1 600000))
+       (>= (getf value :duration-ms) (* (1- (getf value :frames)) (getf value :interval-ms)))
+       (typep (getf value :distinct-frames) '(integer 1 601))
+       (<= (getf value :distinct-frames) (getf value :frames))
+       (typep (getf value :changed-pixels) '(integer 0 268435456))
+       (<= (getf value :changed-pixels) (* (third (getf value :region)) (fourth (getf value :region))))
+       (typep (getf value :window-changed-pixels 0) '(integer 0 268435456))
+       (case (getf value :status)
+         (:change-seen (and (> (getf value :distinct-frames) 1) (plusp (getf value :changed-pixels))))
+         (:no-change (and (= 1 (getf value :distinct-frames)) (zerop (getf value :changed-pixels)))))))
+
 (defun evidence-item-p (item)
-  (and (consp item)
-       (proper-list-p item)
-       (= 4 (length item))
-       (member (getf item :kind) *evidence-kinds*)
-       (stringp (getf item :path))))
+  (and (consp item) (recognized-plist-p item '(:kind :path :poster :animation))
+       (member (getf item :kind) *evidence-kinds*) (stringp (getf item :path))
+       (or (not (member :poster item)) (stringp (getf item :poster)))
+       (or (not (member :animation item))
+           (and (eq :gif (getf item :kind)) (animation-analysis-p (getf item :animation))))))
+
+(defun evidence-paths (item)
+  (remove nil (list (getf item :path) (getf item :poster))))
+
+(defun verified-animation-p (item)
+  (and (evidence-item-p item) (eq :gif (getf item :kind))
+       (getf item :poster) (getf item :animation)
+       (eq :change-seen (getf (getf item :animation) :status))))
+
+(defun animation-caption (item)
+  (let ((analysis (getf item :animation)))
+    (if analysis
+        (format nil "~A during ~,1F seconds (target region)."
+                (if (eq :change-seen (getf analysis :status)) "Change seen" "No change seen")
+                (/ (getf analysis :duration-ms) 1000.0))
+        "Unverified animation; no trusted motion analysis available.")))
 
 (defun xml-character-allowed-p (character)
   (let ((code (char-code character)))
@@ -180,24 +214,32 @@
   (let ((trimmed (string-trim '(#\Newline #\Space #\Return) text)))
     (subseq trimmed 0 (position #\Newline trimmed))))
 
-(defun capture-command-arguments (video-ms stem-path)
-  (if video-ms
-      (list "--video" (princ-to-string video-ms) stem-path)
-      (list stem-path)))
+(defun capture-command-arguments (video-ms stem-path &optional animation)
+  (cond (animation
+         (append (list "--animation")
+                 (loop for key in '(:frames :interval-ms :period-ms)
+                       append (list (format nil "--~(~A~)" key) (princ-to-string (getf animation key))))
+                 (list "--region" (format nil "~{~D~^,~}" (getf animation :region)) stem-path)))
+        (video-ms (list "--video" (princ-to-string video-ms) stem-path))
+        (t (list stem-path))))
 
-(defun capture-externally (capture stem video-ms)
+(defun capture-externally (capture stem video-ms &optional animation)
   (let* ((run-file (capture-run-file capture))
-         (kind (if video-ms :mp4 :png))
+         (kind (cond (animation :gif) (video-ms :mp4) (t :png)))
          (relative (evidence-relative-path run-file stem kind))
          (target (evidence-absolute-path run-file relative))
          (stem-path (evidence-absolute-namestring run-file (evidence-relative-stem run-file stem))))
     (ensure-directories-exist target)
     (when (probe-file target)
       (delete-file target))
+    (when animation
+      (dolist (suffix '("-poster.png" ".animation.lisp"))
+        (let ((file (concatenate 'string stem-path suffix)))
+          (when (probe-file file) (delete-file file)))))
     (sleep (/ (capture-settle-ms capture) 1000))
     (multiple-value-bind (output error-output status)
         (uiop:run-program (list* "/bin/sh" "-c" (format nil "~A \"$@\"" (capture-command capture))
-                                 "ttest-capture" (capture-command-arguments video-ms stem-path))
+                                 "ttest-capture" (capture-command-arguments video-ms stem-path animation))
                           :input nil :output :string :error-output :string
                           :ignore-error-status t)
       (declare (ignore output))
@@ -207,25 +249,41 @@
                                           (and (plusp (length line)) line)))))
             ((not (probe-file target))
              (values nil (format nil "capture failed: the capture command wrote no ~A" relative)))
+            (animation
+             (let* ((poster (concatenate 'string (evidence-relative-stem run-file stem) "-poster.png"))
+                    (analysis (with-open-file (stream (concatenate 'string stem-path ".animation.lisp"))
+                                (let ((*read-eval* nil))
+                                  (prog1 (read stream) (unless (eq :eof (read stream nil :eof))
+                                                        (error "extra animation metadata"))))))
+                    (item (list :kind :gif :path relative :poster poster :animation analysis)))
+               (unless (and (evidence-item-p item)
+                            (equal (loop for key in '(:frames :interval-ms :period-ms :region)
+                                          append (list key (getf animation key)))
+                                   (loop for key in '(:frames :interval-ms :period-ms :region)
+                                                   append (list key (getf analysis key))))
+                            (probe-file (evidence-absolute-path run-file poster)))
+                 (error "invalid animation metadata or missing poster"))
+               (values (list item) nil)))
             (t (values (list (evidence-item kind relative)) nil))))))
 
-(defun capture-screen (session capture stem video-ms)
+(defun capture-screen (session capture stem video-ms &optional animation)
   (let ((grid (transport-grid (session-transport session)))
         (run-file (capture-run-file capture)))
     (cond (grid
            (values (capture-grid grid run-file stem)
-                   (and video-ms "the backend records stills only; the video was captured as a still")))
+                   (cond (animation "No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.")
+                         (video-ms "the backend records stills only; the video was captured as a still"))))
           ((capture-command capture)
-           (capture-externally capture stem video-ms))
+           (capture-externally capture stem video-ms animation))
           (t (values nil "snapshot skipped: no capture configured")))))
 
-(defun take-snapshot (session test-id &key name video)
+(defun take-snapshot (session test-id &key name video animation)
   (let ((capture (session-capture session)))
     (if (not (and capture (capture-run-file capture) test-id))
         (values nil "snapshot skipped: no capture configured")
         (let ((flushed (nth-value 1 (session-query session '()))))
           (multiple-value-bind (evidence note)
-              (handler-case (capture-screen session capture (evidence-stem test-id name) video)
+              (handler-case (capture-screen session capture (evidence-stem test-id name) video animation)
                 (error (condition)
                   (values nil (format nil "capture failed: ~A" condition))))
             (values evidence

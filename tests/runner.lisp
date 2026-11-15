@@ -1298,3 +1298,32 @@
              (result (find dependant-id (t::run-results run) :key #'t::result-behaviour-id :test #'string=)))
         (is eq :pass (t::result-outcome result))
         (true (search "assumption not checked in this run" (t::result-note result)))))))
+
+(define-test animation-snapshot-options
+  :parent runner
+  (let ((options '(:frames 41 :interval-ms 100 :period-ms 2000 :region (20 30 80 16))))
+    (false (t::snapshot-problem :snapshot (list :animation options)))
+    (false (t::snapshot-problem :snapshot nil))
+    (false (t::snapshot-problem :snapshot '(:video 100)))
+    (true (t::snapshot-problem :snapshot (list :animation options :video 100)))
+    (true (t::snapshot-problem :snapshot (list :animation options :animation options)))
+    (dolist (change '((:frames 1) (:frames 40) (:interval-ms 0) (:period-ms -1)
+                      (:region (0 0 0 2)) (:region (-1 0 4 2)) (:unknown 1)))
+      (let ((bad (copy-list options)))
+        (setf (getf bad (first change)) (second change))
+        (true (t::snapshot-problem :snapshot (list :animation bad)))))
+    (is equal '("--animation" "--frames" "41" "--interval-ms" "100" "--period-ms" "2000"
+                "--region" "20,30,80,16" "/r/blink")
+        (t::capture-command-arguments nil "/r/blink" options))))
+
+(define-test animation-grid-fallback
+  :parent runner
+  (with-capture-directory (directory)
+    (let ((session (make-gridded-session (grid-from-lines '("A") '(1 1)))))
+      (setf (t::session-capture session) (t::make-capture :run-file (capture-run-file directory)))
+      (multiple-value-bind (items note)
+          (t::capture-screen session (t::session-capture session) "blink" nil
+                             '(:frames 41 :interval-ms 100 :period-ms 2000 :region (0 0 10 20)))
+        (is equal '(:txt :svg) (mapcar (lambda (item) (getf item :kind)) items))
+        (true (search "No pixel animation available" note))
+        (true (search "attributes are unavailable" note))))))

@@ -515,7 +515,7 @@
   (let ((hash (position #\# test-id)))
     (if hash (subseq test-id (1+ hash)) test-id)))
 
-(defparameter *evidence-kind-order* '(:png :svg :mp4 :txt))
+(defparameter *evidence-kind-order* '(:gif :png :svg :mp4 :txt))
 
 (defun evidence-kind-rank (pair)
   (or (position (getf (cdr pair) :kind) *evidence-kind-order*) (length *evidence-kind-order*)))
@@ -540,6 +540,10 @@
 (defun evidence-blocks (score results alt card-directory directory)
   (let ((items (evidence-items results)))
     (append
+     (loop for result in results
+           for note = (result-note result)
+           when (and note (search "Animation unobservable" note))
+             collect (list :paragraph (inlines (note-without-assumption note))))
      (unless items
        (list (list :paragraph (inlines (list :em "No screenshot was captured for this behaviour in this run.")))))
      (loop for (result . item) in items
@@ -547,6 +551,10 @@
            for target = (evidence-target score directory item)
            for slug = (test-slug-text (result-test-id result))
            collect (case kind
+                     (:gif (list :image target (format nil "~A (test ~A)" alt slug)
+                                 :caption (inlines (animation-caption item))
+                                 :poster (and (getf item :poster)
+                                              (evidence-target score directory (list :path (getf item :poster))))))
                      (:png (list :image target (format nil "~A (test ~A)" alt slug)))
                      (:svg (list :image target (format nil "~A (test ~A)" alt slug)
                                  :caption (inlines *drawn-evidence-caption*)))

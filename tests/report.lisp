@@ -322,6 +322,7 @@
            (obsolete (report-save-run root (report-run catalog "xterm-102" "0") "obsolete"))
            (failed (report-run-path root "xterm-102" "failed"))
            (known (report-run-path root "xterm-102" "known"))
+           (known-standard (report-run-path root "xterm-102" "known-ecma-48"))
            (snapshot (merge-pathnames "results/index-snapshot.lisp" root)))
       (setf (t::catalog-verifications catalog)
             (list (t::make-verification-record
@@ -329,6 +330,7 @@
       (t::write-text-file (merge-pathnames "library/fixture/exemplar.lisp" root)
                           "(exemplar :system :xterm-102 :run \"2\")")
       (t::write-text-file known "protected")
+      (t::write-text-file known-standard "protected")
       (t::write-text-file snapshot "protected")
       (dolist (path (list obsolete failed))
         (dolist (suffix '(".card.md" ".card.txt" ".stderr" ".evidence/nested/picture.png"))
@@ -340,7 +342,8 @@
         (true (probe-file obsolete))
         (true (probe-file (t::sibling-pathname failed ".stderr")))
         (t::prune-runs catalog root :delete t :stream output)
-        (dolist (path (list latest reference exemplar known snapshot))
+        (true (notany (lambda (path) (search "known" (namestring path))) (t::run-pathnames root)))
+        (dolist (path (list latest reference exemplar known known-standard snapshot))
           (true (probe-file path)))
         (dolist (path (list obsolete failed))
           (false (probe-file path))
@@ -349,3 +352,62 @@
         (multiple-value-bind (kept removed) (t::prune-runs catalog root :stream output)
           (is = 3 (length kept))
           (false removed))))))
+
+(define-test animated-import-preserves-metadata-and-old-files
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (run (report-run catalog "xterm-102" "2026-11-15T120000Z-anim"))
+           (library (merge-pathnames "library/" root))
+           (directory (merge-pathnames "ecma-48/cursor/cup/" library))
+           (result (first (t::behaviour-results run "ecma-48/cursor/cup")))
+           (item (list :kind :gif :path "blink.gif" :poster "poster.png"
+                       :animation (animation-sample-analysis))))
+      (setf (t::result-evidence result) (list item))
+      (report-write-octets (merge-pathnames "exemplar.png" directory) (report-octets 42))
+      (report-write-octets (merge-pathnames "blink.gif" root) (report-octets 1 2))
+      (true (getf (t::import-exemplar run root "ecma-48/cursor/cup" nil nil result library) :problem))
+      (true (probe-file (merge-pathnames "exemplar.png" directory)))
+      (report-write-octets (merge-pathnames "poster.png" root) (report-octets 3 4))
+      (let* ((import (t::import-exemplar run root "ecma-48/cursor/cup" nil nil result library))
+             (copied (first (getf import :files))))
+        (is equal "exemplar.gif" (getf copied :path))
+        (is equal "exemplar-poster.png" (getf copied :poster))
+        (is equal (getf item :animation) (getf copied :animation))
+        (true (probe-file (merge-pathnames "exemplar-poster.png" directory)))
+        (is equal (list copied) (getf (t::read-exemplar-provenance library "ecma-48/cursor/cup" nil) :evidence))))))
+
+(define-test animated-demo-refuses-still-and-no-change
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (behaviour (t::find-behaviour catalog "ecma-48/cursor/cup"))
+           (demo (find :demo (t::behaviour-tests behaviour) :key #'t::ttest-case-slug))
+           (run (report-run catalog "xterm-102" "animated-demo"))
+           (result (report-find-result run "ecma-48/cursor/cup#demo"))
+           (library (merge-pathnames "library/" root))
+           (old (merge-pathnames "ecma-48/cursor/cup/exemplar.png" library)))
+      (setf (t::ttest-case-slug demo) :blink-demo
+            (t::ttest-case-id demo) "ecma-48/cursor/cup#blink-demo"
+            (t::result-test-id result) "ecma-48/cursor/cup#blink-demo"
+            (t::ttest-case-setup demo)
+            '((:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (20 30 80 16))))
+            (t::ttest-case-steps demo) nil)
+      (true (t::demo-test-p demo))
+      (is eq demo (t::animated-demo-test behaviour nil))
+      (report-write-octets old (report-octets 42))
+      (dolist (evidence (list '((:kind :png :path "still.png"))
+                             (list (list :kind :gif :path "blink.gif" :poster "poster.png"
+                                         :animation (animation-sample-analysis :no-change)))))
+        (setf (t::result-evidence result) evidence)
+        (let* ((path (report-save-run root run "run-anim"))
+               (import (find "ecma-48/cursor/cup" (t::import-exemplars catalog path library)
+                             :key (lambda (item) (getf item :behaviour)) :test #'equal)))
+          (true (search "verified GIF" (getf import :problem)))
+          (true (probe-file old))))
+      (true (search "Stale exemplar"
+                    (t::render-markdown
+                     (t::make-document :blocks
+                                       (t::exemplar-blocks catalog '(:system :xterm-102)
+                                                           '(:system :xterm-102 :evidence ((:kind :png :path "old.png")))
+                                                           "Blink" "ecma-48/cursor/cup" nil)) nil))))))

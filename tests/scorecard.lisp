@@ -582,3 +582,15 @@
       (t::pattern-text '(:or (:csi :private "?" :params (1) :final #\c)
                              (:csi :private "?" :params (2) :final #\c))))
   (true (search " or " (t::human-pattern '(:or (:osc :payload "one") (:osc :payload "two"))))))
+
+(define-test passing-animation-unobservable-evidence
+  :parent scorecard
+  (let* ((score (scorecard-fixture-score))
+         (result (scorecard-result score "ecma-48/cursor/cup#positions"))
+         (warning "No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable."))
+    (setf (t::result-outcome result) :pass
+          (t::result-note result) warning
+          (t::result-evidence result) '((:kind :svg :path "grid.svg")))
+    (true (search warning (scorecard-markdown-of score)))
+    (true (search warning (t::render-html-body (t::scorecard-document score) nil)))
+    (is eq :pass (t::result-outcome result))))

@@ -1,7 +1,7 @@
 (in-package #:ttest)
 
 (defparameter *evidence-labels*
-  '((:png . "screenshot") (:svg . "screen render") (:mp4 . "video") (:txt . "screen as text")))
+  '((:gif . "animation") (:png . "screenshot") (:svg . "screen render") (:mp4 . "video") (:txt . "screen as text")))
 
 (defun root-relative (pathname root)
   (let ((relative (uiop:subpathp pathname root)))
@@ -9,8 +9,11 @@
       (error 'ttest-error :message (format nil "~A is outside ~A" pathname root)))
     (uiop:unix-namestring relative)))
 
+(defun known-file-name-p (name)
+  (or (string= name "known") (uiop:string-prefix-p "known-" name)))
+
 (defun run-pathnames (root)
-  (remove "known" (sorted-files root "results/*/*.lisp") :key #'pathname-name :test #'string=))
+  (remove-if #'known-file-name-p (sorted-files root "results/*/*.lisp") :key #'pathname-name))
 
 (defun newer-run-p (run path than-run than-path)
   (let ((id (or (run-id run) ""))
@@ -80,7 +83,7 @@
         (dolist (path (append (uiop:directory-files subject-directory)
                              (uiop:subdirectories subject-directory)))
           (let ((base (run-artifact-base path root)))
-            (when (and base (not (string= "known.lisp" (file-namestring (pathname base)))))
+            (when (and base (not (known-file-name-p (pathname-name (pathname base)))))
               (push path (gethash base groups))))))
       (values (sort (loop for base being the hash-keys of groups
                           when (gethash base keep) collect base) #'string<)
@@ -169,6 +172,9 @@
   (loop for item in (getf provenance :evidence)
         for target = (list :exemplar behaviour-id override-in (getf item :path))
         collect (case (getf item :kind)
+                  (:gif (list :image target alt :caption (inlines (animation-caption item))
+                              :poster (and (getf item :poster)
+                                           (list :exemplar behaviour-id override-in (getf item :poster)))))
                   ((:png :svg) (list :image target alt))
                   (t (list :paragraph
                            (inlines (list :link target
@@ -181,6 +187,12 @@
         (captured (exemplar-system-id provenance))
         (caveat (or (getf spec :caveat) (getf provenance :caveat)))
         (outcome (getf provenance :outcome)))
+    (when (and provenance
+               (animated-demo-test (find-behaviour catalog behaviour-id)
+                                   (find-override catalog behaviour-id override-in))
+               (not (some #'verified-animation-p (getf provenance :evidence))))
+      (return-from exemplar-blocks
+        (list (list :paragraph (inlines "Stale exemplar: this demo requires verified animation; pending recapture. A still cannot establish blinking.")))))
     (append
      (cond (provenance
             (append
@@ -268,10 +280,15 @@
 
 (defun evidence-links (scored entry)
   (loop for (result . item) in (evidence-items (getf entry :results))
-        collect (inlines (list :link (evidence-target (getf scored :score) (getf scored :directory) item)
-                               (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
-                               " "
-                               (test-slug-text (result-test-id result))))))
+        for target = (evidence-target (getf scored :score) (getf scored :directory) item)
+        collect (if (and (eq :gif (getf item :kind)) (getf item :poster))
+                    (inlines (list :thumbnail target
+                                   (evidence-target (getf scored :score) (getf scored :directory)
+                                                    (list :path (getf item :poster)))
+                                   "Animation — open GIF"))
+                    (inlines (list :link target
+                                   (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
+                                   " " (test-slug-text (result-test-id result)))))))
 
 (defun card-target (scored &optional anchor)
   (let ((run (getf scored :run)))
@@ -477,9 +494,9 @@
 
 (defun missing-file-paths (directory items)
   (loop for item in items
-        for path = (getf item :path)
-        unless (probe-file (merge-pathnames (uiop:parse-unix-namestring path) directory))
-          collect path))
+        append (loop for path in (evidence-paths item)
+                     unless (probe-file (merge-pathnames (uiop:parse-unix-namestring path) directory))
+                       collect path)))
 
 (defun missing-run-evidence (root)
   (loop for path in (run-pathnames root)
@@ -554,14 +571,28 @@
          (present (loop for item in items
                         for source in sources
                         when source collect (cons item source)))
-         (copied (mapcar (lambda (pair name) (list :kind (getf (car pair) :kind) :path name))
+         (copied (mapcar (lambda (pair name)
+                          (let ((item (copy-list (car pair))))
+                            (setf (getf item :path) name)
+                            (when (getf item :poster)
+                              (setf (getf item :poster) (concatenate 'string (pathname-name (pathname name)) "-poster.png")))
+                            item))
                          present (exemplar-file-names (mapcar #'car present)))))
+    (when (missing-file-paths run-directory items)
+      (return-from import-exemplar
+        (list :behaviour behaviour-id :override-in override-in :files nil
+              :missing (missing-file-paths run-directory items)
+              :problem "missing capture or poster; existing exemplar retained")))
     (when present
       (ensure-directories-exist directory)
       (clear-exemplar-files directory)
-      (loop for (nil . source) in present
+      (loop for pair in present
+            for source = (cdr pair)
             for item in copied
-            do (uiop:copy-file source (merge-pathnames (getf item :path) directory)))
+            do (uiop:copy-file source (merge-pathnames (getf item :path) directory))
+               (when (getf item :poster)
+                 (uiop:copy-file (merge-pathnames (getf (car pair) :poster) run-directory)
+                                 (merge-pathnames (getf item :poster) directory))))
       (write-data-forms
        (list `(exemplar :behaviour ,behaviour-id
                         :override-in ,(data-keyword override-in)
@@ -584,6 +615,14 @@
 (defun refused-import (id override-in problem)
   (list :behaviour id :override-in override-in :files '() :missing '() :problem problem))
 
+(defun animated-demo-test (behaviour override)
+  (find-if (lambda (test)
+             (and (demo-test-p test)
+                  (some (lambda (step) (and (snapshot-step-p step)
+                                           (getf (rest step) :animation)))
+                        (case-steps test))))
+           (or (and override (override-tests override)) (behaviour-tests behaviour))))
+
 (defun import-exemplars (catalog run-path library-directory)
   (let* ((run (read-run run-path))
          (run-directory (uiop:pathname-directory-pathname run-path))
@@ -592,7 +631,11 @@
           for behaviour = (gethash id (catalog-behaviours catalog))
           for override-in = (cdr (assoc id overridden :test #'string=))
           for exemplar = (getf (plain-fields behaviour (find-override catalog id override-in)) :exemplar)
-          for result = (demo-result (behaviour-results run id))
+          for animated = (and behaviour (animated-demo-test behaviour (find-override catalog id override-in)))
+          for result = (if animated
+                           (find (ttest-case-id animated) (behaviour-results run id)
+                                 :key #'result-test-id :test #'equal)
+                           (demo-result (behaviour-results run id)))
           when (and behaviour (equal (exemplar-system-id exemplar) (run-subject run)))
             collect (cond ((null result)
                            (refused-import id override-in "this run captured nothing for it"))
@@ -600,6 +643,8 @@
                            (refused-import id override-in
                                            (format nil "not imported: its capture came from test ~A, which came out ~(~A~), so it would not show the behaviour working"
                                                    (result-test-id result) (result-outcome result))))
+                          ((and animated (not (some #'verified-animation-p (result-evidence result))))
+                           (refused-import id override-in "animated demo needs a verified GIF with target-region change and poster"))
                           (t (import-exemplar run run-directory id override-in exemplar result
                                               library-directory))))))
 

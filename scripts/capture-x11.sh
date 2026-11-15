@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-usage="usage: capture-x11.sh [--video MS] STEM"
+usage="usage: capture-x11.sh [--video MS | --animation --frames N --interval-ms MS --period-ms MS --region X,Y,W,H] STEM"
+if [ "${1:-}" = --animation ]; then
+  shift
+  exec "$(dirname "$0")/capture-animation.sh" "$@"
+fi
 video_ms=
 if [ "${1:-}" = --video ]; then
   video_ms=${2:?$usage}

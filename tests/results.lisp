@@ -97,7 +97,7 @@
         (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :great)"))
         (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :transcript #(1 300))"))
         (true (rejected-p "(run :id #.(error \"no\") :subject :s :standard :d)"))
-        (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :evidence ((:kind :gif :path \"a.gif\")))"))
+        (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :evidence ((:kind :unknown :path \"a.gif\")))"))
         (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :evidence (:kind :png :path \"a.png\"))"))
         (false (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :evidence ((:kind :svg :path \"a.svg\") (:kind :txt :path \"a.txt\")))"))
         (false (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass)")))
@@ -204,3 +204,28 @@
   (is equal "results/xterm-102/r1.lisp"
       (enough-namestring (t::default-run-pathname (t::system-root) "xterm-102" "r1")
                          (t::system-root))))
+
+(defun animation-sample-analysis (&optional (status :change-seen))
+  (list :frames 41 :interval-ms 100 :duration-ms 4000 :period-ms 2000
+        :region '(20 30 80 16) :distinct-frames (if (eq status :change-seen) 2 1)
+        :changed-pixels (if (eq status :change-seen) 100 0) :status status))
+
+(define-test animation-evidence-validation
+  :parent "results"
+  (let ((item (list :kind :gif :path "blink.gif" :poster "blink-poster.png"
+                    :animation (animation-sample-analysis))))
+    (true (t::evidence-item-p item))
+    (true (t::verified-animation-p item))
+    (is equal '("blink.gif" "blink-poster.png") (t::evidence-paths item))
+    (true (t::evidence-item-p (read-from-string (write-to-string item))))
+    (false (t::evidence-item-p (append item '(:path "duplicate.gif"))))
+    (false (t::evidence-item-p (append item '(:unknown 1))))
+    (setf (getf item :animation) (animation-sample-analysis :no-change))
+    (true (t::evidence-item-p item))
+    (false (t::verified-animation-p item))
+    (true (search "No change seen during 4.0 seconds" (t::animation-caption item)))
+    (setf (getf (getf item :animation) :changed-pixels) 1)
+    (false (t::evidence-item-p item)))
+  (true (t::evidence-item-p '(:kind :gif :path "legacy.gif")))
+  (false (t::verified-animation-p '(:kind :gif :path "unverified.gif")))
+  (true (t::evidence-item-p '(:kind :png :path "old.png"))))

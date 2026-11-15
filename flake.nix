@@ -229,6 +229,7 @@
                   ./standards
                   ./subjects
                   ./results/ghostty-vt/known.lisp
+                  ./results/ghostty-vt/known-ecma-48.lisp
                 ];
               };
             } // ghosttyVtEnv pkgs // {
@@ -243,13 +244,20 @@
                 --eval '(require :asdf)' \
                 --eval '(asdf:load-asd (truename "ttest.asd"))' \
                 --eval '(asdf:test-system "ttest/ghostty-vt")'
-              known=results/ghostty-vt/known.lisp
-              run="$TMPDIR/dec-vt102.lisp"
-              sbcl --script bin/ttest run --backend ghostty-vt --subject ghostty-vt \
-                --standard dec-vt102 --include-draft --out "$run" --known "$known"
-              sbcl --script bin/ttest score "$run" --known "$known"
+              claims=$(sbcl --noinform --non-interactive \
+                --eval '(let ((*read-eval* nil)) (with-open-file (stream "subjects/ghostty-vt.lisp") (format t "~{~(~A~)~^ ~}" (getf (rest (read stream)) :declared-claims))))')
               mkdir -p "$out"
-              cp "$run" "$run.card.txt" "$run.card.md" "$out/"
+              for standard in $claims; do
+                known="results/ghostty-vt/known-$standard.lisp"
+                if [ "$standard" = dec-vt102 ]; then
+                  known=results/ghostty-vt/known.lisp
+                fi
+                run="$TMPDIR/$standard.lisp"
+                sbcl --script bin/ttest run --backend ghostty-vt --subject ghostty-vt \
+                  --standard "$standard" --include-draft --out "$run" --known "$known"
+                sbcl --script bin/ttest score "$run" --known "$known"
+                cp "$run" "$run.card.txt" "$run.card.md" "$out/"
+              done
             '';
       });
 

@@ -67,15 +67,20 @@
 (define-test ghostty-vt-run-matches-known
   :parent ghostty-vt
   (let* ((catalog (t::load-catalog))
-         (known (t::read-known (merge-pathnames "results/ghostty-vt/known.lisp" (t::system-root))))
-         (run (with-ghostty-transport (transport)
-                (t::run-standard catalog "ghostty-vt" "dec-vt102"
-                                 (make-instance 't::session :transport transport)
-                                 :include-draft t :run-id "test-run"
-                                 :nixpkgs "test-nixpkgs" :catalog-rev "test-rev"))))
-    (is equal '() (t::compare-known run known))
-    (is equal '(24 80) (getf (t::run-probe run) :geometry))
-    (true (some (lambda (result) (= 2 (t::result-tier result))) (t::run-results run)))))
+         (subject (t::find-subject catalog "ghostty-vt")))
+    (dolist (standard (t::subject-declared-claims subject))
+      (let* ((known-path (if (string= standard "dec-vt102")
+                             "results/ghostty-vt/known.lisp"
+                             (format nil "results/ghostty-vt/known-~A.lisp" standard)))
+             (known (t::read-known (merge-pathnames known-path (t::system-root))))
+             (run (with-ghostty-transport (transport)
+                    (t::run-standard catalog "ghostty-vt" standard
+                                     (make-instance 't::session :transport transport)
+                                     :include-draft t :run-id "test-run"
+                                     :nixpkgs "test-nixpkgs" :catalog-rev "test-rev"))))
+        (is equal '() (t::compare-known run known))
+        (is equal '(24 80) (getf (t::run-probe run) :geometry))
+        (true (some (lambda (result) (= 2 (t::result-tier result))) (t::run-results run)))))))
 
 (defun ghostty-snapshot (directory steps &key (rows 4) (cols 8))
   (with-ghostty-transport (transport :rows rows :cols cols)

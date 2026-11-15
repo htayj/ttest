@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 17, column 1
++--------------------------------------------------------------------------------+
+|Scrolling the screen content down                                               |
+|Lines were written on rows 5, 7, 9 and 23, then everything on the screen        |
+|was moved down 3 rows. Each line should sit next to the marker on its right;    |
+|the line written on row 23 was pushed off the bottom and should be gone.        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|This line was written on row 5         <- row 8                                 |
+|                                                                                |
+|This line was written on row 7         <- row 10                                |
+|                                                                                |
+|This line was written on row 9         <- row 12                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

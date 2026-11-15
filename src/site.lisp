@@ -324,7 +324,8 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
         for run = (getf scored :run)
         for directory = (uiop:pathname-directory-pathname (getf scored :path))
         append (loop for result in (run-results run)
-                     append (loop for item in (result-evidence result)
+                     append (loop for item in (loop for record in (result-evidence result)
+                                                   append (loop for path in (evidence-paths record) collect (list :path path)))
                                   for source = (probe-file (merge-pathnames
                                                             (uiop:parse-unix-namestring (getf item :path))
                                                             directory))
@@ -343,7 +344,8 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                                                 (all-overrides catalog)))
         for directory = (merge-pathnames (uiop:parse-unix-namestring (exemplar-subdirectory id override-in))
                                          library-directory)
-        append (loop for item in (getf (read-exemplar-provenance library-directory id override-in) :evidence)
+        append (loop for item in (loop for record in (getf (read-exemplar-provenance library-directory id override-in) :evidence)
+                                     append (loop for path in (evidence-paths record) collect (list :path path)))
                      for source = (probe-file (merge-pathnames (uiop:parse-unix-namestring (getf item :path))
                                                                directory))
                      when source

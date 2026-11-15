@@ -263,3 +263,28 @@
         (report-write-octets source png)
         (t::copy-site-file source target)
         (false (search (map 'vector #'char-code "/home/") (report-read-octets target)))))))
+
+(define-test animated-image-rendering
+  :parent "site"
+  (let* ((block '(:image "blink.gif" "Blinking text" :poster "poster.png"
+                 :caption ("Change seen during 4.0 seconds (target region).")))
+         (document (t::make-document :title "Animation" :blocks (list block)))
+         (markdown (t::render-markdown-block block (t::make-resolver :markdown nil)))
+         (html (t::render-html-body document nil)))
+    (true (search "![Blinking text](blink.gif)" markdown))
+    (false (search "poster.png" markdown))
+    (true (search "src=\"blink.gif\"" html))
+    (true (search "src=\"poster.png\"" html))
+    (true (search "prefers-reduced-motion:reduce" html))
+    (true (search "Animation — open GIF" html))
+    (true (search "Change seen during 4.0 seconds" html))))
+
+(define-test animated-thumbnail-rendering
+  :parent "site"
+  (let* ((nodes '((:thumbnail "blink.gif" "poster.png" "Animation — open GIF")))
+         (html (t::render-html-inlines nodes (t::make-resolver :html nil)))
+         (markdown (t::render-markdown-inlines nodes (t::make-resolver :markdown nil))))
+    (true (search "href=\"blink.gif\"" html))
+    (true (search "src=\"poster.png\"" html))
+    (true (search "Animation — open GIF" html))
+    (is equal "[Animation — open GIF](blink.gif)" markdown)))

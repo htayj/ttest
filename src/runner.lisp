@@ -957,12 +957,9 @@
                                                    (observation-text shown)))))))))
 
 (defun perform-snapshot (session arguments case)
-  (unless (step-options-p arguments '(:name :video))
-    (step-fail ":snapshot takes :name STRING and :video MS, not ~S" arguments))
-  (destructuring-bind (&key name video) arguments
-    (unless (and (typep name '(or null string)) (typep video '(or null (integer 1))))
-      (step-fail ":snapshot takes :name STRING and :video MS, not ~S" arguments))
-    (take-snapshot session (and case (ttest-case-id case)) :name name :video video)))
+  (let ((problem (snapshot-problem (cons :snapshot arguments) arguments)))
+    (when problem (step-fail "~A" problem)))
+  (apply #'take-snapshot session (and case (ttest-case-id case)) arguments))
 
 (defun snapshot-ahead-p (steps)
   (find :snapshot steps :key (lambda (test-step) (and (consp test-step) (first test-step)))))
