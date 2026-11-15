@@ -1,0 +1,6 @@
+private-docs/
+.direnv/
+result
+result-*
+*.fasl
+*.core
