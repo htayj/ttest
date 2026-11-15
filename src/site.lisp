@@ -242,6 +242,12 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 }
 
 .site-footer p { max-width: 62rem; margin: 0 auto; padding: 1rem; }
+
+@media print {
+  .site-header { display: none; }
+  figure, table { break-inside: avoid; }
+  a { color: inherit; }
+}
 ")
 
 (defun site-commit (root)
