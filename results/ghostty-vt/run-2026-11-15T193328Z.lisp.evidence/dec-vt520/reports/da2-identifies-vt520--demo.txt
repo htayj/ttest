@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Telling programs it is a VT520 when asked for model details                     |
+|                                                                                |
+|The terminal was asked for its model, firmware version and keyboard type.       |
+|A VT520 answers 64 for its model (65 for the colour VT525), then its firmware   |
+|version, then 0 or 1 for its keyboard type.                                     |
+|                                                                                |
+|Correct answer:      ESC [ > 6 4 ; (version) ; 0 c                              |
+|Terminal answered:   ESC [ > 1 ; 0 ; 0 c                                        |
+|                                                                                |
+|6 5 instead of 6 4 is a VT525; 1 instead of 0 means a PC-style keyboard.        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

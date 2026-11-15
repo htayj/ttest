@@ -1,0 +1,33 @@
+# Asking for the standard cursor shape
+
+A program can choose how the cursor looks: a block or an underline, blinking or steady. Asking for style 0, or leaving the number out, must give the standard look of these terminals, a blinking block, so a program that changed the cursor can put it back the way it was when it exits.
+
+## What you should see
+
+The cursor style was first set to a steady underline and then reset with the number 0. The terminal was asked which style is now in force: the line "Terminal answered:" must end like the "Correct answer:" line above it, with answered "1 q", where 1 means a blinking block (a "flag" number after it does not matter). The cursor sits as a block on the gap between the brackets at the end of the last text line (drawn as an outline box when the window is not the active one); it blinks, so a still picture can catch it switched off. A terminal that treats 0 as something else answers another number, such as "2 q" for a steady block, and one that ignores the change still shows "4 q" and an underline cursor.
+
+## The original
+
+![Asking for the standard cursor shape as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T193234Z-2963`, 2026-11-15T19:32:34Z, test `dec-vt520/cursor/decscusr-zero-selects-blinking-block#demo`</sub>
+
+*Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.txt) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.png) |
+
+## Sources
+
+- [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECSCUSR—Set Cursor Style
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECSCUSR—Set Cursor Style, p. 5-127
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECRQSS—Request Selection or Setting, p. 5-113 (Set Cursor Style, SP q)
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps SP q, Set cursor style (DECSCUSR)
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`dec-vt520/cursor/decscusr-zero-selects-blinking-block` · status verified-provisional · origin dec-vt510 · home `dec-vt520` · sequences `DECSCUSR: CSI 0  q`</sub>

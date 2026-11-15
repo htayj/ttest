@@ -62,6 +62,7 @@
   (required t)
   when
   level
+  level-justified
   min-version
   requires-config
   (assumes '() :type list)

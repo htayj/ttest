@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 33
++--------------------------------------------------------------------------------+
+|Setting the window title                                                        |
+|                                                                                |
+|The window title was set to ttest-title, then the terminal was asked            |
+|what its title is.                                                              |
+|                                                                                |
+|Correct answer:      ESC ] l t t e s t - t i t l e ESC \                        |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|The small l marks a window title. Another title, or no answer, is a failure.    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

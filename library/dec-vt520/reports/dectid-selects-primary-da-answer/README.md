@@ -1,0 +1,33 @@
+# Choosing which terminal model to identify as
+
+A VT520 can be told to identify itself as an older DEC model, so that old programs which only recognise, say, a VT102 accept it. The choice only changes the answer to "what kind of device are you?"; the terminal keeps all its own features.
+
+## What you should see
+
+The terminal was told to identify as a VT102 and then asked what kind of device it is. The line "Terminal answered:" must show ESC \[ ? 6 c, matching the "Correct answer:" line above it. A terminal that ignores the request keeps giving its own answer, for example ESC \[ ? 6 5 ; … c.
+
+## The original
+
+![Choosing which terminal model to identify as as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T193234Z-2963`, 2026-11-15T19:32:34Z, test `dec-vt520/reports/dectid-selects-primary-da-answer#demo`</sub>
+
+*Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt520-reports-dectid-selects-primary-da-answer) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt520/reports/dectid-selects-primary-da-answer--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt520/reports/dectid-selects-primary-da-answer--demo.txt) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt520-reports-dectid-selects-primary-da-answer) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.evidence/dec-vt520/reports/dectid-selects-primary-da-answer--demo.png) |
+
+## Sources
+
+- [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECTID—Select Terminal ID
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECTID—Select Terminal ID, p. 5-158
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 4, 4.7 ANSI Control Function Tables, Device Attributes, Select Terminal ID, p. 4-35
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 2, 2.10.2 Terminal ID to Host, p. 2-34
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`dec-vt520/reports/dectid-selects-primary-da-answer` · status verified-provisional · origin dec-vt510 · home `dec-vt520` · sequences `DECTID: CSI Ps, q`</sub>

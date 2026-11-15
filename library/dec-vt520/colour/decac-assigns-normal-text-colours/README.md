@@ -1,0 +1,31 @@
+# Changing the colours of ordinary text (VT525)
+
+The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours. Text written afterwards without any colour of its own comes out in that pair, and a program can ask the terminal which pair is in force.
+
+## What you should see
+
+Normal text was set to colour 3 (yellow) on colour 4 (blue) and the terminal was then asked for that setting. The line "Terminal answered:" must end like the "Correct answer:" line above it, with answered "1;3;4,|" (a "flag" number after it does not matter), and the last line, written after the change, is yellow on blue. A terminal without the VT525 colour functions shows "answered nothing" and leaves the last line in its usual colours.
+
+## The original
+
+No exemplar has been captured yet; it will come from **xterm acting as a VT520**.
+
+*Caveat:* Stand-in: no VT525 emulator is available, so this is xterm 412 configured as a VT520 (decTerminalID 520), not DEC firmware. xterm implements the VT525 colour functions only when configured as a VT525 (decTerminalID 525), so this capture shows them missing.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt520-colour-decac-assigns-normal-text-colours) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt520/colour/decac-assigns-normal-text-colours--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.evidence/dec-vt520/colour/decac-assigns-normal-text-colours--demo.txt) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt520-colour-decac-assigns-normal-text-colours) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.evidence/dec-vt520/colour/decac-assigns-normal-text-colours--demo.png) |
+
+## Sources
+
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECAC—Assign Color, p. 5-16
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 2, 2.9.4 Select Color Mode, Table 2-5 Default Graphic Renditions, p. 2-32
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECRQSS—Request Selection or Setting, p. 5-112 (Assign Color, , |)
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps ; Pf ; Pb , |, Assign Color (DECAC), VT525 only
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`dec-vt520/colour/decac-assigns-normal-text-colours` · status draft · origin dec-vt520 · home `dec-vt520` · sequences `DECAC: CSI 1;Pf;Pb, |`</sub>

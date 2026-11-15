@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 23, column 1
++--------------------------------------------------------------------------------+
+|Inserting or deleting a line sends the cursor to the start of the line          |
+|                                                                                |
+|The cursor went to column 40 of row 18 and a blank line was inserted;           |
+|then it went to column 40 of row 21 and that line was deleted. After            |
+|each, the terminal was asked where the cursor is, and a line starting           |
+|with I or D was written wherever the cursor stood.                              |
+|                                                                                |
+|After inserting:                                                                |
+|Correct answer:      row 18, column 1                                           |
+|Terminal answered:   row 18, column 1                                           |
+|                                                                                |
+|After deleting:                                                                 |
+|Correct answer:      row 21, column 1                                           |
+|Terminal answered:   row 21, column 1                                           |
+|                                                                                |
+|Correct: the I and D lines below start at the left edge of the screen.          |
+|                                                                                |
+|I <- written straight after inserting a line                                    |
+|                                                                                |
+|                                                                                |
+|D <- written straight after deleting a line                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

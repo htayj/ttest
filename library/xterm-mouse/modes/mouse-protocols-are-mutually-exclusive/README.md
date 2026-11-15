@@ -1,0 +1,32 @@
+# Only one kind of mouse reporting at a time
+
+There are several kinds of mouse reporting: clicks only, clicks and dragging, or every movement. A terminal uses one of them at a time, so switching on a new kind switches off the old one. A program that changes its mind about which kind it wants, or two programs in a row with different wishes, then get exactly what they asked for last.
+
+## What you should see
+
+Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
+
+## The original
+
+![Only one kind of mouse reporting at a time as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where these mouse modes come from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-mouse-modes-mouse-protocols-are-mutually-exclusive) | XTerm extensions (xterm-originated control functions, modes and protocols) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.card.md#xterm-mouse-modes-mouse-protocols-are-mutually-exclusive) | XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-mouse-modes-mouse-protocols-are-mutually-exclusive) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194437Z.lisp.card.md#xterm-mouse-modes-mouse-protocols-are-mutually-exclusive) | XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194437Z.lisp.evidence/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Mouse Tracking, "There are two sets of mutually exclusive modes: mouse protocol, protocol encoding"
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-mouse/modes/mouse-protocols-are-mutually-exclusive` · status verified · origin xterm · home `xterm-mouse` · sequences `?1000: CSI ?1000 h`, `?1002: CSI ?1002 h`, `?1003: CSI ?1003 h`</sub>

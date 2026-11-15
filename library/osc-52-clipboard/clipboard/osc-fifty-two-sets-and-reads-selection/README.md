@@ -1,0 +1,33 @@
+# Copying to the clipboard from a program, and reading it back
+
+A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. A program can also ask what is on the clipboard. Because this lets programs read the clipboard, many terminals switch the reading half off by default.
+
+## What you should see
+
+The word ttest was put on the clipboard (sent as dHRlc3Q=, its base64 spelling), then the terminal was asked what the clipboard holds. The line "Terminal answered:" must read ESC \] 5 2 ; c ; d H R l c 3 Q = ESC \\, like the line "Correct answer:" above it. Other letters after c ; mean the clipboard holds something else; "(no answer)" means the terminal does not let programs read the clipboard, so the copy could not be checked.
+
+## The original
+
+![Copying to the clipboard from a program, and reading it back as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed, which xterm requires before it lets programs set or read selections. xterm is where OSC 52 comes from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194507Z.lisp.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | OSC 52 Manipulate Selection Data | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194507Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194507Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194506Z.lisp.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | OSC 52 Manipulate Selection Data | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194506Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 5 2, Manipulate Selection Data; "If the second parameter is a ? , xterm replies to the host with the selection data encoded using the same protocol"
+- [xterm(1) manual page](https://invisible-island.net/xterm/manpage/xterm.html), XTerm Patch #412 source snapshot (2026-10-11) — RESOURCES, VT100 Widget Resources, allowWindowOps; disallowedWindowOps, GetSelection and SetSelection
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status verified · origin xterm · home `osc-52-clipboard` · sequences `OSC 52;Pc;Pd ST`</sub>

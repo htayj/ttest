@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 59
++--------------------------------------------------------------------------------+
+|Saving the window title and putting it back later                               |
+|                                                                                |
+|The title was set to ttest-first and saved, then changed to ttest-second.       |
+|                                                                                |
+|Asked for the title now:                                                        |
+|Correct answer:      ESC ] l t t e s t - s e c o n d ESC \                      |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|Then the saved title was put back. Asked again:                                 |
+|Correct answer:      ESC ] l t t e s t - f i r s t ESC \                        |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|Each pair of lines should match; ttest-second at the end is a failure.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

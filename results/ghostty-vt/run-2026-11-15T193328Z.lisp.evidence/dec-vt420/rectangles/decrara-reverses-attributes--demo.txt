@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Flipping highlighting on and off over a block of text                           |
+|                                                                                |
+|Rows 8 and 10 were written the same way. Then the reverse effect was            |
+|flipped over the whole sentence on row 10 only.                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         plain words, REVERSED WORDS, plain words                               |
+|                                                                                |
+|         plain words, REVERSED WORDS, plain words                               |
+|                                                                                |
+|                                                                                |
+|Row 10 should be the opposite of row 8: highlighted where row 8 is plain.       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

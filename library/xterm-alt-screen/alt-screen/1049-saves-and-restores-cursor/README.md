@@ -1,0 +1,33 @@
+# Coming back from a full-screen program with the cursor where it was
+
+Full-screen programs such as editors and pagers switch to a separate, second screen while they run and switch back when they exit. The switch remembers where the cursor was, so after the program quits the cursor is back at the end of the shell's text, ready for the next command.
+
+## What you should see
+
+The cursor was put between the brackets on row 8, then the terminal switched to the second screen, moved the cursor elsewhere and switched back. The cursor must be resting between the brackets again, and all the text must be on screen as it was drawn. A cursor somewhere else means the position was not remembered.
+
+## The original
+
+![Coming back from a full-screen program with the cursor where it was as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where mode 1049 comes from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-saves-and-restores-cursor) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-saves-and-restores-cursor) | XTerm alternate screen buffer (47, 1046-1049, ED 3) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-saves-and-restores-cursor) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-saves-and-restores-cursor) | XTerm alternate screen buffer (47, 1046-1049, ED 3) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 1 0 4 9, Save cursor as in DECSC ... switch to the Alternate Screen Buffer
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm l, DECRST, Ps = 1 0 4 9, Use Normal Screen Buffer and restore cursor as in DECRC
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor` · status verified · origin xterm · home `xterm-alt-screen` · sequences `?1049: CSI ?1049 h`</sub>

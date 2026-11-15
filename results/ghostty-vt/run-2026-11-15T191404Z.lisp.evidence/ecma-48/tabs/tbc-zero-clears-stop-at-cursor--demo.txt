@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Removing one tab stop                                                           |
+|                                                                                |
+|Tab stops were set at the columns marked v and x, then the x stop removed.      |
+|On row 8, A and B were each written after one tab, starting at column 1.        |
+|                                                                                |
+|           v                 x                    v                             |
+|                                                                                |
+|           A                 B                    .                             |
+|                                                                                |
+|Each letter should cover a dot; nothing should land under the x.                |
+|                                                                                |
+|Right after the second tab the terminal was asked where the cursor is.          |
+|Correct answer:      row 8, column 51                                           |
+|Terminal answered:   row 8, column 30                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

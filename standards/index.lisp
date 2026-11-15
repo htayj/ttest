@@ -18,7 +18,7 @@
   :notes "The function list is FIPS 86 section 5 (X3.64-1979) with SM/RM replaced by the eighteen modes X3.64 defines; FIPS 86's SEM is ECMA-48's SEE. The registry's :x3-64 flag marks the same set for ttest functions --check-deltas."
   :sources ((:doc :fips-86 :where "Section 5, Control Functions and Definitions")))
 
-(standard :id :ecma-35 :kind :spec :tier 0 :status :stub
+(standard :id :ecma-35 :kind :spec :tier 0 :status :draft
   :name "ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)"
   :reference-impl (:subjects (:terminal-simulator-vt100) :cross-check (:ghostty-vt (:xterm-420 :max-level 1)))
   :sources ((:doc :ecma-35-6)))
@@ -56,10 +56,10 @@
   :name "DEC VT05 Alphanumeric Display Terminal"
   :sources ((:doc :dec-vt05-doc)))
 
-(standard :id :dec-vt52 :kind :hardware :tier 1 :status :stub
+(standard :id :dec-vt52 :kind :hardware :tier 1 :status :draft
   :name "DEC VT52 DECscope"
   :summary "The VT52 escape set, also reachable as the VT52 mode of later DEC terminals."
-  :reference-impl (:subjects (:terminal-simulator-vt100)
+  :reference-impl (:subjects (:terminal-simulator-vt100) :stand-in t
                    :notes "The VT100 firmware's VT52 mode, not a VT52; MAME vt52 replaces it when ROMs exist.")
   :sources ((:doc :dec-std-070 :where "Appendix A, VT52 emulation")
             (:doc :dec-vt52-doc)))
@@ -108,7 +108,7 @@
   :includes (:dec-vt102)
   :sources ((:doc :dec-vt131-doc)))
 
-(standard :id :dec-vt220 :kind :hardware :tier 1 :level 2 :status :stub
+(standard :id :dec-vt220 :kind :hardware :tier 1 :level 2 :status :draft
   :name "DEC VT220 (DEC Level 2)"
   :includes ((:dec-vt102)
              (:ecma-48 :functions (ICH ECH))
@@ -123,7 +123,7 @@
   :emulates (:tek-4014)
   :sources ((:doc :dec-vt240-doc)))
 
-(standard :id :dec-vt320 :kind :hardware :tier 1 :level 3 :status :stub
+(standard :id :dec-vt320 :kind :hardware :tier 1 :level 3 :status :draft
   :name "DEC VT320 (DEC Level 3)"
   :includes (:dec-vt220)
   :reference-impl (:subjects (:xterm-320) :max-level 3 :stand-in t :cross-check (:ghostty-vt)
@@ -143,7 +143,7 @@
   :includes (:dec-vt320 :dec-sixel)
   :sources ((:doc :dec-vt382-doc)))
 
-(standard :id :dec-vt420 :kind :hardware :tier 1 :level 4 :status :stub
+(standard :id :dec-vt420 :kind :hardware :tier 1 :level 4 :status :draft
   :name "DEC VT420 (DEC Level 4)"
   :includes ((:dec-vt320)
              (:ecma-48 :functions (SU SD NP PP PPA PPB PPR)))
@@ -160,7 +160,7 @@
   :identify (:da1 ("?64"))
   :sources ((:doc :dec-vt510-doc)))
 
-(standard :id :dec-vt520 :kind :hardware :tier 1 :level 5 :status :stub
+(standard :id :dec-vt520 :kind :hardware :tier 1 :level 5 :status :draft
   :name "DEC VT520 / VT525 (DEC Level 5)"
   :includes (:dec-vt510)
   :reference-impl (:subjects (:xterm-520) :max-level 5 :stand-in t :cross-check (:ghostty-vt)
@@ -201,7 +201,7 @@
   :includes (:tek-4105)
   :sources ((:doc :tek-4107-doc)))
 
-(standard :id :xterm :kind :emulator :tier 3 :status :stub
+(standard :id :xterm :kind :emulator :tier 3 :status :draft
   :name "XTerm extensions (xterm-originated control functions, modes and protocols)"
   :includes (:xterm-mouse :xterm-modified-keys :bracketed-paste :osc-52-clipboard
              :xterm-color-control :xterm-extended-sgr-color :xterm-alt-screen :xterm-title
@@ -229,60 +229,60 @@
   :summary "Origin node for SGR 90-97 / 100-107; holds no behaviours."
   :sources ((:doc :ctlseqs :where "SGR, aixterm colors")))
 
-(standard :id :xterm-mouse :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :xterm-mouse :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)"
   :detection (:decrqm 1000)
   :notes "1015 behaviours carry :origin :rxvt-unicode."
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Mouse Tracking")))
 
-(standard :id :xterm-modified-keys :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :xterm-modified-keys :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)"
   :deviates (:dec-vt220)
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "PC-Style Function Keys")))
 
-(standard :id :bracketed-paste :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :bracketed-paste :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "Bracketed paste (DECSET 2004) and xterm readline paste modes"
   :detection (:decrqm 2004)
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Bracketed Paste Mode")))
 
-(standard :id :osc-52-clipboard :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :osc-52-clipboard :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "OSC 52 Manipulate Selection Data"
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "OSC 52")))
 
-(standard :id :xterm-color-control :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :xterm-color-control :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS)"
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Operating System Commands")))
 
-(standard :id :xterm-extended-sgr-color :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :xterm-extended-sgr-color :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "Indexed (88/256) and direct-colour SGR 38/48"
   :deviates (:ecma-48 :itu-t416-sgr-color)
   :notes "Semicolon direct colour carries :origin :konsole."
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "SGR")))
 
-(standard :id :xterm-alt-screen :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :xterm-alt-screen :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "XTerm alternate screen buffer (47, 1046-1049, ED 3)"
   :detection (:decrqm 1049)
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "The Alternate Screen Buffer")))
 
-(standard :id :xterm-title :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :xterm-title :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "XTerm window and icon titles (OSC 0/1/2, title stack, title modes)"
   :notes "OSC 0/1/2 and CSI 20/21 t carry :origin :dtterm."
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Title Modes")))
 
-(standard :id :xterm-queries :kind :protocol :tier 4 :status :stub :origin :xterm
+(standard :id :xterm-queries :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)"
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Device-Control functions")))
 
-(standard :id :xterm-winops :kind :protocol :tier 4 :status :stub :origin :sunview-shelltool
+(standard :id :xterm-winops :kind :protocol :tier 4 :status :draft :origin :sunview-shelltool
   :name "XTWINOPS window manipulation (CSI Ps;Ps;Ps t)"
   :conflicts-with ((:ansi-bbs :note "CSI t is SyncTERM 24-bit colour"))
   :notes "Per-op origins: sunview-shelltool for 1-8, 11, 13, 14, 18; dtterm for 20/21; xterm for the rest."

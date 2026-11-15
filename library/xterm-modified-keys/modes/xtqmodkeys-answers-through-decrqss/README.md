@@ -1,0 +1,32 @@
+# Asking for the keyboard setting through the general settings report
+
+Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings. Programs that already use that mechanism can read the keyboard setting the same way.
+
+## What you should see
+
+The extended keyboard setting (number 4) was set to level 2, then requested through the general settings report. The line "Terminal answered:" must read DECRQSS "&gt;4m" answered "&gt;4;2m" (flag 1), like the line "Correct answer:" above it. "answered nothing" means the terminal does not know this setting; "(no answer)" means it does not answer settings reports at all.
+
+## The original
+
+![Asking for the keyboard setting through the general settings report as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where this report comes from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | XTerm extensions (xterm-originated control functions, modes and protocols) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194449Z.lisp.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194449Z.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194449Z.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194448Z.lisp.card.md#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194448Z.lisp.evidence/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), &gt; Pm m -&gt; XTQMODKEYS (xterm)
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status verified · origin xterm · home `xterm-modified-keys` · sequences `XTMODKEYS: CSI >4;2 m`, `DCS $q>4m ST`</sub>

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 31
++--------------------------------------------------------------------------------+
+|Asking the terminal whether it is working                                       |
+|                                                                                |
+|The terminal was asked to report its status.                                    |
+|                                                                                |
+|Correct answer:      ESC [ 0 n   (ready, no malfunction)                        |
+|Terminal answered:   ESC [ 0 n                                                  |
+|                                                                                |
+|The two lines above should match exactly.                                       |
+|ESC [ 3 n would mean the terminal reports a malfunction.                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 5
++--------------------------------------------------------------------------------+
+|Deleting more characters than the line has left                                 |
+|                                                                                |
+|Row 6 held ABCD and then x's up to the right edge. The cursor went to the       |
+|first x and the terminal was told to delete 99 characters.                      |
+|                                                                                |
+|ABCD                                                                            |
+|Row 7 must stay as it is: the deletion stops at the end of row 6.               |
+|                                                                                |
+|Correct: row 6 reads only ABCD, no x is left, and the cursor waits on           |
+|the first blank after the D.                                                    |
+|                                                                                |
+|If x's remain, or row 7 lost its first letters, the terminal got it wrong.      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Inserting and deleting characters stays inside the side margins                 |
+|                                                                                |
+|Side margins were set just inside the bars. Row 8: three blanks inserted        |
+|after abcde. Row 10: three letters deleted after abcde. The bars and the        |
+|arrows outside them must not move.                                              |
+|                                                                                |
+|                                                                                |
+|<<<<<<<<<<<<<<<<<<|abcde   fghijklmnopqrstuvwxyz01|>>>>>>>>>>>>>>>>>>           |
+|                                                                                |
+|<<<<<<<<<<<<<<<<<<|abcdeijklmnopqrstuvwxyz01234   |>>>>>>>>>>>>>>>>>>           |
+|                                                                                |
+|                                                                                |
+|Row 8 loses 2, 3 and 4 at the right bar; row 10 gets a gap before it.           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,33 @@
+# Picking text and background colours from a 256-colour palette
+
+The original colour codes offer only eight colours. Most terminals also have a palette of 256 colours that a program can pick from by number, for text and for the background behind it. Editors, prompts and listing programs use it for their colour themes.
+
+## What you should see
+
+Three blocks are coloured from the 256-colour palette: bright red (colour 196) on row 5, deep blue (21) on row 6 and green (46) on row 7, each after a label saying which colour to expect. A missing, grey or wrongly coloured block means the colour number was not understood. Below, the terminal was asked for its current text colour after choosing colour 196; the line "Terminal answered:" must match the line "Correct answer:" above it.
+
+## The original
+
+![Picking text and background colours from a 256-colour palette as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm introduced the 88- and 256-colour palettes, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194455Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour) | Indexed (88/256) and direct-colour SGR 38/48 | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194455Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194455Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194454Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-38-5-selects-indexed-colour) | Indexed (88/256) and direct-colour SGR 38/48 | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194454Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Pm m, Character Attributes (SGR), "If 88- or 256-color support is compiled": colons (standard) or semicolons (legacy) separate the subparameters; Ps = 3 8 : 5 : Ps and Ps = 4 8 : 5 : Ps
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), m -&gt; SGR
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour` · status verified · origin xterm · home `xterm-extended-sgr-color` · sequences `SGR: CSI 38;5;Ps m`, `SGR: CSI 48;5;Ps m`</sub>

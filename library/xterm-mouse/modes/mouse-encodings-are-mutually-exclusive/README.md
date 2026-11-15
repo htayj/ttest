@@ -1,0 +1,33 @@
+# Choosing how mouse reports are spelled
+
+Mouse reports can be spelled in several ways; the modern one (called SGR) works on any screen size, while older ones break on wide screens. A program picks one spelling, and picking another replaces it, so the terminal never mixes two spellings that the program would misread.
+
+## What you should see
+
+The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
+
+## The original
+
+![Choosing how mouse reports are spelled as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the SGR mouse encoding comes from (1015 is rxvt-unicode's, adopted by xterm), so xterm is the reference; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-mouse-modes-mouse-encodings-are-mutually-exclusive) | XTerm extensions (xterm-originated control functions, modes and protocols) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.card.md#xterm-mouse-modes-mouse-encodings-are-mutually-exclusive) | XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-mouse-modes-mouse-encodings-are-mutually-exclusive) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194437Z.lisp.card.md#xterm-mouse-modes-mouse-encodings-are-mutually-exclusive) | XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194437Z.lisp.evidence/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 1 0 0 6, Enable SGR Mouse Mode; Ps = 1 0 1 5, Enable urxvt Mouse Mode
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Mouse Tracking, "There are two sets of mutually exclusive modes: mouse protocol, protocol encoding"
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-mouse/modes/mouse-encodings-are-mutually-exclusive` · status verified · origin xterm · home `xterm-mouse` · sequences `?1006: CSI ?1006 h`, `?1015: CSI ?1015 h`</sub>

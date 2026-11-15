@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 77
++--------------------------------------------------------------------------------+
+|Changing a colour of the terminal's palette                                     |
+|                                                                                |
+|The sentence below was written in palette colour 1, normally red. Colour 1      |
+|was then changed to a medium blue, so the sentence must now be blue.            |
+|                                                                                |
+|This sentence is written in palette colour 1.                                   |
+|                                                                                |
+|Asked for colour 1 afterwards:                                                  |
+|Correct answer:      ESC ] 4 ; 1 ; r g b : 0 0 0 0 / 8 0 8 0 / f f f f ESC \    |
+|Terminal answered:   ESC ] 4 ; 1 ; r g b : 0 0 0 0 / 8 0 8 0 / f f f f ESC \    |
+|                                                                                |
+|Red text, or other digits, means the colour was not changed.                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -106,8 +106,11 @@
       (data-fail pathname nil "missing catalog file"))
     (load-data-file catalog pathname allowed-type)))
 
+(defparameter *catalog-root* nil)
+
 (defun load-catalog (&optional (root (system-root)))
-  (let ((catalog (make-catalog :root root)))
+  (let* ((root (or *catalog-root* root))
+         (catalog (make-catalog :root root)))
     (load-required-file catalog root "standards/index.lisp" 'standard)
     (load-required-file catalog root "standards/sources.lisp" 'source)
     (dolist (file (sorted-files root "standards/*/sources.lisp"))

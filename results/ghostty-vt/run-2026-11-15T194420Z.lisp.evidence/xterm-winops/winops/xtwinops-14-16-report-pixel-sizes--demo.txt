@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 59
++--------------------------------------------------------------------------------+
+|Asking how big the text area and one character are in pixels                    |
+|                                                                                |
+|Size of the whole text area in pixels:                                          |
+|Correct answer:      ESC [ 4 ; height ; width t                                 |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|Size of one character cell in pixels:                                           |
+|Correct answer:      ESC [ 6 ; height ; width t                                 |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|The text area should be 24 times the character height and 80 times its          |
+|width. A reply starting with another number, or no answer, is a failure.        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

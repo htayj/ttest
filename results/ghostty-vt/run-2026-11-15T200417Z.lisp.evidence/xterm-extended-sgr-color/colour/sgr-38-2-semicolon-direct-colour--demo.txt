@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 72
++--------------------------------------------------------------------------------+
+|Picking any colour by its red, green and blue amounts                           |
+|                                                                                |
+|Each block below is painted with a colour given as red, green and blue.         |
+|                                                                                |
+|Orange (255, 128, 0):                                                           |
+|Teal (0, 128, 128):                                                             |
+|Purple (128, 0, 255):                                                           |
+|                                                                                |
+|A missing, grey or wrongly coloured block means the amounts were ignored.       |
+|                                                                                |
+|Then orange text was chosen and the terminal asked for its text style:          |
+|Correct answer:      DECRQSS "m" answered "0;38:2::255:128:0m" (flag 1)         |
+|Terminal answered:   DECRQSS "m" answered "0;38:2::255:128:0m" (flag 1)         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

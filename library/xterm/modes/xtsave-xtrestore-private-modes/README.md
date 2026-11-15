@@ -1,0 +1,31 @@
+# Saving terminal settings and putting them back later
+
+A program can save the current value of particular terminal settings, change them for its own needs, and put the saved values back when it is done, without knowing what they were. For example, a program can save whether lines wrap at the right edge, switch wrapping off while it draws, and restore it afterwards.
+
+## What you should see
+
+Wrapping at the right edge (setting 7) was on; it was saved, switched off and then restored. Asked afterwards, the terminal must answer "DECRQM says ?7 is set (1)" on the line "Terminal answered:", like the line "Correct answer:" above it. "reset (2)" means the saved value was not put back.
+
+## The original
+
+![Saving terminal settings and putting them back later as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm/modes/xtsave-xtrestore-private-modes#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where XTSAVE and XTRESTORE come from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-modes-xtsave-xtrestore-private-modes) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm/modes/xtsave-xtrestore-private-modes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm/modes/xtsave-xtrestore-private-modes--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-modes-xtsave-xtrestore-private-modes) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm/modes/xtsave-xtrestore-private-modes--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm s, Save DEC Private Mode Values (XTSAVE)
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm r, Restore DEC Private Mode Values (XTRESTORE)
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm/modes/xtsave-xtrestore-private-modes` · status verified · origin xterm · home `xterm` · sequences `XTSAVE: CSI ?Pm s`, `XTRESTORE: CSI ?Pm r`</sub>

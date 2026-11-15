@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|* Saving the cursor keeps a waiting wrap                                        |
+|                                                                                |
+|X was written in the last column of row 5 and the cursor saved; a star was      |
+|written in the top-left corner; the cursor was restored and Y written.          |
+|X belongs at the far right of this row ->                                      X|
+|Y  <- Y belongs here: the wrap was still waiting                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

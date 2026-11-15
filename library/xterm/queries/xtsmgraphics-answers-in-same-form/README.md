@@ -1,0 +1,31 @@
+# Asking how many colours are available for pictures
+
+Terminals that can show pictures inside the text keep a set of colour slots for them. A program that wants to draw a picture can ask how many slots there are, or whether pictures are available at all, and a terminal that supports this question answers either way. A terminal with picture support built in but switched off still answers that pictures are unavailable.
+
+## What you should see
+
+The terminal was asked how many colour slots it has for pictures. The line "Terminal answered:" must have the form of the line "Correct answer:" above it: ESC \[ ? 1 ;, a status number, and possibly ; and the number of slots, then S. Status 0 means success; xterm set up as a VT420, which has no picture support, answers ESC \[ ? 1 ; 3 S, status 3 meaning "not available". "(no answer)" means the terminal ignored the question.
+
+## The original
+
+![Asking how many colours are available for pictures as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm/queries/xtsmgraphics-answers-in-same-form#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420), which turns xterm's sixel and ReGIS graphics off, so the reference answers with the failure status. xterm is where XTSMGRAPHICS comes from; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-queries-xtsmgraphics-answers-in-same-form) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-queries-xtsmgraphics-answers-in-same-form) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pi ; Pa ; Pv S, Set or request graphics attribute (XTSMGRAPHICS); "xterm replies with a control sequence of the same form"
+- [xterm(1) manual page](https://invisible-island.net/xterm/manpage/xterm.html), XTerm Patch #412 source snapshot (2026-10-11) — RESOURCES, VT100 Widget Resources, decGraphicsID
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm/queries/xtsmgraphics-answers-in-same-form` · status verified · origin xterm · home `xterm` · sequences `XTSMGRAPHICS: CSI ?1;1;0 S`</sub>

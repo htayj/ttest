@@ -1,0 +1,35 @@
+# Getting the window title back as hexadecimal digits
+
+A window title can contain characters that would confuse a program reading the terminal's reply, or that a shell script cannot handle. A program can therefore ask the terminal to spell the title as hexadecimal digits when it reports it, and switch that off again afterwards.
+
+## What you should see
+
+The title was set to abc. With the hexadecimal setting on, asking for the title must give ESC \] l 6 1 6 2 6 3 ESC \\ (61, 62 and 63 are the codes of a, b and c); with it off again, ESC \] l a b c ESC \\. Each "Terminal answered:" line must match the "Correct answer:" line above it. Plain abc in the first answer means the setting was ignored; "(no answer)" means the terminal does not report its title.
+
+## The original
+
+![Getting the window title back as hexadecimal digits as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the title modes come from, so it is the reference itself; the picture shows xterm's text area only, so the titles appear only as the terminal's answers.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193241Z.lisp.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T193241Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T193241Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194425Z.lisp.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194425Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI &gt; Pm t, Set one or more features of the title modes (XTSMTITLE), Ps = 1, Query window/icon labels using hexadecimal
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI &gt; Pm T, Reset title mode features to default value (XTRMTITLE)
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), &gt; Pm t -&gt; XTSMTITLE (xterm)
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Title Modes
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-title/title/xtsmtitle-reports-title-in-hexadecimal` · status verified · origin xterm · home `xterm-title` · sequences `XTSMTITLE: CSI >1 t`, `XTRMTITLE: CSI >1 T`, `XTWINOPS: CSI 21 t`</sub>

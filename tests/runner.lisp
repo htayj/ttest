@@ -3,7 +3,7 @@
 (define-test runner)
 
 (defun runner-catalog ()
-  (t::load-catalog))
+  (fixture-catalog))
 
 (defun runner-run (catalog &rest fake-initargs)
   (multiple-value-bind (session fake) (apply #'make-fake-session fake-initargs)

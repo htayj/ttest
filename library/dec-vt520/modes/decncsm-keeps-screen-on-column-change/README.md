@@ -1,0 +1,33 @@
+# Keeping the screen when switching between 80 and 132 columns
+
+DEC terminals can switch between 80 and 132 characters per line, and normally wipe the screen when they do. A program can ask the terminal to keep what is on the screen during the switch, so that widening or narrowing the display does not lose the text the user was looking at.
+
+## What you should see
+
+The whole top part of the screen, from the title down to the row of digit groups, was drawn before the terminal was switched to 132 columns and back to 80, and is still there. While the terminal was 132 columns wide the cursor was sent to the far right of row 1; the line "Terminal answered:" shows where it went and must match the "Correct answer: row 1, column 132" line above it, which proves the switch really happened. A terminal that wipes the screen on the switch shows only the answer line and the last sentence, drawn afterwards, on an otherwise empty screen.
+
+## The original
+
+![Keeping the screen when switching between 80 and 132 columns as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T193234Z-2963`, 2026-11-15T19:32:34Z, test `dec-vt520/modes/decncsm-keeps-screen-on-column-change#demo`</sub>
+
+*Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware. xterm changes its window size to switch to 132 columns.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | 🚫 unsupported |  |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png) |
+
+## Sources
+
+- [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECNCSM—Set/Reset No Clearing Screen On Column Change
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECNCSM—No Clearing Screen On Column Change Mode, p. 5-74
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECCOLM—Selecting 80 or 132 Columns per Page, Notes on DECCOLM, p. 5-34
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI ? Pm h, Ps = 9 5, Do not clear screen when DECCOLM is set/reset (DECNCSM), VT510 and up
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`dec-vt520/modes/decncsm-keeps-screen-on-column-change` · status verified-provisional · origin dec-vt510 · home `dec-vt520` · sequences `DECNCSM: CSI ?95 h`, `DECCOLM: CSI ?3 h`</sub>

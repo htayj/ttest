@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 75
++--------------------------------------------------------------------------------+
+|Changing the terminal's own text and background colours                         |
+|                                                                                |
+|The default text colour was changed to yellow and the background to dark        |
+|navy blue: the whole window should show yellow text on navy.                    |
+|                                                                                |
+|The text colour, asked for afterwards:                                          |
+|Correct answer:      ESC ] 1 0 ; r g b : f f f f / f f f f / 0 0 0 0 ESC \      |
+|Terminal answered:   ESC ] 1 0 ; r g b : f f f f / f f f f / 0 0 0 0 ESC \      |
+|                                                                                |
+|The background colour, asked for afterwards:                                    |
+|Correct answer:      ESC ] 1 1 ; r g b : 0 0 0 0 / 0 0 0 0 / 8 0 8 0 ESC \      |
+|Terminal answered:   ESC ] 1 1 ; r g b : 0 0 0 0 / 0 0 0 0 / 8 0 8 0 ESC \      |
+|                                                                                |
+|The usual colours, or other digits, mean the change was ignored.                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

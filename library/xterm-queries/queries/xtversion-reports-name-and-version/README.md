@@ -1,0 +1,32 @@
+# Asking the terminal for its name and version
+
+A program can ask the terminal which program it is and which version it runs, and the terminal answers with a short coded reply that spells out its name, for example XTerm(412). Editors and terminal libraries use the answer to switch features on or to work around a bug in one particular version, which the older device-identification replies cannot tell apart.
+
+## What you should see
+
+The terminal was asked for its name and version. The line "Terminal answered:" shows the reply character by character: it starts with ESC P &gt; |, then comes the terminal's name and version, and it ends with ESC \\. xterm 412 answers ESC P &gt; | X T e r m ( 4 1 2 ) ESC \\, the same as the line "Correct answer:" above it. Another terminal names itself instead, but the reply must still start with ESC P &gt; | and end with ESC \\. "(no answer)" means the terminal does not support the question.
+
+## The original
+
+![Asking the terminal for its name and version as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-queries/queries/xtversion-reports-name-and-version#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where this feature comes from, so it is the reference itself, not a stand-in; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-queries-queries-xtversion-reports-name-and-version) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.card.md#xterm-queries-queries-xtversion-reports-name-and-version) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-queries-queries-xtversion-reports-name-and-version) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194412Z.lisp.card.md#xterm-queries-queries-xtversion-reports-name-and-version) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194412Z.lisp.evidence/xterm-queries/queries/xtversion-reports-name-and-version--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI &gt; Ps q, Ps = 0, Report xterm name and version (XTVERSION)
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-queries/queries/xtversion-reports-name-and-version` · status verified · origin xterm · home `xterm-queries` · sequences `XTVERSION: CSI >0 q`</sub>

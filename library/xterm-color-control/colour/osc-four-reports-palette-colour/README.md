@@ -1,0 +1,32 @@
+# Asking what colour a palette entry really is
+
+The basic colours that programs ask for by number, such as "red", look different on every terminal, because each has its own palette and users change it. A program can ask what colour an entry really is, for example to pick text colours that stay readable, or to save the palette before changing it and put it back later.
+
+## What you should see
+
+The terminal was asked what colour entry 1 of its palette is (the colour programs get when they ask for red). The line "Terminal answered:" must start like the line "Correct answer:" above it, ESC \] 4 ; 1 ; r g b :, followed by three groups of hexadecimal digits for red, green and blue, and end with ESC \\. xterm's default red is c d c d / 0 0 0 0 / 0 0 0 0; other terminals have other reds. "(no answer)" means the terminal does not tell.
+
+## The original
+
+![Asking what colour a palette entry really is as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-color-control/colour/osc-four-reports-palette-colour#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the palette controls come from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-color-control-colour-osc-four-reports-palette-colour) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-color-control/colour/osc-four-reports-palette-colour--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-color-control/colour/osc-four-reports-palette-colour--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194501Z.lisp.card.md#xterm-color-control-colour-osc-four-reports-palette-colour) | XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194501Z.lisp.evidence/xterm-color-control/colour/osc-four-reports-palette-colour--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194501Z.lisp.evidence/xterm-color-control/colour/osc-four-reports-palette-colour--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-color-control-colour-osc-four-reports-palette-colour) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-color-control/colour/osc-four-reports-palette-colour--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194500Z.lisp.card.md#xterm-color-control-colour-osc-four-reports-palette-colour) | XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194500Z.lisp.evidence/xterm-color-control/colour/osc-four-reports-palette-colour--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 4 ; c ; spec, Change Color Number c; "If a ? is given rather than a name or RGB specification, xterm replies with a control sequence of the same form"
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-color-control/colour/osc-four-reports-palette-colour` · status verified · origin xterm · home `xterm-color-control` · sequences `OSC 4;Pc;? ST`</sub>

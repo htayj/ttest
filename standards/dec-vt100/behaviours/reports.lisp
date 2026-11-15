@@ -10,12 +10,12 @@
               (:csi "Pl;Pc" #\R :name "CPR")
               (:csi "?6" #\h :name "DECOM")
               (:csi "Pt;Pb" #\r :name "DECSTBM"))
-  :area :reports :observability (:cursor :grid) :encoding-axis :any :detection :none
+  :area :reports :observability (:cursor :grid) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, CPR and DECOM")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.26 Reports, CPR")
             (:doc :dec-std-070 :where "Chapter 5, 5.4.4, CURSOR POSITION REPORT (CPR), note 1"))
-  :status :verified-provisional
+  :status :verified
   :notes "Positioning uses DECSTBM, DECOM homing and CUU/CUD/CUF, never CUP, so this does not depend on cup-honours-origin-mode. The margin-clamp case relies on CUU stopping at the top margin (VT100 UG 3.3.3 CUU) instead of on DECOM homing. Where the backend reads the grid, each case also checks the absolute cursor line, which separates a relative CPR from a cursor that did not move."
   :tests ((test :slug :home-of-region :kind :cursor
             :steps ((:send (:csi "12;40" #\H) (:csi "5;10" #\r) (:csi "?6" #\h))
@@ -64,10 +64,10 @@
   :exemplar (:system :terminal-simulator-vt100
              :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
   :sequences ((:csi "" #\c :name "DA"))
-  :area :reports :observability (:reply) :encoding-axis :any :detection :none
+  :area :reports :observability (:reply) :encoding-axis :any :detection :none :level 1
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DA (option table)")
             (:doc :ctlseqs :where "CSI Ps c"))
-  :status :verified-provisional
+  :status :verified
   :notes "The VT100 option table also lists STP and GPO codes (1, 3-7); dec-vt100 is the strict terminal with AVO optional, so only 0 and 2 are accepted."
   :tests ((test :slug :da1 :kind :reply
             :steps ((:send (:csi "" #\c))
@@ -83,4 +83,43 @@
                            (:csi "" #\c))
                     (:expect-reply (:csi :private "?" :params (1 (:one-of 0 2)) :final #\c))
                     (:show-observation :at (5 1) :label "Terminal answered:   ")
+                    (:snapshot)))))
+
+(behaviour :id dec-vt100/reports/decreqtparm-reply-shape :origin :dec-vt100
+  :title "DECREQTPARM is answered with a DECREPTPARM of seven parameters"
+  :description "CSI 0 x (or CSI x) is answered with CSI 2 ; par ; nbits ; xspeed ; rspeed ; 1 ; flags x, and CSI 1 x with the same report starting 3: parity 1, 4 or 5, bits 1 or 2, the two speed codes, clock multiplier 1 and the flags."
+  :plain-title "Asking the terminal for its line settings"
+  :explain "A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. Old communication programs used it; the answer's first number says whether the terminal may also send the report on its own."
+  :you-should-see "The terminal was asked for its line settings twice. Each \"Terminal answered:\" line shows ESC [ followed by seven numbers separated by ; and a final x: the first answer starts with 2 and the second with 3, and both have 1 in the sixth place. \"(no answer)\" or a different shape means the request is not supported."
+  :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
+  :sequences ((:csi "Ps" #\x :name "DECREQTPARM") (:csi "Ps;…" #\x :name "DECREPTPARM"))
+  :area :reports :observability (:reply) :encoding-axis :any :detection :none :level 1
+  :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECREQTPARM and DECREPTPARM (parameter table)")
+            (:doc :vt100-tm :where "Chapter 7, 7.4.2.3 (DECREPTPARM parameters, defaults and ranges)")
+            (:doc :ctlseqs :where "CSI Ps x (DECREQTPARM)"))
+  :notes "Only the reply's shape is checked: parity, bit count and speeds depend on the terminal's setup. The VT102 drops this report (registry note), so dec-vt102 should exclude this behaviour; proposed in the E2 report as an edge patch."
+  :status :verified
+  :tests ((test :slug :unsolicited-allowed :kind :reply
+            :steps ((:send (:csi "0" #\x))
+                    (:expect-reply (:csi :params (2 (:one-of 1 4 5) (:one-of 1 2) :int :int 1 :int) :final #\x))))
+          (test :slug :no-parameter :kind :reply
+            :steps ((:send (:csi "" #\x))
+                    (:expect-reply (:csi :params (2 (:one-of 1 4 5) (:one-of 1 2) :int :int 1 :int) :final #\x))))
+          (test :slug :on-request-only :kind :reply
+            :steps ((:send (:csi "1" #\x))
+                    (:expect-reply (:csi :params (3 (:one-of 1 4 5) (:one-of 1 2) :int :int 1 :int) :final #\x))))
+          (test :slug :demo :kind :reply :geometry (24 80)
+            :steps ((:send (:csi "2" #\J) (:csi "" #\H))
+                    (:send (:csi "1;1" #\H) (:text "Asking the terminal for its line settings")
+                           (:csi "3;1" #\H) (:text "The terminal was asked twice. A correct answer is ESC [ then seven numbers")
+                           (:csi "4;1" #\H) (:text "separated by ; and a final x. The sixth number is always 1.")
+                           (:csi "6;1" #\H) (:text "Correct answer:      ESC [ 2 ; parity ; bits ; speed ; speed ; 1 ; flags x")
+                           (:csi "9;1" #\H) (:text "Correct answer:      ESC [ 3 ; parity ; bits ; speed ; speed ; 1 ; flags x")
+                           (:csi "0" #\x))
+                    (:expect-reply (:csi :params (2 (:one-of 1 4 5) (:one-of 1 2) :int :int 1 :int) :final #\x))
+                    (:show-observation :at (7 1) :label "Terminal answered:   ")
+                    (:send (:csi "1" #\x))
+                    (:expect-reply (:csi :params (3 (:one-of 1 4 5) (:one-of 1 2) :int :int 1 :int) :final #\x))
+                    (:show-observation :at (10 1) :label "Terminal answered:   ")
+                    (:send (:csi "13;1" #\H))
                     (:snapshot)))))

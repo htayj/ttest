@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Asking which terminal generation the terminal is imitating                      |
+|                                                                                |
+|The terminal was told to behave as a VT300-series terminal (Level 3) and to     |
+|send 7-bit replies, then asked which level is in force.                         |
+|                                                                                |
+|Correct answer:      DECRQSS "\"p" answered "63;1\"p"                           |
+|Terminal answered:   DECRQSS "\"p" answered nothing (flag 0)                    |
+|                                                                                |
+|63 means Level 3 and 1 means 7-bit replies. The terminal's answer should        |
+|start the same way as the correct answer.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

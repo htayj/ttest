@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 33
++--------------------------------------------------------------------------------+
+|Copying to the clipboard from a program, and reading it back                    |
+|                                                                                |
+|The word ttest was put on the clipboard, sent in base64 as dHRlc3Q=, and        |
+|then the terminal was asked what the clipboard holds.                           |
+|                                                                                |
+|Correct answer:      ESC ] 5 2 ; c ; d H R l c 3 Q = ESC \                      |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|Other letters after c ; mean the clipboard holds something else.                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

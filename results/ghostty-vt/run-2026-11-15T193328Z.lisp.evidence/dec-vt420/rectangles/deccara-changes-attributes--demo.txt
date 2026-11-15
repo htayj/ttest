@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Highlighting a block of text that is already on the screen                      |
+|                                                                                |
+|The sentence on row 8 was written plain. Then the terminal was asked to         |
+|reverse the colours of the block holding the three middle words.                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         These words stay plain, THESE ARE REVERSED, these stay plain.          |
+|                                                                                |
+|                                                                                |
+|Only THESE ARE REVERSED should be highlighted.                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

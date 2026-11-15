@@ -1,0 +1,33 @@
+# Picking colours with the standard colon spelling
+
+The international standard that defines the extended colour codes separates their numbers with colons rather than semicolons, so that a terminal can never mistake a colour amount for a separate style code. Newer programs send this spelling, and a terminal that does not understand it shows their text in the wrong colours or with stray styles.
+
+## What you should see
+
+Three blocks are painted with colours given in the colon spelling: orange from the palette (colour 208) on row 5, sky blue by red, green and blue amounts on row 6, and the same sky blue with the optional colour-space number on row 7. A missing, grey or wrongly coloured block means that spelling was not understood. Below, the terminal was asked for its current text colour after choosing palette colour 100 in the colon spelling; the line "Terminal answered:" must match the line "Correct answer:" above it.
+
+## The original
+
+![Picking colours with the standard colon spelling as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. The colon spelling is defined by ITU-T T.416 / ISO 8613-6, which no terminal emulates as such; xterm implements it and is the reference here, and the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194455Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours) | Indexed (88/256) and direct-colour SGR 38/48 | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194455Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194455Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194454Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours) | Indexed (88/256) and direct-colour SGR 38/48 | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194454Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Pm m, Character Attributes (SGR), "These ISO-8613-6 controls ... are supported by xterm", Ps = 3 8 : 2 : Pi : Pr : Pg : Pb, Ps = 3 8 : 5 : Ps, Ps = 4 8 : 2 : Pi : Pr : Pg : Pb, Ps = 4 8 : 5 : Ps
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), m -&gt; SGR
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours` · status verified · origin itu-t416-sgr-color · home `xterm-extended-sgr-color` · sequences `SGR: CSI 38:5:Ps m`, `SGR: CSI 38:2:Pi:Pr:Pg:Pb m`, `SGR: CSI 48:2:Pi:Pr:Pg:Pb m`</sub>

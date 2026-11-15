@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 24, column 80
++--------------------------------------------------------------------------------+
+|Writing in the last column waits before wrapping                                |
+|                                                                                |
+|X is written in the last column of row 5, then Y straight after it.             |
+|                                                                                |
+|X should be in the last column of this row, at the far right ->                X|
+|Y <- Y should cover this dot: it wraps only when it arrives                     |
+|                                                                                |
+|Z is written in the bottom-right corner. The screen must not scroll, so the     |
+|title stays on the top row and the cursor sits on Z, waiting.                   |
+|                                                                                |
+|Right after X was written, the terminal was asked where the cursor is.          |
+|Correct answer:      row 5, column 80                                           |
+|Terminal answered:   row 5, column 80                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Z should be in the bottom-right corner ->                                      Z|
++--------------------------------------------------------------------------------+

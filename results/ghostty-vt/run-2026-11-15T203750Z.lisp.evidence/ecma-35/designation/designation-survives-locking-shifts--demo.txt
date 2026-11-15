@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Switching sets does not forget what was loaded                                  |
+|                                                                                |
+|Line drawing was loaded into G1 once. Rows 6 to 8 were written as q's after     |
+|a shift-out each, with shifts in between. Row 10 came after ASCII was loaded.   |
+|                                                                                |
+|────  row 6                                                                     |
+|────  row 7                                                                     |
+|────  row 8                                                                     |
+|                                                                                |
+|qqqq  row 10: ASCII loaded, so q's                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

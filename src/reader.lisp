@@ -269,7 +269,7 @@
 
 (defun parse-behaviour (plist file form)
   (check-plist plist '(:id :origin :alternative-to :title :description :sequences :area
-                       :observability :encoding-axis :detection :required :when :level
+                       :observability :encoding-axis :detection :required :when :level :level-justified
                        :min-version :requires-config :assumes :sources :status :tests :notes
                        :plain-title :explain :you-should-see :exemplar)
                file form)
@@ -290,6 +290,7 @@
                     :required (getf plist :required t)
                     :when (getf plist :when)
                     :level (getf plist :level)
+                    :level-justified (presentation-text plist :level-justified file form)
                     :min-version (getf plist :min-version)
                     :requires-config (getf plist :requires-config)
                     :assumes (data-ids (getf plist :assumes) file form)

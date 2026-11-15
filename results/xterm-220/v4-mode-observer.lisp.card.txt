@@ -1,0 +1,171 @@
+ttest scorecard: xterm-220 412 against dec-vt220
+run 2026-11-15T195225Z-cc07  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?62;1;2;6;9;15;16;22;28;29c  DA2 >1;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;1;2;6;9;15;16;22;28;29c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt220                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt220 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L2             —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt220                    91.2% (83/91)      65.5% (91/139)     139    83     7     0     1    48     0     0
+  dec-vt220 (own)              82.4% (14/17)      65.4% (17/26)       26    14     3     0     0     9     0     0
+  dec-vt102 (own)              — (4/5, n<10)      45.5% (5/11)        11     4     1     0     0     6     0     0
+  dec-vt100 (own)              89.2% (33/37)      72.5% (37/51)       51    33     3     0     1    14     0     0
+  ecma-48 (own)                100% (24/24)       64.9% (24/37)       37    24     0     0     0    13     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               — (8/8, n<10)      80% (8/10)          10     8     0     0     0     2     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 93.2% (68/73)      66.4% (73/110)     110    68     4     0     1    37     0     0
+  L2 dec-vt220                 83.3% (15/18)      62.1% (18/29)       29    15     3     0     0    11     0     0
+  cumulative L1–L2             91.2% (83/91)      65.5% (91/139)     139    83     7     0     1    48     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 verified-provisional
+  pass             ecma-48/cursor/cup-default-parameters              verified-provisional
+  pass             ecma-48/cursor/cuu-moves-cursor-up                 draft
+  pass             ecma-48/cursor/cud-moves-cursor-down               draft
+  pass             ecma-48/cursor/cuf-moves-cursor-right              draft
+  pass             ecma-48/cursor/cub-moves-cursor-left               draft
+  pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column draft
+  unobservable     ecma-48/edit/ich-inserts-blank-characters          draft
+  unobservable     ecma-48/edit/dch-deletes-characters                draft
+  unobservable     ecma-48/edit/il-inserts-blank-lines                draft
+  unobservable     ecma-48/edit/dl-deletes-lines                      draft
+  unobservable     ecma-48/edit/irm-inserts-written-characters        draft
+  unobservable     ecma-48/erase/ed-zero-erases-to-end-of-screen      draft
+  unobservable     ecma-48/erase/ed-one-erases-from-start-of-screen   draft
+  unobservable     ecma-48/erase/ed-two-erases-whole-screen           draft
+  unobservable     ecma-48/erase/el-zero-erases-to-end-of-line        draft
+  unobservable     ecma-48/erase/el-one-erases-from-start-of-line     draft
+  unobservable     ecma-48/erase/el-two-erases-whole-line             draft
+  unobservable     ecma-48/erase/ech-erases-characters-at-cursor      draft
+  pass             ecma-48/reports/cpr-reply                          verified-provisional
+  pass             ecma-48/reports/da-request-answered                verified-provisional
+  pass             ecma-48/reports/dsr-five-answered-with-status      draft
+  pass             ecma-48/reset/ris-moves-cursor-home                draft
+  unobservable     ecma-48/reset/ris-erases-screen                    draft
+  pass             ecma-48/reset/ris-cancels-graphic-rendition        draft
+  pass             ecma-48/scroll/nel-moves-to-start-of-next-line     draft
+  pass             ecma-48/scroll/ri-moves-cursor-up-one-line         draft
+  pass             ecma-48/sgr/sgr-one-selects-bold                   draft
+  pass             ecma-48/sgr/sgr-four-selects-underline             draft
+  pass             ecma-48/sgr/sgr-five-selects-blink                 draft
+  pass             ecma-48/sgr/sgr-seven-selects-negative-image       draft
+  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        draft
+  pass             ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   draft
+  pass             ecma-48/tabs/hts-sets-tab-stop                     draft
+  pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        draft
+  pass             ecma-48/tabs/tbc-no-parameter-means-zero           draft
+  pass             ecma-48/tabs/tbc-three-clears-all-stops            draft
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once draft
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out draft
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 draft
+  unobservable     ecma-35/designation/designation-survives-locking-shifts draft
+  pass             dec-vt52/cursor/cursor-moves-stop-at-edges         draft
+  pass             dec-vt52/cursor/esc-h-homes-cursor                 draft
+  pass             dec-vt52/cursor/esc-y-addresses-line-and-column    draft
+  pass             dec-vt52/cursor/esc-y-ignores-out-of-range-values  draft
+  pass             dec-vt52/cursor/esc-i-moves-cursor-up              draft
+  unobservable     dec-vt52/erase/esc-j-erases-to-end-of-screen       draft
+  unobservable     dec-vt52/erase/esc-k-erases-to-end-of-line         draft
+  pass             dec-vt52/modes/esc-less-than-returns-to-ansi-mode  draft
+  pass             dec-vt52/reports/esc-z-identifies-as-vt52          draft
+  pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          draft
+  unobservable     dec-vt100/charset/special-graphics-draws-lines     draft
+  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           draft
+  pass             dec-vt100/cursor/cup-clamps-to-screen              verified-provisional
+  pass             dec-vt100/cursor/cup-zero-parameter-means-one      draft
+  pass             dec-vt100/cursor/cup-honours-origin-mode           verified-provisional
+  pass             dec-vt100/cursor/cuu-stops-at-top-margin           draft
+  pass             dec-vt100/cursor/cud-stops-at-bottom-margin        draft
+  pass             dec-vt100/cursor/cuf-stops-at-right-margin         draft
+  pass             dec-vt100/cursor/cub-stops-at-left-margin          draft
+  pass             dec-vt100/cursor/cursor-moves-treat-zero-as-one    draft
+  unobservable     dec-vt100/cursor/cursor-moves-never-scroll         draft
+  pass             dec-vt100/cursor/bs-stops-at-left-margin           draft
+  pass             dec-vt100/cursor/vt-and-ff-act-as-line-feed        draft
+  pass             dec-vt100/cursor/decsc-saves-cursor-position       draft
+  unobservable     dec-vt100/cursor/decsc-saves-graphic-rendition     draft
+  unobservable     dec-vt100/cursor/decsc-saves-character-set         draft
+  pass             dec-vt100/cursor/decsc-saves-origin-mode           draft
+  pass             dec-vt100/erase/ed-leaves-cursor-in-place          draft
+  pass             dec-vt100/erase/ed-two-leaves-cursor-in-place      draft
+  pass             dec-vt100/erase/el-leaves-cursor-in-place          draft
+  fail             dec-vt100/lines/decdwl-halves-line-width           draft
+  fail             dec-vt100/lines/decdhl-halves-line-width           draft
+  unobservable     dec-vt100/lines/erase-restores-single-width        draft
+  fail             dec-vt100/modes/deccolm-selects-column-count       draft
+  unobservable     dec-vt100/modes/deccolm-clears-screen-and-homes    draft
+  pass             dec-vt100/modes/lnm-applies-to-vt-and-ff           draft
+  pass             dec-vt100/modes/decscnm-is-a-mode                  draft
+  pass             dec-vt100/modes/decanm-reset-enters-vt52-mode      draft
+  pass             dec-vt100/reports/cpr-honours-origin-mode          verified-provisional
+  fail             dec-vt100/reports/da1-vt100-parameters             verified-provisional, overridden in dec-vt102
+  unsupported      dec-vt100/reports/decreqtparm-reply-shape          draft
+  pass             dec-vt100/reset/ris-resets-margins-and-origin-mode draft
+  unobservable     dec-vt100/reset/decaln-fills-screen-with-e         draft
+  pass             dec-vt100/reset/decaln-resets-margins-and-origin-mode draft
+  pass             dec-vt100/scroll/decstbm-homes-cursor              draft
+  pass             dec-vt100/scroll/decstbm-rejects-single-line-region draft
+  pass             dec-vt100/scroll/decstbm-defaults-to-full-screen   draft
+  pass             dec-vt100/scroll/ind-moves-down-one-line           draft
+  pass             dec-vt100/scroll/ind-stays-on-bottom-margin        draft
+  unobservable     dec-vt100/scroll/ind-scrolls-only-the-region       draft
+  pass             dec-vt100/scroll/ri-stays-on-top-margin            draft
+  unobservable     dec-vt100/scroll/ri-scrolls-only-the-region        draft
+  pass             dec-vt100/scroll/index-outside-region-never-scrolls draft
+  unobservable     dec-vt100/sgr/sgr-attributes-combine               draft
+  unobservable     dec-vt100/sgr/sgr-zero-clears-all-attributes       draft
+  unobservable     dec-vt100/sgr/sgr-persists-across-cursor-moves     draft
+  unobservable     dec-vt100/sgr/erase-leaves-cells-unattributed      draft
+  pass             dec-vt100/tabs/ht-stops-at-last-column             draft
+  pass             dec-vt100/wrap/decawm-pending-wrap                 verified-provisional
+  pass             dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion draft
+  pass             dec-vt100/wrap/pending-wrap-survives-sgr           draft
+  pass             dec-vt100/wrap/decawm-reset-overwrites-last-column draft
+  unobservable     dec-vt102/edit/dch-clamps-at-line-end              verified-provisional
+  pass             dec-vt102/edit/dch-leaves-cursor-in-place          verified-provisional
+  unobservable     dec-vt102/edit/dch-il-dl-zero-means-one            draft
+  pass             dec-vt102/edit/il-dl-move-cursor-to-column-one     draft
+  unobservable     dec-vt102/edit/il-stays-inside-scrolling-region    verified-provisional
+  unobservable     dec-vt102/edit/dl-stays-inside-scrolling-region    verified-provisional
+  pass             dec-vt102/edit/il-dl-ignored-outside-scrolling-region verified-provisional
+  unobservable     dec-vt102/edit/irm-drops-characters-past-right-edge verified-provisional
+  pass             dec-vt102/edit/irm-cursor-advances-as-in-replace   verified-provisional
+  unobservable     dec-vt102/reset/ris-resets-insert-mode             verified-provisional
+  pass             dec-vt220/edit/ich-leaves-cursor-in-place          draft
+  unobservable     dec-vt220/edit/ich-zero-parameter-inserts-one      draft
+  unobservable     dec-vt220/erase/decsed-skips-protected-cells       draft
+  unobservable     dec-vt220/erase/decsel-skips-protected-cells       draft
+  unobservable     dec-vt220/erase/ed-and-el-ignore-protection        draft
+  unobservable     dec-vt220/erase/decsc-saves-protection-state       draft
+  pass             dec-vt220/erase/selective-erase-leaves-cursor-in-place draft
+  pass             dec-vt220/erase/ech-leaves-cursor-in-place         draft
+  unobservable     dec-vt220/erase/ech-zero-parameter-erases-one      draft
+  pass             dec-vt220/level/decscl-performs-soft-reset         draft
+  pass             dec-vt220/level/decscl-ignores-unsupported-level   draft
+  fail             dec-vt220/level/decstr-ignored-at-level-one        draft
+  fail             dec-vt220/level/c1-csi-byte-starts-control-sequence draft
+  pass             dec-vt220/modes/dectcem-is-a-mode                  draft
+  pass             dec-vt220/modes/decnrcm-is-a-mode                  draft
+  pass             dec-vt220/reports/da2-reply-shape                  draft
+  pass             dec-vt220/reports/dsr-printer-status-answered      draft
+  pass             dec-vt220/reports/dsr-udk-status-answered          draft
+  pass             dec-vt220/reports/dsr-keyboard-language-answered   draft
+  pass             dec-vt220/reset/decstr-keeps-cursor-position       draft
+  pass             dec-vt220/reset/decstr-resets-origin-mode-and-margins draft
+  fail             dec-vt220/reset/decstr-turns-autowrap-off          draft
+  unobservable     dec-vt220/reset/decstr-resets-insert-mode          draft
+  unobservable     dec-vt220/reset/decstr-resets-character-attributes draft
+  pass             dec-vt220/reset/decstr-resets-saved-cursor         draft
+  unobservable     dec-vt220/reset/decstr-resets-character-sets       draft

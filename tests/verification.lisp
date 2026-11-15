@@ -457,3 +457,17 @@
                   :bracketed-paste :xterm-modified-keys :xterm-extended-sgr-color :xterm-color-control
                   :osc-52-clipboard))
       (true (t::reference-plan (t::find-standard catalog id)) "~A has no :reference-impl" id))))
+
+(define-test (verification rule-5-level-acknowledgement)
+  (let* ((form (named-behaviour "ecma-48/cursor/later-parameters" '("CUP") :level 2
+                               :notes "A note alone is not an acknowledgement."))
+         (catalog (spine-catalog form)))
+    (true (has-warning-p catalog ":level 2 differs"))
+    (let* ((reason "These parameters arrive at Level 2, after CUP itself.")
+           (acknowledged (append form (list :level-justified reason)))
+           (catalog (spine-catalog acknowledged)))
+      (is equal reason (t::behaviour-level-justified
+                        (t::find-behaviour catalog "ecma-48/cursor/later-parameters")))
+      (false (has-warning-p catalog ":level 2 differs")))
+    (dolist (invalid '(t "" "   " 2))
+      (fail (parse (append form (list :level-justified invalid))) 't::data-error))))

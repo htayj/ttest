@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 1
++--------------------------------------------------------------------------------+
+|A soft reset switches typing over back on                                       |
+|                                                                                |
+|Row 7 held 0123456789. Insert mode was turned on, then a soft reset,            |
+|then ABC was written at the start of row 7.                                     |
+|                                                                                |
+|                                                                                |
+|ABC0123456789                                                                   |
+|                                                                                |
+|Row 7 must read ABC3456789 (insert mode would give ABC0123456789).              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

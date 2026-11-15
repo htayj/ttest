@@ -1,0 +1,21 @@
+ttest scorecard: ghostty-vt 0.1.0-unstable-2026-08-06 against xterm-mouse
+run 2026-11-15T194439Z-cfae  backend ghostty-vt  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-mouse                  — (2/4, n<10)      100% (4/4)           4     2     2     0     0     0     0     0
+  xterm-mouse (own)            — (2/4, n<10)      100% (4/4)           4     2     2     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-mouse                  — (2/4, n<10)      100% (4/4)           4     2     2     0     0     0     0     0
+  xterm-mouse (own)            — (2/4, n<10)      100% (4/4)           4     2     2     0     0     0     0     0
+
+behaviours
+  pass             xterm-mouse/modes/mouse-tracking-modes-are-stored  verified
+  fail             xterm-mouse/modes/mouse-protocols-are-mutually-exclusive verified
+  fail             xterm-mouse/modes/mouse-encodings-are-mutually-exclusive verified
+  pass             xterm-mouse/modes/focus-event-mode-is-stored       verified

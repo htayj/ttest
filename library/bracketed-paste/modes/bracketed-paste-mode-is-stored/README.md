@@ -1,0 +1,33 @@
+# Asking to have pasted text marked as pasted
+
+Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it. The program can then insert pasted text as it is, instead of running each pasted line as a command or re-indenting it. Programs switch this on when they start and off when they exit.
+
+## What you should see
+
+Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
+
+## The original
+
+![Asking to have pasted text marked as pasted as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `bracketed-paste/modes/bracketed-paste-mode-is-stored#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where bracketed paste comes from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#bracketed-paste-modes-bracketed-paste-mode-is-stored) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/bracketed-paste/modes/bracketed-paste-mode-is-stored--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/bracketed-paste/modes/bracketed-paste-mode-is-stored--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194444Z.lisp.card.md#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Bracketed paste (DECSET 2004) and xterm readline paste modes | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194444Z.lisp.evidence/bracketed-paste/modes/bracketed-paste-mode-is-stored--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194444Z.lisp.evidence/bracketed-paste/modes/bracketed-paste-mode-is-stored--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#bracketed-paste-modes-bracketed-paste-mode-is-stored) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/bracketed-paste/modes/bracketed-paste-mode-is-stored--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194443Z.lisp.card.md#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Bracketed paste (DECSET 2004) and xterm readline paste modes | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194443Z.lisp.evidence/bracketed-paste/modes/bracketed-paste-mode-is-stored--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 2 0 0 4, Set bracketed paste mode
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Bracketed Paste Mode
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`bracketed-paste/modes/bracketed-paste-mode-is-stored` · status verified · origin xterm · home `bracketed-paste` · sequences `?2004: CSI ?2004 h`</sub>

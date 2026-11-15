@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|A tab past the last tab stop stops at the right edge                            |
+|                                                                                |
+|Row 6 has tab stops only at columns 20 and 40. 1, 2 and 3 were written          |
+|after one tab each from the start of the row; 3 goes to the last column.        |
+|                                                                                |
+|                   1                   2                                       3|
+|                                                                                |
+|4 was written after three tabs from column 75; it belongs at the far right     4|
+|                                                                                |
+|                                                                                |
+|A digit at the start of row 7 or row 9 means a tab wrapped to the next line.    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

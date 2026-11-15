@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 8, column 49
++--------------------------------------------------------------------------------+
+|Remembering the cursor position with the screen-switching codes                 |
+|                                                                                |
+|The cursor was put between the brackets below and its position saved,           |
+|then it was moved away and told to return.                                      |
+|                                                                                |
+|If the position was remembered the cursor rests in the brackets again.          |
+|                                                                                |
+|The cursor should rest between these brackets: [ ]                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

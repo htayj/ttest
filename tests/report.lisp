@@ -3,7 +3,7 @@
 (define-test "report")
 
 (defun report-catalog ()
-  (let ((catalog (scorecard-fixture-text (t::load-catalog))))
+  (let ((catalog (scorecard-fixture-text (fixture-catalog))))
     (setf (t::behaviour-exemplar (t::find-behaviour catalog "ecma-48/cursor/cup"))
           '(:system :xterm-102 :caveat "Fixture caveat.")
           (t::override-exemplar (t::find-override catalog "dec-vt100/reports/da1-vt100-parameters"

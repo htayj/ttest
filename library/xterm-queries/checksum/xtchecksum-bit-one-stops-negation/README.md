@@ -1,0 +1,34 @@
+# Switching how the screen checksum is worked out
+
+A terminal can add up the character codes in a rectangle of the screen and report the total, a checksum that test programs use to check what is on the screen. By default xterm reports the total turned negative, as DEC's VT420 did; a program can ask for the plain total instead and switch back afterwards. Programs that compare checksums across terminals need to know which way the total is reported.
+
+## What you should see
+
+An A was written on row 15 and the terminal was asked three times for the checksum of that one cell. First the default, which must read ESC P 1 ! ~ F F B F ESC \\ (the negative total); then, after switching to the plain total, ESC P 2 ! ~ 0 0 4 1 ESC \\ (41 is the code of A); then, after switching back, ESC P 3 ! ~ F F B F ESC \\ again. Each "Terminal answered:" line must match the "Correct answer:" line above it. The same number in all three answers means the switch did nothing; "(no answer)" means the terminal does not report checksums at all.
+
+## The original
+
+![Switching how the screen checksum is worked out as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-queries/checksum/xtchecksum-bit-one-stops-negation#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed, which xterm needs before it answers checksum requests. xterm is where this feature comes from, so it is the reference itself, not a stand-in; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194412Z.lisp.card.md#xterm-queries-checksum-xtchecksum-bit-one-stops-negation) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194412Z.lisp.evidence/xterm-queries/checksum/xtchecksum-bit-one-stops-negation--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Ps # y, Select checksum extension (XTCHECKSUM), bit 0 "do not negate the result"
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Pi ; Pg ; Pt ; Pl ; Pb ; Pr \* y, Request Checksum of Rectangular Area (DECRQCRA)
+- [xterm(1) manual page](https://invisible-island.net/xterm/manpage/xterm.html), XTerm Patch #412 source snapshot (2026-10-11) — RESOURCES, VT100 Widget Resources, checksumExtension
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-queries/checksum/xtchecksum-bit-one-stops-negation` · status verified · origin xterm · home `xterm-queries` · sequences `XTCHECKSUM: CSI Ps# y`</sub>

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 80
++--------------------------------------------------------------------------------+
+|Backspacing from the start of a line into the line above                        |
+|                                                                                |
+|Row 6 was filled with dots and a | in the last column; an x wrapped to row 7.   |
+|Two backspaces then went back across the wrap and a # was written.              |
+|                                                                                |
+|...............................................................................#|
+|x                                                                               |
+|                                                                                |
+|The # must replace the | at the end of row 6, and the x stay below it.          |
+|A # at the start of row 7 means backspace stopped at the left edge.             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

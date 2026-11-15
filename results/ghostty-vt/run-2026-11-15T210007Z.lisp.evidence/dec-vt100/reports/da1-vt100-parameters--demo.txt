@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 5, column 41
++--------------------------------------------------------------------------------+
+|Identifying as a VT102                                                          |
+|                                                                                |
+|The terminal was asked what kind of device it is.                               |
+|                                                                                |
+|Terminal answered:   ESC [ ? 6 2 ; 2 2 c                                        |
+|                                                                                |
+|Correct answer:      ESC [ ? 6 c                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

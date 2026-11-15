@@ -6,48 +6,48 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 
 | standard | id | kind | tier | status | own | effective | summary |
 |---|---|---|--:|---|--:|--:|---|
-| ECMA-48 Control Functions for Coded Character Sets (5th edition) | `ecma-48` | spec | 0 | draft | [4](README.md#ecma-48) | 4 | The control-function library every ANSI-style terminal selects from; equivalent to ISO/IEC 6429. |
-| ANSI X3.64-1979 Additional Controls for Use with ASCII (FIPS PUB 86) | `ansi-x3-64` | spec | 0 | stub | 0 | 4 | A 1979 time-slice of ECMA-48 (SGR without colour); no behaviours of its own until OCR shows a difference. |
-| ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) | `ecma-35` | spec | 0 | stub | 0 | 0 |  |
+| ECMA-48 Control Functions for Coded Character Sets (5th edition) | `ecma-48` | spec | 0 | draft | [46](README.md#ecma-48) | 46 | The control-function library every ANSI-style terminal selects from; equivalent to ISO/IEC 6429. |
+| ANSI X3.64-1979 Additional Controls for Use with ASCII (FIPS PUB 86) | `ansi-x3-64` | spec | 0 | stub | 0 | 46 | A 1979 time-slice of ECMA-48 (SGR without colour); no behaviours of its own until OCR shows a difference. |
+| ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) | `ecma-35` | spec | 0 | draft | [4](README.md#ecma-35) | 4 |  |
 | ECMA-6 / ISO/IEC 646 7-bit Coded Character Set (IRV and national variants) | `ecma-6-iso-646` | spec | 0 | stub | 0 | 0 |  |
-| ECMA-43 / ISO/IEC 4873 8-bit Coded Character Set Structure and Rules (3rd edition) | `ecma-43` | spec | 0 | stub | 0 | 0 |  |
-| ITU-T T.416 / ISO/IEC 8613-6 SGR 38/48 colour sub-parameters | `itu-t416-sgr-color` | spec | 0 | stub | 0 | 0 |  |
+| ECMA-43 / ISO/IEC 4873 8-bit Coded Character Set Structure and Rules (3rd edition) | `ecma-43` | spec | 0 | stub | 0 | 4 |  |
+| ITU-T T.416 / ISO/IEC 8613-6 SGR 38/48 colour sub-parameters | `itu-t416-sgr-color` | spec | 0 | stub | 0 | 6 |  |
 | DEC STD 070 Video Systems Reference Manual | `dec-std-070` | spec | 1 | stub | 0 | 0 | DEC's architecture for its video terminals and the source of conformance levels; cited for level metadata, never an includes target. |
 | DEC STD 138 Registry of Control Functions for Character-Imaging Devices | `dec-std-138` | spec | 1 | stub | 0 | 0 | Provenance stub: no public copy; cited by DEC STD 070. |
 | DEC STD 169 DEC Standard Coded Graphic Character Sets | `dec-std-169` | spec | 1 | stub | 0 | 0 | Provenance stub: no public copy; cited by DEC STD 070. |
 | DEC VT05 Alphanumeric Display Terminal | `dec-vt05` | hardware | 1 | stub | 0 | 0 |  |
-| DEC VT52 DECscope | `dec-vt52` | hardware | 1 | stub | 0 | 0 | The VT52 escape set, also reachable as the VT52 mode of later DEC terminals. |
-| DEC VT55 DECgraphic Scope | `dec-vt55` | hardware | 1 | stub | 0 | 0 |  |
-| DEC VT61/VT62 DECscope (block-mode VT52 derivative) | `dec-vt61` | hardware | 1 | stub | 0 | 0 |  |
-| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware | 1 | draft | [6](README.md#dec-vt100) | 10 | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
-| DEC VT102 (DEC Level 1) | `dec-vt102` | hardware | 1 | draft | [1](README.md#dec-vt102) | 10 | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
-| DEC VT125 (VT102 + first-generation ReGIS) | `dec-vt125` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT131 / VT132 (VT102 with block mode) | `dec-vt131` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT240 / VT241 (VT220 + ReGIS + sixel + Tektronix) | `dec-vt240` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT320 (DEC Level 3) | `dec-vt320` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT330 / VT340 / VT340+ (Level 3 graphics terminals) | `dec-vt330-vt340` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT382 (Kanji / Hangul / Thai Level 3 terminals) | `dec-vt382` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT420 (DEC Level 4) | `dec-vt420` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT510 (Level 4 text terminal with PC/ANSI emulations) | `dec-vt510` | hardware | 1 | stub | 0 | 10 |  |
-| DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware | 1 | stub | 0 | 10 |  |
+| DEC VT52 DECscope | `dec-vt52` | hardware | 1 | draft | [10](README.md#dec-vt52) | 10 | The VT52 escape set, also reachable as the VT52 mode of later DEC terminals. |
+| DEC VT55 DECgraphic Scope | `dec-vt55` | hardware | 1 | stub | 0 | 10 |  |
+| DEC VT61/VT62 DECscope (block-mode VT52 derivative) | `dec-vt61` | hardware | 1 | stub | 0 | 10 |  |
+| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware | 1 | draft | [51](README.md#dec-vt100) | 93 | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
+| DEC VT102 (DEC Level 1) | `dec-vt102` | hardware | 1 | draft | [11](README.md#dec-vt102) | 107 | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
+| DEC VT125 (VT102 + first-generation ReGIS) | `dec-vt125` | hardware | 1 | stub | 0 | 107 |  |
+| DEC VT131 / VT132 (VT102 with block mode) | `dec-vt131` | hardware | 1 | stub | 0 | 107 |  |
+| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware | 1 | draft | [26](README.md#dec-vt220) | 135 |  |
+| DEC VT240 / VT241 (VT220 + ReGIS + sixel + Tektronix) | `dec-vt240` | hardware | 1 | stub | 0 | 135 |  |
+| DEC VT320 (DEC Level 3) | `dec-vt320` | hardware | 1 | draft | [20](README.md#dec-vt320) | 154 |  |
+| DEC VT330 / VT340 / VT340+ (Level 3 graphics terminals) | `dec-vt330-vt340` | hardware | 1 | stub | 0 | 154 |  |
+| DEC VT382 (Kanji / Hangul / Thai Level 3 terminals) | `dec-vt382` | hardware | 1 | stub | 0 | 154 |  |
+| DEC VT420 (DEC Level 4) | `dec-vt420` | hardware | 1 | draft | [33](README.md#dec-vt420) | 190 |  |
+| DEC VT510 (Level 4 text terminal with PC/ANSI emulations) | `dec-vt510` | hardware | 1 | stub | 0 | 199 |  |
+| DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware | 1 | draft | [12](README.md#dec-vt520) | 209 |  |
 | DEC Sixel Graphics | `dec-sixel` | protocol | 2 | stub | 0 | 0 |  |
 | DEC ReGIS (Remote Graphic Instruction Set) | `dec-regis` | protocol | 2 | stub | 0 | 0 |  |
-| Sixel as implemented by modern emulators (DEC sixel plus the xterm deltas) | `sixel-modern` | protocol | 2 | stub | 0 | 0 |  |
+| Sixel as implemented by modern emulators (DEC sixel plus the xterm deltas) | `sixel-modern` | protocol | 2 | stub | 0 | 1 |  |
 | Tektronix 4010 / 4012 / 4013 storage-tube graphics terminal | `tek-4010` | hardware | 2 | stub | 0 | 0 |  |
 | Tektronix 4014 / 4015 (with Enhanced Graphics Module) | `tek-4014` | hardware | 2 | stub | 0 | 0 |  |
 | Tektronix 4105 colour raster terminal (4100-series command language) | `tek-4105` | hardware | 2 | stub | 0 | 0 |  |
 | Tektronix 4107 / 4109 (segments, views, pixel operations) | `tek-4107` | hardware | 2 | stub | 0 | 0 |  |
-| XTerm extensions (xterm-originated control functions, modes and protocols) | `xterm` | emulator | 3 | stub | 0 | 0 |  |
+| XTerm extensions (xterm-originated control functions, modes and protocols) | `xterm` | emulator | 3 | draft | [5](README.md#xterm) | 47 |  |
 | Sun SunView shelltool / cmdtool (1986) | `sunview-shelltool` | emulator | 3 | stub | 0 | 0 | Origin node for XTWINOPS 1-8, 11, 13, 14, 18 and OSC I/l/L; holds no behaviours. |
 | CDE dtterm | `dtterm` | emulator | 3 | stub | 0 | 0 | Origin node for CSI 20/21 t and OSC 0/1/2 per the ctlseqs history; holds no behaviours. |
 | IBM AIX aixterm (and the HFT console) | `aixterm` | emulator | 3 | stub | 0 | 0 | Origin node for SGR 90-97 / 100-107; holds no behaviours. |
-| rxvt (classic, 2.x) own extensions | `rxvt` | emulator | 3 | stub | 0 | 10 |  |
-| rxvt-unicode (urxvt) own extensions | `rxvt-unicode` | emulator | 3 | stub | 0 | 10 |  |
-| Eterm (Enlightenment terminal) own extensions | `eterm` | emulator | 3 | stub | 0 | 10 |  |
-| aterm (AfterStep terminal) | `aterm` | profile | 3 | stub | 0 | 10 |  |
-| mrxvt (multi-tabbed rxvt) | `mrxvt` | emulator | 3 | stub | 0 | 10 |  |
-| st (suckless simple terminal) | `st` | profile | 3 | stub | 0 | 10 |  |
+| rxvt (classic, 2.x) own extensions | `rxvt` | emulator | 3 | stub | 0 | 107 |  |
+| rxvt-unicode (urxvt) own extensions | `rxvt-unicode` | emulator | 3 | stub | 0 | 107 |  |
+| Eterm (Enlightenment terminal) own extensions | `eterm` | emulator | 3 | stub | 0 | 107 |  |
+| aterm (AfterStep terminal) | `aterm` | profile | 3 | stub | 0 | 107 |  |
+| mrxvt (multi-tabbed rxvt) | `mrxvt` | emulator | 3 | stub | 0 | 107 |  |
+| st (suckless simple terminal) | `st` | profile | 3 | stub | 0 | 97 |  |
 | PuTTY / pterm terminal emulation | `putty` | emulator | 3 | stub | 0 | 0 |  |
 | Tera Term control function set | `tera-term` | emulator | 3 | stub | 0 | 0 |  |
 | SecureCRT (VanDyke) emulations | `securecrt` | profile | 3 | stub | 0 | 0 |  |
@@ -76,16 +76,16 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | Zutty | `zutty` | emulator | 3 | stub | 0 | 0 |  |
 | Kermit 95 (ckwin) terminal emulations | `kermit-95` | emulator | 3 | stub | 0 | 0 |  |
 | HP-UX hpterm | `hpterm` | emulator | 3 | stub | 0 | 0 |  |
-| XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | `xterm-mouse` | protocol | 4 | stub | 0 | 0 |  |
-| XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) | `xterm-modified-keys` | protocol | 4 | stub | 0 | 0 |  |
-| Bracketed paste (DECSET 2004) and xterm readline paste modes | `bracketed-paste` | protocol | 4 | stub | 0 | 0 |  |
-| OSC 52 Manipulate Selection Data | `osc-52-clipboard` | protocol | 4 | stub | 0 | 0 |  |
-| XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | `xterm-color-control` | protocol | 4 | stub | 0 | 0 |  |
-| Indexed (88/256) and direct-colour SGR 38/48 | `xterm-extended-sgr-color` | protocol | 4 | stub | 0 | 0 |  |
-| XTerm alternate screen buffer (47, 1046-1049, ED 3) | `xterm-alt-screen` | protocol | 4 | stub | 0 | 0 |  |
-| XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | `xterm-title` | protocol | 4 | stub | 0 | 0 |  |
-| XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | `xterm-queries` | protocol | 4 | stub | 0 | 0 |  |
-| XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | `xterm-winops` | protocol | 4 | stub | 0 | 0 |  |
+| XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | `xterm-mouse` | protocol | 4 | draft | [4](README.md#xterm-mouse) | 4 |  |
+| XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) | `xterm-modified-keys` | protocol | 4 | draft | [2](README.md#xterm-modified-keys) | 2 |  |
+| Bracketed paste (DECSET 2004) and xterm readline paste modes | `bracketed-paste` | protocol | 4 | draft | [1](README.md#bracketed-paste) | 1 |  |
+| OSC 52 Manipulate Selection Data | `osc-52-clipboard` | protocol | 4 | draft | [1](README.md#osc-52-clipboard) | 1 |  |
+| XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | `xterm-color-control` | protocol | 4 | draft | [3](README.md#xterm-color-control) | 3 |  |
+| Indexed (88/256) and direct-colour SGR 38/48 | `xterm-extended-sgr-color` | protocol | 4 | draft | [3](README.md#xterm-extended-sgr-color) | 3 |  |
+| XTerm alternate screen buffer (47, 1046-1049, ED 3) | `xterm-alt-screen` | protocol | 4 | draft | [5](README.md#xterm-alt-screen) | 5 |  |
+| XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | `xterm-title` | protocol | 4 | draft | [4](README.md#xterm-title) | 4 |  |
+| XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | `xterm-queries` | protocol | 4 | draft | [5](README.md#xterm-queries) | 5 |  |
+| XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | `xterm-winops` | protocol | 4 | draft | [4](README.md#xterm-winops) | 4 |  |
 | aixterm 16-colour SGR (90-97 / 100-107) | `aixterm-bright-colors` | protocol | 4 | stub | 0 | 0 |  |
 | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | `kitty-keyboard-protocol` | protocol | 4 | stub | 0 | 0 |  |
 | kitty terminal graphics protocol (APC G) | `kitty-graphics-protocol` | protocol | 4 | stub | 0 | 0 |  |
@@ -127,29 +127,29 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | wcwidth specification (python-wcwidth, measured by ucs-detect) | `wcwidth-spec` | protocol | 5 | stub | 0 | 0 |  |
 | Terminal Unicode Core (DEC mode 2027 grapheme clustering) | `terminal-unicode-core` | protocol | 5 | stub | 0 | 0 |  |
 | Terminal-WG BiDi in Terminal Emulators (ECMA-48 BDSM/SCP profile) | `terminal-wg-bidi` | protocol | 5 | stub | 0 | 0 |  |
-| Linux virtual console (VT / fbcon / vgacon, TERM=linux) | `linux-console` | emulator | 6 | stub | 0 | 10 |  |
-| kmscon / libtsm (TERM=kmscon) | `kmscon` | emulator | 6 | stub | 0 | 10 |  |
-| FreeBSD vt(4) console with teken (TERM=xterm) | `freebsd-teken` | emulator | 6 | stub | 0 | 10 |  |
+| Linux virtual console (VT / fbcon / vgacon, TERM=linux) | `linux-console` | emulator | 6 | stub | 0 | 97 |  |
+| kmscon / libtsm (TERM=kmscon) | `kmscon` | emulator | 6 | stub | 0 | 135 |  |
+| FreeBSD vt(4) console with teken (TERM=xterm) | `freebsd-teken` | emulator | 6 | stub | 0 | 83 |  |
 | FreeBSD syscons cons25 emulation | `freebsd-cons25` | emulator | 6 | stub | 0 | 0 |  |
-| NetBSD/OpenBSD wscons wsemul\_vt100 | `bsd-wscons-vt100` | emulator | 6 | stub | 0 | 10 |  |
+| NetBSD/OpenBSD wscons wsemul\_vt100 | `bsd-wscons-vt100` | emulator | 6 | stub | 0 | 125 |  |
 | Sun workstation console (TERM=sun) | `sun-console` | emulator | 6 | stub | 0 | 0 |  |
 | illumos/Solaris x86 tem (TERM=sun-color) | `illumos-tem` | emulator | 6 | stub | 0 | 0 |  |
 | GNU Hurd console server (TERM=hurd) | `gnu-hurd-console` | emulator | 6 | stub | 0 | 0 |  |
-| AT386 console (SVR4/UnixWare display(7), GNU Mach kd.c) | `at386-console` | emulator | 6 | stub | 0 | 4 |  |
-| SCO OpenServer / XENIX console (SCO ANSI) | `sco-ansi-console` | emulator | 6 | stub | 0 | 4 |  |
+| AT386 console (SVR4/UnixWare display(7), GNU Mach kd.c) | `at386-console` | emulator | 6 | stub | 0 | 46 |  |
+| SCO OpenServer / XENIX console (SCO ANSI) | `sco-ansi-console` | emulator | 6 | stub | 0 | 46 |  |
 | QNX console (QNX ANSI, qansi) | `qnx-console` | emulator | 6 | stub | 0 | 0 |  |
-| Windows Console Host (conhost/OpenConsole) VT processing | `windows-conhost-vt` | emulator | 6 | stub | 0 | 10 |  |
+| Windows Console Host (conhost/OpenConsole) VT processing | `windows-conhost-vt` | emulator | 6 | stub | 0 | 209 |  |
 | Windows Pseudoconsole (ConPTY) host-terminal protocol | `windows-conpty` | protocol | 6 | stub | 0 | 0 |  |
 | MS-DOS / PC-DOS ANSI.SYS console driver | `ansi-sys` | emulator | 6 | stub | 0 | 0 |  |
 | ANSI-BBS dialect (BANSI, CTerm/SyncTERM, ANSI music, DoorWay) | `ansi-bbs` | emulator | 6 | stub | 0 | 0 |  |
 | ANSI art rendering (CP437, iCE colours, SAUCE, 80-column immediate wrap) | `ansi-art` | protocol | 6 | stub | 0 | 0 |  |
 | AVATAR / AVT/0+ BBS terminal protocol (FSC-0025, FSC-0037) | `avatar` | protocol | 6 | stub | 0 | 0 |  |
 | RIPscrip 1.54 BBS vector graphics | `ripscrip` | protocol | 6 | stub | 0 | 0 |  |
-| GNU screen virtual terminal (TERM=screen) | `gnu-screen` | emulator | 7 | stub | 0 | 10 |  |
+| GNU screen virtual terminal (TERM=screen) | `gnu-screen` | emulator | 7 | stub | 0 | 83 |  |
 | tmux virtual terminal and outer-terminal feature model | `tmux` | emulator | 7 | stub | 0 | 0 |  |
-| dvtm virtual terminal | `dvtm` | profile | 7 | stub | 0 | 10 |  |
+| dvtm virtual terminal | `dvtm` | profile | 7 | stub | 0 | 97 |  |
 | mosh terminal emulator subset | `mosh` | profile | 7 | stub | 0 | 0 |  |
-| Emacs term.el / ansi-term (TERM=eterm-color) | `emacs-term` | emulator | 7 | stub | 0 | 10 |  |
+| Emacs term.el / ansi-term (TERM=eterm-color) | `emacs-term` | emulator | 7 | stub | 0 | 83 |  |
 | Zellij terminal multiplexer | `zellij` | emulator | 7 | stub | 0 | 0 |  |
 | Lear Siegler ADM-3A | `lsi-adm3a` | hardware | 8 | stub | 0 | 0 |  |
 | Lear Siegler ADM-5 | `lsi-adm5` | hardware | 8 | stub | 0 | 0 |  |
@@ -166,7 +166,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | Wyse WY-325 native (WY-60 native + colour) | `wyse-325` | hardware | 8 | stub | 0 | 0 |  |
 | Wyse WY-370 (VT320-like with colour) | `wyse-370` | hardware | 8 | stub | 0 | 0 |  |
 | Hazeltine 1500 (tilde lead-in) | `hazeltine-1500` | hardware | 8 | stub | 0 | 0 |  |
-| Heathkit H19 / Zenith Z19 (Heath mode; Z29 variant) | `heath-h19` | hardware | 8 | stub | 0 | 0 |  |
+| Heathkit H19 / Zenith Z19 (Heath mode; Z29 variant) | `heath-h19` | hardware | 8 | stub | 0 | 10 |  |
 | HP 2640-series terminal language (2640/2641/2644/2645) | `hp-264x` | hardware | 8 | stub | 0 | 0 |  |
 | HP 2392A / 2394A / 700/92 HP terminal mode | `hp-2392a` | hardware | 8 | stub | 0 | 0 |  |
 | IBM 3101 ASCII Display Terminal | `ibm-3101` | hardware | 8 | stub | 0 | 0 |  |
@@ -174,7 +174,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | Data General DASHER D100/D200/D210/D211 native mode | `dg-dasher-d200` | hardware | 8 | stub | 0 | 0 |  |
 | Data General D217/D413/D463 native and Unix modes | `dg-dasher-d4xx` | hardware | 8 | stub | 0 | 0 |  |
 | ADDS Viewpoint (A2 mode) / Viewpoint 60 | `adds-viewpoint-a2` | hardware | 8 | stub | 0 | 0 |  |
-| Ann Arbor Ambassador (early ANSI X3.64, up to 60 lines) | `annarbor-ambassador` | hardware | 8 | stub | 0 | 4 |  |
+| Ann Arbor Ambassador (early ANSI X3.64, up to 60 lines) | `annarbor-ambassador` | hardware | 8 | stub | 0 | 46 |  |
 | Beehive Super Bee / B100 / B150 | `beehive-superbee` | hardware | 8 | stub | 0 | 0 |  |
 | Datapoint 3300 / 3360 | `datapoint-3300` | hardware | 8 | stub | 0 | 0 |  |
 | Soroc IQ 120 / IQ 140 | `soroc-iq120` | hardware | 8 | stub | 0 | 0 |  |
@@ -183,7 +183,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | PCTerm scan-code keyboard personality (DEC and Wyse) | `pcterm` | spec | 8 | stub | 0 | 0 |  |
 | Commodore 64 screen editor / PETSCII control codes | `petscii-c64` | hardware | 8 | stub | 0 | 0 |  |
 | Atari 8-bit ATASCII control codes | `atascii` | hardware | 8 | stub | 0 | 0 |  |
-| Atari ST TOS console (VT52 plus colour and cursor extensions) | `atari-st-vt52` | emulator | 8 | stub | 0 | 0 |  |
+| Atari ST TOS console (VT52 plus colour and cursor extensions) | `atari-st-vt52` | emulator | 8 | stub | 0 | 10 |  |
 | CEPT T/TE 06-01 videotex (ETS 300 072, ITU-T T.101 Data Syntax II) | `videotex-cept` | spec | 8 | stub | 0 | 0 |  |
 | ITS terminal output buffer codes (%TD display codes 0200-0233) | `its-td-codes` | protocol | 9 | stub | 0 | 0 |  |
 | ITS Intelligent Terminal Protocol (034 escapes) | `its-itp` | protocol | 9 | stub | 0 | 0 |  |
@@ -197,15 +197,15 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | MIT AI Lab Knight TV (TV-11) | `its-tv` | hardware | 9 | stub | 0 | 0 |  |
 | Datamedia Elite 2500 | `dm2500` | hardware | 9 | stub | 0 | 0 |  |
 | Symbolics 3600-LOGIN remote login protocol | `symbolics-3600-login` | protocol | 9 | stub | 0 | 0 |  |
-| What Genera's remote-login server emits to an x3.64 terminal | `genera-x364-profile` | profile | 9 | stub | 0 | 2 |  |
+| What Genera's remote-login server emits to an x3.64 terminal | `genera-x364-profile` | profile | 9 | stub | 0 | 23 |  |
 | MIT CADR Supdup window (BASIC-SUPDUP flavor) | `cadr-supdup` | profile | 9 | stub | 0 | 0 |  |
 | MIT CADR TELNET window (BASIC-TELNET, Imlac simulation, SUPDUP-OUTPUT) | `cadr-telnet` | profile | 9 | stub | 0 | 0 |  |
-| Genera Terminal program simulators (VT100 subset, Ambassador, Imlac, SUPDUP) | `genera-terminal` | profile | 9 | stub | 0 | 4 |  |
+| Genera Terminal program simulators (VT100 subset, Ambassador, Imlac, SUPDUP) | `genera-terminal` | profile | 9 | stub | 0 | 61 |  |
 | Medley CHAT DMCHAT (Datamedia 2500 emulator) | `medley-chat-dm2500` | profile | 9 | stub | 0 | 0 |  |
-| Medley CHAT VTCHAT (partial VT100) | `medley-chat-vt100` | profile | 9 | stub | 0 | 10 |  |
+| Medley CHAT VTCHAT (partial VT100) | `medley-chat-vt100` | profile | 9 | stub | 0 | 83 |  |
 | Medley Lispusers TEK4010CHAT | `medley-chat-tek4010` | profile | 9 | stub | 0 | 0 |  |
-| TI Explorer VT100 emulator (Telnet-based VT100 frame) | `ti-explorer-vt100` | profile | 9 | stub | 0 | 7 |  |
-| LMI Lambda+ Unix-processor console window (H19-style escapes) | `lmi-lambda-unix-console` | profile | 9 | stub | 0 | 0 |  |
+| TI Explorer VT100 emulator (Telnet-based VT100 frame) | `ti-explorer-vt100` | profile | 9 | stub | 0 | 60 |  |
+| LMI Lambda+ Unix-processor console window (H19-style escapes) | `lmi-lambda-unix-console` | profile | 9 | stub | 0 | 10 |  |
 | Lisp Machine window (TV:SHEET) text-output semantics | `lispm-window-output-semantics` | reference | 9 | stub | 0 | 0 | Lineage and oracle notes for the SUPDUP goldens; never scored, never an origin. |
 | Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) | `dumb` | profile | 10 | stub | 0 | 0 |  |
 | Plan 9 UTF (Thompson/Pike UTF-8 as in Plan 9 libc), by era | `plan9-utf` | spec | 10 | stub | 0 | 0 |  |
@@ -221,10 +221,10 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | Research Unix V8-V10 tty\_ld stream line discipline | `research-ttyld` | spec | 10 | stub | 0 | 0 |  |
 | Research Unix V8-V10 mux host-jerq protocol | `research-mux-protocol` | protocol | 10 | stub | 0 | 0 |  |
 | Research mux default layer terminal (muxterm, the 'Unix point') | `research-muxterm` | emulator | 10 | stub | 0 | 0 |  |
-| Teletype/AT&amp;T DMD 5620 resident terminal (vitty) | `dmd-5620-native` | hardware | 10 | stub | 0 | 3 |  |
-| DMD 5620 layersys windowproc under AT&amp;T layers | `dmd-5620-layer-window` | profile | 10 | stub | 0 | 3 |  |
+| Teletype/AT&amp;T DMD 5620 resident terminal (vitty) | `dmd-5620-native` | hardware | 10 | stub | 0 | 27 |  |
+| DMD 5620 layersys windowproc under AT&amp;T layers | `dmd-5620-layer-window` | profile | 10 | stub | 0 | 27 |  |
 | AT&amp;T xt / layers protocol (regular and network xt, agent calls) | `att-xt-protocol` | protocol | 10 | stub | 0 | 0 |  |
-| AT&amp;T 630 MTG Windowproc (ANSI X3.64 subset) | `att-630-windowproc` | hardware | 10 | stub | 0 | 4 |  |
-| AT&amp;T 730/730X MTG Wproc+ (600-family compatible, 4014 emulator) | `att-730-wproc-plus` | hardware | 10 | stub | 0 | 4 |  |
+| AT&amp;T 630 MTG Windowproc (ANSI X3.64 subset) | `att-630-windowproc` | hardware | 10 | stub | 0 | 31 |  |
+| AT&amp;T 730/730X MTG Wproc+ (600-family compatible, 4014 emulator) | `att-730-wproc-plus` | hardware | 10 | stub | 0 | 31 |  |
 | Teletype 4410/5410, 4418/5418, 4424, 4425/5425 display terminals | `teletype-4400-5400-ansi` | hardware | 10 | stub | 0 | 0 |  |
 | HP 2621 (needed by the V8 in-layer hp emulator) | `hp-2621` | hardware | 10 | stub | 0 | 0 |  |

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 33
++--------------------------------------------------------------------------------+
+|Being told plainly that a capability is unknown                                 |
+|                                                                                |
+|The terminal was asked about a capability called zz, which does not exist       |
+|(sent as the hexadecimal digits 7 a 7 a).                                       |
+|                                                                                |
+|Correct answer:      ESC P 0 + r ESC \                                          |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|The 0 means "not known". A 1 there, or no answer at all, is a failure.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,32 @@
+# Asking which text styles a stretch of the screen has
+
+A program can ask the terminal which styles, such as bold or underline, are used by the text in a given rectangle of the screen. The answer lists only the styles that every character in the rectangle has in common. Test programs use it to check that text was drawn in the right style without looking at the screen.
+
+## What you should see
+
+Row 5 holds AB in bold underlined letters followed by a plain C. The terminal was asked twice which styles the characters share. For A and B together the line "Terminal answered:" must read ESC \[ 0 ; 1 ; 4 m (bold is 1, underline is 4). For A, B and C together it must read ESC \[ 0 m, because the plain C shares no style with them. Each answer sits under its "Correct answer:" line; a different reply means the terminal reports styles the letters do not share, or misses ones they do.
+
+## The original
+
+![Asking which text styles a stretch of the screen has as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-queries/queries/xtreportsgr-reports-common-attributes#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where this feature comes from, so it is the reference itself, not a stand-in; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-queries-queries-xtreportsgr-reports-common-attributes) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.card.md#xterm-queries-queries-xtreportsgr-reports-common-attributes) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-queries-queries-xtreportsgr-reports-common-attributes) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194412Z.lisp.card.md#xterm-queries-queries-xtreportsgr-reports-common-attributes) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194412Z.lisp.evidence/xterm-queries/queries/xtreportsgr-reports-common-attributes--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Pt ; Pl ; Pb ; Pr # |, Report selected graphic rendition (XTREPORTSGR)
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-queries/queries/xtreportsgr-reports-common-attributes` · status verified · origin xterm · home `xterm-queries` · sequences `XTREPORTSGR: CSI Pt;Pl;Pb;Pr# |`</sub>

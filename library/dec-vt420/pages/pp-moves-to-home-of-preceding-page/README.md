@@ -1,0 +1,34 @@
+# Turning back to the previous page of the terminal's memory
+
+A VT420 keeps several pages of text in its memory. After turning forward, a program can turn back to the previous page, finding its text as it left it, with the cursor in the top-left corner. Only terminals with page memory can do this, so it is optional.
+
+## What you should see
+
+The screen shows page 1 again: the title and the explanation written there, with the line "Back on page 1" on row 10. Page 2 was used in between and its text, "This is page 2", is not on the screen. If the terminal has no pages, both texts are mixed on one screen.
+
+## The original
+
+No exemplar has been captured yet; it will come from **xterm acting as a VT420**.
+
+*Caveat:* Stand-in: no VT420 emulator is available, so this would be xterm configured to identify as a VT420 (decTerminalID 420). xterm has a single page and answers DECRQM ?64 with permanently reset, so detection marks the behaviour not applicable and no picture is captured; a terminal with page memory is needed for one.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | DEC VT420 (DEC Level 4) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.evidence/dec-vt420/pages/pp-moves-to-home-of-preceding-page--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T195711Z.lisp.evidence/dec-vt420/pages/pp-moves-to-home-of-preceding-page--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T193328Z.lisp.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | DEC VT520 / VT525 (DEC Level 5) | ➖ not-applicable |  |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T195621Z.lisp.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | DEC VT420 (DEC Level 4) | ➖ not-applicable |  |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T205632Z.lisp.card.md#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | DEC VT520 / VT525 (DEC Level 5) | ➖ not-applicable |  |
+
+## Sources
+
+- [VT420 Programmer Reference Manual EK-VT420-RM.002](https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf), EK-VT420-RM.002, second edition, February 1992 — Chapter 6, Preceding Page (PP), p. 137, and Table 6-2, p. 141
+- [VT420 Programmer Reference Manual EK-VT420-RM.002](https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf), EK-VT420-RM.002, second edition, February 1992 — Chapter 12, DSR—Extended Cursor Position Report (DECXCPR), p. 236 to 237
+- [ECMA-48 Control Functions for Coded Character Sets](https://ecma-international.org/wp-content/uploads/ECMA-48_5th_edition_june_1991.pdf), 5th edition, June 1991 — 8.3.95 PP
+- [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, PP, p. 5-79
+- [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — PP—Preceding Page
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`dec-vt420/pages/pp-moves-to-home-of-preceding-page` · status draft · origin dec-vt420 · home `dec-vt420` · sequences `PP: CSI Pn V`, `NP: CSI Pn U`, `DECXCPR: CSI ?6 n`</sub>

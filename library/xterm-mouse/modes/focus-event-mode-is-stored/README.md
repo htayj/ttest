@@ -1,0 +1,33 @@
+# Asking to be told when the window gains or loses focus
+
+A program can ask the terminal to tell it when the user switches to or away from the terminal window. Editors use this to reload files changed elsewhere, and to stop a blinking cursor while the window is in the background. The program switches the setting on when it starts and off when it exits.
+
+## What you should see
+
+Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
+
+## The original
+
+![Asking to be told when the window gains or loses focus as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-mouse/modes/focus-event-mode-is-stored#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where focus events come from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-mouse-modes-focus-event-mode-is-stored) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.card.md#xterm-mouse-modes-focus-event-mode-is-stored) | XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-mouse-modes-focus-event-mode-is-stored) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194437Z.lisp.card.md#xterm-mouse-modes-focus-event-mode-is-stored) | XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194437Z.lisp.evidence/xterm-mouse/modes/focus-event-mode-is-stored--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 1 0 0 4, Send FocusIn/FocusOut events
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Mouse Tracking, FocusIn/FocusOut, "can be combined with any of the mouse events"
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-mouse/modes/focus-event-mode-is-stored` · status verified · origin xterm · home `xterm-mouse` · sequences `?1004: CSI ?1004 h`</sub>

@@ -1,0 +1,33 @@
+# Turning mouse reporting on and off
+
+Programs such as editors, file managers and tmux ask the terminal to report mouse clicks and movement so the mouse can be used inside them. They switch reporting on when they start and off when they exit; if the terminal does not keep track of the switch, clicks either never reach the program or keep arriving as garbage after it has gone.
+
+## What you should see
+
+Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
+
+## The original
+
+![Turning mouse reporting on and off as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where these mouse modes come from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-mouse-modes-mouse-tracking-modes-are-stored) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.card.md#xterm-mouse-modes-mouse-tracking-modes-are-stored) | XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194439Z.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-mouse-modes-mouse-tracking-modes-are-stored) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194437Z.lisp.card.md#xterm-mouse-modes-mouse-tracking-modes-are-stored) | XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194437Z.lisp.evidence/xterm-mouse/modes/mouse-tracking-modes-are-stored--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 1 0 0 0, Send Mouse X &amp; Y on button press and release; Ps = 1 0 0 2, Use Cell Motion Mouse Tracking; Ps = 1 0 0 3, Use All Motion Mouse Tracking
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Mouse Tracking
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status verified · origin xterm · home `xterm-mouse` · sequences `?1000: CSI ?1000 h`, `?1002: CSI ?1002 h`, `?1003: CSI ?1003 h`</sub>

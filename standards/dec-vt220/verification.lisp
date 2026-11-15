@@ -1,0 +1,363 @@
+(verification :behaviour dec-vt220/edit/ich-leaves-cursor-in-place
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.11 ICH explicitly leaves the cursor at the first inserted blank; STD 070 p. 5-142 Note 3 agrees. ECMA-48 8.3.64 instead specifies line home, so this concrete DEC rule remains at Level 2.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/13state_edit.test, ICH" :agrees t :notes "ICH leaves the active position unchanged."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/edit/ich-zero-parameter-inserts-one
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM 4.11 ICH explicitly equates parameters 0 and 1; STD 070 p. 5-142 agrees. ECMA-48 8.3.64 only supplies the omitted default.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :unobservable :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :verified-provisional
+  :notes "Added the inherited ICH content assumption. The grid-only route avoids the independently reproduced xterm checksum/shift discrepancy.")
+
+(verification :behaviour dec-vt220/erase/decsed-skips-protected-cells
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.12 DECSED and 4.9.2 DECSCA define inclusive ranges 0/1/2 and preserve protected text; STD 070 p. 5-162 and VT510 DECSED agree.")
+  :cross-suite ((:suite :esctest2 :where "tests/decsed.py test_DECSED_0_Protection, test_DECSED_1_Protection, test_DECSED_2_Protection" :agrees t :notes "Protected characters survive selective screen erase.")
+                (:suite :vttest :where "vt220.c tst_DECSCA_selective" :agrees t :notes "The protected-area display leaves protected text visible.")
+                (:suite :libvterm :where "t/65screen_protect.test, Selective erase" :agrees t :notes "The protected middle character remains."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/erase/decsel-skips-protected-cells
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.12 DECSEL and 4.9.2 DECSCA define inclusive line ranges 0/1/2; STD 070 p. 5-159 and VT510 DECSEL agree.")
+  :cross-suite ((:suite :esctest2 :where "tests/decsel.py test_DECSEL_0_Protection, test_DECSEL_1_Protection, test_DECSEL_2_Protection" :agrees t :notes "Only unprotected positions in the selected line range are erased.")
+                (:suite :vttest :where "vt220.c tst_DECSCA_selective" :agrees t :notes "Selective line erase preserves protected text.")
+                (:suite :libvterm :where "t/13state_edit.test, SEL" :agrees t :notes "Selective erasing is bounded to the active line."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/erase/ed-and-el-ignore-protection
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.9.2 limits DECSCA protection to DECSEL/DECSED. STD 070 ED p. 5-156 and EL p. 5-154 clear every position in range without a protection test; VT510 DECSCA agrees.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "vt220.c tst_DECSCA_edit_line" :agrees t :notes "Ordinary ED/EL remove protected text.")
+                (:suite :libvterm :where "t/65screen_protect.test, Non-selective erase" :agrees t :notes "Ordinary erase removes the protected character too."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/erase/decsc-saves-protection-state
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.7 DECSC explicitly saves selective-erase state; Table 4-10 and STD 070 p. 5-187 corroborate the saved attribute and DECRC restoration.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/erase/selective-erase-leaves-cursor-in-place
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.12 explicitly says erasing does not change cursor position. STD 070 DECSEL/DECSED describe changes to display positions, not the active position.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/13state_edit.test, SEL and SED" :agrees t :notes "All three parameter values preserve the cursor."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/erase/ech-leaves-cursor-in-place
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.12 ECH and STD 070 p. 5-152 explicitly preserve the active position. ECMA-48 8.3.38 describes the erased positions but does not supply this explicit DEC cursor rule.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/13state_edit.test, ECH" :agrees t :notes "Default and explicit counts preserve the cursor."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/erase/ech-zero-parameter-erases-one
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM 4.12 ECH explicitly equates 0 and 1; STD 070 p. 5-152 and VT510 ECH Parameters agree. ECMA-48 8.3.38 supplies only the omitted default.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :verified-provisional
+  :notes "Added the inherited ECH content assumption; did not make the independent cursor-side rule depend on a grid route.")
+
+(verification :behaviour dec-vt220/level/decscl-performs-soft-reset
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM 4.5 explicitly says DECSCL performs a soft reset; STD 070 DECSCL Note 3 p. 22 agrees. VT510 DECSCL says hard reset. The tested origin and margin defaults are common to both readings.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Put the origin manual first and made its location precise. The test does not establish whether the screen clears; later-manual reset wording remains a documented difference.")
+
+(verification :behaviour dec-vt220/level/decscl-ignores-unsupported-level
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "STD 070 DECSCL Note 4 p. 22 explicitly ignores unsupported levels; its algorithm returns before resetting for an unknown first parameter. VT220 RM 4.3 supplies levels 61 and 62, not the unsupported-parameter rule; ctlseqs only lists implemented levels.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Corrected origin to dec-std-070, the earliest cited source explicitly specifying this rule. Home and Level 2 remain dec-vt220 under the newest-function rule. Kept the working-DECSCL assumption.")
+
+(verification :behaviour dec-vt220/level/decstr-ignored-at-level-one
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.18.1 explicitly ignores DECSTR in VT100 and VT52 modes; STD 070 DECSTR Note b p. 32 agrees. VT220 RM 4.3 supplies DECSCL 61.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :fail :tier 1))
+  :status :draft
+  :notes "Both xterm stand-ins execute DECSTR at Level 1 and fail. Ghostty is unobservable because its required reset assumptions fail. No passing reference was invented.")
+
+(verification :behaviour dec-vt220/level/c1-csi-byte-starts-control-sequence
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM Table 4-2 lists CSI byte 9/11; 4.3 says the eighth bit is significant in VT200 mode; 4.5 explicitly accepts either C1 form in either VT200 mode.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :fail :tier 1))
+  :status :verified-provisional
+  :notes "The official UTF-8 reference run fails; v4-reference explicitly launches xterm with utf8:0 and passes at max-level 2. This is the declared 8-bit axis, not evidence that an isolated 0x9B is valid UTF-8. The raw-byte registry naming limitation remains open.")
+
+(verification :behaviour dec-vt220/modes/dectcem-is-a-mode
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM 4.6.7, STD 070 p. 5-21 and VT510 DECTCEM agree on set=visible/reset=invisible. DECRQM is a later observer, not a VT220 requirement.")
+  :cross-suite ((:suite :esctest2 :where "tests/decrqm.py test_DECRQM_DEC_DECTCEM" :agrees t :notes "The mode round-trip is checked at Level 3.")
+                (:suite :vttest :where "vt220.c tst_DECTCEM" :agrees t :notes "The visual cursor toggle agrees; this is not a pixel assertion in ttest.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Corrected the human instructions: no report on a genuine VT220 is not a hiding failure. Promotion concerns the recorded mode state only; physical cursor rendering remains outside the scored check.")
+
+(verification :behaviour dec-vt220/modes/decnrcm-is-a-mode
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM 4.6.19 and VT510 DECNRCM specify national/multinational selection. STD 070 p. 5-126 Note 3 permits ignoring the sequence for North American and Dutch dialects, so the unconditional report round-trip is insufficient for those configurations.")
+  :cross-suite ((:suite :esctest2 :where "tests/decrqm.py test_DECRQM_DEC_DECNRCM" :agrees :resolved :notes "The suite checks a modifiable mode at Level 3. STD 070 permits ignoring the sequence for North American/Dutch dialects; retain draft until the harness selects a suitable dialect and observes glyphs.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :draft
+  :notes "Added the keyboard-dialect exception and removed the claim that an unavailable report proves failure. The demo draws no alphabet sample. An uncapped stand-in pass alone does not resolve this precondition.")
+
+(verification :behaviour dec-vt220/reports/da2-reply-shape
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.17.1.2 gives CSI > 1 ; Pv ; Po c. STD 070 DA2 p. 24 permits a variable number of option parameters after model and revision; VT510 DA2 and ctlseqs supply model-specific examples.")
+  :cross-suite ((:suite :esctest2 :where "tests/da2.py test_DA2_NoParameter and test_DA2_0" :agrees :resolved :notes "The suite requires exactly three parameters and model/version-specific values. STD 070 explicitly permits variable additional option parameters, so this inherited rule checks only its generic shape.")
+                (:suite :vttest :where "reports.c tst_DA_2" :agrees :resolved :notes "The suite parses three numbers. The generic architecture permits variable option counts, while the VT220 concrete example has three. Model-specific values are not this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/reports/dsr-printer-status-answered
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.17.2 DSR Printer Port gives 10/11/13; VT510 DSR Printer Port additionally gives 18/19 for two-session configurations. ctlseqs omits 13 although the reference actually returns it.")
+  :cross-suite ((:suite :esctest2 :where "tests/decdsr.py test_DECDSR_DSRPrinterPort" :agrees t :notes "The same five reply values are accepted.")
+                (:suite :vttest :where "vt220.c show_PrinterStatus" :agrees t :notes "The same printer statuses are decoded.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :unsupported :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/reports/dsr-udk-status-answered
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM 4.17.2 DSR User Defined Keys and VT510 DSR-UDK specify exactly 20/21; ctlseqs agrees.")
+  :cross-suite ((:suite :esctest2 :where "tests/decdsr.py test_DECDSR_DSRUDKLocked" :agrees t :notes "Exactly the unlocked/locked replies are accepted.")
+                (:suite :vttest :where "vt220.c show_UDK_Status" :agrees :resolved :notes "The suite also decodes 23 as unsupported; the cited DEC manuals specify only 20 and 21, so 23 is not accepted as a conforming reply.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :unsupported :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/reports/dsr-keyboard-language-answered
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM 4.17.2 DSR Keyboard Language documents 1..15 and explicitly says the VT220 never returns 0. VT510 DSR Keyboard Table 5-14 adds languages and status/type fields; ctlseqs describes trailing fields.")
+  :cross-suite ((:suite :esctest2 :where "tests/decdsr.py test_DECDSR_DSRKeyboard" :agrees :resolved :notes "The suite validates model-dependent lengths and legal values; this rule only checks the shared reply structure. Removed the demo claim that every numeric language code is valid.")
+                (:suite :vttest :where "vt220.c show_KeyboardStatus" :agrees t :notes "The shared prefix and language field agree; later-model fields are decoded separately.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :unsupported :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Corrected the VT220 zero-code qualification and limited the stated test coverage to reply shape. Reworded the demo without changing its matcher.")
+
+(verification :behaviour dec-vt220/reset/decstr-keeps-cursor-position
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM Table 4-10 assigns home only to saved cursor state for later DECRC, not the active cursor. STD 070 DECSTR Note c p. 32 explicitly preserves Active Position; VT510 Table 5-9 corroborates the save-buffer distinction.")
+  :cross-suite ((:suite :esctest2 :where "tests/decstr.py test_DECSTR_CursorStaysPut" :agrees t :notes "The active cursor stays at its original position.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Put the origin source first and added a working-DECSTR assumption: a backend ignoring DECSTR no longer earns a vacuous pass. Baseline ghostty passed; after the guard it is unobservable, while xterm still passes.")
+
+(verification :behaviour dec-vt220/reset/decstr-resets-origin-mode-and-margins
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM Table 4-10 resets origin to absolute and top/bottom margins to 1/24; STD 070 uses the page length and VT510 Table 5-9 agrees.")
+  :cross-suite ((:suite :esctest2 :where "tests/decstr.py test_DECSTR_DECOM and test_DECSTR_STBM" :agrees t :notes "Origin mode is absolute and the scrolling band is reset.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
+
+(verification :behaviour dec-vt220/reset/decstr-turns-autowrap-off
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM Table 4-10 says auto wrap Off with the stored NVR value ignored; VT510 Table 5-9 agrees. STD 070 adds an NVM qualification, recorded in the behaviour notes.")
+  :cross-suite ((:suite :esctest2 :where "tests/decstr.py test_DECSTR_DECAWM" :agrees :resolved :notes "The suite asserts xterm-compatible wrapping-on and explicitly marks an intentional deviation from the specification. Retain the VT220 manual rule; the failing stand-ins do not justify promotion.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :fail :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :fail :tier 1))
+  :status :draft
+  :notes "No passing reference. The screenshot shows ABCD at the edge and E on the next line, exactly the documented failure picture.")
+
+(verification :behaviour dec-vt220/reset/decstr-resets-insert-mode
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM Table 4-10, STD 070 DECSTR and VT510 Table 5-9 reset IRM to Replace.")
+  :cross-suite ((:suite :esctest2 :where "tests/decstr.py test_DECSTR_IRM" :agrees t :notes "Typing after reset replaces rather than inserts.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :draft
+  :notes "Added the inherited IRM content assumption. xterm-420 checksum passes, but the planned xterm-220 is unobservable and ghostty fails, so the present promotion rule supplies no eligible pass/agreement.")
+
+(verification :behaviour dec-vt220/reset/decstr-resets-character-attributes
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :confirmed
+                 :notes "VT220 RM Table 4-10 resets rendition to Normal and selective-erase attributes to erasable; STD 070 and VT510 Table 5-9 corroborate both state groups.")
+  :cross-suite ((:suite :esctest2 :where "tests/decstr.py test_DECSTR_DECSCA" :agrees t :notes "New characters after reset are selectively erasable.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/30state_pen.test, DECSTR resets pen attributes" :agrees t :notes "Bold and underline return to normal."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 2)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :draft
+  :notes "xterm-420 checksum passes; xterm-220 cannot observe this and ghostty protection fails. Keep draft rather than treating a different unplanned xterm personality as the Level 2 reference.")
+
+(verification :behaviour dec-vt220/reset/decstr-resets-saved-cursor
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM Table 4-10 resets the saved cursor to home, explicitly for later DECRC. STD 070 DECSC p. 5-187 Note 4 and VT510 Table 5-9 agree.")
+  :cross-suite ((:suite :esctest2 :where "tests/decstr.py test_DECSTR_DECSC" :agrees t :notes "Restoring after reset goes home.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :pass :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Added the inherited saved-position assumption so failure to save cannot count as correct reset of a save buffer.")
+
+(verification :behaviour dec-vt220/reset/decstr-resets-character-sets
+  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
+                 :notes "VT220 RM Table 4-10 resets character-set designations and invocation to VT200 defaults. STD 070 DECSTR and VT510 Table 5-9 agree. The tests observe ASCII in GL after G0 graphics or a G1 locking shift, not every G2/G3/GR default.")
+  :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
+                (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
+  :reference ((:subject :xterm-220 :run "run-2026-11-15T195214Z" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T195250Z" :outcome :fail :tier 2)
+              (:subject :xterm-220 :run "v4-reference" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-420 :run "v4-vt220-checksum" :outcome :unobservable :tier 1)
+              (:subject :xterm-220 :run "v4-mode-observer" :outcome :unobservable :tier 1))
+  :status :draft
+  :notes "Narrowed the title to the tested GL subset and added ECMA-35 designation/shift assumptions. xterm screenshots visibly pass, but no glyph-readback route can score them; ghostty glyph readback fails. Do not import an unobservable capture as a passing exemplar.")

@@ -1,0 +1,33 @@
+# Remembering the cursor position with the screen-switching codes
+
+Some terminal descriptions save and restore the cursor with the same family of codes that switch screens, but without switching. The terminal remembers where the cursor was and puts it back when told, so a program can draw elsewhere and return.
+
+## What you should see
+
+The cursor was put between the brackets on row 8 and its position remembered; it was then moved elsewhere and told to return. The cursor must be resting between the brackets. A cursor somewhere else means the position was not remembered or not restored.
+
+## The original
+
+![Remembering the cursor position with the screen-switching codes as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where mode 1048 comes from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.card.md#xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor) | XTerm alternate screen buffer (47, 1046-1049, ED 3) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.evidence/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.evidence/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.card.md#xterm-alt-screen-alt-screen-1048-saves-and-restores-cursor) | XTerm alternate screen buffer (47, 1046-1049, ED 3) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.evidence/xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 1 0 4 8, Save cursor as in DECSC
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm l, DECRST, Ps = 1 0 4 8, Restore cursor as in DECRC
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor` · status verified · origin xterm · home `xterm-alt-screen` · sequences `?1048: CSI ?1048 h`, `?1048: CSI ?1048 l`</sub>

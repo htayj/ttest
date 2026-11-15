@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Asking for a checksum of part of the screen                                     |
+|                                                                                |
+|The terminal was asked for a checksum of row 8, columns 1 to 12, with the       |
+|request tagged 11. The answer must carry the same tag.                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Hello, world                                                                    |
+|                                                                                |
+|                                                                                |
+|Correct answer:      checksum of 8;1;8;12 pid 11 value (any)                    |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

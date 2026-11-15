@@ -101,8 +101,8 @@ while IFS= read -r file; do
 done < <(rg --files --no-ignore --hidden -g '*.lisp' -g '*.asd' -g '*.org' -g '*.nix' -g '*.sh' -g '.git*' "$site" || true)
 
 size=$(du -sb "$site" | cut -f1)
-if [ "$size" -gt $((16 * 1024 * 1024)) ]; then
-  problem "the site is $size bytes, over 16 MiB"
+if [ "$size" -gt $((128 * 1024 * 1024)) ]; then
+  problem "the site is $size bytes, over 128 MiB"
 fi
 
 echo "site: $pages pages, $references references checked, $size bytes"

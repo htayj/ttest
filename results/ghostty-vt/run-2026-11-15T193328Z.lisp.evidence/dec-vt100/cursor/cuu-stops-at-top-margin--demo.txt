@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor up stops at the region's top                       B          |
+|B belongs on the dot at the end of the top row:                                 |
+|it was moved up 20 rows from row 5, above the scrolling region.                 |
+|                                                                                |
+|Rows 8 to 14, between the bars, are the scrolling region.                       |
+|                                                                                |
+|==================== scrolling region: rows 8 to 14 ====================        |
+|         A   <- A belongs here: it was moved up 20 rows from row 12             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|==================== end of the scrolling region =======================        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,32 @@
+# A full-screen program starts on an empty second screen
+
+When a full-screen program switches to the second screen, that screen is wiped first. The program starts from a blank page instead of seeing leftovers from the last program that used the second screen, and the shell's text stays safe on the first screen.
+
+## What you should see
+
+The picture shows the second screen. Only the title and the explanation are on it; rows 6 and 8 are empty. Text there was written earlier on the second screen (row 6) and on the first screen (row 8) and says what went wrong if it is visible: row 6 means the second screen was not wiped, row 8 means the terminal did not switch screens at all.
+
+## The original
+
+![A full-screen program starts on an empty second screen as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where mode 1049 comes from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry) | XTerm alternate screen buffer (47, 1046-1049, ED 3) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194433Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry) | XTerm alternate screen buffer (47, 1046-1049, ED 3) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 1 0 4 9, ... switch to the Alternate Screen Buffer, clearing it first
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry` · status verified · origin xterm · home `xterm-alt-screen` · sequences `?1049: CSI ?1049 h`</sub>

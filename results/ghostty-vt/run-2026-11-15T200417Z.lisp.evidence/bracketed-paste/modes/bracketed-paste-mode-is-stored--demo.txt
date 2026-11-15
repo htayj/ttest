@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 50
++--------------------------------------------------------------------------------+
+|Asking to have pasted text marked as pasted                                     |
+|                                                                                |
+|Marking of pasted text (setting 2004) was switched on, then the terminal        |
+|was asked whether it is on.                                                     |
+|                                                                                |
+|Correct answer:      DECRQM says ?2004 is set (1)                               |
+|Terminal answered:   DECRQM says ?2004 is set (1)                               |
+|                                                                                |
+|"reset (2)" means the switch was ignored; "not recognised (0)" means the        |
+|terminal has no such setting.                                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

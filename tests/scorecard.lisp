@@ -3,7 +3,7 @@
 (define-test scorecard)
 
 (defun scorecard-run (&rest fake-initargs)
-  (let ((catalog (t::load-catalog)))
+  (let ((catalog (fixture-catalog)))
     (values (apply #'runner-run catalog fake-initargs) catalog)))
 
 (defun scorecard-row (score set label)
@@ -111,7 +111,7 @@
     catalog))
 
 (defun scorecard-fixture-score (&rest fake-initargs)
-  (let ((catalog (scorecard-fixture-text (t::load-catalog))))
+  (let ((catalog (scorecard-fixture-text (fixture-catalog))))
     (values (t::score-run (apply #'runner-run catalog fake-initargs) catalog) catalog)))
 
 (defun scorecard-result (score test-id)
@@ -178,7 +178,7 @@
   :parent scorecard
   (let* ((score (scorecard-fixture-score))
          (markdown (scorecard-markdown-of score))
-         (catalog (t::load-catalog))
+         (catalog (fixture-catalog))
          (cpr (t::find-behaviour catalog "ecma-48/reports/cpr-reply")))
     (true (search (format nil "## ✅ ~A~%~%~A" (t::markdown-text (t::behaviour-title cpr))
                           (t::markdown-text (t::behaviour-description cpr)))
@@ -281,7 +281,8 @@
   (is string= "ESC \\[ 6 n &lt;b&gt; a\\_b \\*x\\* &amp;" (t::markdown-text "ESC [ 6 n <b> a_b *x* &")))
 
 (defun scorecard-main (&rest argv)
-  (let ((code nil)
+  (let ((t::*catalog-root* (fixture-root))
+        (code nil)
         (error-text nil))
     (let ((output (with-output-to-string (*standard-output*)
                     (setf error-text (with-output-to-string (*error-output*)
@@ -384,7 +385,7 @@
                (true (search "100% (10/10)" output))
                (true (search "ecma-48/cursor/cup#positions expected fail, got pass" output))
                (let ((run (t::read-run out))
-                     (catalog (t::load-catalog)))
+                     (catalog (fixture-catalog)))
                  (is = (loop for entry in (t::effective-behaviours catalog "dec-vt102")
                              sum (length (t::resolved-tests entry)))
                      (length (t::run-results run)))

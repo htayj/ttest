@@ -1,0 +1,32 @@
+# Being told plainly that a capability is unknown
+
+When a program asks the terminal about a capability it does not know, the terminal should say so with a short "invalid" reply rather than stay silent. A program that gets no reply has to wait for a timeout before it can go on, so a clear refusal keeps start-up fast.
+
+## What you should see
+
+The terminal was asked about a capability called zz, which no terminal has (sent as the hexadecimal digits 7 a 7 a). The line "Terminal answered:" must read ESC P 0 + r ESC \\, like the line "Correct answer:" above it; the 0 after ESC P means "not known". A reply with 1 instead of 0 claims a capability that does not exist, and "(no answer)" means the terminal left the question unanswered.
+
+## The original
+
+![Being told plainly that a capability is unknown as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-queries/queries/xtgettcap-rejects-unknown-capability#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where this feature comes from, so it is the reference itself, not a stand-in; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-queries-queries-xtgettcap-rejects-unknown-capability) | XTerm extensions (xterm-originated control functions, modes and protocols) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.card.md#xterm-queries-queries-xtgettcap-rejects-unknown-capability) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | 🚫 unsupported | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194414Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-queries-queries-xtgettcap-rejects-unknown-capability) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194412Z.lisp.card.md#xterm-queries-queries-xtgettcap-rejects-unknown-capability) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194412Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS + q Pt ST, Request Termcap/Terminfo String (XTGETTCAP), "DCS 0 + r ST for invalid requests"
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-queries/queries/xtgettcap-rejects-unknown-capability` · status verified · origin xterm · home `xterm-queries` · sequences `DCS +qPt ST`</sub>

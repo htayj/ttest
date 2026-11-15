@@ -601,9 +601,10 @@
             (let ((expected (behaviour-function-level catalog behaviour))
                   (level (behaviour-level behaviour)))
               (cond ((and level expected (/= level expected)
+                          (not (behaviour-level-justified behaviour))
                           (not (later-parameter-home-p catalog behaviour
                                                        (known-entries-named catalog names))))
-                     (report :warning id ":level ~D differs from ~D, the registry level of its newest named function; justify it in :notes"
+                     (report :warning id ":level ~D differs from ~D, the registry level of its newest named function; justify it with :level-justified"
                              level expected))
                     ((and *registry-strict* (null level) expected (spine-home-p catalog behaviour))
                      (error-at id "a spine behaviour needs :level (the registry says ~D)" expected)))))))

@@ -1,0 +1,33 @@
+# Changing a colour of the terminal's palette
+
+A program can redefine a colour of the terminal's palette, for example so that "red" becomes a softer shade that suits its theme. Everything shown in that colour changes at once, including text already on the screen. Colour-scheme tools and some editors do this, and put the palette back when they finish.
+
+## What you should see
+
+The sentence on row 6 was written in palette colour 1, normally red, and colour 1 was then changed to a medium blue. The sentence must now be blue, not red. Below, the terminal was asked for colour 1; the line "Terminal answered:" must read ESC \] 4 ; 1 ; r g b : 0 0 0 0 / 8 0 8 0 / f f f f ESC \\, like the line "Correct answer:" above it. Red text, or an answer with other digits, means the colour was not changed.
+
+## The original
+
+![Changing a colour of the terminal's palette as the original showed it](exemplar.png)
+
+Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T200405Z-a330`, 2026-11-15T20:04:05Z, test `xterm-color-control/colour/osc-four-sets-palette-colour#demo`</sub>
+
+*Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the palette controls come from, so it is the reference itself; the picture is xterm's own window.
+
+## How scored terminals did
+
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.card.md#xterm-color-control-colour-osc-four-sets-palette-colour) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T200417Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T194501Z.lisp.card.md#xterm-color-control-colour-osc-four-sets-palette-colour) | XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T194501Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T194501Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.card.md#xterm-color-control-colour-osc-four-sets-palette-colour) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T200405Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194500Z.lisp.card.md#xterm-color-control-colour-osc-four-sets-palette-colour) | XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T194500Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.png) |
+
+## Sources
+
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 4 ; c ; spec, Change Color Number c to the color specified by spec
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 1 0 4 ; c, Reset Color Number c
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`xterm-color-control/colour/osc-four-sets-palette-colour` · status verified · origin xterm · home `xterm-color-control` · sequences `OSC 4;Pc;spec ST`</sub>

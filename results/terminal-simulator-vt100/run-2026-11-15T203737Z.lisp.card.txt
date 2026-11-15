@@ -1,0 +1,21 @@
+ttest scorecard: terminal-simulator-vt100 0-unstable-2024-03-03 against ecma-35
+run 2026-11-15T203742Z-e05c  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?1;0c  DA2 none  XTVERSION none  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?1;0c (DEC Level 1)
+routes: decrqm :unanswered  decrqss :unanswered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-35                      —                  —                    0     0     0     0     0     0     0     0
+  ecma-35 (own)                —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-35                      —                  0% (0/4)             4     0     0     0     0     4     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+
+behaviours
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once verified-provisional
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out verified-provisional
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 verified-provisional
+  unobservable     ecma-35/designation/designation-survives-locking-shifts verified-provisional
