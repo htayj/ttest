@@ -434,12 +434,10 @@
              (let* ((catalog (load-catalog root))
                     (rows (verification-rows catalog))
                     (standard (getf options :standard)))
-               (print-verification-rows
-                (if standard
-                    (remove (catalog-id standard) rows
-                            :key (lambda (row) (getf row :standard)) :test #'string/=)
-                    rows)
-                *standard-output*)
+               (when standard
+                 (setf rows (remove (catalog-id standard) rows
+                                    :key (lambda (row) (getf row :standard)) :test #'string/=)))
+               (print-verification-rows rows *standard-output*)
                (if (some (lambda (row) (> (status-rank (getf row :status))
                                           (status-rank (getf row :supported))))
                          rows)

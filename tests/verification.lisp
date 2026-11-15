@@ -471,3 +471,23 @@
       (false (has-warning-p catalog ":level 2 differs")))
     (dolist (invalid '(t "" "   " 2))
       (fail (parse (append form (list :level-justified invalid))) 't::data-error))))
+
+(define-test (verification cli-standard-filter-exit-status)
+  (let* ((catalog (catalog-of '(standard :id :a) '(standard :id :b)
+                               '(behaviour :id "a/g/unchecked" :origin :a :status :draft)
+                               '(behaviour :id "b/g/overclaimed" :origin :b :status :verified)))
+         (original (symbol-function 't::load-catalog)))
+    (unwind-protect
+         (progn
+           (setf (symbol-function 't::load-catalog) (lambda (&rest arguments)
+                                                    (declare (ignore arguments)) catalog))
+           (let ((output (make-string-output-stream)))
+             (let ((*standard-output* output))
+               (is = 0 (t::command-verify '("--standard" "a"))))
+             (let ((text (get-output-stream-string output)))
+               (true (search "a/g/unchecked" text))
+               (false (search "b/g/overclaimed" text))))
+           (let ((*standard-output* (make-broadcast-stream)))
+             (is = 1 (t::command-verify '("--standard" "b")))
+             (is = 1 (t::command-verify '()))))
+      (setf (symbol-function 't::load-catalog) original))))

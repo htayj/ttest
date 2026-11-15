@@ -68,7 +68,7 @@
 (defun unmet-assumptions (catalog behaviour outcomes overridden)
   (loop for assumed in (and behaviour (behaviour-assumes behaviour))
         for scored = (assoc assumed outcomes :test #'string=)
-        unless (eq (cdr scored) :pass)
+        when (and scored (not (eq (cdr scored) :pass)))
           collect (list :id assumed
                         :plain-title (or (assumed-plain-title catalog assumed overridden) assumed)
                         :outcome (cdr scored)
@@ -330,10 +330,14 @@
 
 (defun pattern-payload-text (payload)
   (cond ((stringp payload) payload)
+        ((and (consp payload) (eq (first payload) :hex))
+         (format nil "~D hexadecimal digits" (second payload)))
         ((and (consp payload) (eq (first payload) :prefix)) (format nil "~A…" (second payload)))
         (t "…")))
 
 (defun pattern-text (pattern)
+  (when (eq (first pattern) :or)
+    (return-from pattern-text (format nil "~{~A~^ or ~}" (mapcar #'pattern-text (rest pattern)))))
   (handler-case
       (destructuring-bind (kind &key (private "") (params nil params-p) (intermediate "") final
                                   payload &allow-other-keys)
@@ -419,11 +423,13 @@
 
 (defun human-pattern-payload (payload)
   (cond ((stringp payload) (spaced-characters payload))
+        ((and (consp payload) (eq (first payload) :hex))
+         (format nil "~D hexadecimal digits" (second payload)))
         ((and (consp payload) (eq (first payload) :prefix))
          (format nil "~A …" (spaced-characters (second payload))))
         (t "…")))
 
-(defun human-pattern (pattern)
+(defun human-control-pattern (pattern)
   (handler-case
       (destructuring-bind (kind &key (private "") (params nil params-p) (intermediate "") final
                                   payload &allow-other-keys)
@@ -445,6 +451,18 @@
                            (if final (spaced-characters (string final)) "")))
             (t (pattern-text pattern)))))
     (error () (pattern-text pattern))))
+
+(defun human-pattern (pattern)
+  (if (eq (first pattern) :or)
+      (format nil "~{~A~^ or ~}" (mapcar #'human-pattern (rest pattern)))
+      (let* ((options (rest pattern))
+             (introducer (getf options :introducer))
+             (terminator (getf options :terminator))
+             (qualifiers (append (and introducer
+                                      (list (format nil "~(~A~) introducer" introducer)))
+                                 (and terminator
+                                      (list (format nil "~A terminator" (symbol-name terminator)))))))
+        (format nil "~A~@[ (~{~A~^; ~})~]" (human-control-pattern pattern) qualifiers))))
 
 (defun expectation-inlines (expected)
   (case (first expected)

@@ -546,3 +546,39 @@
       (is string= "" output)
       (true (search "--max-level needs a DEC level from 1 to 5" error-text))))
   (is eql 3 (t::parse-max-level "3")))
+
+(define-test disputed-cards-are-unscored
+  :parent scorecard
+  (multiple-value-bind (run catalog) (scorecard-run)
+    (let* ((id (t::result-behaviour-id (first (t::run-results run))))
+           (behaviour (gethash id (t::catalog-behaviours catalog))))
+      (setf (t::behaviour-status behaviour) :disputed)
+      (let* ((score (t::score-run run catalog))
+             (markdown (scorecard-markdown-of score)))
+        (is = 10 (length (getf score :behaviours)))
+        (is = 9 (getf (scorecard-row score :provisional "dec-vt102") :n))
+        (true (search "status disputed" markdown))))))
+
+(define-test unchecked-scorecard-assumptions
+  :parent scorecard
+  (let* ((catalog (fixture-catalog))
+         (behaviour (runner-behaviour "s/g/x" :assumes '("outside/g/missing"))))
+    (is equal nil (t::unmet-assumptions catalog behaviour nil nil))
+    (is equal nil (t::unmet-assumptions catalog behaviour '(("outside/g/missing" . :pass)) nil))
+    (let ((unmet (t::unmet-assumptions catalog behaviour '(("outside/g/missing" . :fail)) nil)))
+      (is = 1 (length unmet))
+      (is eq :fail (getf (first unmet) :outcome)))))
+
+(define-test new-reply-pattern-words
+  :parent scorecard
+  (true (search "8 hexadecimal digits"
+                (t::human-pattern '(:dcs :intermediate "!" :final #\|
+                                    :payload (:hex 8) :introducer :8-bit :terminator :st))))
+  (true (search "8-bit introducer"
+                (t::human-pattern '(:csi :final #\R :introducer :8-bit))))
+  (true (search "BEL terminator"
+                (t::human-pattern '(:osc :payload "answer" :terminator :bel))))
+  (is equal "CSI ?1c or CSI ?2c"
+      (t::pattern-text '(:or (:csi :private "?" :params (1) :final #\c)
+                             (:csi :private "?" :params (2) :final #\c))))
+  (true (search " or " (t::human-pattern '(:or (:osc :payload "one") (:osc :payload "two"))))))

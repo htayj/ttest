@@ -186,7 +186,7 @@
       (let ((result (first-result (runner-behaviour "s/g/u" :assumes '("s/g/ok" "s/g/bad")))))
         (is eq :unobservable (t::result-outcome result))
         (is equal "assumes s/g/bad, which came out fail" (t::result-note result)))
-      (is equal "assumes s/g/missing, which was not run"
+      (is equal "assumption not checked in this run"
           (t::result-note (first-result (runner-behaviour "s/g/u" :assumes '("s/g/missing")))))
       (is eq :pass (t::result-outcome
                     (first-result (runner-behaviour "s/g/u" :assumes '("s/g/ok")))))
@@ -648,15 +648,17 @@
                                              (:expect-cursor 9 9)
                                              (:snapshot))))
            (plain (runner-case "s/g/u#plain" '((:send (:text "never")) (:expect-cursor 1 1))))
-           (results (t::run-behaviour session
+           (results (progn
+                      (setf (gethash "s/g/bad" outcomes) :fail)
+                      (t::run-behaviour session
                                       (runner-resolved (runner-behaviour "s/g/u" :assumes '("s/g/bad"))
                                                        demo plain)
-                                      *runner-probe* outcomes nil)))
+                                      *runner-probe* outcomes nil))))
       (destructuring-bind (demo-result plain-result) results
         (is eq :unobservable (t::result-outcome demo-result))
         (is eq nil (t::result-observed demo-result))
         (is eq nil (t::result-expected demo-result))
-        (is string= "assumes s/g/bad, which was not run; the demo ran only to capture the screen"
+        (is string= "assumes s/g/bad, which came out fail; the demo ran only to capture the screen"
             (t::result-note demo-result))
         (true (t::assumption-note-p (t::result-note demo-result)))
         (false (t::assumption-note-p "the demo ran only to capture the screen"))
@@ -823,7 +825,7 @@
       (is eq :fail (outcome '(:expect-status "m" :params (:sgr-set 1 7))))
       (is eq :pass (outcome '(:expect-status " q" :params (2))))
       (is eq :fail (outcome '(:expect-status " q" :params (2) :intermediate "")))
-      (is eq :fail (outcome '(:expect-status "z")))
+      (is eq :unsupported (outcome '(:expect-status "z")))
       (is eq :pass (outcome '(:expect-invalid-status "z")))
       (is eq :fail (outcome '(:expect-invalid-status "r")))
       (is eq :error (outcome '(:expect-status "")))
@@ -868,7 +870,7 @@
       (is eq :error (outcome '(:expect-cursor-report :colour 1)))
       (is eq :error (outcome '(:expect-tab-stops 9)))))
   (is equal '(9 17 25) (t::resolve-tab-stops '(:every 8) '(24 30)))
-  (is equal '(:row 1 :col 2 :page 1 :origin nil :pending-wrap t :attrs (:underline) :gl 1 :gr 3
+  (is equal '(:row 1 :col 2 :page 1 :protected nil :ss2 nil :ss3 nil :origin nil :pending-wrap t :attrs (:underline) :gl 1 :gr 3
               :g0 "B" :g1 "B" :g2 nil :g3 nil :charset-sizes (96 94 94 94))
       (t::decode-cursor-report '(:row 1 :col 2 :page 1 :rendition 2 :attributes 0 :flags 8
                                  :gl 1 :gr 3 :sizes 1 :designators "BB")))
@@ -946,9 +948,9 @@
                        probe)
         (is eq :fail (t::result-outcome result))
         (true (search "reprobed after DECSCL" (t::result-note result)))
-        (true (search (t::encode-form '(:csi "61;1\"" #\p))
-                      (subseq (t::result-transcript result)
-                              (1+ (search (t::encode-form '(:csi "61;1\"" #\p)) (t::result-transcript result))))))
+        (false (search (t::encode-form '(:csi "61;1\"" #\p))
+                       (subseq (t::result-transcript result)
+                               (1+ (search (t::encode-form '(:csi "61;1\"" #\p)) (t::result-transcript result))))))
         (is = 1 (getf probe-after :max-level))
         (is = 1 (getf probe-after :level))
         (is eq probe-after (t::session-probe-result session)))
@@ -1142,11 +1144,21 @@
   :parent runner
   (multiple-value-bind (session fake) (xterm-420-session :policy *xterm-policy*)
     (declare (ignore fake))
-    (let ((probe (t::session-probe session)))
-      (fail (t::run-case session (runner-case "s/g/s#case" '((:send (:csi "61;1\"" #\p)) (:expect-cursor 1 1))
-                                              :restore '((:send (:csi "1;1" #\H))))
-                         probe)
-          't::run-aborted)
+    (let ((probe (t::session-probe session))
+          (original (symbol-function 't::session-reprobe)))
+      (unwind-protect
+           (progn
+             (setf (symbol-function 't::session-reprobe)
+                   (lambda (session probe)
+                     (declare (ignore session))
+                     (append (list :error "synthetic calibration failure") probe)))
+             (fail (t::run-case session
+                                (runner-case "s/g/s#case"
+                                             '((:send (:csi "61;1\"" #\p)) (:expect-cursor 1 1))
+                                             :restore '((:send (:csi "1;1" #\H))))
+                                probe)
+                   't::run-aborted))
+        (setf (symbol-function 't::session-reprobe) original))
       (let ((result (t::run-case session (runner-case "s/g/s#case" '((:send (:csi "61;1\"" #\p)) (:expect-cursor 1 1))
                                                       :restore '((:send (:decscl :probed))))
                                  probe)))
@@ -1173,3 +1185,116 @@
         (is = 0 (count-occurrences (session-ascii "+q") (apply #'concatenate '(vector (unsigned-byte 8))
                                                                  (t::scripted-transport-written
                                                                   (t::session-transport vt100)))))))))
+
+(define-test disputed-is-opt-in
+  :parent runner
+  (let ((behaviour (runner-behaviour "s/g/dispute" :status :disputed)))
+    (false (t::runnable-p behaviour nil))
+    (true (t::runnable-p behaviour t))))
+
+(define-test unchecked-assumption-does-not-blank
+  :parent runner
+  (let* ((session (make-fake-session))
+         (behaviour (runner-behaviour "s/g/dependant" :assumes '("outside/g/absent")))
+         (entry (runner-resolved behaviour (runner-case "s/g/dependant#one" '((:expect-cursor 1 1)))))
+         (outcomes (make-hash-table :test 'equal)))
+    (let ((result (first (t::run-behaviour session entry *runner-probe* outcomes nil))))
+      (is eq :pass (t::result-outcome result))
+      (is equal "assumption not checked in this run" (t::result-note result)))
+    (dolist (outcome '(:fail :unsupported :unobservable :error :not-applicable))
+      (setf (gethash "outside/g/absent" outcomes) outcome)
+      (is eq :unobservable (t::result-outcome
+                            (first (t::run-behaviour session entry *runner-probe* outcomes nil)))))
+    (setf (gethash "outside/g/absent" outcomes) :pass)
+    (is eq :pass (t::result-outcome
+                  (first (t::run-behaviour session entry *runner-probe* outcomes nil))))))
+
+(define-test sgr-colour-spellings
+  :parent runner
+  (dolist (payload '("38;5;012m" "038:05:12m" "0;38:5:12m"))
+    (true (t::status-matches-p (t::payload-control payload) "m" '(:params (:sgr-set (38 5 12)))))
+    (false (t::status-matches-p (t::payload-control payload) "m" '(:params (:sgr-set (38 5 13))))))
+  (dolist (payload '("38;2;01;02;03m" "038:02::1:2:3m" "0;38:2:0:1:2:3m"))
+    (true (t::status-matches-p (t::payload-control payload) "m" '(:params (:sgr-set (38 2 1 2 3)))))
+    (true (t::status-matches-p (t::payload-control payload) "m" '(:params (:sgr-set 38 2 1 2 3))))
+    (false (t::status-matches-p (t::payload-control payload) "m" '(:params (:sgr-set (38 2 1 2 4))))))
+  (false (t::status-matches-p (t::payload-control "38:2:1:1:2:3m") "m"
+                             '(:params (:sgr-set (38 2 1 2 3)))))
+  (let ((result (run-steps (make-reporting-session :status '(("m" 0 "")))
+                           '((:expect-status "m" :params (:sgr-set 1))))))
+    (is eq :unsupported (t::result-outcome result))))
+
+(define-test cursor-report-extra-flags
+  :parent runner
+  (let ((session (make-reporting-session :presentation '((1 . "1;1;1;@;A;F;0;2;@;BBBB")))))
+    (is eq :pass (t::result-outcome
+                  (run-steps session '((:expect-cursor-report :protected t :ss2 t :ss3 t)))))
+    (is eq :fail (t::result-outcome
+                  (run-steps session '((:expect-cursor-report :protected nil)))))
+    (is eq :fail (t::result-outcome
+                  (run-steps session '((:expect-cursor-report :ss2 nil :ss3 nil)))))))
+
+(define-test alternative-reply-sentinel
+  :parent runner
+  (let ((session (make-fake-session)))
+    (is eq :pass (t::result-outcome
+                  (run-steps session '((:send (:csi "" #\c))
+                                       (:expect-reply (:or (:csi :private "?" :params (99) :final #\c)
+                                                           (:csi :private "?" :params (:*) :final #\c))))))))
+  (fail (t::reply-sentinel '(:or (:csi :private "?" :final #\c) (:csi :final #\R)))
+        't::protocol-error))
+
+(defun resetting-session (dropped)
+  (let* ((fake (make-fake-terminal))
+         (respond (fake-responder fake))
+         (parser (t::make-reply-parser))
+         (remaining 0)
+         (attempts 0)
+         (transport (make-instance 't::scripted-transport
+                      :responder (lambda (octets)
+                                   (let ((controls (t::feed-parser parser octets)))
+                                     (when (some (lambda (control)
+                                                   (or (eq (t::control-kind control) :esc)
+                                                       (eql (t::control-final control) #\p))) controls)
+                                       (setf remaining dropped))
+                                     (if (and (plusp remaining)
+                                              (some #'t::da1-answerable-request-p controls))
+                                         (progn (incf attempts) (decf remaining) (t::empty-octets))
+                                         (funcall respond octets)))))))
+    (t::transport-open transport)
+    (values (make-instance 't::session :transport transport :timeout 0.01)
+            (lambda () attempts))))
+
+(define-test reset-resynchronization
+  :parent runner
+  (dolist (form '((:esc "c") (:csi "!" #\p) (:csi "61;1\"" #\p)
+                   (:bytes 27 99) (:repeat 2 (:esc "c"))))
+    (multiple-value-bind (session attempts) (resetting-session 2)
+      (let ((result (run-steps session (list (list :send form) '(:expect-cursor 1 1)))))
+        (is eq :pass (t::result-outcome result))
+        (true (>= (funcall attempts) 2)))))
+  (let* ((t::*reset-resync-timeout* 0.02)
+         (t::*reset-resync-interval* 0.005)
+         (result (run-steps (resetting-session 100000) '((:send (:esc "c"))))))
+    (is eq :error (t::result-outcome result))
+    (true (search "did not resynchronize" (t::result-note result)))))
+
+(define-test filtered-assumptions-and-disputes
+  :parent runner
+  (let* ((catalog (runner-catalog))
+         (id "dec-vt100/cursor/cup-zero-parameter-means-one")
+         (behaviour (gethash id (t::catalog-behaviours catalog))))
+    (setf (t::behaviour-status behaviour) :disputed)
+    (let ((run (runner-run catalog)))
+      (true (find id (t::run-results run) :key #'t::result-behaviour-id :test #'string=)))
+    (let ((run (t::run-standard catalog "xterm-102" "dec-vt102" (make-fake-session)
+                               :run-id "filtered" :nixpkgs nil :catalog-rev "test")))
+      (false (find id (t::run-results run) :key #'t::result-behaviour-id :test #'string=)))
+    (let* ((dependant-id "ecma-48/cursor/cup")
+           (dependant (gethash dependant-id (t::catalog-behaviours catalog))))
+      (setf (t::behaviour-assumes dependant) (list id))
+      (let* ((run (t::run-standard catalog "xterm-102" "dec-vt102" (make-fake-session)
+                                  :run-id "filtered" :nixpkgs nil :catalog-rev "test"))
+             (result (find dependant-id (t::run-results run) :key #'t::result-behaviour-id :test #'string=)))
+        (is eq :pass (t::result-outcome result))
+        (true (search "assumption not checked in this run" (t::result-note result)))))))

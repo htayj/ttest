@@ -6,13 +6,17 @@
 (defparameter *cpr-reply-pattern* '(:csi :final #\R))
 
 (defparameter *reset-forms*
-  '((:csi "?6" #\l)
+  '((:esc #\<)
+    (:esc "(B")
+    (:esc ")B")
+    (:c0 :si)
+    (:csi "4" #\l)
+    (:csi "?6" #\l)
     (:csi "" #\r)
     (:csi "0" #\m)
     (:csi "?7" #\h)
     (:csi "1;1" #\H)
-    (:csi "2" #\J)
-    (:esc #\<)))
+    (:csi "2" #\J)))
 
 (defun make-transcript ()
   (make-array 0 :adjustable t :fill-pointer 0))
@@ -49,7 +53,9 @@
   (let ((level (getf (session-probe-result session) :level)))
     (unless level
       (protocol-fail "(:decscl :probed) needs the probe's conformance level, and the terminal claimed none"))
-    (list :csi (format nil "~D;1\"" (+ 60 level)) #\p)))
+    (if (= level 1)
+        '(:bytes)
+        (list :csi (format nil "~D;1\"" (+ 60 level)) #\p))))
 
 (defun resolve-session-form (session form)
   (cond ((decscl-form-p form)
@@ -279,6 +285,7 @@
                       :geometry-source (cond (window-size :18t) (cpr-size :cpr))
                       :da1-pp (getf identity :da1-pp)
                       :level (getf identity :level))))
+    (setf (session-probe-result session) probe)
     (setf (session-probe-result session)
           (append probe (probe-routes session probe) (list :max-level max-level)))))
 
@@ -291,6 +298,7 @@
                      unless (member key *reprobed-keys*)
                        append (list key value)))
          (base (append identity kept)))
+    (setf (session-probe-result session) base)
     (setf (session-probe-result session)
           (append base (probe-routes session base)))))
 
@@ -317,7 +325,7 @@
   (let ((pp (getf probe :da1-pp))
         (geometry (getf probe :geometry)))
     (when (and pp (>= pp 62))
-      (session-send session '(:csi "!" #\p)))
+      (session-send session '(:csi "!" #\p) '(:csi "0\"" #\q)))
     (apply #'session-send session *reset-forms*)
     (if (null geometry)
         (values t "reset not verified: the probe found no geometry")

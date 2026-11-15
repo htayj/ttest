@@ -163,3 +163,23 @@
   (is equal '(nil ()) (match-result '(:csi :private :any :final #\c)
                                     (parsed-reply +test-esc+ "[1R")))
   (fail (t::match-reply '(:csi :private :some) (parsed-reply +test-esc+ "[1c")) 't::protocol-error))
+
+(define-test match-framing-and-alternatives
+  :parent match
+  (dolist (kind '(:7-bit :8-bit))
+    (let ((reply (if (eq kind :7-bit) (parsed-reply 27 "[1;2R") (parsed-reply #x9b "1;2R"))))
+      (true (t::match-reply (list :csi :introducer kind :final #\R) reply))
+      (false (t::match-reply (list :csi :introducer (if (eq kind :7-bit) :8-bit :7-bit)) reply))))
+  (dolist (ending (list (list :st 27 "\\") (list :st #x9c) (list :bel 7)))
+    (let ((reply (apply #'parsed-reply 27 "]title" (rest ending))))
+      (true (t::match-reply (list :osc :terminator (first ending) :payload "title") reply))
+      (false (t::match-reply (list :osc :terminator (if (eq (first ending) :st) :bel :st)) reply))))
+  (true (t::match-reply '(:dcs :final #\r :terminator :st) (parsed-reply 27 "Prhello" 27 "\\")))
+  (let ((pattern '(:or (:dcs :final #\r :payload "wrong")
+                       (:dcs :final #\r :payload (:hex 8)))))
+    (is equal '(t ("01aB9efF")) (match-result pattern (parsed-reply 27 "Pr01aB9efF" 27 "\\")))
+    (dolist (payload '("01aB9ef" "01aB9efF0" "01aB9egF" "01aB9e F"))
+      (false (t::match-reply pattern (parsed-reply 27 "Pr" payload 27 "\\")))))
+  (dolist (pattern '((:or) (:or (:bogus)) (:dcs :payload (:hex 0))
+                     (:csi :terminator :st) (:csi :introducer :bad)))
+    (fail (t::check-pattern pattern) 't::protocol-error)))

@@ -484,11 +484,12 @@
     (is equal '(24 80) (getf probe :geometry))
     (is eq probe (t::session-probe-result session))))
 
-(define-test probe-flags-an-xterm-with-another-recipe
+(define-test probe-selects-the-xterm-byte-recipe
   :parent session
   (let ((probe (t::session-probe (make-xterm-420-session :recipe 1))))
     (is eq :calibrated (t::decrqcra-state probe))
-    (true (search "not xterm's documented default" (getf probe :error))))
+    (false (getf probe :error))
+    (true (getf (t::decrqcra-calibration probe) :negated)))
   (let ((probe (t::session-probe (make-xterm-420-session
                                   :policy '(:allowed ("allowTitleOps")
                                             :disallowed-window-ops ("GetChecksum"))))))
@@ -549,3 +550,41 @@
                                                                   :decrqcra t :policy policy))
                              :decrqcra))
     (is eq :refused (getf (t::session-probe (make-xterm-420-session :policy policy)) :decrqcra))))
+
+(define-test level-one-restore-sends-no-decscl
+  :parent session
+  (let ((session (make-fake-session)))
+    (t::session-probe session)
+    (t::session-clear-transcript session)
+    (t::session-send session '(:decscl :probed) '(:repeat 2 (:decscl :probed)))
+    (is = 0 (length (sent-octets session)))
+    (t::session-send session '(:esc #\<) '(:decscl :probed))
+    (is equalp (t::encode-form '(:esc #\<)) (sent-octets session))))
+
+(define-test reset-does-not-depend-on-decstr
+  :parent session
+  (dolist (pp '(6 62 64))
+    (multiple-value-bind (session fake) (make-fake-session :ignore-decstr t)
+      (t::session-send session '(:esc "(0") '(:esc ")0") '(:c0 :so)
+                       '(:csi "4" #\h) '(:csi "1;7" #\m) '(:csi "1\"" #\q))
+      (t::session-clear-transcript session)
+      (true (t::session-reset session (list :da1-pp pp :geometry '(24 80))))
+      (is eql #\B (fake-g0 fake))
+      (is eql #\B (fake-g1 fake))
+      (is = 0 (fake-gl fake))
+      (false (gethash 4 (fake-ansi-modes fake)))
+      (false (fake-attributes fake))
+      (if (>= pp 62)
+          (false (fake-protected fake))
+          (false (search (t::encode-form '(:csi "0\"" #\q)) (sent-octets session)))))))
+
+(define-test reset-bytes-stay-out-of-results
+  :parent session
+  (let* ((session (make-fake-session :ignore-decstr t))
+         (result (t::reset-then-run-case
+                  session (runner-case "s/g/b#reset" '((:send (:text "ok")) (:expect-cursor 1 3)))
+                  '(:geometry (24 80) :da1-pp 64) t nil)))
+    (is eq :pass (t::result-outcome result))
+    (dolist (form '((:esc "(B") (:esc ")B") (:c0 :si) (:csi "4" #\l)
+                    (:csi "0" #\m) (:csi "0\"" #\q)))
+      (false (search (t::encode-form form) (t::result-transcript result))))))

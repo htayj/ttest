@@ -46,6 +46,7 @@ run_in_terminal_simulator() {
 run_in_xterm() {
   local work=$1 out="$1/xterm-102.lisp"
   xterm -xrm '*decTerminalID: 102' \
+        -xrm '*c132: true' \
         -xrm '*allowWindowOps: true' \
         -xrm '*allowSendEvents: false' \
         -geometry 80x24 \

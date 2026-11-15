@@ -649,6 +649,8 @@ The ratchet compares this run with the recorded known gaps; a mismatch means a t
 
 | test | expected | got |
 |---|---|---|
+| `dec-vt52/reports/esc-z-identifies-as-vt52#answered` | unsupported | fail |
+| `dec-vt52/reports/esc-z-identifies-as-vt52#demo` | unsupported | fail |
 | `dec-vt102/edit/dch-il-dl-zero-means-one#dch` | fail | missing |
 | `dec-vt102/edit/dch-il-dl-zero-means-one#il` | fail | missing |
 | `dec-vt102/edit/dch-il-dl-zero-means-one#dl` | fail | missing |

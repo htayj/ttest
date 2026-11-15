@@ -100,15 +100,26 @@
     (protocol-fail "TEXT form needs one string: ~S" form))
   (append-octets (utf8-octets (second form)) buffer))
 
+(defun variadic-form-arguments (form)
+  (let* ((arguments (rest form))
+         (position (position :name arguments))
+         (options (and position (nthcdr position arguments))))
+    (when position
+      (unless (and (= (length options) 2)
+                   (name-designator-p (second options))
+                   (if (eq (first form) :c0) (= position 1) (plusp position)))
+        (protocol-fail "Malformed ~S form ~S" (first form) form)))
+    (values (if position (subseq arguments 0 position) arguments) (second options))))
+
 (defun write-c0-form (form buffer)
-  (dolist (name (rest form))
+  (dolist (name (variadic-form-arguments form))
     (let ((code (and (keywordp name) (c0-code name))))
       (unless code
         (protocol-fail "Unknown C0 name ~S in ~S" name form))
       (vector-push-extend code buffer))))
 
 (defun write-bytes-form (form buffer)
-  (dolist (octet (rest form))
+  (dolist (octet (variadic-form-arguments form))
     (unless (typep octet 'octet)
       (protocol-fail "BYTES form needs octets 0..255: ~S" form))
     (vector-push-extend octet buffer)))
@@ -170,7 +181,10 @@
        (and name (list (string-upcase (string name))))))
     (:repeat
      (mapcan #'form-names (nth-value 1 (repeat-form-parts form))))
-    ((:text :c0 :bytes) '())
+    ((:c0 :bytes)
+     (let ((name (nth-value 1 (variadic-form-arguments form))))
+       (and name (list (string-upcase (string name))))))
+    (:text '())
     (:decscl (if (decscl-form-p form)
                  '()
                  (write-decscl-form form)))

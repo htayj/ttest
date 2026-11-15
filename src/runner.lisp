@@ -153,13 +153,25 @@
                   (t
                    (values :fail (list :cursor actual-row actual-col) expected))))))))
 
+(defun reply-pattern-overlaps-p (pattern sentinel)
+  (if (eq (first pattern) :or)
+      (some (lambda (choice) (reply-pattern-overlaps-p choice sentinel)) (rest pattern))
+      (pattern-overlaps-p pattern sentinel)))
+
+(defun reply-sentinel (pattern)
+  (let ((da1 (reply-pattern-overlaps-p pattern *da1-reply-pattern*))
+        (cpr (reply-pattern-overlaps-p pattern *cpr-reply-pattern*)))
+    (when (and da1 cpr)
+      (pattern-fail pattern "alternatives overlap both sentinels"))
+    (if da1 :cpr :da1)))
+
 (defun expect-reply (session arguments required)
   (unless (= 1 (length arguments))
     (step-fail ":expect-reply takes one pattern, not ~S" arguments))
   (let ((pattern (first arguments)))
     (check-pattern pattern)
     (multiple-value-bind (replies sentinel-seen)
-        (session-query session '() :sentinel (sentinel-avoiding pattern))
+        (session-query session '() :sentinel (reply-sentinel pattern))
       (let ((expected (list :reply pattern))
             (matching (match-any pattern replies)))
         (cond (matching
@@ -431,9 +443,27 @@
 (defun sgr-set-params-p (params)
   (and (consp params) (eq (first params) :sgr-set)))
 
+(defun sgr-colour-group (group)
+  (if (and (member (first group) '(38 48 58))
+           (eql (second group) 2) (= (length group) 6)
+           (member (third group) '(nil 0)))
+      (append (subseq group 0 2) (cdddr group))
+      group))
+
 (defun sgr-set (params)
-  (let ((present (if (member (first params) '(0 nil)) (rest params) params)))
-    (sort (mapcar #'prin1-to-string (remove nil present)) #'string<)))
+  (let ((present (if (member (first params) '(0 nil)) (rest params) params))
+        (groups '()))
+    (loop while present
+          for item = (pop present)
+          do (cond ((consp item) (push (sgr-colour-group item) groups))
+                   ((and (member item '(38 48 58))
+                         (member (first present) '(2 5))
+                         (>= (length present) (if (= (first present) 2) 4 2)))
+                    (let ((count (if (= (first present) 2) 4 2)))
+                      (push (cons item (subseq present 0 count)) groups)
+                      (setf present (nthcdr count present))))
+                   (item (push item groups))))
+    (sort (mapcar #'prin1-to-string groups) #'string<)))
 
 (defun status-pattern (selector options)
   (multiple-value-bind (private intermediate final) (selector-parts selector)
@@ -449,7 +479,7 @@
          (match-reply (status-pattern selector options) control)
          (or (not (sgr-set-params-p params))
              (equal (sgr-set (control-params control))
-                    (sort (mapcar #'prin1-to-string (rest params)) #'string<))))))
+                    (sgr-set (rest params)))))))
 
 (defun status-arguments-p (arguments)
   (and arguments
@@ -483,6 +513,9 @@
             (let ((observed (query-status-observation session selector)))
               (cond ((null observed)
                      (values :unobservable nil expected "DECRQSS not answered"))
+                    ((and (string= "" (third observed))
+                          (eql 0 (second (fourth observed))))
+                     (values :unsupported observed expected "DECRQSS cannot report this setting"))
                     ((status-matches-p (payload-control (third observed)) selector options)
                      (values :pass observed expected))
                     (t (values :fail observed expected)))))))))
@@ -503,7 +536,7 @@
                   (t (values :fail observed expected))))))))
 
 (defparameter *cursor-report-keys*
-  '(:row :col :page :origin :pending-wrap :attrs :gl :gr :g0 :g1 :g2 :g3 :charset-sizes))
+  '(:row :col :page :origin :pending-wrap :attrs :gl :gr :g0 :g1 :g2 :g3 :charset-sizes :protected :ss2 :ss3))
 
 (defparameter *rendition-bits* '(:bold :underline :blink :reverse))
 
@@ -520,10 +553,13 @@
   (and (integerp value) (logbitp bit value)))
 
 (defun decode-cursor-report (fields)
-  (destructuring-bind (&key row col page rendition flags gl gr sizes designators &allow-other-keys)
+  (destructuring-bind (&key row col page rendition attributes flags gl gr sizes designators &allow-other-keys)
       fields
     (let ((designations (split-designators (or designators ""))))
       (list :row row :col col :page page
+            :protected (bit-flag attributes 0)
+            :ss2 (bit-flag flags 1)
+            :ss3 (bit-flag flags 2)
             :origin (bit-flag flags 0)
             :pending-wrap (bit-flag flags 3)
             :attrs (loop for attribute in *rendition-bits*
@@ -541,7 +577,7 @@
         append (list key (case key
                            ((:row :col) (resolve-position value geometry))
                            (:attrs (attribute-set value))
-                           (:origin (and value t))
+                           ((:origin :protected :ss2 :ss3) (and value t))
                            (:pending-wrap (and value t))
                            (t value)))))
 
@@ -779,13 +815,44 @@
         (values (if (eq (env-required env) t) :unsupported :not-applicable) nil nil absent)
         :pass)))
 
+(defparameter *reset-resync-timeout* 3.0)
+(defparameter *reset-resync-interval* 0.1)
+
+(defun reset-form-p (form)
+  (or (decscl-request-p form)
+      (some (lambda (control)
+              (or (match-reply '(:esc :final #\c) control)
+                  (match-reply '(:csi :intermediate "!" :final #\p) control)
+                  (match-reply '(:csi :intermediate "\"" :final #\p) control)))
+            (feed-parser (make-reply-parser) (encode-form form)))))
+
+(defun resync-after-reset (session)
+  (let ((deadline (deadline-after *reset-resync-timeout*)))
+    (loop while (plusp (seconds-until deadline))
+          do (multiple-value-bind (replies seen)
+                 (session-collect session *da1-reply-pattern* *da1-request*
+                                  :timeout (min *reset-resync-interval* (seconds-until deadline)))
+               (declare (ignore replies))
+               (when seen (return-from resync-after-reset t))))
+    (step-fail "terminal did not resynchronize after reset")))
+
+(defun send-step-forms (session forms)
+  (dolist (form forms)
+    (if (eq (first form) :repeat)
+        (multiple-value-bind (count repeated) (repeat-form-parts form)
+          (loop repeat count do (send-step-forms session repeated)))
+        (progn
+          (session-send session form)
+          (when (reset-form-p form) (resync-after-reset session)))))
+  :pass)
+
 (defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
   (destructuring-bind (kind &rest arguments) test-step
     (let ((geometry (env-geometry env)))
       (case kind
-        (:send (apply #'session-send session arguments) :pass)
+        (:send (send-step-forms session arguments))
         (:expect-cursor (expect-cursor session arguments geometry))
         (:expect-reply (expect-reply session arguments (env-required env)))
         (:expect-no-reply (expect-no-reply session arguments))
@@ -1003,7 +1070,7 @@
   (dolist (test-step (ttest-case-restore case))
     (unless (and (consp test-step) (eq (first test-step) :send) (well-formed-list-p test-step))
       (step-fail ":restore takes (:send FORM…) steps, not ~S" test-step))
-    (apply #'session-send session (rest test-step))))
+    (send-step-forms session (rest test-step))))
 
 (defun restore-case (session case probe)
   (handler-case
@@ -1089,7 +1156,7 @@
 (defun unmet-assumption (behaviour outcomes)
   (dolist (assumed (behaviour-assumes behaviour))
     (let ((outcome (gethash assumed outcomes)))
-      (unless (eq outcome :pass)
+      (when (and outcome (not (eq outcome :pass)))
         (return (values assumed outcome))))))
 
 (defun below-min-version-p (behaviour version)
@@ -1153,37 +1220,41 @@
          (tests (resolved-tests entry))
          (required (behaviour-required behaviour))
          (detection (behaviour-detection behaviour)))
-    (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
-      (cond (assumed
-             (run-unobservable-behaviour
-              session entry probe
-              (assumption-note assumed assumed-outcome)))
-            ((below-min-version-p behaviour version)
-             (values (skipped-results tests :not-applicable
-                                      (format nil "subject version ~A is below :min-version ~A"
-                                              version (behaviour-min-version behaviour)))
-                     probe))
-            ((explicit-detect-p tests)
-             (run-cases session entry probe detection))
-            (t
-             (multiple-value-bind (absent problem)
-                 (handler-case (and detection
-                                    (detection-absent session detection
-                                                      (probe-geometry-env session probe required)))
-                   (ttest-error (condition) (values nil (ttest-error-message condition))))
-               (cond (problem
-                      (values (skipped-results tests :error (format nil "detection failed: ~A" problem))
-                              probe))
-                     (absent
-                      (values (skipped-results tests (if (eq required t) :unsupported :not-applicable)
-                                               absent)
-                              probe))
-                     (t (run-cases session entry probe nil)))))))))
+    (multiple-value-bind (results probe-after)
+        (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
+          (cond (assumed
+                 (run-unobservable-behaviour session entry probe (assumption-note assumed assumed-outcome)))
+                ((below-min-version-p behaviour version)
+                 (values (skipped-results tests :not-applicable
+                                          (format nil "subject version ~A is below :min-version ~A"
+                                                  version (behaviour-min-version behaviour)))
+                         probe))
+                ((explicit-detect-p tests)
+                 (run-cases session entry probe detection))
+                (t
+                 (multiple-value-bind (absent problem)
+                     (handler-case (and detection
+                                        (detection-absent session detection
+                                                          (probe-geometry-env session probe required)))
+                       (ttest-error (condition) (values nil (ttest-error-message condition))))
+                   (cond (problem
+                          (values (skipped-results tests :error (format nil "detection failed: ~A" problem))
+                                  probe))
+                         (absent
+                          (values (skipped-results tests (if (eq required t) :unsupported :not-applicable)
+                                                   absent)
+                                  probe))
+                         (t (run-cases session entry probe nil)))))))
+      (when (some (lambda (id) (not (gethash id outcomes))) (behaviour-assumes behaviour))
+        (dolist (result results)
+          (setf (result-note result)
+                (join-notes (list (result-note result) "assumption not checked in this run")))))
+      (values results probe-after))))
 
 (defun runnable-p (behaviour include-draft)
   (let ((status (behaviour-status behaviour)))
     (or (member status *runnable-statuses*)
-        (and include-draft (eq status :draft)))))
+        (and include-draft (member status '(:draft :disputed))))))
 
 (defun start-probe (session no-probe max-level)
   (let ((probe (append (and (not no-probe) (remove-plist-key (session-probe session) :max-level))

@@ -115,3 +115,28 @@
   (is equal '() (t::sequence-names '((:csi "6" #\n) (:c0 :bel) (:bytes 1))))
   (fail (t::sequence-names '((:bogus))) t::protocol-error)
   (fail (t::sequence-names '((:csi "1" #\H :name))) t::protocol-error))
+
+(define-test named-c0-and-bytes
+  :parent sequences
+  (is equalp (seq-octets 8) (t::encode-form '(:c0 :bs :name "BS")))
+  (is equalp (seq-octets 155 54 110) (t::encode-form '(:bytes 155 54 110 :name "DSR")))
+  (is equal '("BS" "DSR")
+      (t::sequence-names '((:c0 :bs :name bs) (:repeat 2 (:bytes 155 54 110 :name "dsr")))))
+  (dolist (form '((:c0 :bs :cr :name "BS") (:c0 :name "BS") (:c0 :bs :name)
+                  (:c0 :bs :name nil) (:bytes :name "BS") (:bytes 8 :name "BS" 9)
+                  (:bytes 8 :name nil)))
+    (fail (t::encode-form form) 't::protocol-error)
+    (fail (t::sequence-names (list form)) 't::protocol-error)))
+
+(define-test named-controls-reach-the-registry
+  :parent sequences
+  (let ((catalog (registry-of (list (fn "BS" :ecma-48))
+                             (standard-form :ecma-48)
+                             '(behaviour :id "ecma-48/c0/backspace" :origin :ecma-48 :status :draft
+                               :sequences ((:c0 :bs :name "BS")))
+                             '(behaviour :id "ecma-48/c0/raw-backspace" :origin :ecma-48 :status :draft
+                               :sequences ((:bytes 8 :name "BS"))))))
+    (is = 2 (length (t::behaviours-naming catalog "BS")))
+    (let ((text (with-output-to-string (out) (t::print-function-behaviours catalog "BS" out))))
+      (true (search "ecma-48/c0/backspace" text))
+      (true (search "ecma-48/c0/raw-backspace" text)))))

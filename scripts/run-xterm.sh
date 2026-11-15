@@ -3,9 +3,10 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
 
-usage="usage: run-xterm.sh [SUBJECT [STANDARD]] [-- TTEST-RUN-ARGS...]   (under xvfb-run -a, inside nix develop)
-  SUBJECT defaults to xterm-102, STANDARD to dec-vt102; the -xrm resources come from subjects/SUBJECT.lisp.
-  Example: xvfb-run -a scripts/run-xterm.sh xterm-220 dec-vt220 -- --max-level 2"
+usage="usage: run-xterm.sh [SUBJECT [STANDARD]] [-- TTEST-RUN-ARGS...]   (inside nix develop)
+  Starts a 1280x1024 Xvfb screen when DISPLAY is unset or smaller, so 132 columns fit.
+  SUBJECT defaults to xterm-102, STANDARD to dec-vt102; resources and environment come from subjects/SUBJECT.lisp.
+  Example: scripts/run-xterm.sh xterm-220 dec-vt220 -- --max-level 2"
 
 positionals=()
 extra=()
@@ -19,6 +20,15 @@ while [ $# -gt 0 ]; do
 done
 [ ${#positionals[@]} -le 2 ] || { echo "$usage" >&2; exit 2; }
 
+display_width=0
+display_height=0
+if [ -n "${DISPLAY:-}" ]; then
+  read -r display_width display_height < <(xdotool getdisplaygeometry)
+fi
+if [ "$display_width" -lt 1280 ] || [ "$display_height" -lt 1024 ]; then
+  exec xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' "$0" "${positionals[@]}" -- "${extra[@]}"
+fi
+
 subject=${positionals[0]:-xterm-102}
 standard=${positionals[1]:-$standard}
 subject_file="$root/subjects/$subject.lisp"
@@ -31,6 +41,11 @@ while IFS= read -r resource; do
 done < <(rg -o -r '$1' ':xrm \(([^)]*)\)' "$subject_file" | rg -o -r '$1' '"([^"]*)"')
 [ ${#xrm_args[@]} -gt 0 ] || { echo "run-xterm.sh: $subject_file has no :xrm resources" >&2; exit 2; }
 
+subject_env=()
+while IFS= read -r assignment; do
+  subject_env+=("$assignment")
+done < <(rg -o -r '$1' ':env \(([^)]*)\)' "$subject_file" | rg -o -r '$1' '"([^"]*)"' || true)
+
 out=$(run_file_for "$subject")
 known=$(known_file_for "$subject")
 run_command=("$root/bin/ttest" run --standard "$standard" --subject "$subject" --include-draft
@@ -41,7 +56,7 @@ fi
 mkdir -p "$(dirname "$out")"
 use_x11_capture
 
-xterm "${xrm_args[@]}" \
+env "${subject_env[@]}" xterm "${xrm_args[@]}" \
       -geometry 80x24 \
       -e sh -c "$record_exit" "$out" "${run_command[@]}"
 

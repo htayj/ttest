@@ -155,6 +155,7 @@ log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 runs=()
 failures=0
+import_failures=0
 vt100=
 
 for standard in "${standards[@]}"; do
@@ -175,7 +176,10 @@ done
 if [ "$import" = 1 ]; then
   for entry in "${runs[@]}"; do
     IFS='|' read -r _ _ out <<<"$entry"
-    "$root/bin/ttest" library --import-exemplars "$out" || echo "note: exemplar import for $out exited $?" >&2
+    if ! "$root/bin/ttest" library --import-exemplars "$out"; then
+      echo "FAILED: exemplar import for $out" >&2
+      import_failures=$((import_failures + 1))
+    fi
   done
 fi
 
@@ -183,4 +187,5 @@ for standard in "${standards[@]}"; do
   outcome_table "$standard"
 done
 
-[ "$failures" = 0 ]
+echo "summary: ${#runs[@]} reference runs, $failures run failures, $import_failures exemplar import failures"
+[ "$failures" = 0 ] && [ "$import_failures" = 0 ]

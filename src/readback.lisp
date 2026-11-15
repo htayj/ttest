@@ -2,11 +2,6 @@
 
 (defparameter *checksum-batch-size* 64)
 
-(defparameter *xterm-default-calibration*
-  '(:negated t :erased 0 :space 32
-    :attributes (:reverse #x20 :underline #x10 :bold #x80)
-    :protected #x04 :pid-echo t))
-
 (defparameter *calibration-attributes*
   '((:reverse "7" #x20)
     (:underline "4" #x10)
@@ -135,8 +130,14 @@
         when value
           collect (list (first (control-params control)) value control)))
 
+(defun checksum-query (session forms)
+  (session-query session
+                 (if (xterm-version-p (getf (session-probe-result session) :xtversion))
+                     (cons '(:csi "16#" #\y) forms)
+                     forms)))
+
 (defun query-checksum (session rect &key (pid 1) (page 1))
-  (let* ((replies (checksum-replies (session-query session (list (decrqcra-form pid page rect)))))
+  (let* ((replies (checksum-replies (checksum-query session (list (decrqcra-form pid page rect)))))
          (reply (or (find pid replies :key #'first) (first replies))))
     (if reply
         (destructuring-bind (reply-pid value control) reply
@@ -151,7 +152,7 @@
   (let* ((forms (loop for cell in cells
                       for pid from 1
                       collect (decrqcra-form pid 1 (cell-rectangle cell))))
-         (replies (checksum-replies (session-query session forms))))
+         (replies (checksum-replies (checksum-query session forms))))
     (loop for pid from 1 to (length cells)
           collect (second (find pid replies :key #'first)))))
 
@@ -439,7 +440,7 @@
                        ((= raw (- #x10000 #x41)) t)
                        (t :neither))))
     (if (eq negated :neither)
-        (list :uncalibrated :observed raw)
+        (list :uncalibrated :observed raw :reason "the plain A checksum has an unexplained recipe")
         (progn
           (draw-calibration-cells session)
           (let ((raw-values (query-cell-checksums session (calibration-cells) pid-echo)))
@@ -448,7 +449,7 @@
                 (destructuring-bind (erased space &rest attribute-values)
                     (mapcar (lambda (value) (checksum-normalise value negated)) raw-values)
                   (if (not (member erased '(0 #x20)))
-                      (list :uncalibrated :observed erased)
+                      (list :uncalibrated :observed erased :reason "the erased cell checksum has an unexplained recipe")
                       (let ((protected (car (last attribute-values))))
                         (list :calibrated
                               :negated negated
@@ -458,12 +459,24 @@
                               :protected (and (eql protected (+ #x41 #x04)) #x04)
                               :pid-echo pid-echo))))))))))
 
+(defun calibrate-shift (session calibration)
+  (if (not (and (consp calibration) (eq :calibrated (first calibration))))
+      calibration
+      (progn
+        (session-send session '(:csi "0" #\m) '(:csi "0\"" #\q)
+                      '(:csi "2;1" #\H) '(:text "AB") '(:csi "2;1" #\H) '(:csi "1" #\@))
+        (let ((raw (query-checksum session '(2 2 2 2))))
+          (if (and raw (= #x41 (checksum-normalise raw (getf (rest calibration) :negated))))
+              calibration
+              (list :uncalibrated :observed raw
+                    :reason "the checksum did not follow A after ICH shifted AB one cell right"))))))
+
 (defun calibrate-decrqcra (session &key policy)
   (session-send session '(:csi "0" #\m) '(:csi "2" #\J) '(:csi "1;1" #\H) '(:text "A") '(:csi "1;1" #\H))
   (multiple-value-bind (raw reply-pid) (query-checksum session '(1 1 1 1) :pid 7)
     (finish-calibration
      session
-     (cond (raw (calibrate-from-first-cell session raw (eql reply-pid 7)))
+     (cond (raw (calibrate-shift session (calibrate-from-first-cell session raw (eql reply-pid 7))))
            ((policy-refuses-checksum-p policy) :refused)
            (t :unanswered)))))
 
@@ -479,25 +492,6 @@
   (and (stringp xtversion)
        (>= (length xtversion) 6)
        (string= "XTerm(" xtversion :end2 6)))
-
-(defun calibration-matches-xterm-p (calibration)
-  (and (loop for key in '(:negated :erased :space :protected :pid-echo)
-             always (eql (getf calibration key) (getf *xterm-default-calibration* key)))
-       (loop for (attribute bit) on (getf *xterm-default-calibration* :attributes) by #'cddr
-             always (eql bit (getf (getf calibration :attributes) attribute)))))
-
-(defun xterm-calibration-error (probe decrqcra)
-  (when (and (xterm-version-p (getf probe :xtversion))
-             (let ((pp (getf probe :da1-pp))) (and pp (>= pp 64)))
-             (getf probe :policy)
-             (not (policy-refuses-checksum-p (getf probe :policy)))
-             (not (and (consp decrqcra)
-                       (eq (first decrqcra) :calibrated)
-                       (calibration-matches-xterm-p (rest decrqcra)))))
-    (let ((*print-pretty* nil))
-      (format nil "DECRQCRA calibration on ~A gave ~S, not xterm's documented default ~S; ~
-                   the checksumExtension or allowWindowOps resources are not what the subject declares"
-              (getf probe :xtversion) decrqcra (cons :calibrated *xterm-default-calibration*)))))
 
 (defun control-strings-allowed-p (probe)
   (let ((level (getf probe :level)))
@@ -519,8 +513,5 @@
                        (calibrate-decrqcra session :policy (and level-four-p policy))
                        :unanswered))
          (routes (list :decrqm decrqm :decrqss decrqss :decrqpsr decrqpsr
-                       :policy policy :decrqcra decrqcra))
-         (calibration-error (xterm-calibration-error (append probe routes) decrqcra)))
-    (if calibration-error
-        (append routes (list :error calibration-error))
-        routes)))
+                       :policy policy :decrqcra decrqcra)))
+    routes))

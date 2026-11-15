@@ -150,7 +150,7 @@
       (is eq nil (getf plain :protected)))
     (is = 32 (getf (rest (calibrate :recipe 8)) :erased))
     (is eq nil (getf (rest (calibrate :pid-echo nil)) :pid-echo))
-    (is equal '(:uncalibrated :observed 1234)
+    (is equal '(:uncalibrated :observed 1234 :reason "the plain A checksum has an unexplained recipe")
         (calibrate :recipe (lambda (cells) (declare (ignore cells)) 1234)))
     (is eq :unanswered (calibrate :decrqcra nil))
     (is eq :refused (calibrate :policy '(:allowed ("allowTitleOps")
@@ -313,21 +313,6 @@
   (is equal '(:negated t) (t::decrqcra-calibration '(:decrqcra (:calibrated :negated t))))
   (false (t::decrqcra-calibration '(:decrqcra (:uncalibrated :observed 5)))))
 
-(define-test xterm-calibration-check
-  :parent readback
-  (true (t::calibration-matches-xterm-p *xterm-calibration*))
-  (false (t::calibration-matches-xterm-p (list* :negated nil (rest (rest *xterm-calibration*)))))
-  (let ((probe (list :xtversion "XTerm(412)" :da1-pp 64 :policy *xterm-policy*)))
-    (false (t::xterm-calibration-error probe (cons :calibrated *xterm-calibration*)))
-    (true (stringp (t::xterm-calibration-error probe '(:uncalibrated :observed 3))))
-    (true (stringp (t::xterm-calibration-error probe :unanswered)))
-    (false (t::xterm-calibration-error (list* :da1-pp 6 probe) :unanswered))
-    (false (t::xterm-calibration-error (list :xtversion "XTerm(412)" :da1-pp 64
-                                             :policy '(:allowed () :disallowed-window-ops ("GetChecksum")))
-                                       :refused))
-    (false (t::xterm-calibration-error (list :xtversion "libghostty" :da1-pp 64 :policy *xterm-policy*)
-                                       :unanswered))))
-
 (define-test checksum-grid-under-origin-mode
   :parent readback
   (let ((session (make-xterm-420-session)))
@@ -359,3 +344,52 @@
   (false (t::origin-relative-cell '(4 4) '(:top 5 :bottom 10 :left 1 :right 80)))
   (is equal '((1 1)) (t::addressed-cells '((1 1 "a" ())) nil))
   (false (t::addressed-cells '((1 1 "a" ())) :unknown)))
+
+(define-test calibration-rejects-stale-shifts
+  :parent readback
+  (let* ((session (make-fake-session :decrqcra t :da1 "?64c" :stale-shifts t))
+         (probe (t::session-probe session)))
+    (is eq :uncalibrated (t::decrqcra-state probe))
+    (is = #xffbe (getf (rest (getf probe :decrqcra)) :observed))
+    (true (search "ICH" (getf (rest (getf probe :decrqcra)) :reason)))
+    (false (search (t::encode-form '(:csi "16#" #\y)) (sent-octets session)))))
+
+(define-test xterm-checksum-reselects-byte-recipe
+  :parent readback
+  (multiple-value-bind (session fake) (make-xterm-420-session :stale-shifts t)
+    (let ((probe (t::session-probe session)))
+      (is eq :calibrated (t::decrqcra-state probe))
+      (is = 16 (fake-recipe fake))
+      (dolist (reset '((:csi "!" #\p) (:esc #\c)))
+        (t::session-send session reset)
+        (is = 0 (fake-recipe fake))
+        (t::session-send session '(:csi "2" #\J) '(:csi "3;1" #\H) '(:text "AB")
+                         '(:csi "3;1" #\H) '(:csi "1" #\@))
+        (is = #xffbf (t::query-checksum session '(3 2 3 2)))
+        (is = 16 (fake-recipe fake)))
+      (let ((t::*checksum-batch-size* 1))
+        (t::session-clear-transcript session)
+        (is equal '(#xffbf #xffbe) (t::query-cell-checksums session '((3 2) (3 3)) t))
+        (is = 2 (count-occurrences (t::encode-form '(:csi "16#" #\y)) (sent-octets session)))))))
+
+(define-test unexplained-calibration-does-not-abort
+  :parent readback
+  (let ((session (make-xterm-420-session :da1 "?65c" :checksum-offset 112)))
+    (let ((probe (t::session-probe session)))
+      (is eq :uncalibrated (t::decrqcra-state probe))
+      (false (getf probe :error))
+      (true (getf (rest (getf probe :decrqcra)) :reason)))))
+
+(define-test checksum-ignores-stale-legacy-glyph-codes
+  :parent readback
+  (multiple-value-bind (session fake) (make-xterm-420-session :stale-shifts t)
+    (let ((probe (t::session-probe session)))
+      (t::session-send session '(:csi "4;1" #\H) '(:text "keep"))
+      (loop for col from 1 for code in '(23 11 11 28)
+            do (setf (gethash (list 4 col) (fake-shifted-cells fake)) (cons (code-char code) 0)))
+      (t::session-send session '(:csi "0#" #\y))
+      (is = (logand #xffff (- 23))
+          (second (first (t::checksum-replies
+                          (t::session-query session (list (t::decrqcra-form 1 1 '(4 1 4 1))))))))
+      (is string= "keep"
+          (t::grid-row-text (t::checksum-grid session '((:row 4 "keep")) (t::decrqcra-calibration probe)) 4)))))
