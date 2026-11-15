@@ -40,12 +40,17 @@
         (and (zerop status) (string-trim '(#\Newline #\Space) output)))
     (error () nil)))
 
+(defparameter *catalog-revision-variable* "TTEST_CATALOG_REV")
+
 (defun catalog-revision (root)
-  (let ((changes (and root (git-output root "status" "--porcelain" "--" "standards" "subjects"))))
-    (or (and changes
-             (string= changes "")
-             (git-output root "rev-parse" "HEAD"))
-        "uncommitted")))
+  (let ((given (uiop:getenv *catalog-revision-variable*)))
+    (if (and given (plusp (length given)))
+        given
+        (let ((changes (and root (git-output root "status" "--porcelain" "--" "standards" "subjects"))))
+          (or (and changes
+                   (string= changes "")
+                   (git-output root "rev-parse" "HEAD"))
+              "uncommitted")))))
 
 (defun default-run-pathname (root subject-id run-id)
   (merge-pathnames (make-pathname :directory (list :relative "results" subject-id)

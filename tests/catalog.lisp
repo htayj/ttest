@@ -1,7 +1,7 @@
 (in-package #:ttest/tests)
 
 (defun standard-form (id &rest options)
-  `(standard :id ,id :status :draft ,@options))
+  `(standard :id ,id :kind :spec :status :draft ,@options))
 
 (defun behaviour-form (id &key (name "CUP") assumes (status :draft) sources alternative-to when
                             (tests '((test :slug :one :kind :cursor
@@ -384,7 +384,8 @@
          (ids (mapcar (lambda (entry) (t::behaviour-id (t::resolved-behaviour entry))) effective)))
     (is equal '() (mapcar #'t::problem-message problems))
     (true (t::check-catalog catalog))
-    (is equal '("dec-vt102" "dec-vt100" "ecma-48" "dec-vt52") (t::linearize catalog :dec-vt102))
+    (is equal '("dec-vt102" "dec-vt100" "ecma-48" "ecma-35" "dec-vt52")
+        (t::linearize catalog :dec-vt102))
     (is equal '("dec-vt100/cursor/cup-clamps-to-screen"
                 "dec-vt100/cursor/cup-zero-parameter-means-one"
                 "dec-vt100/cursor/cup-honours-origin-mode"

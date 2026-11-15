@@ -206,3 +206,25 @@
                     (or (scripted-transport-chunk-size transport) (length readable)))))
     (setf (scripted-transport-readable transport) (subseq readable size))
     (subseq readable 0 size)))
+
+(defstruct grid
+  (rows #() :type simple-vector)
+  cursor)
+
+(defgeneric transport-grid (transport))
+
+(defmethod transport-grid (transport)
+  (declare (ignore transport))
+  nil)
+
+(defun grid-cell (grid row col)
+  (let ((rows (grid-rows grid)))
+    (when (and (<= 1 row (length rows))
+               (<= 1 col (length (svref rows (1- row)))))
+      (svref (svref rows (1- row)) (1- col)))))
+
+(defun grid-row-text (grid row)
+  (let ((rows (grid-rows grid)))
+    (when (<= 1 row (length rows))
+      (string-right-trim " " (apply #'concatenate 'string
+                                    (coerce (svref rows (1- row)) 'list))))))

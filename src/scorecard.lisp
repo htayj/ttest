@@ -76,6 +76,7 @@
                   :standard standard-id
                   :nixpkgs (run-nixpkgs run)
                   :catalog-rev (run-catalog-rev run)
+                  :backend (run-backend run)
                   :probe (run-probe run))
             (loop for (key nil statuses) in *score-sets*
                   append (list key (set-rows standard-id order behaviours statuses)))
@@ -123,8 +124,8 @@
 (defun print-scorecard (score stream)
   (format stream "ttest scorecard: ~A~@[ ~A~] against ~A~%"
           (getf score :subject) (getf score :version) (getf score :standard))
-  (format stream "run ~A  nixpkgs ~:[unknown~;~:*~A~]  catalog ~A~%"
-          (getf score :run-id) (getf score :nixpkgs) (getf score :catalog-rev))
+  (format stream "run ~A  backend ~:[unknown~;~:*~(~A~)~]  nixpkgs ~:[unknown~;~:*~A~]  catalog ~A~%"
+          (getf score :run-id) (getf score :backend) (getf score :nixpkgs) (getf score :catalog-rev))
   (print-probe (getf score :probe) stream)
   (loop for (key label statuses) in *score-sets*
         do (format stream "~%~A set (~{~(~A~)~^ + ~})~%" label statuses)
@@ -178,6 +179,8 @@
   (let ((probe (getf score :probe)))
     (format stream "| | |~%|---|---|~%")
     (format stream "| run | ~A |~%" (markdown-code (getf score :run-id)))
+    (format stream "| backend | ~A |~%"
+            (markdown-code (and (getf score :backend) (string-downcase (getf score :backend)))))
     (format stream "| nixpkgs | ~A |~%" (markdown-code (getf score :nixpkgs)))
     (format stream "| catalog | ~A |~%" (markdown-code (getf score :catalog-rev)))
     (format stream "| DA1 | ~A |~%" (markdown-code (getf probe :da1)))

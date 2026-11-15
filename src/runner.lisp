@@ -117,6 +117,47 @@
           (t
            (values :pass (list :no-reply) (list :no-reply))))))
 
+(defun resolve-grid-clause (clause geometry)
+  (destructuring-bind (kind &rest arguments) clause
+    (ecase kind
+      (:row (list :row
+                  (resolve-position (first arguments) geometry)
+                  (string-right-trim " " (second arguments))))
+      (:cell (list :cell
+                   (resolve-position (first arguments) geometry)
+                   (resolve-position (second arguments) geometry)
+                   (third arguments)))
+      (:cursor (list :cursor
+                     (resolve-position (first arguments) geometry)
+                     (resolve-position (second arguments) geometry))))))
+
+(defun grid-clause-resolved-p (clause)
+  (every #'identity (rest clause)))
+
+(defun observe-grid-clause (grid clause)
+  (destructuring-bind (kind row &rest arguments) clause
+    (ecase kind
+      (:row (list :row row (grid-row-text grid row)))
+      (:cell (list :cell row (first arguments) (grid-cell grid row (first arguments))))
+      (:cursor (cons :cursor (grid-cursor grid))))))
+
+(defun expect-grid (session arguments geometry)
+  (unless (and arguments (every #'grid-clause-p arguments))
+    (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT) or (:cursor R C) clauses, not ~S"
+               arguments))
+  (let ((grid (transport-grid (session-transport session)))
+        (clauses (mapcar (lambda (clause) (resolve-grid-clause clause geometry)) arguments)))
+    (cond ((null grid)
+           (values :no-grid nil nil "grid assertions skipped: the backend has no grid readback"))
+          ((notevery #'grid-clause-resolved-p clauses)
+           (values :unobservable nil (cons :grid arguments)
+                   "the probe found no geometry to resolve the expected positions"))
+          (t
+           (let ((observed (mapcar (lambda (clause) (observe-grid-clause grid clause)) clauses)))
+             (values (if (equal observed clauses) :pass :fail)
+                     (cons :grid observed)
+                     (cons :grid clauses)))))))
+
 (defun perform-step (session test-step geometry required)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
@@ -126,21 +167,32 @@
       (:expect-cursor (expect-cursor session arguments geometry))
       (:expect-reply (expect-reply session arguments required))
       (:expect-no-reply (expect-no-reply session arguments))
+      (:expect-grid (expect-grid session arguments geometry))
       (t (step-fail "unknown test step ~S" kind)))))
 
+(defun step-tier (test-step)
+  (if (eq (first test-step) :expect-grid) 2 1))
+
 (defun perform-steps (session steps geometry required)
-  (let ((outcome :pass) observed expected note)
+  (let ((outcome :pass) (tier 1) observed expected note skipped)
     (dolist (test-step steps)
       (multiple-value-bind (step-outcome step-observed step-expected step-note)
           (perform-step session test-step geometry required)
-        (when step-expected
-          (setf observed step-observed
-                expected step-expected))
-        (unless (eq step-outcome :pass)
-          (setf outcome step-outcome
-                note step-note)
-          (return))))
-    (values outcome observed expected note)))
+        (cond ((eq step-outcome :no-grid)
+               (setf skipped step-note))
+              (t
+               (when step-expected
+                 (setf observed step-observed
+                       expected step-expected)
+                 (when (member step-outcome '(:pass :fail))
+                   (setf tier (max tier (step-tier test-step)))))
+               (unless (eq step-outcome :pass)
+                 (setf outcome step-outcome
+                       note step-note)
+                 (return))))))
+    (if (and skipped (eq outcome :pass) (null expected))
+        (values :unobservable nil nil skipped tier)
+        (values outcome observed expected (or note skipped) tier))))
 
 (defun case-geometry (case probe)
   (let ((declared (ttest-case-geometry case))
@@ -167,13 +219,14 @@
 (defun run-case (session case probe &key (required t) context)
   (let ((start (get-internal-real-time)))
     (session-clear-transcript session)
-    (multiple-value-bind (outcome observed expected note)
+    (multiple-value-bind (outcome observed expected note tier)
         (handler-case (perform-case session case probe required context)
           (ttest-error (condition)
-            (values :error nil nil (ttest-error-message condition))))
+            (values :error nil nil (ttest-error-message condition) 1)))
       (make-result :test-id (ttest-case-id case)
                    :behaviour-id (case-behaviour-id case)
                    :outcome outcome
+                   :tier tier
                    :observed observed
                    :expected expected
                    :transcript (session-transcript-octets session)

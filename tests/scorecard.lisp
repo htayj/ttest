@@ -143,7 +143,7 @@
   (multiple-value-bind (code output) (scorecard-main "index" "dec-vt102")
     (is = 0 code)
     (true (search "eff(dec-vt102): 10 behaviours" output))
-    (true (search "linearisation: dec-vt102 dec-vt100 ecma-48 dec-vt52" output))
+    (true (search "linearisation: dec-vt102 dec-vt100 ecma-48 ecma-35 dec-vt52" output))
     (true (search "overridden in dec-vt102" output))
     (true (search "via dec-vt102 > dec-vt100 > ecma-48" output)))
   (multiple-value-bind (code output) (scorecard-main "help")
@@ -265,3 +265,33 @@
       (is = 2 code)
       (is string= "" output)
       (true (search "--timeout" error-text)))))
+
+(define-test cli-run-backend-must-match-the-subject
+  :parent scorecard
+  (with-results-directory (directory)
+    (loop for (argv fragment) in '((("--subject" "xterm-102" "--backend" "ghostty-vt")
+                                    "subject xterm-102 runs on the tty backend")
+                                   (("--subject" "ghostty-vt" "--backend" "tty")
+                                    "subject ghostty-vt runs on the ghostty-vt backend")
+                                   (("--subject" "ghostty-vt" "--tty" "/dev/null")
+                                    "--tty goes with the tty backend")
+                                   (("--subject" "xterm-102" "--backend" "frob")
+                                    "--backend must be tty or ghostty-vt"))
+          for index from 0
+          for out = (merge-pathnames (format nil "case-~D/run.lisp" index) directory)
+          do (multiple-value-bind (code output error-text)
+                 (apply #'scorecard-main "run" "--standard" "dec-vt102" "--out" (namestring out)
+                        argv)
+               (is = 2 code "exit code for ~S" argv)
+               (is string= "" output)
+               (true (search fragment error-text) "~S in ~S" fragment error-text)
+               (false (probe-file out))))))
+
+(define-test scorecard-header-names-the-backend
+  :parent scorecard
+  (multiple-value-bind (run catalog) (scorecard-run)
+    (setf (t::run-backend run) :ghostty-vt)
+    (let ((score (t::score-run run catalog)))
+      (is eq :ghostty-vt (getf score :backend))
+      (true (search "backend ghostty-vt" (scorecard-text-of score)))
+      (true (search "| backend | `ghostty-vt` |" (scorecard-markdown-of score))))))

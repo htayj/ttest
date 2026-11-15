@@ -317,3 +317,104 @@
                                *runner-probe*)))
       (is eq :pass (t::result-outcome result))
       (is equal '(:reply "CSI ?6c") (t::result-observed result)))))
+
+(defclass gridded-transport (t::scripted-transport)
+  ((grid :initarg :grid :reader gridded-transport-grid)))
+
+(defmethod t::transport-grid ((transport gridded-transport))
+  (gridded-transport-grid transport))
+
+(defun grid-from-lines (lines cursor)
+  (t::make-grid :rows (map 'simple-vector (lambda (line) (map 'simple-vector #'string line)) lines)
+                :cursor cursor))
+
+(defun make-gridded-session (grid)
+  (let ((transport (make-instance 'gridded-transport
+                                  :responder (fake-responder (make-fake-terminal))
+                                  :grid grid)))
+    (t::transport-open transport)
+    (make-instance 't::session :transport transport :timeout 0.05)))
+
+(define-test expect-grid-steps
+  :parent runner
+  (let ((session (make-gridded-session (grid-from-lines '("ab  " "   x" "    ") '(2 4))))
+        (probe '(:geometry (3 4))))
+    (flet ((run (steps &optional (probe probe))
+             (t::run-case session (runner-case "s/g/g#case" steps) probe)))
+      (let ((result (run '((:expect-grid (:row 1 "ab") (:cell 2 (:cols) "x") (:cursor 2 (:cols)))))))
+        (is eq :pass (t::result-outcome result))
+        (is = 2 (t::result-tier result))
+        (is equal '(:grid (:row 1 "ab") (:cell 2 4 "x") (:cursor 2 4)) (t::result-observed result))
+        (is equal '(:grid (:row 1 "ab") (:cell 2 4 "x") (:cursor 2 4)) (t::result-expected result)))
+      (is eq :pass (t::result-outcome (run '((:expect-grid (:row 3 "") (:cell 3 1 " "))))))
+      (let ((result (run '((:expect-grid (:cell 1 1 "z") (:cursor 1 1))))))
+        (is eq :fail (t::result-outcome result))
+        (is equal '(:grid (:cell 1 1 "a") (:cursor 2 4)) (t::result-observed result))
+        (is equal '(:grid (:cell 1 1 "z") (:cursor 1 1)) (t::result-expected result)))
+      (is equal '(:grid (:cell 9 9 nil) (:row 9 nil))
+          (t::result-observed (run '((:expect-grid (:cell 9 9 "x") (:row 9 ""))))))
+      (let ((result (run '((:expect-grid (:cell 1 (:cols) "x"))) '())))
+        (is eq :unobservable (t::result-outcome result))
+        (is = 1 (t::result-tier result)))
+      (is = 2 (t::result-tier (run '((:expect-grid (:cell 1 1 "z"))))))
+      (is eq :error (t::result-outcome (run '((:expect-grid (:cell 1 "x"))))))
+      (is eq :error (t::result-outcome (run '((:expect-grid))))))))
+
+(define-test expect-grid-without-readback
+  :parent runner
+  (let ((session (make-fake-session)))
+    (let ((result (t::run-case session
+                               (runner-case "s/g/g#case" '((:send (:text "x"))
+                                                           (:expect-grid (:cell 1 1 "x"))))
+                               *runner-probe*)))
+      (is eq :unobservable (t::result-outcome result))
+      (true (search "grid readback" (t::result-note result))))
+    (let ((result (t::run-case session
+                               (runner-case "s/g/g#case" '((:send (:csi "3;7" #\H))
+                                                           (:expect-grid (:cursor 3 7))
+                                                           (:expect-cursor 3 7)))
+                               *runner-probe*)))
+      (is eq :pass (t::result-outcome result))
+      (is = 1 (t::result-tier result))
+      (is equal '(:cursor 3 7) (t::result-observed result))
+      (true (search "grid readback" (t::result-note result))))
+    (is eq :fail (t::result-outcome
+                  (t::run-case session
+                               (runner-case "s/g/g#case" '((:send (:csi "3;7" #\H))
+                                                           (:expect-grid (:cursor 3 7))
+                                                           (:expect-cursor 4 7)))
+                               *runner-probe*)))))
+
+(define-test expect-grid-validation
+  :parent runner
+  (false (t::step-problem '(:expect-grid (:row 1 "x") (:cell (:rows) (:cols -1) "y") (:cursor 2 3))))
+  (true (t::step-problem '(:expect-grid)))
+  (true (t::step-problem '(:expect-grid (:cell 1 "x"))))
+  (true (t::step-problem '(:expect-grid (:row 1 x))))
+  (true (t::step-problem '(:expect-grid (:pixel 1 1)))))
+
+(defun grid-behaviour-form (observability clause)
+  `(behaviour :id "a/cursor/x" :origin :a :status :draft :observability ,observability
+              :sequences ((:csi "Pl;Pc" #\H :name "CUP"))
+              :tests ((test :slug :e :kind :cursor
+                        :steps ((:send (:csi "1;1" #\H)) (:expect-grid ,clause))))))
+
+(define-test spacer-cell-clauses-warn
+  :parent runner
+  (is equal '((:cell 1 2 "")) (t::spacer-cell-clauses '(:expect-grid (:cell 1 1 "x") (:cell 1 2 ""))))
+  (is equal '() (t::spacer-cell-clauses '(:expect-grid (:cell 1 1 " ") (:row 1 ""))))
+  (let* ((catalog (catalog-of (standard-form :a) (grid-behaviour-form '(:grid) '(:cell 1 1 ""))))
+         (problems (t::validate-catalog catalog)))
+    (is equal '() (error-messages catalog))
+    (true (find-if (lambda (problem)
+                     (and (eq :warning (t::problem-severity problem))
+                          (search "an empty cell is \" \"" (t::problem-message problem))))
+                   problems))))
+
+(define-test grid-steps-need-grid-observability
+  :parent runner
+  (is equal '() (error-messages (catalog-of (standard-form :a)
+                                            (grid-behaviour-form '(:cursor :grid) '(:cell 1 1 " ")))))
+  (true (has-error-p (catalog-of (standard-form :a)
+                                 (grid-behaviour-form '(:cursor) '(:cell 1 1 " ")))
+                     "tests use :expect-grid but :observability (:CURSOR) does not list :grid")))

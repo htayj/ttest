@@ -176,10 +176,21 @@
     (is = 40 (length revision))
     (true (every (lambda (character) (digit-char-p character 16)) revision)))
   (is eq nil (t::locked-nixpkgs-revision nil))
-  (with-results-directory (directory)
-    (ensure-directories-exist directory)
-    (is equal "uncommitted" (t::catalog-revision directory)))
-  (is equal "uncommitted" (t::catalog-revision nil))
+  (let ((saved (uiop:getenv "TTEST_CATALOG_REV")))
+    (unwind-protect
+         (progn
+           (sb-posix:unsetenv "TTEST_CATALOG_REV")
+           (with-results-directory (directory)
+             (ensure-directories-exist directory)
+             (is equal "uncommitted" (t::catalog-revision directory)))
+           (is equal "uncommitted" (t::catalog-revision nil))
+           (sb-posix:setenv "TTEST_CATALOG_REV" "0123abc" 1)
+           (is equal "0123abc" (t::catalog-revision nil))
+           (sb-posix:setenv "TTEST_CATALOG_REV" "" 1)
+           (is equal "uncommitted" (t::catalog-revision nil)))
+      (if saved
+          (sb-posix:setenv "TTEST_CATALOG_REV" saved 1)
+          (sb-posix:unsetenv "TTEST_CATALOG_REV"))))
   (is equal "results/xterm-102/r1.lisp"
       (enough-namestring (t::default-run-pathname (t::system-root) "xterm-102" "r1")
                          (t::system-root))))

@@ -154,7 +154,7 @@
                                          sequences)))))
     (nreverse result)))
 
-(defun linearize (catalog id)
+(defun linearize (catalog id &key (edge-holds-p (constantly t)))
   (let ((memo (make-id-table)))
     (labels ((linearise (id visiting)
                (or (gethash id memo)
@@ -162,7 +162,9 @@
                      (when (member id visiting :test #'string=)
                        (catalog-fail id "includes cycle through ~A" id))
                      (let* ((parents (mapcar #'edge-target
-                                             (standard-includes (find-standard catalog id))))
+                                             (remove-if-not edge-holds-p
+                                                            (standard-includes
+                                                             (find-standard catalog id)))))
                             (parent-orders (mapcar (lambda (parent)
                                                      (linearise parent (cons id visiting)))
                                                    parents)))
@@ -202,27 +204,44 @@
                     ((string= operator "<=") (lambda (order) (<= order 0)))
                     ((string= operator ">") #'plusp)
                     ((string= operator ">=") (lambda (order) (>= order 0))))))
-    (and test
-         (notany #'null values)
-         (loop for (left right) on values
-               while right
-               always (funcall test (version-compare left right))))))
+    (cond ((member :unknown values) :unknown)
+          (t (and test
+                  (notany #'null values)
+                  (loop for (left right) on values
+                        while right
+                        always (funcall test (version-compare left right))))))))
+
+(defun known-true-p (value)
+  (and value (not (eq value :unknown))))
+
+(defun when-and (values)
+  (cond ((member nil values) nil)
+        ((member :unknown values) :unknown)
+        (t t)))
+
+(defun when-or (values)
+  (cond ((some #'known-true-p values) t)
+        ((member :unknown values) :unknown)
+        (t nil)))
+
+(defun when-not (value)
+  (if (eq value :unknown) :unknown (not value)))
 
 (defun evaluate-when (form bindings)
-  (cond ((keywordp form) (getf bindings form))
+  (cond ((keywordp form) (getf bindings form :unknown))
         ((atom form) form)
         (t (let ((operator (symbol-name (first form)))
                  (arguments (rest form)))
              (flet ((evaluate (argument) (evaluate-when argument bindings)))
-               (cond ((string= operator "AND") (every #'evaluate arguments))
-                     ((string= operator "OR") (some #'evaluate arguments))
-                     ((string= operator "NOT") (not (evaluate (first arguments))))
+               (cond ((string= operator "AND") (when-and (mapcar #'evaluate arguments)))
+                     ((string= operator "OR") (when-or (mapcar #'evaluate arguments)))
+                     ((string= operator "NOT") (when-not (evaluate (first arguments))))
                      ((member operator '("=" "/=" "<" "<=" ">" ">=") :test #'string=)
                       (when-comparison operator (mapcar #'evaluate arguments)))
                      (t (catalog-fail nil "unknown :when operator ~A" operator))))))))
 
 (defun when-holds-p (predicate bindings)
-  (or (null predicate) (and (evaluate-when predicate bindings) t)))
+  (or (null predicate) (known-true-p (evaluate-when predicate bindings))))
 
 (defun own-behaviours (catalog id)
   (gethash id (catalog-behaviours-by-home catalog)))
@@ -253,10 +272,12 @@
       (dolist (behaviour (own-behaviours catalog id))
         (when (when-holds-p (behaviour-when behaviour) bindings)
           (admit behaviour (list id) nil)))
-      (dolist (edge (standard-includes (find-standard catalog id)))
+      (dolist (edge (remove-if-not (lambda (edge) (when-holds-p (edge-when edge) bindings))
+                                   (standard-includes (find-standard catalog id))))
         (loop for (behaviour provenance context) in (admissions catalog (edge-target edge)
                                                                 bindings memo)
-              when (edge-admits-p edge behaviour)
+              when (and (edge-admits-p edge behaviour)
+                        (not (intersection provenance (edge-without edge) :test #'string=)))
                 do (admit behaviour
                           (cons id provenance)
                           (or context (and (edge-under edge) edge))))))
@@ -301,9 +322,22 @@
         do (cond ((< a b) (return t))
                  ((> a b) (return nil)))))
 
+(defun check-bindings (catalog id bindings closure)
+  (let ((declared (loop for standard-id in closure
+                        append (mapcar #'parameter-spec-name
+                                       (standard-parameters (find-standard catalog standard-id))))))
+    (loop for (name nil) on bindings by #'cddr
+          unless (member name declared)
+            do (catalog-fail id "binding ~S names no parameter declared in eff(~A) (~{~S~^ ~})"
+                             name id declared))))
+
 (defun effective-behaviours (catalog id &key bindings)
   (let* ((id (catalog-id id))
-         (order (linearize catalog id))
+         (closure (linearize catalog id))
+         (order (progn
+                  (check-bindings catalog id bindings closure)
+                  (linearize catalog id
+                             :edge-holds-p (lambda (edge) (when-holds-p (edge-when edge) bindings)))))
          (entries (stable-sort (copy-list (admissions catalog id bindings (make-id-table)))
                                #'rank<
                                :key (lambda (entry) (authoring-rank catalog (first entry) order)))))
@@ -352,7 +386,7 @@
         (cond ((not valid) (format nil "malformed ~A form ~S" (first form) form))
               ((eq (first form) :repeat) (some #'sequence-form-problem (cddr form)))))))
 
-(defparameter *step-kinds* '(:send :expect-cursor :expect-reply :expect-no-reply))
+(defparameter *step-kinds* '(:send :expect-cursor :expect-reply :expect-no-reply :expect-grid))
 
 (defun send-forms (steps)
   (loop for step-form in steps
@@ -365,6 +399,37 @@
            (proper-list-p spec)
            (member (first spec) '(:rows :cols))
            (typep (rest spec) '(or null (cons integer null))))))
+
+(defun grid-clause-p (clause)
+  (and (consp clause)
+       (proper-list-p clause)
+       (destructuring-bind (kind &rest arguments) clause
+         (case kind
+           (:row (and (= 2 (length arguments))
+                      (cursor-position-spec-p (first arguments))
+                      (stringp (second arguments))))
+           (:cell (and (= 3 (length arguments))
+                       (cursor-position-spec-p (first arguments))
+                       (cursor-position-spec-p (second arguments))
+                       (stringp (third arguments))))
+           (:cursor (and (= 2 (length arguments))
+                         (every #'cursor-position-spec-p arguments)))))))
+
+(defun uses-grid-steps-p (tests)
+  (some (lambda (test)
+          (some (lambda (step-form) (and (consp step-form) (eq :expect-grid (first step-form))))
+                (append (ttest-case-setup test) (ttest-case-steps test))))
+        tests))
+
+(defun spacer-cell-clauses (step-form)
+  (and (consp step-form)
+       (eq :expect-grid (first step-form))
+       (proper-list-p step-form)
+       (remove-if-not (lambda (clause)
+                        (and (grid-clause-p clause)
+                             (eq :cell (first clause))
+                             (string= "" (fourth clause))))
+                      (rest step-form))))
 
 (defun step-problem (step-form)
   (if (not (and (consp step-form) (proper-list-p step-form)
@@ -384,7 +449,11 @@
                  (protocol-error (condition) (ttest-error-message condition)))))
           (:expect-no-reply
            (when arguments
-             (format nil "~S takes no arguments" step-form)))))))
+             (format nil "~S takes no arguments" step-form)))
+          (:expect-grid
+           (unless (and arguments (every #'grid-clause-p arguments))
+             (format nil "~S needs one or more (:row R TEXT), (:cell R C TEXT) or (:cursor R C) clauses"
+                     step-form)))))))
 
 (defun doc-citation-ids (sources)
   (loop for citation in (if (proper-list-p sources) sources (list sources))
@@ -436,7 +505,11 @@
                    (push (ttest-case-slug test) slugs)
                    (dolist (step-form (append (ttest-case-setup test) (ttest-case-steps test)))
                      (let ((problem (step-problem step-form)))
-                       (when problem (error-at (ttest-case-id test) "~A" problem))))
+                       (when problem (error-at (ttest-case-id test) "~A" problem)))
+                     (dolist (clause (spacer-cell-clauses step-form))
+                       (report :warning (ttest-case-id test)
+                               "~S matches only the right half of a wide character; an empty cell is \" \""
+                               clause)))
                    (check-forms (ttest-case-id test) (send-forms (ttest-case-setup test)))
                    (check-forms (ttest-case-id test) (send-forms (ttest-case-steps test))))))
              (check-eff (where id)
@@ -457,13 +530,6 @@
               (unless (known-behaviour-p except)
                 (report :warning id ":except names unknown behaviour ~A" except)))
             (check-forms id (remove nil (list (edge-enter edge) (edge-exit edge)))))
-          (dolist (target (standard-emulates standard))
-            (unless (known-standard-p target)
-              (error-at id "emulates unknown standard ~A" target)))
-          (dolist (adopted (standard-adopts standard))
-            (let ((target (catalog-id (if (consp adopted) (first adopted) adopted))))
-              (unless (known-standard-p target)
-                (error-at id "adopts unknown standard ~A" target))))
           (check-sources id (standard-sources standard))))
       (when (every (lambda (id)
                      (every #'known-standard-p
@@ -500,6 +566,10 @@
             (report :warning id "behaviour has no tests"))
           (check-forms id (behaviour-sequences behaviour))
           (check-tests id (behaviour-tests behaviour))
+          (when (and (uses-grid-steps-p (behaviour-tests behaviour))
+                     (not (member :grid (behaviour-observability behaviour))))
+            (error-at id "tests use :expect-grid but :observability ~S does not list :grid"
+                      (behaviour-observability behaviour)))
           (check-sources id (behaviour-sources behaviour))))
       (dolist (override (all-overrides catalog))
         (let* ((in (override-in override))
@@ -526,7 +596,7 @@
             do (dolist (claim (subject-declared-claims subject))
                  (unless (known-standard-p claim)
                    (error-at id "declared claim ~A is not a standard" claim)))))
-    (nreverse problems)))
+    (append (nreverse problems) (graph-problems catalog))))
 
 (defun check-catalog (catalog)
   (let* ((problems (validate-catalog catalog))

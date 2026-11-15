@@ -5,24 +5,27 @@
               (:csi "Pl;Pc" #\R :name "CPR")
               (:csi "?6" #\h :name "DECOM")
               (:csi "Pt;Pb" #\r :name "DECSTBM"))
-  :area :reports :observability (:cursor) :encoding-axis :any :detection :none
+  :area :reports :observability (:cursor :grid) :encoding-axis :any :detection :none
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, CPR and DECOM")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.26 Reports, CPR")
             (:doc :dec-std-070 :where "Chapter 5, 5.4.4, CURSOR POSITION REPORT (CPR), note 1"))
   :status :verified-provisional
-  :notes "Positioning uses DECSTBM, DECOM homing and CUU/CUD/CUF, never CUP, so this does not depend on cup-honours-origin-mode. The margin-clamp case relies on CUU stopping at the top margin (VT100 UG 3.3.3 CUU) instead of on DECOM homing."
+  :notes "Positioning uses DECSTBM, DECOM homing and CUU/CUD/CUF, never CUP, so this does not depend on cup-honours-origin-mode. The margin-clamp case relies on CUU stopping at the top margin (VT100 UG 3.3.3 CUU) instead of on DECOM homing. Where the backend reads the grid, each case also checks the absolute cursor line, which separates a relative CPR from a cursor that did not move."
   :tests ((test :slug :home-of-region :kind :cursor
             :steps ((:send (:csi "12;40" #\H) (:csi "5;10" #\r) (:csi "?6" #\h))
                     (:expect-cursor 1 1)
+                    (:expect-grid (:cursor 5 1))
                     (:send (:csi "?6" #\l) (:csi "" #\r))))
           (test :slug :after-relative-motion :kind :cursor
             :steps ((:send (:csi "5;10" #\r) (:csi "?6" #\h) (:csi "2" #\B) (:csi "3" #\C))
                     (:expect-cursor 3 4)
+                    (:expect-grid (:cursor 7 4))
                     (:send (:csi "?6" #\l) (:csi "" #\r))))
           (test :slug :after-margin-clamp :kind :cursor
             :steps ((:send (:csi "5;10" #\r) (:csi "6" #\B) (:csi "?6" #\h) (:csi "99" #\A))
                     (:expect-cursor 1 1)
+                    (:expect-grid (:cursor 5 1))
                     (:send (:csi "?6" #\l) (:csi "" #\r))))))
 
 (behaviour :id dec-vt100/reports/da1-vt100-parameters :origin :dec-vt100

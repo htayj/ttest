@@ -13,6 +13,7 @@
                              (:file "model")
                              (:file "reader")
                              (:file "catalog")
+                             (:file "graph")
                              (:file "encoding")
                              (:file "transport")
                              (:file "session")
@@ -33,6 +34,7 @@
                              (:file "parser")
                              (:file "match")
                              (:file "catalog")
+                             (:file "graph")
                              (:file "session")
                              (:file "runner")
                              (:file "results")
@@ -42,3 +44,21 @@
              (let ((report (uiop:symbol-call :parachute :test :ttest/tests)))
                (unless (eq :passed (uiop:symbol-call :parachute :status report))
                  (error "ttest/tests failed")))))
+
+(defsystem "ttest/ghostty-vt"
+  :description "In-process libghostty-vt backend for ttest"
+  :depends-on ("ttest" "cffi")
+  :components ((:module "src"
+                :components ((:file "ghostty-vt"))))
+  :in-order-to ((test-op (test-op "ttest/ghostty-vt/tests"))))
+
+(defsystem "ttest/ghostty-vt/tests"
+  :depends-on ("ttest/ghostty-vt" "ttest/tests")
+  :components ((:module "tests"
+                :components ((:file "ghostty-vt"))))
+  :perform (test-op (op c)
+             (declare (ignore op c))
+             (let ((report (uiop:symbol-call :parachute :test
+                                             (uiop:find-symbol* '#:ghostty-vt '#:ttest/tests))))
+               (unless (eq :passed (uiop:symbol-call :parachute :status report))
+                 (error "ttest/ghostty-vt/tests failed")))))

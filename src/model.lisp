@@ -9,22 +9,43 @@
   level
   (includes '() :type list)
   (emulates '() :type list)
-  adopts
-  parameters
+  (adopts '() :type list)
+  (parameters '() :type list)
   (encoding :ecma-48 :type keyword)
   (transport :inside :type keyword)
   reference-impl
   identify
   sources
-  status)
+  status
+  origin
+  detection
+  (conflicts-with '() :type list)
+  (deviates '() :type list)
+  notes)
 
 (defstruct edge
   (target "" :type string)
   (functions '() :type list)
   (except '() :type list)
+  (without '() :type list)
   (under '() :type list)
   enter
-  exit)
+  exit
+  when)
+
+(defstruct adoption
+  (target "" :type string)
+  min-version
+  when)
+
+(defstruct parameter-spec
+  name
+  (type :version :type keyword)
+  (values '() :type list))
+
+(defstruct conflict
+  (target "" :type string)
+  note)
 
 (defstruct behaviour
   (id "" :type string)

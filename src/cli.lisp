@@ -4,9 +4,9 @@
 
 (defparameter *usage*
   "usage: ttest run --standard ID --subject ID [--include-draft] [--no-probe] [--out PATH]
-                 [--known PATH] [--tty PATH] [--timeout SECONDS]
+                 [--known PATH] [--backend tty|ghostty-vt] [--tty PATH] [--timeout SECONDS]
        ttest validate
-       ttest index ID
+       ttest index ID | --graph ID | --snapshot [--file PATH] | --diff [--file PATH]
        ttest score RUN-PATH [--known PATH] [--format text|markdown]
        ttest known RUN-PATH [--out PATH]")
 
@@ -84,6 +84,39 @@
       (usage-fail "--timeout needs a positive number of seconds, not ~A" text))
     value))
 
+(defun load-quietly (system)
+  (let ((*standard-output* (make-broadcast-stream)))
+    (asdf:load-system system)))
+
+(defun library-geometry-initargs (subject)
+  (destructuring-bind (&optional (rows 24) (cols 80)) (getf (subject-config subject) :geometry)
+    (list :rows rows :cols cols)))
+
+(defparameter *backends* '("tty" "ghostty-vt"))
+
+(defun run-backend-name (subject options)
+  (let* ((declared (catalog-id (getf (subject-config subject) :backend :tty)))
+         (backend (or (getf options :backend) declared)))
+    (unless (member backend *backends* :test #'string=)
+      (usage-fail "--backend must be ~{~A~^ or ~}, not ~A" *backends* backend))
+    (unless (string= backend declared)
+      (usage-fail "subject ~A runs on the ~A backend; --backend ~A would file another terminal's results under it"
+                  (subject-id subject) declared backend))
+    (when (and (getf options :tty) (string/= backend "tty"))
+      (usage-fail "--tty goes with the tty backend, not ~A" backend))
+    backend))
+
+(defun backend-transport (catalog options)
+  (let* ((subject (find-subject catalog (getf options :subject)))
+         (backend (run-backend-name subject options)))
+    (cond ((string= backend "tty")
+           (values (make-instance 'tty-transport :path (getf options :tty "/dev/tty")) :tty))
+          ((string= backend "ghostty-vt")
+           (load-quietly "ttest/ghostty-vt")
+           (values (apply #'make-instance (find-class 'ghostty-vt-transport)
+                          (library-geometry-initargs subject))
+                   :ghostty-vt)))))
+
 (defun perform-run (catalog options run-id timeout)
   (let* ((root (catalog-root catalog))
          (standard (find-standard catalog (getf options :standard)))
@@ -91,18 +124,20 @@
          (nixpkgs (or (locked-nixpkgs-revision root)
                       (and versions (versions-nixpkgs versions))))
          (catalog-rev (catalog-revision root)))
-    (with-transport (transport (make-instance 'tty-transport
-                                              :path (getf options :tty "/dev/tty")))
-      (run-standard catalog (getf options :subject) (standard-id standard)
-                    (apply #'make-instance 'session
-                           :transport transport
-                           :encoding (find-encoding (standard-encoding standard))
-                           (and timeout (list :timeout timeout)))
-                    :include-draft (getf options :include-draft)
-                    :no-probe (getf options :no-probe)
-                    :run-id run-id
-                    :nixpkgs nixpkgs
-                    :catalog-rev catalog-rev))))
+    (multiple-value-bind (unopened backend) (backend-transport catalog options)
+      (with-transport (transport unopened)
+        (let ((run (run-standard catalog (getf options :subject) (standard-id standard)
+                                 (apply #'make-instance 'session
+                                        :transport transport
+                                        :encoding (find-encoding (standard-encoding standard))
+                                        (and timeout (list :timeout timeout)))
+                                 :include-draft (getf options :include-draft)
+                                 :no-probe (getf options :no-probe)
+                                 :run-id run-id
+                                 :nixpkgs nixpkgs
+                                 :catalog-rev catalog-rev)))
+          (setf (run-backend run) backend)
+          run)))))
 
 (defun call-with-error-file (pathname function)
   (handler-bind ((serious-condition
@@ -115,7 +150,8 @@
 (defun command-run (arguments)
   (multiple-value-bind (positionals options)
       (parse-arguments arguments :flags '("include-draft" "no-probe")
-                                 :options '("standard" "subject" "out" "known" "tty" "timeout"))
+                                 :options '("standard" "subject" "out" "known" "backend" "tty"
+                                            "timeout"))
     (expect-positionals positionals 0 "run")
     (let* ((standard-id (required-option options :standard))
            (subject-id (required-option options :subject))
@@ -165,16 +201,42 @@
     (when context
       (format stream "    under ~(~S~) from the edge to ~A~%" (edge-under context) (edge-target context)))))
 
-(defun command-index (arguments)
-  (expect-positionals arguments 1 "index")
-  (let* ((catalog (load-catalog))
-         (id (catalog-id (first arguments)))
-         (entries (effective-behaviours catalog id)))
+(defun print-effective-set (catalog id)
+  (let ((entries (effective-behaviours catalog id)))
     (format t "eff(~A): ~D behaviour~:P~%linearisation: ~{~A~^ ~}~%~%"
             id (length entries) (linearize catalog id))
     (dolist (entry entries)
-      (print-resolved entry *standard-output*))
-    0))
+      (print-resolved entry *standard-output*))))
+
+(defun command-index (arguments)
+  (multiple-value-bind (positionals options)
+      (parse-arguments arguments :flags '("snapshot" "diff") :options '("graph" "file"))
+    (let ((modes (count-if (lambda (key) (getf options key)) '(:graph :snapshot :diff)))
+          (catalog (load-catalog))
+          (file (if (getf options :file)
+                    (user-pathname (getf options :file))
+                    (default-index-snapshot-pathname (system-root)))))
+      (when (> modes 1)
+        (usage-fail "ttest index takes one of --graph, --snapshot and --diff"))
+      (when (and (getf options :file) (not (or (getf options :snapshot) (getf options :diff))))
+        (usage-fail "--file goes with --snapshot or --diff"))
+      (expect-positionals positionals (if (plusp modes) 0 1) "index")
+      (cond ((getf options :graph)
+             (print-includes-tree catalog (catalog-id (getf options :graph)) *standard-output*))
+            ((getf options :snapshot)
+             (let ((entries (index-snapshot-entries (check-catalog catalog))))
+               (write-index-snapshot entries file
+                                     :taken (utc-timestamp)
+                                     :catalog-rev (catalog-revision (system-root)))
+               (format t "~A: ~D standards, ~D effective-set entries~%"
+                       (uiop:native-namestring file) (length entries)
+                       (reduce #'+ entries :key (lambda (entry) (length (rest entry)))))))
+            ((getf options :diff)
+             (multiple-value-bind (old plist) (read-index-snapshot file)
+               (print-index-diff (index-diff old (index-snapshot-entries (check-catalog catalog)))
+                                 *standard-output* :snapshot-plist plist)))
+            (t (print-effective-set catalog (catalog-id (first positionals)))))
+      0)))
 
 (defun command-score (arguments)
   (multiple-value-bind (positionals options) (parse-arguments arguments :options '("known" "format"))
