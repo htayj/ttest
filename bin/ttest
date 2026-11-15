@@ -1,0 +1,10 @@
+#!/usr/bin/env -S sbcl --script
+(require :asdf)
+
+(let ((root (uiop:pathname-parent-directory-pathname
+             (uiop:pathname-directory-pathname *load-truename*))))
+  (asdf:load-asd (merge-pathnames "ttest.asd" root))
+  (let ((*standard-output* (make-broadcast-stream)))
+    (asdf:load-system "ttest")))
+
+(sb-ext:exit :code (uiop:symbol-call '#:ttest '#:script-main (rest sb-ext:*posix-argv*)))

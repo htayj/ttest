@@ -1,0 +1,185 @@
+(in-package #:ttest/tests)
+
+(define-test "results")
+
+(defun results-scratch-directory ()
+  (uiop:ensure-directory-pathname
+   (merge-pathnames (format nil "ttest-results-~36R" (random (expt 36 8) (make-random-state t)))
+                    (uiop:temporary-directory))))
+
+(defmacro with-results-directory ((directory) &body body)
+  `(let ((,directory (results-scratch-directory)))
+     (unwind-protect (progn ,@body)
+       (uiop:delete-directory-tree ,directory :validate t :if-does-not-exist :ignore))))
+
+(defun results-sample-run ()
+  (t::make-run
+   :id "2026-11-15T201405Z-7f3a" :subject "tmux-in-xterm" :version "3.8"
+   :nixpkgs "d5cc683" :catalog-rev "uncommitted" :backend :tty
+   :probe '(:da1 "?1;2;4c" :da2 ">84;0;0c" :xtversion nil :geometry (24 80)
+            :geometry-source :18t :da1-pp 1)
+   :standard-id "dec-vt102"
+   :results (list (t::make-result :test-id "dec-vt100/wrap/decawm-pending-wrap#advance"
+                                  :behaviour-id "dec-vt100/wrap/decawm-pending-wrap"
+                                  :subject "tmux-in-xterm" :run-id "2026-11-15T201405Z-7f3a"
+                                  :outcome :fail :observed '(:cursor 1 81)
+                                  :expected '(:cursor 1 80)
+                                  :transcript (t::encode-form '(:csi "1;999" #\H))
+                                  :ms 11)
+                  (t::make-result :test-id "dec-vt100/reports/da1-vt100-parameters#da1"
+                                  :behaviour-id "dec-vt100/reports/da1-vt100-parameters"
+                                  :subject "tmux-in-xterm" :run-id "2026-11-15T201405Z-7f3a"
+                                  :outcome :fail :observed '(:reply "CSI ?1;2;4c")
+                                  :expected '(:reply (:csi :private "?" :params (6) :final #\c))
+                                  :transcript (t::empty-octets) :ms 3
+                                  :note "a \"quoted\" note")
+                  (t::make-result :test-id "ecma-48/cursor/cup#positions"
+                                  :behaviour-id "ecma-48/cursor/cup"
+                                  :subject "tmux-in-xterm" :run-id "2026-11-15T201405Z-7f3a"
+                                  :outcome :error :leaked t :note "reset failed: no CPR"))))
+
+(defun results-file-lines (pathname)
+  (with-open-file (stream pathname :external-format :utf-8)
+    (loop for line = (read-line stream nil)
+          while line
+          collect line)))
+
+(define-test run-file-round-trip
+  :parent "results"
+  (with-results-directory (directory)
+    (let* ((run (results-sample-run))
+           (pathname (merge-pathnames "nested/run.lisp" directory)))
+      (t::write-run run pathname)
+      (let ((lines (results-file-lines pathname))
+            (copy (t::read-run pathname)))
+        (is = 4 (length lines))
+        (true (search "(run :id \"2026-11-15T201405Z-7f3a\" :subject :tmux-in-xterm" (first lines)))
+        (true (search ":standard :dec-vt102" (first lines)))
+        (true (search ":transcript #(27 91 49 59 57 57 57 72)" (second lines)))
+        (is = 4 (length (t::read-data-file pathname)))
+        (dolist (accessor (list #'t::run-id #'t::run-subject #'t::run-version #'t::run-nixpkgs
+                                #'t::run-catalog-rev #'t::run-backend #'t::run-probe
+                                #'t::run-standard-id))
+          (is equal (funcall accessor run) (funcall accessor copy)))
+        (is = 3 (length (t::run-results copy)))
+        (loop for original in (t::run-results run)
+              for read in (t::run-results copy)
+              do (dolist (accessor (list #'t::result-test-id #'t::result-behaviour-id
+                                         #'t::result-subject #'t::result-run-id
+                                         #'t::result-outcome #'t::result-tier
+                                         #'t::result-observed #'t::result-expected
+                                         #'t::result-ms #'t::result-judge #'t::result-note
+                                         #'t::result-leaked))
+                   (is equal (funcall accessor original) (funcall accessor read)))
+                 (is equalp (t::result-transcript original) (t::result-transcript read))
+                 (true (typep (t::result-transcript read) 't::octet-vector)))))))
+
+(define-test run-file-rejects
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((pathname (merge-pathnames "bad.lisp" directory)))
+      (flet ((rejected-p (contents)
+               (ensure-directories-exist pathname)
+               (with-open-file (stream pathname :direction :output :if-exists :supersede)
+                 (write-string contents stream))
+               (handler-case (progn (t::read-run pathname) nil)
+                 (t::data-error () t))))
+        (true (rejected-p ""))
+        (true (rejected-p "(result :test \"x\" :behaviour \"y\" :outcome :pass)"))
+        (true (rejected-p "(run :id \"r\" :subject :s :standard :d :colour :red)"))
+        (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :great)"))
+        (true (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass :transcript #(1 300))"))
+        (true (rejected-p "(run :id #.(error \"no\") :subject :s :standard :d)"))
+        (false (rejected-p "(run :id \"r\" :subject :s :standard :d) (result :test \"x\" :behaviour \"y\" :outcome :pass)")))
+      (fail (t::write-run (t::make-run :id "r" :subject "s" :standard-id "d"
+                                       :probe (list :da1-control (t::make-control :kind :csi)))
+                          pathname)
+          't::ttest-error))))
+
+(defun results-known (&rest entries)
+  (t::make-known :subject "tmux-in-xterm" :version "3.8"
+                 :entries (mapcar (lambda (entry) (apply #'t::make-known-entry entry)) entries)))
+
+(define-test known-file-round-trip
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((known (results-known '(:test-id "a#b" :outcome :fail :since "r1" :note "CPR reports col 81")
+                                '(:test-id "c#d" :outcome :unobservable)))
+          (pathname (merge-pathnames "known.lisp" directory)))
+      (t::write-known known pathname)
+      (let ((copy (t::read-known pathname)))
+        (is equal "tmux-in-xterm" (t::known-subject copy))
+        (is equal "3.8" (t::known-version copy))
+        (is equal '(("a#b" :fail "r1" "CPR reports col 81") ("c#d" :unobservable nil nil))
+            (mapcar (lambda (entry)
+                      (list (t::known-entry-test-id entry) (t::known-entry-outcome entry)
+                            (t::known-entry-since entry) (t::known-entry-note entry)))
+                    (t::known-entries copy))))
+      (with-open-file (stream pathname :direction :output :if-exists :supersede)
+        (write-string "(known :subject :x :entries ((\"a#b\" :sad)))" stream))
+      (fail (t::read-known pathname) 't::data-error)
+      (with-open-file (stream pathname :direction :output :if-exists :supersede)
+        (write-string "(known :subject :x) (known :subject :y)" stream))
+      (fail (t::read-known pathname) 't::data-error)
+      (with-open-file (stream pathname :direction :output :if-exists :supersede)
+        (write-string "(known :subject :x :entries ((\"a#b\" :fail :when \"now\")))" stream))
+      (fail (t::read-known pathname) 't::data-error))))
+
+(define-test compare-known
+  :parent "results"
+  (let ((run (results-sample-run)))
+    (is equal '(("dec-vt100/wrap/decawm-pending-wrap#advance" :pass :fail)
+                ("dec-vt100/reports/da1-vt100-parameters#da1" :pass :fail)
+                ("ecma-48/cursor/cup#positions" :pass :error))
+        (t::compare-known run (results-known)))
+    (is equal '(("not/in/run#x" :fail :missing)
+                ("ecma-48/cursor/cup#positions" :pass :error)
+                ("dec-vt100/wrap/decawm-pending-wrap#advance" :unobservable :fail))
+        (sort (t::compare-known
+               run
+               (results-known '(:test-id "dec-vt100/wrap/decawm-pending-wrap#advance"
+                                :outcome :unobservable)
+                              '(:test-id "dec-vt100/reports/da1-vt100-parameters#da1"
+                                :outcome :fail)
+                              '(:test-id "not/in/run#x" :outcome :fail)))
+              #'string> :key #'first))
+    (is eq nil (t::compare-known run (t::known-from-run run)))
+    (fail (t::compare-known run (t::make-known :subject "xterm-102")) 't::ttest-error)))
+
+(define-test known-from-run
+  :parent "results"
+  (let* ((run (results-sample-run))
+         (previous (results-known '(:test-id "dec-vt100/wrap/decawm-pending-wrap#advance"
+                                    :outcome :fail :since "older-run" :note "CPR reports col 81")
+                                  '(:test-id "dec-vt100/reports/da1-vt100-parameters#da1"
+                                    :outcome :unsupported :since "older-run" :note "stale")))
+         (fresh (t::known-from-run run))
+         (carried (t::known-from-run run previous)))
+    (is equal "tmux-in-xterm" (t::known-subject fresh))
+    (is equal "3.8" (t::known-version fresh))
+    (is equal '("2026-11-15T201405Z-7f3a" "2026-11-15T201405Z-7f3a" "2026-11-15T201405Z-7f3a")
+        (mapcar #'t::known-entry-since (t::known-entries fresh)))
+    (is equal "observed (:cursor 1 81), expected (:cursor 1 80)"
+        (t::known-entry-note (first (t::known-entries fresh))))
+    (is equal '("older-run" "2026-11-15T201405Z-7f3a" "2026-11-15T201405Z-7f3a")
+        (mapcar #'t::known-entry-since (t::known-entries carried)))
+    (is equal '("CPR reports col 81" "a \"quoted\" note" "reset failed: no CPR")
+        (mapcar #'t::known-entry-note (t::known-entries carried)))))
+
+(define-test environment-facts
+  :parent "results"
+  (let ((id (t::make-run-id)))
+    (is = 23 (length id))
+    (false (find #\: id))
+    (is char= #\T (char id 10)))
+  (let ((revision (t::locked-nixpkgs-revision (t::system-root))))
+    (is = 40 (length revision))
+    (true (every (lambda (character) (digit-char-p character 16)) revision)))
+  (is eq nil (t::locked-nixpkgs-revision nil))
+  (with-results-directory (directory)
+    (ensure-directories-exist directory)
+    (is equal "uncommitted" (t::catalog-revision directory)))
+  (is equal "uncommitted" (t::catalog-revision nil))
+  (is equal "results/xterm-102/r1.lisp"
+      (enough-namestring (t::default-run-pathname (t::system-root) "xterm-102" "r1")
+                         (t::system-root))))

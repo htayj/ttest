@@ -1,0 +1,401 @@
+(in-package #:ttest/tests)
+
+(define-test session)
+
+(defun session-bytes (&rest bytes)
+  (coerce bytes '(simple-array (unsigned-byte 8) (*))))
+
+(defun session-ascii (string)
+  (map '(simple-array (unsigned-byte 8) (*)) #'char-code string))
+
+(defun contains-octets-p (haystack needle)
+  (search needle haystack))
+
+(defun sent-octets (session)
+  (t::session-transcript-octets session :out))
+
+(define-test encoding
+  :parent session
+  (let ((encoding (make-instance 't::ecma-48-encoding)))
+    (is equalp (t::encode-form '(:csi "5;10" #\H)) (t::encode encoding '(:csi "5;10" #\H)))
+    (let ((controls (t::decode encoding (t::make-decoder encoding) (session-ascii (format nil "~C[?6c" #\Esc)))))
+      (is = 1 (length controls))
+      (is eq :csi (t::control-kind (first controls))))
+    (true (typep (t::find-encoding :ecma-48) 't::ecma-48-encoding))
+    (fail (t::find-encoding :no-such-encoding) 't::ttest-error)))
+
+(define-test scripted-transport
+  :parent session
+  (let ((transport (make-instance 't::scripted-transport
+                                  :responder (lambda (written) (reverse written))
+                                  :chunk-size 2)))
+    (fail (t::transport-write transport (session-bytes 1)) 't::transport-error)
+    (t::with-transport (open transport)
+      (t::transport-write open (session-bytes 1 2 3))
+      (is equalp (session-bytes 3 2) (t::transport-read open 0.1))
+      (is equalp (session-bytes 1) (t::transport-read open 0.1))
+      (is equalp (session-bytes) (t::transport-read open 0.1))
+      (is equalp (list (session-bytes 1 2 3)) (t::scripted-transport-written open)))
+    (false (t::scripted-transport-open-p transport))
+    (fail (t::with-transport (open transport)
+            (error "boom"))
+        'simple-error)
+    (false (t::scripted-transport-open-p transport))))
+
+(defmacro alien-pty-call (name fd)
+  `(sb-alien:alien-funcall
+    (sb-alien:extern-alien ,name (function sb-alien:int sb-alien:int))
+    ,fd))
+
+(defun open-pty ()
+  (let ((master (sb-alien:alien-funcall
+                 (sb-alien:extern-alien "posix_openpt" (function sb-alien:int sb-alien:int))
+                 (logior sb-posix:o-rdwr sb-posix:o-noctty))))
+    (when (minusp master)
+      (error "posix_openpt failed"))
+    (when (or (minusp (alien-pty-call "grantpt" master))
+              (minusp (alien-pty-call "unlockpt" master)))
+      (sb-posix:close master)
+      (error "grantpt/unlockpt failed"))
+    (values master
+            (sb-alien:alien-funcall
+             (sb-alien:extern-alien "ptsname" (function sb-alien:c-string sb-alien:int))
+             master))))
+
+(defun read-available (fd timeout)
+  (if (sb-sys:wait-until-fd-usable fd :input timeout nil)
+      (let ((buffer (make-array 256 :element-type '(unsigned-byte 8))))
+        (let ((count (sb-sys:with-pinned-objects (buffer)
+                       (sb-unix:unix-read fd (sb-sys:vector-sap buffer) (length buffer)))))
+          (subseq buffer 0 (or count 0))))
+      (session-bytes)))
+
+(defun canonical-p (fd)
+  (logtest sb-posix:icanon (sb-posix:termios-lflag (sb-posix:tcgetattr fd))))
+
+(defmacro with-pty ((master slave-path observer) &body body)
+  `(multiple-value-bind (,master ,slave-path) (open-pty)
+     (let ((,observer (sb-posix:open ,slave-path (logior sb-posix:o-rdwr sb-posix:o-noctty))))
+       (unwind-protect (progn ,@body)
+         (sb-posix:close ,observer)
+         (sb-posix:close ,master)))))
+
+(define-test tty-transport
+  :parent session
+  (fail (t::transport-open (make-instance 't::tty-transport :path "/nonexistent/tty"))
+      't::transport-error)
+  (with-pty (master slave-path observer)
+    (let ((transport (make-instance 't::tty-transport :path slave-path)))
+      (true (canonical-p observer))
+      (t::with-transport (open transport)
+        (false (canonical-p observer))
+        (t::transport-write open (session-bytes 65 10 66))
+        (is equalp (session-bytes 65 10 66) (read-available master 1))
+        (sb-unix:unix-write master (session-bytes 13 67) 0 2)
+        (is equalp (session-bytes 13 67) (t::transport-read open 1))
+        (is equalp (session-bytes) (read-available master 0.05))
+        (let ((start (get-internal-real-time)))
+          (is equalp (session-bytes) (t::transport-read open 0.2))
+          (true (<= 0.15
+                    (/ (- (get-internal-real-time) start) internal-time-units-per-second)
+                    1.0))))
+      (true (canonical-p observer))
+      (fail (t::with-transport (open transport)
+              (false (canonical-p observer))
+              (error "boom"))
+          'simple-error)
+      (true (canonical-p observer))
+      (false (t::tty-transport-fd transport))
+      (fail (t::transport-read transport 0.1) 't::transport-error))))
+
+(define-test probe
+  :parent session
+  (let ((session (make-fake-session :xtversion "Fake(1)")))
+    (let ((probe (t::session-probe session)))
+      (is string= "?6c" (getf probe :da1))
+      (is = 6 (getf probe :da1-pp))
+      (is eq :csi (t::control-kind (getf probe :da1-control)))
+      (is string= ">41;412;0c" (getf probe :da2))
+      (is string= "Fake(1)" (getf probe :xtversion))
+      (is equal '(24 80) (getf probe :geometry))
+      (is eq :18t (getf probe :geometry-source))
+      (is eq probe (t::session-probe-result session))))
+  (multiple-value-bind (session fake) (make-fake-session :answers-window-size nil
+                                                         :da1 "?1;2;4c")
+    (t::session-send session '(:csi "3;7" #\H))
+    (let ((probe (t::session-probe session)))
+      (is string= "?1;2;4c" (getf probe :da1))
+      (is = 1 (getf probe :da1-pp))
+      (is equal '(24 80) (getf probe :geometry))
+      (is eq :cpr (getf probe :geometry-source))
+      (false (getf probe :xtversion)))
+    (is = 3 (fake-row fake))
+    (is = 7 (fake-col fake)))
+  (multiple-value-bind (session fake) (make-fake-session :chunk-size 1)
+    (declare (ignore fake))
+    (is equal '(24 80) (getf (t::session-probe session) :geometry))))
+
+(define-test query
+  :parent session
+  (let ((session (make-fake-session)))
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\c)))
+      (true seen)
+      (is = 1 (length replies))
+      (is string= ">" (t::control-private (first replies))))
+    (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[c" #\Esc))))
+    (false (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[6n" #\Esc))))))
+
+(define-test da1-request-switches-sentinel
+  :parent session
+  (let ((session (make-fake-session)))
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi "" #\c)))
+      (true seen)
+      (is = 1 (length replies))
+      (is string= "?" (t::control-private (first replies)))
+      (is eql #\c (t::control-final (first replies))))
+    (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[6n" #\Esc)))))
+  (let ((session (make-fake-session)))
+    (t::session-send session '(:csi "0" #\c))
+    (multiple-value-bind (replies seen) (t::session-query session '())
+      (true seen)
+      (is = 1 (length replies))
+      (is eql #\c (t::control-final (first replies)))))
+  (let ((session (make-fake-session)))
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi "6" #\n)))
+      (true seen)
+      (is = 1 (length replies))
+      (is eql #\R (t::control-final (first replies))))
+    (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[c" #\Esc)))))
+  (let ((session (make-fake-session)))
+    (fail (t::session-query session '((:csi "" #\c) (:csi "6" #\n))) 't::protocol-error)))
+
+(define-test query-drops-text
+  :parent session
+  (let* ((transport (make-instance
+                     't::scripted-transport
+                     :responder (lambda (octets)
+                                  (if (search (session-ascii (format nil "~C[c" #\Esc)) octets)
+                                      (session-ascii (format nil "noise~C[?6c" #\Esc))
+                                      (session-ascii (format nil "~C[>1;2c" #\Esc))))))
+         (session (make-instance 't::session :transport transport :timeout 0.05)))
+    (t::transport-open transport)
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\c)))
+      (true seen)
+      (is equal '(:csi) (mapcar #'t::control-kind replies)))))
+
+(define-test cpr
+  :parent session
+  (let ((session (make-fake-session)))
+    (t::session-send session '(:csi "5;10" #\H))
+    (is equal '(5 10) (multiple-value-list (t::session-cpr session)))
+    (t::session-send session '(:csi "2" #\A) '(:csi "3" #\C))
+    (is equal '(3 13) (multiple-value-list (t::session-cpr session)))
+    (t::session-send session '(:csi "5;20" #\r) '(:csi "?6" #\h) '(:csi "2;3" #\H))
+    (is equal '(2 3) (multiple-value-list (t::session-cpr session)))
+    (t::session-send session '(:csi "99" #\B))
+    (is equal '(16 3) (multiple-value-list (t::session-cpr session))))
+  (let ((session (make-fake-session :tmux-like t)))
+    (t::session-send session '(:csi "5;20" #\r) '(:csi "?6" #\h) '(:csi "2;3" #\H))
+    (is equal '(6 3) (multiple-value-list (t::session-cpr session)))))
+
+(define-test pending-wrap
+  :parent session
+  (let ((session (make-fake-session)))
+    (t::session-send session '(:csi "1;80" #\H) '(:text "x"))
+    (is equal '(1 80) (multiple-value-list (t::session-cpr session)))
+    (t::session-send session '(:text "y"))
+    (is equal '(2 2) (multiple-value-list (t::session-cpr session)))
+    (t::session-send session '(:csi "?7" #\l) '(:csi "3;80" #\H) '(:text "ab"))
+    (is equal '(3 80) (multiple-value-list (t::session-cpr session))))
+  (let ((session (make-fake-session :tmux-like t)))
+    (t::session-send session '(:csi "1;80" #\H) '(:text "x"))
+    (is equal '(1 81) (multiple-value-list (t::session-cpr session)))
+    (t::session-send session '(:text "y"))
+    (is equal '(2 2) (multiple-value-list (t::session-cpr session)))))
+
+(define-test reset
+  :parent session
+  (multiple-value-bind (session fake) (make-fake-session)
+    (let ((probe (t::session-probe session)))
+      (t::session-send session '(:csi "5;20" #\r) '(:csi "?6" #\h) '(:csi "?7" #\l)
+                       '(:csi "4;80" #\H) '(:text "x"))
+      (t::session-clear-transcript session)
+      (multiple-value-bind (ok detail) (t::session-reset session probe)
+        (true ok)
+        (false detail))
+      (false (fake-origin-mode fake))
+      (true (fake-autowrap fake))
+      (is = 1 (fake-top fake))
+      (is = 24 (fake-bottom fake))
+      (is equal '(1 1) (multiple-value-list (t::session-cpr session)))
+      (false (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[!p" #\Esc))))
+      (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C<" #\Esc))))
+      (multiple-value-bind (ok detail) (t::session-reset session '(:geometry (25 80) :da1-pp 64))
+        (false ok)
+        (true (stringp detail)))
+      (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[!p" #\Esc)))))))
+
+(define-test silent-terminal
+  :parent session
+  (multiple-value-bind (session fake) (make-fake-session :silent t)
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\c)))
+      (false replies)
+      (false seen))
+    (false (t::session-cpr session))
+    (let ((probe (t::session-probe session)))
+      (false (getf probe :da1))
+      (false (getf probe :da2))
+      (false (getf probe :geometry))
+      (false (getf probe :geometry-source)))
+    (multiple-value-bind (ok detail) (t::session-reset session '(:geometry (24 80)))
+      (false ok)
+      (true (stringp detail)))
+    (true (plusp (length (fake-received fake))))))
+
+(define-test collect-timeout
+  :parent session
+  (let* ((transport (make-instance 't::scripted-transport
+                                   :responder (lambda (octets)
+                                                (declare (ignore octets))
+                                                (session-ascii "text"))))
+         (session (make-instance 't::session :transport transport :timeout 0.05)))
+    (t::transport-open transport)
+    (multiple-value-bind (replies seen)
+        (t::session-collect session '(:csi :final #\R) '(:csi "6" #\n))
+      (false seen)
+      (is equal '(:text) (mapcar #'t::control-kind replies)))
+    (is = 2 (length (t::session-transcript session)))
+    (t::session-clear-transcript session)
+    (is = 0 (length (t::session-transcript session)))))
+
+(define-test late-sentinel-reply-is-not-taken-for-the-next-one
+  :parent session
+  (multiple-value-bind (session fake) (make-unreliable-session :late '(3))
+    (declare (ignore fake))
+    (t::session-send session '(:csi "3;7" #\H))
+    (t::session-cpr session)
+    (t::session-send session '(:csi "10;20" #\H))
+    (is equal '(10 20) (multiple-value-list (t::session-cpr session)))
+    (t::session-send session '(:csi "1;1" #\H))
+    (is equal '(1 1) (multiple-value-list (t::session-cpr session)))
+    (false (t::session-outstanding session))
+    (false (t::session-pending session))))
+
+(define-test late-replies-of-a-timed-out-query-are-dropped
+  :parent session
+  (multiple-value-bind (session fake) (make-unreliable-session :late '(2 3))
+    (declare (ignore fake))
+    (t::session-send session '(:csi "3;7" #\H))
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\c)))
+      (false replies)
+      (false seen))
+    (t::session-send session '(:csi "10;20" #\H))
+    (is equal '(10 20) (multiple-value-list (t::session-cpr session)))))
+
+(define-test lost-sentinel-reply-costs-one-timeout
+  :parent session
+  (multiple-value-bind (session fake) (make-unreliable-session :lost '(3))
+    (declare (ignore fake))
+    (t::session-send session '(:csi "3;7" #\H))
+    (is equal '(3 7) (multiple-value-list (t::session-cpr session)))
+    (true (t::session-outstanding session))
+    (t::session-send session '(:csi "10;20" #\H))
+    (is equal '(10 20) (multiple-value-list (t::session-cpr session)))
+    (false (t::session-outstanding session))
+    (t::session-send session '(:csi "4;4" #\H))
+    (is equal '(4 4) (multiple-value-list (t::session-cpr session)))))
+
+(define-test stale-cpr-sentinel-is-not-read-as-a-position
+  :parent session
+  (multiple-value-bind (session fake) (make-unreliable-session :late '(3))
+    (declare (ignore fake))
+    (t::session-send session '(:csi "5;5" #\H))
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi "" #\c)))
+      (is equal '("CSI ?6c") (mapcar #'t::control-string replies))
+      (false seen))
+    (t::session-send session '(:csi "8;9" #\H))
+    (is equal '(8 9) (multiple-value-list (t::session-cpr session)))))
+
+(define-test settle-waits-for-outstanding-sentinels
+  :parent session
+  (multiple-value-bind (session fake) (make-unreliable-session :late '(2))
+    (declare (ignore fake))
+    (t::session-cpr session)
+    (true (t::session-outstanding session))
+    (t::session-send session '(:csi "1;1" #\H))
+    (true (t::session-settle session))
+    (false (t::session-outstanding session))))
+
+(define-test sentinel-avoids-the-expected-reply
+  :parent session
+  (is eq :cpr (t::sentinel-avoiding '(:csi :private "?" :params (6) :final #\c)))
+  (is eq :cpr (t::sentinel-avoiding '(:csi :private :any :final #\c)))
+  (is eq :da1 (t::sentinel-avoiding '(:csi :final #\R)))
+  (is eq nil (t::sentinel-avoiding '(:csi :private ">" :final #\c)))
+  (is eq nil (t::sentinel-avoiding '(:dcs :payload (:str))))
+  (let* ((transport (make-instance
+                     't::scripted-transport
+                     :responder (lambda (octets)
+                                  (cond ((search (session-ascii (format nil "~CZ" #\Esc)) octets)
+                                         (session-ascii (format nil "~C[?6c" #\Esc)))
+                                        ((search (session-ascii (format nil "~C[c" #\Esc)) octets)
+                                         (session-ascii (format nil "~C[?6c" #\Esc)))
+                                        ((search (session-ascii (format nil "~C[6n" #\Esc)) octets)
+                                         (session-ascii (format nil "~C[1;1R" #\Esc)))
+                                        (t (t::empty-octets))))))
+         (session (make-instance 't::session :transport transport :timeout 0.05)))
+    (t::transport-open transport)
+    (multiple-value-bind (replies seen) (t::session-query session '((:esc #\Z)))
+      (true seen)
+      (is equal '("CSI ?6c") (mapcar #'t::control-string replies)))
+    (false (t::session-pending session))))
+
+(define-test cpr-defaults
+  :parent session
+  (flet ((cpr-of (body)
+           (let ((parser (t::make-reply-parser)))
+             (t::cpr-position (first (t::feed-parser parser (session-ascii (format nil "~C[~A" #\Esc body))))))))
+    (is equal '(1 1) (cpr-of "R"))
+    (is equal '(1 1) (cpr-of ";R"))
+    (is equal '(3 1) (cpr-of "3R"))
+    (is equal '(1 7) (cpr-of ";7R"))
+    (is equal '(1 1) (cpr-of "0;0R"))
+    (is equal '(12 40) (cpr-of "12;40R"))
+    (false (cpr-of "1;2;3R"))
+    (false (cpr-of "?1;2R"))
+    (false (cpr-of "1;2c"))))
+
+(define-test keyboard-controls-are-not-replies
+  :parent session
+  (let* ((transport (make-instance
+                     't::scripted-transport
+                     :responder (lambda (octets)
+                                  (if (search (session-ascii (format nil "~C[c" #\Esc)) octets)
+                                      (session-bytes 7 27 91 63 54 99)
+                                      (t::empty-octets)))))
+         (session (make-instance 't::session :transport transport :timeout 0.05)))
+    (t::transport-open transport)
+    (multiple-value-bind (replies seen) (t::session-query session '((:csi ">" #\c)))
+      (true seen)
+      (false replies)))
+  (let* ((transport (make-instance 't::scripted-transport
+                                   :responder (lambda (octets)
+                                                (declare (ignore octets))
+                                                (session-bytes 3))))
+         (session (make-instance 't::session :transport transport :timeout 0.05)))
+    (t::transport-open transport)
+    (fail (t::session-query session '((:csi ">" #\c))) 't::run-aborted)))
+
+(define-test close-swallows-late-input
+  :parent session
+  (with-pty (master slave-path observer)
+    (let ((transport (make-instance 't::tty-transport :path slave-path :quiet-period 0.2)))
+      (t::transport-open transport)
+      (let ((writer (sb-thread:make-thread
+                     (lambda ()
+                       (sleep 0.1)
+                       (sb-unix:unix-write master (session-ascii "late") 0 4)))))
+        (t::transport-close transport)
+        (sb-thread:join-thread writer))
+      (true (canonical-p observer))
+      (is equalp (session-bytes) (read-available master 0.2)))))

@@ -1,0 +1,544 @@
+(in-package #:ttest)
+
+(defparameter *standard-statuses* '(:stub :draft :active))
+
+(defparameter *behaviour-statuses*
+  '(:draft :verified :verified-provisional :disputed :misattributed))
+
+(defparameter *c0-names*
+  '(:nul :bel :bs :ht :lf :vt :ff :cr :so :si :can :sub :esc :del))
+
+(defun catalog-id (id)
+  (etypecase id
+    (string (string-downcase id))
+    (symbol (string-downcase (symbol-name id)))))
+
+(defun catalog-fail (where control &rest arguments)
+  (let ((message (apply #'format nil control arguments)))
+    (error 'catalog-error
+           :message message
+           :problems (list (make-problem :severity :error :message message :where where)))))
+
+(defun find-standard (catalog id)
+  (or (gethash (catalog-id id) (catalog-standards catalog))
+      (catalog-fail id "unknown standard ~A" id)))
+
+(defun find-behaviour (catalog id)
+  (or (gethash (catalog-id id) (catalog-behaviours catalog))
+      (catalog-fail id "unknown behaviour ~A" id)))
+
+(defun find-subject (catalog id)
+  (or (gethash (catalog-id id) (catalog-subjects catalog))
+      (catalog-fail id "unknown subject ~A" id)))
+
+(defun note-duplicate (catalog kind id)
+  (push (list kind id) (catalog-duplicates catalog)))
+
+(defun add-unique (catalog table kind id item)
+  (if (nth-value 1 (gethash id table))
+      (note-duplicate catalog kind id)
+      (setf (gethash id table) item)))
+
+(defun catalog-add (catalog item &optional file)
+  (etypecase item
+    (standard
+     (add-unique catalog (catalog-standards catalog) :standard (standard-id item) item)
+     (pushnew (standard-id item) (catalog-standard-order catalog) :test #'string=))
+    (behaviour
+     (let ((id (behaviour-id item)))
+       (unless (nth-value 1 (gethash id (catalog-behaviours catalog)))
+         (setf (gethash (behaviour-home item) (catalog-behaviours-by-home catalog))
+               (append (gethash (behaviour-home item) (catalog-behaviours-by-home catalog))
+                       (list item)))
+         (when file
+           (setf (gethash id (catalog-locations catalog)) file)))
+       (add-unique catalog (catalog-behaviours catalog) :behaviour id item)))
+    (override
+     (let ((existing (gethash (override-in item) (catalog-overrides catalog))))
+       (if (find (override-of item) existing :key #'override-of :test #'string=)
+           (note-duplicate catalog :override
+                           (format nil "~A in ~A" (override-of item) (override-in item)))
+           (setf (gethash (override-in item) (catalog-overrides catalog))
+                 (append existing (list item))))
+       (when file
+         (setf (gethash (format nil "override:~A:~A" (override-in item) (override-of item))
+                        (catalog-locations catalog))
+               file))))
+    (subject
+     (add-unique catalog (catalog-subjects catalog) :subject (subject-id item) item))
+    (source
+     (add-unique catalog (catalog-sources catalog) :source (source-id item) item))
+    (versions
+     (if (catalog-versions catalog)
+         (note-duplicate catalog :versions "versions")
+         (setf (catalog-versions catalog) item))))
+  catalog)
+
+(defun finish-catalog (catalog)
+  (setf (catalog-standard-order catalog) (reverse (catalog-standard-order catalog)))
+  (loop for subject being the hash-values of (catalog-subjects catalog)
+        unless (subject-version subject)
+          do (setf (subject-version subject) (resolve-subject-version catalog subject)))
+  catalog)
+
+(defun catalog-from-forms (forms)
+  (let ((catalog (make-catalog)))
+    (dolist (form forms)
+      (catalog-add catalog (parse-data-form form nil)))
+    (finish-catalog catalog)))
+
+(defun system-root ()
+  (asdf:system-source-directory "ttest"))
+
+(defun sorted-files (root pattern)
+  (sort (directory (merge-pathnames pattern root)) #'string< :key #'namestring))
+
+(defun load-data-file (catalog pathname allowed-type)
+  (dolist (form (read-data-file pathname))
+    (let ((item (parse-data-form form pathname)))
+      (unless (typep item allowed-type)
+        (data-fail pathname form "a ~(~A~) form does not belong in this file" (type-of item)))
+      (catalog-add catalog item pathname))))
+
+(defun load-required-file (catalog root name allowed-type)
+  (let ((pathname (merge-pathnames name root)))
+    (unless (probe-file pathname)
+      (data-fail pathname nil "missing catalog file"))
+    (load-data-file catalog pathname allowed-type)))
+
+(defun load-catalog (&optional (root (system-root)))
+  (let ((catalog (make-catalog :root root)))
+    (load-required-file catalog root "standards/index.lisp" 'standard)
+    (load-required-file catalog root "standards/sources.lisp" 'source)
+    (dolist (file (sorted-files root "standards/*/behaviours/*.lisp"))
+      (load-data-file catalog file 'behaviour))
+    (dolist (file (sorted-files root "standards/*/overrides.lisp"))
+      (load-data-file catalog file 'override))
+    (dolist (file (sorted-files root "subjects/*.lisp"))
+      (unless (string= (pathname-name file) "versions")
+        (load-data-file catalog file 'subject)))
+    (let ((versions (merge-pathnames "subjects/versions.lisp" root)))
+      (when (probe-file versions)
+        (load-data-file catalog versions 'versions)))
+    (finish-catalog catalog)))
+
+(defun resolve-subject-version (catalog subject)
+  (let ((subject (if (subject-p subject) subject (find-subject catalog subject)))
+        (versions (catalog-versions catalog)))
+    (or (subject-version subject)
+        (and versions
+             (subject-nixpkgs-attr subject)
+             (cdr (assoc (subject-nixpkgs-attr subject) (versions-attrs versions)
+                         :test #'string=))))))
+
+(defun c3-merge (sequences where)
+  (let ((sequences (remove nil sequences))
+        (result '()))
+    (loop while sequences
+          do (let ((candidate
+                     (loop for sequence in sequences
+                           for head = (first sequence)
+                           unless (some (lambda (other)
+                                          (member head (rest other) :test #'string=))
+                                        sequences)
+                             return head)))
+               (unless candidate
+                 (catalog-fail where "inconsistent includes hierarchy below ~A: no C3 linearisation"
+                               where))
+               (push candidate result)
+               (setf sequences
+                     (remove nil (mapcar (lambda (sequence)
+                                           (if (string= (first sequence) candidate)
+                                               (rest sequence)
+                                               sequence))
+                                         sequences)))))
+    (nreverse result)))
+
+(defun linearize (catalog id)
+  (let ((memo (make-id-table)))
+    (labels ((linearise (id visiting)
+               (or (gethash id memo)
+                   (progn
+                     (when (member id visiting :test #'string=)
+                       (catalog-fail id "includes cycle through ~A" id))
+                     (let* ((parents (mapcar #'edge-target
+                                             (standard-includes (find-standard catalog id))))
+                            (parent-orders (mapcar (lambda (parent)
+                                                     (linearise parent (cons id visiting)))
+                                                   parents)))
+                       (setf (gethash id memo)
+                             (cons id (c3-merge (append parent-orders (list parents)) id))))))))
+      (linearise (catalog-id id) '()))))
+
+(defun version-parts (version)
+  (let ((text (princ-to-string version)))
+    (loop for start = 0 then (1+ end)
+          for end = (position #\. text :start start)
+          for part = (subseq text start end)
+          collect (or (parse-integer part :junk-allowed t) part)
+          while end)))
+
+(defun version-compare (a b)
+  (loop with left-parts = (version-parts a)
+        with right-parts = (version-parts b)
+        while (or left-parts right-parts)
+        do (let* ((left (if left-parts (pop left-parts) 0))
+                  (right (if right-parts (pop right-parts) 0))
+                  (order (cond ((and (integerp left) (integerp right))
+                               (signum (- left right)))
+                              (t (let ((left (princ-to-string left))
+                                       (right (princ-to-string right)))
+                                   (cond ((string< left right) -1)
+                                         ((string> left right) 1)
+                                         (t 0)))))))
+             (unless (zerop order)
+               (return-from version-compare order))))
+  0)
+
+(defun when-comparison (operator values)
+  (let ((test (cond ((string= operator "=") #'zerop)
+                    ((string= operator "/=") (lambda (order) (/= 0 order)))
+                    ((string= operator "<") #'minusp)
+                    ((string= operator "<=") (lambda (order) (<= order 0)))
+                    ((string= operator ">") #'plusp)
+                    ((string= operator ">=") (lambda (order) (>= order 0))))))
+    (and test
+         (notany #'null values)
+         (loop for (left right) on values
+               while right
+               always (funcall test (version-compare left right))))))
+
+(defun evaluate-when (form bindings)
+  (cond ((keywordp form) (getf bindings form))
+        ((atom form) form)
+        (t (let ((operator (symbol-name (first form)))
+                 (arguments (rest form)))
+             (flet ((evaluate (argument) (evaluate-when argument bindings)))
+               (cond ((string= operator "AND") (every #'evaluate arguments))
+                     ((string= operator "OR") (some #'evaluate arguments))
+                     ((string= operator "NOT") (not (evaluate (first arguments))))
+                     ((member operator '("=" "/=" "<" "<=" ">" ">=") :test #'string=)
+                      (when-comparison operator (mapcar #'evaluate arguments)))
+                     (t (catalog-fail nil "unknown :when operator ~A" operator))))))))
+
+(defun when-holds-p (predicate bindings)
+  (or (null predicate) (and (evaluate-when predicate bindings) t)))
+
+(defun own-behaviours (catalog id)
+  (gethash id (catalog-behaviours-by-home catalog)))
+
+(defun behaviour-function-names (behaviour)
+  (handler-case (sequence-names (behaviour-sequences behaviour))
+    (protocol-error (condition)
+      (catalog-fail (behaviour-id behaviour) "~A: ~A"
+                    (behaviour-id behaviour) (ttest-error-message condition)))))
+
+(defun edge-admits-p (edge behaviour)
+  (and (or (null (edge-functions edge))
+           (intersection (behaviour-function-names behaviour)
+                         (edge-functions edge)
+                         :test #'string=))
+       (not (member (behaviour-id behaviour) (edge-except edge) :test #'string=))))
+
+(defun admissions (catalog id bindings memo)
+  (multiple-value-bind (known found) (gethash id memo)
+    (when found
+      (return-from admissions known)))
+  (let ((seen (make-id-table))
+        (result '()))
+    (flet ((admit (behaviour provenance context)
+             (unless (gethash (behaviour-id behaviour) seen)
+               (setf (gethash (behaviour-id behaviour) seen) t)
+               (push (list behaviour provenance context) result))))
+      (dolist (behaviour (own-behaviours catalog id))
+        (when (when-holds-p (behaviour-when behaviour) bindings)
+          (admit behaviour (list id) nil)))
+      (dolist (edge (standard-includes (find-standard catalog id)))
+        (loop for (behaviour provenance context) in (admissions catalog (edge-target edge)
+                                                                bindings memo)
+              when (edge-admits-p edge behaviour)
+                do (admit behaviour
+                          (cons id provenance)
+                          (or context (and (edge-under edge) edge))))))
+    (setf (gethash id memo) (nreverse result))))
+
+(defun nearest-override (catalog behaviour-id order)
+  (loop for standard-id in order
+        for override = (find behaviour-id (gethash standard-id (catalog-overrides catalog))
+                             :key #'override-of :test #'string=)
+        when override
+          return override))
+
+(defun override-conflicts (catalog id)
+  (let* ((order (linearize catalog id))
+         (effective (mapcar (lambda (entry) (behaviour-id (resolved-behaviour entry)))
+                            (effective-behaviours catalog id)))
+         (overriders (make-id-table))
+         (conflicts '()))
+    (dolist (standard-id order)
+      (dolist (override (gethash standard-id (catalog-overrides catalog)))
+        (when (member (override-of override) effective :test #'string=)
+          (push standard-id (gethash (override-of override) overriders)))))
+    (dolist (of effective (nreverse conflicts))
+      (let* ((candidates (reverse (gethash of overriders)))
+             (nearest (remove-if (lambda (candidate)
+                                   (some (lambda (other)
+                                           (and (string/= other candidate)
+                                                (member candidate (linearize catalog other)
+                                                        :test #'string=)))
+                                         candidates))
+                                 candidates)))
+        (when (rest nearest)
+          (push (cons of nearest) conflicts))))))
+
+(defun authoring-rank (catalog behaviour order)
+  (list (or (position (behaviour-home behaviour) order :test #'string=) (length order))
+        (position behaviour (own-behaviours catalog (behaviour-home behaviour)))))
+
+(defun rank< (left right)
+  (loop for a in left
+        for b in right
+        do (cond ((< a b) (return t))
+                 ((> a b) (return nil)))))
+
+(defun effective-behaviours (catalog id &key bindings)
+  (let* ((id (catalog-id id))
+         (order (linearize catalog id))
+         (entries (stable-sort (copy-list (admissions catalog id bindings (make-id-table)))
+                               #'rank<
+                               :key (lambda (entry) (authoring-rank catalog (first entry) order)))))
+    (loop for (behaviour provenance context) in entries
+          for override = (nearest-override catalog (behaviour-id behaviour) order)
+          collect (make-resolved :behaviour behaviour
+                                 :tests (if override
+                                            (override-tests override)
+                                            (behaviour-tests behaviour))
+                                 :provenance provenance
+                                 :overridden-in (and override (override-in override))
+                                 :context context))))
+
+(defun c0-name-p (x)
+  (member x *c0-names*))
+
+(defun name-options-p (options)
+  (or (null options)
+      (and (= 2 (length options))
+           (eq (first options) :name)
+           (stringp (second options)))))
+
+(defun sequence-form-problem (form)
+  (if (not (and (consp form) (proper-list-p form)))
+      (format nil "~S is not a sequence form" form)
+      (let ((valid
+              (case (first form)
+                (:csi (and (<= 3 (length form))
+                           (stringp (second form))
+                           (characterp (third form))
+                           (<= #x40 (char-code (third form)) #x7e)
+                           (name-options-p (cdddr form))))
+                (:esc (and (<= 2 (length form))
+                           (typep (second form) '(or string character))
+                           (name-options-p (cddr form))))
+                ((:dcs :osc :apc) (and (<= 2 (length form))
+                                       (stringp (second form))
+                                       (name-options-p (cddr form))))
+                (:text (and (= 2 (length form)) (stringp (second form))))
+                (:c0 (and (rest form) (every #'c0-name-p (rest form))))
+                (:bytes (and (rest form)
+                             (every (lambda (x) (typep x '(unsigned-byte 8))) (rest form))))
+                (:repeat (and (<= 3 (length form)) (typep (second form) '(integer 0))))
+                (t (return-from sequence-form-problem
+                     (format nil "unknown sequence form ~S" form))))))
+        (cond ((not valid) (format nil "malformed ~A form ~S" (first form) form))
+              ((eq (first form) :repeat) (some #'sequence-form-problem (cddr form)))))))
+
+(defparameter *step-kinds* '(:send :expect-cursor :expect-reply :expect-no-reply))
+
+(defun send-forms (steps)
+  (loop for step-form in steps
+        when (and (consp step-form) (eq (first step-form) :send))
+          append (rest step-form)))
+
+(defun cursor-position-spec-p (spec)
+  (or (integerp spec)
+      (and (consp spec)
+           (proper-list-p spec)
+           (member (first spec) '(:rows :cols))
+           (typep (rest spec) '(or null (cons integer null))))))
+
+(defun step-problem (step-form)
+  (if (not (and (consp step-form) (proper-list-p step-form)
+                (member (first step-form) *step-kinds*)))
+      (format nil "~S is not a test step (~{~(~S~)~^, ~})" step-form *step-kinds*)
+      (destructuring-bind (kind &rest arguments) step-form
+        (ecase kind
+          (:send nil)
+          (:expect-cursor
+           (unless (and (= 2 (length arguments)) (every #'cursor-position-spec-p arguments))
+             (format nil "~S needs ROW and COL, each an integer or (:rows [N]) / (:cols [N])"
+                     step-form)))
+          (:expect-reply
+           (if (/= 1 (length arguments))
+               (format nil "~S takes exactly one reply pattern" step-form)
+               (handler-case (progn (check-pattern (first arguments)) nil)
+                 (protocol-error (condition) (ttest-error-message condition)))))
+          (:expect-no-reply
+           (when arguments
+             (format nil "~S takes no arguments" step-form)))))))
+
+(defun doc-citation-ids (sources)
+  (loop for citation in (if (proper-list-p sources) sources (list sources))
+        collect (if (and (consp citation) (eq (first citation) :doc) (second citation))
+                    (catalog-id (second citation))
+                    citation)))
+
+(defun sorted-hash-keys (table)
+  (sort (loop for key being the hash-keys of table collect key) #'string<))
+
+(defun all-behaviours (catalog)
+  (loop for home in (sorted-hash-keys (catalog-behaviours-by-home catalog))
+        append (own-behaviours catalog home)))
+
+(defun all-overrides (catalog)
+  (loop for in in (sorted-hash-keys (catalog-overrides catalog))
+        append (gethash in (catalog-overrides catalog))))
+
+(defun directory-standard-id (file levels-up)
+  (and file
+       (catalog-id (car (last (pathname-directory file) levels-up)))))
+
+(defun validate-catalog (catalog)
+  (let ((problems '()))
+    (labels ((report (severity where control &rest arguments)
+               (push (make-problem :severity severity
+                                   :message (apply #'format nil control arguments)
+                                   :where where)
+                     problems))
+             (error-at (where control &rest arguments)
+               (apply #'report :error where control arguments))
+             (known-standard-p (id) (gethash id (catalog-standards catalog)))
+             (known-behaviour-p (id) (gethash id (catalog-behaviours catalog)))
+             (check-sources (where sources)
+               (dolist (citation (doc-citation-ids sources))
+                 (cond ((not (stringp citation))
+                        (error-at where "malformed source citation ~S" citation))
+                       ((not (gethash citation (catalog-sources catalog)))
+                        (error-at where "source :doc ~A is not in sources.lisp" citation)))))
+             (check-forms (where forms)
+               (dolist (form forms)
+                 (let ((problem (sequence-form-problem form)))
+                   (when problem (error-at where "~A" problem)))))
+             (check-tests (where tests)
+               (let ((slugs '()))
+                 (dolist (test tests)
+                   (when (member (ttest-case-slug test) slugs)
+                     (error-at where "duplicate test slug ~S" (ttest-case-slug test)))
+                   (push (ttest-case-slug test) slugs)
+                   (dolist (step-form (append (ttest-case-setup test) (ttest-case-steps test)))
+                     (let ((problem (step-problem step-form)))
+                       (when problem (error-at (ttest-case-id test) "~A" problem))))
+                   (check-forms (ttest-case-id test) (send-forms (ttest-case-setup test)))
+                   (check-forms (ttest-case-id test) (send-forms (ttest-case-steps test))))))
+             (check-eff (where id)
+               (handler-case (progn (effective-behaviours catalog id) t)
+                 (catalog-error (condition)
+                   (error-at where "~A" (ttest-error-message condition))
+                   nil))))
+      (loop for (kind id) in (reverse (catalog-duplicates catalog))
+            do (error-at id "duplicate ~(~A~) id ~A" kind id))
+      (dolist (id (catalog-standard-order catalog))
+        (let ((standard (gethash id (catalog-standards catalog))))
+          (unless (member (standard-status standard) *standard-statuses*)
+            (error-at id "bad standard :status ~S" (standard-status standard)))
+          (dolist (edge (standard-includes standard))
+            (unless (known-standard-p (edge-target edge))
+              (error-at id "includes unknown standard ~A" (edge-target edge)))
+            (dolist (except (edge-except edge))
+              (unless (known-behaviour-p except)
+                (report :warning id ":except names unknown behaviour ~A" except)))
+            (check-forms id (remove nil (list (edge-enter edge) (edge-exit edge)))))
+          (dolist (target (standard-emulates standard))
+            (unless (known-standard-p target)
+              (error-at id "emulates unknown standard ~A" target)))
+          (dolist (adopted (standard-adopts standard))
+            (let ((target (catalog-id (if (consp adopted) (first adopted) adopted))))
+              (unless (known-standard-p target)
+                (error-at id "adopts unknown standard ~A" target))))
+          (check-sources id (standard-sources standard))))
+      (when (every (lambda (id)
+                     (every #'known-standard-p
+                            (mapcar #'edge-target
+                                    (standard-includes (gethash id (catalog-standards catalog))))))
+                   (catalog-standard-order catalog))
+        (dolist (id (catalog-standard-order catalog))
+          (when (check-eff id id)
+            (loop for (of . standards) in (override-conflicts catalog id)
+                  do (error-at id "~A is overridden by ~{~A~^ and ~}, none of which includes the others; ~A must override it to resolve the conflict"
+                               of standards id)))))
+      (dolist (behaviour (all-behaviours catalog))
+        (let* ((id (behaviour-id behaviour))
+               (origin (behaviour-origin behaviour))
+               (directory-id (directory-standard-id (gethash id (catalog-locations catalog)) 2)))
+          (unless (known-standard-p (behaviour-home behaviour))
+            (error-at id "home ~A is not a standard" (behaviour-home behaviour)))
+          (when (and directory-id (string/= directory-id (behaviour-home behaviour)))
+            (error-at id "authored under standards/~A/ but its home is ~A"
+                      directory-id (behaviour-home behaviour)))
+          (dolist (origin-id (cond ((stringp origin) (list origin))
+                                   ((consp origin) (rest origin))))
+            (unless (known-standard-p origin-id)
+              (error-at id "origin ~A is not a standard" origin-id)))
+          (let ((alternative (behaviour-alternative-to behaviour)))
+            (when (and alternative (not (known-behaviour-p alternative)))
+              (error-at id ":alternative-to unknown behaviour ~A" alternative)))
+          (dolist (assumed (behaviour-assumes behaviour))
+            (unless (known-behaviour-p assumed)
+              (error-at id ":assumes unknown behaviour ~A" assumed)))
+          (unless (member (behaviour-status behaviour) *behaviour-statuses*)
+            (error-at id "bad behaviour :status ~S" (behaviour-status behaviour)))
+          (unless (behaviour-tests behaviour)
+            (report :warning id "behaviour has no tests"))
+          (check-forms id (behaviour-sequences behaviour))
+          (check-tests id (behaviour-tests behaviour))
+          (check-sources id (behaviour-sources behaviour))))
+      (dolist (override (all-overrides catalog))
+        (let* ((in (override-in override))
+               (of (override-of override))
+               (where (format nil "override of ~A in ~A" of in))
+               (directory-id (directory-standard-id
+                              (gethash (format nil "override:~A:~A" in of)
+                                       (catalog-locations catalog))
+                              1)))
+          (when (and directory-id (string/= directory-id in))
+            (error-at where "authored under standards/~A/ but :in is ~A" directory-id in))
+          (cond ((not (known-standard-p in))
+                 (error-at where ":in names unknown standard ~A" in))
+                ((not (known-behaviour-p of))
+                 (error-at where ":of names unknown behaviour ~A" of))
+                (t (let ((effective (ignore-errors (effective-behaviours catalog in))))
+                     (unless (find of effective
+                                   :key (lambda (entry) (behaviour-id (resolved-behaviour entry)))
+                                   :test #'string=)
+                       (error-at where "~A is not in eff(~A)" of in)))))
+          (check-tests where (override-tests override))))
+      (loop for id being the hash-keys of (catalog-subjects catalog)
+              using (hash-value subject)
+            do (dolist (claim (subject-declared-claims subject))
+                 (unless (known-standard-p claim)
+                   (error-at id "declared claim ~A is not a standard" claim)))))
+    (nreverse problems)))
+
+(defun check-catalog (catalog)
+  (let* ((problems (validate-catalog catalog))
+         (errors (remove :warning problems :key #'problem-severity)))
+    (when errors
+      (error 'catalog-error
+             :problems errors
+             :message (format nil "catalog has ~D error~:P:~{~%  ~A~}"
+                              (length errors)
+                              (mapcar (lambda (problem)
+                                        (format nil "~@[~A: ~]~A"
+                                                (problem-where problem)
+                                                (problem-message problem)))
+                                      errors))))
+    (values catalog problems)))

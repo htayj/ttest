@@ -1,0 +1,117 @@
+(in-package #:ttest)
+
+(defstruct standard
+  (id "" :type string)
+  name
+  summary
+  kind
+  tier
+  level
+  (includes '() :type list)
+  (emulates '() :type list)
+  adopts
+  parameters
+  (encoding :ecma-48 :type keyword)
+  (transport :inside :type keyword)
+  reference-impl
+  identify
+  sources
+  status)
+
+(defstruct edge
+  (target "" :type string)
+  (functions '() :type list)
+  (except '() :type list)
+  (under '() :type list)
+  enter
+  exit)
+
+(defstruct behaviour
+  (id "" :type string)
+  (home "" :type string)
+  origin
+  alternative-to
+  title
+  description
+  (sequences '() :type list)
+  area
+  observability
+  encoding-axis
+  detection
+  (required t)
+  when
+  level
+  min-version
+  requires-config
+  (assumes '() :type list)
+  sources
+  status
+  (tests '() :type list)
+  notes)
+
+(defstruct ttest-case
+  (id "" :type string)
+  (slug nil :type (or null keyword))
+  kind
+  requires
+  (geometry '(:probe))
+  (setup '() :type list)
+  (steps '() :type list))
+
+(defstruct override
+  (of "" :type string)
+  (in "" :type string)
+  description
+  (tests '() :type list)
+  notes)
+
+(defstruct subject
+  (id "" :type string)
+  program
+  nixpkgs-attr
+  version
+  (declared-claims '() :type list)
+  config
+  launch
+  no-probe
+  notes)
+
+(defstruct source
+  (id "" :type string)
+  title
+  url
+  edition
+  retrieved
+  local)
+
+(defstruct versions
+  nixpkgs
+  (attrs '() :type list))
+
+(defstruct problem
+  (severity :error :type (member :error :warning))
+  (message "" :type string)
+  where)
+
+(defstruct resolved
+  behaviour
+  (tests '() :type list)
+  (provenance '() :type list)
+  overridden-in
+  context)
+
+(defun make-id-table ()
+  (make-hash-table :test 'equal))
+
+(defstruct catalog
+  (root nil)
+  (standards (make-id-table) :type hash-table)
+  (behaviours (make-id-table) :type hash-table)
+  (overrides (make-id-table) :type hash-table)
+  (subjects (make-id-table) :type hash-table)
+  (sources (make-id-table) :type hash-table)
+  (versions nil)
+  (standard-order '() :type list)
+  (behaviours-by-home (make-id-table) :type hash-table)
+  (locations (make-id-table) :type hash-table)
+  (duplicates '() :type list))
