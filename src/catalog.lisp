@@ -110,6 +110,11 @@
   (let ((catalog (make-catalog :root root)))
     (load-required-file catalog root "standards/index.lisp" 'standard)
     (load-required-file catalog root "standards/sources.lisp" 'source)
+    (dolist (file (sorted-files root "standards/*/sources.lisp"))
+      (load-data-file catalog file 'source))
+    (let ((registry (merge-pathnames "standards/functions.lisp" root)))
+      (when (probe-file registry)
+        (load-function-registry catalog registry)))
     (dolist (file (sorted-files root "standards/*/behaviours/*.lisp"))
       (load-data-file catalog file 'behaviour))
     (dolist (file (sorted-files root "standards/*/overrides.lisp"))
@@ -120,6 +125,8 @@
     (let ((versions (merge-pathnames "subjects/versions.lisp" root)))
       (when (probe-file versions)
         (load-data-file catalog versions 'versions)))
+    (dolist (file (sorted-files root "standards/*/verification.lisp"))
+      (load-verification-file catalog file))
     (finish-catalog catalog)))
 
 (defun resolve-subject-version (catalog subject)
@@ -389,15 +396,27 @@
                 (:bytes (and (rest form)
                              (every (lambda (x) (typep x '(unsigned-byte 8))) (rest form))))
                 (:repeat (and (<= 3 (length form)) (typep (second form) '(integer 0))))
+                (:decscl (decscl-form-p form))
                 (t (return-from sequence-form-problem
                      (format nil "unknown sequence form ~S" form))))))
         (cond ((not valid) (format nil "malformed ~A form ~S" (first form) form))
               ((eq (first form) :repeat) (some #'sequence-form-problem (cddr form)))))))
 
 (defparameter *step-kinds*
-  '(:send :expect-cursor :expect-reply :expect-no-reply :expect-grid :snapshot :show-observation))
+  '(:send :expect-cursor :expect-reply :expect-no-reply :expect-grid :snapshot :show-observation
+    :via :expect-mode :expect-status :expect-invalid-status :expect-cursor-report :expect-tab-stops
+    :expect-checksum :detect))
 
-(defparameter *assertion-step-kinds* '(:expect-cursor :expect-reply :expect-no-reply :expect-grid))
+(defparameter *assertion-step-kinds*
+  '(:expect-cursor :expect-reply :expect-no-reply :expect-grid :expect-mode :expect-status
+    :expect-invalid-status :expect-cursor-report :expect-tab-stops :expect-checksum))
+
+(defparameter *step-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply))
+
+(defparameter *step-mode-states*
+  '(:set :reset :permanently-set :permanently-reset :not-recognised))
+
+(defparameter *rendition-names* '(:bold :underline :blink :reverse :protected :invisible))
 
 (defun send-forms (steps)
   (loop for step-form in steps
@@ -419,7 +438,11 @@
            (:row (and (= 2 (length arguments))
                       (cursor-position-spec-p (first arguments))
                       (stringp (second arguments))))
-           (:cell (and (= 3 (length arguments))
+           (:cell (and (or (= 3 (length arguments))
+                           (and (= 5 (length arguments))
+                                (eq :attrs (fourth arguments))
+                                (proper-list-p (fifth arguments))
+                                (subsetp (fifth arguments) *rendition-names*)))
                        (cursor-position-spec-p (first arguments))
                        (cursor-position-spec-p (second arguments))
                        (stringp (third arguments))))
@@ -473,7 +496,109 @@
                (format nil "~S: :label must be a string" step-form))))))
 
 (defun assertion-step-p (step-form)
-  (and (consp step-form) (member (first step-form) *assertion-step-kinds*)))
+  (and (consp step-form)
+       (or (member (first step-form) *assertion-step-kinds*)
+           (and (eq :via (first step-form))
+                (proper-list-p step-form)
+                (rest step-form)
+                (every (lambda (group)
+                         (and (consp group) (proper-list-p group)
+                              (some #'assertion-step-p (rest group))))
+                       (rest step-form))))))
+
+(defun step-route-spec-p (spec)
+  (if (listp spec)
+      (and spec (proper-list-p spec) (every (lambda (route) (member route *step-routes*)) spec))
+      (member spec *step-routes*)))
+
+(defun step-mode-state-p (state)
+  (or (member state *step-mode-states*)
+      (and (consp state) (proper-list-p state) (eq :one-of (first state)) (rest state)
+           (every (lambda (inner) (member inner *step-mode-states*)) (rest state)))))
+
+(defun keyword-arguments-p (arguments allowed)
+  (and (proper-list-p arguments)
+       (evenp (length arguments))
+       (loop for (key) on arguments by #'cddr always (member key allowed))))
+
+(defun step-rectangle-p (rectangle)
+  (and (proper-list-p rectangle) (= 4 (length rectangle))
+       (every #'cursor-position-spec-p rectangle)))
+
+(defun status-params-problem (params)
+  (cond ((and (consp params) (eq :sgr-set (first params)))
+         (unless (every (lambda (n) (typep n '(integer 0))) (rest params))
+           (format nil ":params (:sgr-set …) takes SGR numbers, not ~S" params)))
+        (t (handler-case (progn (check-pattern (list :csi :params params)) nil)
+             (protocol-error (condition) (ttest-error-message condition))))))
+
+(defun via-problem (step-form groups)
+  (cond ((null groups)
+         (format nil "~S needs one or more (ROUTE-SPEC STEP…) groups" step-form))
+        (t (loop for group in groups
+                 thereis (cond ((not (and (consp group) (proper-list-p group) (rest group)))
+                                (format nil "~S: a :via group is (ROUTE-SPEC STEP…), not ~S" step-form group))
+                               ((not (step-route-spec-p (first group)))
+                                (format nil "~S: ~S is not a route or list of routes (~{~(~S~)~^ ~})"
+                                        step-form (first group) *step-routes*))
+                               (t (loop for inner in (rest group)
+                                        thereis (if (and (consp inner)
+                                                         (member (first inner) '(:via :snapshot :show-observation :detect)))
+                                                    (format nil "~S: a :via group may not nest :via, :snapshot, :show-observation or :detect (found ~(~S~))"
+                                                            step-form (first inner))
+                                                    (step-problem inner)))))))))
+
+(defun cursor-report-problem (step-form arguments)
+  (if (not (and arguments
+                (keyword-arguments-p arguments '(:row :col :page :origin :pending-wrap :attrs :gl :gr
+                                                 :g0 :g1 :g2 :g3 :charset-sizes))))
+      (format nil "~S takes one or more of :row :col :page :origin :pending-wrap :attrs :gl :gr :g0 :g1 :g2 :g3 :charset-sizes"
+              step-form)
+      (destructuring-bind (&key (row 1) (col 1) (page 1) origin pending-wrap attrs (gl 0) (gr 0)
+                             g0 g1 g2 g3 charset-sizes)
+          arguments
+        (declare (ignore origin pending-wrap))
+        (cond ((not (and (cursor-position-spec-p row) (cursor-position-spec-p col)))
+               (format nil "~S: :row and :col take position specs" step-form))
+              ((not (typep page '(integer 1)))
+               (format nil "~S: :page must be a positive integer" step-form))
+              ((not (and (proper-list-p attrs)
+                         (subsetp attrs '(:bold :underline :blink :reverse))))
+               (format nil "~S: :attrs is a list of :bold :underline :blink :reverse" step-form))
+              ((not (and (typep gl '(integer 0 3)) (typep gr '(integer 0 3))))
+               (format nil "~S: :gl and :gr are 0 to 3" step-form))
+              ((notevery (lambda (designator) (typep designator '(or null string)))
+                         (list g0 g1 g2 g3))
+               (format nil "~S: :g0 … :g3 are designator strings such as \"B\" or \"0\"" step-form))
+              ((not (or (null charset-sizes)
+                        (and (proper-list-p charset-sizes) (= 4 (length charset-sizes))
+                             (every (lambda (size) (member size '(94 96))) charset-sizes))))
+               (format nil "~S: :charset-sizes is a list of four 94s and 96s" step-form))))))
+
+(defun checksum-problem (step-form arguments)
+  (if (not (and arguments
+                (step-rectangle-p (first arguments))
+                (keyword-arguments-p (rest arguments) '(:equals :differs-from :reply-shape))))
+      (format nil "~S needs RECT (TOP LEFT BOTTOM RIGHT) and one of :equals (:rect …), :differs-from (:rect …) or :reply-shape t"
+              step-form)
+      (let ((options (rest arguments)))
+        (cond ((/= 1 (/ (length options) 2))
+               (format nil "~S takes exactly one of :equals, :differs-from and :reply-shape" step-form))
+              ((getf options :reply-shape)
+               (unless (eq t (getf options :reply-shape))
+                 (format nil "~S: :reply-shape takes t" step-form)))
+              (t (let ((other (or (getf options :equals) (getf options :differs-from))))
+                   (unless (and (consp other) (eq :rect (first other)) (step-rectangle-p (rest other)))
+                     (format nil "~S: compare with (:rect TOP LEFT BOTTOM RIGHT)" step-form))))))))
+
+(defun tab-stops-problem (step-form arguments)
+  (let ((columns (first arguments)))
+    (unless (and (= 1 (length arguments))
+                 (proper-list-p columns)
+                 (or (and (= 2 (length columns)) (eq :every (first columns))
+                          (typep (second columns) '(integer 1)))
+                     (every #'cursor-position-spec-p columns)))
+      (format nil "~S takes one list of columns, or (:every N)" step-form))))
 
 (defun snapshot-step-p (step-form)
   (and (consp step-form) (eq (first step-form) :snapshot)))
@@ -527,7 +652,40 @@
              (format nil "~S needs one or more (:row R TEXT), (:cell R C TEXT) or (:cursor R C) clauses"
                      step-form)))
           (:snapshot (snapshot-problem step-form arguments))
-          (:show-observation (show-observation-problem step-form arguments))))))
+          (:show-observation (show-observation-problem step-form arguments))
+          (:via (via-problem step-form arguments))
+          (:expect-mode
+           (destructuring-bind (&optional mode state &rest more) arguments
+             (unless (and (null more)
+                          (consp mode) (proper-list-p mode) (= 2 (length mode))
+                          (member (first mode) '(:dec :ansi))
+                          (typep (second mode) '(integer 0))
+                          (step-mode-state-p state))
+               (format nil "~S needs (:dec N) or (:ansi N) and a state (~{~(~S~)~^ ~} or (:one-of …))"
+                       step-form *step-mode-states*))))
+          (:expect-status
+           (let ((selector (first arguments))
+                 (options (rest arguments)))
+             (cond ((not (and (stringp selector) (plusp (length selector))
+                              (keyword-arguments-p options '(:params :final :private :intermediate))))
+                    (format nil "~S needs a SELECTOR string and optional :params :final :private :intermediate"
+                            step-form))
+                   ((not (typep (getf options :final) '(or null character)))
+                    (format nil "~S: :final must be a character" step-form))
+                   ((not (every (lambda (key) (typep (getf options key) '(or null string)))
+                                '(:private :intermediate)))
+                    (format nil "~S: :private and :intermediate must be strings" step-form))
+                   ((getf options :params)
+                    (status-params-problem (getf options :params))))))
+          (:expect-invalid-status
+           (unless (and (= 1 (length arguments)) (stringp (first arguments)) (plusp (length (first arguments))))
+             (format nil "~S takes one SELECTOR string" step-form)))
+          (:expect-cursor-report (cursor-report-problem step-form arguments))
+          (:expect-tab-stops (tab-stops-problem step-form arguments))
+          (:expect-checksum (checksum-problem step-form arguments))
+          (:detect
+           (when arguments
+             (format nil "~S takes no arguments" step-form)))))))
 
 (defun doc-citation-ids (sources)
   (loop for citation in (if (proper-list-p sources) sources (list sources))
@@ -580,7 +738,8 @@
                    (dolist (problem (list (observation-order-problem test)
                                           (duplicate-snapshot-problem test)))
                      (when problem (error-at (ttest-case-id test) "~A" problem)))
-                   (dolist (step-form (append (ttest-case-setup test) (ttest-case-steps test)))
+                   (dolist (step-form (append (ttest-case-setup test) (ttest-case-steps test)
+                                              (ttest-case-restore test)))
                      (let ((problem (step-problem step-form)))
                        (when problem (error-at (ttest-case-id test) "~A" problem)))
                      (dolist (clause (spacer-cell-clauses step-form))
@@ -588,7 +747,8 @@
                                "~S matches only the right half of a wide character; an empty cell is \" \""
                                clause)))
                    (check-forms (ttest-case-id test) (send-forms (ttest-case-setup test)))
-                   (check-forms (ttest-case-id test) (send-forms (ttest-case-steps test))))))
+                   (check-forms (ttest-case-id test) (send-forms (ttest-case-steps test)))
+                   (check-forms (ttest-case-id test) (send-forms (ttest-case-restore test))))))
              (check-exemplar (where exemplar)
                (let ((system (exemplar-system exemplar)))
                  (when (and system (not (gethash system (catalog-subjects catalog))))
@@ -710,7 +870,8 @@
                (when (and (catalog-require-presentation catalog)
                           (not (and (subject-plain-title subject) (subject-explain subject))))
                  (error-at id "missing :plain-title or :explain: every subject needs both, so pages can say what it is"))))
-    (append (nreverse problems) (graph-problems catalog))))
+    (append (nreverse problems) (graph-problems catalog) (registry-problems catalog)
+            (verification-problems catalog))))
 
 (defun check-catalog (catalog)
   (let* ((problems (validate-catalog catalog))

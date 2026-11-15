@@ -5,3 +5,4 @@ result-*
 *.fasl
 *.core
 _site/
+roms/

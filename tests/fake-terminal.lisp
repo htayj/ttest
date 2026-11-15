@@ -1,5 +1,17 @@
 (in-package #:ttest/tests)
 
+(defparameter *fake-attribute-bits*
+  '((:protected . #x04) (:invisible . #x08) (:underline . #x10)
+    (:reverse . #x20) (:blink . #x40) (:bold . #x80)))
+
+(defparameter *fake-sgr-bits*
+  '((1 :bold t) (4 :underline t) (5 :blink t) (7 :reverse t) (8 :invisible t)
+    (22 :bold nil) (24 :underline nil) (25 :blink nil) (27 :reverse nil) (28 :invisible nil)))
+
+(defparameter *fake-recognised-dec-modes* '(1 3 4 5 6 7 8 12 25 47 66 69 1000 1002 1004 1006 1047 1048 1049 2004))
+
+(defparameter *fake-recognised-ansi-modes* '(2 4 12 20))
+
 (defclass fake-terminal ()
   ((rows :initarg :rows :initform 24 :reader fake-rows)
    (cols :initarg :cols :initform 80 :reader fake-cols)
@@ -10,6 +22,14 @@
                         :accessor fake-answers-window-size)
    (silent :initarg :silent :initform nil :accessor fake-silent)
    (tmux-like :initarg :tmux-like :initform nil :accessor fake-tmux-like)
+   (decrqm :initarg :decrqm :initform nil :accessor fake-decrqm)
+   (decrqss :initarg :decrqss :initform nil :accessor fake-decrqss)
+   (decrqpsr :initarg :decrqpsr :initform nil :accessor fake-decrqpsr)
+   (decrqcra :initarg :decrqcra :initform nil :accessor fake-decrqcra)
+   (recipe :initarg :recipe :initform 0 :accessor fake-recipe)
+   (pid-echo :initarg :pid-echo :initform t :accessor fake-pid-echo)
+   (policy :initarg :policy :initform nil :accessor fake-policy)
+   (level :initarg :level :initform nil :accessor fake-level)
    (row :initform 1 :accessor fake-row)
    (col :initform 1 :accessor fake-col)
    (top :accessor fake-top)
@@ -17,12 +37,23 @@
    (origin-mode :initform nil :accessor fake-origin-mode)
    (autowrap :initform t :accessor fake-autowrap)
    (pending-wrap :initform nil :accessor fake-pending-wrap)
+   (screen :accessor fake-screen)
+   (attributes :initform '() :accessor fake-attributes)
+   (protected :initform nil :accessor fake-protected)
+   (dec-modes :initform (make-hash-table) :reader fake-dec-modes)
+   (ansi-modes :initform (make-hash-table) :reader fake-ansi-modes)
+   (tab-stops :accessor fake-tab-stops)
    (parser :initform (t::make-reply-parser) :reader fake-parser)
    (received :initform '() :accessor fake-received)))
 
+(defun fake-default-tab-stops (cols)
+  (loop for col from 9 to cols by 8 collect col))
+
 (defmethod initialize-instance :after ((fake fake-terminal) &key)
   (setf (fake-top fake) 1
-        (fake-bottom fake) (fake-rows fake)))
+        (fake-bottom fake) (fake-rows fake)
+        (fake-screen fake) (make-array (list (fake-rows fake) (fake-cols fake)) :initial-element nil)
+        (fake-tab-stops fake) (fake-default-tab-stops (fake-cols fake))))
 
 (defun make-fake-terminal (&rest initargs)
   (apply #'make-instance 'fake-terminal initargs))
@@ -33,6 +64,10 @@
 (defun fake-param (control index default)
   (let ((value (nth index (t::control-params control))))
     (if (and (integerp value) (plusp value)) value default)))
+
+(defun fake-raw-param (control index)
+  (let ((value (nth index (t::control-params control))))
+    (if (integerp value) value 0)))
 
 (defun fake-home-row (fake)
   (if (fake-origin-mode fake) (fake-top fake) 1))
@@ -67,14 +102,45 @@
   (unless (= (fake-row fake) (fake-bottom fake))
     (setf (fake-row fake) (min (fake-rows fake) (1+ (fake-row fake))))))
 
-(defun fake-print (fake)
+(defun fake-cell-bits (fake)
+  (+ (loop for attribute in (fake-attributes fake)
+           sum (cdr (assoc attribute *fake-attribute-bits*)))
+     (if (fake-protected fake) #x04 0)))
+
+(defun fake-cell (fake row col)
+  (aref (fake-screen fake) (1- row) (1- col)))
+
+(defun fake-print (fake character)
   (when (and (fake-pending-wrap fake) (fake-autowrap fake))
     (setf (fake-col fake) 1
           (fake-pending-wrap fake) nil)
     (fake-line-feed fake))
+  (setf (aref (fake-screen fake) (1- (fake-row fake)) (1- (fake-col fake)))
+        (cons character (fake-cell-bits fake)))
   (if (< (fake-col fake) (fake-cols fake))
       (incf (fake-col fake))
       (setf (fake-pending-wrap fake) (fake-autowrap fake))))
+
+(defun fake-clear-cells (fake row from to)
+  (loop for col from from to to
+        do (setf (aref (fake-screen fake) (1- row) (1- col)) nil)))
+
+(defun fake-erase-display (fake control)
+  (let ((row (fake-row fake))
+        (cols (fake-cols fake)))
+    (case (fake-raw-param control 0)
+      (0 (fake-clear-cells fake row (fake-col fake) cols)
+       (loop for below from (1+ row) to (fake-rows fake) do (fake-clear-cells fake below 1 cols)))
+      (1 (loop for above from 1 below row do (fake-clear-cells fake above 1 cols))
+       (fake-clear-cells fake row 1 (fake-col fake)))
+      (2 (loop for each from 1 to (fake-rows fake) do (fake-clear-cells fake each 1 cols))))))
+
+(defun fake-erase-line (fake control)
+  (let ((row (fake-row fake)))
+    (case (fake-raw-param control 0)
+      (0 (fake-clear-cells fake row (fake-col fake) (fake-cols fake)))
+      (1 (fake-clear-cells fake row 1 (fake-col fake)))
+      (2 (fake-clear-cells fake row 1 (fake-cols fake))))))
 
 (defun fake-set-margins (fake control)
   (let ((top (fake-param control 0 1))
@@ -86,6 +152,8 @@
 
 (defun fake-set-mode (fake control value)
   (dolist (mode (t::control-params control))
+    (when (integerp mode)
+      (setf (gethash mode (fake-dec-modes fake)) value))
     (case mode
       (6 (setf (fake-origin-mode fake) value)
        (fake-move-to fake (fake-home-row fake) 1))
@@ -93,15 +161,48 @@
        (unless value
          (setf (fake-pending-wrap fake) nil))))))
 
+(defun fake-set-ansi-mode (fake control value)
+  (dolist (mode (t::control-params control))
+    (when (integerp mode)
+      (setf (gethash mode (fake-ansi-modes fake)) value))))
+
+(defun fake-sgr (fake control)
+  (dolist (parameter (or (t::control-params control) '(0)))
+    (let ((entry (assoc parameter *fake-sgr-bits*)))
+      (cond ((member parameter '(nil 0))
+             (setf (fake-attributes fake) '()))
+            (entry
+             (destructuring-bind (attribute on) (rest entry)
+               (setf (fake-attributes fake)
+                     (if on
+                         (adjoin attribute (fake-attributes fake))
+                         (remove attribute (fake-attributes fake))))))))))
+
 (defun fake-soft-reset (fake)
   (setf (fake-origin-mode fake) nil
         (fake-autowrap fake) nil
         (fake-pending-wrap fake) nil
+        (fake-attributes fake) '()
+        (fake-protected fake) nil
         (fake-top fake) 1
         (fake-bottom fake) (fake-rows fake)))
 
+(defun fake-operating-level (fake)
+  (or (fake-level fake)
+      (t::da1-level (parse-integer (fake-da1 fake) :start 1 :junk-allowed t))
+      1))
+
+(defun fake-decscl (fake control)
+  (let ((requested (fake-raw-param control 0)))
+    (when (<= 61 requested 65)
+      (fake-soft-reset fake)
+      (setf (fake-level fake) (- requested 60)))))
+
 (defun fake-csi-reply (body)
   (t::encode-form (list :csi (subseq body 0 (1- (length body))) (char body (1- (length body))))))
+
+(defun fake-dcs-reply (body)
+  (t::encode-form (list :dcs body)))
 
 (defun fake-cpr-reply (fake)
   (let ((row (if (and (fake-origin-mode fake) (not (fake-tmux-like fake)))
@@ -117,13 +218,153 @@
     (and (string= (t::control-private control) private)
          (or (null params) (and (null (rest params)) (member (first params) '(nil 0)))))))
 
+(defun fake-mode-ps (table recognised mode)
+  (multiple-value-bind (value present) (gethash mode table)
+    (cond (present (if value 1 2))
+          ((member mode recognised) 2)
+          (t 0))))
+
+(defun fake-decrqm-reply (fake control dec-p)
+  (when (fake-decrqm fake)
+    (let ((mode (fake-raw-param control 0)))
+      (fake-csi-reply
+       (format nil "~:[~;?~]~D;~D$y" dec-p mode
+               (if dec-p
+                   (case mode
+                     (6 (if (fake-origin-mode fake) 1 2))
+                     (7 (if (fake-autowrap fake) 1 2))
+                     (t (fake-mode-ps (fake-dec-modes fake) *fake-recognised-dec-modes* mode)))
+                   (fake-mode-ps (fake-ansi-modes fake) *fake-recognised-ansi-modes* mode)))))))
+
+(defun fake-rendition-code (attributes)
+  (+ #x40
+     (if (member :reverse attributes) 8 0)
+     (if (member :blink attributes) 4 0)
+     (if (member :underline attributes) 2 0)
+     (if (member :bold attributes) 1 0)))
+
+(defun fake-deccir (fake)
+  (format nil "1$u~D;~D;1;~C;~C;~C;0;2;@;BBBB"
+          (fake-row fake) (fake-col fake)
+          (code-char (fake-rendition-code (fake-attributes fake)))
+          (code-char (+ #x40 (if (fake-protected fake) 1 0)))
+          (code-char (+ #x40 (if (fake-pending-wrap fake) 8 0) (if (fake-origin-mode fake) 1 0)))))
+
+(defun fake-dectabsr (fake)
+  (format nil "2$u~{~D~^/~}" (fake-tab-stops fake)))
+
+(defun fake-decrqpsr-reply (fake control)
+  (when (and (fake-decrqpsr fake) (>= (fake-operating-level fake) 3))
+    (case (fake-raw-param control 0)
+      (1 (fake-dcs-reply (fake-deccir fake)))
+      (2 (fake-dcs-reply (fake-dectabsr fake))))))
+
+(defun fake-sgr-report (fake)
+  (format nil "0~{;~D~}m"
+          (loop for (code attribute on) in *fake-sgr-bits*
+                when (and on (member attribute (fake-attributes fake)))
+                  collect code)))
+
+(defun fake-status-payload (fake selector)
+  (cond ((string= selector "r") (format nil "~D;~Dr" (fake-top fake) (fake-bottom fake)))
+        ((string= selector "m") (fake-sgr-report fake))
+        ((string= selector "\"q") (format nil "~D\"q" (if (fake-protected fake) 1 0)))
+        ((string= selector "\"p") (format nil "~D;1\"p" (+ 60 (fake-operating-level fake))))))
+
+(defun fake-decrqss-reply (fake selector)
+  (when (fake-decrqss fake)
+    (let ((payload (fake-status-payload fake selector)))
+      (fake-dcs-reply (if payload (format nil "1$r~A" payload) "0$r")))))
+
+(defun fake-checksum-allowed-p (fake)
+  (let ((policy (fake-policy fake)))
+    (and (fake-decrqcra fake)
+         (>= (fake-operating-level fake) 4)
+         (not (t::policy-refuses-checksum-p policy)))))
+
+(defun fake-recipe-bit-p (fake bit)
+  (logtest bit (fake-recipe fake)))
+
+(defun fake-cell-value (fake cell)
+  (let ((code (char-code (car cell))))
+    (+ (if (fake-recipe-bit-p fake 16) code (logand code #xff))
+       (if (fake-recipe-bit-p fake 2) 0 (cdr cell)))))
+
+(defun fake-rectangle-cells (fake top left bottom right)
+  (loop for row from top to (min bottom (fake-rows fake))
+        collect (loop for col from left to (min right (fake-cols fake))
+                      collect (fake-cell fake row col))))
+
+(defun fake-xterm-checksum (fake rows)
+  (let ((total 0) (trimmed 0) (embedded 0) (first t)
+        (no-trim (fake-recipe-bit-p fake 4))
+        (count-undrawn (fake-recipe-bit-p fake 8)))
+    (dolist (row rows)
+      (dolist (cell row)
+        (let ((value (cond (cell (fake-cell-value fake cell))
+                           ((or no-trim count-undrawn) 32))))
+          (when value
+            (cond ((or first cell (/= value 32))
+                   (incf trimmed (+ value embedded))
+                   (setf embedded 0))
+                  (no-trim (incf embedded value)))
+            (incf total value)
+            (setf first no-trim))))
+      (unless no-trim
+        (setf embedded 0 first nil)))
+    (let ((sum (if no-trim total trimmed)))
+      (if (fake-recipe-bit-p fake 1) sum (- sum)))))
+
+(defun fake-checksum (fake top left bottom right)
+  (let ((rows (fake-rectangle-cells fake top left bottom right)))
+    (logand #xffff
+            (if (functionp (fake-recipe fake))
+                (funcall (fake-recipe fake) (reduce #'append rows))
+                (fake-xterm-checksum fake rows)))))
+
+(defun fake-decrqcra-reply (fake control)
+  (when (fake-checksum-allowed-p fake)
+    (let ((pid (fake-raw-param control 0)))
+      (fake-dcs-reply
+       (format nil "~D!~~~4,'0X"
+               (if (fake-pid-echo fake) pid 0)
+               (flet ((row (index default)
+                        (if (fake-origin-mode fake)
+                            (fake-clamp (+ (fake-param control index default) (fake-top fake) -1)
+                                        (fake-top fake) (fake-bottom fake))
+                            (fake-param control index default))))
+                 (fake-checksum fake
+                                (row 2 1)
+                                (fake-param control 3 1)
+                                (row 4 (fake-rows fake))
+                                (fake-param control 5 (fake-cols fake)))))))))
+
+(defun fake-intermediate-csi (fake control intermediate private)
+  (let ((final (t::control-final control)))
+    (cond ((and (string= intermediate "!") (eql final #\p))
+           (fake-soft-reset fake)
+           nil)
+          ((and (string= intermediate "$") (eql final #\p))
+           (fake-decrqm-reply fake control (string= private "?")))
+          ((and (string= private "") (string= intermediate "$") (eql final #\w))
+           (fake-decrqpsr-reply fake control))
+          ((and (string= private "") (string= intermediate "*") (eql final #\y))
+           (fake-decrqcra-reply fake control))
+          ((and (string= private "") (string= intermediate "\"") (eql final #\q))
+           (setf (fake-protected fake) (= 1 (fake-raw-param control 0)))
+           nil)
+          ((and (string= private "") (string= intermediate "\"") (eql final #\p))
+           (fake-decscl fake control)
+           nil)
+          ((and (string= private "") (string= intermediate "#") (eql final #\y))
+           (setf (fake-recipe fake) (fake-raw-param control 0))
+           nil))))
+
 (defun fake-csi (fake control)
   (let ((private (t::control-private control))
         (intermediate (t::control-intermediate control)))
     (cond ((string/= intermediate "")
-           (when (and (string= intermediate "!") (eql (t::control-final control) #\p))
-             (fake-soft-reset fake))
-           nil)
+           (fake-intermediate-csi fake control intermediate private))
           ((string= private "?")
            (case (t::control-final control)
              (#\h (fake-set-mode fake control t))
@@ -143,6 +384,15 @@
              (#\B (fake-cursor-down fake (fake-param control 0 1)) nil)
              (#\C (fake-move-to fake (fake-row fake) (+ (fake-col fake) (fake-param control 0 1))) nil)
              (#\D (fake-move-to fake (fake-row fake) (- (fake-col fake) (fake-param control 0 1))) nil)
+             (#\J (fake-erase-display fake control) nil)
+             (#\K (fake-erase-line fake control) nil)
+             (#\m (fake-sgr fake control) nil)
+             (#\h (fake-set-ansi-mode fake control t) nil)
+             (#\l (fake-set-ansi-mode fake control nil) nil)
+             (#\g (case (fake-raw-param control 0)
+                    (0 (setf (fake-tab-stops fake) (remove (fake-col fake) (fake-tab-stops fake))))
+                    (3 (setf (fake-tab-stops fake) '())))
+              nil)
              (#\r (fake-set-margins fake control) nil)
              (#\c (when (fake-da-request-p control "") (fake-csi-reply (fake-da1 fake))))
              (#\n (case (fake-param control 0 0)
@@ -151,10 +401,41 @@
              (#\t (when (and (eql (fake-param control 0 0) 18) (fake-answers-window-size fake))
                     (fake-csi-reply (format nil "8;~D;~Dt" (fake-rows fake) (fake-cols fake))))))))))
 
+(defun fake-dcs (fake control)
+  (when (and (string= (t::control-intermediate control) "$")
+             (eql (t::control-final control) #\q))
+    (fake-decrqss-reply fake (or (t::control-payload control) ""))))
+
+(defun fake-policy-reply (number text)
+  (t::encode-form (list :osc (if (string= text "")
+                                 (format nil "~D" number)
+                                 (format nil "~D;~A" number text)))))
+
+(defun fake-osc (fake control)
+  (let ((policy (fake-policy fake))
+        (payload (t::control-payload control)))
+    (when (and policy (stringp payload))
+      (cond ((string= payload "60")
+             (fake-policy-reply 60 (format nil "~{~A~^,~}" (getf policy :allowed))))
+            ((string= payload "61;allowWindowOps")
+             (fake-policy-reply 61 (format nil "~{~A~^,~}"
+                                                (getf policy :disallowed-window-ops))))))))
+
+(defun fake-esc (fake control)
+  (when (and (string= (t::control-intermediate control) "")
+             (eql (t::control-final control) #\H))
+    (setf (fake-tab-stops fake) (sort (adjoin (fake-col fake) (fake-tab-stops fake)) #'<)))
+  nil)
+
+(defun fake-tab (fake)
+  (let ((stop (find-if (lambda (stop) (> stop (fake-col fake))) (fake-tab-stops fake))))
+    (fake-move-to fake (fake-row fake) (or stop (fake-cols fake)))))
+
 (defun fake-c0 (fake control)
   (case (t::control-payload control)
     (:cr (fake-move-to fake (fake-row fake) 1))
     (:bs (fake-move-to fake (fake-row fake) (1- (fake-col fake))))
+    (:ht (fake-tab fake))
     ((:lf :vt :ff) (setf (fake-pending-wrap fake) nil)
      (fake-line-feed fake)))
   nil)
@@ -162,9 +443,12 @@
 (defun fake-handle (fake control)
   (case (t::control-kind control)
     (:csi (fake-csi fake control))
+    (:dcs (fake-dcs fake control))
+    (:osc (fake-osc fake control))
+    (:esc (fake-esc fake control))
     (:c0 (fake-c0 fake control))
-    (:text (loop repeat (length (t::control-payload control))
-                 do (fake-print fake))
+    (:text (loop for character across (t::control-payload control)
+                 do (fake-print fake character))
      nil)))
 
 (defun fake-respond (fake octets)
@@ -208,3 +492,19 @@
     (t::transport-open transport)
     (values (make-instance 't::session :transport transport :timeout timeout)
             fake)))
+
+(defparameter *xterm-420-da1* "?64;1;2;6;9;15;16;17;18;21;22;28;29c")
+
+(defparameter *xterm-policy* '(:allowed ("allowTitleOps" "allowWindowOps")
+                               :disallowed-window-ops ("GetChecksum" "SetXprop")))
+
+(defun make-xterm-420-session (&rest initargs)
+  (apply #'make-fake-session
+         (append initargs
+                 (list :da1 *xterm-420-da1* :xtversion "XTerm(412)"
+                       :decrqm t :decrqss t :decrqpsr t :decrqcra t :policy *xterm-policy*))))
+
+(defparameter *xterm-calibration* '(:negated t :erased 0 :space 32
+                                    :attributes (:reverse #x20 :underline #x10 :bold #x80 :blink #x40
+                                                 :invisible #x08)
+                                    :protected #x04 :pid-echo t))

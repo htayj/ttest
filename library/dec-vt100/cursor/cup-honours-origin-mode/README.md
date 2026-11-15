@@ -26,7 +26,7 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.3, CUP and DECOM
 - [VT102 Video Terminal User Guide](https://vt100.net/docs/vt102-ug/), EK-VT102-UG-003 — Chapter 5, 5.5.2.5 Origin and 5.5.2.6 Cursor Positioning
-- [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00, December 1991 compilation — Chapter 5, 5.4.4, CURSOR POSITION (CUP), notes 1 and 2
+- [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, 5.4.4, CURSOR POSITION (CUP), notes 1 and 2
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

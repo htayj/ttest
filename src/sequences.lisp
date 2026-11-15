@@ -124,6 +124,16 @@
           do (dolist (inner forms)
                (write-form inner buffer)))))
 
+(defun decscl-form-p (form)
+  (and (consp form)
+       (eq (first form) :decscl)
+       (equal (rest form) '(:probed))))
+
+(defun write-decscl-form (form)
+  (if (decscl-form-p form)
+      (protocol-fail "~S is encoded by a session at send time: it needs the probe's level" form)
+      (protocol-fail "DECSCL form must be (:decscl :probed): ~S" form)))
+
 (defun write-form (form buffer)
   (check-form-shape form)
   (case (first form)
@@ -136,6 +146,7 @@
     (:c0 (write-c0-form form buffer))
     (:bytes (write-bytes-form form buffer))
     (:repeat (write-repeat-form form buffer))
+    (:decscl (write-decscl-form form))
     (otherwise (protocol-fail "Unknown sequence form ~S" form))))
 
 (defun encode-form (form)
@@ -160,6 +171,9 @@
     (:repeat
      (mapcan #'form-names (nth-value 1 (repeat-form-parts form))))
     ((:text :c0 :bytes) '())
+    (:decscl (if (decscl-form-p form)
+                 '()
+                 (write-decscl-form form)))
     (otherwise (protocol-fail "Unknown sequence form ~S" form))))
 
 (defun sequence-names (forms)

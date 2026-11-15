@@ -2,32 +2,36 @@
   :title "ECMA-48 Control Functions for Coded Character Sets"
   :url "https://ecma-international.org/wp-content/uploads/ECMA-48_5th_edition_june_1991.pdf"
   :edition "5th edition, June 1991"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/ecma-48-5/ECMA-48_5th_edition_june_1991.pdf")
 
 (source :id :vt100-ug
   :title "VT100 User Guide"
   :url "https://vt100.net/docs/vt100-ug/"
   :edition "EK-VT100-UG-003"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/vt100-ug/vt100-ug/")
 
 (source :id :vt102-ug
   :title "VT102 Video Terminal User Guide"
   :url "https://vt100.net/docs/vt102-ug/"
   :edition "EK-VT102-UG-003"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/vt102-ug/vt102-ug/")
 
 (source :id :ctlseqs
   :title "XTerm Control Sequences"
   :url "https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt"
-  :edition "XTerm Patch #411 (2026/08/23)"
+  :edition "XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411)"
   :retrieved "2026-11-15"
   :local "private-docs/refs/xterm-snapshots/ctlseqs.txt")
 
 (source :id :dec-std-070
   :title "DEC STD 070 Video Systems Reference Manual"
   :url "https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf"
-  :edition "EL-SM070-00, December 1991 compilation"
-  :retrieved "2026-11-15")
+  :edition "EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/dec-std-070/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf")
 
 (source :id :9front-kbdfs-doc
   :title "kbdfs(8), 9front sys/man/8/kbdfs"
@@ -195,7 +199,8 @@
   :title "VT220 Programmer Reference Manual EK-VT220-RM-002"
   :url "https://vt100.net/docs/vt220-rm/contents.html"
   :edition "EK-VT220-RM-002"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/dec-vt220-doc/vt220-rm/")
 
 (source :id :dec-vt240-doc
   :title "VT240 Programmer Reference Manual EK-VT240-RM-002"
@@ -207,13 +212,15 @@
   :title "Installing and Using the VT320 Video Terminal EK-VT320-UU-001"
   :url "https://vt100.net/docs/vt320-uu/"
   :edition "EK-VT320-UU-001"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/dec-vt320-doc/vt320-uu/")
 
 (source :id :dec-vt330-vt340-doc
   :title "VT330/VT340 Text Programming EK-VT3XX-TP-002"
   :url "https://bitsavers.org/pdf/dec/terminal/vt340/EK-VT3XX-TP-002_VT330_VT340_Text_Programming_198805.pdf"
   :edition "EK-VT3XX-TP-002, May 1988"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/dec-vt330-vt340-doc/EK-VT3XX-TP-002_VT330_VT340_Text_Programming_198805.pdf")
 
 (source :id :dec-vt382-doc
   :title "VT382 Kanji Display Terminal Programmer Reference Manual EK-VT382-RM-001"
@@ -224,20 +231,23 @@
 (source :id :dec-vt420-doc
   :title "VT420 Programmer Reference Manual EK-VT420-RM.002"
   :url "https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf"
-  :edition "Feb 1992"
-  :retrieved "2026-11-15")
+  :edition "EK-VT420-RM.002, second edition, February 1992"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/dec-vt420-doc/vt420rm2.pdf")
 
 (source :id :dec-vt510-doc
   :title "VT510 Video Terminal Programmer Information EK-VT510-RM.B01"
   :url "https://vt100.net/docs/vt510-rm/contents.html"
   :edition "EK-VT510-RM.B01"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/dec-vt510-doc/vt510-rm/")
 
 (source :id :dec-vt520-doc
   :title "VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01"
   :url "https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf"
-  :edition "EK-VT520-RM.A01, Jul 1994"
-  :retrieved "2026-11-15")
+  :edition "EK-VT520-RM.A01, July 1994"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/dec-vt520-doc/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf")
 
 (source :id :dec-vt52-doc
   :title "DECscope User's Manual EK-VT5X-OP-001"
@@ -303,19 +313,22 @@
   :title "ECMA-35 Character Code Structure and Extension Techniques"
   :url "https://ecma-international.org/wp-content/uploads/ECMA-35_6th_edition_december_1994.pdf"
   :edition "6th edition, December 1994"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/ecma-35-6/ECMA-35_6th_edition_december_1994.pdf")
 
 (source :id :ecma-43-3
   :title "ECMA-43 8-bit Coded Character Set Structure and Rules"
   :url "https://ecma-international.org/wp-content/uploads/ECMA-43_3rd_edition_december_1991.pdf"
   :edition "3rd edition, December 1991"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/ecma-43-3/ECMA-43_3rd_edition_december_1991.pdf")
 
 (source :id :ecma-6-6
   :title "ECMA-6 7-bit Coded Character Set"
   :url "https://ecma-international.org/wp-content/uploads/ECMA-6_6th_edition_december_1991.pdf"
   :edition "6th edition, December 1991"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/ecma-6-6/ECMA-6_6th_edition_december_1991.pdf")
 
 (source :id :ecma-tr-53-doc
   :title "ECMA TR/53 Handling of Bi-directional Text in the ECMA-48 Environment"
@@ -339,7 +352,8 @@
   :title "FIPS PUB 86 Additional Controls for Use with American National Standard Code for Information Interchange"
   :url "https://www.govinfo.gov/content/pkg/GOVPUB-C13-3316fefd2127df2830d92e7a7411541c/pdf/GOVPUB-C13-3316fefd2127df2830d92e7a7411541c.pdf"
   :edition "FIPS PUB 86 (adopts ANSI X3.64-1979)"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/fips-86/fips-86.pdf")
 
 (source :id :fixterms-doc
   :title "Fix Keyboard Input on Terminals"
@@ -591,7 +605,8 @@
   :title "neovim/libvterm repository (doc/seqs.txt)"
   :url "https://github.com/neovim/libvterm"
   :edition "unversioned; content as retrieved"
-  :retrieved "2026-11-15")
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/libvterm/doc/seqs.txt")
 
 (source :id :lispm-window-system
   :title "Lisp Machine Window System Manual"
@@ -1132,3 +1147,24 @@
   :url "https://tomscii.sig7.se/zutty/"
   :edition "unversioned; content as retrieved"
   :retrieved "2026-11-15")
+
+(source :id :vt100-tm
+  :title "VT100 Series Video Terminal Technical Manual"
+  :url "https://vt100.net/docs/vt100-tm/"
+  :edition "EK-VT100-TM-003, July 1982"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/vt100-tm/")
+
+(source :id :xterm-man
+  :title "xterm(1) manual page"
+  :url "https://invisible-island.net/xterm/manpage/xterm.html"
+  :edition "XTerm Patch #412 source snapshot (2026-10-11)"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/xterm-snapshots/xterm.man")
+
+(source :id :dec-host-interface-checklist
+  :title "Host Interface Functions Checklist (Peter Sichel, DEC)"
+  :url "https://invisible-island.net/xterm/ctlseqs/dec_term_function_checklist.pdf"
+  :edition "12 January 1994"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/dec-host-interface-checklist/dec_term_function_checklist.pdf")

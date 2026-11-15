@@ -459,7 +459,7 @@
   (let* ((catalog (t::load-catalog))
          (standards (loop for id in (t::catalog-standard-order catalog)
                           collect (t::find-standard catalog id))))
-    (is equal '() (mapcar #'t::problem-message (t::validate-catalog catalog)))
+    (is equal '() (non-delta-problems (t::validate-catalog catalog)))
     (true (<= 200 (length standards) 260) "~D standards" (length standards))
     (dolist (standard standards)
       (true (member (t::standard-kind standard) t::*standard-kinds*))

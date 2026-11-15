@@ -95,6 +95,8 @@
         :version ,(run-version run)
         :nixpkgs ,(run-nixpkgs run)
         :catalog-rev ,(run-catalog-rev run)
+        ,@(and (run-max-level run) (list :max-level (run-max-level run)))
+        ,@(and (run-routes run) (list :routes (run-routes run)))
         :backend ,(run-backend run)
         ,@(and (run-capture-command run) (list :capture-command (run-capture-command run)))
         :probe ,(run-probe run)
@@ -148,8 +150,8 @@
 
 (defun parse-run-header (form file)
   (let ((plist (data-form-plist form "RUN" file)))
-    (check-plist plist '(:id :subject :version :nixpkgs :catalog-rev :backend :capture-command :probe
-                         :standard)
+    (check-plist plist '(:id :subject :version :nixpkgs :catalog-rev :max-level :routes :backend
+                         :capture-command :probe :standard)
                  file form)
     (require-keys plist '(:id :subject :standard) file form)
     (make-run :id (getf plist :id)
@@ -157,6 +159,8 @@
               :version (getf plist :version)
               :nixpkgs (getf plist :nixpkgs)
               :catalog-rev (getf plist :catalog-rev)
+              :max-level (getf plist :max-level)
+              :routes (getf plist :routes)
               :backend (getf plist :backend)
               :capture-command (getf plist :capture-command)
               :probe (getf plist :probe)

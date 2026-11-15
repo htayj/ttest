@@ -30,6 +30,8 @@
   version
   nixpkgs
   catalog-rev
+  max-level
+  routes
   (backend :tty)
   capture-command
   probe
@@ -70,6 +72,69 @@
 
 (defun reply-observation (replies)
   (cons :reply (mapcar #'control-string replies)))
+
+(defstruct (step-env (:conc-name env-))
+  geometry
+  (required t)
+  probe
+  (routes '(:cpr :reply))
+  forced-routes
+  detection)
+
+(defparameter *runner-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply))
+
+(defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
+
+(defun decrqcra-answered-p (probe)
+  (member (decrqcra-state probe) '(:calibrated :uncalibrated)))
+
+(defun probe-level-allows-p (probe minimum)
+  (let ((max-level (getf probe :max-level)))
+    (or (null max-level) (>= max-level minimum))))
+
+(defun session-routes (session &optional (probe (session-probe-result session)))
+  (append '(:cpr)
+          (and (transport-grid (session-transport session)) '(:grid))
+          (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
+          (loop for route in *report-route-keys*
+                when (and (eq :answered (getf probe route)) (probe-level-allows-p probe 3))
+                  collect route)
+          '(:reply)))
+
+(defun route-spec-routes (spec)
+  (if (listp spec) spec (list spec)))
+
+(defun runner-route-spec-p (spec)
+  (let ((routes (route-spec-routes spec)))
+    (and routes
+         (well-formed-list-p routes)
+         (every (lambda (route) (member route *runner-routes*)) routes))))
+
+(defun route-note (spec)
+  (format nil "(:route ~(~S~))" spec))
+
+(defun route-refused-p (route probe)
+  (and (eq route :checksum)
+       (eq :refused (getf probe :decrqcra))
+       (probe-level-allows-p probe 4)))
+
+(defun missing-route-outcome (specs env)
+  (let ((probe (env-probe env))
+        (routes (env-routes env)))
+    (if (some (lambda (spec)
+                (let ((missing (set-difference (route-spec-routes spec) routes)))
+                  (and missing (every (lambda (route) (route-refused-p route probe)) missing))))
+              specs)
+        :refused-by-policy
+        :unobservable)))
+
+(defun no-route-note (specs)
+  (format nil "no route: needs one of ~{~(~S~)~^, ~}" specs))
+
+(defun require-route (route env)
+  (unless (member route (env-routes env))
+    (values (missing-route-outcome (list route) env)
+            (no-route-note (list route)))))
 
 (defun expect-cursor (session arguments geometry)
   (unless (= 2 (length arguments))
@@ -119,22 +184,51 @@
           (t
            (values :pass (list :no-reply) (list :no-reply))))))
 
+(defparameter *cell-attributes* '(:bold :underline :blink :reverse :protected :invisible))
+
+(defun attribute-set (attributes)
+  (remove-if-not (lambda (attribute) (member attribute attributes)) *cell-attributes*))
+
+(defun clause-attributes-tail-p (clause)
+  (and (eq (first clause) :cell)
+       (= 6 (length clause))
+       (eq (fifth clause) :attrs)))
+
+(defun clause-without-attributes (clause)
+  (if (clause-attributes-tail-p clause) (subseq clause 0 4) clause))
+
+(defun clause-attributes (clause)
+  (and (clause-attributes-tail-p clause) (sixth clause)))
+
+(defun runner-grid-clause-p (clause)
+  (and (consp clause)
+       (well-formed-list-p clause)
+       (grid-clause-p (clause-without-attributes clause))
+       (or (not (clause-attributes-tail-p clause))
+           (let ((attributes (sixth clause)))
+             (and (well-formed-list-p attributes)
+                  (every (lambda (attribute) (member attribute *cell-attributes*)) attributes))))))
+
 (defun resolve-grid-clause (clause geometry)
   (destructuring-bind (kind &rest arguments) clause
     (ecase kind
       (:row (list :row
                   (resolve-position (first arguments) geometry)
                   (string-right-trim " " (second arguments))))
-      (:cell (list :cell
-                   (resolve-position (first arguments) geometry)
-                   (resolve-position (second arguments) geometry)
-                   (third arguments)))
+      (:cell (append (list :cell
+                           (resolve-position (first arguments) geometry)
+                           (resolve-position (second arguments) geometry)
+                           (third arguments))
+                     (and (clause-attributes-tail-p clause)
+                          (list :attrs (attribute-set (clause-attributes clause))))))
       (:cursor (list :cursor
                      (resolve-position (first arguments) geometry)
                      (resolve-position (second arguments) geometry))))))
 
 (defun grid-clause-resolved-p (clause)
-  (every #'identity (rest clause)))
+  (destructuring-bind (kind &rest arguments) (clause-without-attributes clause)
+    (declare (ignore kind))
+    (every #'identity arguments)))
 
 (defun observe-grid-clause (grid clause)
   (destructuring-bind (kind row &rest arguments) clause
@@ -143,37 +237,607 @@
       (:cell (list :cell row (first arguments) (grid-cell grid row (first arguments))))
       (:cursor (cons :cursor (grid-cursor grid))))))
 
-(defun expect-grid (session arguments geometry)
-  (unless (and arguments (every #'grid-clause-p arguments))
-    (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT) or (:cursor R C) clauses, not ~S"
-               arguments))
-  (let ((grid (transport-grid (session-transport session)))
-        (clauses (mapcar (lambda (clause) (resolve-grid-clause clause geometry)) arguments)))
-    (cond ((null grid)
-           (values :no-grid nil nil "grid assertions skipped: the backend has no grid readback"))
-          ((notevery #'grid-clause-resolved-p clauses)
-           (values :unobservable nil (cons :grid arguments)
-                   "the probe found no geometry to resolve the expected positions"))
-          (t
-           (let ((observed (mapcar (lambda (clause) (observe-grid-clause grid clause)) clauses)))
-             (values (if (equal observed clauses) :pass :fail)
-                     (cons :grid observed)
-                     (cons :grid clauses)))))))
+(defun clauses-unreadable-character (clauses)
+  (dolist (clause clauses)
+    (destructuring-bind (kind &rest arguments) clause
+      (let ((text (case kind (:row (second arguments)) (:cell (third arguments)))))
+        (when (and (eq kind :cell) (/= 1 (length text)))
+          (return (if (string= text "") "a wide character's spacer" "a multi-character cell")))
+        (let ((unreadable (and text (checksum-unreadable-character text))))
+          (when unreadable
+            (return (format nil "U+~4,'0X" (char-code unreadable)))))))))
 
-(defun perform-step (session test-step geometry required)
+(defun calibrated-attributes (calibration)
+  (let ((bits (getf calibration :attributes)))
+    (append (and (well-formed-list-p bits)
+                 (loop for (attribute) on bits by #'cddr collect attribute))
+            (and (getf calibration :protected) '(:protected)))))
+
+(defun checksum-unreadable-attribute (clauses calibration)
+  (let ((readable (calibrated-attributes calibration)))
+    (dolist (clause clauses)
+      (dolist (attribute (clause-attributes clause))
+        (unless (member attribute readable)
+          (return-from checksum-unreadable-attribute attribute))))))
+
+(defun checksum-unreadable-note (clauses calibration)
+  (let ((character (clauses-unreadable-character clauses))
+        (attribute (checksum-unreadable-attribute clauses calibration)))
+    (cond (character (format nil "checksum route cannot read ~A" character))
+          (attribute (format nil "checksum route cannot read the ~(~A~) attribute on this terminal"
+                             attribute)))))
+
+(defun no-grid-note (probe)
+  (format nil "grid assertions skipped: no route: needs one of :grid, :checksum (~:[the backend has no grid readback~;~:*--max-level ~D hides DECRQCRA~])"
+          (and (decrqcra-calibration probe)
+               (not (probe-level-allows-p probe 4))
+               (getf probe :max-level))))
+
+(defun grid-step-route (clauses env)
+  (let ((routes (env-routes env))
+        (forced (env-forced-routes env)))
+    (flet ((checksum-or-reason ()
+             (let ((reason (checksum-unreadable-note clauses (decrqcra-calibration (env-probe env)))))
+               (if reason (values nil reason) :checksum))))
+      (cond ((member :grid forced) :grid)
+            ((member :checksum forced) (checksum-or-reason))
+            (forced (if (member :grid routes) :grid nil))
+            ((member :grid routes) :grid)
+            ((member :checksum routes) (checksum-or-reason))
+            ((route-refused-p :checksum (env-probe env))
+             (values nil "grid assertions skipped: the terminal's policy refuses DECRQCRA"
+                     :refused-by-policy))
+            (t nil)))))
+
+(defun grid-observed-clauses (grid clauses)
+  (mapcar (lambda (clause) (observe-grid-clause grid (clause-without-attributes clause))) clauses))
+
+(defun checksum-observed-clauses (grid attributes clauses)
+  (mapcar (lambda (clause)
+            (let ((observed (observe-grid-clause grid (clause-without-attributes clause))))
+              (if (clause-attributes-tail-p clause)
+                  (append observed
+                          (list :attrs (attribute-set
+                                        (cdr (assoc (list (second clause) (third clause)) attributes
+                                                    :test #'equal)))))
+                  observed)))
+          clauses))
+
+(defun expect-grid (session arguments env)
+  (unless (and arguments (every #'runner-grid-clause-p arguments))
+    (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
+               arguments))
+  (let ((clauses (mapcar (lambda (clause) (resolve-grid-clause clause (env-geometry env))) arguments)))
+    (multiple-value-bind (route reason skip-outcome) (grid-step-route clauses env)
+      (cond ((and (null route) (intersection '(:grid :checksum) (env-forced-routes env)))
+             (values :unobservable nil (cons :grid clauses) reason))
+            ((null route)
+             (values (if (eq skip-outcome :refused-by-policy) :no-grid-refused :no-grid)
+                     nil nil (or reason (no-grid-note (env-probe env)))))
+            ((notevery #'grid-clause-resolved-p clauses)
+             (values :unobservable nil (cons :grid arguments)
+                     "the probe found no geometry to resolve the expected positions"))
+            ((eq route :grid)
+             (let* ((grid (transport-grid (session-transport session)))
+                    (plain (mapcar #'clause-without-attributes clauses))
+                    (observed (grid-observed-clauses grid plain)))
+               (values (if (equal observed plain) :pass :fail)
+                       (cons :grid observed)
+                       (cons :grid plain)
+                       nil
+                       2
+                       (and (some #'clause-attributes-tail-p clauses)
+                            "attribute expectations skipped: the grid backend reports no attributes"))))
+            (t (expect-checksum-grid session clauses env))))))
+
+(defparameter *relative-cursor-note*
+  "cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset")
+
+(defun cursor-clause-p (clause)
+  (eq (first clause) :cursor))
+
+(defun origin-mode-reset-p (session env)
+  (and (member :decrqm (env-routes env))
+       (member (query-mode session '(:dec 6)) '(2 4))))
+
+(defun expect-checksum-grid (session clauses env)
+  (let* ((cursor-readable (or (notany #'cursor-clause-p clauses) (origin-mode-reset-p session env)))
+         (queried (if cursor-readable clauses (remove-if #'cursor-clause-p clauses)))
+         (notes (join-notes (list (route-note :checksum) (unless cursor-readable *relative-cursor-note*)))))
+    (if (null queried)
+        (if (env-forced-routes env)
+            (values :unobservable nil (cons :grid clauses) *relative-cursor-note*)
+            (values :no-grid nil nil *relative-cursor-note*))
+        (multiple-value-bind (grid attributes problem alternatives)
+            (checksum-grid session queried (decrqcra-calibration (env-probe env)))
+          (if (null grid)
+              (values :unobservable nil (cons :grid queried) (checksum-grid-problem-text problem) nil notes)
+              (let* ((observed (checksum-observed-clauses grid attributes queried))
+                     (outcome (if (equal observed queried) :pass :fail)))
+                (values outcome
+                        (cons :grid observed)
+                        (cons :grid queried)
+                        (and (eq outcome :fail) alternatives
+                             (join-notes (mapcar #'checksum-alternative-text alternatives)))
+                        2 notes)))))))
+
+(defparameter *mode-state-codes*
+  '((0 . :not-recognised) (1 . :set) (2 . :reset) (3 . :permanently-set) (4 . :permanently-reset)))
+
+(defun mode-spec-p (mode)
+  (and (consp mode)
+       (well-formed-list-p mode)
+       (= 2 (length mode))
+       (member (first mode) '(:dec :ansi))
+       (typep (second mode) '(integer 0))))
+
+(defun accepted-mode-states (spec)
+  (if (consp spec) (rest spec) (list spec)))
+
+(defun mode-state-keyword-p (state)
+  (rassoc state *mode-state-codes*))
+
+(defun mode-state-spec-p (spec)
+  (or (mode-state-keyword-p spec)
+      (and (consp spec)
+           (well-formed-list-p spec)
+           (eq (first spec) :one-of)
+           (rest spec)
+           (every #'mode-state-keyword-p (rest spec)))))
+
+(defun mode-name (mode)
+  (format nil "~:[~;?~]~D" (eq (first mode) :dec) (second mode)))
+
+(defun mode-state-words (state)
+  (substitute #\Space #\- (string-downcase (symbol-name state))))
+
+(defun expect-mode (session arguments env)
+  (unless (and (= 2 (length arguments))
+               (mode-spec-p (first arguments))
+               (mode-state-spec-p (second arguments)))
+    (step-fail ":expect-mode takes (:dec N) or (:ansi N) and a state (~{~(~S~)~^ ~} or (:one-of …)), not ~S"
+               (mapcar #'cdr *mode-state-codes*) arguments))
+  (destructuring-bind (mode state) arguments
+    (let ((expected (list :mode mode state)))
+      (multiple-value-bind (outcome note) (require-route :decrqm env)
+        (if outcome
+            (values outcome nil expected note)
+            (let ((ps (query-mode session mode)))
+              (if (null ps)
+                  (values :unobservable nil expected "DECRQM not answered")
+                  (let ((observed-state (or (cdr (assoc ps *mode-state-codes*)) :unknown)))
+                    (values (if (member observed-state (accepted-mode-states state)) :pass :fail)
+                            (list :mode mode observed-state ps)
+                            expected)))))))))
+
+(defun selector-parts (selector)
+  (let* ((final-position (1- (length selector)))
+         (private-end (or (position-if-not (lambda (char) (find char "<=>?")) selector
+                                           :end final-position)
+                          final-position)))
+    (values (subseq selector 0 private-end)
+            (remove-if-not (lambda (char) (<= #x20 (char-code char) #x2F))
+                           (subseq selector private-end final-position))
+            (char selector final-position))))
+
+(defun payload-control (payload)
+  (let ((controls (feed-parser (make-reply-parser)
+                               (join-octets (list (encode-form '(:bytes 27 91))
+                                                  (encode-form (list :text payload)))))))
+    (and (= 1 (length controls))
+         (eq :csi (control-kind (first controls)))
+         (first controls))))
+
+(defun sgr-set-params-p (params)
+  (and (consp params) (eq (first params) :sgr-set)))
+
+(defun sgr-set (params)
+  (let ((present (if (member (first params) '(0 nil)) (rest params) params)))
+    (sort (mapcar #'prin1-to-string (remove nil present)) #'string<)))
+
+(defun status-pattern (selector options)
+  (multiple-value-bind (private intermediate final) (selector-parts selector)
+    (destructuring-bind (&key (params nil params-p) (final final) (private private)
+                           (intermediate intermediate))
+        options
+      (append (list :csi :private private :intermediate intermediate :final final)
+              (and params-p (not (sgr-set-params-p params)) (list :params params))))))
+
+(defun status-matches-p (control selector options)
+  (let ((params (getf options :params)))
+    (and control
+         (match-reply (status-pattern selector options) control)
+         (or (not (sgr-set-params-p params))
+             (equal (sgr-set (control-params control))
+                    (sort (mapcar #'prin1-to-string (rest params)) #'string<))))))
+
+(defun status-arguments-p (arguments)
+  (and arguments
+       (stringp (first arguments))
+       (plusp (length (first arguments)))
+       (step-options-p (rest arguments) '(:params :final :private :intermediate))))
+
+(defun check-status-options (selector options)
+  (destructuring-bind (&key (params nil params-p) final private intermediate) options
+    (unless (and (typep final '(or null character))
+                 (typep private '(or null string))
+                 (typep intermediate '(or null string))
+                 (or (not params-p) (well-formed-list-p params)))
+      (step-fail ":expect-status ~S has a malformed option in ~S" selector options))
+    (unless (sgr-set-params-p params)
+      (check-pattern (status-pattern selector options)))))
+
+(defun query-status-observation (session selector)
+  (multiple-value-bind (payload validity) (query-status session selector)
+    (and payload (list :status selector payload (list :validity validity)))))
+
+(defun expect-status (session arguments env)
+  (unless (status-arguments-p arguments)
+    (step-fail ":expect-status takes SELECTOR &key params final private intermediate, not ~S" arguments))
+  (destructuring-bind (selector &rest options) arguments
+    (check-status-options selector options)
+    (let ((expected (list* :status selector options)))
+      (multiple-value-bind (outcome note) (require-route :decrqss env)
+        (if outcome
+            (values outcome nil expected note)
+            (let ((observed (query-status-observation session selector)))
+              (cond ((null observed)
+                     (values :unobservable nil expected "DECRQSS not answered"))
+                    ((status-matches-p (payload-control (third observed)) selector options)
+                     (values :pass observed expected))
+                    (t (values :fail observed expected)))))))))
+
+(defun expect-invalid-status (session arguments env)
+  (unless (and (= 1 (length arguments)) (stringp (first arguments)) (plusp (length (first arguments))))
+    (step-fail ":expect-invalid-status takes one SELECTOR string, not ~S" arguments))
+  (let* ((selector (first arguments))
+         (expected (list :status selector :empty)))
+    (multiple-value-bind (outcome note) (require-route :decrqss env)
+      (if outcome
+          (values outcome nil expected note)
+          (let ((observed (query-status-observation session selector)))
+            (cond ((null observed)
+                   (values :unobservable nil expected "DECRQSS not answered"))
+                  ((string= "" (third observed))
+                   (values :pass observed expected))
+                  (t (values :fail observed expected))))))))
+
+(defparameter *cursor-report-keys*
+  '(:row :col :page :origin :pending-wrap :attrs :gl :gr :g0 :g1 :g2 :g3 :charset-sizes))
+
+(defparameter *rendition-bits* '(:bold :underline :blink :reverse))
+
+(defun split-designators (designators)
+  (loop with position = 0
+        while (< position (length designators))
+        collect (let ((end (if (<= #x20 (char-code (char designators position)) #x2F)
+                               (min (length designators) (+ position 2))
+                               (1+ position))))
+                  (prog1 (subseq designators position end)
+                    (setf position end)))))
+
+(defun bit-flag (value bit)
+  (and (integerp value) (logbitp bit value)))
+
+(defun decode-cursor-report (fields)
+  (destructuring-bind (&key row col page rendition flags gl gr sizes designators &allow-other-keys)
+      fields
+    (let ((designations (split-designators (or designators ""))))
+      (list :row row :col col :page page
+            :origin (bit-flag flags 0)
+            :pending-wrap (bit-flag flags 3)
+            :attrs (loop for attribute in *rendition-bits*
+                         for bit from 0
+                         when (bit-flag rendition bit)
+                           collect attribute)
+            :gl gl :gr gr
+            :g0 (nth 0 designations) :g1 (nth 1 designations)
+            :g2 (nth 2 designations) :g3 (nth 3 designations)
+            :charset-sizes (and (integerp sizes)
+                                (loop for bit below 4 collect (if (logbitp bit sizes) 96 94)))))))
+
+(defun resolve-cursor-report-expectation (options geometry)
+  (loop for (key value) on options by #'cddr
+        append (list key (case key
+                           ((:row :col) (resolve-position value geometry))
+                           (:attrs (attribute-set value))
+                           (:origin (and value t))
+                           (:pending-wrap (and value t))
+                           (t value)))))
+
+(defun expect-cursor-report (session arguments env)
+  (unless (and arguments (step-options-p arguments *cursor-report-keys*))
+    (step-fail ":expect-cursor-report takes keywords ~{~(~S~)~^ ~}, not ~S" *cursor-report-keys* arguments))
+  (let* ((wanted (resolve-cursor-report-expectation arguments (env-geometry env)))
+         (expected (cons :cursor-report wanted)))
+    (multiple-value-bind (outcome note) (require-route :decrqpsr env)
+      (cond (outcome (values outcome nil expected note))
+            ((loop for (key value) on wanted by #'cddr
+                   thereis (and (member key '(:row :col)) (null value)))
+             (values :unobservable nil expected
+                     "the probe found no geometry to resolve the expected position"))
+            (t
+             (multiple-value-bind (fields control) (query-presentation session 1)
+               (cond
+                 ((null control)
+                  (values :unobservable nil expected "DECRQPSR not answered"))
+                 ((null fields)
+                  (values :fail (list :cursor-report :unparsed (or (control-payload control) ""))
+                          expected "the DECCIR reply did not parse"))
+                 (t
+                   (let* ((decoded (decode-cursor-report fields))
+                          (observed (cons :cursor-report
+                                          (loop for (key) on wanted by #'cddr
+                                                append (list key (getf decoded key))))))
+                     (values (if (equal observed expected) :pass :fail) observed expected))))))))))
+
+(defun resolve-tab-stops (spec geometry)
+  (if (and (consp spec) (eq (first spec) :every))
+      (let ((columns (second geometry)))
+        (and columns
+             (loop for column from (1+ (second spec)) to columns by (second spec)
+                   collect column)))
+      (let ((columns (mapcar (lambda (column) (resolve-position column geometry)) spec)))
+        (and (every #'identity columns) columns))))
+
+(defun tab-stops-spec-p (spec)
+  (and (well-formed-list-p spec)
+       (or (and (= 2 (length spec)) (eq (first spec) :every) (typep (second spec) '(integer 1)))
+           (every (lambda (column) (or (integerp column) (consp column))) spec))))
+
+(defun expect-tab-stops (session arguments env)
+  (unless (and (= 1 (length arguments)) (tab-stops-spec-p (first arguments)))
+    (step-fail ":expect-tab-stops takes (COL…) or ((:every N)), not ~S" arguments))
+  (let* ((columns (resolve-tab-stops (first arguments) (env-geometry env)))
+         (expected (list :tab-stops columns)))
+    (multiple-value-bind (outcome note) (require-route :decrqpsr env)
+      (cond (outcome (values outcome nil expected note))
+            ((and (null columns) (not (equal (first arguments) '())))
+             (values :unobservable nil (list :tab-stops (first arguments))
+                     "the probe found no geometry to resolve the expected tab stops"))
+            (t
+             (multiple-value-bind (reported control) (query-presentation session 2)
+               (cond ((null control)
+                      (values :unobservable nil expected "DECRQPSR not answered"))
+                     ((and (null reported) (plusp (length (or (control-payload control) ""))))
+                      (values :fail (list :tab-stops :unparsed (control-payload control)) expected
+                              "the DECTABSR reply did not parse"))
+                     ((equal reported columns)
+                      (values :pass (list :tab-stops reported) expected))
+                     (t (values :fail (list :tab-stops reported) expected)))))))))
+
+(defparameter *checksum-pid* 11)
+(defparameter *checksum-other-pid* 12)
+
+(defun rectangle-spec (spec)
+  (if (and (consp spec) (eq (first spec) :rect)) (rest spec) spec))
+
+(defun checksum-rectangle-p (spec)
+  (let ((rectangle (rectangle-spec spec)))
+    (and (well-formed-list-p rectangle) (= 4 (length rectangle)))))
+
+(defun resolve-rectangle (spec geometry)
+  (let ((corners (mapcar (lambda (position) (resolve-position position geometry))
+                         (rectangle-spec spec))))
+    (and (every #'identity corners) corners)))
+
+(defun checksum-arguments-p (arguments)
+  (and arguments
+       (checksum-rectangle-p (first arguments))
+       (step-options-p (rest arguments) '(:equals :differs-from :reply-shape))
+       (= 2 (length (rest arguments)))
+       (destructuring-bind (&key (equals nil equals-p) (differs-from nil differs-p) reply-shape)
+           (rest arguments)
+         (cond (equals-p (checksum-rectangle-p equals))
+               (differs-p (checksum-rectangle-p differs-from))
+               (t (eq reply-shape t))))))
+
+(defun checksum-route-outcome (env)
+  (let ((probe (env-probe env)))
+    (cond ((not (probe-level-allows-p probe 4))
+           (values :unobservable (no-route-note '(:checksum))))
+          ((eq :refused (getf probe :decrqcra))
+           (values :refused-by-policy "the terminal's policy refuses DECRQCRA"))
+          ((not (decrqcra-answered-p probe))
+           (values :unobservable "DECRQCRA not answered")))))
+
+(defun expect-checksum (session arguments env)
+  (unless (checksum-arguments-p arguments)
+    (step-fail ":expect-checksum takes RECT and one of :equals RECT, :differs-from RECT or :reply-shape t, not ~S"
+               arguments))
+  (destructuring-bind (spec &key (equals nil equals-p) differs-from reply-shape) arguments
+    (let* ((geometry (env-geometry env))
+           (rectangle (resolve-rectangle spec geometry))
+           (other-spec (if equals-p equals differs-from))
+           (other (and other-spec (resolve-rectangle other-spec geometry)))
+           (expected (cond (reply-shape (list :checksum rectangle :pid *checksum-pid*))
+                           (equals-p (list :checksum rectangle :equals other))
+                           (t (list :checksum rectangle :differs-from other)))))
+      (multiple-value-bind (outcome note) (checksum-route-outcome env)
+        (cond (outcome (values outcome nil expected note))
+              ((or (null rectangle) (and other-spec (null other)))
+               (values :unobservable nil expected
+                       "the probe found no geometry to resolve the rectangle"))
+              (t
+               (multiple-value-bind (value reply-pid)
+                   (query-checksum session rectangle :pid *checksum-pid*)
+                 (cond ((null value)
+                        (values :unobservable nil expected "DECRQCRA not answered"))
+                       (reply-shape
+                        (values (if (eql reply-pid *checksum-pid*) :pass :fail)
+                                (list :checksum rectangle :pid reply-pid :value value)
+                                expected))
+                       (t
+                        (let ((other-value (query-checksum session other :pid *checksum-other-pid*)))
+                          (if (null other-value)
+                              (values :unobservable nil expected "DECRQCRA not answered")
+                              (values (if (eq (= value other-value) (and equals-p t)) :pass :fail)
+                                      (list :checksum rectangle :value value
+                                            :other other :other-value other-value)
+                                      expected))))))))))))
+
+(defstruct step-result
+  (outcome :pass)
+  observed
+  expected
+  note
+  (tier 1)
+  (routes '())
+  skipped
+  skipped-outcome)
+
+(defparameter *via-forbidden-steps* '(:via :snapshot :show-observation :detect))
+
+(defun via-group-p (group)
+  (and (consp group)
+       (well-formed-list-p group)
+       (runner-route-spec-p (first group))
+       (every (lambda (test-step)
+                (and (consp test-step)
+                     (not (member (first test-step) *via-forbidden-steps*))))
+              (rest group))))
+
+(defun checksum-group-readable-p (group env)
+  (let ((routes (route-spec-routes (first group))))
+    (or (not (member :checksum routes))
+        (member :grid routes)
+        (notany (lambda (test-step)
+                  (and (eq (first test-step) :expect-grid)
+                       (every #'runner-grid-clause-p (rest test-step))
+                       (checksum-unreadable-note (rest test-step)
+                                                 (decrqcra-calibration (env-probe env)))))
+                (rest group)))))
+
+(defun via-group-available-p (group env)
+  (and (subsetp (route-spec-routes (first group)) (env-routes env))
+       (checksum-group-readable-p group env)))
+
+(defun perform-via (session groups env)
+  (unless (and groups (every #'via-group-p groups))
+    (step-fail ":via takes (ROUTE-SPEC STEP…) groups with routes among ~{~(~S~)~^ ~} and no nested :via, :snapshot, :show-observation or :detect, not ~S"
+               *runner-routes* groups))
+  (let* ((specs (mapcar #'first groups))
+         (group (find-if (lambda (group) (via-group-available-p group env)) groups)))
+    (if (null group)
+        (values (missing-route-outcome specs env) nil nil (no-route-note specs))
+        (let ((inner (copy-step-env env)))
+          (setf (env-forced-routes inner) (route-spec-routes (first group)))
+          (let ((result (perform-step-list session (rest group) inner)))
+            (values (step-result-outcome result)
+                    (step-result-observed result)
+                    (step-result-expected result)
+                    (step-result-note result)
+                    (step-result-tier result)
+                    (join-notes (remove-duplicates
+                                 (cons (route-note (first group)) (step-result-routes result))
+                                 :test #'equal :from-end t))))))))
+
+(defun da1-parameters (probe)
+  (let ((da1 (getf probe :da1)))
+    (when (and (stringp da1) (plusp (length da1)))
+      (let ((body (string-trim "?c" da1)))
+        (loop for start = 0 then (1+ end)
+              for end = (or (position #\; body :start start) (length body))
+              for value = (parse-integer body :start start :end end :junk-allowed t)
+              when value collect value
+              while (< end (length body)))))))
+
+(defun xtgettcap-request (capability)
+  (list :dcs (format nil "+q~{~2,'0X~}" (map 'list #'char-code capability))))
+
+(defun detection-absent (session detection env)
+  (when (detection-problem detection)
+    (step-fail "~A" (detection-problem detection)))
+  (when (consp detection)
+    (destructuring-bind (kind &optional argument &rest more) detection
+      (declare (ignore more))
+      (case kind
+        (:decrqm
+         (when (member :decrqm (env-routes env))
+           (let ((ps (query-mode session (list :dec argument))))
+             (when (member ps '(0 4))
+               (format nil "detection: DECRQM says ?~D is ~A (~D)" argument
+                       (mode-state-words (cdr (assoc ps *mode-state-codes*))) ps)))))
+        (:da1-feature
+         (let ((parameters (da1-parameters (env-probe env))))
+           (when (and parameters (not (member argument (rest parameters))))
+             (format nil "detection: DA1 does not list feature ~D" argument))))
+        (:xtgettcap
+         (when (control-strings-allowed-p (env-probe env))
+           (let ((replies (session-query session (list (xtgettcap-request argument)))))
+             (when (match-any '(:dcs :params (0) :intermediate "+" :final #\r) replies)
+               (format nil "detection: XTGETTCAP does not know ~S" argument)))))
+        (:query
+         (session-query session (list argument))
+         nil)))))
+
+(defun perform-detect (session arguments env)
+  (when arguments
+    (step-fail ":detect takes no arguments, not ~S" arguments))
+  (let ((absent (detection-absent session (env-detection env) env)))
+    (if absent
+        (values (if (eq (env-required env) t) :unsupported :not-applicable) nil nil absent)
+        :pass)))
+
+(defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
   (destructuring-bind (kind &rest arguments) test-step
-    (case kind
-      (:send (apply #'session-send session arguments) :pass)
-      (:expect-cursor (expect-cursor session arguments geometry))
-      (:expect-reply (expect-reply session arguments required))
-      (:expect-no-reply (expect-no-reply session arguments))
-      (:expect-grid (expect-grid session arguments geometry))
-      (t (step-fail "unknown test step ~S" kind)))))
+    (let ((geometry (env-geometry env)))
+      (case kind
+        (:send (apply #'session-send session arguments) :pass)
+        (:expect-cursor (expect-cursor session arguments geometry))
+        (:expect-reply (expect-reply session arguments (env-required env)))
+        (:expect-no-reply (expect-no-reply session arguments))
+        (:expect-grid (expect-grid session arguments env))
+        (:expect-mode (expect-mode session arguments env))
+        (:expect-status (expect-status session arguments env))
+        (:expect-invalid-status (expect-invalid-status session arguments env))
+        (:expect-cursor-report (expect-cursor-report session arguments env))
+        (:expect-tab-stops (expect-tab-stops session arguments env))
+        (:expect-checksum (expect-checksum session arguments env))
+        (:via (perform-via session arguments env))
+        (:detect (perform-detect session arguments env))
+        (t (step-fail "unknown test step ~S" kind))))))
 
-(defun step-tier (test-step)
-  (if (eq (first test-step) :expect-grid) 2 1))
+(defun skip-outcome-p (outcome)
+  (member outcome '(:no-grid :no-grid-refused)))
+
+(defun perform-step-list (session steps env)
+  (let ((result (make-step-result)))
+    (block steps
+      (dolist (test-step steps)
+        (multiple-value-bind (outcome observed expected note tier route)
+            (perform-step session test-step env)
+          (when route
+            (push route (step-result-routes result)))
+          (cond ((skip-outcome-p outcome)
+                 (setf (step-result-skipped result) note
+                       (step-result-skipped-outcome result)
+                       (worse-skip-outcome (step-result-skipped-outcome result) outcome)))
+                (t
+                 (when expected
+                   (setf (step-result-observed result) observed
+                         (step-result-expected result) expected)
+                   (when (member outcome '(:pass :fail))
+                     (setf (step-result-tier result) (max (step-result-tier result) (or tier 1)))))
+                 (unless (eq outcome :pass)
+                   (setf (step-result-outcome result) outcome
+                         (step-result-note result) note)
+                   (return-from steps)))))))
+    (setf (step-result-routes result) (reverse (step-result-routes result)))
+    (when (and (step-result-skipped result)
+               (eq (step-result-outcome result) :pass)
+               (null (step-result-expected result)))
+      (setf (step-result-outcome result) (step-result-skipped-outcome result)
+            (step-result-note result) (step-result-skipped result)))
+    result))
+
+(defun worse-skip-outcome (left right)
+  (if (or (eq left :no-grid-refused) (eq right :no-grid-refused)) :no-grid-refused :no-grid))
+
+(defun skipped-step-outcome (outcome)
+  (if (eq outcome :no-grid-refused) :refused-by-policy :unobservable))
 
 (defun step-options-p (arguments keys)
   (and (well-formed-list-p arguments)
@@ -188,6 +852,29 @@
 
 (defparameter *not-checked-observation* "(not checked: an earlier step failed)")
 
+(defun observation-text (observed)
+  (or (report-observation-text observed)
+      (human-observation observed)))
+
+(defun report-observation-text (observed)
+  (when (consp observed)
+    (case (first observed)
+      (:mode (destructuring-bind (mode state &optional ps) (rest observed)
+               (format nil "DECRQM says ~A is ~A~@[ (~D)~]" (mode-name mode)
+                       (if (keywordp state) (mode-state-words state) "unknown") ps)))
+      (:status (destructuring-bind (selector payload &optional validity) (rest observed)
+                 (if (stringp payload)
+                     (format nil "DECRQSS ~S answered ~:[nothing~;~:*~S~]~@[ (flag ~D)~]"
+                             selector (and (plusp (length payload)) payload) (second validity))
+                     (format nil "DECRQSS ~S" selector))))
+      (:cursor-report (if (eq (second observed) :unparsed)
+                          (format nil "DECCIR answered ~S, which does not parse" (third observed))
+                          (format nil "DECCIR reports ~{~(~A~) ~S~^, ~}" (rest observed))))
+      (:tab-stops (if (eq (second observed) :unparsed)
+                      (format nil "DECTABSR answered ~S, which does not parse" (third observed))
+                      (format nil "tab stops at ~:[none~;~:*~{~D~^, ~}~]" (second observed))))
+      (:checksum (format nil "checksum of ~{~D~^;~}~{ ~(~A~) ~S~}" (second observed) (cddr observed))))))
+
 (defun show-observation (session arguments shown geometry)
   (unless (show-observation-arguments-p arguments)
     (step-fail ":show-observation takes :at (ROW COL) and :label TEXT, not ~S" arguments))
@@ -200,7 +887,7 @@
                       (list :text (concatenate 'string label
                                                (if (eq shown :not-checked)
                                                    *not-checked-observation*
-                                                   (human-observation shown)))))))))
+                                                   (observation-text shown)))))))))
 
 (defun perform-snapshot (session arguments case)
   (unless (step-options-p arguments '(:name :video))
@@ -217,8 +904,16 @@
   (let ((present (remove nil notes)))
     (and present (format nil "~{~A~^; ~}" present))))
 
-(defun perform-steps (session steps geometry required &optional case)
-  (let ((outcome :pass) (tier 1) observed expected note skipped evidence capture-notes decided shown)
+(defun default-step-env (session geometry required probe)
+  (make-step-env :geometry geometry
+                 :required required
+                 :probe probe
+                 :routes (session-routes session probe)))
+
+(defun perform-steps (session steps geometry required &optional case
+                      (env (default-step-env session geometry required (list :geometry geometry))))
+  (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes
+        decided shown (routes '()))
     (loop for (test-step . later) on steps
           for kind = (and (consp test-step) (first test-step))
           do (cond ((eq kind :show-observation)
@@ -230,30 +925,35 @@
                       (when capture-note
                         (push capture-note capture-notes))))
                    ((not decided)
-                    (multiple-value-bind (step-outcome step-observed step-expected step-note)
-                        (perform-step session test-step geometry required)
-                      (cond ((eq step-outcome :no-grid)
-                             (setf skipped step-note))
+                    (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
+                        (perform-step session test-step env)
+                      (when route
+                        (pushnew route routes :test #'equal))
+                      (cond ((skip-outcome-p step-outcome)
+                             (setf skipped step-note
+                                   skipped-outcome (worse-skip-outcome skipped-outcome step-outcome)))
                             (t
                              (when step-expected
                                (setf observed step-observed
                                      expected step-expected
                                      shown step-observed)
                                (when (member step-outcome '(:pass :fail))
-                                 (setf tier (max tier (step-tier test-step)))))
+                                 (setf tier (max tier (or step-tier 1)))))
                              (unless (eq step-outcome :pass)
                                (setf outcome step-outcome
                                      note step-note
                                      decided t))))))
                    ((eq kind :send)
-                    (perform-step session test-step geometry required))
+                    (perform-step session test-step env))
                    (t (setf shown :not-checked)))
           until (and decided (not (snapshot-ahead-p later))))
-    (let ((capture-note (join-notes (reverse capture-notes))))
+    (let ((capture-note (join-notes (reverse capture-notes)))
+          (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
-          (values :unobservable nil nil (join-notes (list skipped capture-note)) tier evidence)
+          (values (skipped-step-outcome skipped-outcome) nil nil
+                  (join-notes (list skipped route-notes capture-note)) tier evidence)
           (values outcome observed expected
-                  (join-notes (list (if decided note skipped) capture-note))
+                  (join-notes (list (if decided note skipped) route-notes capture-note))
                   tier evidence)))))
 
 (defun case-geometry (case probe)
@@ -264,10 +964,18 @@
           (t (step-fail "the test needs geometry ~{~D×~D~} but the probe found ~{~D×~D~}"
                         declared probed)))))
 
-(defun perform-case (session case probe required context)
-  (let ((geometry (case-geometry case probe))
-        (enter (and context (edge-enter context)))
-        (exit (and context (edge-exit context))))
+(defun probe-geometry-env (session probe required &key geometry detection)
+  (make-step-env :geometry (or geometry (getf probe :geometry))
+                 :required required
+                 :probe probe
+                 :routes (session-routes session probe)
+                 :detection detection))
+
+(defun perform-case (session case probe required context detection)
+  (let* ((geometry (case-geometry case probe))
+         (env (probe-geometry-env session probe required :geometry geometry :detection detection))
+         (enter (and context (edge-enter context)))
+         (exit (and context (edge-exit context))))
     (when enter
       (session-send session enter))
     (multiple-value-prog1
@@ -275,27 +983,65 @@
                        (append (ttest-case-setup case) (ttest-case-steps case))
                        geometry
                        required
-                       case)
+                       case
+                       env)
       (when exit
         (session-send session exit)))))
 
-(defun run-case (session case probe &key (required t) context)
+(defun case-sends-decscl-p (case)
+  (some #'decscl-request-p
+        (step-send-forms (append (ttest-case-setup case) (ttest-case-steps case)
+                                 (ttest-case-restore case)))))
+
+(defun keep-max-level (reprobed probe)
+  (let ((max-level (getf probe :max-level)))
+    (if max-level
+        (append (remove-plist-key reprobed :max-level) (list :max-level max-level))
+        reprobed)))
+
+(defun perform-restore (session case)
+  (dolist (test-step (ttest-case-restore case))
+    (unless (and (consp test-step) (eq (first test-step) :send) (well-formed-list-p test-step))
+      (step-fail ":restore takes (:send FORM…) steps, not ~S" test-step))
+    (apply #'session-send session (rest test-step))))
+
+(defun restore-case (session case probe)
+  (handler-case
+      (progn
+        (perform-restore session case)
+        (if (case-sends-decscl-p case)
+            (let ((reprobed (keep-max-level (session-reprobe session probe) probe)))
+              (when (getf reprobed :error)
+                (error 'run-aborted
+                       :message (format nil "probe error after the DECSCL in ~A and its :restore: ~A"
+                                        (ttest-case-id case) (getf reprobed :error))))
+              (setf (session-probe-result session) reprobed)
+              (values reprobed
+                      (format nil "reprobed after DECSCL~@[: level ~D~]" (getf reprobed :level))))
+            (values probe nil)))
+    (ttest-error (condition)
+      (values probe (format nil "restore failed: ~A" (ttest-error-message condition)) t))))
+
+(defun run-case (session case probe &key (required t) context detection)
   (let ((start (get-internal-real-time)))
     (session-clear-transcript session)
     (multiple-value-bind (outcome observed expected note tier evidence)
-        (handler-case (perform-case session case probe required context)
+        (handler-case (perform-case session case probe required context detection)
           (ttest-error (condition)
             (values :error nil nil (ttest-error-message condition) 1 '())))
-      (make-result :test-id (ttest-case-id case)
-                   :behaviour-id (case-behaviour-id case)
-                   :outcome outcome
-                   :tier tier
-                   :observed observed
-                   :expected expected
-                   :transcript (session-transcript-octets session)
-                   :ms (elapsed-ms start)
-                   :note note
-                   :evidence evidence))))
+      (multiple-value-bind (probe-after restore-note restore-failed) (restore-case session case probe)
+        (values (make-result :test-id (ttest-case-id case)
+                             :behaviour-id (case-behaviour-id case)
+                             :outcome (if restore-failed :error outcome)
+                             :tier tier
+                             :observed observed
+                             :expected expected
+                             :transcript (session-transcript-octets session)
+                             :ms (elapsed-ms start)
+                             :note (join-notes (list note restore-note))
+                             :leaked restore-failed
+                             :evidence evidence)
+                probe-after)))))
 
 (defun skipped-results (tests outcome note)
   (mapcar (lambda (case)
@@ -305,20 +1051,21 @@
                          :note note))
           tests))
 
-(defun reset-then-run-case (session case probe required context)
+(defun reset-then-run-case (session case probe required context &optional detection)
   (session-clear-transcript session)
   (multiple-value-bind (ok detail)
       (handler-case (session-reset session probe)
         (ttest-error (condition)
           (values nil (ttest-error-message condition))))
     (if ok
-        (run-case session case probe :required required :context context)
-        (make-result :test-id (ttest-case-id case)
-                     :behaviour-id (case-behaviour-id case)
-                     :outcome :error
-                     :leaked t
-                     :transcript (session-transcript-octets session)
-                     :note (format nil "reset failed: ~A" detail)))))
+        (run-case session case probe :required required :context context :detection detection)
+        (values (make-result :test-id (ttest-case-id case)
+                             :behaviour-id (case-behaviour-id case)
+                             :outcome :error
+                             :leaked t
+                             :transcript (session-transcript-octets session)
+                             :note (format nil "reset failed: ~A" detail))
+                probe))))
 
 (defun order-by-assumptions (entries)
   (let ((by-id (make-hash-table :test 'equal))
@@ -362,15 +1109,17 @@
   result)
 
 (defun run-unobservable-behaviour (session entry probe note)
-  (let ((behaviour (resolved-behaviour entry)))
-    (mapcar (lambda (case)
-              (if (demo-case-p case)
-                  (picture-only-result (reset-then-run-case session case probe
-                                                            (behaviour-required behaviour)
-                                                            (resolved-context entry))
-                                       note)
-                  (first (skipped-results (list case) :unobservable note))))
-            (resolved-tests entry))))
+  (let ((behaviour (resolved-behaviour entry))
+        (results '()))
+    (dolist (case (resolved-tests entry))
+      (if (demo-case-p case)
+          (multiple-value-bind (result probe-after)
+              (reset-then-run-case session case probe (behaviour-required behaviour)
+                                   (resolved-context entry))
+            (setf probe probe-after)
+            (push (picture-only-result result note) results))
+          (push (first (skipped-results (list case) :unobservable note)) results)))
+    (values (nreverse results) probe)))
 
 (defparameter *assumption-note-prefix* "assumes ")
 
@@ -382,32 +1131,69 @@
        (>= (length note) (length *assumption-note-prefix*))
        (string= *assumption-note-prefix* note :end2 (length *assumption-note-prefix*))))
 
+(defun explicit-detect-p (tests)
+  (some (lambda (case)
+          (some (lambda (test-step) (and (consp test-step) (eq (first test-step) :detect)))
+                (append (ttest-case-setup case) (ttest-case-steps case))))
+        tests))
+
+(defun run-cases (session entry probe detection)
+  (let ((behaviour (resolved-behaviour entry))
+        (results '()))
+    (dolist (case (resolved-tests entry))
+      (multiple-value-bind (result probe-after)
+          (reset-then-run-case session case probe (behaviour-required behaviour)
+                               (resolved-context entry) detection)
+        (setf probe probe-after)
+        (push result results)))
+    (values (nreverse results) probe)))
+
 (defun run-behaviour (session entry probe outcomes version)
   (let* ((behaviour (resolved-behaviour entry))
-         (tests (resolved-tests entry)))
+         (tests (resolved-tests entry))
+         (required (behaviour-required behaviour))
+         (detection (behaviour-detection behaviour)))
     (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
       (cond (assumed
              (run-unobservable-behaviour
               session entry probe
               (assumption-note assumed assumed-outcome)))
             ((below-min-version-p behaviour version)
-             (skipped-results tests :not-applicable
-                              (format nil "subject version ~A is below :min-version ~A"
-                                      version (behaviour-min-version behaviour))))
+             (values (skipped-results tests :not-applicable
+                                      (format nil "subject version ~A is below :min-version ~A"
+                                              version (behaviour-min-version behaviour)))
+                     probe))
+            ((explicit-detect-p tests)
+             (run-cases session entry probe detection))
             (t
-             (mapcar (lambda (case)
-                       (reset-then-run-case session case probe
-                                            (behaviour-required behaviour)
-                                            (resolved-context entry)))
-                     tests))))))
+             (multiple-value-bind (absent problem)
+                 (handler-case (and detection
+                                    (detection-absent session detection
+                                                      (probe-geometry-env session probe required)))
+                   (ttest-error (condition) (values nil (ttest-error-message condition))))
+               (cond (problem
+                      (values (skipped-results tests :error (format nil "detection failed: ~A" problem))
+                              probe))
+                     (absent
+                      (values (skipped-results tests (if (eq required t) :unsupported :not-applicable)
+                                               absent)
+                              probe))
+                     (t (run-cases session entry probe nil)))))))))
 
 (defun runnable-p (behaviour include-draft)
   (let ((status (behaviour-status behaviour)))
     (or (member status *runnable-statuses*)
         (and include-draft (eq status :draft)))))
 
+(defun start-probe (session no-probe max-level)
+  (let ((probe (append (and (not no-probe) (remove-plist-key (session-probe session) :max-level))
+                       (and max-level (list :max-level max-level)))))
+    (when (getf probe :error)
+      (error 'run-aborted :message (format nil "probe error: ~A" (getf probe :error))))
+    (setf (session-probe-result session) probe)))
+
 (defun run-standard (catalog subject-id standard-id session
-                     &key include-draft no-probe (run-id (make-run-id))
+                     &key include-draft no-probe max-level (run-id (make-run-id))
                        (nixpkgs (locked-nixpkgs-revision (catalog-root catalog)))
                        (catalog-rev (catalog-revision (catalog-root catalog))))
   (let* ((subject (find-subject catalog subject-id))
@@ -416,14 +1202,15 @@
                                    (runnable-p (resolved-behaviour entry) include-draft))
                                  (effective-behaviours catalog (standard-id standard))))
          (version (resolve-subject-version catalog subject))
-         (probe (if (or no-probe (subject-no-probe subject))
-                    '()
-                    (session-probe session)))
+         (probe (start-probe session (or no-probe (subject-no-probe subject)) max-level))
+         (initial-probe probe)
          (outcomes (make-hash-table :test 'equal))
          (results '()))
     (dolist (entry (order-by-assumptions entries))
-      (let ((behaviour-results (run-behaviour session entry probe outcomes version)))
-        (setf (gethash (behaviour-id (resolved-behaviour entry)) outcomes)
+      (multiple-value-bind (behaviour-results probe-after)
+          (run-behaviour session entry probe outcomes version)
+        (setf probe probe-after
+              (gethash (behaviour-id (resolved-behaviour entry)) outcomes)
               (combined-outcome (mapcar #'result-outcome behaviour-results)))
         (dolist (result behaviour-results)
           (setf (result-subject result) (subject-id subject)
@@ -435,7 +1222,9 @@
               :version version
               :nixpkgs nixpkgs
               :catalog-rev catalog-rev
-              :probe (remove-plist-key probe :da1-control)
+              :max-level max-level
+              :routes (session-routes session initial-probe)
+              :probe (remove-plist-key initial-probe :da1-control)
               :standard-id (standard-id standard)
               :results (nreverse results))))
 

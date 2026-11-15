@@ -1,21 +1,26 @@
 (standard :id :ecma-48 :kind :spec :tier 0 :status :draft
   :name "ECMA-48 Control Functions for Coded Character Sets (5th edition)"
   :summary "The control-function library every ANSI-style terminal selects from; equivalent to ISO/IEC 6429."
+  :reference-impl (:subjects (:terminal-simulator-vt100) :cross-check (:ghostty-vt :xterm-420)
+                   :notes "The VT100 is the first main implementer, not the standard; xterm and ghostty-vt are second voices.")
   :sources ((:doc :ecma-48-5)))
 
 (standard :id :ansi-x3-64 :kind :spec :tier 0 :status :stub
   :name "ANSI X3.64-1979 Additional Controls for Use with ASCII (FIPS PUB 86)"
   :summary "A 1979 time-slice of ECMA-48 (SGR without colour); no behaviours of its own until OCR shows a difference."
-  :includes ((:ecma-48 :functions (CBT CHA CHT CNL CPL CPR CTC CUB CUD CUF CUP CUU CVT DA DAQ DCH DL
-                                   DMI DSR EA ECH ED EF EL EMI EPA ER ES FNT GSM GSS HPA HPR HTJ HTS
-                                   HVP ICH IL IND INT JFY MC MW NEL NP PLD PLU PP PU1 PU2 QUAD REP RI
-                                   RIS RM SD SEM SGR SL SM SPA SPI SR SS2 SS3 SSA SU TBC TSS VPA VPR
-                                   VTS ESA CCH STS DCS OSC PM ST)))
-  :notes "The function list is the commonly cited X3.64 mnemonic table; check it against the FIPS 86 scan once OCRed."
-  :sources ((:doc :fips-86)))
+  :includes ((:ecma-48 :functions (APC CBT CCH CHA CHT CNL CPL CPR CSI CTC CUB CUD CUF CUP CUU CVT DA
+                                   DAQ DCH DCS DL DMI DSR EA ECH ED EF EL EMI EPA ESA FNT GSM GSS HPA
+                                   HPR HTJ HTS HVP ICH IL IND INT JFY MC MW NEL NP OSC PLD PLU PM PP
+                                   PU1 PU2 QUAD REP RI RIS SD SEE SGR SL SPA SPI SR SS2 SS3 SSA ST STS
+                                   SU TBC TSS VPA VPR VTS
+                                   CRM EBM ERM FEAM FETM GATM HEM IRM KAM LNM MATM PUM SATM SRM SRTM
+                                   TSM TTM VEM)))
+  :notes "The function list is FIPS 86 section 5 (X3.64-1979) with SM/RM replaced by the eighteen modes X3.64 defines; FIPS 86's SEM is ECMA-48's SEE. The registry's :x3-64 flag marks the same set for ttest functions --check-deltas."
+  :sources ((:doc :fips-86 :where "Section 5, Control Functions and Definitions")))
 
 (standard :id :ecma-35 :kind :spec :tier 0 :status :stub
   :name "ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)"
+  :reference-impl (:subjects (:terminal-simulator-vt100) :cross-check (:ghostty-vt (:xterm-420 :max-level 1)))
   :sources ((:doc :ecma-35-6)))
 
 (standard :id :ecma-6-iso-646 :kind :spec :tier 0 :status :stub
@@ -54,6 +59,8 @@
 (standard :id :dec-vt52 :kind :hardware :tier 1 :status :stub
   :name "DEC VT52 DECscope"
   :summary "The VT52 escape set, also reachable as the VT52 mode of later DEC terminals."
+  :reference-impl (:subjects (:terminal-simulator-vt100)
+                   :notes "The VT100 firmware's VT52 mode, not a VT52; MAME vt52 replaces it when ROMs exist.")
   :sources ((:doc :dec-std-070 :where "Appendix A, VT52 emulation")
             (:doc :dec-vt52-doc)))
 
@@ -74,7 +81,8 @@
                                    IND NEL RI NUL ENQ BEL BS HT LF VT FF CR CAN SUB DEL))
              (:ecma-35 :functions (SCS LS0 LS1))
              (:dec-vt52 :under (:mode :decanm :reset) :enter (:csi "?2" #\l) :exit (:esc #\<)))
-  :reference-impl (:terminal-simulator :profile :no-avo :notes "MAME vt100 is MACHINE_NOT_WORKING")
+  :reference-impl (:subjects (:terminal-simulator-vt100) :cross-check (:ghostty-vt (:xterm-420 :max-level 1))
+                   :notes "Genuine VT100 firmware without the Advanced Video Option; MAME vt100 is MACHINE_NOT_WORKING.")
   :identify (:da1 ("?1;2" "?1;0"))
   :sources ((:doc :vt100-ug) (:doc :dec-std-070 :where "Appendix C")))
 
@@ -84,6 +92,8 @@
   :includes ((:dec-vt100)
              (:ecma-48 :functions (DCH IL DL IRM MC)))
   :identify (:da1 ("?6"))
+  :reference-impl (:subjects (:xterm-102) :max-level 1 :stand-in t :cross-check (:ghostty-vt)
+                   :notes "No VT102 emulator exists; xterm with decTerminalID 102 stands in.")
   :sources ((:doc :vt102-ug)
             (:doc :dec-std-070 :where "Chapter 1, section 1.6 Level 1 Conformance")))
 
@@ -103,6 +113,8 @@
   :includes ((:dec-vt102)
              (:ecma-48 :functions (ICH ECH))
              (:ecma-35 :functions (LS2 LS3 LS1R LS2R LS3R SS2 SS3 S7C1T S8C1T)))
+  :reference-impl (:subjects (:xterm-220) :max-level 2 :stand-in t :cross-check (:ghostty-vt)
+                   :notes "No VT220 emulator runs without ROMs; xterm with decTerminalID 220 stands in (MAME vt240 later).")
   :sources ((:doc :dec-vt220-doc)))
 
 (standard :id :dec-vt240 :kind :hardware :tier 1 :level 2 :status :stub
@@ -114,6 +126,8 @@
 (standard :id :dec-vt320 :kind :hardware :tier 1 :level 3 :status :stub
   :name "DEC VT320 (DEC Level 3)"
   :includes (:dec-vt220)
+  :reference-impl (:subjects (:xterm-320) :max-level 3 :stand-in t :cross-check (:ghostty-vt)
+                   :notes "No VT320 emulator; xterm with decTerminalID 320 stands in.")
   :notes "No ECMA-48 function is known to arrive at Level 3; the level adds DEC reports (DECRQM, DECRQSS, DECRQPSR)."
   :sources ((:doc :dec-vt320-doc)
             (:doc :dec-vt330-vt340-doc :where "substitute for the unavailable VT320 Programmer Reference Manual")))
@@ -133,6 +147,8 @@
   :name "DEC VT420 (DEC Level 4)"
   :includes ((:dec-vt320)
              (:ecma-48 :functions (SU SD NP PP PPA PPB PPR)))
+  :reference-impl (:subjects (:xterm-420) :max-level 4 :stand-in t :cross-check (:ghostty-vt)
+                   :notes "No VT420 emulator; xterm with decTerminalID 420 stands in and is the only DECRQCRA reference.")
   :sources ((:doc :dec-vt420-doc)))
 
 (standard :id :dec-vt510 :kind :hardware :tier 1 :level 4 :status :stub
@@ -147,6 +163,8 @@
 (standard :id :dec-vt520 :kind :hardware :tier 1 :level 5 :status :stub
   :name "DEC VT520 / VT525 (DEC Level 5)"
   :includes (:dec-vt510)
+  :reference-impl (:subjects (:xterm-520) :max-level 5 :stand-in t :cross-check (:ghostty-vt)
+                   :notes "No VT520 emulator runs; xterm with decTerminalID 520 stands in.")
   :sources ((:doc :dec-vt520-doc)))
 
 (standard :id :dec-sixel :kind :protocol :tier 2 :status :stub
@@ -193,6 +211,7 @@
   :adopts (:aixterm-bright-colors :dec-sixel :dec-regis)
   :emulates (:dec-vt52 :dec-vt100 :dec-vt102 :dec-vt125 :dec-vt131 :dec-vt220 :dec-vt240
              :dec-vt320 :dec-vt330-vt340 :dec-vt382 :dec-vt420 :dec-vt510 :dec-vt520 :tek-4014)
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs)))
 
 (standard :id :sunview-shelltool :kind :emulator :tier 3 :status :stub
@@ -214,50 +233,60 @@
   :name "XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)"
   :detection (:decrqm 1000)
   :notes "1015 behaviours carry :origin :rxvt-unicode."
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Mouse Tracking")))
 
 (standard :id :xterm-modified-keys :kind :protocol :tier 4 :status :stub :origin :xterm
   :name "XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)"
   :deviates (:dec-vt220)
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "PC-Style Function Keys")))
 
 (standard :id :bracketed-paste :kind :protocol :tier 4 :status :stub :origin :xterm
   :name "Bracketed paste (DECSET 2004) and xterm readline paste modes"
   :detection (:decrqm 2004)
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Bracketed Paste Mode")))
 
 (standard :id :osc-52-clipboard :kind :protocol :tier 4 :status :stub :origin :xterm
   :name "OSC 52 Manipulate Selection Data"
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "OSC 52")))
 
 (standard :id :xterm-color-control :kind :protocol :tier 4 :status :stub :origin :xterm
   :name "XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS)"
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Operating System Commands")))
 
 (standard :id :xterm-extended-sgr-color :kind :protocol :tier 4 :status :stub :origin :xterm
   :name "Indexed (88/256) and direct-colour SGR 38/48"
   :deviates (:ecma-48 :itu-t416-sgr-color)
   :notes "Semicolon direct colour carries :origin :konsole."
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "SGR")))
 
 (standard :id :xterm-alt-screen :kind :protocol :tier 4 :status :stub :origin :xterm
   :name "XTerm alternate screen buffer (47, 1046-1049, ED 3)"
   :detection (:decrqm 1049)
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "The Alternate Screen Buffer")))
 
 (standard :id :xterm-title :kind :protocol :tier 4 :status :stub :origin :xterm
   :name "XTerm window and icon titles (OSC 0/1/2, title stack, title modes)"
   :notes "OSC 0/1/2 and CSI 20/21 t carry :origin :dtterm."
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Title Modes")))
 
 (standard :id :xterm-queries :kind :protocol :tier 4 :status :stub :origin :xterm
   :name "XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)"
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Device-Control functions")))
 
 (standard :id :xterm-winops :kind :protocol :tier 4 :status :stub :origin :sunview-shelltool
   :name "XTWINOPS window manipulation (CSI Ps;Ps;Ps t)"
   :conflicts-with ((:ansi-bbs :note "CSI t is SyncTERM 24-bit colour"))
   :notes "Per-op origins: sunview-shelltool for 1-8, 11, 13, 14, 18; dtterm for 20/21; xterm for the rest."
+  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "XTWINOPS")))
 
 (standard :id :aixterm-bright-colors :kind :protocol :tier 4 :status :stub :origin :aixterm

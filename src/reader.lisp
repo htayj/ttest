@@ -212,7 +212,7 @@
                (string= (symbol-name (car test-form)) "TEST"))
     (data-fail file form "a :tests element must be a (test …) form, not ~S" test-form))
   (let ((plist (cdr test-form)))
-    (check-plist plist '(:slug :kind :requires :geometry :setup :steps) file test-form)
+    (check-plist plist '(:slug :kind :requires :geometry :setup :steps :restore) file test-form)
     (let ((slug (getf plist :slug)))
       (unless (keywordp slug)
         (data-fail file test-form "test :slug must be a keyword, not ~S" slug))
@@ -222,7 +222,8 @@
                        :requires (getf plist :requires)
                        :geometry (parse-geometry (getf plist :geometry '(:probe)) file test-form)
                        :setup (data-list (getf plist :setup) file test-form ":setup")
-                       :steps (data-list (getf plist :steps) file test-form ":steps")))))
+                       :steps (data-list (getf plist :steps) file test-form ":steps")
+                       :restore (data-list (getf plist :restore) file test-form ":restore")))))
 
 (defun parse-tests (tests owner-id file form)
   (mapcar (lambda (test-form) (parse-test test-form owner-id file form))

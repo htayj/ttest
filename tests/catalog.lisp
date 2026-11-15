@@ -40,6 +40,12 @@
 (defun has-error-p (catalog fragment)
   (and (find-if (lambda (message) (search fragment message)) (error-messages catalog)) t))
 
+(defun non-delta-problems (problems)
+  (loop for problem in problems
+        unless (and (eq :warning (t::problem-severity problem))
+                    (search "--check-deltas" (t::problem-message problem)))
+          collect (t::problem-message problem)))
+
 (defun parse (form)
   (t::parse-data-form form nil))
 
@@ -385,7 +391,7 @@
          (problems (t::validate-catalog catalog))
          (effective (t::effective-behaviours catalog :dec-vt102))
          (ids (mapcar (lambda (entry) (t::behaviour-id (t::resolved-behaviour entry))) effective)))
-    (is equal '() (mapcar #'t::problem-message problems))
+    (is equal '() (non-delta-problems problems))
     (true (t::check-catalog catalog))
     (is equal '("dec-vt102" "dec-vt100" "ecma-48" "ecma-35" "dec-vt52")
         (t::linearize catalog :dec-vt102))

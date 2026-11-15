@@ -5,8 +5,11 @@
 (defparameter *usage*
   "usage: ttest run --standard ID --subject ID [--include-draft] [--no-probe] [--out PATH]
                  [--known PATH] [--backend tty|ghostty-vt] [--tty PATH] [--timeout SECONDS]
+                 [--max-level 1-5]
        ttest validate
-       ttest index ID | --graph ID | --snapshot [--file PATH] | --diff [--file PATH]
+       ttest index ID | --graph ID | --snapshot [--file PATH] | --diff [--file PATH] | --reference ID
+       ttest functions [NAME] | --check-deltas | --behaviours NAME
+       ttest verify [--standard ID] | --stale | --from-runs RUN-PATH…
        ttest score RUN-PATH [--known PATH] [--format text|markdown]
        ttest known RUN-PATH [--out PATH]
        ttest library [--out DIR] [--import-exemplars RUN-PATH]
@@ -89,6 +92,12 @@
       (usage-fail "--timeout needs a positive number of seconds, not ~A" text))
     value))
 
+(defun parse-max-level (text)
+  (let ((value (and text (every #'digit-char-p text) (plusp (length text)) (parse-integer text))))
+    (unless (and value (<= 1 value 5))
+      (usage-fail "--max-level needs a DEC level from 1 to 5, not ~A" text))
+    value))
+
 (defun load-quietly (system)
   (let ((*standard-output* (make-broadcast-stream)))
     (asdf:load-system system)))
@@ -140,6 +149,7 @@
                                         (and timeout (list :timeout timeout)))
                                  :include-draft (getf options :include-draft)
                                  :no-probe (getf options :no-probe)
+                                 :max-level (getf options :max-level)
                                  :run-id run-id
                                  :nixpkgs nixpkgs
                                  :catalog-rev catalog-rev)))
@@ -161,8 +171,10 @@
   (multiple-value-bind (positionals options)
       (parse-arguments arguments :flags '("include-draft" "no-probe")
                                  :options '("standard" "subject" "out" "known" "backend" "tty"
-                                            "timeout"))
+                                            "timeout" "max-level"))
     (expect-positionals positionals 0 "run")
+    (when (getf options :max-level)
+      (setf (getf options :max-level) (parse-max-level (getf options :max-level))))
     (let* ((standard-id (required-option options :standard))
            (subject-id (required-option options :subject))
            (timeout (and (getf options :timeout) (parse-seconds (getf options :timeout))))
@@ -222,7 +234,14 @@
 
 (defun command-index (arguments)
   (multiple-value-bind (positionals options)
-      (parse-arguments arguments :flags '("snapshot" "diff") :options '("graph" "file"))
+      (parse-arguments arguments :flags '("snapshot" "diff") :options '("graph" "file" "reference"))
+    (when (getf options :reference)
+      (expect-positionals positionals 0 "index --reference")
+      (let ((standard (find-standard (load-catalog) (getf options :reference))))
+        (unless (reference-plan standard)
+          (usage-fail "~A has no :reference-impl in standards/index.lisp" (standard-id standard)))
+        (print-reference-plan standard *standard-output*)
+        (return-from command-index 0)))
     (let ((modes (count-if (lambda (key) (getf options key)) '(:graph :snapshot :diff)))
           (catalog (load-catalog))
           (file (if (getf options :file)
@@ -363,6 +382,70 @@
                   (uiop:native-namestring out) html (+ (length files) (- (length pages) html)) commit)))
       0)))
 
+(defun command-functions (arguments)
+  (multiple-value-bind (positionals options)
+      (parse-arguments arguments :flags '("check-deltas") :options '("behaviours"))
+    (let ((catalog (load-catalog)))
+      (cond ((getf options :check-deltas)
+             (expect-positionals positionals 0 "functions --check-deltas")
+             (print-function-deltas catalog *standard-output*)
+             0)
+            ((getf options :behaviours)
+             (expect-positionals positionals 0 "functions --behaviours")
+             (if (print-function-behaviours catalog (getf options :behaviours) *standard-output*) 0 1))
+            ((= 1 (length positionals))
+             (let ((entry (or (registry-entry catalog (first positionals))
+                              (registry-alias-owner catalog (first positionals)))))
+               (cond (entry
+                      (print-function-entry entry *standard-output*)
+                      (format t "~@[  sequence ~S~%~]~@[  ~A~%~]  sources ~S~%"
+                              (control-function-sequence entry) (control-function-notes entry)
+                              (control-function-sources entry))
+                      0)
+                     (t (format t "~A is not in the registry~@[; ~A~]~%" (string-upcase (first positionals))
+                                (registry-suggestion catalog (first positionals)))
+                        1))))
+            (t
+             (expect-positionals positionals 0 "functions")
+             (dolist (entry (registry-entries catalog))
+               (print-function-entry entry *standard-output*))
+             (format t "~D function~:P in standards/functions.lisp~%"
+                     (hash-table-count (catalog-functions catalog)))
+             0)))))
+
+(defun command-verify (arguments)
+  (multiple-value-bind (positionals options)
+      (parse-arguments arguments :flags '("stale" "from-runs") :options '("standard"))
+    (let ((root (system-root)))
+      (cond ((getf options :from-runs)
+             (when (null positionals)
+               (usage-fail "--from-runs needs one or more run files"))
+             (print-reference-entries (mapcar #'user-pathname positionals) *standard-output*)
+             0)
+            ((getf options :stale)
+             (expect-positionals positionals 0 "verify --stale")
+             (let ((stale (stale-records (load-catalog root) root)))
+               (loop for (behaviour standard reason) in stale
+                     do (format t "~A in ~A: ~A~%" behaviour standard reason))
+               (format t "~D stale reference~:P~%" (length stale))
+               (if stale 1 0)))
+            (t
+             (expect-positionals positionals 0 "verify")
+             (let* ((catalog (load-catalog root))
+                    (rows (verification-rows catalog))
+                    (standard (getf options :standard)))
+               (print-verification-rows
+                (if standard
+                    (remove (catalog-id standard) rows
+                            :key (lambda (row) (getf row :standard)) :test #'string/=)
+                    rows)
+                *standard-output*)
+               (if (some (lambda (row) (> (status-rank (getf row :status))
+                                          (status-rank (getf row :supported))))
+                         rows)
+                   1
+                   0)))))))
+
 (defun dispatch-command (argv)
   (let ((command (first argv))
         (arguments (rest argv)))
@@ -377,6 +460,8 @@
           ((string= command "library") (command-library arguments))
           ((string= command "report") (command-report arguments))
           ((string= command "site") (command-site arguments))
+          ((string= command "functions") (command-functions arguments))
+          ((string= command "verify") (command-verify arguments))
           (t (usage-fail "unknown command ~A" command)))))
 
 (defun abort-on-signal (signal info context)

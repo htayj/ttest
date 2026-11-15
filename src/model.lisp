@@ -81,7 +81,8 @@
   requires
   (geometry '(:probe))
   (setup '() :type list)
-  (steps '() :type list))
+  (steps '() :type list)
+  (restore '() :type list))
 
 (defstruct override
   (of "" :type string)
@@ -161,4 +162,7 @@
   (standard-order '() :type list)
   (behaviours-by-home (make-id-table) :type hash-table)
   (locations (make-id-table) :type hash-table)
-  (duplicates '() :type list))
+  (duplicates '() :type list)
+  (functions (make-id-table) :type hash-table)
+  (function-order '() :type list)
+  (verifications '() :type list))

@@ -33,6 +33,9 @@
             pkgs.ffmpeg-full
             pkgs.xdotool
             pkgs.xwininfo
+            pkgs.poppler-utils
+            pkgs.ocrmypdf
+            pkgs.tesseract
           ] ++ pkgs.lib.optionals (hasGhosttyVt pkgs) [
             pkgs.libghostty-vt
           ];
@@ -47,6 +50,7 @@
         nine-front-image = pkgs.callPackage ./nix/9front.nix { };
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
+        mame-ttest = pkgs.callPackage ./nix/mame.nix { };
       });
 
       checks = forAllSystems (pkgs: {
@@ -101,8 +105,10 @@
               sbcl --script bin/ttest validate > "$TMPDIR/validate.txt" || status=$?
               cat "$TMPDIR/validate.txt"
               [ "$status" -eq 0 ] || exit "$status"
+              sbcl --script bin/ttest functions --check-deltas > "$TMPDIR/deltas.txt"
+              cat "$TMPDIR/deltas.txt"
               mkdir -p "$out"
-              cp "$TMPDIR/validate.txt" "$out/"
+              cp "$TMPDIR/validate.txt" "$TMPDIR/deltas.txt" "$out/"
             '';
         report =
           let

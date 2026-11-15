@@ -89,7 +89,40 @@
         when (< a b) return t
         when (> a b) return nil))
 
-(defun scored-behaviours (run catalog)
+(defparameter *level-reference-standards*
+  '((1 . "dec-vt102") (2 . "dec-vt220") (3 . "dec-vt320") (4 . "dec-vt420") (5 . "dec-vt520")))
+
+(defun level-reference-standard (level)
+  (cdr (assoc level *level-reference-standards*)))
+
+(defun delta-levels (catalog)
+  (let ((levels (make-hash-table :test #'equal)))
+    (loop for (level . standard-id) in *level-reference-standards*
+          when (gethash standard-id (catalog-standards catalog))
+            do (dolist (entry (effective-behaviours catalog standard-id))
+                 (let ((id (behaviour-id (resolved-behaviour entry))))
+                   (unless (gethash id levels)
+                     (setf (gethash id levels) level)))))
+    levels))
+
+(defun scoring-level (behaviour id deltas)
+  (let ((declared (and behaviour (behaviour-level behaviour))))
+    (if (typep declared '(integer 1 5))
+        declared
+        (and deltas (gethash id deltas)))))
+
+(defun da1-pp-level (pp)
+  (case pp
+    ((1 6 12) 1)
+    (62 2)
+    (63 3)
+    (64 4)
+    (65 5)))
+
+(defun wire-level (probe)
+  (or (getf probe :level) (da1-pp-level (getf probe :da1-pp))))
+
+(defun scored-behaviours (run catalog &optional deltas)
   (let* ((overridden (overriding-standards catalog (run-standard-id run)))
          (outcomes (behaviour-outcomes run))
          (entries
@@ -98,6 +131,7 @@
                  for overridden-in = (cdr (assoc id overridden :test #'string=))
                  collect (list* :id id
                                 :home (and behaviour (behaviour-home behaviour))
+                                :level (scoring-level behaviour id deltas)
                                 :overridden-in overridden-in
                                 :row (or overridden-in (and behaviour (behaviour-home behaviour)))
                                 :status (if behaviour (behaviour-status behaviour) :unknown)
@@ -127,23 +161,58 @@
                   when (or own (string= home standard-id))
                     collect (score-row (format nil "~A (own)" home) (entries own)))))))
 
+(defun level-row-label (level wire)
+  (format nil "L~D ~A~:[~; (not claimed on the wire)~]"
+          level (level-reference-standard level) (and wire (> level wire))))
+
+(defun level-rows (behaviours statuses top wire)
+  (let ((members (remove-if-not (lambda (entry)
+                                  (and (member (getf entry :status) statuses) (getf entry :level)))
+                                behaviours)))
+    (flet ((entries (selected)
+             (mapcar (lambda (entry) (list (getf entry :outcome) (getf entry :required)))
+                     selected)))
+      (append
+       (loop for level from 1 to top
+             collect (append (score-row (level-row-label level wire)
+                                        (entries (remove level members
+                                                         :key (lambda (entry) (getf entry :level))
+                                                         :test-not #'eql)))
+                             (list :level level :claimed (and wire (<= level wire)))))
+       (list (append (score-row (format nil "cumulative L1~:[–L~D~;~]" (= top 1) top) (entries members))
+                     (list :level :cumulative)))))))
+
+(defun spine-level-top (standard behaviours)
+  (let ((level (standard-level standard)))
+    (when (typep level '(integer 1 5))
+      (reduce #'max behaviours :key (lambda (entry) (or (getf entry :level) 0))
+                               :initial-value level))))
+
 (defun score-run (run catalog)
   (let* ((standard-id (run-standard-id run))
+         (standard (find-standard catalog standard-id))
          (order (linearize catalog standard-id))
-         (behaviours (scored-behaviours run catalog)))
+         (spine (typep (standard-level standard) '(integer 1 5)))
+         (behaviours (scored-behaviours run catalog (and spine (delta-levels catalog))))
+         (top (spine-level-top standard behaviours))
+         (wire (wire-level (run-probe run))))
     (append (list :run-id (run-id run)
                   :subject (run-subject run)
                   :version (run-version run))
             (subject-plain-fields catalog (run-subject run))
             (list :standard standard-id
-                  :standard-name (standard-name (find-standard catalog standard-id))
+                  :standard-name (standard-name standard)
                   :nixpkgs (run-nixpkgs run)
                   :catalog-rev (run-catalog-rev run)
                   :backend (run-backend run)
                   :probe (run-probe run))
             (loop for (key nil statuses) in *score-sets*
                   append (list key (set-rows standard-id order behaviours statuses)))
-            (list :behaviours behaviours))))
+            (list :wire-level wire
+                  :levels (and top
+                               (loop for (key nil statuses) in *score-sets*
+                                     append (list key (level-rows behaviours statuses top wire))))
+                  :behaviours behaviours))))
 
 (defun format-percent (ratio)
   (if (integerp (* 100 ratio))
@@ -181,8 +250,13 @@
   (format stream "probe: DA1 ~:[none~;~:*~A~]  DA2 ~:[none~;~:*~A~]  XTVERSION ~:[none~;~:*~A~]  geometry ~:[unknown~;~:*~{~D×~D~}~@[ (~(~A~))~]~]~%"
           (getf probe :da1) (getf probe :da2) (getf probe :xtversion)
           (getf probe :geometry) (getf probe :geometry-source))
-  (format stream "wire claims (reported, not scored): DA1 ~:[none~;~:*~A~]~%"
-          (getf probe :da1)))
+  (format stream "wire claims (reported, not scored): DA1 ~:[none~;~:*~A~]~@[ (DEC Level ~D)~]~%"
+          (getf probe :da1) (wire-level probe))
+  (let ((routes (probe-route-plist probe)))
+    (when routes
+      (format stream "routes: ~{~A~^  ~}~%"
+              (loop for (key value) on routes by #'cddr
+                    collect (format nil "~(~A~) ~A" key (probe-value-text value)))))))
 
 (defun print-scorecard (score stream)
   (format stream "ttest scorecard: ~A~@[ ~A~] against ~A~%"
@@ -192,7 +266,11 @@
   (print-probe (getf score :probe) stream)
   (loop for (key label statuses) in *score-sets*
         do (format stream "~%~A set (~{~(~A~)~^ + ~})~%" label statuses)
-           (print-rows (getf score key) stream))
+           (print-rows (getf score key) stream)
+           (when (getf (getf score :levels) key)
+             (format stream "  by DEC level (DA1 claims ~:[no level~;~:*Level ~D~])~%"
+                     (getf score :wire-level))
+             (print-rows (getf (getf score :levels) key) stream)))
   (format stream "~%behaviours~%")
   (dolist (entry (getf score :behaviours))
     (format stream "  ~16A ~50A ~(~A~)~@[, overridden in ~A~]~%"
@@ -213,6 +291,15 @@
     ("The " (:strong "headline set") " counts only behaviours whose sources have been checked and verified; the " (:strong "provisional set") " also counts behaviours still being verified, so it is larger and less certain.")
     ("Each table has one row for the whole standard and one row per standard its behaviours come from; " (:em "(own)") " marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: " (:em "n") " in the set, then " (:em "pass") ", " (:em "fail") ", " (:em "dev") " (deviates in a documented way), " (:em "unsup") " (a required feature is missing), " (:em "unobs") " (could not be observed), " (:em "n/a") " (does not apply to this terminal) and " (:em "err") " (the test could not run).")
     ("The " (:strong "probe") " records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.")))
+
+(defun level-explanation (wire-level)
+  (inlines "The " (list :strong "by DEC level")
+           " tables count the same behaviours again, split by the DEC conformance level at which each first appears: Level 1 is the VT102, Level 2 the VT220, Level 3 the VT320, Level 4 the VT420 and Level 5 the VT520. The cumulative row adds the levels up. "
+           (if wire-level
+               (format nil "This terminal's device attributes claim Level ~D; a row above that is marked " wire-level)
+               "This terminal's device attributes claim no DEC level, so no row is marked ")
+           (list :em "not claimed on the wire")
+           ". Passes on such a row show a terminal doing more than it claims; ttest reports that and draws no verdict from it."))
 
 (defun first-sentence (text)
   (let ((end (search ". " text)))
@@ -601,12 +688,105 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
+(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :policy :max-level))
+
+(defun probe-route-plist (probe)
+  (loop for (key value) on probe by #'cddr
+        when (member key *route-probe-keys*)
+          append (list key value)))
+
+(defparameter *report-routes*
+  '((:decrqm "DECRQM" "mode checks" 3)
+    (:decrqss "DECRQSS" "setting checks" 3)
+    (:decrqpsr "DECRQPSR" "cursor-state and tab-stop checks" 3)))
+
+(defun level-allows-p (max-level level)
+  (or (null max-level) (>= max-level level)))
+
+(defun calibrated-p (decrqcra)
+  (and (consp decrqcra) (eq (first decrqcra) :calibrated)))
+
+(defun report-route-sentence (mnemonic checks state max-level level)
+  (case state
+    (:answered
+     (if (level-allows-p max-level level)
+         (format nil "The terminal answers ~A, so ~A were read back directly." mnemonic checks)
+         (format nil "The terminal answers ~A, but this run was limited to DEC Level ~D, which has no such report, so ~A used other routes or were not scored."
+                 mnemonic max-level checks)))
+    (:unanswered
+     (format nil "The terminal does not answer ~A, so ~A used other routes where a test offers one and were otherwise not scored."
+             mnemonic checks))))
+
+(defun checksum-route-sentence (decrqcra max-level)
+  (cond ((and (calibrated-p decrqcra) (level-allows-p max-level 4))
+         "The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.")
+        ((calibrated-p decrqcra)
+         (format nil "The terminal answers DECRQCRA checksums, but this run was limited to DEC Level ~D, which has none, so screen contents were not read back through them."
+                 max-level))
+        ((eq decrqcra :refused)
+         "The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.")
+        ((or (eq decrqcra :uncalibrated) (and (consp decrqcra) (eq (first decrqcra) :uncalibrated)))
+         "The terminal answers DECRQCRA checksums, but not with a recipe ttest can decode, so screen contents were not read back through them.")
+        ((eq decrqcra :unanswered)
+         "The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.")))
+
+(defun route-sentences (score)
+  (let* ((probe (getf score :probe))
+         (max-level (getf probe :max-level)))
+    (remove nil
+            (append
+             (list (and (getf probe :geometry)
+                        (eq (getf score :backend) :tty)
+                        "The terminal answers cursor position reports (CPR), so cursor checks were read back directly.")
+                   (and (eq (getf score :backend) :ghostty-vt)
+                        "ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal."))
+             (loop for (key mnemonic checks level) in *report-routes*
+                   collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
+             (list (checksum-route-sentence (getf probe :decrqcra) max-level)
+                   (and max-level
+                        (format nil "This run was limited to what a genuine DEC Level ~D terminal can answer (--max-level ~D), whatever this terminal answers beyond that."
+                                max-level max-level)))))))
+
+(defparameter *checksum-limits*
+  "Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.")
+
+(defun route-blocks (score)
+  (let* ((probe (getf score :probe))
+         (sentences (route-sentences score)))
+    (append
+     (when sentences
+       (list (list :paragraph (inlines (list :strong "How ttest looked at the terminal")))
+             (list :list (mapcar #'inlines sentences))))
+     (when (and (calibrated-p (getf probe :decrqcra))
+                (level-allows-p (getf probe :max-level) 4))
+       (list (list :paragraph (inlines (list :sub *checksum-limits*))))))))
+
+(defun probe-value-text (value)
+  (cond ((keywordp value) (format nil ":~(~A~)" (symbol-name value)))
+        ((stringp value) (let ((*print-pretty* nil)) (prin1-to-string value)))
+        ((null value) "nil")
+        ((eq value t) "t")
+        ((consp value) (format nil "(~{~A~^ ~})" (mapcar #'probe-value-text value)))
+        (t (let ((*print-pretty* nil)) (string-downcase (prin1-to-string value))))))
+
+(defun probe-route-value (value)
+  (inlines (list :code (probe-value-text value))))
+
+(defparameter *probe-route-labels*
+  '((:decrqm . "mode report (DECRQM)")
+    (:decrqss . "setting report (DECRQSS)")
+    (:decrqpsr . "cursor and tab-stop report (DECRQPSR)")
+    (:decrqcra . "screen checksum (DECRQCRA)")
+    (:policy . "xterm policy (OSC 60/61)")
+    (:max-level . "level limit (--max-level)")))
+
 (defun probe-table (score)
   (let ((probe (getf score :probe)))
     (flet ((row (label value) (list (inlines label) value))
            (code (text) (inlines (list :code text))))
       (list :table nil
-            (list (row "run" (code (getf score :run-id)))
+            (append
+             (list (row "run" (code (getf score :run-id)))
                   (row "backend" (code (and (getf score :backend) (string-downcase (getf score :backend)))))
                   (row "nixpkgs" (code (getf score :nixpkgs)))
                   (row "catalog" (code (getf score :catalog-rev)))
@@ -616,7 +796,11 @@
                   (row "screen size"
                        (verbatim "~:[unknown~;~:*~{~D rows × ~D columns~}~@[, ~A~]~]"
                                  (getf probe :geometry)
-                                 (geometry-source-text (getf probe :geometry-source)))))))))
+                                 (geometry-source-text (getf probe :geometry-source)))))
+                  (and (wire-level probe)
+                       (list (row "DEC level claimed on the wire" (verbatim "Level ~D" (wire-level probe)))))
+                  (loop for (key value) on (probe-route-plist probe) by #'cddr
+                        collect (row (cdr (assoc key *probe-route-labels*)) (probe-route-value value))))))))
 
 (defun ratchet-blocks (score)
   (let ((mismatches (getf score :known-mismatches :absent)))
@@ -635,12 +819,19 @@
   (append
    (list (list :heading 2 (inlines "The numbers")))
    (mapcar (lambda (explanation) (list :paragraph (inlines explanation))) *measure-explanations*)
+   (when (getf score :levels)
+     (list (list :paragraph (level-explanation (getf score :wire-level)))))
    (loop for (key label statuses) in *score-sets*
-         append (list (list :heading 3 (verbatim "~@(~A~) set" label))
-                      (list :paragraph (verbatim "Statuses counted: ~{~(~A~)~^, ~}." statuses))
-                      (score-table (getf score key))))
+         for level-rows = (getf (getf score :levels) key)
+         append (list* (list :heading 3 (verbatim "~@(~A~) set" label))
+                       (list :paragraph (verbatim "Statuses counted: ~{~(~A~)~^, ~}." statuses))
+                       (score-table (getf score key))
+                       (when level-rows
+                         (list (list :paragraph (inlines (list :strong (format nil "~@(~A~) set by DEC level" label))))
+                               (score-table level-rows)))))
    (list (list :heading 3 (inlines "Probe"))
          (probe-table score))
+   (route-blocks score)
    (ratchet-blocks score)))
 
 (defun scorecard-title (score)

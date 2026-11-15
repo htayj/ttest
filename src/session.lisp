@@ -45,8 +45,24 @@
 (defun record-transcript (session direction octets)
   (vector-push-extend (list direction octets) (session-transcript session)))
 
+(defun probed-decscl-form (session)
+  (let ((level (getf (session-probe-result session) :level)))
+    (unless level
+      (protocol-fail "(:decscl :probed) needs the probe's conformance level, and the terminal claimed none"))
+    (list :csi (format nil "~D;1\"" (+ 60 level)) #\p)))
+
+(defun resolve-session-form (session form)
+  (cond ((decscl-form-p form)
+         (probed-decscl-form session))
+        ((and (consp form) (eq (first form) :repeat) (well-formed-list-p form) (cdr form))
+         (list* :repeat (second form)
+                (mapcar (lambda (inner) (resolve-session-form session inner)) (cddr form))))
+        (t form)))
+
 (defun session-send (session &rest forms)
-  (let ((octets (join-octets (mapcar (lambda (form) (encode (session-encoding session) form))
+  (let ((octets (join-octets (mapcar (lambda (form)
+                                       (encode (session-encoding session)
+                                               (resolve-session-form session form)))
                                      forms))))
     (when (plusp (length octets))
       (transport-write (session-transport session) octets)
@@ -238,8 +254,16 @@
       (when rows
         (list rows columns)))))
 
-(defun session-probe (session)
+(defun probe-identity (session)
   (let* ((da1 (query-first-match session *da1-request* *da1-reply-pattern*))
+         (da1-pp (when da1 (first (control-params da1)))))
+    (list :da1 (when da1 (csi-reply-body da1))
+          :da1-control da1
+          :da1-pp (when (integerp da1-pp) da1-pp)
+          :level (when (integerp da1-pp) (da1-level da1-pp)))))
+
+(defun session-probe (session &key max-level)
+  (let* ((identity (probe-identity session))
          (da2 (query-first-match session '(:csi ">" #\c) '(:csi :private ">" :final #\c)))
          (xtversion (nth-value 1 (query-first-match
                                   session '(:csi ">" #\q)
@@ -247,15 +271,45 @@
                                   '(:dcs :payload (:prefix ">|")))))
          (window-size (probe-window-size session))
          (cpr-size (unless window-size (probe-size-by-cpr session)))
-         (da1-pp (when da1 (first (control-params da1))))
-         (probe (list :da1 (when da1 (csi-reply-body da1))
-                      :da1-control da1
+         (probe (list :da1 (getf identity :da1)
+                      :da1-control (getf identity :da1-control)
                       :da2 (when da2 (csi-reply-body da2))
                       :xtversion (first xtversion)
                       :geometry (or window-size cpr-size)
                       :geometry-source (cond (window-size :18t) (cpr-size :cpr))
-                      :da1-pp (when (integerp da1-pp) da1-pp))))
-    (setf (session-probe-result session) probe)))
+                      :da1-pp (getf identity :da1-pp)
+                      :level (getf identity :level))))
+    (setf (session-probe-result session)
+          (append probe (probe-routes session probe) (list :max-level max-level)))))
+
+(defparameter *reprobed-keys*
+  '(:da1 :da1-control :da1-pp :level :decrqm :decrqss :decrqpsr :policy :decrqcra :error))
+
+(defun session-reprobe (session probe)
+  (let* ((identity (probe-identity session))
+         (kept (loop for (key value) on probe by #'cddr
+                     unless (member key *reprobed-keys*)
+                       append (list key value)))
+         (base (append identity kept)))
+    (setf (session-probe-result session)
+          (append base (probe-routes session base)))))
+
+(defun reset-report-allowed-p (probe route)
+  (and (eq :answered (getf probe route))
+       (let ((max-level (getf probe :max-level)))
+         (or (null max-level) (>= max-level 3)))))
+
+(defun reset-report-problem (session probe)
+  (let ((rows (first (getf probe :geometry))))
+    (or (when (reset-report-allowed-p probe :decrqm)
+          (let ((ps (query-mode session '(:dec 6))))
+            (when (member ps '(1 3))
+              (format nil "DECRQM ?6 after the reset was ~D (origin mode set), expected 2 (reset)" ps))))
+        (when (reset-report-allowed-p probe :decrqss)
+          (let ((payload (query-status session "r"))
+                (expected (format nil "1;~Dr" rows)))
+            (when (and (stringp payload) (plusp (length payload)) (string/= payload expected))
+              (format nil "DECRQSS r after the reset was ~S, expected ~S" payload expected)))))))
 
 (defun session-reset (session probe)
   (discard-pending session)
@@ -273,8 +327,9 @@
             (session-send session '(:csi "1;1" #\H))
             (cond ((null row)
                    (values nil "no CPR reply while verifying the reset"))
-                  ((equal (list row column) geometry)
-                   (values t nil))
-                  (t
+                  ((not (equal (list row column) geometry))
                    (values nil (format nil "CPR after CUP 999;999 was ~D;~D, expected ~D;~D"
-                                       row column (first geometry) (second geometry))))))))))
+                                       row column (first geometry) (second geometry))))
+                  (t
+                   (let ((problem (reset-report-problem session probe)))
+                     (if problem (values nil problem) (values t nil))))))))))

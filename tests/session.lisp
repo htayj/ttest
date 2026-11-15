@@ -254,6 +254,37 @@
         (true (stringp detail)))
       (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[!p" #\Esc)))))))
 
+(define-test reset-verified-by-reports
+  :parent session
+  (multiple-value-bind (session fake) (make-fake-session :da1 "?62;1c" :decrqm t :decrqss t)
+    (declare (ignore fake))
+    (let ((probe (t::session-probe session)))
+      (is eq :answered (getf probe :decrqm))
+      (is eq :answered (getf probe :decrqss))
+      (t::session-send session '(:csi "5;20" #\r) '(:csi "?6" #\h))
+      (t::session-clear-transcript session)
+      (is equal '(t nil) (multiple-value-list (t::session-reset session probe)))
+      (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~C[?6$p" #\Esc))))
+      (true (contains-octets-p (sent-octets session) (session-ascii (format nil "~CP$qr" #\Esc))))))
+  (let ((session (make-reporting-session :modes '(((:dec 6) . 1)))))
+    (multiple-value-bind (ok detail)
+        (t::session-reset session '(:geometry (24 80) :decrqm :answered))
+      (false ok)
+      (is equal "DECRQM ?6 after the reset was 1 (origin mode set), expected 2 (reset)" detail))
+    (is equal '(t nil)
+        (multiple-value-list (t::session-reset session '(:geometry (24 80) :decrqm :answered :max-level 2))))
+    (is equal '(t nil)
+        (multiple-value-list (t::session-reset session '(:geometry (24 80) :decrqm :unanswered)))))
+  (let ((session (make-reporting-session :status '(("r" 1 "5;10r")))))
+    (multiple-value-bind (ok detail)
+        (t::session-reset session '(:geometry (24 80) :decrqss :answered))
+      (false ok)
+      (is equal "DECRQSS r after the reset was \"5;10r\", expected \"1;24r\"" detail)))
+  (let ((session (make-reporting-session :modes '(((:dec 6) . 0)))))
+    (is equal '(t nil)
+        (multiple-value-list (t::session-reset session '(:geometry (24 80) :decrqm :answered :decrqss :answered)))
+        "a terminal that answers DECRQM 0 and DECRQSS with an empty payload (tmux) gives no evidence either way")))
+
 (define-test silent-terminal
   :parent session
   (multiple-value-bind (session fake) (make-fake-session :silent t)
@@ -418,3 +449,103 @@
         (sb-thread:join-thread writer))
       (true (canonical-p observer))
       (is equalp (session-bytes) (read-available master 0.2)))))
+
+(define-test probe-routes-on-a-plain-terminal
+  :parent session
+  (let* ((session (make-fake-session))
+         (probe (t::session-probe session)))
+    (is = 1 (getf probe :level))
+    (is eq :unanswered (getf probe :decrqm))
+    (is eq :unanswered (getf probe :decrqss))
+    (is eq :unanswered (getf probe :decrqpsr))
+    (is eq :unanswered (getf probe :decrqcra))
+    (false (getf probe :policy))
+    (false (getf probe :error))
+    (false (getf probe :max-level))
+    (false (contains-octets-p (sent-octets session) (session-ascii (format nil "~CP" #\Esc)))
+           "a VT100-class terminal is never sent a DCS string")
+    (false (contains-octets-p (sent-octets session) (session-ascii (format nil "~C]" #\Esc))))
+    (false (contains-octets-p (sent-octets session) (session-ascii "*y"))))
+  (let ((probe (t::session-probe (make-fake-session :decrqm t) :max-level 2)))
+    (is eq :answered (getf probe :decrqm))
+    (is = 2 (getf probe :max-level))))
+
+(define-test probe-routes-on-xterm-420
+  :parent session
+  (let* ((session (make-xterm-420-session))
+         (probe (t::session-probe session)))
+    (is = 4 (getf probe :level))
+    (is eq :answered (getf probe :decrqm))
+    (is eq :answered (getf probe :decrqss))
+    (is eq :answered (getf probe :decrqpsr))
+    (is equal *xterm-policy* (getf probe :policy))
+    (is equal (cons :calibrated *xterm-calibration*) (getf probe :decrqcra))
+    (false (getf probe :error))
+    (is equal '(24 80) (getf probe :geometry))
+    (is eq probe (t::session-probe-result session))))
+
+(define-test probe-flags-an-xterm-with-another-recipe
+  :parent session
+  (let ((probe (t::session-probe (make-xterm-420-session :recipe 1))))
+    (is eq :calibrated (t::decrqcra-state probe))
+    (true (search "not xterm's documented default" (getf probe :error))))
+  (let ((probe (t::session-probe (make-xterm-420-session
+                                  :policy '(:allowed ("allowTitleOps")
+                                            :disallowed-window-ops ("GetChecksum"))))))
+    (is eq :refused (getf probe :decrqcra))
+    (false (getf probe :error))))
+
+(define-test probe-sends-strings-to-level-two
+  :parent session
+  (let ((probe (t::session-probe (make-fake-session :da1 "?62;1c" :decrqss t))))
+    (is = 2 (getf probe :level))
+    (is eq :answered (getf probe :decrqss))
+    (is eq :unanswered (getf probe :decrqcra))))
+
+(define-test reprobe-after-decscl
+  :parent session
+  (multiple-value-bind (session fake) (make-xterm-420-session)
+    (let ((probe (append (t::session-probe session) (list :subject-note "kept"))))
+      (setf probe (append (t::remove-plist-key probe :max-level) (list :max-level 4)))
+      (t::session-send session '(:csi "61;1\"" #\p))
+      (is = 1 (fake-level fake))
+      (let ((lowered (t::session-reprobe session probe)))
+        (is eq lowered (t::session-probe-result session))
+        (is = 4 (getf lowered :level) "xterm's DA1 keeps reporting the service level")
+        (is eq :unanswered (getf lowered :decrqcra))
+        (is eq :unanswered (getf lowered :decrqpsr))
+        (is eq :answered (getf lowered :decrqm))
+        (is equal '(24 80) (getf lowered :geometry))
+        (is string= "XTerm(412)" (getf lowered :xtversion))
+        (is string= "kept" (getf lowered :subject-note))
+        (is = 4 (getf lowered :max-level))
+        (is = 1 (count :decrqcra lowered))
+        (t::session-send session '(:decscl :probed))
+        (is = 4 (fake-level fake))
+        (let ((restored (t::session-reprobe session lowered)))
+          (is eq :calibrated (t::decrqcra-state restored))
+          (is eq :answered (getf restored :decrqpsr)))))))
+
+(define-test decscl-probed-form
+  :parent session
+  (true (t::decscl-form-p '(:decscl :probed)))
+  (false (t::decscl-form-p '(:decscl 4)))
+  (fail (t::encode-form '(:decscl :probed)) 't::protocol-error)
+  (fail (t::encode-form '(:decscl 64)) 't::protocol-error)
+  (is equal '() (t::sequence-names '((:decscl :probed))))
+  (fail (t::sequence-names '((:decscl :level))) 't::protocol-error)
+  (let ((session (make-fake-session)))
+    (fail (t::session-send session '(:decscl :probed)) 't::protocol-error))
+  (let ((session (make-fake-session :da1 "?63;1c")))
+    (t::session-probe session)
+    (t::session-clear-transcript session)
+    (t::session-send session '(:text "x") '(:repeat 2 (:decscl :probed)))
+    (is equalp (session-ascii (format nil "x~C[63;1\"p~C[63;1\"p" #\Esc #\Esc)) (sent-octets session))))
+
+(define-test refusal-needs-level-four
+  :parent session
+  (let ((policy '(:allowed ("allowTitleOps") :disallowed-window-ops ("GetChecksum"))))
+    (is eq :unanswered (getf (t::session-probe (make-fake-session :da1 "?6c" :xtversion "XTerm(412)"
+                                                                  :decrqcra t :policy policy))
+                             :decrqcra))
+    (is eq :refused (getf (t::session-probe (make-xterm-420-session :policy policy)) :decrqcra))))
