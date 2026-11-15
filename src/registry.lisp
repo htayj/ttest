@@ -1,6 +1,6 @@
 (in-package #:ttest)
 
-(defparameter *registry-strict* nil)
+(defparameter *registry-strict* t)
 
 (defparameter *function-kinds* '(:function :ansi-mode :dec-mode :family))
 

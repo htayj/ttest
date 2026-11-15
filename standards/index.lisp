@@ -78,8 +78,9 @@
   :name "DEC VT100 (strict; AVO optional)"
   :summary "The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present."
   :includes ((:ecma-48 :functions (CUP CUU CUD CUF CUB HVP ED EL SGR LNM DSR CPR DA HTS TBC RIS
-                                   IND NEL RI NUL ENQ BEL BS HT LF VT FF CR CAN SUB DEL))
-             (:ecma-35 :functions (SCS LS0 LS1))
+                                   IND NEL RI NUL ENQ BEL BS HT LF VT FF CR CAN SUB DEL CSI ESC)
+                        :except ("ecma-48/sgr/sgr-cancel-codes-clear-one-rendition"))
+             (:ecma-35 :functions (SCS LS0 LS1 SS2 SS3))
              (:dec-vt52 :under (:mode :decanm :reset) :enter (:csi "?2" #\l) :exit (:esc #\<)))
   :reference-impl (:subjects (:terminal-simulator-vt100) :cross-check (:ghostty-vt (:xterm-420 :max-level 1))
                    :notes "Genuine VT100 firmware without the Advanced Video Option; MAME vt100 is MACHINE_NOT_WORKING.")
@@ -89,8 +90,8 @@
 (standard :id :dec-vt102 :kind :hardware :tier 1 :level 1 :status :draft
   :name "DEC VT102 (DEC Level 1)"
   :summary "The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c."
-  :includes ((:dec-vt100)
-             (:ecma-48 :functions (DCH IL DL IRM MC)))
+  :includes ((:dec-vt100 :except ("dec-vt100/reports/decreqtparm-reply-shape"))
+             (:ecma-48 :functions (DCH IL DL IRM MC KAM SRM)))
   :identify (:da1 ("?6"))
   :reference-impl (:subjects (:xterm-102) :max-level 1 :stand-in t :cross-check (:ghostty-vt)
                    :notes "No VT102 emulator exists; xterm with decTerminalID 102 stands in.")
@@ -111,11 +112,12 @@
 (standard :id :dec-vt220 :kind :hardware :tier 1 :level 2 :status :draft
   :name "DEC VT220 (DEC Level 2)"
   :includes ((:dec-vt102)
-             (:ecma-48 :functions (ICH ECH))
-             (:ecma-35 :functions (LS2 LS3 LS1R LS2R LS3R SS2 SS3 S7C1T S8C1T)))
+             (:ecma-48 :functions (ICH ECH DCS ST SGR))
+             (:ecma-35 :functions (LS2 LS3 LS1R LS2R LS3R)))
   :reference-impl (:subjects (:xterm-220 :xterm-220-8bit) :max-level 2 :stand-in t :cross-check (:ghostty-vt)
                    :notes "No VT220 emulator runs without ROMs; xterm with decTerminalID 220 stands in (MAME vt240 later).")
-  :sources ((:doc :dec-vt220-doc)))
+  :notes "SGR is reselected here for cancellation parameters 22/24/25/27 (VT220 RM 4.9.1); the VT100 ignores these parameters (UG 3.3.3), so its edge excludes that behaviour."
+  :sources ((:doc :dec-vt220-doc :where "4.9.1 Character Attributes (SGR)")))
 
 (standard :id :dec-vt240 :kind :hardware :tier 1 :level 2 :status :stub
   :name "DEC VT240 / VT241 (VT220 + ReGIS + sixel + Tektronix)"
@@ -125,10 +127,10 @@
 
 (standard :id :dec-vt320 :kind :hardware :tier 1 :level 3 :status :draft
   :name "DEC VT320 (DEC Level 3)"
-  :includes (:dec-vt220)
+  :includes (:dec-vt220 (:ecma-48 :functions (OSC PM APC)))
   :reference-impl (:subjects (:xterm-320) :max-level 3 :stand-in t :cross-check (:ghostty-vt)
                    :notes "No VT320 emulator; xterm with decTerminalID 320 stands in.")
-  :notes "No ECMA-48 function is known to arrive at Level 3; the level adds DEC reports (DECRQM, DECRQSS, DECRQPSR)."
+  :notes "OSC, PM and APC strings are ignored through ST (VT320 manual Appendix E, C1 controls); the level also adds DEC reports (DECRQM, DECRQSS, DECRQPSR). HEM is reportable but permanently reset (Appendix E Table 2), so its ECMA-48 editing semantics are not included despite registry presence."
   :sources ((:doc :dec-vt320-doc)
             (:doc :dec-vt330-vt340-doc :where "substitute for the unavailable VT320 Programmer Reference Manual")))
 
@@ -149,12 +151,14 @@
              (:ecma-48 :functions (SU SD NP PP PPA PPB PPR)))
   :reference-impl (:subjects (:xterm-420) :max-level 4 :stand-in t :cross-check (:ghostty-vt)
                    :notes "No VT420 emulator; xterm with decTerminalID 420 stands in and is the only DECRQCRA reference.")
-  :sources ((:doc :dec-vt420-doc)))
+  :notes "STD 070 p. 5-194 lists EBM FEAM FETM GATM MATM PUM SATM SRTM TSM TTM VEM as reportable but permanently reset. Registry presence records DECRQM recognition; these modes are omitted from the ECMA-48 edge because their set-state semantics are unavailable."
+  :sources ((:doc :dec-vt420-doc)
+            (:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")))
 
 (standard :id :dec-vt510 :kind :hardware :tier 1 :level 4 :status :stub
   :name "DEC VT510 (Level 4 text terminal with PC/ANSI emulations)"
   :includes ((:dec-vt420)
-             (:ecma-48 :functions (CBT CHA CHT CNL CPL HPA HPR VPA VPR)))
+             (:ecma-48 :functions (CBT CHA CHT CNL CPL HPA HPR VPA VPR CRM)))
   :emulates (:wyse-60 :wyse-50 :wyse-120-150 :tvi-950 :tvi-925 :tvi-910 :adds-viewpoint-a2
              :sco-ansi-console :pcterm)
   :identify (:da1 ("?64"))
@@ -163,6 +167,8 @@
 (standard :id :dec-vt520 :kind :hardware :tier 1 :level 5 :status :draft
   :name "DEC VT520 / VT525 (DEC Level 5)"
   :includes (:dec-vt510)
+  :identify (:da1 ("?65"))
+  :notes "DECSCUSR, DECST8C, DECTID and DECNCSM originate on the VT510; their behaviours live here while dec-vt510 remains a stub (VT510 RM function entries; VT520 RM chapter 5)."
   :reference-impl (:subjects (:xterm-520 :xterm-525) :max-level 5 :stand-in t :cross-check (:ghostty-vt)
                    :notes "No VT520 emulator runs; xterm with decTerminalID 520 stands in.")
   :sources ((:doc :dec-vt520-doc)))
@@ -206,7 +212,7 @@
   :includes (:xterm-mouse :xterm-modified-keys :bracketed-paste :osc-52-clipboard
              :xterm-color-control :xterm-extended-sgr-color :xterm-alt-screen :xterm-title
              :xterm-queries :xterm-winops
-             (:ecma-35 :functions (SCS LS0 LS1 LS2 LS3 LS1R LS2R LS3R SS2 SS3 S7C1T S8C1T))
+             (:ecma-35 :functions (SCS LS0 LS1 LS2 LS3 LS1R LS2R LS3R SS2 SS3))
              (:itu-t416-sgr-color :functions (SGR)))
   :adopts (:aixterm-bright-colors :dec-sixel :dec-regis)
   :emulates (:dec-vt52 :dec-vt100 :dec-vt102 :dec-vt125 :dec-vt131 :dec-vt220 :dec-vt240

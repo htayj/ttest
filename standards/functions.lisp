@@ -216,13 +216,14 @@
 
 (function :name "SGR" :origin :ecma-48 :sequence (:csi "Pm" #\m) :level 1 :x3-64 t
   :present-on (:dec-vt100 :dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
-  :sources ((:doc :ecma-48-5 :where "8.3.117 SGR - SELECT GRAPHIC RENDITION")
+  :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.9.1 Character Attributes (SGR)")
+            (:doc :ecma-48-5 :where "8.3.117 SGR - SELECT GRAPHIC RENDITION")
             (:doc :dec-std-070 :where "Chapter 5, SGR, Levels 1-4, p. 5-103")
             (:doc :dec-vt510-doc :where "SGR—Select Graphic Rendition")
             (:doc :vt100-ug :where "Chapter 3, Control Sequences, SGR – Select Graphic Rendition")
             (:doc :fips-86 :where "Section 5, 5.77 SGR")
             (:doc :dec-host-interface-checklist :where "SGR 22, 24, 25, 27, 1st Used VT220"))
-  :notes "The base VT100 shows one attribute (underline or reverse) without the Advanced Video Option; bold, blink and the 22/24/25/27 resets follow the checklist's VT100/VT220 split.")
+  :notes "The base VT100 shows one attribute (underline or reverse) without the Advanced Video Option; bold, blink and the 22/24/25/27 resets follow the checklist's VT100/VT220 split. VT100 UG 3.3.3 ignores unlisted parameters; VT220 RM 4.9.1 explicitly adds 22/24/25/27. Their behaviour is Level 2 although SGR itself is Level 1.")
 
 (function :name "HTS" :origin :ecma-48 :sequence (:esc "H") :level 1 :x3-64 t
   :present-on (:dec-vt100 :dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -273,23 +274,25 @@
 
 (function :name "IL" :origin :ecma-48 :sequence (:csi "Pn" #\L) :level 1 :x3-64 t
   :present-on (:dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
-  :sources ((:doc :ecma-48-5 :where "8.3.67 IL - INSERT LINE")
+  :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing")
+            (:doc :ecma-48-5 :where "8.3.67 IL - INSERT LINE")
             (:doc :dec-std-070 :where "Chapter 5, IL, Levels 1x, 2-4, p. 5-146")
             (:doc :dec-vt510-doc :where "IL—Insert Line")
             (:doc :fips-86 :where "Section 5, 5.49 IL")
             (:doc :dec-host-interface-checklist :where "IL, 1st Used VT100")
             (:doc :vt102-ug :where "Chapter 5, Computer Editing"))
-  :notes "The checklist says VT100, but the VT100 User Guide has no IL and its VT102 differences appendix lists editing as new; STD 070 gives Level 1 extension.")
+  :notes "The checklist says VT100, but the VT100 User Guide has no IL and its VT102 differences appendix lists editing as new; STD 070 gives Level 1 extension. The VT102 UG 5.5.2.21 introduction describes an unchanged cursor; STD 070 and the VT220 RM 4.11 table instead specify column 1. The VT102-specific behaviours follow the latter explicit rule.")
 
 (function :name "DL" :origin :ecma-48 :sequence (:csi "Pn" #\M) :level 1 :x3-64 t
   :present-on (:dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
-  :sources ((:doc :ecma-48-5 :where "8.3.32 DL - DELETE LINE")
+  :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing")
+            (:doc :ecma-48-5 :where "8.3.32 DL - DELETE LINE")
             (:doc :dec-std-070 :where "Chapter 5, DL, Levels 1x, 2-4, p. 5-148")
             (:doc :dec-vt510-doc :where "DL—Delete Line")
             (:doc :fips-86 :where "Section 5, 5.23 DL")
             (:doc :dec-host-interface-checklist :where "DL, 1st Used VT100")
             (:doc :vt102-ug :where "Chapter 5, Computer Editing"))
-  :notes "The checklist says VT100; the VT100 User Guide has no DL. Present from the VT102 (STD 070 Level 1 extension).")
+  :notes "The checklist says VT100; the VT100 User Guide has no DL. Present from the VT102 (STD 070 Level 1 extension). The VT102 UG 5.5.2.21 introduction describes an unchanged cursor; STD 070 and the VT220 RM 4.11 table instead specify column 1. The VT102-specific behaviours follow the latter explicit rule.")
 
 (function :name "DCH" :origin :ecma-48 :sequence (:csi "Pn" #\P) :level 1 :x3-64 t
   :present-on (:dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -627,10 +630,14 @@
   :sources ((:doc :ecma-48-5 :where "8.3.111 SCP - SELECT CHARACTER PATH"))
   :notes "Used by the Terminal-WG BiDi profile.")
 
-(function :name "GATM" :kind :ansi-mode :number 1 :origin :ecma-48 :sequence (:csi "1" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.7 GATM - GUARDED AREA TRANSFER MODE")
-            (:doc :fips-86 :where "Section 5, 5.39 GATM")))
+(function :name "GATM" :kind :ansi-mode :number 1 :origin :ecma-48 :sequence (:csi "1" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.7 GATM - GUARDED AREA TRANSFER MODE")
+            (:doc :fips-86 :where "Section 5, 5.39 GATM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
 (function :name "KAM" :kind :ansi-mode :number 2 :origin :ecma-48 :sequence (:csi "2" #\h) :level 1 :x3-64 t
   :present-on (:dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -650,7 +657,7 @@
             (:doc :dec-vt510-doc :where "CRM—Show Control Character Mode")
             (:doc :dec-host-interface-checklist :where "SM/RM 3=CRM, 1st Used VT510")
             (:doc :vt100-ug :where "Chapter 3, Modes, ANSI Specified Modes (permanently set, reset or not applicable)"))
-  :notes "Reset and not settable by the host before the VT510 (the VT100 lists it as permanently reset).")
+  :notes "Reset and not settable by the host before the VT510 (the VT100 lists it as permanently reset). VT320 Appendix E Table 2 and STD 070 p. 5-194 allow reporting RESET but host control is unavailable before VT510; :present-on tracks host-settable CRM.")
 
 (function :name "IRM" :kind :ansi-mode :number 4 :origin :ecma-48 :sequence (:csi "4" #\h) :level 1 :x3-64 t
   :present-on (:dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -658,38 +665,55 @@
             (:doc :fips-86 :where "Section 5, 5.52 IRM")
             (:doc :dec-std-070 :where "Chapter 5, IRM, Levels 1X, 2-4, p. 5-138")
             (:doc :dec-vt510-doc :where "IRM—Insert/Replace Mode")
-            (:doc :vt102-ug :where "Chapter 5, Inserting and Replacing Characters")
+            (:doc :vt102-ug :where "Chapter 5, 5.5.2.22 Inserting and Replacing Characters")
             (:doc :vt100-ug :where "Chapter 3, Modes, ANSI Specified Modes (permanently set, reset or not applicable)"))
   :notes "Permanently reset on the VT100; settable from the VT102 (STD 070 Level 1 extension).")
 
-(function :name "SRTM" :kind :ansi-mode :number 5 :origin :ecma-48 :sequence (:csi "5" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.16 SRTM - STATUS REPORT TRANSFER MODE")
-            (:doc :fips-86 :where "Section 5, 5.84 SRTM")))
+(function :name "SRTM" :kind :ansi-mode :number 5 :origin :ecma-48 :sequence (:csi "5" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.16 SRTM - STATUS REPORT TRANSFER MODE")
+            (:doc :fips-86 :where "Section 5, 5.84 SRTM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
 (function :name "ERM" :kind :ansi-mode :number 6 :origin :ecma-48 :sequence (:csi "6" #\h) :x3-64 t
   :present-on ()
   :sources ((:doc :ecma-48-5 :where "7.2.4 ERM - ERASURE MODE")
             (:doc :fips-86 :where "Section 5, 5.34 ERM")))
 
-(function :name "VEM" :kind :ansi-mode :number 7 :origin :ecma-48 :sequence (:csi "7" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.19 VEM - LINE EDITING MODE")
-            (:doc :fips-86 :where "Section 5, 5.95 VEM")))
+(function :name "VEM" :kind :ansi-mode :number 7 :origin :ecma-48 :sequence (:csi "7" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.19 VEM - LINE EDITING MODE")
+            (:doc :fips-86 :where "Section 5, 5.95 VEM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
 (function :name "BDSM" :kind :ansi-mode :number 8 :origin :ecma-48 :sequence (:csi "8" #\h)
   :present-on ()
   :sources ((:doc :ecma-48-5 :where "7.2.1 BDSM - BI-DIRECTIONAL SUPPORT MODE")))
 
-(function :name "HEM" :kind :ansi-mode :number 10 :origin :ecma-48 :sequence (:csi "10" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.9 HEM - CHARACTER EDITING MODE")
-            (:doc :fips-86 :where "Section 5, 5.42 HEM")))
+(function :name "HEM" :kind :ansi-mode :number 10 :origin :ecma-48 :sequence (:csi "10" #\h) :level 3 :x3-64 t
+  :present-on (:dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :dec-vt320-doc :where "Appendix E, Table 2 ANSI Modes for DECRQM, DECRPM, SM, and RM")
+            (:doc :ecma-48-5 :where "7.2.9 HEM - CHARACTER EDITING MODE")
+            (:doc :fips-86 :where "Section 5, 5.42 HEM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
-(function :name "PUM" :kind :ansi-mode :number 11 :origin :ecma-48 :sequence (:csi "11" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.13 PUM - POSITIONING UNIT MODE")
-            (:doc :fips-86 :where "Section 5, 5.68 PUM")))
+(function :name "PUM" :kind :ansi-mode :number 11 :origin :ecma-48 :sequence (:csi "11" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.13 PUM - POSITIONING UNIT MODE")
+            (:doc :fips-86 :where "Section 5, 5.68 PUM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
 (function :name "SRM" :kind :ansi-mode :number 12 :origin :ecma-48 :sequence (:csi "12" #\h) :level 1 :x3-64 t
   :present-on (:dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -701,42 +725,69 @@
             (:doc :dec-host-interface-checklist :where "SM/RM 12=SRM, 1st Used VT220"))
   :notes "Not in the VT100 guide; documented by the VT102 guide; the checklist says VT220.")
 
-(function :name "FEAM" :kind :ansi-mode :number 13 :origin :ecma-48 :sequence (:csi "13" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.5 FEAM - FORMAT EFFECTOR ACTION MODE")
-            (:doc :fips-86 :where "Section 5, 5.36 FEAM")))
+(function :name "FEAM" :kind :ansi-mode :number 13 :origin :ecma-48 :sequence (:csi "13" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.5 FEAM - FORMAT EFFECTOR ACTION MODE")
+            (:doc :fips-86 :where "Section 5, 5.36 FEAM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
-(function :name "FETM" :kind :ansi-mode :number 14 :origin :ecma-48 :sequence (:csi "14" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.6 FETM - FORMAT EFFECTOR TRANSFER MODE")
-            (:doc :fips-86 :where "Section 5, 5.37 FETM")))
+(function :name "FETM" :kind :ansi-mode :number 14 :origin :ecma-48 :sequence (:csi "14" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.6 FETM - FORMAT EFFECTOR TRANSFER MODE")
+            (:doc :fips-86 :where "Section 5, 5.37 FETM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
-(function :name "MATM" :kind :ansi-mode :number 15 :origin :ecma-48 :sequence (:csi "15" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.12 MATM - MULTIPLE AREA TRANSFER MODE")
-            (:doc :fips-86 :where "Section 5, 5.56 MATM")))
+(function :name "MATM" :kind :ansi-mode :number 15 :origin :ecma-48 :sequence (:csi "15" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.12 MATM - MULTIPLE AREA TRANSFER MODE")
+            (:doc :fips-86 :where "Section 5, 5.56 MATM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
-(function :name "TTM" :kind :ansi-mode :number 16 :origin :ecma-48 :sequence (:csi "16" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.18 TTM - TRANSFER TERMINATION MODE")
-            (:doc :fips-86 :where "Section 5, 5.94 TTM")))
+(function :name "TTM" :kind :ansi-mode :number 16 :origin :ecma-48 :sequence (:csi "16" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.18 TTM - TRANSFER TERMINATION MODE")
+            (:doc :fips-86 :where "Section 5, 5.94 TTM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
-(function :name "SATM" :kind :ansi-mode :number 17 :origin :ecma-48 :sequence (:csi "17" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.14 SATM - SELECTED AREA TRANSFER MODE")
-            (:doc :fips-86 :where "Section 5, 5.74 SATM")))
+(function :name "SATM" :kind :ansi-mode :number 17 :origin :ecma-48 :sequence (:csi "17" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.14 SATM - SELECTED AREA TRANSFER MODE")
+            (:doc :fips-86 :where "Section 5, 5.74 SATM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
-(function :name "TSM" :kind :ansi-mode :number 18 :origin :ecma-48 :sequence (:csi "18" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "7.2.17 TSM - TABULATION STOP MODE")
-            (:doc :fips-86 :where "Section 5, 5.92 TSM")))
+(function :name "TSM" :kind :ansi-mode :number 18 :origin :ecma-48 :sequence (:csi "18" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "7.2.17 TSM - TABULATION STOP MODE")
+            (:doc :fips-86 :where "Section 5, 5.92 TSM"))
+  :notes "Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
-(function :name "EBM" :kind :ansi-mode :number 19 :origin :ecma-48 :sequence (:csi "19" #\h) :x3-64 t
-  :present-on ()
-  :sources ((:doc :ecma-48-5 :where "Annex F, F.5.1 Editing Boundary Mode (EBM)")
+(function :name "EBM" :kind :ansi-mode :number 19 :origin :ecma-48 :sequence (:csi "19" #\h) :level 4 :x3-64 t
+  :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 5, DECRQM implementation guideline, p. 5-194")
+            (:doc :dec-vt510-doc :where "DECRQM, Table 5-7 ANSI Modes")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQM, ANSI modes")
+            (:doc :ecma-48-5 :where "Annex F, F.5.1 Editing Boundary Mode (EBM)")
             (:doc :fips-86 :where "Section 5, 5.27 EBM")
             (:doc :vt100-ug :where "Chapter 3, Modes, ANSI Specified Modes (permanently set, reset or not applicable)"))
-  :notes "Eliminated from ECMA-48 in the 5th edition; part of X3.64.")
+  :notes "Eliminated from ECMA-48 in the 5th edition; part of X3.64. Recognised by DECRQM only; permanently reset, not host-settable. Presence records the reportable mode, not implementation of its set-state editing semantics.")
 
 (function :name "LNM" :kind :ansi-mode :number 20 :origin :ecma-48 :sequence (:csi "20" #\h) :level 1 :x3-64 t
   :present-on (:dec-vt100 :dec-vt102 :dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -745,7 +796,7 @@
             (:doc :dec-std-070 :where "Chapter 5, LNM, Levels 1-4, p. 5-57")
             (:doc :dec-vt510-doc :where "LNM—Line Feed/New Line Mode")
             (:doc :vt100-ug :where "Chapter 3, Control Sequences, LNM – Line Feed/New Line Mode"))
-  :notes "Eliminated from ECMA-48 in the 5th edition (Annex F, F.5.2); X3.64 and every DEC terminal keep it.")
+  :notes "Eliminated from ECMA-48 in the 5th edition (Annex F, F.5.2); X3.64 and every DEC terminal keep it. Origin retains the historical ECMA-48 time slice, supported by FIPS 86 5.55, rather than claiming a definition in the fifth edition.")
 
 (function :name "SM" :kind :family :members :ansi-mode :sequence (:csi "Pm" #\h)
   :sources ((:doc :ecma-48-5 :where "8.3.125 SM - SET MODE")
@@ -1157,7 +1208,8 @@
   :sources ((:doc :dec-std-070 :where "Chapter 4, Terminal Management, SELECT CONFORMANCE LEVEL DECSCL, Levels 1x, 2, 3, 4")
             (:doc :dec-vt510-doc :where "DECSCL—Select Conformance Level")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.3 Compatibility Level (DECSCL)")
-            (:doc :dec-host-interface-checklist :where "DECSCL, 1st Used VT220")))
+            (:doc :dec-host-interface-checklist :where "DECSCL, 1st Used VT220"))
+  :notes "Reset semantics are disputed: the VT510 RM calls this a hard reset, unlike the VT220 compatibility-level description; behaviours assert only the undisputed level selection.")
 
 (function :name "DECSTR" :origin :dec-vt220 :sequence (:csi "!" #\p) :level 2
   :present-on (:dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -1191,11 +1243,12 @@
 
 (function :name "DA2" :origin :dec-vt220 :sequence (:csi ">Ps" #\c) :level 2
   :present-on (:dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
-  :sources ((:doc :dec-vt510-doc :where "DA2—Secondary Device Attributes")
+  :sources ((:doc :dec-vt520-doc :where "Chapter 5, DA2, Secondary Device Attributes")
+            (:doc :dec-vt510-doc :where "DA2—Secondary Device Attributes")
             (:doc :dec-std-070 :where "Chapter 4, Terminal Management, DEVICE ATTRIBUTES (Secondary) DA2, Levels 1X, 2, 3, 4")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.17.1.2 Secondary DA")
             (:doc :dec-host-interface-checklist :where "DA2, 1st Used VT220"))
-  :notes "STD 070 lists Levels 1x-4, but a VT100 answers CSI > c with its primary DA reply (see m0-design, M1b terminal-simulator).")
+  :notes "STD 070 lists Levels 1x-4, but a VT100 answers CSI > c with its primary DA reply (see m0-design, M1b terminal-simulator). The VT510 RM DA2 reports Pp 61; the VT520 RM DA2 reports 64 for VT520 and 65 for VT525.")
 
 (function :name "DA3" :origin :dec-vt420 :sequence (:csi "=Ps" #\c) :level 4
   :present-on (:dec-vt420 :dec-vt510 :dec-vt520)
@@ -1210,7 +1263,7 @@
             (:doc :dec-vt220-doc :where "Chapter 4, 4.5.1 Select 7-Bit C1 Control Transmission (S7C1T)")
             (:doc :ecma-35-6 :where "15.2 Announcement of code structure facilities (ACS), final 04/06")
             (:doc :dec-host-interface-checklist :where "S7C1T, 1st Used VT220"))
-  :notes "DEC reuses the ECMA-35 announcer ESC SP F to select how replies carry C1 controls; ECMA-35 gives the sequence a different (announcing) meaning, so the function is DEC's.")
+  :notes "DEC reuses the ECMA-35 announcer ESC SP F to select how replies carry C1 controls; ECMA-35 gives the sequence a different (announcing) meaning, so the function is DEC's. The VT220 RM prints crossed final-byte columns for S7C1T/S8C1T; the sequence follows STD 070, cited first.")
 
 (function :name "S8C1T" :origin :dec-vt220 :sequence (:esc " G") :level 2
   :present-on (:dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -1219,7 +1272,7 @@
             (:doc :dec-vt220-doc :where "Chapter 4, 4.5.2 Select 8-Bit C1 Control Transmission (S8C1T)")
             (:doc :ecma-35-6 :where "15.2 Announcement of code structure facilities (ACS), final 04/07")
             (:doc :dec-host-interface-checklist :where "S8C1T, 1st Used VT220"))
-  :notes "As S7C1T: the ECMA-35 announcer ESC SP G given a DEC meaning.")
+  :notes "As S7C1T: the ECMA-35 announcer ESC SP G given a DEC meaning. The VT220 RM prints crossed final-byte columns for S7C1T/S8C1T; the sequence follows STD 070, cited first.")
 
 (function :name "DECUDK" :origin :dec-vt220 :sequence (:dcs "Pc;Pl|Ky/St") :level 2
   :present-on (:dec-vt220 :dec-vt320 :dec-vt420 :dec-vt510 :dec-vt520)
@@ -1496,8 +1549,10 @@
 
 (function :name "DECSCUSR" :origin :dec-vt510 :sequence (:csi "Ps " #\q) :level 4
   :present-on (:dec-vt510 :dec-vt520)
-  :sources ((:doc :dec-vt510-doc :where "DECSCUSR—Set Cursor Style")
-            (:doc :dec-host-interface-checklist :where "DECSCUSR, 1st Used VT510")))
+  :sources ((:doc :ctlseqs :where "CSI Ps SP q, Set cursor style (DECSCUSR)")
+            (:doc :dec-vt510-doc :where "DECSCUSR—Set Cursor Style")
+            (:doc :dec-host-interface-checklist :where "DECSCUSR, 1st Used VT510"))
+  :notes "VT510/VT520 define Ps 0-4 only; bar styles 5/6 are xterm extensions (ctlseqs DECSCUSR).")
 
 (function :name "DECST8C" :origin :dec-vt510 :sequence (:csi "?5" #\W) :level 4
   :present-on (:dec-vt510 :dec-vt520)
@@ -1512,8 +1567,10 @@
 
 (function :name "DECTID" :origin :dec-vt510 :sequence (:csi "Ps," #\q) :level 4
   :present-on (:dec-vt510 :dec-vt520)
-  :sources ((:doc :dec-vt510-doc :where "DECTID—Select Terminal ID")
-            (:doc :dec-host-interface-checklist :where "DECTID, 1st Used VT510")))
+  :sources ((:doc :dec-vt520-doc :where "Chapter 5, DECTID, Select Terminal ID")
+            (:doc :dec-vt510-doc :where "DECTID—Select Terminal ID")
+            (:doc :dec-host-interface-checklist :where "DECTID, 1st Used VT510"))
+  :notes "Selector Ps 10 denotes VT510 in the VT510 RM and VT520 in the VT520 RM; it selects the native model, not a universal model number.")
 
 (function :name "DECTME" :origin :dec-vt510 :sequence (:csi "Ps " #\~) :level 4
   :present-on (:dec-vt510 :dec-vt520)
@@ -1655,7 +1712,8 @@
 
 (function :name "XTQFMTKEYS" :origin :xterm-modified-keys :sequence (:csi "?Pp" #\f)
   :present-on ()
-  :sources ((:doc :ctlseqs :where "CSI ? Pp f, Query key format options (XTQFMTKEYS)")))
+  :sources ((:doc :ctlseqs :where "CSI ? Pp f, Query key format options (XTQFMTKEYS)"))
+  :notes "ctlseqs specifies a CSI ? Pp m reply; f is the query final, not the reply final.")
 
 (function :name "XTPUSHSGR" :origin :xterm :sequence (:csi "Pm#" #\{)
   :present-on ()
@@ -1762,3 +1820,12 @@
   :present-on ()
   :sources ((:doc :ctlseqs :where "CSI ? Pm h, Ps = 2 0 0 4, Set bracketed paste mode"))
   :notes "ctlseqs gives this private mode no mnemonic; ttest names unnamed private modes ?N.")
+
+(function :name "OSC104" :origin :xterm-color-control :sequence (:osc "104;c")
+  :sources ((:doc :ctlseqs :where "Operating System Commands, Ps = 104, Reset Color Number c")))
+
+(function :name "OSC110" :origin :xterm-color-control :sequence (:osc "110")
+  :sources ((:doc :ctlseqs :where "Operating System Commands, Ps = 110, Reset VT100 text foreground color")))
+
+(function :name "OSC111" :origin :xterm-color-control :sequence (:osc "111")
+  :sources ((:doc :ctlseqs :where "Operating System Commands, Ps = 111, Reset VT100 text background color")))
