@@ -416,20 +416,53 @@
           :calibration '(:blank t :ruler t :geometry t :ascii t :independent-input t
                          :controller-preflight t :geometry-events t))))
 
+(define-test e2e-admission-rejects-fabricated-proofs
+  :parent e2e-semantic-config
+  (let* ((record (e2e-admission-fixture))
+         (semantic (getf record :semantic-config))
+         (context (t::make-e2e-context
+                   :run-id (getf record :instance) :admission record
+                   :render-policy (t::%make-e2e-render-policy semantic (t::semantic-config-fingerprint semantic)))))
+    (setf (getf record :capabilities)
+          (t::e2e-capability-records
+           (loop for key in t::*e2e-admission-capabilities* append (list key '(:hard-coded t)))))
+    (fail (t::e2e-ready-capabilities context) t::protocol-error)))
+
 (define-test e2e-admission-gate
   :parent e2e-semantic-config
   (let* ((record (e2e-admission-fixture))
-         (context (t::make-e2e-context :run-id "fixture/1/1" :admission record)))
+         (context (t::make-e2e-context
+                   :run-id "fixture/1/1" :admission record
+                   :render-policy (t::%make-e2e-render-policy
+                                   (copy-tree (getf record :semantic-config))
+                                   (t::semantic-config-fingerprint (getf record :semantic-config))))))
+    (setf (t::e2e-context-value context :admission-seal)
+          (t::%make-e2e-admission-seal
+           (t::e2e-data-hash record) (t::e2e-capabilities-from-records (getf record :capabilities))))
     (labels ((rejected (bad)
                (setf (t::e2e-context-value context :admission) bad)
                (fail (t::e2e-ready-capabilities context) error)))
       (is equal (t::e2e-capabilities-from-records (getf record :capabilities))
           (t::e2e-ready-capabilities context))
+      (fail (t::e2e-ready-capabilities (t::make-e2e-context :run-id "fixture/1/1" :admission record)) t::protocol-error)
+      (let ((bad (copy-tree record)))
+        (setf (getf (getf bad :semantic-config) :terminal) :foot)
+        (rejected bad)
+        (setf (t::e2e-context-value context :admission) record))
       (dolist (capability t::*e2e-admission-capabilities*)
         (is eql (not (null (member capability '(:key :screenshot))))
             (getf (t::e2e-ready-capabilities context) capability)))
       (false (t::e2e-ready-capabilities
               (t::make-e2e-context :x11-admitted-capabilities '(:key t))))
+      (let ((bad (copy-tree record)))
+        (setf (getf bad :capabilities)
+              (t::e2e-capability-records
+               (loop for key in t::*e2e-admission-capabilities* append (list key '(:hard-coded t)))))
+        (rejected bad))
+      (let ((bad (copy-tree record)))
+        (setf (getf bad :capabilities)
+              (t::e2e-capability-records '(:key (:fixture t) :screenshot (:fixture t) :printer (:fixture t))))
+        (rejected bad))
       (dolist (mutation '((:status :partial) (:instance "other/1/1") (:raw-config-hashes nil)
                           (:semantic-config nil) (:capabilities nil)))
         (let ((bad (copy-tree record)))
@@ -460,3 +493,224 @@
           (false (equal (getf (getf record :environment) :semantic-config-sha256)
                         (t::semantic-config-fingerprint (getf bad :semantic-config))))
           (rejected bad))))))
+
+(defun call-with-policy-pins (function)
+  (let ((fonts (symbol-function 't::e2e-observed-fonts))
+        (pin (symbol-function 't::e2e-program-pin)))
+    (unwind-protect
+         (progn
+           (setf (symbol-function 't::e2e-observed-fonts)
+                 (lambda (adapter context)
+                   (declare (ignore adapter context))
+                   (mapcar (lambda (name) (list name (make-string 64 :initial-element #\a)))
+                           '("DejaVuSansMono-Bold.ttf" "DejaVuSansMono-BoldOblique.ttf"
+                             "DejaVuSansMono-Oblique.ttf" "DejaVuSansMono.ttf")))
+                 (symbol-function 't::e2e-program-pin)
+                 (lambda (program) (list :program program :file "/nix/store/fixture/bin/helper"
+                                        :store "/nix/store/fixture" :package "fixture"
+                                        :sha256 (make-string 64 :initial-element #\b))))
+           (funcall function))
+      (setf (symbol-function 't::e2e-observed-fonts) fonts (symbol-function 't::e2e-program-pin) pin))))
+
+(define-test e2e-typed-before-render-policy
+  :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (with-results-directory (root)
+       (dolist (adapter '(:xterm :alacritty :urxvt :st :kitty :ghostty :wezterm))
+         (let* ((work (merge-pathnames (format nil "~(~A~)/" adapter) root))
+                (context (t::make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
+                                             :window-class "PolicyTest" :render-profile :m3-static))
+                (policy (t::e2e-build-x11-policy adapter nil context))
+                (original (t::e2e-policy-data context)))
+           (true (probe-file (merge-pathnames "render-policy.lisp" work)))
+           (false (probe-file (merge-pathnames "config/" work)))
+           (is equal (t::e2e-render-policy-fingerprint policy) (t::semantic-config-fingerprint original))
+           (is equal (t::e2e-render-policy-fingerprint policy)
+               (t::semantic-config-fingerprint (t::e2e-read-object (merge-pathnames "render-policy.lisp" work))))
+           (true (t::e2e-validate-x11-policy adapter nil context))
+           (is equal :private-cookie (getf (getf (getf original :render-policy) :display) :authentication))
+           (false (getf (getf (getf original :render-policy) :display) :reset))
+           (false (getf (getf (getf original :render-policy) :bus) :activation))
+           (fail (t::e2e-build-x11-policy adapter nil context) t::protocol-error)
+           (let ((changed (copy-tree original)))
+             (setf (getf changed :font-size) 13)
+             (unless (eq adapter :st) (setf (first (getf changed :palette)) "010101"))
+             (setf (t::e2e-context-value context :render-policy)
+                   (t::%make-e2e-render-policy changed (t::semantic-config-fingerprint changed)))
+             (let* ((spec (t::e2e-launch-spec adapter nil context '("runner")))
+                    (rendered (format nil "~S~{~A~}" (getf spec :argv)
+                                      (mapcar #'uiop:read-file-string (getf spec :config-files)))))
+               (true (search "13" rendered))
+               (unless (eq adapter :st) (true (search "010101" rendered)))
+               (is equal '("runner") (last (getf spec :argv)))
+               (false (getf spec :capabilities))))
+           (setf (cadr (member :font-size (t::e2e-render-policy-data policy))) 14
+                 (t::e2e-context-value context :render-policy) policy)
+           (fail (t::e2e-policy-data context) t::protocol-error)))))))
+
+(define-test e2e-case-health-boundary
+  :parent e2e-case-isolation
+  (dolist (outcome '(:pass :fail :deviant :unobservable :error))
+    (dolist (leaked '(nil t))
+      (let ((run (t::make-run :results (list (t::make-result :outcome outcome :leaked leaked
+                                                            :conformance (list :outcome outcome :tier 1))))))
+        (if (or leaked (eq outcome :error))
+            (fail (t::e2e-check-case-health run) t::protocol-error)
+            (is eq run (t::e2e-check-case-health run)))))))
+
+(define-test e2e-snapshot-obligations
+  :parent e2e-evidence-finalization
+  (dolist (outcome '(:pass :fail :deviant :visual-unconfirmed))
+    (let* ((result (t::make-result :test-id "fixture#case" :outcome outcome))
+           (run (t::make-run :results (list result)))
+           (case '(:snapshots ("default" "named"))))
+      (fail (t::e2e-check-snapshot-obligations run case) t::protocol-error)
+      (setf (t::result-evidence result)
+            (loop for name in '(nil "named") collect
+              (list :kind :png :path (format nil "captures/~A.png"
+                                            (t::file-name-safe (t::evidence-stem "fixture#case" name))))))
+      (is eq run (t::e2e-check-snapshot-obligations run case))
+      (setf (t::result-evidence result) (rest (t::result-evidence result)))
+      (fail (t::e2e-check-snapshot-obligations run case) t::protocol-error))))
+
+(define-test e2e-snapshot-skipped-case
+  :parent e2e-evidence-finalization
+  (dolist (outcome '(:not-applicable :unsupported :unobservable :refused-by-policy))
+    (let* ((case (t::make-ttest-case :id "fixture#case" :steps '((:snapshot))))
+           (run (t::make-run :results (t::skipped-results (list case) outcome "Not executed"))))
+      (is eq run (t::e2e-check-snapshot-obligations run '(:snapshots ("default"))))
+      (setf (t::result-conformance (first (t::run-results run))) (list :outcome outcome :tier 1))
+      (fail (t::e2e-check-snapshot-obligations run '(:snapshots ("default"))) t::protocol-error))))
+
+(define-test e2e-semantic-policy-sidecar
+  :parent e2e-semantic-config
+  (dolist (fault '(:none :missing :changed :omitted :fingerprint :reference))
+    (with-results-directory (root)
+      (let* ((record (e2e-admission-fixture))
+             (semantic (getf record :semantic-config))
+             (work (merge-pathnames "private/" root))
+             (path (merge-pathnames "public/run.lisp" root))
+             (context (t::make-e2e-context
+                       :work-directory work :run-id (getf record :instance) :admission record
+                       :render-policy (t::%make-e2e-render-policy semantic (t::semantic-config-fingerprint semantic))
+                       :admission-seal (t::%make-e2e-admission-seal
+                                        (t::e2e-data-hash record)
+                                        (t::e2e-capabilities-from-records (getf record :capabilities)))))
+             (reference (t::e2e-finalize-policy context path))
+             (sidecar (merge-pathnames (getf reference :path) (uiop:pathname-directory-pathname path)))
+             (shard (results-sample-run)))
+        (ensure-directories-exist work)
+        (setf (t::run-id shard) (getf record :instance)
+              (t::run-results shard) (list (first (t::run-results shard)))
+              (t::result-evidence (first (t::run-results shard))) nil
+              (t::run-environment shard) (getf record :environment)
+              (t::run-e2e shard) (list :semantic-config reference))
+        (let* ((ids (mapcar #'t::result-test-id (t::run-results shard)))
+               (run (t::aggregate-case-shards
+                     (list shard) ids :run-id "public" :environment (t::run-environment shard)
+                     :e2e (list :schema 2 :admitted t :cleanup :verified :semantic-configs (list reference)))))
+          (case fault
+            (:fingerprint (setf (getf reference :sha256) (make-string 64 :initial-element #\0)))
+            (:reference (setf (getf (t::run-e2e run) :semantic-configs) nil)))
+          (t::write-run run path)
+          (t::e2e-write-completion path "public" ids
+                                   (if (eq fault :omitted) '("run.lisp") (t::e2e-run-files run path)))
+          (uiop:delete-directory-tree work :validate t)
+          (case fault
+            (:missing (delete-file sidecar))
+            (:changed (let ((changed (copy-tree (t::e2e-read-object sidecar))))
+                        (setf (getf changed :font-size) 13)
+                        (t::write-data-forms (list changed) sidecar))))
+          (if (eq fault :none)
+              (is equal "public" (t::run-id (t::read-run path)))
+              (fail (t::read-run path) t::protocol-error)))))))
+
+(define-test e2e-foot-policy-persistence
+  :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (with-results-directory (root)
+       (let* ((context (t::make-e2e-context :work-directory root :window-class "FootPolicy"))
+              (policy (t::foot-e2e-build-policy context))
+              (data (t::e2e-policy-data context)))
+         (false (probe-file (merge-pathnames "config/foot.ini" root)))
+         (is equal (t::e2e-render-policy-fingerprint policy)
+             (t::semantic-config-fingerprint (t::e2e-read-object (merge-pathnames "render-policy.lisp" root))))
+         (is equal "foot" (getf (getf (getf data :render-policy) :terminal-package) :program))
+         (true (assoc "src/e2e/preflight.lisp" (getf (getf data :render-policy) :sources) :test #'equal))
+         (fail (t::foot-e2e-build-policy context) t::protocol-error))))))
+
+(define-test e2e-preflight-independent-geometry
+  :parent e2e
+  (let ((context (t::make-e2e-context :measure-geometry
+                                      (lambda (adapter context)
+                                        (declare (ignore adapter context))
+                                        '(:geometry (24 80) :rectangle (:x 0 :y 0 :width 800 :height 456 :cell-width 10 :cell-height 19)
+                                          :client (0 0 800 456))))))
+    (true (t::e2e-preflight-geometry :xterm context
+                                     (t::control-json-object "geometry" #(24 80) "source" "18t" "winsize" #(24 80 800 456))
+                                     '(24 80) :startup t))
+    (dolist (data (list (t::control-json-object "geometry" #(24 81) "source" "18t" "winsize" #(24 81 810 456))
+                        (t::control-json-object "geometry" #(24 80) "source" "18t" "winsize" #(24 81 810 456))
+                        (t::control-json-object "geometry" #(24 80) "source" "cpr-and-winsize" "winsize" #(24 80 800 456))))
+      (fail (t::e2e-preflight-geometry :xterm context data '(24 80) :startup t) t::protocol-error))))
+
+(define-test e2e-native-fence-token-order
+  :parent e2e
+  (let* ((boundary (symbol-function 't::e2e-xgeometry-boundary))
+         (measure (symbol-function 't::e2e-x11-measure-geometry))
+         (rectangle '(:x 0 :y 0 :width 800 :height 456 :cell-width 10 :cell-height 19))
+         (context (t::make-e2e-context :xgeometry-process t :geometry '(24 80) :geometry-epoch 0
+                                      :text-rectangle rectangle))
+         (seen nil))
+    (unwind-protect
+         (progn
+           (setf (symbol-function 't::e2e-xgeometry-boundary)
+                 (lambda (context token) (push (list token (getf (t::e2e-context-value context :geometry-token) :token)) seen))
+                 (symbol-function 't::e2e-x11-measure-geometry)
+                 (lambda (adapter context) (declare (ignore adapter context))
+                   (list :geometry '(24 80) :rectangle rectangle :client '(0 0 800 456))))
+           (let ((token (getf (t::e2e-geometry-begin context "test" 0 '((24 132) (24 80))) :token)))
+             (true token)
+             (t::e2e-geometry-end context token '(24 80) '(24 80) rectangle '(0 0 800 456))
+             (is equal (list (list token nil) (list nil token)) (reverse seen))
+             (false (t::e2e-context-value context :geometry-token))))
+      (setf (symbol-function 't::e2e-xgeometry-boundary) boundary
+            (symbol-function 't::e2e-x11-measure-geometry) measure))))
+
+(define-test e2e-urxvt-full-precision-colours
+  :parent e2e-semantic-config
+  (is equal "#cdcd00000000" (t::e2e-urxvt-color "cd0000"))
+  (is equal "#ffffffffffff" (t::e2e-urxvt-color "ffffff"))
+  (is equal "#000000000000" (t::e2e-urxvt-color "000000")))
+
+(define-test e2e-policy-rejection
+  :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (with-results-directory (root)
+       (let* ((context (t::make-e2e-context :work-directory root :render-profile :m3-static))
+              (policy (t::e2e-build-x11-policy :xterm nil context))
+              (original (t::e2e-policy-data context)))
+         (dolist (field (set-difference t::*semantic-config-fields* t::*semantic-transient-fields*))
+           (let ((changed (copy-tree original)))
+             (remf changed field)
+             (setf (t::e2e-context-value context :render-policy)
+                   (t::%make-e2e-render-policy changed (t::semantic-config-fingerprint changed)))
+             (fail (t::e2e-validate-x11-policy :xterm nil context) error)))
+         (dolist (field '(:display :bus :renderer :terminal-package :sources :font-family))
+           (let ((changed (copy-tree original)))
+             (remf (getf changed :render-policy) field)
+             (setf (t::e2e-context-value context :render-policy)
+                   (t::%make-e2e-render-policy changed (t::semantic-config-fingerprint changed)))
+             (fail (t::e2e-validate-x11-policy :xterm nil context) error)))
+         (setf (t::e2e-context-value context :render-policy) policy)
+         (fail (t::e2e-launch-spec :kitty nil context '("runner")) t::protocol-error)
+         (let ((copy (t::e2e-policy-data context)))
+           (setf (getf copy :font-size) 14)
+           (is = 12 (getf (t::e2e-policy-data context) :font-size)))
+         (let ((context (t::make-e2e-context :work-directory root :launch-spec '(:argv ("already")))))
+           (fail (t::e2e-build-x11-policy :xterm nil context) t::protocol-error))
+         (let ((context (t::make-e2e-context :work-directory root :render-profile :m3-blink)))
+           (fail (t::e2e-build-x11-policy :xterm nil context) t::protocol-error)))))))

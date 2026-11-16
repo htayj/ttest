@@ -21,6 +21,25 @@
     (true (t::evidence-item-p '(:kind :png :path "legacy.png")))
     (false (t::evidence-item-p '(:kind :png :path "a.png" :kind :png)))))
 
+(define-test controller-evidence-wire-roundtrip
+  :parent capture
+  (dolist (nested '(nil t))
+    (let* ((hash (make-string 64 :initial-element #\a))
+           (observed (list :path "captures/demo.png" :crop '(0 0 800 456) :geometry-epoch 2
+                           :sha256 hash :rgba-sha256 hash))
+           (message nil))
+      (when nested (setf (getf observed :capture) '(:crop (0 0 800 456) :elapsed-ms 250 :retry-count 2)))
+      (setf message (t::control-json-object "v" 1 "run" "r" "id" 1 "type" "ack" "status" "ok"
+                                            "observed" (t::control-plist-json observed) "elapsed_ms" 250))
+      (let* ((decoded (t::control-json-plist (t::control-parse-json (subseq (t::control-encode-frame message) 4))))
+             (item (t::controller-capture-evidence (getf decoded :observed) nil :stable)))
+        (true (t::evidence-item-p item))
+        (is equal '(0 0 800 456) (getf (getf item :capture) :crop))
+        (is = 2 (getf (getf item :capture) :geometry-epoch))
+        (is eq :stable (getf (getf item :capture) :settle))
+        (is equal hash (getf item :pixels-sha256))
+        (when nested (is = 2 (getf (getf item :capture) :retry-count)))))))
+
 (define-test evidence-file-validation
   :parent capture
   (with-results-directory (root)

@@ -81,7 +81,9 @@
                  (e2e-x11-class-p id (getf window :class))
                  (search "IsViewable" (e2e-x11-command (list "xwininfo" "-id" id))))
       (control-fail "Owned X11 window identity or mapping changed"))
-    (e2e-x11-observe-events context)
+    (if (e2e-context-value context :xgeometry-process)
+        (e2e-xgeometry-pump context)
+        (e2e-x11-observe-events context))
     id))
 
 (defun e2e-x11-discover (context)
@@ -260,6 +262,8 @@
                  do (unless (plusp (seconds-until deadline)) (control-fail "External resize timed out"))
                     (sleep 0.01)))
       (when (equal token (getf (e2e-context-value context :geometry-token) :token))
+        (when (e2e-context-value context :xgeometry-process)
+          (e2e-xgeometry-boundary context nil))
         (setf (e2e-context-value context :geometry-token) nil)))))
 
 (defun e2e-x11-action (adapter context action)
@@ -371,7 +375,7 @@
 
 (defun e2e-x11-stop (context)
   (unwind-protect (e2e-x11-release-all context)
-    (dolist (key '(:x11-events :x11-focus-sink-process))
+    (dolist (key '(:xgeometry-process :x11-events :x11-focus-sink-process))
       (e2e-stop-process (e2e-context-value context key))
       (setf (e2e-context-value context key) nil))))
 
@@ -427,13 +431,16 @@
          (identity (or (getf config :identity-standard) :dec-vt420))
          (id (cdr (assoc identity '((:dec-vt100 . 100) (:dec-vt102 . 102) (:dec-vt220 . 220)
                                     (:dec-vt320 . 320) (:dec-vt420 . 420) (:dec-vt520 . 525)))))
-         (resources (list "*faceName: DejaVu Sans Mono" "*faceSize: 12" "*renderFont: true"
+         (resources (list "*faceName: DejaVu Sans Mono"
+                          (format nil "*faceSize: ~D" (e2e-policy-value context :font-size 12)) "*renderFont: true"
                           "*borderWidth: 0" "*internalBorder: 0" "*utf8: 2" "*allowWindowOps: true"
-                          "*allowSendEvents: false" "*numLock: false" "*c132: true" "*foreground: #ffffff"
-                          "*background: #000000" "*showBlinkAsBold: false" "*alwaysHighlight: true"
+                          "*allowSendEvents: false" "*numLock: false" "*c132: true"
+                          (format nil "*foreground: #~A" (e2e-policy-value context :foreground "ffffff"))
+                          (format nil "*background: #~A" (e2e-policy-value context :background "000000"))
+                          "*showBlinkAsBold: false" "*alwaysHighlight: true"
                           (format nil "*cursorBlink: ~A" (if (eq (e2e-context-value context :render-profile) :m3-blink) "true" "false"))
                           (format nil "*decTerminalID: ~D" (or id 420)))))
-    (loop for color in *e2e-x11-palette* for n from 0 do
+    (loop for color in (e2e-policy-value context :palette *e2e-x11-palette*) for n from 0 do
       (push (format nil "*color~D: #~A" n color) resources))
     (let ((sink (merge-pathnames "printer/sink" (e2e-context-value context :work-directory)))
           (helper (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
@@ -451,7 +458,7 @@
 (defmethod e2e-launch-spec ((adapter (eql :xterm)) subject context runner-argv)
   (e2e-x11-spec adapter context
                 (append (list "xterm" "-class" (e2e-x11-safe-name (e2e-context-value context :window-class))
-                              "-name" (e2e-context-value context :window-class) "-geometry" "80x24")
+                              "-name" (e2e-context-value context :window-class) "-geometry" (e2e-x11-policy-geometry context))
                         (loop for resource in (e2e-xterm-resources subject context) append (list "-xrm" resource))
                         '("-e") runner-argv)))
 
@@ -627,6 +634,137 @@
     (unless (= 1 (length paths)) (control-fail "Renderer library ~A not uniquely observed" name))
     (list :file (first paths) :sha256 (media-sha256 (first paths)))))
 
+(defun e2e-x11-template-policy (adapter subject)
+  (ecase adapter
+    (:xterm (list :identity (or (and subject (getf (subject-config subject) :identity-standard)) :dec-vt420)
+                  :resources (e2e-xterm-subject-resources (and subject (subject-config subject)))
+                  :render-font t :borders '(0 0) :utf8 2 :window-ops t :send-events nil
+                  :num-lock nil :columns-132 t :blink-as-bold nil :highlight t))
+    (:alacritty '(:ipc nil :padding (0 0) :dynamic-padding nil :decorations :none :history 0 :cursor :steady))
+    (:urxvt '(:perl-extensions nil :borders (0 0) :scrollbar nil :cursor :steady))
+    (:st '(:package-defaults t :insets (2 2 2 2) :cursor :preflight-steady))
+    (:kitty '(:remember-window-size nil :padding 0 :border 0 :display :x11 :audio-bell nil
+              :shell-integration nil :remote-control nil :cursor :steady :spare-pixels 1))
+    (:ghostty '(:default-config-files nil :padding (0 0) :decoration nil :shell-integration nil
+                :checksum-report t :confirm-close nil :single-instance nil :resize-overlay nil :scrollbar nil :cursor :steady))
+    (:wezterm '(:tab-bar nil :decorations :none :wayland nil :front-end :opengl :updates nil
+                :always-new-process t :padding (0 0 0 0) :cursor :steady))))
+
+(defun e2e-build-x11-policy (adapter subject context)
+  (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
+    (control-fail "Render policy must be built exactly once before configuration"))
+  (unless (eq :m3-static (e2e-context-value context :render-profile :m3-static))
+    (control-fail "X11 production policy does not yet support the blink profile"))
+  (multiple-value-bind (fonts paths) (e2e-observed-fonts adapter context)
+    (declare (ignore paths))
+    (let* ((sources (loop for relative in (remove-duplicates
+                                          (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
+                                                "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
+                                                "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
+                                                (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
+                                                "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
+                                                "scripts/e2e-child.sh" "scripts/e2e-supervisor.c"
+                                                "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c") :test #'equal)
+                          collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
+           (revision (canonical-fingerprint sources))
+           (helpers (mapcar #'e2e-program-pin
+                            '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
+                              "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
+                              "ttest-e2e-xgeometry" "xev" "xprop" "xwininfo" "glxinfo" "bash")))
+           (data (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
+                       :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
+                       :font-features (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t))
+                       :font-size 12 :dpi 96 :scale 1 :palette (copy-list *e2e-x11-palette*)
+                       :foreground (if (eq adapter :st) "e5e5e5" "ffffff") :background "000000"
+                       :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                       :terminal-flags (e2e-x11-template-policy adapter subject)
+                       :render-policy (list :font-family "DejaVu Sans Mono" :sources sources
+                                            :terminal-package (e2e-program-pin (string-downcase (symbol-name adapter)))
+                                            :renderer (if (member adapter '(:kitty :ghostty :wezterm :alacritty))
+                                                          '(:api :opengl :software t :driver :llvmpipe)
+                                                          '(:api :xft))
+                                            :display '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil
+                                                       :authentication :private-cookie :reset nil :lease :exclusive)
+                                            :bus '(:scope :private-session :activation nil :address :abstract))
+                       :input-policy (list :paste (if (member adapter '(:xterm :urxvt :st)) :middle :shift-insert)
+                                           :repeat nil :layout :us :caps-lock nil :num-lock nil)
+                       :printer-policy (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil))
+                       :printer-helper (when (eq adapter :xterm)
+                                         (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
+                       :helper-pins helpers)))
+      (setf data (e2e-portable-policy-data data)
+            (e2e-context-value context :render-policy)
+            (%make-e2e-render-policy (copy-tree data) (semantic-config-fingerprint data)))
+      (write-data-forms (list (canonical-semantic-config data))
+                        (merge-pathnames "render-policy.lisp" (e2e-context-value context :work-directory)) :if-exists :error)
+      (e2e-context-value context :render-policy))))
+
+(defun e2e-policy-pin-p (pin)
+  (and (recognized-plist-p pin '(:program :file :store :package :sha256))
+       (every (lambda (key) (let ((value (getf pin key))) (and (stringp value) (plusp (length value)))))
+              '(:program :file :store :package))
+       (sha256-string-p (getf pin :sha256))
+       (uiop:string-prefix-p "/nix/store/" (getf pin :store))
+       (uiop:string-prefix-p (concatenate 'string (getf pin :store) "/") (getf pin :file))))
+
+(defun e2e-validate-x11-policy (adapter subject context)
+  (let* ((data (e2e-policy-data context))
+         (render (getf data :render-policy))
+         (printer (getf data :printer-policy)))
+    (unless (and (eql 1 (getf data :schema)) (eq adapter (getf data :terminal))
+                 (every (lambda (field) (member field data))
+                        (set-difference *semantic-config-fields* *semantic-transient-fields*))
+                 (sha256-string-p (getf data :adapter-rev)) (sha256-string-p (getf data :template-rev))
+                 (equal (getf data :terminal-flags) (e2e-x11-template-policy adapter subject))
+                 (equal (getf data :font-faces) '("Book" "Bold" "Oblique" "Bold Oblique"))
+                 (typep (getf data :font-size) '(integer 1 96))
+                 (eql 96 (getf data :dpi)) (eql 1 (getf data :scale))
+                 (equal "C.UTF-8" (getf data :locale)) (equal "us" (getf data :keyboard-layout))
+                 (eq :m3-static (getf data :render-profile))
+                 (equal '(24 80) (getf data :geometry))
+                 (equal (getf data :font-features)
+                        (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t)))
+                 (equal (getf data :input-policy)
+                        (list :paste (if (member adapter '(:xterm :urxvt :st)) :middle :shift-insert)
+                              :repeat nil :layout :us :caps-lock nil :num-lock nil))
+                 (recognized-plist-p render '(:font-family :sources :terminal-package :renderer :display :bus))
+                 (equal "DejaVu Sans Mono" (getf render :font-family))
+                 (let ((sources (getf render :sources)))
+                   (and (proper-list-p sources) sources
+                        (every (lambda (entry) (and (proper-list-p entry) (= 2 (length entry))
+                                                   (portable-media-path-p (first entry)) (sha256-string-p (second entry)))) sources)))
+                 (e2e-policy-pin-p (getf render :terminal-package))
+                 (let ((pins (getf data :helper-pins)))
+                   (and (proper-list-p pins) pins (every #'e2e-policy-pin-p pins)))
+                 (equal (getf render :renderer)
+                        (if (member adapter '(:kitty :ghostty :wezterm :alacritty))
+                            '(:api :opengl :software t :driver :llvmpipe) '(:api :xft)))
+                 (equal (getf render :display) '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil
+                                                :authentication :private-cookie :reset nil :lease :exclusive))
+                 (equal (getf render :bus) '(:scope :private-session :activation nil :address :abstract))
+                 (equal printer (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil)))
+                 (if (eq adapter :xterm) (sha256-string-p (getf data :printer-helper)) (null (getf data :printer-helper))))
+      (control-fail "Unsupported or incomplete typed X11 policy"))
+    (let ((palette (getf data :palette)) (fonts (getf data :font-files)))
+      (unless (and (proper-list-p palette) (= 16 (length palette))
+                   (every (lambda (color) (and (stringp color) (= 6 (length color))
+                                               (every (lambda (c) (digit-char-p c 16)) color)))
+                          (append palette (list (getf data :foreground) (getf data :background))))
+                   (proper-list-p fonts) (= 4 (length fonts))
+                   (equal (mapcar #'first fonts) '("DejaVuSansMono-Bold.ttf" "DejaVuSansMono-BoldOblique.ttf"
+                                                  "DejaVuSansMono-Oblique.ttf" "DejaVuSansMono.ttf"))
+                   (every (lambda (entry) (and (proper-list-p entry) (= 2 (length entry)) (sha256-string-p (second entry)))) fonts))
+        (control-fail "Invalid policy font or colour values"))
+      (when (eq adapter :st)
+        (unless (and (equal palette *e2e-x11-palette*) (equal "e5e5e5" (getf data :foreground))
+                     (equal "000000" (getf data :background)))
+          (control-fail "Stock st cannot render an overridden palette policy")))))
+  t)
+
+(defun e2e-x11-policy-geometry (context)
+  (destructuring-bind (rows cols) (e2e-policy-value context :geometry '(24 80))
+    (format nil "~Dx~D" cols rows)))
+
 (defun e2e-observed-environment (adapter context)
   (multiple-value-bind (fonts font-paths) (e2e-observed-fonts adapter context)
     (let* ((work (e2e-context-value context :work-directory))
@@ -651,12 +789,13 @@
                                                 (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
                                                 "scripts/e2e-xevent.c") :test #'equal)
                           collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
-           (revision (canonical-fingerprint sources))
+           (policy (when (e2e-context-value context :render-policy) (e2e-policy-data context)))
+           (revision (if policy (getf policy :adapter-rev) (canonical-fingerprint sources)))
            (helpers (mapcar #'e2e-program-pin
                             (if wayland '("wtype" "wl-copy" "wl-paste" "grim" "swaymsg" "fc-list" "bash")
                                 '("xdotool" "xclip" "import" "fc-list" "ttest-e2e-xevent" "bash"))))
            (palette (e2e-context-value context :observed-palette))
-           (semantic (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
+           (semantic (or policy (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
                            :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
                            :font-size 12 :dpi 96 :scale 1 :palette palette :geometry '(24 80)
                            :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
@@ -667,7 +806,7 @@
                            :printer-policy (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil))
                            :printer-helper (when (eq adapter :xterm) (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
                            :helper-pins helpers :window-class (e2e-context-value context :window-class)
-                           :work-root (namestring work)))
+                           :work-root (namestring work))))
            (lock (com.inuoe.jzon:parse (merge-pathnames "flake.lock" (system-root))))
            (environment (list :schema 1 :terminal adapter :version (getf terminal :package)
                               :package-store (getf terminal :store)
@@ -679,6 +818,10 @@
                               :cell-size (list (getf rect :cell-width) (getf rect :cell-height)) :geometry '(24 80)
                               :crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height))))
            (raw-launch (merge-pathnames "raw-launch.lisp" work)))
+      (when policy
+        (setf environment (e2e-portable-policy-data environment))
+        (unless (and (equal fonts (getf policy :font-files)) (equal palette (getf policy :palette)))
+          (control-fail "Observed fonts or palette disagree with pre-render policy")))
       (unless (environment-p environment) (control-fail "Observed environment is incomplete"))
       (write-data-forms (list (e2e-context-value context :launch-prefix)) raw-launch :if-exists :error)
       (write-data-forms (list (list :terminal terminal :display server :sources sources :font-paths font-paths
@@ -764,10 +907,11 @@
                                                                              :independent-input independent
                                                                              :controller-preflight nil :geometry-events nil))
                                             :captures (reverse captures)
-                                            :limitations '("Calibration child is not the selected-case preflight handshake"
-                                                           "Geometry events are drained on requests, not continuously attributed"
-                                                           "Recipe canonicalization retains generated settings after rendering"
-                                                           "Renderer probe describes the display route, not a terminal GPU attestation")))))
+                                            :limitations (append '("Calibration child is not the selected-case preflight handshake"
+                                                                   "Geometry events are drained on requests, not continuously attributed")
+                                                                 (unless (e2e-context-value context :render-policy)
+                                                                   '("Recipe canonicalization retains generated settings after rendering"))
+                                                                 '("Renderer probe describes the display route, not a terminal GPU attestation"))))))
                             '(:status :ok))
                            (otherwise (control-fail "Unknown calibration stage")))))
                (write-data-forms (list ack) response :if-exists :error)
@@ -780,6 +924,7 @@
          (process nil) (record nil))
     (unwind-protect
          (progn
+           (e2e-build-x11-policy adapter nil context)
            (let ((spec (e2e-launch-spec adapter nil context (e2e-calibration-child-argv context))))
              (let ((portable (copy-list spec)))
                (setf (getf portable :config-files) (mapcar #'namestring (getf spec :config-files)))
@@ -840,16 +985,18 @@
                  (equal-pixels (and (equal (getf (getf first :calibration) :blank) (getf (getf second :calibration) :blank))
                                     (equal (getf (getf first :calibration) :ruler) (getf (getf second :calibration) :ruler)))))
             (unless (and equal-environments different-raw) (control-fail "Cold-start semantic/raw hashes violated contract"))
-            (push (list :adapter adapter :status :partial :instances (list first second)
-                        :equal-semantic equal-environments :different-raw different-raw
-                        :equal-pixels equal-pixels :nondeterministic (not equal-pixels)
-                        :semantic-mutations (e2e-semantic-mutation-checks first)
-                        :fail-closed-checks (e2e-admission-negative-checks first)) records)
-            (format t "~&CALIBRATION ~A semantic-equal=~S raw-different=~S pixels-equal=~S; admission remains partial~%"
+            (let ((production (e2e-admission-generation adapter (merge-pathnames (format nil "~(~A~)-production/" adapter) root))))
+              (push (list :adapter adapter :status (if equal-pixels :admitted :partial) :instances (list first second)
+                          :production production :equal-semantic equal-environments :different-raw different-raw
+                          :equal-pixels equal-pixels :nondeterministic (not equal-pixels)
+                          :semantic-mutations (e2e-semantic-mutation-checks first)
+                          :fail-closed-checks (e2e-admission-negative-checks first)) records))
+            (format t "~&CALIBRATION ~A semantic-equal=~S raw-different=~S pixels-equal=~S; production preflights completed~%"
                     adapter equal-environments different-raw equal-pixels))
         (error (condition)
           (push (list :adapter adapter :status :partial :reason (princ-to-string condition)) records)
           (format t "~&CALIBRATION ~A INCOMPLETE: ~A~%" adapter condition))))
-    (write-data-forms (list (list :fixture :adapter-admission :status :partial :adapters (reverse records)))
-                      (merge-pathnames "result.lisp" root) :if-exists :error)
-    69))
+    (let ((admitted (and records (every (lambda (record) (eq :admitted (getf record :status))) records))))
+      (write-data-forms (list (list :fixture :adapter-admission :status (if admitted :done :partial) :adapters (reverse records)))
+                        (merge-pathnames "result.lisp" root) :if-exists :error)
+      (if admitted 0 69))))

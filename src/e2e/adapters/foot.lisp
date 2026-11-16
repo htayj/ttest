@@ -22,14 +22,56 @@
         :keyboard-layout "us" :repeat nil :paste :shift-insert-primary
         :renderer :pixman :mouse nil))
 
+(defun foot-e2e-build-policy (context)
+  (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
+    (control-fail "Foot policy must precede rendering and be built once"))
+  (unless (eq :m3-static (e2e-context-value context :render-profile :m3-static))
+    (control-fail "Foot production policy supports only static rendering"))
+  (multiple-value-bind (fonts paths) (e2e-observed-fonts :foot context)
+    (declare (ignore paths))
+    (let* ((sources (loop for relative in '("src/e2e/adapter.lisp" "src/e2e/wayland.lisp"
+                                           "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
+                                           "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
+                                           "src/e2e/adapters/foot.lisp" "scripts/e2e-wayland-receiver.c"
+                                           "scripts/e2e-child.sh" "scripts/e2e-supervisor.c")
+                          collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
+           (revision (canonical-fingerprint sources))
+           (data (list :schema 1 :terminal :foot :adapter-rev revision :template-rev revision
+                       :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
+                       :font-features '("liga=0" "clig=0") :font-size 12 :dpi 96 :scale 1
+                       :foreground "ffffff" :background "000000" :palette (copy-list *foot-e2e-palette*)
+                       :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                       :terminal-flags '(:standalone t :pad (0 0) :resize-by-cells t :decorations nil :cursor-blink nil :dpi-aware nil)
+                       :render-policy (list :font-family "DejaVu Sans Mono" :sources sources :renderer :pixman
+                                            :terminal-package (e2e-program-pin "foot")
+                                            :display '(:server :sway :backend :headless :screen (1920 1200) :scale 1 :xwayland nil)
+                                            :environment '(:scope :owned :operator-display nil :operator-bus nil))
+                       :input-policy '(:paste :shift-insert-primary :repeat nil :holds nil :pointer nil :layout :us)
+                       :printer-policy '(:enabled nil) :printer-helper nil
+                       :helper-pins (mapcar #'e2e-program-pin
+                                           '("sway" "swaymsg" "wtype" "wl-copy" "wl-paste" "grim" "fc-list" "bash"
+                                             "ttest-e2e-supervisor" "ttest-e2e-wayland-receiver")))))
+      (setf data (e2e-portable-policy-data data)
+            (e2e-context-value context :render-policy)
+            (%make-e2e-render-policy (copy-tree data) (semantic-config-fingerprint data)))
+      (write-data-forms (list (canonical-semantic-config data))
+                        (merge-pathnames "render-policy.lisp" (e2e-context-value context :work-directory)) :if-exists :error)
+      (e2e-context-value context :render-policy))))
+
 (defmethod e2e-launch-spec ((adapter (eql :foot)) subject context runner-argv)
   (declare (ignore adapter subject))
-  (let ((config (merge-pathnames "config/foot.ini" (e2e-context-value context :work-directory))))
+  (when (and (e2e-context-value context :wayland-process) (not (e2e-context-value context :render-policy)))
+    (foot-e2e-build-policy context))
+  (let ((config (merge-pathnames "config/foot.ini" (e2e-context-value context :work-directory)))
+        (geometry (e2e-policy-value context :geometry '(24 80)))
+        (features (e2e-policy-value context :font-features '("liga=0" "clig=0"))))
     (ensure-directories-exist config)
     (with-open-file (stream config :direction :output :if-exists :supersede)
-      (format stream "[main]~%app-id=~A~%font=DejaVu Sans Mono:size=12:fontfeatures=liga=0:fontfeatures=clig=0~%dpi-aware=no~%initial-window-size-chars=80x24~%pad=0x0~%resize-by-cells=yes~%[csd]~%preferred=none~%[cursor]~%blink=no~%[colors-dark]~%foreground=ffffff~%background=000000~%"
-              (foot-e2e-app-id context))
-      (loop for color in *foot-e2e-palette* for index from 0
+      (format stream "[main]~%app-id=~A~%font=DejaVu Sans Mono:size=~D~{:fontfeatures=~A~}~%dpi-aware=no~%initial-window-size-chars=~Dx~D~%pad=0x0~%resize-by-cells=yes~%[csd]~%preferred=none~%[cursor]~%blink=no~%[colors-dark]~%foreground=~A~%background=~A~%"
+              (foot-e2e-app-id context) (e2e-policy-value context :font-size 12) features
+              (second geometry) (first geometry)
+              (e2e-policy-value context :foreground "ffffff") (e2e-policy-value context :background "000000"))
+      (loop for color in (e2e-policy-value context :palette *foot-e2e-palette*) for index from 0
             do (format stream "~A~D=~A~%" (if (< index 8) "regular" "bright") (mod index 8) color)))
     (setf (e2e-context-value context :foot-semantic-config) (foot-e2e-semantic-config)
           (e2e-context-value context :measure-geometry) #'foot-e2e-measure-geometry)
@@ -116,8 +158,13 @@
 
 (defmethod e2e-action ((adapter (eql :foot)) context action)
   (case (getf action :kind)
-    ((:finish-input :release-all)
+    (:finish-input
      (foot-e2e-release-clipboard context)
+     '(:status :ok :observed nil))
+    (:release-all
+     (foot-e2e-release-clipboard context)
+     (e2e-stop-process (e2e-context-value context :foot-focus-sink-process))
+     (setf (e2e-context-value context :foot-focus-sink-process) nil)
      '(:status :ok :observed nil))
     (:press
      (foot-e2e-find-node context)
@@ -163,16 +210,26 @@
      (e2e-check-display-fit context (getf action :rows) (getf action :cols))
      (let* ((node (foot-e2e-find-node context)) (rect (e2e-context-value context :text-rectangle))
             (width (* (getf action :cols) (getf rect :cell-width)))
-            (height (* (getf action :rows) (getf rect :cell-height))))
-       (e2e-wayland-sway context (format nil "[con_id=~D] resize set width ~D px height ~D px"
-                                        (gethash "id" node) width height))
-       (let ((deadline (deadline-after 2)))
-         (loop for measurement = (foot-e2e-measure-geometry adapter context)
-               when (equal (getf measurement :geometry) (list (getf action :rows) (getf action :cols)))
-                 return (list :status :ok :observed
-                              (list :geometry (getf measurement :geometry) :pixels (list height width)))
-               do (unless (plusp (seconds-until deadline)) (control-fail "Foot resize was not observed"))
-                  (sleep 0.02)))))
+            (height (* (getf action :rows) (getf rect :cell-height)))
+            (token (getf (e2e-geometry-begin context "external-resize"
+                                           (e2e-context-value context :geometry-epoch 0)
+                                           (list (list (getf action :rows) (getf action :cols)))) :token)))
+       (unwind-protect
+            (progn
+              (e2e-wayland-sway context (format nil "[con_id=~D] resize set width ~D px height ~D px"
+                                               (gethash "id" node) width height))
+              (let ((deadline (deadline-after 2)))
+                (loop for measurement = (foot-e2e-measure-geometry adapter context)
+                      when (equal (getf measurement :geometry) (list (getf action :rows) (getf action :cols)))
+                        do (e2e-observe-geometry context (getf measurement :geometry)
+                                                 (getf measurement :rectangle) (getf measurement :client))
+                           (return (list :status :ok :observed
+                                         (list :geometry (getf measurement :geometry) :pixels (list height width)
+                                               :geometry-epoch (e2e-context-value context :geometry-epoch))))
+                      do (unless (plusp (seconds-until deadline)) (control-fail "Foot resize was not observed"))
+                         (sleep 0.02))))
+         (when (equal token (getf (e2e-context-value context :geometry-token) :token))
+           (setf (e2e-context-value context :geometry-token) nil)))))
     (:finish-case
      (foot-e2e-release-clipboard context)
      (let ((geometry (e2e-context-value context :startup-geometry)))
@@ -207,6 +264,33 @@
     (list :path relative :crop rect :rgba-sha256 previous
           :geometry-epoch (e2e-context-value context :geometry-epoch 0))))
 
+(defmethod e2e-prepare-instance ((adapter (eql :foot)) subject context)
+  (declare (ignore subject))
+  (e2e-calibration-wait (lambda () (ignore-errors (e2e-discover-window adapter context))))
+  (setf (e2e-context-value context :text-rectangle) (e2e-text-rectangle adapter context '(:geometry (24 80)))
+        (e2e-context-value context :geometry) '(24 80)
+        (e2e-context-value context :startup-geometry) '(24 80)
+        (e2e-context-value context :geometry-epoch) 0
+        (e2e-context-value context :independent-input) (e2e-wayland-calibrate-input context))
+  (let* ((work (e2e-context-value context :work-directory))
+         (sink (make-e2e-context :work-directory (merge-pathnames "focus-sink/" work)))
+         (name (concatenate 'string (foot-e2e-app-id context) "-sink")))
+    (ensure-directories-exist (merge-pathnames "focus-sink/identity" work))
+    (setf (e2e-context-value context :foot-focus-sink-process)
+          (e2e-launch-owned-program
+           (e2e-wayland-command context (list "ttest-e2e-wayland-receiver" name))
+           :context sink :input nil :output (merge-pathnames "logs/focus-sink.log" work)
+           :error-output (merge-pathnames "logs/focus-sink.stderr" work)))
+    (let ((node (e2e-calibration-wait
+                 (lambda () (find-if (lambda (node) (and (equal (gethash "app_id" node) name)
+                                                         (eql (gethash "pid" node) (e2e-context-value sink :pid))))
+                                     (e2e-wayland-tree context))))))
+      (setf (e2e-context-value context :foot-focus-sink) (gethash "id" node)
+            (e2e-context-value context :foot-focus-sink-pid) (gethash "pid" node))))
+  (e2e-action adapter context '(:kind :focus :target :terminal))
+  (e2e-wayland-observe-events context)
+  nil)
+
 (defun foot-e2e-calibration-instance (work instance)
   (let* ((context (make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
                                     :window-class instance :render-profile :m3-static :insets '(0 0 0 0)
@@ -231,9 +315,15 @@
               (setf (e2e-context-value context :text-rectangle) (e2e-text-rectangle :foot context '(:geometry (24 80)))
                     (e2e-context-value context :geometry) '(24 80)
                     (e2e-context-value context :startup-geometry) '(24 80))
-              (e2e-action :foot context '(:kind :focus :target :terminal))
-              (setf record (e2e-serve-calibration :foot context process (e2e-capability-records nil)))
-              (push "No independent Wayland event receiver; keyboard/paste/pointer remain unadmitted" (getf record :limitations))
+              (let ((independent (e2e-wayland-calibrate-input context)))
+                (e2e-action :foot context '(:kind :focus :target :terminal))
+                (setf record (e2e-serve-calibration :foot context process independent)))
+              (e2e-wayland-observe-events context :measure nil)
+              (setf (getf (getf record :calibration) :geometry-events)
+                    (list :native (e2e-context-value context :wayland-geometry-proof)
+                          :sway-events (reverse (e2e-context-value context :wayland-events))
+                          :attribution :sampled :continuous-server-fence nil))
+              (push "Pointer and persistent key holds/repeat remain unavailable" (getf record :limitations))
               (e2e-calibration-wait (lambda () (not (uiop:process-alive-p process))))
               (setf (getf record :terminal-exit) (uiop:wait-process process)
                     (getf record :child-exit) (parse-integer (string-trim '(#\Newline)

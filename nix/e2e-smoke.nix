@@ -4,11 +4,12 @@ pkgs.runCommand "ttest-e2e-smoke" {
     lisp pkgs.bash pkgs.coreutils pkgs.xvfb-run pkgs.xterm pkgs.xdotool
     pkgs.xprop pkgs.xwininfo pkgs.xev pkgs.xclip pkgs.xset pkgs.setxkbmap
     pkgs.imagemagick pkgs.fontconfig pkgs.dbus pkgs.xauth pkgs.util-linux pkgs.python3
+    (pkgs.callPackage ./e2e-xgeometry.nix { })
   ];
   inherit src;
   TTEST_E2E_FONT_DIR = "${fonts}/fonts";
-  TTEST_E2E_DISPLAY_MIN = "150";
-  TTEST_E2E_DISPLAY_MAX = "159";
+  TTEST_E2E_DISPLAY_MIN = "140";
+  TTEST_E2E_DISPLAY_MAX = "149";
   TTEST_E2E_FONTCONFIG = "${fonts}/fonts.conf";
 } ''
   export HOME="$TMPDIR/home" XDG_CACHE_HOME="$TMPDIR/cache"

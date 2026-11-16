@@ -7,7 +7,7 @@
                  [--known PATH] [--backend tty|ghostty-vt] [--tty PATH] [--timeout SECONDS]
                  [--max-level 1-5]
        ttest e2e --terminal NAME --standard ID --out PATH [--subject ID] [--include-draft]
-                 [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS]
+                 [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS] [--case ID]
        ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
                           --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
        ttest validate
@@ -611,7 +611,9 @@
              (multiple-value-bind (unopened backend) (backend-transport catalog options)
                (unless (eq backend :tty) (usage-fail "selected-case child requires tty"))
                (with-transport (transport unopened)
-                 (setf controller (open-control (subseq address 5) (getf plan :instance) '(24 80) :timeout 30))
+                 (setf controller (open-control (subseq address 5) (getf plan :instance) '(24 80) :timeout 30
+                                                :preflight (lambda (connection)
+                                                             (e2e-preflight-child connection (getf plan :adapter) transport))))
                  (let* ((admission (e2e-read-object (getf plan :admission-file)))
                         (*golden-observation-context*
                           (list :environment (getf admission :environment) :subject (getf options :subject)
@@ -619,6 +621,7 @@
                                 :goldens-directory (merge-pathnames "goldens/" (catalog-root catalog))))
                         (standard (find-standard catalog (getf options :standard)))
                         (session (make-instance 'session :transport transport :controller controller
+                                                       :geometry-epoch (controller-geometry-epoch controller)
                                                        :capture (make-capture :run-file out)
                                                        :encoding (find-encoding (standard-encoding standard))))
                         (geometry (if (eq (getf plan :adapter) :st)
@@ -656,10 +659,13 @@
     value))
 
 (defun command-e2e (arguments)
+  (when (equal arguments '("--help"))
+    (format t "~A~%" *usage*)
+    (return-from command-e2e 0))
   (multiple-value-bind (positionals options)
       (parse-arguments arguments :flags '("include-draft")
                        :options '("terminal" "standard" "subject" "out" "known" "work-dir" "display-base"
-                                  "render-profile" "repeat-captures" "max-level" "timeout" "catalog-root" "job"))
+                                  "render-profile" "repeat-captures" "max-level" "timeout" "catalog-root" "job" "case"))
     (expect-positionals positionals 0 "e2e")
     (load-quietly "ttest/e2e")
     (when (getf options :job)
@@ -668,9 +674,10 @@
              (job (e2e-read-object path))
              (display-file (merge-pathnames "display/display" (getf job :work))))
         (unless (and (equal (uiop:getenv "TTEST_E2E_JOB_SHA256") (e2e-sha256-file path))
-                     (probe-file display-file)
-                     (equal (uiop:getenv "DISPLAY")
-                            (string-trim '(#\Newline) (uiop:read-file-string display-file))))
+                     (or (eq :wayland (getf (find-e2e-adapter (getf job :adapter)) :display))
+                         (and (probe-file display-file)
+                              (equal (uiop:getenv "DISPLAY")
+                                     (string-trim '(#\Newline) (uiop:read-file-string display-file))))))
           (usage-fail "internal E2E job requires its owned display and pinned plan"))
         (e2e-run-job job)
         (return-from command-e2e 0)))
@@ -700,22 +707,22 @@
       (unless (member profile '(:m3-static :m3-blink)) (usage-fail "unknown render profile"))
       (unless (and fonts (probe-file fonts)) (usage-fail "TTEST_E2E_FONT_DIR is required"))
       (e2e-check-subject adapter subject)
-      (unless (eq :x11 (getf (find-e2e-adapter adapter) :display))
-        (usage-fail "selected-case Wayland display bridge is not available"))
       (find-standard catalog standard)
       (e2e-check-output out)
       (when (probe-file work) (usage-fail "E2E work directory already exists"))
       (setf (getf options :standard) standard (getf options :subject) subject-id)
       (when (getf options :max-level)
         (setf (getf options :max-level) (parse-max-level (getf options :max-level))))
-      (unless (e2e-resolve-cases catalog standard :subject subject :include-draft (getf options :include-draft)
-                                                :max-level (getf options :max-level))
-        (usage-fail "E2E selection is empty"))
+      (let ((cases (e2e-resolve-cases catalog standard :subject subject :include-draft (getf options :include-draft)
+                                                     :max-level (getf options :max-level))))
+        (unless cases (usage-fail "E2E selection is empty"))
+        (e2e-selected-cases cases (getf options :case)))
       (ensure-directories-exist work)
       (let* ((job-path (merge-pathnames "job.lisp" work))
              (job (list :schema 1 :run run-id :adapter adapter :catalog-root (namestring root)
                         :options options :pins (e2e-catalog-pins catalog subject standard options)
-                        :work (namestring work) :out (namestring out) :replays replays :timeout timeout :render-profile profile))
+                        :work (namestring work) :out (namestring out) :replays replays :timeout timeout
+                        :fontconfig (namestring fontconfig) :render-profile profile))
              (context (make-e2e-context :work-directory (merge-pathnames "display/" work)
                                        :display-base base :display-maximum maximum :fontconfig fontconfig)))
         (write-text-file fontconfig
@@ -725,10 +732,11 @@
         (call-with-error-file
          out
          (lambda ()
-           (call-with-e2e-display
-            context (list "env" (format nil "TTEST_E2E_JOB_SHA256=~A" (e2e-sha256-file job-path))
-                          (namestring (merge-pathnames "bin/ttest" (system-root))) "e2e" "--job" (namestring job-path))
-            :timeout timeout)
+           (let ((command (list "env" (format nil "TTEST_E2E_JOB_SHA256=~A" (e2e-sha256-file job-path))
+                                (namestring (merge-pathnames "bin/ttest" (system-root))) "e2e" "--job" (namestring job-path))))
+             (if (eq :wayland (getf (find-e2e-adapter adapter) :display))
+                 (call-with-e2e-process command :timeout timeout :cleanup-root work)
+                 (call-with-e2e-display context command :timeout timeout :cleanup-root work)))
            (let ((run (read-unpublished-run (merge-pathnames "aggregate.lisp" work))))
              (unless (getf (run-e2e run) :admitted)
                (write-data-forms '((:status :partial :reason "Adapter environment/capability admission is incomplete; no aggregate published"))
@@ -745,7 +753,9 @@
   (let ((score (score-with-known run catalog known))
         (text (sibling-pathname out ".card.txt")) (markdown (sibling-pathname out ".card.md"))
         (repeat-path (sibling-pathname out ".repeat.lisp")))
+    (validate-run-semantic-policies out run)
     (when repeat
+      (validate-run-semantic-policies repeat-path repeat)
       (unless (and (eq :verified (getf (run-e2e repeat) :cleanup))
                    (equal (getf (run-e2e repeat) :paired-run) (run-id run))
                    (not (equal (run-id repeat) (run-id run)))

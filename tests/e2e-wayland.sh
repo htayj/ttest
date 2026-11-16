@@ -79,7 +79,7 @@ cat > "$out/fixture.lisp" <<'LISP'
       (write-string (com.inuoe.jzon:stringify
                      (control-json-object "emit" (ironclad:byte-array-to-hex-string
                                                     (sb-ext:string-to-octets emit :external-format :utf-8))
-                                          "wait" 0.5)) stream))
+                                          "wait" (if action 2 0.5))) stream))
     (rename-file partial request)
     (when action (funcall action))
     (fixture-wait (lambda () (probe-file response)))
@@ -100,6 +100,10 @@ cat > "$out/fixture.lisp" <<'LISP'
          (progn
            (e2e-start-wayland context)
            (fixture-check (not (assoc "DISPLAY" (e2e-wayland-environment context) :test #'equal)) "no inherited X display")
+           (let ((environment (e2e-wayland-environment context)))
+             (setf (e2e-context-value context :environment) '(:schema 1 :terminal :foot))
+             (fixture-check (equal environment (e2e-wayland-environment context))
+                            "admission provenance cannot become a process environment"))
            (let* ((spec (e2e-launch-spec :foot nil context
                            (list "python3" "-I" (namestring (merge-pathnames "child.py" *fixture-out*)) (namestring work))))
                   (config (first (getf spec :config-files))))
@@ -172,7 +176,9 @@ cat > "$out/fixture.lisp" <<'LISP'
                                          "Foot admission: 80 columns, 24 rows" (string #\Return) (string #\Newline)
                                          "Pinned DejaVu Sans Mono / CPU rendering" (string #\Return) (string #\Newline)
                                          "Keys, paste, focus and resize observed" (fixture-emit 27 91 63 50 53 108)))
-             (e2e-capture :foot context '(:name "admission" :settle :stable :geometry-epoch 0))
+             (fixture-check (= 2 (e2e-context-value context :geometry-epoch)) "resize and restore advance geometry epoch")
+             (e2e-capture :foot context (list :name "admission" :settle :stable
+                                               :geometry-epoch (e2e-context-value context :geometry-epoch)))
              (fixture-check (eq :unavailable (getf (e2e-action :foot context '(:kind :mouse)) :status)) "pointer explicitly unavailable")
              (e2e-sha256-file (merge-pathnames "captures/admission.png" work))))
       (foot-e2e-release-clipboard context)
@@ -206,9 +212,46 @@ cat > "$out/fixture.lisp" <<'LISP'
     (write (list (list :path "replay-1/captures/admission.png" :sha256 first)
                  (list :path "replay-2/captures/admission.png" :sha256 second)) :stream stream)))
 (e2e-run-admission-fixture (merge-pathnames "calibration/" *fixture-out*) '(:foot))
+(let* ((calibration (e2e-calibration-read (merge-pathnames "calibration/result.lisp" *fixture-out*)))
+       (pair (first (getf calibration :adapters)))
+       (production (getf pair :production))
+       (instances (getf production :instances))
+       (result (e2e-calibration-read (merge-pathnames "result.lisp" *fixture-out*)))
+       (admitted (and (eq :admitted (getf production :status))
+                      (= 2 (length instances) (length (getf production :receipts)))
+                      (every (lambda (receipt) (and (getf receipt :admitted) (eq :verified (getf receipt :cleanup))))
+                             (getf production :receipts))
+                      (getf pair :equal-semantic) (getf pair :different-raw) (getf pair :equal-pixels)
+                      (every (lambda (record)
+                               (let* ((policy (e2e-calibration-read
+                                               (merge-pathnames
+                                                (format nil "calibration/foot-production/instances/~D/1/render-policy.lisp"
+                                                        (1+ (position record instances :test #'eq))) *fixture-out*)))
+                                      (context (make-e2e-context :admission record :run-id (getf record :instance)
+                                                                 :render-policy (%make-e2e-render-policy policy (semantic-config-fingerprint policy))))
+                                      (capabilities (e2e-capabilities-from-records (getf record :capabilities))))
+                                 (and (handler-case (progn (e2e-ready-capabilities context) nil) (protocol-error () t))
+                                      (equal (canonical-semantic-config policy) (getf record :semantic-config))
+                                      (equal (semantic-config-fingerprint policy)
+                                             (getf (getf record :environment) :semantic-config-sha256))
+                                      capabilities (getf capabilities :key) (getf capabilities :paste-primary)
+                                      (getf capabilities :focus) (getf capabilities :resize)
+                                      (getf capabilities :screenshot) (not (getf capabilities :mouse))
+                                      (not (getf capabilities :mouse-pixel))))) instances))))
+  (setf (getf result :status) (if admitted :admitted :partial)
+        (getf result :calibration-instances) instances
+        (getf result :capabilities) (getf (first instances) :capabilities)
+        (getf result :geometry-events) (getf (getf (first instances) :calibration) :geometry-events)
+        (getf result :controller) (getf (getf (first instances) :calibration) :controller-preflight))
+  (write-data-forms (list result) (merge-pathnames "result.lisp" *fixture-out*) :if-exists :supersede)
+  (uiop:quit (if admitted 0 69)))
 LISP
 export TTEST_F_ROOT="$root/" TTEST_F_OUT="$out/"
-sbcl --non-interactive --load "$out/fixture.lisp" > "$out/control.log" 2>&1
+status=0
+sbcl --non-interactive --load "$out/fixture.lisp" > "$out/control.log" 2>&1 || status=$?
+if ((status != 0 && status != 69)); then
+    printf '(:fixture :adapter-admission :adapter :foot :status :partial :reason "Controller failed; see control.log")\n' > "$out/result.lisp"
+    status=69
+fi
 cat "$out/result.lisp"
-echo 'adapter-admission: route checks passed; controller and geometry-event admission remain incomplete' >&2
-exit 69
+exit "$status"

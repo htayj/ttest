@@ -6,11 +6,16 @@
   (declare (ignore subject))
   (let ((file (e2e-x11-config-file context "alacritty.toml"
                 (with-output-to-string (out)
-                  (format out "[general]~%ipc_socket = false~%[window]~%dimensions = { columns = 80, lines = 24 }~%padding = { x = 0, y = 0 }~%dynamic_padding = false~%decorations = \"None\"~%[font]~%size = 12~%normal = { family = \"DejaVu Sans Mono\", style = \"Book\" }~%bold = { family = \"DejaVu Sans Mono\", style = \"Bold\" }~%italic = { family = \"DejaVu Sans Mono\", style = \"Oblique\" }~%bold_italic = { family = \"DejaVu Sans Mono\", style = \"Bold Oblique\" }~%[cursor.style]~%blinking = \"Never\"~%[scrolling]~%history = 0~%[colors.primary]~%background = '#000000'~%foreground = '#ffffff'~%")
+                  (format out "[general]~%ipc_socket = false~%[window]~%dimensions = { columns = ~D, lines = ~D }~%padding = { x = 0, y = 0 }~%dynamic_padding = false~%decorations = \"None\"~%[font]~%size = ~D~%normal = { family = \"DejaVu Sans Mono\", style = \"Book\" }~%bold = { family = \"DejaVu Sans Mono\", style = \"Bold\" }~%italic = { family = \"DejaVu Sans Mono\", style = \"Oblique\" }~%bold_italic = { family = \"DejaVu Sans Mono\", style = \"Bold Oblique\" }~%[cursor.style]~%blinking = \"Never\"~%[scrolling]~%history = 0~%[colors.primary]~%background = '#~A'~%foreground = '#~A'~%"
+                          (second (e2e-policy-value context :geometry '(24 80)))
+                          (first (e2e-policy-value context :geometry '(24 80)))
+                          (e2e-policy-value context :font-size 12)
+                          (e2e-policy-value context :background "000000")
+                          (e2e-policy-value context :foreground "ffffff"))
                   (loop for section in '("normal" "bright") for offset in '(0 8) do
                     (format out "[colors.~A]~%" section)
                     (loop for name in '("black" "red" "green" "yellow" "blue" "magenta" "cyan" "white")
-                          for color in (subseq *e2e-x11-palette* offset (+ offset 8)) do
+                          for color in (subseq (e2e-policy-value context :palette *e2e-x11-palette*) offset (+ offset 8)) do
                             (format out "~A = '#~A'~%" name color)))))))
     (e2e-x11-spec adapter context
                   (append (list "alacritty" "--config-file" (namestring file) "--class"

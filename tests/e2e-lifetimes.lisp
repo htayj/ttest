@@ -15,12 +15,21 @@
   (unless (and (lifetime-drop-sentinel transport) (equalp octets (encode-form *da1-request*)))
     (call-next-method)))
 
+(defun lifetime-held-matrix-routes ()
+  (loop for boundary in '("segment" "tail" "resync") append
+        (loop for phase in '("down" "await" "feedback" "released")
+              collect (format nil "held-~A-~A" boundary phase))))
+
+(defun lifetime-start-noise (context)
+  (setf (e2e-context-value context :fault-noise)
+        (e2e-launch-owned-program '("xdotool" "key" "--repeat" "200" "--delay" "10" "a")
+                                  :output nil :error-output nil)))
+
 (defun lifetime-stop-noise (context)
   (when (e2e-context-value context :fault-noise)
     (e2e-stop-process (e2e-context-value context :fault-noise))
     (setf (e2e-context-value context :fault-noise) nil)
-    (when (member (uiop:getenv "TTEST_R_ROUTE") '("late-key" "timeout-segment" "timeout-tail") :test #'equal)
-      (e2e-x11-command '("xdotool" "keyup" "a")))))
+    (e2e-x11-command '("xdotool" "keyup" "a"))))
 
 (defun lifetime-action-fault (context action)
   (let ((route (uiop:getenv "TTEST_R_ROUTE")) (kind (getf action :kind)))
@@ -30,6 +39,12 @@
       (sleep 0.15))
     (when (and (equal route "held-late-endpoint") (eq kind :release-all)) (sleep 0.03))
     (when (eq kind :release-all) (lifetime-stop-noise context))
+    (when (or (and (uiop:string-prefix-p "held-segment-" route) (eq kind :press))
+              (and (uiop:string-prefix-p "held-tail-" route)
+                   (member kind '(:release-all :finish-input))
+                   (not (e2e-context-value context :fault-tail-started))))
+      (setf (e2e-context-value context :fault-tail-started) t)
+      (lifetime-start-noise context))
     (when (and (member route '("late-focus" "late-key") :test #'string=) (eq kind :finish-input))
       (setf (e2e-context-value context :fault-noise)
             (e2e-launch-owned-program
@@ -86,6 +101,54 @@
                             (let ((cleanup (session-input-end transaction)))
                               (check :cleanup (eq :pass (getf cleanup :outcome)) cleanup))))))
                  (cond
+                   ((member route (lifetime-held-matrix-routes) :test #'equal)
+                    (session-send session '(:csi "2;1" #\H) '(:text "HIGHLIGHT TRACKING TEXT") '(:csi "?1001" #\h))
+                    (let ((transaction (session-input-begin session)))
+                      (push transaction transactions)
+                      (act transaction '(:kind :mouse :event :down :button :left :at (:cell 2 4) :mods ()))
+                      (unless (uiop:string-suffix-p "-down" route)
+                        (observe transaction :matrix-highlight-down '(:bytes 27 91 77 32 36 34)))
+                      (check :matrix-button-held (not (null (input-transaction-holds transaction))))
+                      (unless (or (uiop:string-suffix-p "-down" route) (uiop:string-suffix-p "-await" route))
+                        (session-raw-send session '(:csi "1;4;2;1;24" #\T))
+                        (act transaction '(:kind :mouse :event :move :at (:cell 2 8) :mods ())))
+                      (when (uiop:string-suffix-p "-released" route)
+                        (act transaction '(:kind :mouse :event :up :button :left :at (:cell 2 8) :mods ()))
+                        (observe transaction :matrix-highlight-endpoint '(:bytes 27 91 116 40 34)))
+                      (cond
+                        ((uiop:string-prefix-p "held-segment-" route)
+                         (act transaction '(:kind :press :key :a :mods () :event :tap))
+                         (check :matrix-segment-deadline
+                                (handler-case
+                                    (progn (session-input-expect transaction '(:bytes) 100 100 65536) nil)
+                                  (protocol-error (condition)
+                                    (search "Input did not become quiet before deadline" (princ-to-string condition))))))
+                        ((uiop:string-prefix-p "held-resync-" route)
+                         (unless (null (input-transaction-holds transaction))
+                           (session-raw-send session '(:csi "?1001" #\l))
+                           (act transaction '(:kind :mouse :event :up :button :left :at (:cell 2 8) :mods ()))
+                           (let ((observation (session-input-expect transaction '(:bytes) 1000 100 65536)))
+                             (check :matrix-pre-resync-drained
+                                    (member (getf observation :outcome) '(:pass :fail)) observation)))
+                         (setf (session-timeout session) 0.05
+                               (lifetime-drop-sentinel transport) t)))
+                      (let ((cleanup (session-input-end transaction)))
+                        (check :matrix-down-recorded
+                               (search #(27 91 77 32 36 34)
+                                       (join-octets (loop for entry in (input-transaction-io transaction)
+                                                         when (eq :rx (getf entry :direction))
+                                                           collect (getf entry :data)))))
+                        (check :matrix-fault-leaked (getf cleanup :leaked) cleanup)
+                        (when (uiop:string-prefix-p "held-tail-" route)
+                          (check :matrix-tail-deadline
+                                 (search "Input did not become quiet before deadline" (getf cleanup :reason)) cleanup))
+                        (when (uiop:string-prefix-p "held-resync-" route)
+                          (check :matrix-resync-deadline
+                                 (search "Input resynchronization failed" (getf cleanup :reason)) cleanup))
+                        (check :matrix-session-poisoned (session-input-fault session))
+                        (check :matrix-no-next-transaction
+                               (handler-case (progn (session-input-begin session) nil) (protocol-error () t)))
+                        (check :matrix-idempotent-cleanup (equal cleanup (session-input-end transaction))))))
                    ((uiop:string-prefix-p "held-" route)
                     (session-send session '(:csi "2;1" #\H) '(:text "HIGHLIGHT TRACKING TEXT") '(:csi "?1001" #\h))
                     (let ((transaction (session-input-begin session)))
@@ -228,7 +291,8 @@
            (dolist (route (append '("normal" "late-focus" "late-key" "cleanup-fault"
                                     "timeout-entry" "timeout-action" "timeout-segment" "timeout-tail" "timeout-resync")
                                   (when (eq adapter :xterm)
-                                    '("held-await-feedback" "held-after-feedback" "held-release" "held-late-endpoint"))))
+                                    (append '("held-await-feedback" "held-after-feedback" "held-release" "held-late-endpoint")
+                                            (lifetime-held-matrix-routes)))))
              (let* ((instance (format nil "~(~A~)-~A" adapter route))
                     (work (merge-pathnames (concatenate 'string instance "/") root))
                     (name (format nil "TtestLifetime~A~A" adapter route))
@@ -293,13 +357,13 @@
       (lifetime-write (merge-pathnames "result.lisp" root)
                       (list :fixture :input-lifetimes :status :partial
                             :matrix :partial
-                            :diagnostic-rows (if (and (= 22 (length records))
+                            :diagnostic-rows (if (and (= 34 (length records))
                                              (every (lambda (record) (eq :done (getf record :status))) records))
                                         :done :partial)
                             :instances (reverse records)
                             :limitations '("Diagnostic dispatch is not calibrated adapter admission"
                                            "CLI input capability admission remains unavailable"
-                                           "Held-handshake faults cover control deadlines and late endpoint cleanup, not every raw segment/tail/resync cross-product"))))))
+                                           "Raw deadlines cover before-first-observation, await-feedback, feedback-sent and endpoint-released phases; resync is reached only after explicit device release"))))))
 
 (if (member "child" (uiop:command-line-arguments) :test #'string=)
     (lifetime-child)

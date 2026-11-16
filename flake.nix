@@ -32,6 +32,8 @@
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.callPackage ./nix/e2e-supervisor.nix { })
             (pkgs.callPackage ./nix/e2e-xevent.nix { })
+            (pkgs.callPackage ./nix/e2e-xgeometry.nix { })
+            (pkgs.callPackage ./nix/e2e-wayland-receiver.nix { })
             pkgs.xterm
             pkgs.kitty
             pkgs.ghostty

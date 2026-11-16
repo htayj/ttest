@@ -92,6 +92,11 @@
       (dolist (id selected) (visit id)))
     (nreverse ordered)))
 
+(defun e2e-selected-cases (cases selected)
+  (when (and selected (not (find selected cases :key (lambda (case) (getf case :id)) :test #'equal)))
+    (control-fail "E2E case is not in the selected standard"))
+  (e2e-order-cases cases (if selected (list selected) (mapcar (lambda (case) (getf case :id)) cases))))
+
 (defun e2e-case-plan (case run replay ordinal pins prerequisites)
   (list :schema 1 :run run :instance (format nil "~A/~D/~D" run replay ordinal)
         :replay replay :ordinal ordinal :case (getf case :id) :behaviour (getf case :behaviour) :source-hash (getf case :source-hash)
@@ -167,6 +172,9 @@
           append (loop for case in (resolved-tests entry)
                        collect (list :id (ttest-case-id case) :behaviour (behaviour-id behaviour)
                                      :source-hash (e2e-case-source-hash entry case)
+                                     :snapshots (loop for step in (append (ttest-case-setup case) (ttest-case-steps case))
+                                                      when (member (first step) '(:snapshot :expect-golden))
+                                                        collect (or (getf (rest step) :name) "default"))
                                      :assumes (loop for id in (behaviour-assumes behaviour)
                                                     append (or (gethash id by-behaviour)
                                                                (control-fail "Selected prerequisite ~A is unavailable" id))))))))
@@ -264,12 +272,26 @@
                 (push (list (result-behaviour-id result) (getf receipt :outcome)) outcomes)))))
       (mapcar (lambda (pair) (cons (car pair) (combined-outcome (cdr pair)))) outcomes))))
 
+(defun e2e-finalize-policy (context output)
+  (let* ((record (e2e-context-value context :admission))
+         (instance (e2e-context-value context :run-id))
+         (policy (canonical-semantic-config (getf record :semantic-config)))
+         (relative (format nil "~A.evidence/~A/semantic-config.lisp" (file-namestring output) instance))
+         (root (uiop:pathname-directory-pathname output)))
+    (e2e-ready-capabilities context)
+    (unless (e2e-safe-relative-path-p relative) (control-fail "Unsafe semantic policy path"))
+    (e2e-ensure-media-directories root relative)
+    (write-data-forms (list policy) (merge-pathnames relative root) :if-exists :error)
+    (list :instance instance :path relative :sha256 (semantic-config-fingerprint policy)
+          :raw-config-hashes (copy-tree (getf record :raw-config-hashes)))))
+
 (defun e2e-run-files (run output)
   (remove-duplicates
-   (cons (file-namestring output)
-         (loop for result in (run-results run)
-               append (loop for item in (result-evidence result)
-                            append (remove nil (list (getf item :path) (getf item :poster))))))
+   (append (list (file-namestring output))
+           (mapcar (lambda (record) (getf record :path)) (getf (run-e2e run) :semantic-configs))
+           (loop for result in (run-results run)
+                 append (loop for item in (result-evidence result)
+                              append (remove nil (list (getf item :path) (getf item :poster))))))
    :test #'equal))
 
 (defun e2e-validate-child-shard (path plan)
@@ -297,6 +319,9 @@
         (e2e-context-value context :geometry) '(24 80)
         (e2e-context-value context :startup-geometry) '(24 80)
         (e2e-context-value context :geometry-epoch) 0)
+  (e2e-stop-process (e2e-context-value context :x11-events))
+  (setf (e2e-context-value context :x11-events) nil)
+  (e2e-xgeometry-start context)
   (e2e-action adapter context '(:kind :finish-case))
   nil)
 
@@ -312,8 +337,20 @@
     (e2e-x11-assert-input-released))
   t)
 
+(defun e2e-check-snapshot-obligations (shard case)
+  (dolist (result (run-results shard))
+    (unless (and (eq :legacy (result-conformance result))
+                 (member (result-outcome result) '(:not-applicable :unsupported :unobservable :refused-by-policy))
+                 (null (result-visual result)))
+      (dolist (name (getf case :snapshots))
+        (let ((stem (file-name-safe (evidence-stem (result-test-id result)
+                                                  (unless (equal name "default") name)))))
+          (unless (find stem (result-evidence result)
+                        :key (lambda (item) (pathname-name (getf item :path))) :test #'equal)
+            (control-fail "Selected case did not acquire its authored snapshot ~S" name))))))
+  shard)
+
 (defun e2e-execute-instance (job case plan)
-  (declare (ignore case))
   (let* ((adapter (getf job :adapter))
          (work (merge-pathnames (format nil "instances/~D/~D/" (getf plan :replay) (getf plan :ordinal))
                                (getf job :work)))
@@ -331,6 +368,11 @@
          (process nil) (controller nil) (shard nil) (receipt nil))
     (unwind-protect
          (progn
+           (if (eq :x11 (getf (find-e2e-adapter adapter) :display))
+               (e2e-build-x11-policy adapter subject context)
+               (progn
+                 (setf (e2e-context-value context :fontconfig) (getf job :fontconfig))
+                 (e2e-start-wayland context)))
            (let* ((argv (append (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
                                      (namestring (merge-pathnames "exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"
                                      (namestring (merge-pathnames "bin/ttest" (system-root))) "run"
@@ -351,27 +393,37 @@
              (sb-posix:chmod (namestring plan-path) #o400)
              (setf process
                    (e2e-launch-owned-program
-                    (append (list "env" (format nil "TTEST_CONTROL_NONCE=~A" (e2e-listener-nonce listener))
-                                  (format nil "TTEST_E2E_PLAN_SHA256=~A" (e2e-sha256-file plan-path)))
-                            (loop for (key . value) in (getf spec :env) collect (format nil "~A=~A" key value))
-                            (getf spec :argv))
+                    (let ((command (append (list "env" (format nil "TTEST_CONTROL_NONCE=~A" (e2e-listener-nonce listener))
+                                                 (format nil "TTEST_E2E_PLAN_SHA256=~A" (e2e-sha256-file plan-path)))
+                                           (loop for (key . value) in (getf spec :env) collect (format nil "~A=~A" key value))
+                                           (getf spec :argv))))
+                      (if (eq adapter :foot) (e2e-wayland-command context command) command))
                     :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work))))
            (write-data-forms (list (e2e-context-value context :pid)) (merge-pathnames "terminal.pid" work))
            (e2e-prepare-instance adapter subject context)
-           (write-data-forms (list (list :plan-hash (e2e-data-hash plan)
-                                        :environment (e2e-context-value context :environment)))
-                             (getf plan :admission-file) :if-exists :error)
-           (setf controller (e2e-accept-control listener (e2e-context-value context :admitted-capabilities) :timeout 15))
+           (setf controller (e2e-accept-control listener nil :timeout 15
+                                                :preflight (lambda (connection)
+                                                             (e2e-preflight-host connection adapter context plan))))
            (e2e-serve-control controller adapter context :timeout (getf job :timeout)
                               :finished-validator
                               (lambda (file code)
                                 (unless (and (zerop code) (equal file "shard.lisp"))
                                   (control-fail "Child did not finish its planned shard"))
-                                (setf shard (e2e-validate-child-shard shard-path plan))
-                                (let ((startup (getf (run-e2e shard) :startup)))
-                                  (e2e-admit-geometry adapter context startup (getf startup :winsize)
-                                                      (e2e-context-value context :text-rectangle)
-                                                      (getf (e2e-context-value context :window) :client)))))
+                                (setf shard (e2e-check-snapshot-obligations
+                                             (e2e-validate-child-shard shard-path plan) case))
+                                (let* ((startup (getf (run-e2e shard) :startup))
+                                       (size (getf startup :winsize))
+                                       (measured (funcall (e2e-context-value context :measure-geometry) adapter context)))
+                                  (unless (and (equal '(24 80) (getf startup :geometry))
+                                               (equal '(24 80) (list (getf size :rows) (getf size :cols)))
+                                               (equal '(24 80) (getf measured :geometry)))
+                                    (control-fail "Selected case did not restore startup geometry")))
+                                (when (e2e-context-value context :xgeometry-process)
+                                  (e2e-xgeometry-boundary context nil)
+                                  (write-data-forms (list (reverse (e2e-context-value context :xgeometry-records)))
+                                                    (merge-pathnames "geometry-events.lisp" work) :if-exists :error)
+                                  (e2e-xgeometry-stop context)
+                                  (setf (e2e-context-value context :observe-geometry-events) nil))))
            (let ((deadline (deadline-after 5)) (exit (merge-pathnames "exit" work)))
              (loop until (probe-file exit)
                    do (unless (plusp (seconds-until deadline)) (control-fail "Child exit receipt missing")) (sleep 0.01))
@@ -391,7 +443,9 @@
              (write-data-forms (list (list :instance (getf plan :instance) :cleanup :verified
                                            :cleanup-scope '(:processes :windows :mounts :devices :selections)))
                                (merge-pathnames "cleanup.lisp" work) :if-exists :error))
-        (close-e2e-listener listener)))
+        (unwind-protect
+             (when (eq adapter :foot) (e2e-stop-wayland context))
+          (close-e2e-listener listener))))
     (setf (getf receipt :cleanup) :verified)
     (dolist (result (run-results shard))
       (let* ((acquired (result-evidence result))
@@ -404,8 +458,15 @@
               (unless index (control-fail "Visual observation references unregistered evidence"))
               (setf (getf actual :path) (getf (nth index final) :path)))))
         (setf (result-evidence result) final)))
-    (setf (run-environment shard) (e2e-context-value context :environment))
+    (setf (getf (run-e2e shard) :semantic-config) (e2e-finalize-policy context (getf job :out))
+          (run-environment shard) (e2e-context-value context :environment))
     (values receipt shard)))
+
+(defun e2e-check-case-health (shard)
+  (when (some (lambda (result) (or (result-leaked result) (eq :error (result-conformance-outcome result))))
+              (run-results shard))
+    (control-fail "Selected-case input or cleanup failed; scheduler aborted"))
+  shard)
 
 (defun e2e-run-job (job)
   (let* ((options (getf job :options))
@@ -413,7 +474,7 @@
          (subject (find-subject catalog (getf options :subject)))
          (cases (e2e-resolve-cases catalog (getf options :standard) :subject subject
                                   :include-draft (getf options :include-draft) :max-level (getf options :max-level)))
-         (ordered (e2e-order-cases cases (mapcar (lambda (case) (getf case :id)) cases)))
+         (ordered (e2e-selected-cases cases (getf options :case)))
          (receipts nil) (primary nil) (repeated nil))
     (unless (equal (getf job :pins) (e2e-catalog-pins catalog subject (getf options :standard) options))
       (control-fail "Catalog changed after E2E planning"))
@@ -425,6 +486,7 @@
                                                                (control-fail "Missing prerequisite"))) (getf case :assumes)))
               do (handler-case
                      (multiple-value-bind (receipt shard) (e2e-execute-instance job case plan)
+                       (e2e-check-case-health shard)
                        (setf (gethash (getf case :id) completed) receipt)
                        (push receipt receipts)
                        (if (= replay 1) (push shard primary) (push shard repeated))
@@ -437,7 +499,8 @@
     (setf primary (nreverse primary) repeated (nreverse repeated))
     (let ((run (aggregate-case-shards primary (mapcar (lambda (case) (getf case :id)) ordered)
                                       :run-id (getf job :run) :environment (run-environment (first primary))
-                                      :e2e (list :schema 1 :replays (getf job :replays)
+                                      :e2e (list :schema 2 :replays (getf job :replays)
+                                                 :semantic-configs (mapcar (lambda (shard) (getf (run-e2e shard) :semantic-config)) primary)
                                                  :pins (getf job :pins)
                                                  :admitted (every (lambda (r) (getf r :admitted)) receipts)
                                                  :cleanup :verified
@@ -446,7 +509,8 @@
         (let ((repeat (aggregate-case-shards repeated (mapcar (lambda (case) (getf case :id)) ordered)
                                             :run-id (concatenate 'string (getf job :run) "-repeat")
                                             :environment (run-environment (first repeated))
-                                            :e2e (list :schema 1 :pins (getf job :pins) :cleanup :verified
+                                            :e2e (list :schema 2 :pins (getf job :pins) :cleanup :verified
+                                                       :semantic-configs (mapcar (lambda (shard) (getf (run-e2e shard) :semantic-config)) repeated)
                                                        :paired-run (getf job :run)))))
           (loop for first in (run-results run) for second in (run-results repeat)
                 for original in primary for replay in repeated for case in ordered

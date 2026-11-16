@@ -4,7 +4,7 @@
   (append (remove-if (lambda (pair)
                        (member (car pair) '("DISPLAY" "WAYLAND_DISPLAY" "SWAYSOCK" "DBUS_SESSION_BUS_ADDRESS"
                                             "XAUTHORITY" "FONTCONFIG_PATH") :test #'equal))
-                     (e2e-context-value context :environment))
+                     (e2e-context-value context :launch-environment))
           (e2e-owned-environment context)
           (e2e-context-value context :wayland-environment)))
 
@@ -83,6 +83,7 @@
                   (setf (e2e-context-value context :wayland-keyboard-process)
                         (e2e-launch-owned-program (e2e-wayland-command context '("wtype" "-s" "1800000"))
                                              :input nil :output nil :error-output nil))
+                  (e2e-wayland-start-events context)
                   (return context)))
               (unless (plusp (seconds-until deadline)) (control-fail "Owned sway startup timed out"))
               (sleep 0.02)))
@@ -93,6 +94,9 @@
         (fd (e2e-context-value context :wayland-runtime-fd)))
     (unwind-protect
          (progn
+           (e2e-stop-process (e2e-context-value context :wayland-event-process))
+           (setf (e2e-context-value context :wayland-event-process) nil
+                 (e2e-context-value context :observe-geometry-events) nil)
            (e2e-stop-process (e2e-context-value context :wayland-keyboard-process))
            (setf (e2e-context-value context :wayland-keyboard-process) nil)
            (when process (e2e-stop-process process)))
@@ -101,6 +105,110 @@
             (e2e-context-value context :wayland-runtime-fd) nil
             (e2e-context-value context :wayland-environment) nil)))
   t)
+
+(defun e2e-wayland-start-events (context)
+  (let ((log (merge-pathnames "logs/sway-events.jsonl" (e2e-context-value context :work-directory))))
+    (setf (e2e-context-value context :wayland-event-log) log
+          (e2e-context-value context :wayland-event-process)
+          (e2e-launch-owned-program
+           (e2e-wayland-command context '("stdbuf" "-oL" "swaymsg" "-m" "-r" "-t" "subscribe" "[\"window\",\"output\"]"))
+           :input nil :output log :error-output (merge-pathnames "logs/sway-events.stderr" (e2e-context-value context :work-directory)))
+          (e2e-context-value context :observe-geometry-events) #'e2e-wayland-observe-events)
+    (unless (uiop:process-alive-p (e2e-context-value context :wayland-event-process))
+      (control-fail "Owned sway event subscriber exited"))
+    log))
+
+(defun e2e-wayland-observe-events (context &key (measure t))
+  (let ((process (e2e-context-value context :wayland-event-process)))
+    (unless (and process (uiop:process-alive-p process))
+      (control-fail "Owned sway event receiver is unavailable")))
+  (let* ((path (e2e-context-value context :wayland-event-log))
+         (text (and path (probe-file path) (uiop:read-file-string path)))
+         (end (and text (position #\Newline text :from-end t)))
+         (offset (e2e-context-value context :wayland-event-offset 0)))
+    (when (and end (> (1+ end) offset))
+      (dolist (line (e2e-x11-lines (subseq text offset (1+ end))))
+        (let* ((event (com.inuoe.jzon:parse line))
+               (node (gethash "container" event)))
+          (when (gethash "change" event)
+            (push (list :change (gethash "change" event)
+                        :id (and node (gethash "id" node))
+                        :rectangle (and node (e2e-wayland-rectangle (gethash "rect" node))))
+                  (gethash :wayland-events context)))))
+      (setf (e2e-context-value context :wayland-event-offset) (1+ end)))
+    (when (and measure (e2e-context-value context :window) (e2e-context-value context :text-rectangle))
+      (let ((measurement (foot-e2e-measure-geometry :foot context)))
+        (e2e-observe-geometry context (getf measurement :geometry) (getf measurement :rectangle)
+                              (getf measurement :client))))
+    (reverse (e2e-context-value context :wayland-events))))
+
+(defun e2e-wayland-calibrate-input (context)
+  (let* ((work (e2e-context-value context :work-directory))
+         (name (concatenate 'string (foot-e2e-app-id context) "-receiver"))
+         (log (merge-pathnames "logs/wayland-receiver.log" work))
+         (receiver (make-e2e-context :work-directory (merge-pathnames "receiver/" work)))
+         (process nil) (clipboard nil))
+    (unwind-protect
+         (progn
+           (ensure-directories-exist (merge-pathnames "receiver/identity" work))
+           (setf process (e2e-launch-owned-program
+                          (e2e-wayland-command context (list "ttest-e2e-wayland-receiver" name))
+                          :context receiver :input nil :output log :error-output (merge-pathnames "logs/wayland-receiver.stderr" work)))
+           (let ((node (e2e-calibration-wait
+                        (lambda ()
+                          (find-if (lambda (node) (and (equal (gethash "app_id" node) name)
+                                                       (eql (gethash "pid" node) (e2e-context-value receiver :pid))))
+                                   (e2e-wayland-tree context))))))
+             (e2e-wayland-sway context (format nil "[con_id=~D] focus" (gethash "id" node)))
+             (e2e-calibration-wait (lambda () (search "focus enter" (uiop:read-file-string log))))
+             (foot-e2e-type context :a nil)
+             (foot-e2e-type context :c '(:control))
+             (foot-e2e-type context :up nil)
+             (e2e-calibration-wait
+              (lambda ()
+                (let ((text (uiop:read-file-string log)))
+                  (every (lambda (line) (search (format nil "~A~%" line) text))
+                         '("key a 1" "key a 0" "key c 1" "key c 0" "key Up 1" "key Up 0" "mods 4 0 0 0")))))
+             (unless (equal '("key a 1" "key a 0" "key c 1" "key c 0" "key Up 1" "key Up 0")
+                            (remove-if-not (lambda (line) (uiop:string-prefix-p "key " line))
+                                           (e2e-x11-lines (uiop:read-file-string log))))
+               (control-fail "Independent Wayland receiver observed extra/reordered keys"))
+             (e2e-wayland-sway context (format nil "[con_id=~D] resize set width 128 px height 96 px" (gethash "id" node)))
+             (e2e-calibration-wait
+              (lambda ()
+                (let ((candidate (find (gethash "id" node) (e2e-wayland-tree context)
+                                       :key (lambda (item) (gethash "id" item)))))
+                  (and candidate
+                       (equal '(128 96) (cddr (e2e-wayland-rectangle (gethash "rect" candidate))))
+                       (search (format nil "committed 128 96~%") (uiop:read-file-string log))))))
+             (e2e-wayland-sway context "output HEADLESS-1 mode 1900x1200@60Hz")
+             (e2e-calibration-wait (lambda () (search "output mode 1900 1200 " (uiop:read-file-string log))))
+             (e2e-wayland-sway context "output HEADLESS-1 mode 1920x1200@60Hz")
+             (e2e-calibration-wait (lambda ()
+                                     (let* ((text (uiop:read-file-string log))
+                                            (changed (search "output mode 1900 1200 " text)))
+                                       (and changed (search "output mode 1920 1200 " text :start2 changed)))))
+             (setf (e2e-context-value context :wayland-geometry-proof)
+                   (list :receiver name :events (uiop:read-file-string log)
+                         :window-configure '(128 96) :output-modes '((1900 1200) (1920 1200))
+                         :attribution :sway-events-and-sampled-window :continuous-server-fence nil))
+             (setf clipboard
+                   (e2e-launch-owned-program
+                    (e2e-wayland-command context '("wl-copy" "--foreground" "--primary"))
+                    :input (make-string-input-stream "independent-WAYLAND-clipboard") :output nil :error-output nil))
+             (e2e-calibration-wait
+              (lambda () (equal "independent-WAYLAND-clipboard"
+                                (ignore-errors (e2e-wayland-run context '("wl-paste" "--primary" "--no-newline"))))))
+             (e2e-capability-records
+              (list :key (list :receiver name :pid (e2e-context-value receiver :pid)
+                               :events (uiop:read-file-string log) :helper (e2e-program-pin "ttest-e2e-wayland-receiver"))
+                    :paste-primary '(:owner :wl-copy :receiver :wl-paste :selection :primary
+                                     :exact "independent-WAYLAND-clipboard")
+                    :focus (list :receiver name :enter t)
+                    :resize (e2e-context-value context :wayland-geometry-proof)))))
+      (ignore-errors (e2e-wayland-sway context "output HEADLESS-1 mode 1920x1200@60Hz"))
+      (e2e-stop-process clipboard)
+      (e2e-stop-process process))))
 
 (defun call-with-e2e-wayland (context function)
   (unwind-protect (progn (e2e-start-wayland context) (funcall function context))

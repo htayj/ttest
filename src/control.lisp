@@ -111,7 +111,7 @@
   (control-json-keys object nil
                      '("focus" "path" "poster" "crop" "rgba_sha256" "sha256" "geometry_epoch"
                        "geometry" "pixels" "token" "offset" "bytes" "delivered" "input_source"
-                       "animation" "capture" "window" "released"))
+                       "animation" "capture" "window" "released" "selection"))
   (maphash
    (lambda (key value)
      (cond
@@ -133,6 +133,7 @@
         (map nil (lambda (n) (control-json-integer n 0 255)) value))
        ((equal key "token") (control-json-string value 128))
        ((equal key "input_source") (control-json-enum value '("gui" "library-api")))
+       ((equal key "selection") (control-json-enum value '("primary" "clipboard")))
        ((equal key "capture")
         (control-json-keys value nil '("geometry_epoch" "elapsed_ms" "retry_count" "crop"))
         (maphash (lambda (field item)
@@ -153,12 +154,41 @@
         (control-json-integer (gethash "id" value) 1 most-positive-fixnum)))) object)
   object)
 
+(defparameter *control-preflight-stages*
+  '("geometry" "ascii" "ascii-result" "paste" "paste-result" "resize-wide" "wide-result"
+    "resize-home" "home-result" "palette" "blank" "ruler" "finished"))
+
+(defun validate-control-preflight (stage data)
+  (control-json-enum stage *control-preflight-stages*)
+  (cond
+    ((member stage '("geometry" "wide-result" "home-result") :test #'equal)
+     (control-json-keys data '("geometry" "source" "winsize") nil)
+     (control-json-geometry (gethash "geometry" data))
+     (control-json-enum (gethash "source" data) '("18t" "cpr-and-winsize"))
+     (let ((size (control-json-array (gethash "winsize" data) 4)))
+       (control-json-geometry (subseq size 0 2))
+       (map nil (lambda (n) (control-json-integer n 0 65535)) (subseq size 2))))
+    ((member stage '("ascii-result" "paste-result") :test #'equal)
+     (control-json-keys data '("bytes") nil)
+     (let ((bytes (control-json-array (gethash "bytes" data) nil)))
+       (unless (<= (length bytes) 256) (control-fail "Preflight input overflow"))
+       (map nil (lambda (n) (control-json-integer n 0 255)) bytes)))
+    ((equal stage "palette")
+     (control-json-keys data '("palette") nil)
+     (map nil (lambda (color)
+                (unless (and (stringp color) (= 6 (length color))
+                             (every (lambda (c) (digit-char-p c 16)) color))
+                  (control-fail "Invalid preflight palette")))
+          (control-json-array (gethash "palette" data) 16)))
+    (t (control-json-keys data nil nil)))
+  data)
+
 (defun validate-control-message (message)
   (control-json-keys message '("v" "run" "id" "type")
                      '("nonce" "pid" "geometry" "capabilities" "geometry_epoch" "op" "action"
                        "target" "rows" "cols" "name" "settle" "animation" "offset" "timeout_ms"
                        "max_bytes" "status" "observed" "elapsed_ms" "reason" "exit" "result"
-                       "step" "transitions" "token"))
+                       "step" "transitions" "token" "sequence" "stage" "data"))
   (unless (eql 1 (gethash "v" message)) (control-fail "Wrong control protocol version"))
   (control-json-string (gethash "run" message) 256)
   (control-json-integer (gethash "id" message) 0 (1- (expt 2 53)))
@@ -173,6 +203,16 @@
            (control-json-string (gethash "nonce" message) 128)
            (control-json-integer (gethash "pid" message) 1 most-positive-fixnum)
            (control-json-geometry (gethash "geometry" message)))
+          ((equal type "preflight-start")
+           (keys nil)
+           (unless (zerop (gethash "id" message)) (control-fail "Preflight id is not zero")))
+          ((member type '("preflight" "preflight-ack") :test #'equal)
+           (keys (if (equal type "preflight") '("sequence" "stage" "data") '("sequence" "stage")))
+           (unless (zerop (gethash "id" message)) (control-fail "Preflight id is not zero"))
+           (control-json-integer (gethash "sequence" message) 1 (length *control-preflight-stages*))
+           (control-json-enum (gethash "stage" message) *control-preflight-stages*)
+           (when (equal type "preflight")
+             (validate-control-preflight (gethash "stage" message) (gethash "data" message))))
           ((equal type "ready")
            (keys '("capabilities" "geometry_epoch"))
            (unless (zerop (gethash "id" message)) (control-fail "Ready id is not zero"))
@@ -433,7 +473,7 @@
     (unless (= size 12) (control-fail "Invalid peer credentials size"))
     (values (sb-alien:deref credentials 0) (sb-alien:deref credentials 1) (sb-alien:deref credentials 2))))
 
-(defun open-control (path run geometry &key (nonce (uiop:getenv "TTEST_CONTROL_NONCE")) (timeout 5))
+(defun open-control (path run geometry &key (nonce (uiop:getenv "TTEST_CONTROL_NONCE")) (timeout 5) preflight)
   (unless (and nonce (plusp (length nonce))) (control-fail "Missing control authentication"))
   (let* ((socket (make-instance 'sb-bsd-sockets:local-socket :type :stream))
          (controller (%make-controller :socket socket :run run))
@@ -448,9 +488,14 @@
           (control-send-message controller
                                 (control-json-object "v" 1 "run" run "id" 0 "type" "hello" "nonce" nonce
                                                      "pid" (sb-posix:getpid) "geometry" (coerce geometry 'vector)) deadline)
-          (let ((ready (control-check-envelope controller (control-read-message controller deadline) 0 "ready")))
+          (when preflight
+            (control-check-envelope controller (control-read-message controller deadline) 0 "preflight-start")
+            (funcall preflight controller))
+          (let ((ready (control-check-envelope controller (control-read-message controller (if preflight (deadline-after 5) deadline)) 0 "ready")))
             (setf (controller-capabilities controller) (control-json-plist (gethash "capabilities" ready))
                   (controller-geometry-epoch controller) (gethash "geometry_epoch" ready)))
+          (when (or (controller-inbox controller) (plusp (control-framer-header-count (controller-framer controller))))
+            (control-fail "Unsolicited control message after ready"))
           controller)
       (error (condition) (close-control controller) (error condition)))))
 

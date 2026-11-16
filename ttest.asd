@@ -107,4 +107,5 @@
                                            (:file "kitty")
                                            (:file "ghostty")
                                            (:file "wezterm")
-                                           (:file "foot")))))))
+                                           (:file "foot")))
+                             (:file "preflight")))))

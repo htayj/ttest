@@ -2,6 +2,14 @@
 
 (define-test scorecard)
 
+(define-test public-renderer-paths
+  :parent scorecard
+  (is equal "X11 Xft" (t::public-renderer-name "X11 Xft; mapped /nix/store/package/lib/libXft.so; sha256 abc"))
+  (is equal "CPU pixman" (t::public-renderer-name "CPU pixman; mapped /nix/store/package/lib/libpixman.so; sha256 abc"))
+  (is equal "OpenGL renderer string: llvmpipe (LLVM 21)"
+      (t::public-renderer-name "OpenGL renderer string: llvmpipe (LLVM 21); OpenGL version string: 4.5"))
+  (is equal "recorded renderer" (t::public-renderer-name "/private/renderer")))
+
 (defun scorecard-run (&rest fake-initargs)
   (let ((catalog (fixture-catalog)))
     (values (apply #'runner-run catalog fake-initargs) catalog)))

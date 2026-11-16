@@ -1,5 +1,11 @@
 #define _GNU_SOURCE
 #include <errno.h>
+#include <dirent.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/un.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,10 +47,123 @@ static int signal_children(int signal_number) {
     return count;
 }
 
+static int mount_identity(int fd, unsigned long long *identity) {
+    struct statx attributes;
+    if (statx(fd, "", AT_EMPTY_PATH | AT_SYMLINK_NOFOLLOW, STATX_MNT_ID, &attributes) ||
+        !(attributes.stx_mask & STATX_MNT_ID)) return -1;
+    *identity = attributes.stx_mnt_id;
+    return 0;
+}
+
+static int open_root(const char *path) {
+    if (!path || path[0] != '/' || strlen(path) >= PATH_MAX) return -1;
+    char copy[PATH_MAX];
+    strcpy(copy, path);
+    int fd = open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (fd < 0) return -1;
+    char *save, *part = strtok_r(copy, "/", &save);
+    while (part) {
+        if (!strcmp(part, ".") || !strcmp(part, "..")) { close(fd); return -1; }
+        int next = openat(fd, part, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+        close(fd);
+        if (next < 0) return -1;
+        fd = next;
+        part = strtok_r(NULL, "/", &save);
+    }
+    struct stat attributes;
+    if (fstat(fd, &attributes) || attributes.st_uid != getuid() ||
+        (attributes.st_mode & 022)) { close(fd); return -1; }
+    return fd;
+}
+
+static int inactive_socket(int directory, const char *name) {
+    struct sockaddr_un address = { .sun_family = AF_UNIX };
+    if (snprintf(address.sun_path, sizeof(address.sun_path), "/proc/self/fd/%d/%s", directory, name)
+        >= (int)sizeof(address.sun_path)) return -1;
+    int types[] = { SOCK_STREAM, SOCK_DGRAM, SOCK_SEQPACKET };
+    for (unsigned i = 0; i < sizeof(types) / sizeof(types[0]); i++) {
+        int fd = socket(AF_UNIX, types[i] | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
+        if (fd < 0) return -1;
+        int result = connect(fd, (struct sockaddr *)&address, sizeof(address));
+        int error = errno;
+        close(fd);
+        if (!result || error == EINPROGRESS || error == EAGAIN) return 0;
+        if (error == ECONNREFUSED) return 1;
+        if (error != EPROTOTYPE) return -1;
+    }
+    return -1;
+}
+
+static int clean_sockets(int fd, unsigned long long mount, unsigned depth) {
+    if (depth > 64) return -1;
+    DIR *directory = fdopendir(dup(fd));
+    if (!directory) return -1;
+    struct dirent *entry;
+    int failed = 0;
+    for (;;) {
+        errno = 0;
+        entry = readdir(directory);
+        if (!entry) { if (errno) failed = 1; break; }
+        if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
+        struct stat before, after;
+        struct statx attributes;
+        if (fstatat(fd, entry->d_name, &before, AT_SYMLINK_NOFOLLOW) ||
+            statx(fd, entry->d_name, AT_SYMLINK_NOFOLLOW, STATX_MNT_ID, &attributes) ||
+            !(attributes.stx_mask & STATX_MNT_ID) || attributes.stx_mnt_id != mount) {
+            failed = 1;
+            continue;
+        }
+        if (S_ISDIR(before.st_mode)) {
+            int child = openat(fd, entry->d_name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+            unsigned long long child_mount;
+            if (child < 0) { failed = 1; continue; }
+            if (mount_identity(child, &child_mount) || child_mount != mount || before.st_uid != getuid())
+                failed = 1;
+            else if (clean_sockets(child, mount, depth + 1)) failed = 1;
+            close(child);
+        } else if (S_ISSOCK(before.st_mode)) {
+            int inactive = inactive_socket(fd, entry->d_name);
+            if (before.st_uid != getuid() || inactive < 0) { failed = 1; continue; }
+            if (!inactive) continue;
+            if (fstatat(fd, entry->d_name, &after, AT_SYMLINK_NOFOLLOW) ||
+                before.st_dev != after.st_dev || before.st_ino != after.st_ino ||
+                !S_ISSOCK(after.st_mode) || unlinkat(fd, entry->d_name, 0)) failed = 1;
+        }
+    }
+    closedir(directory);
+    return failed ? -1 : 0;
+}
+
+static int display_work_root(int argc, char **argv) {
+    const char *program = strrchr(argv[2], '/');
+    program = program ? program + 1 : argv[2];
+    if (strcmp(program, "xvfb-run")) return -2;
+    for (int i = 3; i + 2 < argc; i++) {
+        if (strcmp(argv[i], "--inside")) continue;
+        const char *temporary = getenv("TMPDIR");
+        char expected[PATH_MAX];
+        if (snprintf(expected, sizeof(expected), "%s/runtime", argv[i + 2]) >= (int)sizeof(expected) ||
+            !temporary || strcmp(temporary, expected)) return -1;
+        return open_root(argv[i + 2]);
+    }
+    return -1;
+}
+
 int main(int argc, char **argv) {
     int attached = argc > 1 && !strcmp(argv[1], "--attached");
     if (attached) { argc--; argv++; }
+    const char *cleanup_root = NULL;
+    if (argc > 3 && !strcmp(argv[1], "--cleanup-root")) {
+        if (attached) return 64;
+        cleanup_root = argv[2];
+        argc -= 2;
+        argv += 2;
+    }
     if (argc < 3 || strcmp(argv[1], "--")) return 64;
+    int work_root = cleanup_root ? open_root(cleanup_root) :
+                    (attached ? -2 : display_work_root(argc, argv));
+    unsigned long long work_mount = 0;
+    if (work_root == -1 || (work_root >= 0 && mount_identity(work_root, &work_mount))) return 70;
     pid_t parent = getppid();
     if (prctl(PR_SET_CHILD_SUBREAPER, 1) || prctl(PR_SET_PDEATHSIG, SIGTERM)) return 70;
     struct sigaction action = { .sa_handler = stop };
@@ -89,6 +208,8 @@ int main(int argc, char **argv) {
         if (milliseconds() - started > 3000) { failed = 1; break; }
         usleep(10000);
     }
+    if (!failed && work_root >= 0 && clean_sockets(work_root, work_mount, 0)) failed = 1;
+    if (work_root >= 0) close(work_root);
     if (failed) return 70;
     if (stopping) return 0;
     if (!child_done) return 70;

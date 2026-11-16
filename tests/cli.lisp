@@ -2,6 +2,13 @@
 
 (define-test cli)
 
+(define-test e2e-help-without-launch
+  :parent cli
+  (let ((text (with-output-to-string (*standard-output*)
+                (is = 0 (t:main '("e2e" "--help"))))))
+    (true (search "ttest e2e --terminal" text))
+    (true (search "--repeat-captures" text))))
+
 (define-test golden-region-options
   :parent cli
   (is equal '(:cells 1 2 3 4) (t::parse-golden-region "1,2,3,4"))
@@ -178,6 +185,19 @@
                          ("e2e" "--terminal" "ghostty-vt" "--standard" "ecma-48" "--out" "/nix/store/no.lisp")))
       (is = 2 (t:main arguments))))
   (true (search "ttest e2e --terminal" t::*usage*)))
+
+(define-test e2e-public-case-selection
+  :parent cli
+  (let* ((catalog (t::load-catalog))
+         (cases (t::e2e-resolve-cases catalog "dec-vt100"))
+         (selected "dec-vt100/cursor/cup-clamps-to-screen#col-overflow")
+         (ordered (t::e2e-selected-cases cases selected)))
+    (is equal selected (getf (car (last ordered)) :id))
+    (true (< (length ordered) (length cases)))
+    (is = 1 (count selected ordered :key (lambda (case) (getf case :id)) :test #'equal))
+    (is equal (t::e2e-order-cases cases (mapcar (lambda (case) (getf case :id)) cases))
+        (t::e2e-selected-cases cases nil))
+    (fail (t::e2e-selected-cases cases "absent") t::protocol-error)))
 
 (define-test e2e-cli-publication-boundary
   :parent cli

@@ -676,14 +676,18 @@
                                   (inlines (string-downcase (symbol-name (getf item :outcome))))
                                   (inlines (or (getf item :reason) "")))) observations))))))
 
+(defun public-renderer-name (renderer)
+  (let ((name (string-trim " " (subseq renderer 0 (position #\; renderer)))))
+    (if (or (find #\/ name) (find #\\ name)) "recorded renderer" name)))
+
 (defun capture-environment-blocks (score)
   (let ((environment (getf score :environment)))
     (when environment
       (list (list :paragraph
-                  (inlines (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~S; crop ~S."
+                  (inlines (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~S; crop ~S; environment ~A."
                                    (getf environment :terminal) (getf environment :font-size)
-                                   (getf environment :renderer) (getf environment :geometry)
-                                   (getf environment :crop))))))))
+                                   (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
+                                   (getf environment :crop) (environment-fingerprint environment))))))))
 
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))

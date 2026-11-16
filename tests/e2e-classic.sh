@@ -51,6 +51,65 @@ LISP
             sbcl --script "$root/tests/e2e-lifetimes.lisp" > "$out/control.log" 2>&1; then
             [[ -f $out/result.lisp ]] || printf '(:fixture :input-lifetimes :status :partial :reason "Display or payload failed")\n' > "$out/result.lisp"
         fi
+        python3 -I - "$out" "$root" <<'PY' || exit 69
+import json, os, pathlib, signal, socket, stat, subprocess, sys
+root = pathlib.Path(sys.argv[1]).resolve()
+repo = pathlib.Path(sys.argv[2])
+controller_deaths = []
+for route, expected in [('success', 0), ('error', 23), ('kill', 137)]:
+    work = root / ('cleanup-' + route)
+    work.mkdir(mode=0o700)
+    foreign = root / ('foreign-' + route)
+    foreign.mkdir(mode=0o700)
+    (foreign / 'marker').write_text('preserve')
+    (work / 'foreign-link').symlink_to(foreign, target_is_directory=True)
+    fd = os.open(work, os.O_DIRECTORY)
+    live = socket.socket(socket.AF_UNIX)
+    try:
+        live.bind(f'/proc/self/fd/{fd}/live.sock')
+        live.listen(10)
+        payload = '''import os, signal, socket, sys
+fd = os.open(sys.argv[1], os.O_DIRECTORY)
+s = socket.socket(socket.AF_UNIX)
+s.bind(f'/proc/self/fd/{fd}/controller.sock')
+s.listen(1)
+if sys.argv[2] == 'kill': os.kill(os.getpid(), signal.SIGKILL)
+os._exit(23 if sys.argv[2] == 'error' else 0)
+'''
+        result = subprocess.run(['bash', str(repo / 'scripts/e2e-display.sh'), str(work),
+                                 os.environ.get('TTEST_E2E_DISPLAY_MIN', '160'),
+                                 os.environ.get('TTEST_E2E_DISPLAY_MAX', '169'),
+                                 os.environ['TTEST_E2E_FONTCONFIG'], '--', 'python3', '-I', '-c',
+                                 payload, str(work), route], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        (work / 'probe.log').write_bytes(result.stdout)
+        assert result.returncode == expected, (route, result.returncode)
+        assert not (work / 'controller.sock').exists(), route
+        assert (work / 'live.sock').exists(), route
+        probe = socket.socket(socket.AF_UNIX)
+        try: probe.connect(f'/proc/self/fd/{fd}/live.sock')
+        finally: probe.close()
+        assert (work / 'foreign-link').is_symlink()
+        assert (foreign / 'marker').read_text() == 'preserve'
+        controller_deaths.append({'route': route, 'exit': result.returncode, 'status': 'done',
+                                  'inactive_removed': True, 'live_preserved': True, 'symlink_preserved': True})
+    finally:
+        live.close()
+        if (work / 'live.sock').exists(): (work / 'live.sock').unlink()
+        os.close(fd)
+    (root / 'controller-death.json').write_text(json.dumps(controller_deaths, indent=2))
+mounts = [line for line in pathlib.Path('/proc/self/mountinfo').read_text().splitlines()
+          if len(line.split()) > 5 and (line.split()[4] == str(root) or line.split()[4].startswith(str(root) + '/'))]
+sockets = []
+if not mounts:
+    for directory, _, files in os.walk(root, followlinks=False):
+        for name in files:
+            path = pathlib.Path(directory) / name
+            if stat.S_ISSOCK(path.lstat().st_mode): sockets.append(str(path))
+receipt = {'status': 'done' if not mounts and not sockets else 'partial',
+           'scope': 'post-supervisor-job-work-root', 'socket_paths': sockets, 'mounts': mounts}
+(root / 'socket-cleanup.json').write_text(json.dumps(receipt, indent=2))
+assert receipt['status'] == 'done', receipt
+PY
         [[ -f $out/media-manifest.lisp ]] || printf '()\n' > "$out/media-manifest.lisp"
         exit 69 ;;
     case-isolation) exec bash "$root/tests/e2e-isolation.sh" --fixture "$fixture" --out "$out" --group "$group" ;;
@@ -206,7 +265,12 @@ cat > "$out/child.lisp" <<'LISP'
              (input '((:kind :mouse :event :click :button :left :at (:pixel 35 28)))
                     (list :utf8 (format nil "~C[<0;4;2M~C[<0;4;2m" #\Esc #\Esc)))
              (session-send session '(:csi "?1000;1006" #\l))
-             (session-send session '(:csi "?1004" #\h))
+             (if (and (eq adapter :ghostty) (string= (uiop:getenv "TTEST_DE_FIXTURE") "route-smoke"))
+                 (multiple-value-bind (replies seen) (session-query session '((:csi "?1004" #\h)))
+                   (assert (and seen (<= (length replies) 1)
+                                (every (lambda (reply) (match-reply '(:csi :final #\I) reply)) replies)))
+                   (push (list :focus-enable (mapcar (lambda (reply) (coerce (control-raw reply) 'list)) replies)) checks))
+                 (session-send session '(:csi "?1004" #\h)))
              (input '((:kind :focus :target :sink)) (list :utf8 (format nil "~C[O" #\Esc)))
              (input '((:kind :focus :target :terminal)) (list :utf8 (format nil "~C[I" #\Esc)))
              (session-send session '(:csi "?1004" #\l)))
@@ -324,6 +388,28 @@ cat > "$out/server.lisp" <<'LISP'
                          (e2e-context-value context :startup-geometry) '(24 80)
                          (e2e-context-value context :geometry-epoch) 0))
                  (when (string= (uiop:getenv "TTEST_DE_FIXTURE") "geometry-transitions")
+                   (let* ((fault (make-e2e-context :window-class (concatenate 'string name "RestoreFault")))
+                          (fault-process (e2e-launch-owned-program
+                                          (list "xterm" "-class" (concatenate 'string name "RestoreFault")
+                                                "-b" "0" "-geometry" "80x24" "-e" "sleep" "120")
+                                          :context fault :output nil :error-output nil)))
+                     (unwind-protect
+                          (progn
+                            (e2e-x11-discover fault)
+                            (setf (e2e-context-value fault :text-rectangle)
+                                  (e2e-x11-text-rectangle fault '(:geometry (24 80)))
+                                  (e2e-context-value fault :geometry) '(24 80)
+                                  (e2e-context-value fault :startup-geometry) '(24 80))
+                            (e2e-x11-resize fault 24 132)
+                            (e2e-x11-command (list "xdotool" "windowkill" (getf (e2e-context-value fault :window) :id)))
+                            (let ((result (e2e-x11-action :xterm fault '(:kind :finish-case))))
+                              (assert (eq :error (getf result :status)))
+                              (with-open-file (out (merge-pathnames "restore-failure.lisp" work)
+                                                   :direction :output :if-exists :error)
+                                (write (list :fault :destroyed-window :before '(24 132)
+                                             :requested-restore '(24 80) :result result) :stream out))))
+                       (ignore-errors (e2e-x11-stop fault))
+                       (e2e-stop-process fault-process)))
                    (setf (e2e-context-value context :display-width) 1280)
                    (assert (handler-case (progn (e2e-check-display-fit context 24 132) nil)
                              (protocol-error () t)))
