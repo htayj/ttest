@@ -10,6 +10,8 @@ The cursor was put between the brackets on row 8, then the terminal switched to 
 
 ![Coming back from a full-screen program with the cursor where it was as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where mode 1049 comes from, so it is the reference itself; the picture is xterm's own window.

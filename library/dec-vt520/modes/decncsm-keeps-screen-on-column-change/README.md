@@ -10,6 +10,8 @@ The whole top part of the screen, from the title down to the row of digit groups
 
 ![Keeping the screen when switching between 80 and 132 columns as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt520/modes/decncsm-keeps-screen-on-column-change#demo`</sub>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware. xterm changes its window size to switch to 132 columns.

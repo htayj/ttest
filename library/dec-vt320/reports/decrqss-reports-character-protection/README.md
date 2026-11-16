@@ -10,6 +10,8 @@ Protection was switched on and the terminal was asked about it: the line "Termin
 
 ![Asking whether new text is protected from erasing as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt320/reports/decrqss-reports-character-protection#demo`</sub>
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.

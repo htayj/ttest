@@ -10,6 +10,8 @@ Three blocks are coloured from the 256-colour palette: bright red (colour 196) o
 
 ![Picking text and background colours from a 256-colour palette as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222116Z-2429`, 2026-11-15T22:21:16Z, test `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm introduced the 88- and 256-colour palettes, so it is the reference itself; the picture is xterm's own window.

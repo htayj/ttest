@@ -10,6 +10,8 @@ The page is 36 lines long: the line "this is line 36, the last line of the page"
 
 ![Making the page taller as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220018Z-2a5d`, 2026-11-15T22:00:18Z, test `dec-vt420/geometry/decslpp-sets-lines-per-page#demo`</sub>
 
 *Caveat:* Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware. xterm makes its window taller instead of keeping a longer page in memory, so the screenshot is taller than a 24-line one.

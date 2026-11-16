@@ -12,6 +12,8 @@ Row 6 held 0123456789. With the cursor on the 4, a gap of "0" characters was ope
 
 ![Making room for "zero" characters makes room for one as the original showed it](exemplar.svg)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **libghostty-vt, Ghostty's terminal library (no window) (stand-in)** <sub>`ghostty-vt 0.1.0-unstable-2026-08-06` · run `2026-11-15T221456Z-d481`, 2026-11-15T22:14:56Z, test `dec-vt220/edit/ich-zero-parameter-inserts-one#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs, and xterm's checksum report misreads a line after an insertion, so this is ttest's drawing of the screen of libghostty-vt (Ghostty's terminal library), not DEC VT220 firmware and not a screenshot.

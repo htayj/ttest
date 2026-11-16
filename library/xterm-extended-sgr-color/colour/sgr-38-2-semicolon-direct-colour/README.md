@@ -10,6 +10,8 @@ Three blocks are painted with colours given as red, green and blue amounts: oran
 
 ![Picking any colour by its red, green and blue amounts as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222116Z-2429`, 2026-11-15T22:21:16Z, test `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. The semicolon spelling comes from KDE Konsole; xterm, which adopted it, is the reference here, and the picture is xterm's own window.

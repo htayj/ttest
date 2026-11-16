@@ -10,6 +10,8 @@ All tab stops were cleared, then a saved list naming columns 5, 12 and 30 was se
 
 ![Putting back a saved list of tab stops as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt320/reports/decrsps-restores-tab-stops#demo`</sub>
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.

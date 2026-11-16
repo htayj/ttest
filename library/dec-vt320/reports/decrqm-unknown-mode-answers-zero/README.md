@@ -10,6 +10,8 @@ The terminal was asked about standard switch number 99 and DEC switch number 999
 
 ![Asking about a switch the terminal does not have as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo`</sub>
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.

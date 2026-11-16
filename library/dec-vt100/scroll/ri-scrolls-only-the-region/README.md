@@ -10,6 +10,8 @@ The line "above the region" stays on row 4 and "below the region" on row 11. Bet
 
 ![Scrolling down moves only the rows of the scrolling region as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.

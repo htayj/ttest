@@ -10,6 +10,8 @@ The terminal was asked what kind of device it is. The line "Terminal answered:" 
 
 ![Identifying as a VT100 as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.
@@ -27,6 +29,8 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102.
 
 ![Identifying as a VT102 as the original showed it](in-dec-vt102/exemplar.png)
+
+Legacy capture: rendering environment unpinned.
 
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221101Z-aaa6`, 2026-11-15T22:11:01Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
 
@@ -51,6 +55,8 @@ A VT220 answers a device-identification question with 62, followed by numbers fo
 
 ![Identifying as a VT220 as the original showed it](in-dec-vt220/exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `2026-11-16T010752Z-22c0`, 2026-11-16T01:07:52Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
 
 *Caveat:* xterm configured as a VT220, not DEC firmware or hardware.
@@ -73,6 +79,8 @@ Asked what kind of device it is, a VT320 answers 63, the code for a Level 3 (VT3
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" must start ESC \[ ? 6 3, like the correct answer above it; the numbers after 63 list optional features (for example 1 for 132 columns, 2 for a printer port) and may differ. A first number other than 63, such as 62 for a VT220-class terminal or 1 for a VT100, means the terminal is not identifying as a VT300-series terminal; "(no answer)" means it did not reply.
 
 ![Identifying as a VT300-series terminal as the original showed it](in-dec-vt320/exemplar.png)
+
+Legacy capture: rendering environment unpinned.
 
 Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
 
@@ -99,6 +107,8 @@ A VT420 answers a device-identification question with 64, followed by numbers fo
 
 ![Identifying as a VT420 as the original showed it](in-dec-vt420/exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-16T010513Z-efb6`, 2026-11-16T01:05:13Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
 
 *Caveat:* xterm configured as a VT420, not DEC firmware or hardware.
@@ -122,6 +132,8 @@ Asked what kind of device it is, a VT520 answers with 65, the code for a level 5
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" must start with ESC \[ ? 6 5, as the "Correct answer:" line above it does; the numbers after 65 list optional features and may differ from terminal to terminal, and a long answer continues on the next line. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or 6 4 (a VT420 or VT510) in place of 6 5, means the terminal is not identifying as a VT520.
 
 ![Identifying as a VT520 as the original showed it](in-dec-vt520/exemplar.png)
+
+Legacy capture: rendering environment unpinned.
 
 Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
 

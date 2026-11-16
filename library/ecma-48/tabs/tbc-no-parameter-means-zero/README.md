@@ -10,6 +10,8 @@ Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at c
 
 ![Removing one tab stop with the short form as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T220308Z-7f0d`, 2026-11-15T22:03:08Z, test `ecma-48/tabs/tbc-no-parameter-means-zero#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. The VT100 is the first widely used implementer of these ECMA-48 / ANSI X3.64 functions, not the standard itself.

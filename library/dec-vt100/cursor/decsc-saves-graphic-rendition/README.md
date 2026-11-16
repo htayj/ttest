@@ -12,6 +12,8 @@ Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary lette
 
 *Change seen during 4.0 seconds (target region).*
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T235308Z-a29f`, 2026-11-15T23:53:08Z, test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`</sub>
 
 *Caveat:* The terminal-simulator VT100 has no Advanced Video Option and cannot blink text or combine these attributes. xterm identifying as a VT102 stands in to demonstrate them: a modern reimplementation, not DEC firmware.

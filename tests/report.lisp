@@ -37,7 +37,8 @@
                           :tmux-like t :da1 "?1;2;4c")))
     (setf (t::result-evidence (report-find-result newer "ecma-48/cursor/cup#positions"))
           (list (list :kind :png :path "run-b.lisp.evidence/ecma-48/cursor/cup--positions.png")))
-    (setf (t::result-outcome (report-find-result older "ecma-48/cursor/cup#positions")) :fail)
+    (setf (t::result-conformance (report-find-result older "ecma-48/cursor/cup#positions")) :legacy
+          (t::result-outcome (report-find-result older "ecma-48/cursor/cup#positions")) :fail)
     (report-save-run root older "run-z" :card t)
     (report-save-run root newer "run-b" :card t)
     (report-save-run root tmux "run-c")
@@ -243,7 +244,8 @@
                                      "ecma-48/cursor/cup/README.md")))
           (setf (t::behaviour-exemplar (t::find-behaviour catalog "ecma-48/cursor/cup"))
                 '(:system :xterm-102 :caveat "Fixture caveat.")))
-        (setf (t::result-outcome (report-find-result run "ecma-48/cursor/cup#positions")) :fail)
+        (setf (t::result-conformance (report-find-result run "ecma-48/cursor/cup#positions")) :legacy
+              (t::result-outcome (report-find-result run "ecma-48/cursor/cup#positions")) :fail)
         (let* ((failed-path (report-save-run root run "run-f"))
                (imports (t::import-exemplars catalog failed-path library))
                (cup-import (find "ecma-48/cursor/cup" imports
@@ -411,3 +413,78 @@
                                        (t::exemplar-blocks catalog '(:system :xterm-102)
                                                            '(:system :xterm-102 :evidence ((:kind :png :path "old.png")))
                                                            "Blink" "ecma-48/cursor/cup" nil)) nil))))))
+
+(define-test evidence-retention)
+
+(define-test baseline-replay-retention
+  :parent evidence-retention
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (first (report-run catalog "xterm-102" "2026-11-15T090000Z-first"))
+           (second (report-run catalog "xterm-102" "2026-11-15T100000Z-second"))
+           (latest (report-run catalog "xterm-102" "2026-11-15T120000Z-latest"))
+           (hash (make-string 64 :initial-element #\a))
+           (baseline-dir (merge-pathnames "goldens/xterm/fixture/" root))
+           (media (merge-pathnames "baseline.png" baseline-dir)))
+      (setf (t::result-evidence (first (t::run-results first)))
+            (list (list :kind :png :path "first.png"
+                        :repeat (list :run (t::run-id second) :test "fixture" :hash hash))))
+      (report-save-run root first "first")
+      (report-save-run root second "second")
+      (report-save-run root latest "latest")
+      (report-write-octets media (report-octets 1 2 3))
+      (t::write-data-forms
+       (list (list 't::golden :schema 1 :subject "xterm-102" :environment-id hash
+                   :behaviour "ecma-48/cursor/cup" :test "fixture" :snapshot "demo"
+                   :method :rgba-exact :region '(:cells 1 1 1 1) :file "baseline.png"
+                   :sha256 (t::media-sha256 media) :pixels-sha256 hash :source-hash hash
+                   :source-runs (list (t::run-id first) (t::run-id second))
+                   :review '(:source-citation "fixture" :reviewer "fixture" :observation "stable" :date "2026-11-16")
+                   :purpose :regression))
+       (merge-pathnames "baseline.lisp" baseline-dir))
+      (t::write-data-forms '((t::e2e-complete :schema 1))
+                           (merge-pathnames "results/xterm-102/first.lisp.complete.lisp" root))
+      (is = 3 (length (t::run-pathnames root)))
+      (multiple-value-bind (kept removed) (t::run-prune-plan catalog root)
+        (is = 3 (length kept))
+        (is equal nil removed))
+      (delete-file (merge-pathnames "baseline.lisp" baseline-dir))
+      (setf (t::result-evidence (first (t::run-results latest)))
+            (list (list :kind :png :path "latest.png"
+                        :repeat (list :run (t::run-id first) :test "fixture" :hash hash))))
+      (t::write-run latest (report-run-path root "xterm-102" "latest"))
+      (multiple-value-bind (kept removed) (t::run-prune-plan catalog root)
+        (is = 3 (length kept))
+        (is equal nil removed))
+      (delete-file (report-run-path root "xterm-102" "second"))
+      (fail (t::run-prune-plan catalog root)))))
+
+(define-test evidence-storage-admission
+  :parent evidence-retention
+  (true (t::check-storage-admission (* 100 1024 1024) (* 128 1024 1024)))
+  (fail (t::check-storage-admission (1+ (* 100 1024 1024)) 0))
+  (fail (t::check-storage-admission 0 (1+ (* 128 1024 1024))))
+  (fail (t::check-storage-admission nil 0))
+  (with-results-directory (root)
+    (let ((file (merge-pathnames "too-large.png" root)))
+      (ensure-directories-exist file)
+      (with-open-file (stream file :direction :output :element-type '(unsigned-byte 8))
+        (file-position stream 262144)
+        (write-byte 0 stream))
+      (fail (t::check-media-budget file :png)))))
+
+(define-test cross-check-cannot-import-original
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (run (report-run catalog "xterm-102" "2026-11-15T120000Z-fixture"))
+           (library (merge-pathnames "library/" root))
+           (old (merge-pathnames "ecma-48/cursor/cup/exemplar.png" library)))
+      (setf (t::standard-reference-impl (t::find-standard catalog "ecma-48"))
+            '(:subjects () :unavailable-reference "Origin adapter unavailable" :cross-check ("xterm-102")))
+      (report-write-octets old (report-octets 1 2 3))
+      (let* ((path (report-save-run root run "run"))
+             (imports (t::import-exemplars catalog path library))
+             (refused (find "ecma-48/cursor/cup" imports :key (lambda (item) (getf item :behaviour)) :test #'equal)))
+        (true (search "origin reference is unavailable" (getf refused :problem)))
+        (is equalp (report-octets 1 2 3) (report-read-octets old))))))

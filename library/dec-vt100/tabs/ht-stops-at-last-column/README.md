@@ -10,6 +10,8 @@ On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover 
 
 ![A tab past the last tab stop stops at the right edge as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221353Z-757c`, 2026-11-15T22:13:53Z, test `dec-vt100/tabs/ht-stops-at-last-column#demo`</sub>
 
 *Caveat:* Stand-in: xterm in VT102 mode, not genuine VT100 firmware. The terminal-simulator VT100 firmware capture passes its cursor checks but the digit 4 appears on row 9 instead of column 80 of row 8; xterm draws this demo correctly. The discrepancy persists after a two-second capture delay.

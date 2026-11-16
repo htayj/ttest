@@ -160,6 +160,7 @@
   (subjects (make-id-table) :type hash-table)
   (sources (make-id-table) :type hash-table)
   (versions nil)
+  (width-samples (make-id-table) :type hash-table)
   (standard-order '() :type list)
   (behaviours-by-home (make-id-table) :type hash-table)
   (locations (make-id-table) :type hash-table)

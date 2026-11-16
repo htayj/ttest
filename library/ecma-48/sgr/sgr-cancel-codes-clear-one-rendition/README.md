@@ -12,6 +12,8 @@ Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and
 
 *Change seen during 4.0 seconds (target region).*
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T235437Z-1484`, 2026-11-15T23:54:37Z, test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`</sub>
 
 *Caveat:* No emulator of the DEC VT220, the first DEC terminal to accept these cancelling codes, is available, so xterm set up to identify as a VT420 stands in for it: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.

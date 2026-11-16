@@ -10,6 +10,8 @@ Rows 5 to 10 were made a scrolling region with positions counted from its top, a
 
 ![Asking for a compatibility level that does not exist changes nothing as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `2026-11-15T221136Z-124a`, 2026-11-15T22:11:36Z, test `dec-vt220/level/decscl-ignores-unsupported-level#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware.

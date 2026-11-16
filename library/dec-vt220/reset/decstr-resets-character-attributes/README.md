@@ -12,6 +12,8 @@ The word BLINKING on row 14 was written before the soft reset and flashes on and
 
 *Change seen during 4.0 seconds (target region).*
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T235613Z-8a8c`, 2026-11-15T23:56:13Z, test `dec-vt220/reset/decstr-resets-character-attributes#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs, and reading back what is on the screen needs the VT420's checksum report, so this is xterm configured as a VT420 (decTerminalID 420), not DEC VT220 firmware.

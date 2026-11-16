@@ -10,6 +10,8 @@ The alphabet was written on the "Terminal's result" row, insert mode was switche
 
 ![Typing in insert mode as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T221141Z-5742`, 2026-11-15T22:11:41Z, test `ecma-48/edit/irm-inserts-written-characters#demo`</sub>
 
 *Caveat:* No emulator of the DEC VT102, the first DEC terminal to offer this ECMA-48 function, is available, so xterm set up to identify as a VT420 stands in for it: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.

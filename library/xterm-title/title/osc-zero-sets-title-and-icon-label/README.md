@@ -10,6 +10,8 @@ Both names were set to ttest-both in one go, then the terminal was asked for eac
 
 ![Setting the window title and the icon name together as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222105Z-2399`, 2026-11-15T22:21:05Z, test `xterm-title/title/osc-zero-sets-title-and-icon-label#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed, which xterm needs before it reports its titles. Setting both names at once began in CDE dtterm; xterm is the reference implementation here. The picture shows xterm's text area only, so the names appear only as the terminal's answers.

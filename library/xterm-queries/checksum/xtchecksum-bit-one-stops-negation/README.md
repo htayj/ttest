@@ -10,6 +10,8 @@ An A was written on row 15 and the terminal was asked three times for the checks
 
 ![Switching how the screen checksum is worked out as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222059Z-6ba1`, 2026-11-15T22:20:59Z, test `xterm-queries/checksum/xtchecksum-bit-one-stops-negation#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed, which xterm needs before it answers checksum requests. xterm is where this feature comes from, so it is the reference itself, not a stand-in; the picture is xterm's own window.

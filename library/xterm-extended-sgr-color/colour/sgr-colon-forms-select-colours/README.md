@@ -10,6 +10,8 @@ Three blocks are painted with colours given in the colon spelling: orange from t
 
 ![Picking colours with the standard colon spelling as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222116Z-2429`, 2026-11-15T22:21:16Z, test `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. The colon spelling is defined by ITU-T T.416 / ISO 8613-6, which no terminal emulates as such; xterm implements it and is the reference here, and the picture is xterm's own window.

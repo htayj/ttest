@@ -10,6 +10,8 @@ Row 6 shows three words written one after another: "bold" in bold letters, then 
 
 ![Saving the text style and getting it back later as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where XTPUSHSGR comes from, so it is the reference itself; the picture is xterm's own window.

@@ -10,6 +10,8 @@ Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked
 
 ![Turning mouse reporting on and off as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where these mouse modes come from, so it is the reference itself; the picture is xterm's own window.

@@ -10,6 +10,8 @@ Row 8 shows a row of dots between two square brackets, at columns 9 and 21. With
 
 ![Setting the left and right margins as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220018Z-2a5d`, 2026-11-15T22:00:18Z, test `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo`</sub>
 
 *Caveat:* Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.

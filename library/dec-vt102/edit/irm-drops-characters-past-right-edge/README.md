@@ -10,6 +10,8 @@ Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 wa
 
 ![Insert mode drops what is pushed off the right edge as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221101Z-aaa6`, 2026-11-15T22:11:01Z, test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`</sub>
 
 *Caveat:* Stand-in: no VT102 emulator is available, so this is xterm configured to identify as a VT102 (decTerminalID 102), not DEC VT102 firmware.

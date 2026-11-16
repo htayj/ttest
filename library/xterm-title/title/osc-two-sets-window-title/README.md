@@ -10,6 +10,8 @@ The window title was set to ttest-title and the terminal was then asked what its
 
 ![Setting the window title as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222105Z-2399`, 2026-11-15T22:21:05Z, test `xterm-title/title/osc-two-sets-window-title#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed, which xterm needs before it reports its title. Setting the title began in CDE dtterm; xterm is the reference implementation here. The picture shows xterm's text area only, without the title bar, so the title appears only as the terminal's answer.

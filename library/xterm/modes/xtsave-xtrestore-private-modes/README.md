@@ -10,6 +10,8 @@ Wrapping at the right edge (setting 7) was on; it was saved, switched off and th
 
 ![Saving terminal settings and putting them back later as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm/modes/xtsave-xtrestore-private-modes#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where XTSAVE and XTRESTORE come from, so it is the reference itself; the picture is xterm's own window.

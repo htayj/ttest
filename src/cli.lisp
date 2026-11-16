@@ -6,13 +6,15 @@
   "usage: ttest run --standard ID --subject ID [--include-draft] [--no-probe] [--out PATH]
                  [--known PATH] [--backend tty|ghostty-vt] [--tty PATH] [--timeout SECONDS]
                  [--max-level 1-5]
+       ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
+                          --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
        ttest validate
        ttest index ID | --graph ID | --snapshot [--file PATH] | --diff [--file PATH] | --reference ID
        ttest functions [NAME] | --check-deltas | --behaviours NAME
        ttest verify [--standard ID] | --stale | --from-runs RUN-PATH…
        ttest score RUN-PATH [--known PATH] [--format text|markdown]
        ttest known RUN-PATH [--out PATH]
-       ttest library [--out DIR] [--import-exemplars RUN-PATH]
+       ttest library [--out DIR] [--import-exemplars RUN-PATH --site DIR]
        ttest report [--out PATH]   (also rewrites each run's .card.md beside PATH)
        ttest prune-runs [--delete] (dry run by default)
        ttest site [--out DIR]     (the public HTML scorecard site; default _site/)")
@@ -315,7 +317,7 @@
 
 (defun command-library (arguments)
   (multiple-value-bind (positionals options)
-      (parse-arguments arguments :options '("out" "import-exemplars"))
+      (parse-arguments arguments :options '("out" "import-exemplars" "site"))
     (expect-positionals positionals 0 "library")
     (let* ((root (system-root))
            (catalog (load-catalog root))
@@ -326,7 +328,9 @@
                                 (merge-pathnames "library/" root))))))
            (importing (getf options :import-exemplars))
            (imports (and importing
-                         (import-exemplars catalog (user-pathname importing) out))))
+                         (import-exemplars-with-storage
+                          catalog (user-pathname importing) out root
+                          (user-pathname (required-option options :site))))))
       (when importing
         (print-imports imports *standard-output*))
       (multiple-value-bind (written stale) (write-library catalog root out)
@@ -337,6 +341,95 @@
         (dolist (path missing)
           (format t "missing: ~A is referenced but not on disk~%" path))
         (if (or missing (and importing (= 1 (import-exit-code imports)))) 1 0)))))
+
+(defun parse-golden-region (text)
+  (let ((coordinates (mapcar (lambda (part)
+                              (and (plusp (length part)) (every #'digit-char-p part)
+                                   (parse-integer part)))
+                            (uiop:split-string text :separator ","))))
+    (unless (and (= 4 (length coordinates))
+                 (every (lambda (value) (typep value '(integer 1 65536))) coordinates)
+                 (<= (first coordinates) (third coordinates))
+                 (<= (second coordinates) (fourth coordinates)))
+      (usage-fail "--region requires ordered positive TOP,LEFT,BOTTOM,RIGHT cell coordinates"))
+    (cons :cells coordinates)))
+
+(defun prospective-storage-admission (inventory candidates)
+  (unless (and (hash-table-p inventory)
+               (eql 1 (gethash "schema" inventory))
+               (vectorp (gethash "oversized_files" inventory))
+               (zerop (length (gethash "oversized_files" inventory))))
+    (error 'ttest-error :message "Strict media inventory failed; oversized or missing inventory data"))
+  (let ((new (gethash "new_unique_bytes" inventory))
+        (site-bytes (gethash "site_bytes" inventory))
+        (seen nil))
+    (check-storage-admission new site-bytes)
+    (dolist (candidate candidates)
+      (check-media-budget candidate (intern (string-upcase (or (pathname-type candidate) "")) :keyword))
+      (let ((hash (media-sha256 candidate))
+            (size (with-open-file (stream candidate :element-type 'octet) (file-length stream))))
+        (unless (member hash seen :test #'equal)
+          (push hash seen)
+          (unless (find hash (gethash "files" inventory)
+                        :key (lambda (file) (gethash "sha256" file)) :test #'equal)
+            (incf new size))
+          (incf site-bytes size))))
+    (check-storage-admission new site-bytes)
+    (list :new-unique-bytes new :site-bytes site-bytes)))
+
+(defun measured-storage-admission (root site candidates)
+  (let* ((tools (system-root))
+         (text (uiop:run-program
+                (list "python3" "-I" (namestring (merge-pathnames "scripts/evidence-inventory.py" tools))
+                      "--root" (namestring root) "--site" (namestring site)
+                      "--baseline" (namestring (merge-pathnames "scripts/evidence-baseline.json" tools))
+                      "--check")
+                :output :string :error-output *error-output*)))
+    (prospective-storage-admission (com.inuoe.jzon:parse text)
+                                   (if (listp candidates) candidates (list candidates)))))
+
+(defun import-exemplars-with-storage (catalog path library root site)
+  (let* ((run (read-run path))
+         (directory (uiop:pathname-directory-pathname path))
+         (candidates (loop for result in (run-results run)
+                           append (loop for item in (result-evidence result)
+                                        append (cons (checked-media-path directory (getf item :path) (getf item :sha256))
+                                                     (when (getf item :poster)
+                                                       (list (checked-media-path directory (getf item :poster)))))))))
+    (import-exemplars catalog path library
+                      :storage-admission (measured-storage-admission root site candidates))))
+
+(defun check-baseline-run-completion (path run)
+  (validate-run-completion path run))
+
+(defun command-e2e-baseline (arguments)
+  (multiple-value-bind (positionals options)
+      (parse-arguments arguments :options '("from" "repeat" "review" "test" "snapshot" "region" "method" "site"))
+    (expect-positionals positionals 0 "e2e-baseline")
+    (let* ((from (user-pathname (required-option options :from)))
+           (repeat (user-pathname (required-option options :repeat)))
+           (review (user-pathname (required-option options :review)))
+           (test (required-option options :test))
+           (snapshot (required-option options :snapshot))
+           (region (parse-golden-region (required-option options :region)))
+           (site (user-pathname (required-option options :site)))
+           (method (getf options :method "rgba-exact")))
+      (unless (member method '("rgba-exact" "palette-cells") :test #'equal)
+        (usage-fail "--method must be rgba-exact or palette-cells"))
+      (let* ((run (read-run from)) (other (read-run repeat))
+             (item (paired-static-evidence run test snapshot)))
+        (check-baseline-run-completion from run)
+        (check-baseline-run-completion repeat other)
+        (unless item (usage-fail "No independently paired static capture for the selected test/snapshot"))
+        (let* ((source (checked-media-path (uiop:pathname-directory-pathname from)
+                                           (getf item :path) (getf item :sha256)))
+               (root (system-root))
+               (admission (measured-storage-admission root site source))
+               (path (import-regression-baseline from repeat review (merge-pathnames "goldens/" root)
+                                                :test-id test :snapshot snapshot :region region
+                                                :method (option-keyword method) :storage-admission admission)))
+          (format t "Regression baseline: ~A~%" (namestring path))
+          0)))))
 
 (defun known-pathname-for (root subject-id standard-id)
   (merge-pathnames (make-pathname :directory (list :relative "results" subject-id)
@@ -464,6 +557,7 @@
           ((string= command "score") (command-score arguments))
           ((string= command "known") (command-known arguments))
           ((string= command "library") (command-library arguments))
+          ((string= command "e2e-baseline") (command-e2e-baseline arguments))
           ((string= command "report") (command-report arguments))
           ((string= command "prune-runs") (command-prune-runs arguments))
           ((string= command "site") (command-site arguments))

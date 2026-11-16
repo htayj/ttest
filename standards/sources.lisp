@@ -465,8 +465,8 @@
 
 (source :id :in-band-resize-2048-doc
   :title "in-band-resize-notifications.md"
-  :url "https://gist.github.com/rockorager/e695fb2924d36b2bcf1fff4a3704bd83"
-  :edition "gist, unversioned; content as retrieved"
+  :url "https://gist.githubusercontent.com/rockorager/e695fb2924d36b2bcf1fff4a3704bd83/raw/abca37a71844627772fb0b9528588fb768c48726/in-band-resize-notifications.md"
+  :edition "abca37a71844627772fb0b9528588fb768c48726; SHA256 30f0f454fb20bfc21b0d3ebeee989c02bffffcc9cf4cc19432ccefd2dfc7f1e8; normative detection includes $ omitted in final example; redistribution licence unconfirmed"
   :retrieved "2026-11-15")
 
 (source :id :inferno-cons-doc
@@ -561,14 +561,14 @@
 
 (source :id :kitty-graphics-protocol-doc
   :title "kitty: Terminal graphics protocol"
-  :url "https://sw.kovidgoyal.net/kitty/graphics-protocol/"
-  :edition "unversioned; content as retrieved"
+  :url "https://github.com/kovidgoyal/kitty/blob/3dc4f8d5aa0092b77c839145aff5602ca8664cd4/docs/graphics-protocol.rst"
+  :edition "3dc4f8d5aa0092b77c839145aff5602ca8664cd4; GPLv3 research reference; paraphrase only"
   :retrieved "2026-11-15")
 
 (source :id :kitty-keyboard-protocol-doc
   :title "kitty: Comprehensive keyboard handling in terminals"
-  :url "https://sw.kovidgoyal.net/kitty/keyboard-protocol/"
-  :edition "unversioned; content as retrieved"
+  :url "https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst"
+  :edition "fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only"
   :retrieved "2026-11-15")
 
 (source :id :kitty-pointer-shapes-osc22-doc
@@ -724,8 +724,8 @@
 
 (source :id :osc8-hyperlinks-doc
   :title "Hyperlinks (a.k.a. HTML-like anchors) in terminal emulators"
-  :url "https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda"
-  :edition "gist, unversioned; content as retrieved"
+  :url "https://gist.githubusercontent.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda/raw/f3a87fa140772f2686f06d17f32cee383bcc3e50/Hyperlinks_in_Terminal_Emulators.md"
+  :edition "f3a87fa140772f2686f06d17f32cee383bcc3e50; redistribution licence unconfirmed"
   :retrieved "2026-11-15")
 
 (source :id :plan9-cons-doc
@@ -886,8 +886,8 @@
 
 (source :id :synchronized-output-2026-doc
   :title "Terminal Spec: Synchronized Output"
-  :url "https://gist.github.com/christianparpart/d8a62cc1ab659194337d73e399004036"
-  :edition "gist, unversioned; content as retrieved"
+  :url "https://github.com/contour-terminal/vt-extensions/blob/f8a5ee15e272a825261d72c19715790d529901b1/synchronized-output.md"
+  :edition "f8a5ee15e272a825261d72c19715790d529901b1; moved from gist; redistribution licence unconfirmed"
   :retrieved "2026-11-15")
 
 (source :id :syncterm-manual
@@ -940,8 +940,8 @@
 
 (source :id :terminal-unicode-core-doc
   :title "terminal-unicode-core repository"
-  :url "https://github.com/contour-terminal/terminal-unicode-core"
-  :edition "0.1.0 unreleased (alpha); last commit 2025-11-02"
+  :url "https://github.com/contour-terminal/terminal-unicode-core/blob/64f53851ceab9a3cf08db4939bcaef75a0899573/spec/terminal-unicode-core.tex"
+  :edition "0.1.0 unreleased alpha; 64f53851ceab9a3cf08db4939bcaef75a0899573; redistribution licence unconfirmed"
   :retrieved "2026-11-15")
 
 (source :id :terminal-wg-bidi-doc
@@ -1066,8 +1066,8 @@
 
 (source :id :wcwidth-spec-doc
   :title "wcwidth Specification"
-  :url "https://wcwidth.readthedocs.io/en/latest/specs.html"
-  :edition "Unicode 18 tables"
+  :url "https://github.com/jquast/wcwidth/blob/cd984fb579b2dc07a1c0a72d1aabd74291263c90/docs/specs.rst"
+  :edition "cd984fb579b2dc07a1c0a72d1aabd74291263c90; Unicode 18.0.0; MIT and Kuhn notices"
   :retrieved "2026-11-15")
 
 (source :id :wezterm-doc
@@ -1168,3 +1168,9 @@
   :edition "12 January 1994"
   :retrieved "2026-11-15"
   :local "private-docs/refs/dec-host-interface-checklist/dec_term_function_checklist.pdf")
+
+(source :id :ucs-detect-method-doc
+  :title "ucs-detect cell advance measurement method"
+  :url "https://github.com/jquast/ucs-detect/blob/97f31975eb5a037c8f898203d3db110a44c7dd91/ucs_detect/measure.py"
+  :edition "97f31975eb5a037c8f898203d3db110a44c7dd91; MIT; method paraphrased, not terminal width oracle"
+  :retrieved "2026-11-15")

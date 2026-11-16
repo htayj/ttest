@@ -1,0 +1,103 @@
+(in-package #:ttest/tests)
+
+(define-test control)
+
+(defun control-hello (&optional (run "r"))
+  (t::control-json-object "v" 1 "run" run "id" 0 "type" "hello" "nonce" "secret" "pid" 123 "geometry" #(24 80)))
+
+(defun control-test-payload (text)
+  (let* ((bytes (sb-ext:string-to-octets text :external-format :utf-8))
+         (frame (make-array (+ 4 (length bytes)) :element-type '(unsigned-byte 8))))
+    (dotimes (i 4) (setf (aref frame i) (ldb (byte 8 (* 8 (- 3 i))) (length bytes))))
+    (replace frame bytes :start1 4)
+    frame))
+
+(define-test control-fragments
+  :parent control
+  (let ((frame (t::control-encode-frame (control-hello "λ🙂"))))
+    (loop for split from 0 to (length frame) do
+      (let* ((framer (t::make-control-framer))
+             (messages (append (t::control-feed-frames framer (subseq frame 0 split))
+                               (t::control-feed-frames framer (subseq frame split) :eof t))))
+        (is = 1 (length messages))
+        (is equal "λ🙂" (gethash "run" (first messages)))))
+    (let ((framer (t::make-control-framer)))
+      (is = 2 (length (t::control-feed-frames framer (t::join-octets (list frame frame))))))
+    (loop for size from 1 below (length frame) do
+      (fail (t::control-feed-frames (t::make-control-framer) (subseq frame 0 size) :eof t) t::protocol-error))))
+
+(define-test control-malformed
+  :parent control
+  (dolist (bytes '(#(0 0 0 0) #(0 16 0 1) #(255 255 255 255) #(0 0 0 1 255)))
+    (fail (t::control-feed-frames (t::make-control-framer) bytes) t::protocol-error))
+  (dolist (text '("{\"v\":1,\"v\":1}"
+                  "{\"v\":1,\"run\":\"r\",\"id\":0,\"type\":\"hello\",\"nonce\":\"n\",\"pid\":1,\"geometry\":[24,80],\"extra\":0}"
+                  "{\"v\":2,\"run\":\"r\",\"id\":0,\"type\":\"hello\",\"nonce\":\"n\",\"pid\":1,\"geometry\":[24,80]}"
+                  "{\"v\":1,\"run\":\"r\",\"id\":0,\"type\":\"unknown\"}"
+                  "{\"v\":1,\"run\":\"r\",\"id\":1,\"type\":\"request\",\"op\":\"inject\",\"action\":{\"kind\":\"press\",\"key\":\"a\",\"key\":\"b\",\"mods\":[],\"event\":\"tap\"}}"
+                  "{\"v\":1,\"run\":\"r\",\"id\":1,\"type\":\"request\",\"op\":\"focus\",\"target\":\"sink\"} {}"))
+    (fail (t::control-feed-frames (t::make-control-framer) (control-test-payload text)) t::protocol-error)))
+
+(define-test control-action-roundtrip
+  :parent control
+  (dolist (action '((:kind :press :key :up :mods () :event :tap)
+                    (:kind :mouse :event :move :button nil :at (:cell 2 4) :mods ())
+                    (:kind :paste :text "paste-λ" :selection :primary)))
+    (let ((json (t::control-action-json action)))
+      (true (t::validate-control-action json))
+      (is eq (getf action :kind) (getf (t::e2e-decode-action json) :kind))))
+  (let ((controller (t::%make-controller :run "r")))
+    (fail (t::control-check-envelope controller (control-hello "wrong") 0 "hello") t::protocol-error)
+    (fail (t::control-check-envelope controller (control-hello) 1 "hello") t::protocol-error)))
+
+(define-test control-socket-roundtrip
+  :parent control
+  (let* ((root (merge-pathnames (format nil "control-~A/" (t::e2e-random-nonce))
+                                (or (uiop:getenv "TTEST_TEST_SCRATCH") (uiop:temporary-directory))))
+         (listener nil) (thread nil) (server-error nil) (pump-count 0))
+    (ensure-directories-exist root)
+    (unwind-protect
+         (progn
+           (setf listener (t::make-e2e-listener root "socket-run"))
+           (is = #o600 (logand #o777 (sb-posix:stat-mode (sb-posix:stat (namestring (t::e2e-listener-path listener))))))
+           (setf thread
+                 (sb-thread:make-thread
+                  (lambda ()
+                    (handler-case
+                        (let ((controller (t::e2e-accept-control listener '(:key t :mouse nil))))
+                          (unwind-protect
+                               (let ((message (t::control-read-message controller (t::deadline-after 5))))
+                                 (t::control-check-envelope controller message 1 "request")
+                                 (sleep 0.02)
+                                 (t::e2e-send-ack controller 1 '(:status :ok :observed (:delivered t))
+                                                  (get-internal-real-time) (t::deadline-after 5)))
+                            (t::close-control controller)))
+                      (error (condition) (setf server-error condition))))))
+           (let ((controller (t::open-control (t::e2e-listener-address listener) "socket-run" '(24 80)
+                                               :nonce (t::e2e-listener-nonce listener))))
+             (unwind-protect
+                  (let ((t::*control-input-pump* (lambda () (incf pump-count))))
+                    (true (t::control-capability-p controller :key))
+                    (false (t::control-capability-p controller :mouse))
+                    (is eq :ok (getf (t::control-request controller :inject '(:action (:kind :press :key :a :mods () :event :tap))) :status)))
+               (t::close-control controller)))
+           (sb-thread:join-thread thread)
+           (false server-error)
+           (true (plusp pump-count))
+           (fail (t::e2e-accept-control listener nil) t::protocol-error))
+      (when (and thread (sb-thread:thread-alive-p thread)) (sb-thread:terminate-thread thread))
+      (when listener (t::close-e2e-listener listener))
+      (uiop:delete-directory-tree root :validate t :if-does-not-exist :ignore))))
+
+(define-test control-observation-schema
+  :parent control
+  (dolist (observed (list (t::control-json-object "path" "../escape.png")
+                         (t::control-json-object "pixels" #(800))
+                         (t::control-json-object "bytes" #(256))
+                         (t::control-json-object "focus" 'null)
+                         (t::control-json-object "sha256" "short")
+                         (t::control-json-object "capture" (t::control-json-object "shell" "false"))))
+    (fail (t::validate-control-observed observed) t::protocol-error))
+  (true (t::validate-control-observed (t::control-json-object "focus" nil "pixels" #(456 800))))
+  (let ((listener (t::%make-e2e-listener :nonce "must-not-appear")))
+    (false (search "must-not-appear" (princ-to-string listener)))))

@@ -645,7 +645,8 @@
             (t::make-capture :run-file (capture-run-file directory) :command "exit 9"))
       (let ((result (t::run-case session (runner-case "s/g/b#demo" '((:snapshot)))
                                  '(:geometry (2 4)))))
-        (is eq :pass (t::result-outcome result))
+        (is eq :visual-unconfirmed (t::result-outcome result))
+        (false (t::result-conformance result))
         (is equal '((:kind :txt :path "run-x.lisp.evidence/s/g/b--demo.txt")
                     (:kind :svg :path "run-x.lisp.evidence/s/g/b--demo.svg"))
             (t::result-evidence result))
@@ -1380,3 +1381,90 @@
         (is equal '(:txt :svg) (mapcar (lambda (item) (getf item :kind)) items))
         (true (search "No pixel animation available" note))
         (true (search "attributes are unavailable" note))))))
+
+(define-test e2e-case-isolation
+  :parent runner
+  (let* ((catalog (runner-catalog))
+         (case-id "ecma-48/cursor/cup#positions")
+         (session (make-fake-session))
+         (shard (t::run-selected-case catalog "xterm-102" "dec-vt102" session case-id
+                                      :include-draft t :run-id "r/1/1"
+                                      :nixpkgs "pin" :catalog-rev "rev")))
+    (is = 1 (length (t::run-results shard)))
+    (is equal case-id (t::result-test-id (first (t::run-results shard))))
+    (let ((aggregate (t::aggregate-case-shards (list shard) (list case-id) :run-id "aggregate")))
+      (is equal "aggregate" (t::result-run-id (first (t::run-results aggregate))))
+      (is equal "r/1/1" (getf (first (getf (t::run-e2e aggregate) :instances)) :id)))
+    (fail (t::aggregate-case-shards (list shard shard) (list case-id)) 't::protocol-error)
+    (fail (t::aggregate-case-shards (list shard) (list case-id "missing")) 't::protocol-error)
+    (fail (t::selected-case-entry catalog "dec-vt102" "not-present" :include-draft t)
+        't::protocol-error)))
+
+(define-test two-axis-behaviour-reduction
+  :parent runner
+  (let ((run (t::make-run :results
+                          (list (t::make-result :behaviour-id "s/g/b" :outcome :pass
+                                               :conformance '(:outcome :pass :tier 1))
+                                (t::project-result
+                                 (t::make-result :behaviour-id "s/g/b" :conformance nil
+                                                 :visual '((:snapshot "demo" :outcome :visual-mismatch))))))))
+    (is equal '(("s/g/b" . :pass)) (t::behaviour-outcomes run))))
+
+(defclass runner-input-transport (t::scripted-transport)
+  ((input-bytes :initarg :input-bytes :reader runner-input-bytes)))
+
+(defmethod t::transport-input-capabilities ((transport runner-input-transport))
+  (declare (ignore transport))
+  '(:key))
+
+(defmethod t::transport-inject ((transport runner-input-transport) action)
+  (when (eq :press (getf action :kind))
+    (setf (t::scripted-transport-readable transport)
+          (t::join-octets (list (t::scripted-transport-readable transport)
+                               (runner-input-bytes transport)))))
+  '(:status :ok :observed (:source :fixture)))
+
+(define-test runner-input-transactions
+  :parent runner
+  (dolist (bytes (list (session-bytes 3 27 91 49 59 50 82)
+                      (session-bytes 3 27 91 49 59 50 82 120)))
+    (let* ((fake (make-fake-terminal))
+           (transport (make-instance 'runner-input-transport :responder (fake-responder fake)
+                                      :input-bytes bytes :chunk-size 1))
+           (session (make-instance 't::session :transport transport :timeout 0.05)))
+      (t::with-transport (open transport)
+        (true (eq open transport))
+        (let ((result (t::run-case session
+                                   (runner-case "s/g/b#raw"
+                                                '((:input (:press :a)
+                                                          (:expect-input (:bytes 3 27 91 49 59 50 82)
+                                                                         :quiet-ms 10 :timeout-ms 100))))
+                                   *runner-probe*)))
+          (is eq (if (= 7 (length bytes)) :pass :fail) (t::result-conformance-outcome result)))
+        (false (t::session-input-transaction session))
+        (false (t::session-unanswered session))
+        (is = 2 (length (t::scripted-transport-written transport)))))))
+
+(defclass runner-visual-session (t::session)
+  ((visual-outcome :initarg :visual-outcome :reader runner-visual-outcome)))
+
+(defmethod t::observe-golden ((session runner-visual-session) case arguments)
+  (declare (ignore case))
+  (values (list :snapshot (getf arguments :name) :outcome (runner-visual-outcome session)
+                :tier 4 :method :rgba-exact) nil))
+
+(define-test two-axis-runner-execution
+  :parent runner
+  (dolist (visual '(:visual-match :visual-mismatch :visual-unconfirmed))
+    (dolist (byte '(:pass :fail nil))
+      (let* ((source (make-fake-session))
+             (session (make-instance 'runner-visual-session
+                                     :transport (t::session-transport source)
+                                     :timeout 0.05 :visual-outcome visual))
+             (steps (append (and byte (list (list :expect-cursor (if (eq byte :pass) 1 9) 1)))
+                            '((:expect-golden :name "image" :region (:cells 1 1 2 2) :method :rgba-exact))))
+             (result (t::run-case session (runner-case "s/g/b#axes" steps) *runner-probe*)))
+        (is eq byte (t::result-conformance-outcome result))
+        (is eq (or byte visual) (t::result-outcome result))
+        (is = (if byte 1 4) (t::result-tier result))
+        (is eq visual (t::combined-visual-outcome (t::result-visual result)))))))

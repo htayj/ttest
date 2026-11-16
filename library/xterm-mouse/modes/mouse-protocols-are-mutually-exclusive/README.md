@@ -10,6 +10,8 @@ Reporting of clicks (setting 1000) was switched on, then reporting of clicks and
 
 ![Only one kind of mouse reporting at a time as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where these mouse modes come from, so it is the reference itself; the picture is xterm's own window.

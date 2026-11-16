@@ -1,0 +1,24 @@
+(in-package #:ttest)
+
+(register-e2e-adapter :alacritty)
+
+(defmethod e2e-launch-spec ((adapter (eql :alacritty)) subject context runner-argv)
+  (declare (ignore subject))
+  (let ((file (e2e-x11-config-file context "alacritty.toml"
+                (with-output-to-string (out)
+                  (format out "[general]~%ipc_socket = false~%[window]~%dimensions = { columns = 80, lines = 24 }~%padding = { x = 0, y = 0 }~%dynamic_padding = false~%decorations = \"None\"~%[font]~%size = 12~%normal = { family = \"DejaVu Sans Mono\", style = \"Book\" }~%bold = { family = \"DejaVu Sans Mono\", style = \"Bold\" }~%italic = { family = \"DejaVu Sans Mono\", style = \"Oblique\" }~%bold_italic = { family = \"DejaVu Sans Mono\", style = \"Bold Oblique\" }~%[cursor.style]~%blinking = \"Never\"~%[scrolling]~%history = 0~%[colors.primary]~%background = '#000000'~%foreground = '#ffffff'~%")
+                  (loop for section in '("normal" "bright") for offset in '(0 8) do
+                    (format out "[colors.~A]~%" section)
+                    (loop for name in '("black" "red" "green" "yellow" "blue" "magenta" "cyan" "white")
+                          for color in (subseq *e2e-x11-palette* offset (+ offset 8)) do
+                            (format out "~A = '#~A'~%" name color)))))))
+    (e2e-x11-spec adapter context
+                  (append (list "alacritty" "--config-file" (namestring file) "--class"
+                                (e2e-x11-safe-name (e2e-context-value context :window-class))
+                                "--title" (e2e-context-value context :window-class) "-e") runner-argv)
+                  :files (list file) :paste :shift-insert)))
+
+(defmethod e2e-discover-window ((adapter (eql :alacritty)) context) (e2e-x11-discover context))
+(defmethod e2e-text-rectangle ((adapter (eql :alacritty)) context probe) (e2e-x11-text-rectangle context probe))
+(defmethod e2e-action ((adapter (eql :alacritty)) context action) (e2e-x11-action adapter context action))
+(defmethod e2e-capture ((adapter (eql :alacritty)) context request) (e2e-x11-capture context request))

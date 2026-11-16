@@ -10,6 +10,8 @@ A was written after jumping from row 20 to row 15 in column 10 and covers the do
 
 ![Jumping the cursor to a row in the same column as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220435Z-1a8c`, 2026-11-15T22:04:35Z, test `ecma-48/cursor/vpa-moves-cursor-to-line#demo`</sub>
 
 *Caveat:* No emulator of the DEC VT510, the first DEC terminal to offer this ECMA-48 function, is available, so xterm set up to identify as a VT420 stands in for it: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.

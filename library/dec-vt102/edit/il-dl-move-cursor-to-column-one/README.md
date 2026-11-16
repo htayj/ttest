@@ -10,6 +10,8 @@ The cursor was placed in column 40 of row 18 and a blank line was inserted there
 
 ![Inserting or deleting a line sends the cursor to the start of the line as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221101Z-aaa6`, 2026-11-15T22:11:01Z, test `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo`</sub>
 
 *Caveat:* Stand-in: no VT102 emulator is available, so this is xterm configured to identify as a VT102 (decTerminalID 102), not DEC VT102 firmware.

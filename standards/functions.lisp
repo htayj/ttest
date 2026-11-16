@@ -1829,3 +1829,24 @@
 
 (function :name "OSC111" :origin :xterm-color-control :sequence (:osc "111")
   :sources ((:doc :ctlseqs :where "Operating System Commands, Ps = 111, Reset VT100 text background color")))
+
+(function :name "?2026" :origin :synchronized-output-2026 :sequence (:csi "?2026" #\h)
+  :kind :dec-mode :number 2026
+  :sources ((:doc :synchronized-output-2026-doc :where "Semantics; Feature detection")))
+
+(function :name "?2027" :origin :terminal-unicode-core :sequence (:csi "?2027" #\h)
+  :kind :dec-mode :number 2027
+  :sources ((:doc :terminal-unicode-core-doc :where "Semantics; Mode 2027")))
+
+(function :name "?2048" :origin :in-band-resize-2048 :sequence (:csi "?2048" #\h)
+  :kind :dec-mode :number 2048
+  :sources ((:doc :in-band-resize-2048-doc :where "Detection and Enabling; Reports")))
+
+(function :name "OSC8" :origin :osc8-hyperlinks :sequence (:osc "8;;URI")
+  :sources ((:doc :osc8-hyperlinks-doc :where "The escape sequence; A note on opening/closing hyperlinks")))
+
+(function :name "KITTY-KEYBOARD" :origin :kitty-keyboard-protocol :sequence (:csi "=1" #\u)
+  :sources ((:doc :kitty-keyboard-protocol-doc :where "Progressive enhancement; Key codes")))
+
+(function :name "KITTY-GRAPHICS" :origin :kitty-graphics-protocol :sequence (:apc "Gi=1,a=q,t=d,f=24,s=1,v=1;AAAA")
+  :sources ((:doc :kitty-graphics-protocol-doc :where "Querying; Transferring pixel data")))

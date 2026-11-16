@@ -10,6 +10,8 @@ The terminal was told to show reverse text as colour 1 (red) on colour 6 (cyan) 
 
 ![Colours for bold, underlined or reverse text (VT525) as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a colour VT525 (stand-in)** <sub>`xterm-525 412` · run `2026-11-15T221942Z-ea3b`, 2026-11-15T22:19:42Z, test `dec-vt520/colour/decatc-assigns-attribute-colours#demo`</sub>
 
 *Caveat:* Stand-in: xterm 412 configured as a VT525 (decTerminalID 525), not DEC firmware. Checksum reads are refused; this setting is read through DECRQSS.

@@ -10,6 +10,8 @@ The terminal was asked how many colour slots it has for pictures. The line "Term
 
 ![Asking how many colours are available for pictures as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm/queries/xtsmgraphics-answers-in-same-form#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420), which turns xterm's sixel and ReGIS graphics off, so the reference answers with the failure status. xterm is where XTSMGRAPHICS comes from; the picture is xterm's own window.

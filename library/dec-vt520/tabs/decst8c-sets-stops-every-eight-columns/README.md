@@ -10,6 +10,8 @@ Row 6 shows the letters A to I in columns 9, 17, 25 and so on up to 73, each cov
 
 ![Resetting tab stops to every 8 columns in one step as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt520/tabs/decst8c-sets-stops-every-eight-columns#demo`</sub>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.

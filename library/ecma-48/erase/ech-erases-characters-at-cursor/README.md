@@ -10,6 +10,8 @@ Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were eras
 
 ![Blanking out a few characters as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T221141Z-5742`, 2026-11-15T22:11:41Z, test `ecma-48/erase/ech-erases-characters-at-cursor#demo`</sub>
 
 *Caveat:* No emulator of the DEC VT220, the first DEC terminal to offer this ECMA-48 function, is available, so xterm set up to identify as a VT420 stands in for it: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.

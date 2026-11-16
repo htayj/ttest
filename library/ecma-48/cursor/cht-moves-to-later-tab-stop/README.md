@@ -10,6 +10,8 @@ Tab stops were set at columns 10, 20, 30, 40 and 50, marked with | on row 6. On 
 
 ![Jumping forward several tab stops at once as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220435Z-1a8c`, 2026-11-15T22:04:35Z, test `ecma-48/cursor/cht-moves-to-later-tab-stop#demo`</sub>
 
 *Caveat:* No emulator of the DEC VT510, the first DEC terminal to offer this ECMA-48 function, is available, so xterm set up to identify as a VT420 stands in for it: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.

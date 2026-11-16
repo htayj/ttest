@@ -10,6 +10,8 @@ The cursor was put on row 12, column 40, the content was moved up 5 rows, and th
 
 ![Scrolling the content leaves the cursor where it was as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220435Z-1a8c`, 2026-11-15T22:04:35Z, test `ecma-48/scroll/su-sd-leave-cursor-in-place#demo`</sub>
 
 *Caveat:* No emulator of the DEC VT420, the first DEC terminal on the VT spine to offer this ECMA-48 function, is available, so xterm set up to identify as a VT420 stands in for it: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.

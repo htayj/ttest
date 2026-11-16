@@ -11,7 +11,11 @@
         ps.parachute
         ps.com_dot_inuoe_dot_jzon
         ps.cffi
+        ps.cffi-libffi
+        ps.pngload
+        ps.ironclad
       ]);
+      e2eFonts = pkgs: pkgs.callPackage ./nix/e2e-fonts.nix { };
       hasGhosttyVt = pkgs: pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.libghostty-vt;
       ghosttyVtLibrary = pkgs:
         "${pkgs.libghostty-vt}/lib/libghostty-vt${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
@@ -27,6 +31,28 @@
             pkgs.rlwrap
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             pkgs.xterm
+            pkgs.kitty
+            pkgs.ghostty
+            pkgs.alacritty
+            pkgs.wezterm
+            pkgs.rxvt-unicode
+            pkgs.st
+            pkgs.foot
+            pkgs.sway
+            pkgs.wtype
+            pkgs.wl-clipboard
+            pkgs.grim
+            pkgs.xclip
+            pkgs.xprop
+            pkgs.xev
+            pkgs.xset
+            pkgs.setxkbmap
+            pkgs.dbus
+            pkgs.mesa-demos
+            pkgs.fontconfig
+            pkgs.dejavu_fonts
+            pkgs.python3
+            pkgs.ripgrep
             pkgs.tmux
             pkgs.xvfb-run
             pkgs.imagemagick
@@ -40,6 +66,9 @@
             pkgs.libghostty-vt
           ];
 
+          TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
+          TTEST_E2E_FONTCONFIG = "${e2eFonts pkgs}/fonts.conf";
+          LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.libffi ];
           shellHook = ''
             export CL_SOURCE_REGISTRY="$PWD/"
           '';
@@ -48,6 +77,8 @@
 
       packages = forAllSystems (pkgs: {
         nine-front-image = pkgs.callPackage ./nix/9front.nix { };
+        e2e-fonts = e2eFonts pkgs;
+        wcwidth-oracle = pkgs.callPackage ./nix/wcwidth-oracle.nix { };
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
@@ -57,7 +88,7 @@
         unit =
           pkgs.runCommand "ttest-unit"
             {
-              nativeBuildInputs = [ (lispFor pkgs) ];
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
@@ -67,6 +98,8 @@
                   ./tests
                   ./standards
                   ./subjects
+                  ./third_party/unicode
+                  ./scripts
                 ];
               };
             }
@@ -79,12 +112,13 @@
                 --eval '(require :asdf)' \
                 --eval '(asdf:load-asd (truename "ttest.asd"))' \
                 --eval '(asdf:test-system :ttest)'
+              bash tests/script-harnesses.sh "$TMPDIR"
               touch "$out"
             '';
         catalog =
           pkgs.runCommand "ttest-catalog"
             {
-              nativeBuildInputs = [ (lispFor pkgs) ];
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
@@ -93,6 +127,8 @@
                   ./src
                   ./standards
                   ./subjects
+                  ./third_party/unicode
+                  ./scripts
                 ];
               };
             }
@@ -118,7 +154,7 @@
           in
           pkgs.runCommand "ttest-report"
             {
-              nativeBuildInputs = [ (lispFor pkgs) ];
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = fileset.toSource {
                 root = ./.;
                 fileset = fileset.unions [
@@ -127,6 +163,9 @@
                   ./src
                   ./standards
                   ./subjects
+                  ./third_party/unicode
+                  ./scripts
+                  (fileset.maybeMissing ./goldens)
                   (fileset.maybeMissing ./README.md)
                   (fileset.intersection (fileset.maybeMissing ./results) dataPagesAndMedia)
                   (fileset.intersection (fileset.maybeMissing ./library) dataPagesAndMedia)
@@ -142,7 +181,7 @@
               mkdir -p "$generated/library"
               if [ -d library ]; then
                 cp -r library/. "$generated/library/"
-                find "$generated/library" -name '*.md' -delete
+                while IFS= read -r page; do rm "$page"; done < <(rg --files "$generated/library" -g '*.md')
               fi
               sbcl --script bin/ttest library --out "$generated/library" > "$TMPDIR/library.txt" || {
                 echo "ttest library failed (a page links to a picture that is not in the repository?):" >&2
@@ -153,10 +192,10 @@
               stale=()
               while IFS= read -r page; do
                 cmp -s "$generated/$page" "$page" || stale+=("$page")
-              done < <(cd "$generated" && find README.md library results -name '*.md' 2>/dev/null | sort)
+              done < <(cd "$generated" && rg --files README.md library results -g '*.md' 2>/dev/null | sort)
               while IFS= read -r page; do
                 [ -e "$generated/$page" ] || stale+=("$page")
-              done < <(find library results -name '*.md' 2>/dev/null | sort)
+              done < <(rg --files library results -g '*.md' 2>/dev/null | sort)
               if [ "''${#stale[@]}" -gt 0 ]; then
                 echo "Generated pages are out of date; run bin/ttest library && bin/ttest report and commit:" >&2
                 for page in "''${stale[@]}"; do
@@ -182,7 +221,7 @@
           in
           pkgs.runCommand "ttest-site"
             {
-              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep ];
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = fileset.toSource {
                 root = ./.;
                 fileset = fileset.unions [
@@ -191,6 +230,9 @@
                   ./src
                   ./standards
                   ./subjects
+                  ./third_party/unicode
+                  ./scripts
+                  (fileset.maybeMissing ./goldens)
                   ./scripts/check-site.sh
                   (fileset.intersection (fileset.maybeMissing ./results) pagesMedia)
                   (fileset.intersection (fileset.maybeMissing ./library) pagesMedia)
@@ -210,6 +252,8 @@
                 exit 1
               }
               bash scripts/check-site.sh "$TMPDIR/site"
+              python3 -I scripts/evidence-inventory.py --root . --site "$TMPDIR/site" \
+                --baseline scripts/evidence-baseline.json --check --out "$TMPDIR/inventory.json"
               mkdir -p "$out"
               cp -r "$TMPDIR/site/." "$out/"
             '';
@@ -217,7 +261,7 @@
         ghostty-vt =
           pkgs.runCommand "ttest-ghostty-vt"
             ({
-              nativeBuildInputs = [ (lispFor pkgs) ];
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
@@ -228,12 +272,15 @@
                   ./tests
                   ./standards
                   ./subjects
+                  ./third_party/unicode
+                  ./scripts
                   ./results/ghostty-vt/known-dec-vt102.lisp
                   ./results/ghostty-vt/known-ecma-48.lisp
                 ];
               };
             } // ghosttyVtEnv pkgs // {
               TTEST_CATALOG_REV = self.rev or self.dirtyRev or "uncommitted";
+              LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.libffi ];
             })
             ''
               export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
@@ -256,6 +303,18 @@
                 cp "$run" "$run.card.txt" "$run.card.md" "$out/"
               done
             '';
+      } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        e2e-smoke = pkgs.callPackage ./nix/e2e-smoke.nix {
+          lisp = lispFor pkgs;
+          fonts = e2eFonts pkgs;
+          src = pkgs.lib.fileset.toSource {
+            root = ./.;
+            fileset = pkgs.lib.fileset.unions [
+              ./ttest.asd ./flake.lock ./bin ./src ./tests ./scripts
+              ./standards ./subjects ./third_party/unicode
+            ];
+          };
+        };
       });
 
       apps = forAllSystems (pkgs: {

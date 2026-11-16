@@ -10,6 +10,8 @@ The terminal was switched to level 5 with 7-bit replies and then asked which lev
 
 ![Switching the terminal into its VT520 (level 5) mode as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt520/level/decscl-sixty-five-selects-level-five#demo`</sub>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.

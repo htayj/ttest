@@ -12,6 +12,8 @@ Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipp
 
 *Change seen during 4.0 seconds (target region).*
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-16T001237Z-9dd1`, 2026-11-16T00:12:37Z, test `dec-vt420/rectangles/decrara-reverses-attributes#demo`</sub>
 
 *Caveat:* Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.

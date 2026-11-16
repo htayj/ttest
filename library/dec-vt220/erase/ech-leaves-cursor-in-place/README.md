@@ -10,6 +10,8 @@ Row 6 held 0123456789ABCDEF. The cursor was put on the 4, four characters were e
 
 ![Erasing a few characters leaves the cursor where it is as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `2026-11-15T221136Z-124a`, 2026-11-15T22:11:36Z, test `dec-vt220/erase/ech-leaves-cursor-in-place#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware.

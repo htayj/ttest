@@ -20,8 +20,13 @@
   (:write-pty 1))
 
 (cffi:defcenum ghostty-terminal-data
+  (:cols 1)
+  (:rows 2)
+  (:width-px 16)
+  (:height-px 17)
   (:cursor-x 3)
-  (:cursor-y 4))
+  (:cursor-y 4)
+  (:mode 37))
 
 (cffi:defcenum ghostty-render-state-data
   (:row-iterator 4))
@@ -35,7 +40,8 @@
   (:graphemes-buf 4))
 
 (cffi:defcenum ghostty-cell-data
-  (:wide 3))
+  (:wide 3)
+  (:has-hyperlink 7))
 
 (cffi:defcenum ghostty-cell-wide
   (:narrow 0)
@@ -102,8 +108,14 @@
 (defvar *ghostty-vt-next-handle* 0)
 
 (defclass ghostty-vt-transport ()
-  ((rows :initarg :rows :initform 24 :reader ghostty-vt-rows)
-   (cols :initarg :cols :initform 80 :reader ghostty-vt-cols)
+  ((rows :initarg :rows :initform 24 :accessor ghostty-vt-rows)
+   (cols :initarg :cols :initform 80 :accessor ghostty-vt-cols)
+   (cell-width :initarg :cell-width :initform 10 :reader ghostty-vt-cell-width)
+   (cell-height :initarg :cell-height :initform 19 :reader ghostty-vt-cell-height)
+   (mouse-encoder :initform nil :accessor ghostty-vt-mouse-encoder)
+   (held-keys :initform nil :accessor ghostty-vt-held-keys)
+   (held-buttons :initform nil :accessor ghostty-vt-held-buttons)
+   (focused :initform t :accessor ghostty-vt-focused)
    (terminal :initform nil :accessor ghostty-vt-terminal)
    (handle :initform nil :accessor ghostty-vt-handle)
    (replies :initform '() :accessor ghostty-vt-replies-reversed)))

@@ -10,6 +10,8 @@ The extended keyboard setting (number 4) was set to level 2 and the terminal was
 
 ![Asking the keyboard to report Ctrl and Alt combinations in full as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where modifyOtherKeys comes from, so it is the reference itself; the picture is xterm's own window.

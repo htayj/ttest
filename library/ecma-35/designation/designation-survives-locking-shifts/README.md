@@ -10,6 +10,8 @@ Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after
 
 ![Switching sets does not forget what was loaded as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `ecma-35/designation/designation-survives-locking-shifts#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. The VT100 is an implementer of ECMA-35 designation, not the standard itself, and the DEC special graphics set (a private set, final byte 0) is the test vehicle.

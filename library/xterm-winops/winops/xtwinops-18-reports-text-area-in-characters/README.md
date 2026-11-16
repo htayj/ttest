@@ -10,6 +10,8 @@ The terminal, whose screen is 24 rows by 80 columns, was asked for its size. The
 
 ![Asking how many rows and columns the screen has as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-winops/winops/xtwinops-18-reports-text-area-in-characters#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. The window operations began in Sun's SunView shelltool and were extended by dtterm and xterm; xterm is the reference implementation here and the picture is xterm's own window.

@@ -12,6 +12,8 @@ Bold, underline, blink and reverse video were all switched on for the words ALL 
 
 *Change seen during 4.0 seconds (target region).*
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T235437Z-1484`, 2026-11-15T23:54:37Z, test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`</sub>
 
 *Caveat:* The VT100 is the first main implementer of these renditions, but the emulated VT100 has no Advanced Video Option and can show only one kind of highlighting, so xterm set up to identify as a VT420 stands in: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.

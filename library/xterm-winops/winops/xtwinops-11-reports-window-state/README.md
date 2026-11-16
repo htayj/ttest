@@ -10,6 +10,8 @@ The terminal, whose window is open on the screen, was asked whether it is open o
 
 ![Asking whether the terminal window is open or minimised as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-winops/winops/xtwinops-11-reports-window-state#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. The window-state report began in Sun's SunView shelltool; xterm is the reference implementation here and the picture is xterm's own window.

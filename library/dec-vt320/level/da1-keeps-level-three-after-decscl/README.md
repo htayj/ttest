@@ -10,6 +10,8 @@ The terminal was told to behave like a VT100 and then asked what kind of device 
 
 ![Imitating a VT100 does not change what the terminal says it is as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt320/level/da1-keeps-level-three-after-decscl#demo`</sub>
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.
@@ -27,6 +29,8 @@ A VT420 can run programs written for older terminals without concealing which te
 **What you should see:** After selecting VT100 mode, the terminal's answer starts with ESC \[ ? 6 4, like the correct answer above it. Numbers after 64 describe optional features and may differ.
 
 ![An older operating mode does not change the VT420's identity as the original showed it](in-dec-vt420/exemplar.png)
+
+Legacy capture: rendering environment unpinned.
 
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-16T010513Z-efb6`, 2026-11-16T01:05:13Z, test `dec-vt320/level/da1-keeps-level-three-after-decscl#demo`</sub>
 
@@ -51,6 +55,8 @@ When a VT520 is told to behave like an older terminal, it still tells programs t
 **What you should see:** The terminal was switched to its level 1 (VT100) mode and then asked what kind of device it is. The line "Terminal answered:" must start with ESC \[ ? 6 5, as the "Correct answer:" line above it does; the numbers after 65 list optional features and may differ, and a long answer continues on the next line. A terminal that changes its identity with the level answers something else, for example ESC \[ ? 1 ; 2 c, the answer of a VT100.
 
 ![Still identifying as a VT520 after switching to an older mode as the original showed it](in-dec-vt520/exemplar.png)
+
+Legacy capture: rendering environment unpinned.
 
 Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt320/level/da1-keeps-level-three-after-decscl#demo`</sub>
 

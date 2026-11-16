@@ -381,6 +381,8 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
     (values (nreverse unique) aliases)))
 
 (defun site-contents (catalog root commit)
+  (when (missing-media catalog root (merge-pathnames "library/" root))
+    (error "Site publication has missing, unsafe or hash-mismatched evidence"))
   (let* ((library-directory (merge-pathnames "library/" root))
          (runs (scored-runs catalog root))
          (*site-behaviour-ids* (mapcar #'behaviour-id (all-behaviours catalog)))
@@ -479,6 +481,11 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 (defun write-site (catalog root directory)
   (let ((commit (site-commit root)))
     (multiple-value-bind (pages files) (site-contents catalog root commit)
+      (check-storage-admission
+       0 (+ (loop for (nil . text) in pages
+                  sum (length (sb-ext:string-to-octets text :external-format :utf-8)))
+            (loop for (nil . source) in files
+                  sum (with-open-file (stream source :element-type '(unsigned-byte 8)) (file-length stream)))))
       (prepare-site-directory directory)
       (loop for (relative . text) in pages
             do (write-text-file (merge-pathnames (uiop:parse-unix-namestring relative) directory) text))

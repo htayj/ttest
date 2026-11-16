@@ -10,6 +10,8 @@ Focus reports (setting 1004) were switched on, then the terminal was asked wheth
 
 ![Asking to be told when the window gains or loses focus as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-mouse/modes/focus-event-mode-is-stored#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where focus events come from, so it is the reference itself; the picture is xterm's own window.

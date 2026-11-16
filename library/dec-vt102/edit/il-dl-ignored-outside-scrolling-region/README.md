@@ -10,6 +10,8 @@ Rows 6 to 9 formed a scrolling region and the cursor was on row 12, below it, in
 
 ![Inserting or deleting lines outside the scrolling region does nothing as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221101Z-aaa6`, 2026-11-15T22:11:01Z, test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`</sub>
 
 *Caveat:* Stand-in: no VT102 emulator is available, so this is xterm configured to identify as a VT102 (decTerminalID 102), not DEC VT102 firmware.

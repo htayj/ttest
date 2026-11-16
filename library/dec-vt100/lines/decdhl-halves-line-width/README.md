@@ -10,6 +10,8 @@ Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row
 
 ![Double-height lines hold half as many characters as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt100/lines/decdhl-halves-line-width#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware running in terminal-simulator, not physical hardware. Known drawing discrepancy: the lower Z appears on the next row instead of completing the double-height Z at the right edge, although the cursor checks pass. The picture is retained as firmware evidence, not as a visually correct demonstration; a two-second delay does not fix it.

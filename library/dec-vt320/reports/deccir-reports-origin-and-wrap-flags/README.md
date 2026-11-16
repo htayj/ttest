@@ -10,6 +10,8 @@ X was written in the last column of row 5 and the terminal was asked for the rep
 
 ![Asking for the saved-cursor details: origin mode and the waiting wrap as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo`</sub>
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.

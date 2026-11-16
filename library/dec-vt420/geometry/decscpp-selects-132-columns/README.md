@@ -10,6 +10,8 @@ The screen is wide: on row 8 the sentence "the screen is 132 columns wide -&gt;|
 
 ![Setting the page width to 80 or 132 columns without clearing the screen as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220018Z-2a5d`, 2026-11-15T22:00:18Z, test `dec-vt420/geometry/decscpp-selects-132-columns#demo`</sub>
 
 *Caveat:* Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware. xterm widens its window instead of switching to a narrower font, so the screenshot is wider than an 80-column one, and the X screen must be at least 792 pixels wide for the window to reach 132 columns.

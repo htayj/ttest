@@ -10,6 +10,8 @@ The title was set to abc. With the hexadecimal setting on, asking for the title 
 
 ![Getting the window title back as hexadecimal digits as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222105Z-2399`, 2026-11-15T22:21:05Z, test `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the title modes come from, so it is the reference itself; the picture shows xterm's text area only, so the titles appear only as the terminal's answers.

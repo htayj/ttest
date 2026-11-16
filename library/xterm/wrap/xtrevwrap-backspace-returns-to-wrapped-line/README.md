@@ -10,6 +10,8 @@ Row 6 was filled with dots ending in a | in the last column, and an x after it w
 
 ![Backspacing from the start of a line into the line above as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where reverse-wraparound comes from, so it is the reference itself; the picture is xterm's own window.

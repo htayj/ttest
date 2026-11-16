@@ -10,6 +10,8 @@ The cursor was moved with the one-byte form of the command prefix to row 6, colu
 
 ![The one-byte form of the command prefix works as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as an eight-bit VT220 (stand-in)** <sub>`xterm-220-8bit 412` · run `2026-11-15T221217Z-1afc`, 2026-11-15T22:12:17Z, test `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo`</sub>
 
 *Caveat:* Stand-in: xterm configured as a VT220 with UTF-8 disabled for raw eight-bit controls, not DEC VT220 firmware.

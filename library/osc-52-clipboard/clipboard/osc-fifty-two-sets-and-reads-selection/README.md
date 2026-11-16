@@ -10,6 +10,8 @@ The word ttest was put on the clipboard (sent as dHRlc3Q=, its base64 spelling),
 
 ![Copying to the clipboard from a program, and reading it back as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222122Z-cdd2`, 2026-11-15T22:21:22Z, test `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed, which xterm requires before it lets programs set or read selections. xterm is where OSC 52 comes from, so it is the reference itself; the picture is xterm's own window.

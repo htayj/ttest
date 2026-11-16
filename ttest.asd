@@ -1,7 +1,7 @@
 (defsystem "ttest"
   :description "Terminal conformance scorecard"
   :license "Proprietary (private until mature)"
-  :depends-on ("sb-posix")
+  :depends-on ("sb-posix" "sb-bsd-sockets" "com.inuoe.jzon" "pngload" "ironclad")
   :serial t
   :components ((:module "src"
                 :serial t
@@ -17,9 +17,13 @@
                              (:file "registry")
                              (:file "encoding")
                              (:file "transport")
+                             (:file "control")
                              (:file "session")
+                             (:file "input")
                              (:file "readback")
+                             (:file "pixels")
                              (:file "capture")
+                             (:file "unicode-width")
                              (:file "runner")
                              (:file "results")
                              (:file "verification")
@@ -31,7 +35,7 @@
   :in-order-to ((test-op (test-op "ttest/tests"))))
 
 (defsystem "ttest/tests"
-  :depends-on ("ttest" "parachute")
+  :depends-on ("ttest/e2e" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -44,12 +48,19 @@
                              (:file "graph")
                              (:file "verification")
                              (:file "session")
+                             (:file "input")
                              (:file "readback")
                              (:file "runner")
                              (:file "results")
                              (:file "scorecard")
                              (:file "report")
-                             (:file "site"))))
+                             (:file "pixels")
+                             (:file "capture")
+                             (:file "unicode-width")
+                             (:file "control")
+                             (:file "e2e")
+                             (:file "site")
+                             (:file "cli"))))
   :perform (test-op (op c)
              (declare (ignore op c))
              (let ((report (uiop:symbol-call :parachute :test :ttest/tests)))
@@ -58,18 +69,42 @@
 
 (defsystem "ttest/ghostty-vt"
   :description "In-process libghostty-vt backend for ttest"
-  :depends-on ("ttest" "cffi")
+  :depends-on ("ttest" "cffi" "cffi-libffi")
   :components ((:module "src"
-                :components ((:file "ghostty-vt"))))
+                :components ((:file "ghostty-vt")
+                             (:file "ghostty-input" :depends-on ("ghostty-vt")))))
   :in-order-to ((test-op (test-op "ttest/ghostty-vt/tests"))))
 
 (defsystem "ttest/ghostty-vt/tests"
   :depends-on ("ttest/ghostty-vt" "ttest/tests")
   :components ((:module "tests"
-                :components ((:file "ghostty-vt"))))
+                :components ((:file "ghostty-vt")
+                             (:file "ghostty-input" :depends-on ("ghostty-vt")))))
   :perform (test-op (op c)
              (declare (ignore op c))
              (let ((report (uiop:symbol-call :parachute :test
                                              (uiop:find-symbol* '#:ghostty-vt '#:ttest/tests))))
                (unless (eq :passed (uiop:symbol-call :parachute :status report))
                  (error "ttest/ghostty-vt/tests failed")))))
+
+(defsystem "ttest/e2e"
+  :description "Isolated real-terminal controller and adapters"
+  :depends-on ("ttest")
+  :serial t
+  :components ((:module "src/e2e"
+                :serial t
+                :components ((:file "protocol")
+                             (:file "adapter")
+                             (:file "display")
+                             (:file "harness")
+                             (:file "wayland")
+                             (:module "adapters"
+                              :serial t
+                              :components ((:file "xterm")
+                                           (:file "alacritty")
+                                           (:file "urxvt")
+                                           (:file "st")
+                                           (:file "kitty")
+                                           (:file "ghostty")
+                                           (:file "wezterm")
+                                           (:file "foot")))))))

@@ -10,6 +10,8 @@ Rows 6 and 8 held protected text. Row 6 was erased with an ordinary erase-line a
 
 ![Ordinary erasing removes protected text too as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T221141Z-5742`, 2026-11-15T22:11:41Z, test `dec-vt220/erase/ed-and-el-ignore-protection#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs, and reading back what is on the screen needs the VT420's checksum report, so this is xterm configured as a VT420 (decTerminalID 420), not DEC VT220 firmware.

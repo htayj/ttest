@@ -10,6 +10,8 @@ The default text colour was changed to yellow and the default background to dark
 
 ![Changing the terminal's own text and background colours as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222111Z-46fe`, 2026-11-15T22:21:11Z, test `xterm-color-control/colour/osc-ten-eleven-set-default-colours#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where these dynamic colour controls come from, so it is the reference itself; the picture is xterm's own window.

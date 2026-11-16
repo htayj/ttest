@@ -468,19 +468,36 @@
 (defun reference-plan-problem (catalog standard)
   (let ((plan (reference-plan standard)))
     (when plan
-      (cond ((not (and (proper-list-p plan) (evenp (length plan))
-                       (loop for (key) on plan by #'cddr
-                             always (member key '(:subjects :max-level :stand-in :cross-check :notes)))))
-             (format nil ":reference-impl must be (:subjects (SUBJECT…) [:max-level N] [:stand-in t] [:cross-check (SUBJECT…)] [:notes \"…\"]), not ~S"
+      (cond ((not (recognized-plist-p plan '(:subjects :max-level :stand-in :cross-check :notes :unavailable-reference)))
+             (format nil ":reference-impl must be (:subjects (SUBJECT…) [:max-level N] [:stand-in t] [:cross-check (SUBJECT…)] [:notes \"…\"]) or (:subjects () :unavailable-reference \"reason\" :cross-check (SUBJECT…)), with unique keys, not ~S"
                      plan))
-            ((not (and (getf plan :subjects) (proper-list-p (getf plan :subjects))))
-             (format nil ":reference-impl needs :subjects, the subjects whose runs are the reference"))
-            ((not (typep (getf plan :max-level) '(or null (integer 1 5))))
+            ((not (and (member :subjects plan) (proper-list-p (getf plan :subjects))
+                       (every #'nonempty-name (getf plan :subjects))))
+             ":reference-impl needs a :subjects list")
+            ((if (getf plan :subjects)
+                 (member :unavailable-reference plan)
+                 (not (and (stringp (getf plan :unavailable-reference))
+                           (plusp (length (string-trim '(#\Space #\Tab #\Newline) (getf plan :unavailable-reference))))
+                           (getf plan :cross-check)
+                           (not (member :stand-in plan)) (not (member :max-level plan)))))
+             ":reference-impl needs reference subjects or an unavailable-reference reason and cross-checks, never contradictory roles")
+            ((and (member :stand-in plan) (not (eq t (getf plan :stand-in))))
+             ":reference-impl :stand-in, when supplied, must be t")
+            ((and (member :notes plan) (not (stringp (getf plan :notes))))
+             ":reference-impl :notes must be a string")
+            ((not (proper-list-p (getf plan :cross-check)))
+             ":reference-impl :cross-check must be a list")
+            ((duplicates (mapcar #'catalog-id (getf plan :subjects)))
+             ":reference-impl has duplicate subjects")
+            ((and (member :max-level plan) (not (typep (getf plan :max-level) '(integer 1 5))))
              (format nil ":reference-impl :max-level ~S is not a DEC level from 1 to 5"
                      (getf plan :max-level)))
             ((notevery #'cross-check-item-p (data-list-or-nil (getf plan :cross-check)))
              (format nil ":reference-impl :cross-check items are SUBJECT or (SUBJECT :max-level N), not ~S"
                      (getf plan :cross-check)))
+            ((duplicates (mapcar (lambda (item) (catalog-id (cross-check-subject item)))
+                                  (getf plan :cross-check)))
+             ":reference-impl has duplicate cross-check subjects")
             (t (let ((unknown (remove-if (lambda (id)
                                            (gethash (catalog-id id) (catalog-subjects catalog)))
                                          (append (getf plan :subjects)
@@ -494,7 +511,7 @@
 
 (defun cross-check-item-p (item)
   (or (and item (symbolp item))
-      (and (consp item) (proper-list-p item) (= 3 (length item)) (symbolp (first item))
+      (and (consp item) (proper-list-p item) (= 3 (length item)) (nonempty-name (first item))
            (eq :max-level (second item)) (typep (third item) '(integer 1 5)))))
 
 (defun cross-check-subject (item)
@@ -509,6 +526,8 @@
 
 (defun print-reference-plan (standard stream)
   (let ((plan (reference-plan standard)))
+    (when (getf plan :unavailable-reference)
+      (format stream "unavailable reference: ~A~%" (getf plan :unavailable-reference)))
     (dolist (subject (reference-subject-ids standard))
       (format stream "~A ~:[reference~;stand-in~]~@[ --max-level ~D~]~%"
               subject (getf plan :stand-in) (getf plan :max-level)))

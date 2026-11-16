@@ -126,7 +126,7 @@
          (exemplar-system (exemplar-system exemplar))
          (exemplar-subject (and exemplar-system (gethash exemplar-system (catalog-subjects catalog)))))
     (values (append (and (not (getf plan :stand-in)) planned)
-                    (and exemplar-subject
+                    (and (not (getf plan :unavailable-reference)) exemplar-subject
                          (subject-reference exemplar-subject)
                          (not (exemplar-stand-in exemplar))
                          (null planned)
@@ -160,7 +160,9 @@
                                                (mapcar (lambda (entry) (getf entry :suite)) disputes)
                                                (rest disputes)))))
               ((or real-pass
-                   (and both-pass (member standard-id *emulator-agreement-verifies* :test #'string=)))
+                   (and both-pass
+                        (not (getf (reference-plan (find-standard catalog standard-id)) :unavailable-reference))
+                        (member standard-id *emulator-agreement-verifies* :test #'string=)))
                (values :verified '()))
               ((or stand-in-pass agreement)
                (values :verified-provisional

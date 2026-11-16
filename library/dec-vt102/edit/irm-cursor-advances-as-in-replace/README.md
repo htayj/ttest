@@ -10,6 +10,8 @@ Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before
 
 ![Insert mode moves the cursor along as it writes as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221101Z-aaa6`, 2026-11-15T22:11:01Z, test `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo`</sub>
 
 *Caveat:* Stand-in: no VT102 emulator is available, so this is xterm configured to identify as a VT102 (decTerminalID 102), not DEC VT102 firmware.

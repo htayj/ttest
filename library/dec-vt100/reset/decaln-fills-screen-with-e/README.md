@@ -10,6 +10,8 @@ The whole screen is filled with the letter E, except for a box in the middle hol
 
 ![The screen-alignment test pattern as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T220019Z-9e24`, 2026-11-15T22:00:19Z, test `dec-vt100/reset/decaln-fills-screen-with-e#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.

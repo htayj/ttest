@@ -1,0 +1,20 @@
+(in-package #:ttest)
+
+(register-e2e-adapter :kitty)
+
+(defmethod e2e-launch-spec ((adapter (eql :kitty)) subject context runner-argv)
+  (declare (ignore subject))
+  (let ((file (e2e-x11-config-file context "kitty.conf"
+                (with-output-to-string (out)
+                  (format out "font_family DejaVu Sans Mono~%bold_font DejaVu Sans Mono Bold~%italic_font DejaVu Sans Mono Oblique~%bold_italic_font DejaVu Sans Mono Bold Oblique~%font_size 12~%disable_ligatures always~%cursor_blink_interval 0~%initial_window_width 80c~%initial_window_height 24c~%remember_window_size no~%window_padding_width 0~%window_border_width 0~%linux_display_server x11~%enable_audio_bell no~%shell_integration disabled~%allow_remote_control no~%background #000000~%foreground #ffffff~%")
+                  (loop for color in *e2e-x11-palette* for n from 0 do (format out "color~D #~A~%" n color))))))
+    (e2e-x11-spec adapter context
+                  (append (list "kitty" "--config" (namestring file) "--class"
+                                (e2e-x11-safe-name (e2e-context-value context :window-class))
+                                "--name" (e2e-context-value context :window-class)) runner-argv)
+                  :files (list file) :spare 1 :paste :shift-insert)))
+
+(defmethod e2e-discover-window ((adapter (eql :kitty)) context) (e2e-x11-discover context))
+(defmethod e2e-text-rectangle ((adapter (eql :kitty)) context probe) (e2e-x11-text-rectangle context probe))
+(defmethod e2e-action ((adapter (eql :kitty)) context action) (e2e-x11-action adapter context action))
+(defmethod e2e-capture ((adapter (eql :kitty)) context request) (e2e-x11-capture context request))

@@ -1,0 +1,132 @@
+(in-package #:ttest/tests)
+
+(define-test unicode-width)
+
+(define-test unicode-data-hashes
+  :parent unicode-width
+  (let* ((tables (t::default-unicode-width-tables))
+         (root (t::unicode-width-tables-root tables))
+         (manifest (with-open-file (in (merge-pathnames "manifest.lisp" root))
+                     (let ((*read-eval* nil)) (read in)))))
+    (dolist (entry (getf manifest :files))
+      (is equal (getf entry :sha256)
+          (subseq (uiop:run-program (list "sha256sum" (namestring (merge-pathnames (getf entry :path) root)))
+                                   :output :string) 0 64)))))
+
+(define-test unicode-sample-generation
+  :parent unicode-width
+  (load (merge-pathnames "scripts/generate-width-samples.lisp" (t::system-root)))
+  (uiop:with-temporary-file (:pathname first)
+    (uiop:with-temporary-file (:pathname second)
+      (t::write-unicode-width-samples first)
+      (t::write-unicode-width-samples second)
+      (is equal (uiop:read-file-string first) (uiop:read-file-string second))
+      (multiple-value-bind (samples header) (t::load-unicode-width-samples first)
+        (true (<= (length samples) 512))
+        (true (<= (getf header :scalar-count) 384))
+        (true (<= (getf header :sequence-count) 128))
+        (is = 1 (getf (t::unicode-width-sample :latin-combining-acute samples) :expected))
+        (fail (t::unicode-width-sample :nonexistent samples))
+        (dolist (sample samples)
+          (is eq (getf sample :emission) (t::unicode-emission-policy (getf sample :codepoints))))))))
+
+(define-test unicode-scalar-boundaries
+  :parent unicode-width
+  (let ((tables (t::default-unicode-width-tables)))
+    (dolist (entry '((0 0) (1 -1) (31 -1) (32 1) (126 1) (127 -1) (159 -1) (160 1)
+                     (#xad 1) (#x115f 2) (#x1160 0) (#x11ff 0) (#xd7b0 0) (#xd7ff 0)
+                     (#x301 0) (#x903 0) (#x200e 0) (#x2028 0) (#x2029 0)
+                     (#x600 1) (#x4e00 2) (#xff01 2) (#xa1 1) (#x1f1e6 2) (#x1f3fb 2)))
+      (is = (second entry) (t::unicode-scalar-width (first entry) tables)))
+    (fail (t::unicode-scalar-width #xd800 tables))
+    (fail (t::unicode-scalar-width #x110000 tables))))
+
+(define-test unicode-string-boundaries
+  :parent unicode-width
+  (dolist (entry '((() 0) ((65 66) 2) ((#x301) 0) ((65 #x301 #x308) 1)
+                   ((#x2764 #xfe0f) 2) ((#x231a #xfe0e) 1) ((65 #xfe0f) 1)
+                   ((#x1f1e6) 2) ((#x1f1e6 #x1f1e7) 2)
+                   ((#x1f1e6 #x1f1e7 #x1f1e8) 4) ((#x1f1e6 #x1f1e7 #x1f1e8 #x1f1e9) 4)
+                   ((#x1f44d #x1f3fb) 2) ((65 #x1f3fb) 3)
+                   ((#x1f469 #x200d #x1f4bb) 2) ((65 #x200d 66) 1)
+                   ((65 #x200d 3) 1) ((65 3) -1)
+                   ((#x915 #x93e) 2) ((#x915 #x93c #x93e) 2)
+                   ((#x915 #x94d #x937) 2) ((#x915 #x94d #x200d #x937) 2)
+                   ((#xb95 #xbcd #xb95) 2) ((#xc95 #xccd #xc95) 2) ((#xd9a #xdca #xd9a) 2)))
+    (is = (second entry) (t::unicode-string-width (first entry)))))
+
+(define-test unicode-grapheme-break-tests
+  :parent unicode-width
+  (let* ((tables (t::default-unicode-width-tables))
+         (path (merge-pathnames "auxiliary/GraphemeBreakTest.txt" (t::unicode-width-tables-root tables)))
+         (count 0) (mismatches '()))
+    (with-open-file (in path :external-format :utf-8)
+      (loop for line = (read-line in nil) while line
+            for text = (first (t::unicode-data-fields line))
+            unless (zerop (length text))
+              do (let ((codes '()) (boundaries '()) (index 0))
+                   (dolist (token (remove "" (uiop:split-string text :separator '(#\Space #\Tab)) :test #'equal))
+                     (cond ((equal token "÷") (push index boundaries))
+                           ((equal token "×"))
+                           (t (push (parse-integer token :radix 16) codes) (incf index))))
+                   (incf count)
+                   (unless (equal (reverse boundaries) (t::unicode-grapheme-boundaries (reverse codes) tables))
+                     (push (list (reverse codes) (reverse boundaries)) mismatches)))))
+    (is = 0 (length mismatches))
+    (true (> count 500))))
+
+(define-test unicode-independent-oracle
+  :parent unicode-width
+  (let* ((tables (t::default-unicode-width-tables)) (count 0) (mismatches '()) (excluded 0)
+         (discrepancies
+           (with-open-file (in (merge-pathnames "third_party/unicode/wcwidth-oracle/discrepancies.lisp" (t::system-root)))
+             (let ((*read-eval* nil)) (getf (read in) :vectors)))))
+    (with-open-file (in (merge-pathnames "third_party/unicode/wcwidth-oracle/vectors.lisp" (t::system-root)))
+      (let ((*read-eval* nil))
+        (read in)
+        (loop for entry = (read in nil) while entry
+              for actual = (if (getf entry :scalar)
+                               (t::unicode-scalar-width (getf entry :scalar) tables)
+                               (t::unicode-string-width (getf entry :string) tables))
+              do (incf count)
+                 (let ((exception (assoc (getf entry :string) discrepancies :test #'equal)))
+                   (cond (exception
+                          (incf excluded)
+                          (is = (getf (rest exception) :spec-width) actual)
+                          (is = (getf (rest exception) :library-width) (getf entry :width))
+                          (is eq :oracle-only (t::unicode-emission-policy (getf entry :string) tables)))
+                         ((/= actual (getf entry :width))
+                          (push (list entry :actual actual) mismatches)))))))
+    (when mismatches (format t "~&Oracle discrepancies: ~S~%" mismatches))
+    (is = 0 (length mismatches))
+    (is = 6 excluded)
+    (true (> count 14000))))
+
+(define-test unicode-emission-policy
+  :parent unicode-width
+  (let ((tables (t::default-unicode-width-tables)) (violations 0) (checked 0))
+    (loop for code from 0 to #x10ffff
+          when (t::unicode-any-property-p code
+                   '("GC:Cc" "GC:Cf" "GC:Zl" "GC:Zp" "GC:Cs" "GC:Cn"
+                     "Default_Ignorable_Code_Point" "Bidi_Control" "Noncharacter_Code_Point") tables)
+            do (incf checked)
+               (unless (member code '(#xad #x115f #x1160))
+                 (when (eq :cell-advance (t::unicode-emission-policy (list code) tables))
+                   (incf violations)))
+               (unless (member code '(#xad #x115f #x1160 #xfe0e #xfe0f #x200c #x200d))
+                 (dotimes (position 4)
+                   (let* ((base '(#x1f469 #x200d #x1f4bb))
+                          (codes (append (subseq base 0 position) (list code) (subseq base position))))
+                     (when (eq :cell-advance (t::unicode-emission-policy codes tables))
+                       (incf violations))))))
+    (is = 0 violations)
+    (true (> checked 800000))
+    (dolist (code '(#xad #x115f #x1160))
+      (is eq :cell-advance (t::unicode-emission-policy (list code) tables)))
+    (dolist (codes '((#x1f469 #x200d #x1f4bb) (#x915 #x94d #x200c #x937)
+                     (#x915 #x94d #x200d #x937) (#x2764 #xfe0f) (65 #xfe0e)))
+      (is eq :cell-advance (t::unicode-emission-policy codes tables)))
+    (dolist (codes '((#x200c) (#x200d) (#xfe0e) (#xfe0f) (65 #x200d 66)
+                     (65 #x200b) (65 #xfeff) (#x1f469 #x200d 3) (#xd800) (#x110000)
+                     (#x94d #x915)))
+      (is eq :oracle-only (t::unicode-emission-policy codes tables)))))

@@ -10,6 +10,8 @@ The modern spelling (setting 1006) was chosen and the terminal asked about it: t
 
 ![Choosing how mouse reports are spelled as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the SGR mouse encoding comes from (1015 is rxvt-unicode's, adopted by xterm), so xterm is the reference; the picture is xterm's own window.

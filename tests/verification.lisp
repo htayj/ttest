@@ -510,3 +510,53 @@
   (false (has-error-p (spine-catalog (named-behaviour "dec-vt100/cursor/with-level" '("CUP") :level 1))
                       "a spine behaviour needs :level"))
   (true (has-error-p (verification-catalog :verified-provisional '()) "needs a record")))
+
+(define-test reference-plan-roles
+  (dolist (plan '(nil (:subjects (:sim)) (:subjects (:sim) :stand-in t :max-level 2)
+                  (:subjects () :unavailable-reference "Origin adapter unavailable" :cross-check (:ghostty-vt))))
+    (let* ((catalog (verification-catalog :draft nil :reference-impl plan))
+           (standard (t::find-standard catalog :h)))
+      (false (t::reference-plan-problem catalog standard))
+      (when (getf plan :unavailable-reference)
+        (false (t::reference-subject-ids standard))
+        (true (search "Origin adapter unavailable"
+                      (with-output-to-string (stream) (t::print-reference-plan standard stream)))))))
+  (dolist (plan '((:subjects ())
+                  (:subjects (:sim) :unavailable-reference "contradiction" :cross-check (:ghostty-vt))
+                  (:subjects () :unavailable-reference "" :cross-check (:ghostty-vt))
+                  (:subjects () :unavailable-reference "missing")
+                  (:subjects () :unavailable-reference "missing" :cross-check (:ghostty-vt) :max-level 2)
+                  (:subjects () :unavailable-reference "missing" :cross-check (:ghostty-vt) :stand-in nil)
+                  (:subjects (:sim) :subjects (:sim))
+                  (:subjects (:sim) :unknown t)
+                  (:subjects (:sim) :cross-check :ghostty-vt)
+                  (:subjects (:sim) :cross-check (:unknown))))
+    (let ((catalog (verification-catalog :draft nil :reference-impl plan)))
+      (true (t::reference-plan-problem catalog (t::find-standard catalog :h)) "~S" plan)))
+  (let* ((plan '(:subjects () :unavailable-reference "Missing origin" :cross-check (:sim)))
+         (catalog (verification-catalog :verified
+                                        (list (record :verified :reference
+                                                       '((:subject :sim :run "r" :outcome :pass :tier 1))))
+                                        :reference-impl plan))
+         (behaviour (t::find-behaviour catalog "h/cursor/cup")))
+    (setf (t::behaviour-exemplar behaviour) '(:system "sim"))
+    (true (has-error-p catalog ":status :verified exceeds")))
+  (let ((catalog (verification-catalog :verified
+                                       (list (record :verified :reference
+                                                      '((:subject :sim :run "r" :outcome :pass :tier 4)))))))
+    (true (has-error-p catalog ":status :verified exceeds")))
+  (is equal '("dec-vt102" "dec-vt220") t::*emulator-agreement-verifies*))
+
+(define-test (reference-plan-roles cross-check-ceiling)
+  (let* ((plan '(:subjects () :unavailable-reference "Missing origin" :cross-check (:sim)))
+         (catalog (verification-catalog :verified
+                                        (list (record :verified :reference
+                                                       '((:subject :xterm-420 :run "x" :outcome :pass :tier 1)
+                                                         (:subject :ghostty-vt :run "g" :outcome :pass :tier 2))))
+                                        :reference-impl plan))
+         (t::*emulator-agreement-verifies* '("h")))
+    (true (has-error-p catalog ":status :verified exceeds")))
+  (dolist (plan '((:subjects (:sim) :stand-in nil) (:subjects (:sim) :max-level nil)
+                  (:subjects (:sim :sim)) (:subjects (:sim) :cross-check (:ghostty-vt :ghostty-vt))))
+    (let ((catalog (verification-catalog :draft nil :reference-impl plan)))
+      (true (t::reference-plan-problem catalog (t::find-standard catalog :h))))))

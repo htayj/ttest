@@ -496,12 +496,14 @@
 
 (standard :id :kitty-keyboard-protocol :kind :protocol :tier 4 :status :stub :origin :kitty
   :name "kitty comprehensive keyboard protocol (CSI u progressive enhancement)"
+  :reference-impl (:subjects (kitty) :cross-check (ghostty-vt))
   :detection (:query (:csi "?" #\u) (:csi :private "?" :params (:int) :final #\u))
   :deviates (:fixterms :xterm-modified-keys)
   :sources ((:doc :kitty-keyboard-protocol-doc)))
 
 (standard :id :kitty-graphics-protocol :kind :protocol :tier 4 :status :stub :origin :kitty
   :name "kitty terminal graphics protocol (APC G)"
+  :reference-impl (:subjects (kitty))
   :sources ((:doc :kitty-graphics-protocol-doc)))
 
 (standard :id :kitty-text-sizing-osc66 :kind :protocol :tier 4 :status :stub :origin :kitty
@@ -552,6 +554,8 @@
   :name "Synchronized output (DEC private mode 2026)"
   :detection (:decrqm 2026)
   :notes "foot attributes 2026 to terminal-wg, which has no catalog id."
+  :reference-impl (:subjects () :unavailable-reference "Contour origin adapter is outside this wave; origin remains disputed with iTerm2."
+                   :cross-check (ghostty-vt))
   :sources ((:doc :synchronized-output-2026-doc)))
 
 (standard :id :color-scheme-updates-2031 :kind :protocol :tier 4 :status :stub :origin :contour
@@ -569,11 +573,15 @@
   :name "In-band window resize notifications (DEC 2048)"
   :detection (:decrqm 2048)
   :notes "Origin is the rockorager spec (no catalog id)."
+  :reference-impl (:subjects () :unavailable-reference "Originating implementation is not established; library observations are cross-checks only."
+                   :cross-check (ghostty-vt))
   :sources ((:doc :in-band-resize-2048-doc)))
 
 (standard :id :osc8-hyperlinks :kind :protocol :tier 4 :status :stub
   :origin (:disputed :vte :iterm2)
   :name "OSC 8 hyperlinks"
+  :reference-impl (:subjects () :unavailable-reference "VTE origin adapter is outside this wave; origin remains disputed with iTerm2."
+                   :cross-check (ghostty-vt))
   :sources ((:doc :osc8-hyperlinks-doc)))
 
 (standard :id :osc133-semantic-prompts :kind :protocol :tier 4 :status :stub :origin :unverified
@@ -678,6 +686,8 @@
   :parameters ((:unicode :type :version))
   :includes (:unicode-uts51-emoji-presentation)
   :deviates (:terminal-unicode-core)
+  :reference-impl (:subjects () :unavailable-reference "The numerical reference is a pinned algorithm artifact, not a reference terminal; terminal observations are cross-checks only."
+                   :cross-check (ghostty-vt))
   :sources ((:doc :wcwidth-spec-doc)))
 
 (standard :id :terminal-unicode-core :kind :protocol :tier 5 :status :stub :origin :contour
@@ -686,6 +696,8 @@
   :includes (:unicode-uts51-emoji-presentation)
   :deviates (:wcwidth-spec)
   :detection (:decrqm 2027)
+  :reference-impl (:subjects () :unavailable-reference "Contour origin adapter is outside this wave; mode-positive library observations are cross-checks only."
+                   :cross-check (ghostty-vt))
   :sources ((:doc :terminal-unicode-core-doc)))
 
 (standard :id :terminal-wg-bidi :kind :protocol :tier 5 :status :stub

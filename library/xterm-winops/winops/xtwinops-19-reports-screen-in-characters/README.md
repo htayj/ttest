@@ -10,6 +10,8 @@ The terminal was asked how much text would fit on its whole display. The line "T
 
 ![Asking how much text would fit on the whole display as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-winops/winops/xtwinops-19-reports-screen-in-characters#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm added this report to the SunView and dtterm window operations, so it is the reference itself; the picture is xterm's own window.

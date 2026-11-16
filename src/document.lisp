@@ -9,6 +9,11 @@
   '((:pass . "✅") (:fail . "❌") (:deviant . "⚠️") (:unsupported . "🚫")
     (:refused-by-policy . "🔒") (:unobservable . "❔") (:not-applicable . "➖") (:error . "💥")))
 
+(setf *outcome-markers*
+      (append *outcome-markers* '((:needs-interaction . "input needed")
+                                  (:visual-match . "unchanged") (:visual-mismatch . "changed")
+                                  (:visual-unconfirmed . "incomparable"))))
+
 (defun outcome-marker (outcome)
   (or (cdr (assoc outcome *outcome-markers*)) ""))
 

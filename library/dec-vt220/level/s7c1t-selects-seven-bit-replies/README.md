@@ -10,6 +10,8 @@ The heading and explanation remain on screen. The terminal was asked for the cur
 
 ![Seven-bit replies use a two-byte command prefix as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as an eight-bit VT220 (stand-in)** <sub>`xterm-220-8bit 412` · run `2026-11-15T221217Z-1afc`, 2026-11-15T22:12:17Z, test `dec-vt220/level/s7c1t-selects-seven-bit-replies#demo`</sub>
 
 *Caveat:* Stand-in: xterm configured as an eight-bit VT220, not DEC VT220 firmware.

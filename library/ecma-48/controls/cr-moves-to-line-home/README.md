@@ -10,6 +10,8 @@ A covers the dot at row 8, column 1. It was written after the control was sent f
 
 ![Returning to the start of a line as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T220308Z-7f0d`, 2026-11-15T22:03:08Z, test `ecma-48/controls/cr-moves-to-line-home#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware in terminal-simulator, not physical hardware. The VT100 is an early implementer, not ECMA-48 itself. Its CRT effect curves and glows slightly.

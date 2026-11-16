@@ -8,6 +8,30 @@
 
 (defgeneric transport-read (transport timeout))
 
+(defgeneric transport-input-capabilities (transport))
+
+(defmethod transport-input-capabilities (transport)
+  (declare (ignore transport))
+  nil)
+
+(defgeneric transport-inject (transport action))
+
+(defmethod transport-inject (transport action)
+  (declare (ignore transport action))
+  (list :status :unavailable :reason "input injection is unavailable" :observed nil))
+
+(defgeneric transport-cell-link (transport row col))
+
+(defmethod transport-cell-link (transport row col)
+  (declare (ignore transport row col))
+  (values nil nil))
+
+(defgeneric transport-dimensions (transport))
+
+(defmethod transport-dimensions (transport)
+  (declare (ignore transport))
+  nil)
+
 (defmacro with-transport ((var transport) &body body)
   `(let ((,var ,transport))
      (unwind-protect
@@ -45,6 +69,16 @@
    (quiet-limit :initarg :quiet-limit :initform 1 :reader tty-transport-quiet-limit)
    (fd :initform nil :accessor tty-transport-fd)
    (saved-termios :initform nil :accessor tty-transport-saved-termios)))
+
+(defmethod transport-dimensions ((transport tty-transport))
+  (let ((size (make-array 8 :element-type '(unsigned-byte 8) :initial-element 0)))
+    (sb-sys:with-pinned-objects (size)
+      (multiple-value-bind (ok errno)
+          (sb-unix:unix-ioctl (tty-open-fd transport) #x5413 (sb-sys:vector-sap size))
+        (unless ok
+          (transport-failure "TIOCGWINSZ failed: ~A" (sb-int:strerror errno)))))
+    (flet ((word (offset) (+ (aref size offset) (ash (aref size (1+ offset)) 8))))
+      (list :rows (word 0) :cols (word 2) :pixel-width (word 4) :pixel-height (word 6)))))
 
 (defun make-raw-termios (termios)
   (setf (sb-posix:termios-lflag termios)

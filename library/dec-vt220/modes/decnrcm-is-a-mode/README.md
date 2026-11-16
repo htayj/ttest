@@ -10,6 +10,8 @@ The terminal was asked to switch to national alphabets. On a terminal that can r
 
 ![Switching between national and international alphabets as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `2026-11-15T195225Z-cc07`, 2026-11-15T19:52:25Z, test `dec-vt220/modes/decnrcm-is-a-mode#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware. The switch is read back with DECRQM, a VT320 report a real VT220 does not have.

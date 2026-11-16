@@ -316,8 +316,8 @@
   (with-results-directory (directory)
     (let ((run-path (merge-pathnames "run.lisp" directory))
           (known-path (merge-pathnames "known.lisp" directory)))
-      (let ((gaps (count :pass (t::run-results (scorecard-run :tmux-like t :da1 "?1;2;4c"))
-                         :key #'t::result-outcome :test-not #'eq)))
+      (let ((gaps (length (t::known-entries
+                           (t::known-from-run (scorecard-run :tmux-like t :da1 "?1;2;4c"))))))
       (t::write-run (scorecard-run :tmux-like t :da1 "?1;2;4c") run-path)
       (multiple-value-bind (code output) (scorecard-main "score" (namestring run-path))
         (is = 0 code)
@@ -594,3 +594,26 @@
     (true (search warning (scorecard-markdown-of score)))
     (true (search warning (t::render-html-body (t::scorecard-document score) nil)))
     (is eq :pass (t::result-outcome result))))
+
+(define-test e2e-two-axis-outcomes)
+
+(define-test score-conformance-visual-product
+  :parent e2e-two-axis-outcomes
+  (let ((catalog (scorecard-fixture-text (fixture-catalog))))
+    (dolist (outcome '(nil :pass :fail :deviant :unsupported :not-applicable :unobservable
+                       :needs-interaction :refused-by-policy :error))
+      (dolist (visual '(nil :visual-match :visual-mismatch :visual-unconfirmed))
+        (let* ((run (scorecard-run)) (result (first (t::run-results run))))
+          (setf (t::run-results run) (list result)
+                (t::result-conformance result) (and outcome (list :outcome outcome :tier 1))
+                (t::result-visual result) (and visual (list (list :snapshot "demo" :outcome visual :tier 4))))
+          (t::project-result result)
+          (let* ((score (t::score-run run catalog))
+                 (entry (first (getf score :behaviours)))
+                 (row (first (getf score :provisional))))
+            (is eq (or outcome :unobservable) (getf entry :outcome))
+            (is eq visual (getf entry :visual))
+            (is = (if (member outcome '(:pass :fail :deviant :unsupported)) 1 0) (getf row :determinable))
+            (is = (if (eq outcome :pass) 1 0) (getf row :pass))
+            (is = (if (member outcome '(:fail :deviant :unsupported)) 1 0)
+                (length (t::known-entries (t::known-from-run run))))))))))

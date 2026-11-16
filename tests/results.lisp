@@ -229,3 +229,70 @@
   (true (t::evidence-item-p '(:kind :gif :path "legacy.gif")))
   (false (t::verified-animation-p '(:kind :gif :path "unverified.gif")))
   (true (t::evidence-item-p '(:kind :png :path "old.png"))))
+
+(define-test e2e-two-axis-outcomes
+  :parent "results"
+  (dolist (outcome (cons nil (cons :not-applicable t::*outcome-severity*)))
+    (dolist (visual '(nil :visual-match :visual-mismatch :visual-unconfirmed))
+      (let* ((observations (and visual (list (list :snapshot "demo" :outcome visual :tier 4))))
+             (result (t::project-result
+                      (t::make-result :test-id "s/g/b#case" :behaviour-id "s/g/b"
+                                      :conformance (and outcome (list :outcome outcome :tier 1))
+                                      :visual observations))))
+        (is eq outcome (t::result-conformance-outcome result))
+        (is eq (or outcome visual :unobservable) (t::result-outcome result))
+        (is = (if outcome 1 4) (t::result-tier result))
+        (is eq outcome (t::combined-conformance-outcome (list result)))
+        (is eq visual (t::combined-visual-outcome observations))
+        (is eq (if (member outcome '(nil :not-applicable)) :pass outcome)
+            (t::combined-conformance-outcome
+             (list result (t::make-result :outcome :pass))))
+        (when (and outcome (not (member outcome '(:pass :not-applicable))))
+          (is eq outcome (t::combined-conformance-outcome
+                          (list result (t::make-result :outcome :pass)))))
+        (with-results-directory (directory)
+          (let ((path (merge-pathnames "axes.lisp" directory))
+                (run (t::make-run :id "r" :subject "s" :standard-id "s"
+                                  :environment nil
+                                  :e2e '(:schema 1 :instance "i") :results (list result))))
+            (t::write-run run path)
+            (t::e2e-write-completion path "r" (list (t::result-test-id result)) '("axes.lisp"))
+            (let ((copy (t::read-run path)))
+              (is equal (t::run-environment run) (t::run-environment copy))
+              (is equal (t::result-conformance result)
+                  (t::result-conformance (first (t::run-results copy)))))
+            (when (null outcome)
+              (false (t::known-entries (t::known-from-run run)))
+              (false (t::compare-known run (t::make-known :subject "s"))))))))))
+
+(define-test two-axis-rejects-disagreement
+  :parent "results"
+  (with-results-directory (directory)
+    (let* ((run (t::make-run :id "r" :subject "s" :standard-id "s"
+                             :results (list (t::make-result :outcome :fail
+                                                           :conformance '(:outcome :pass :tier 1)))))
+           (path (merge-pathnames "run.lisp" directory)))
+      (fail (t::write-run run path) 't::data-error)
+      (false (probe-file path)))))
+
+(define-test atomic-run-preserves-old-generation
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((path (merge-pathnames "run.lisp" directory)) (run (results-sample-run)))
+      (t::write-run run path)
+      (let ((before (uiop:read-file-string path)))
+        (setf (t::run-probe run) (list :invalid (t::make-control)))
+        (fail (t::write-run run path) 't::ttest-error)
+        (is equal before (uiop:read-file-string path))
+        (is = 1 (length (uiop:directory-files directory)))))))
+
+(define-test atomic-e2e-refuses-overwrite
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((path (merge-pathnames "run.lisp" directory)) (run (results-sample-run)))
+      (setf (t::run-e2e run) '(:schema 1))
+      (t::write-run run path)
+      (let ((before (uiop:read-file-string path)))
+        (fail (t::write-run run path) 'error)
+        (is equal before (uiop:read-file-string path))
+        (is = 1 (length (uiop:directory-files directory)))))))

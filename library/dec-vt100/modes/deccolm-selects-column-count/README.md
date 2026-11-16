@@ -10,6 +10,8 @@ The screen is in 132-column mode, so the characters are narrower and the ruler o
 
 ![Switching between 80 and 132 columns as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221353Z-757c`, 2026-11-15T22:13:53Z, test `dec-vt100/modes/deccolm-selects-column-count#demo`</sub>
 
 *Caveat:* Stand-in: xterm in VT102 mode, not genuine VT100 firmware. The terminal-simulator VT100 firmware capture passes its cursor checks but the 132-column ruler is visibly short; xterm draws this demo correctly. The discrepancy persists after a two-second capture delay.

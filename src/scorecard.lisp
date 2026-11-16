@@ -7,7 +7,7 @@
     (:provisional "provisional" (:verified :verified-provisional :draft))))
 
 (defparameter *tallied-outcomes*
-  '(:pass :fail :deviant :unsupported :refused-by-policy :unobservable :error))
+  '(:pass :fail :deviant :unsupported :refused-by-policy :unobservable :needs-interaction :error))
 
 (defun ratio-or-nil (numerator denominator)
   (and (plusp denominator) (/ numerator denominator)))
@@ -137,6 +137,9 @@
                                 :status (if behaviour (behaviour-status behaviour) :unknown)
                                 :required (if behaviour (behaviour-required behaviour) t)
                                 :outcome outcome
+                                :visual (combined-visual-outcome
+                                         (loop for result in (behaviour-results run id)
+                                               append (result-visual result)))
                                 :results (behaviour-results run id)
                                 :unmet-assumptions (unmet-assumptions catalog behaviour outcomes overridden)
                                 (plain-fields behaviour (find-override catalog id overridden-in))))))
@@ -188,6 +191,14 @@
       (reduce #'max behaviours :key (lambda (entry) (or (getf entry :level) 0))
                                :initial-value level))))
 
+(defun run-claim-role (run catalog)
+  (when (run-e2e run)
+    (let ((subject (gethash (run-subject run) (catalog-subjects catalog))))
+      (if (and subject
+               (some (lambda (claim) (member (run-standard-id run) (linearize catalog claim) :test #'equal))
+                     (subject-declared-claims subject)))
+          :declared :cross-check))))
+
 (defun score-run (run catalog)
   (let* ((standard-id (run-standard-id run))
          (standard (find-standard catalog standard-id))
@@ -201,10 +212,13 @@
                   :version (run-version run))
             (subject-plain-fields catalog (run-subject run))
             (list :standard standard-id
+                  :claim-role (run-claim-role run catalog)
                   :standard-name (standard-name standard)
                   :nixpkgs (run-nixpkgs run)
                   :catalog-rev (run-catalog-rev run)
                   :backend (run-backend run)
+                  :environment (run-environment run)
+                  :e2e (run-e2e run)
                   :probe (run-probe run))
             (loop for (key nil statuses) in *score-sets*
                   append (list key (set-rows standard-id order behaviours statuses)))
@@ -473,8 +487,14 @@
     (:grid (join-inlines (mapcar #'expected-grid-clause-inlines (rest expected)) ", and "))
     (t (inlines (list :code (prin1-to-string expected))))))
 
+(defun input-octets-text (octets)
+  (format nil "~{~2,'0X~^ ~} |~A|" (coerce octets 'list)
+          (map 'string (lambda (octet) (if (<= 32 octet 126) (code-char octet) #\.)) octets)))
+
 (defun observation-inlines (observed)
   (case (first observed)
+    (:input (inlines "input bytes " (list :code (input-octets-text (getf (rest observed) :actual)))
+                     (format nil " (~(~A~))" (or (getf (rest observed) :input-source) :gui))))
     (:cursor (inlines (format nil "it reported ~A" (position-text (second observed) (third observed)))))
     (:reply (if (rest observed)
                 (inlines "it answered "
@@ -644,6 +664,27 @@
      (when unscored
        (unscored-blocks entry unscored)))))
 
+(defun visual-regression-blocks (entry)
+  (let ((observations (loop for result in (getf entry :results) append (result-visual result))))
+    (when observations
+      (list (list :paragraph
+                  (inlines (format nil "Visual regression: ~(~A~). This compares a reviewed baseline, not conformance."
+                                   (getf entry :visual))))
+            (list :table (mapcar #'inlines '("snapshot" "regression" "reason"))
+                  (mapcar (lambda (item)
+                            (list (inlines (princ-to-string (getf item :snapshot)))
+                                  (inlines (string-downcase (symbol-name (getf item :outcome))))
+                                  (inlines (or (getf item :reason) "")))) observations))))))
+
+(defun capture-environment-blocks (score)
+  (let ((environment (getf score :environment)))
+    (when environment
+      (list (list :paragraph
+                  (inlines (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~S; crop ~S."
+                                   (getf environment :terminal) (getf environment :font-size)
+                                   (getf environment :renderer) (getf environment :geometry)
+                                   (getf environment :crop))))))))
+
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
         (results (getf entry :results))
@@ -659,6 +700,12 @@
      (evidence-blocks score results (format nil "~A on ~A" (entry-title entry) subject-title)
                       card-directory directory)
      (problem-blocks entry)
+     (visual-regression-blocks entry)
+     (when (and (eq :pass (getf entry :outcome)) (getf entry :visual))
+       (list (list :paragraph (inlines "The conformance pass covers byte/grid assertions, not visual semantics."))))
+     (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
+                                       (result-evidence result))) results)
+       (list (list :paragraph (inlines "Nondeterministic capture: baseline comparison and import are unavailable."))))
      (list (list :paragraph
                  (inlines (list :link (list :behaviour id (and overridden-in (override-anchor overridden-in)))
                                 "Compare with the original")))
@@ -881,6 +928,12 @@
                                                 (and (getf score :version) (inlines " " (getf score :version)))
                                                 " · standard " (list :code (getf score :standard))
                                                 " · run " (list :code (getf score :run-id)))))))
+      (when (getf score :claim-role)
+        (list (list :paragraph
+                    (inlines (if (eq :declared (getf score :claim-role))
+                                 "Scope: declared claim."
+                                 "Scope: cross-check only; this terminal does not declare this claim.")))))
+      (capture-environment-blocks score)
       (summary-blocks behaviours)
       (loop for entry in behaviours
             append (behaviour-section-blocks score entry card-directory directory))
