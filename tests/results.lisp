@@ -305,3 +305,27 @@
       (fail (t::write-new-text-file path "replacement") error)
       (is equal "complete failing run" (uiop:read-file-string path))
       (is = 1 (length (uiop:directory-files directory))))))
+
+(define-test repeat-needs-primary-generation
+  :parent "results"
+  (with-results-directory (directory)
+    (let* ((primary (merge-pathnames "generation.lisp" directory))
+           (repeat (merge-pathnames "generation.lisp.repeat.lisp" directory))
+           (run (t::make-run :id "repeat" :subject "s" :standard-id "s"
+                            :e2e '(:schema 1 :paired-run "primary")
+                            :results (list (t::make-result :test-id "s/g/b#one" :behaviour-id "s/g/b"
+                                                         :subject "s" :run-id "repeat" :outcome :fail)))))
+      (t::write-run run repeat)
+      (t:e2e-write-completion repeat "repeat" '("s/g/b#one") '("generation.lisp.repeat.lisp"))
+      (fail (t::read-run repeat) t::protocol-error)
+      (setf (t::run-id run) "primary" (t::run-e2e run) '(:schema 1))
+      (t::write-run run primary)
+      (fail (t::read-run repeat) t::protocol-error)
+      (t:e2e-write-completion primary "primary" '("s/g/b#one")
+                              '("generation.lisp" "generation.lisp.repeat.lisp"
+                                "generation.lisp.repeat.lisp.complete.lisp"))
+      (is equal "repeat" (t::run-id (t::read-run repeat)))
+      (delete-file (t::e2e-completion-path primary))
+      (t:e2e-write-completion primary "other" '("s/g/b#one")
+                              '("generation.lisp" "generation.lisp.repeat.lisp"))
+      (fail (t::read-run repeat) t::protocol-error))))

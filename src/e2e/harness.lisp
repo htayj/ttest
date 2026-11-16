@@ -329,9 +329,10 @@
   (unwind-protect
        (when (e2e-context-value context :window)
          (e2e-action adapter context '(:kind :release-all)))
-    (when (eq :x11 (getf (find-e2e-adapter adapter) :display))
-      (e2e-x11-stop context))
-    (e2e-stop-process process))
+    (unwind-protect
+         (when (eq :x11 (getf (find-e2e-adapter adapter) :display))
+           (e2e-x11-stop context))
+      (e2e-stop-process process)))
   (when (uiop:process-alive-p process) (control-fail "Terminal survived cleanup"))
   (when (eq :x11 (getf (find-e2e-adapter adapter) :display))
     (e2e-x11-assert-input-released))

@@ -647,7 +647,9 @@
                      (write-run run out)
                      (e2e-write-completion out (run-id run) (mapcar #'result-test-id (run-results run))
                                            (e2e-run-files run out))
+                     (publication-fault-point :before-finished out)
                      (control-finished controller 0 (file-namestring out))
+                     (publication-fault-point :after-finished out)
                      0))))
           (when controller (close-control controller)))))))
 

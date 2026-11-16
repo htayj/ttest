@@ -90,20 +90,18 @@
         (error (condition) (e2e-stop-wayland context) (error condition))))))
 
 (defun e2e-stop-wayland (context)
-  (let ((process (e2e-context-value context :wayland-process))
-        (fd (e2e-context-value context :wayland-runtime-fd)))
+  (let ((fd (e2e-context-value context :wayland-runtime-fd))
+        (failure nil))
     (unwind-protect
-         (progn
-           (e2e-stop-process (e2e-context-value context :wayland-event-process))
-           (setf (e2e-context-value context :wayland-event-process) nil
-                 (e2e-context-value context :observe-geometry-events) nil)
-           (e2e-stop-process (e2e-context-value context :wayland-keyboard-process))
-           (setf (e2e-context-value context :wayland-keyboard-process) nil)
-           (when process (e2e-stop-process process)))
+         (dolist (key '(:wayland-event-process :wayland-keyboard-process :wayland-process))
+           (handler-case (e2e-stop-process (e2e-context-value context key))
+             (error (condition) (unless failure (setf failure condition))))
+           (setf (e2e-context-value context key) nil))
       (when fd (sb-posix:close fd))
-      (setf (e2e-context-value context :wayland-process) nil
+      (setf (e2e-context-value context :observe-geometry-events) nil
             (e2e-context-value context :wayland-runtime-fd) nil
-            (e2e-context-value context :wayland-environment) nil)))
+            (e2e-context-value context :wayland-environment) nil))
+    (when failure (error failure)))
   t)
 
 (defun e2e-wayland-start-events (context)

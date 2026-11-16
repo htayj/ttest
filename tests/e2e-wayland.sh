@@ -8,6 +8,12 @@ while (($#)); do
         *) printf 'Unknown argument: %s\n' "$1" >&2; exit 2 ;;
     esac
 done
+case "$fixture" in
+    resource-faults)
+        [[ "$out" == /* && ! -e "$out" ]] || exit 64
+        root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+        exec python3 -I "$root/tests/e2e-resource-faults.py" "$root" "$out" wayland ;;
+esac
 [[ "$fixture" == adapter-admission && "$out" == /* ]] || { echo 'Use --fixture adapter-admission --out ABSOLUTE-DIRECTORY' >&2; exit 2; }
 [[ ! -e "$out" ]] || { echo 'Output directory already exists' >&2; exit 2; }
 : "${TTEST_E2E_FONT_DIR:?Set to pinned DejaVu share/fonts/truetype directory}"

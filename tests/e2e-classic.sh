@@ -11,7 +11,224 @@ while (( $# )); do
     esac
 done
 case $fixture in
-    route-smoke|geometry-transitions) ;;
+    publication-faults)
+        [[ $out == /* && ! -e $out ]] || exit 64
+        : "${XDG_CACHE_HOME:?task-specific cache required}"
+        : "${TTEST_E2E_DISPLAY_MIN:?assigned display range required}"
+        : "${TTEST_E2E_DISPLAY_MAX:?assigned display range required}"
+        exec python3 -I "$root/tests/e2e-public-faults.py" --publication-matrix "$root" "$out" ;;
+    resource-faults)
+        [[ $out == /* && ! -e $out ]] || exit 64
+        exec python3 -I "$root/tests/e2e-resource-faults.py" "$root" "$out" classic ;;
+    route-smoke) ;;
+    geometry-transitions)
+        [[ $out == /* && ! -e $out ]] || exit 64
+        : "${TTEST_E2E_FONTCONFIG:?pinned font configuration required}"
+        : "${XDG_CACHE_HOME:?task-specific cache required}"
+        mkdir -p "$out"
+        printf '%q ' "$0" --fixture "$fixture" --out "$out" > "$out/command.txt"
+        printf '\n' >> "$out/command.txt"
+        printf '(:fixture :geometry-transitions :status :partial :reason "Required native matrix has not completed")\n' > "$out/result.lisp"
+        export TTEST_G_ROOT=$root TTEST_G_OUT=$out
+        python3 -I - "$out" <<'PY'
+import pathlib, sys
+root = pathlib.Path(sys.argv[1])
+for route in ('deccolm', 'decscpp', 'decsnls', 'unsolicited', 'destroyed', 'restore'):
+    catalog = root / route / 'catalog'
+    (catalog / 'standards/geometry/behaviours').mkdir(parents=True)
+    (catalog / 'subjects').mkdir()
+    (catalog / 'standards/index.lisp').write_text('(standard :id :geometry :kind :spec :status :draft :name "Native geometry fixture")\n')
+    (catalog / 'standards/sources.lisp').write_text('(source :id :fixture :title "Local native geometry fixture" :url "https://example.invalid/fixture" :edition "1" :retrieved "2026-11-16")\n')
+    (catalog / 'subjects/xterm.lisp').write_text('(subject :id :xterm :program "xterm" :version "fixture" :declared-claims (:geometry) :config (:backend :tty :e2e-adapter :xterm) :plain-title "Disposable xterm" :explain "A fresh window for native geometry checks.")\n')
+    expand, restore, edge = {
+        'deccolm': ('(:csi "?3" #\\h)', '(:csi "?3" #\\l)', '24 132'),
+        'decscpp': ('(:csi "132$" #\\|)', '(:csi "80$" #\\|)', '24 132'),
+        'decsnls': ('(:csi "30*" #\\|)', '(:csi "24*" #\\|)', '30 80'),
+    }.get(route, ('(:csi "?3" #\\h)', '(:csi "?3" #\\l)', '24 132'))
+    steps = f'''(:send {expand} (:csi "999;999" #\\H)) (:expect-cursor {edge})
+        (:send (:csi "2;1" #\\H) (:text "EXPANDED {route}")) (:snapshot :name "expanded")'''
+    if route in ('deccolm', 'decscpp', 'decsnls'):
+        steps += f'''(:send {restore} (:csi "999;999" #\\H)) (:expect-cursor 24 80)
+        (:send {expand} {restore} (:csi "999;999" #\\H)) (:expect-cursor 24 80)
+        (:send (:csi "2;1" #\\H) (:text "RESTORED {route}")) (:snapshot :name "restored")'''
+    text = f'''(behaviour :id geometry/native/transition :origin :geometry :status :draft
+ :title "Native {route} transitions" :description "Observe requested changes and startup restoration."
+ :plain-title "Changing the window size" :explain "The window grows and shows its transition name on the second row."
+ :you-should-see "EXPANDED {route} in the enlarged window, then RESTORED {route} at the ordinary size on successful routes. Fault routes deliberately stop at the expanded window."
+ :sequences ({expand}) :sources ((:doc :fixture))
+ :exemplar (:system :xterm :caveat "Local harness fixture, not a standards exemplar.")
+ :area :geometry :observability (:cursor) :encoding-axis :any :detection :none
+ :tests ((test :slug :transition :kind :cursor :steps ({steps}))))
+'''
+    if route in ('unsolicited', 'destroyed', 'restore'):
+        text += '''(behaviour :id geometry/native/next :origin :geometry :status :draft
+ :title "Must not run after abort" :description "A scheduler guard."
+ :plain-title "Unreachable second window" :explain "No second window should start after the fault."
+ :you-should-see "Nothing: the failed first window stops the generation."
+ :assumes (geometry/native/transition) :sequences ((:csi "1;1" #\\H)) :sources ((:doc :fixture))
+ :exemplar (:system :xterm :caveat "Local harness fixture.") :area :geometry :observability (:cursor)
+ :encoding-axis :any :detection :none :tests ((test :slug :next :kind :cursor :steps ((:expect-cursor 1 1) (:snapshot)))))
+'''
+    (catalog / 'standards/geometry/behaviours/cases.lisp').write_text(text)
+PY
+        cat > "$out/cli.lisp" <<'LISP'
+(require :asdf)
+(asdf:load-asd (merge-pathnames "ttest.asd" (uiop:ensure-directory-pathname (uiop:getenv "TTEST_G_ROOT"))))
+(asdf:load-system :ttest/e2e)
+(in-package :ttest)
+(defmethod e2e-action :around ((adapter (eql :xterm)) context action)
+  (let ((route (uiop:getenv "TTEST_G_ROUTE")))
+    (when (and (e2e-context-value context :admitted)
+               (eq :finish-case (getf action :kind))
+               (not (e2e-context-value context :geometry-fixture-fired)))
+      (setf (e2e-context-value context :geometry-fixture-fired) t)
+      (let ((work (e2e-context-value context :work-directory)))
+        (assert (e2e-context-value context :xgeometry-process))
+        (let ((old (e2e-context-value context :display-width 1920)))
+          (unwind-protect
+               (progn
+                 (setf (e2e-context-value context :display-width) 1280)
+                 (assert (handler-case (progn (e2e-check-display-fit context 24 132) nil)
+                           (protocol-error () t)))
+                 (write-data-forms '((:display-width 1280 :requested (24 132) :rejected t))
+                                   (merge-pathnames "fit-rejection.lisp" work)))
+            (setf (e2e-context-value context :display-width) old)))
+        (when (member route '("unsolicited" "destroyed" "restore") :test #'equal)
+          (assert (equal '(24 132) (e2e-context-value context :geometry)))
+          (write-data-forms (list (list :route route :admitted t :before '(24 132) :requested-restore '(24 80)))
+                            (merge-pathnames "fault.lisp" work))
+          (write-data-forms (list (reverse (e2e-context-value context :xgeometry-records)))
+                            (merge-pathnames "fault-events.lisp" work))
+          (let ((id (getf (e2e-context-value context :window) :id)))
+            (cond
+              ((equal route "unsolicited")
+               (let ((rect (e2e-context-value context :text-rectangle)))
+                 (e2e-x11-command (list "xdotool" "windowsize" id
+                                       (princ-to-string (* 81 (getf rect :cell-width)))
+                                       (princ-to-string (* 24 (getf rect :cell-height))))))
+               (unwind-protect (e2e-xgeometry-boundary context nil)
+                 (write-data-forms (list (reverse (e2e-context-value context :xgeometry-records)))
+                                   (merge-pathnames "fault-events.lisp" work))))
+              ((equal route "destroyed")
+               (e2e-x11-command (list "xdotool" "windowkill" id)))
+              (t
+               (let ((original (symbol-function 'e2e-x11-resize)))
+                 (unwind-protect
+                      (progn
+                        (setf (symbol-function 'e2e-x11-resize)
+                              (lambda (owned rows cols)
+                                (assert (eq owned context))
+                                (assert (equal (list rows cols) '(24 80)))
+                                (write-data-forms '((:restoration-entered t :requested (24 80) :fault :destroy-window))
+                                                  (merge-pathnames "restore-attempt.lisp" work))
+                                (e2e-x11-command (list "xdotool" "windowkill" id))
+                                (funcall original owned rows cols)))
+                        (return-from e2e-action (call-next-method)))
+                   (setf (symbol-function 'e2e-x11-resize) original)))))))))
+    (call-next-method)))
+(let ((original (symbol-function 'call-with-e2e-display)))
+  (setf (symbol-function 'call-with-e2e-display)
+        (lambda (context command &rest options)
+          (assert (equal (third command) (namestring (merge-pathnames "bin/ttest" (system-root)))))
+          (apply original context
+                 (append (subseq command 0 2)
+                         (list "sbcl" "--script" (namestring (merge-pathnames "cli.lisp"
+                                                    (uiop:ensure-directory-pathname (uiop:getenv "TTEST_G_OUT")))))
+                         (nthcdr 3 command))
+                 options))))
+(uiop:quit (script-main (rest sb-ext:*posix-argv*)))
+LISP
+        partial=0
+        for route in deccolm decscpp decsnls unsolicited destroyed restore; do
+            code=0
+            TTEST_G_ROUTE=$route sbcl --script "$out/cli.lisp" e2e --terminal xterm --standard geometry --include-draft \
+                --catalog-root "$out/$route/catalog" --repeat-captures 2 --work-dir "$out/$route/work" \
+                --out "$out/$route/public.lisp" > "$out/$route/control.log" 2>&1 || code=$?
+            printf '%s\t%s\n' "$route" "$code" >> "$out/status.tsv"
+            case $route in
+                deccolm|decscpp|decsnls) [[ $code == 0 ]] || partial=1 ;;
+                *) [[ $code != 0 ]] || partial=1 ;;
+            esac
+        done
+        cat > "$out/check.lisp" <<'LISP'
+(require :asdf)
+(asdf:load-asd (merge-pathnames "ttest.asd" (uiop:ensure-directory-pathname (uiop:getenv "TTEST_G_ROOT"))))
+(asdf:load-system :ttest/e2e)
+(in-package :ttest)
+(let ((root (uiop:ensure-directory-pathname (uiop:getenv "TTEST_G_OUT"))))
+  (dolist (route '("deccolm" "decscpp" "decsnls"))
+    (let* ((base (merge-pathnames (format nil "~A/" route) root))
+           (receipts (e2e-read-object (merge-pathnames "work/receipts.lisp" base))))
+      (assert (= 2 (length receipts)))
+      (assert (getf (run-e2e (read-run (merge-pathnames "public.lisp" base))) :admitted))
+      (dolist (receipt receipts)
+        (assert (getf receipt :admitted))
+        (assert (eq :verified (getf receipt :cleanup)))
+        (assert (eq :pass (getf receipt :outcome))))
+      (dolist (replay '(1 2))
+        (let* ((work (merge-pathnames (format nil "work/instances/~D/1/" replay) base))
+               (records (e2e-read-object (merge-pathnames "geometry-events.lisp" work)))
+               (all-events (remove-if-not (lambda (r) (eq :configure (getf r :type))) records))
+               (events (nthcdr 2 all-events))
+               (heights (string= route "decsnls"))
+               (sizes (mapcar (lambda (r) (getf r (if heights :height :width))) events)))
+          (assert (getf (e2e-read-object (merge-pathnames "fit-rejection.lisp" work)) :rejected))
+          (let* ((shard (read-unpublished-run (merge-pathnames "shard.lisp" work)))
+                 (captures (mapcar (lambda (item) (getf item :capture))
+                                   (result-evidence (first (run-results shard))))))
+            (assert (equal '(3 6) (mapcar (lambda (item) (getf item :geometry-epoch)) captures)))
+            (assert (equal (list (if heights '(0 0 800 570) '(0 0 1320 456)) '(0 0 800 456))
+                           (mapcar (lambda (item) (getf item :crop)) captures))))
+          (assert (= 6 (length all-events)))
+          (assert (equal '(1000 800) (mapcar (lambda (r) (getf r :width)) (subseq all-events 0 2))))
+          (assert (equal '(570 456) (mapcar (lambda (r) (getf r :height)) (subseq all-events 0 2))))
+          (assert (= 4 (length events)))
+          (assert (equal sizes (if heights '(570 456 570 456) '(1320 800 1320 800))))
+          (assert (every (lambda (r) (and (plusp (getf r :boundary)) (not (getf r :synthetic)))) events))
+          (assert (= (getf (third events) :boundary) (getf (fourth events) :boundary)))
+          (dolist (event events)
+            (assert (find-if (lambda (r) (and (eq :fence (getf r :type))
+                                             (= (getf r :boundary) (getf event :boundary))
+                                             (< (getf r :ns) (getf event :ns)))) records))
+            (assert (find-if (lambda (r) (and (eq :fence (getf r :type))
+                                             (= 0 (getf r :boundary))
+                                             (>= (getf r :sequence) (getf event :sequence))
+                                             (>= (getf r :ns) (getf event :ns)))) records)))))))
+  (dolist (route '("unsolicited" "destroyed" "restore"))
+    (let* ((base (merge-pathnames (format nil "~A/" route) root))
+           (work (merge-pathnames "work/instances/1/1/" base)))
+      (assert (getf (e2e-read-object (merge-pathnames "fault.lisp" work)) :admitted))
+      (assert (probe-file (merge-pathnames "work/failure.lisp" base)))
+      (assert (probe-file (merge-pathnames "cleanup.lisp" work)))
+      (assert (not (probe-file (merge-pathnames "public.lisp" base))))
+      (assert (not (probe-file (merge-pathnames "public.lisp.complete.lisp" base))))
+      (assert (not (probe-file (merge-pathnames "work/aggregate.lisp" base))))
+      (assert (not (probe-file (merge-pathnames "work/instances/1/2/plan.lisp" base))))
+      (assert (not (probe-file (merge-pathnames "work/instances/2/1/plan.lisp" base))))
+      (let* ((records (e2e-read-object (merge-pathnames "fault-events.lisp" work)))
+             (events (remove-if-not (lambda (r) (eq :configure (getf r :type))) records)))
+        (assert (>= (length events) 3))
+        (assert (= 1320 (getf (third events) :width)))
+        (assert (plusp (getf (third events) :boundary)))
+        (assert (not (getf (third events) :synthetic))))
+      (when (string= route "restore")
+        (assert (getf (e2e-read-object (merge-pathnames "restore-attempt.lisp" work)) :restoration-entered)))
+      (when (string= route "unsolicited")
+        (let* ((records (e2e-read-object (merge-pathnames "fault-events.lisp" work)))
+               (last (car (last records))))
+          (assert (eq :configure (getf last :type)))
+          (assert (= 0 (getf last :boundary)))
+          (assert (= 810 (getf last :width)))))))
+  (format t "~&Native geometry routes verified.~%"))
+LISP
+        sbcl --script "$out/check.lisp" > "$out/verification.log" 2>&1 || partial=1
+        cat "$out"/*/control.log > "$out/control.log"
+        python3 -I "$root/tests/e2e-fixture-receipts.py" geometry-write "$out" >> "$out/verification.log" 2>&1 || partial=1
+        python3 -I "$root/tests/e2e-fixture-receipts.py" geometry-verify "$out" >> "$out/verification.log" 2>&1 || partial=1
+        (( partial == 0 )) || exit 69
+        printf '(:fixture :geometry-transitions :status :done :routes (:deccolm :decscpp :decsnls) :replays 2 :native :xsync-fenced :fit-1280 :rejected :unsolicited :aborted :destroyed-window :aborted :failed-restoration :aborted)\n' > "$out/result.lisp.tmp"
+        mv "$out/result.lisp.tmp" "$out/result.lisp"
+        exit 0 ;;
     adapter-admission)
         [[ $out == /* && ! -e $out && $group =~ ^(classic|gpu|xterm)$ ]] || exit 64
         : "${TTEST_E2E_FONTCONFIG:?pinned font configuration required}"
@@ -47,9 +264,12 @@ LISP
         printf '%q ' "$0" --fixture "$fixture" --out "$out" > "$out/command.txt"
         printf '\n' >> "$out/command.txt"
         export TTEST_R_ROOT=$root TTEST_R_OUT=$out
-        if ! bash "$root/scripts/e2e-display.sh" "$out/display" "${TTEST_E2E_DISPLAY_MIN:-160}" "${TTEST_E2E_DISPLAY_MAX:-169}" "$TTEST_E2E_FONTCONFIG" -- \
-            sbcl --script "$root/tests/e2e-lifetimes.lisp" > "$out/control.log" 2>&1; then
-            [[ -f $out/result.lisp ]] || printf '(:fixture :input-lifetimes :status :partial :reason "Display or payload failed")\n' > "$out/result.lisp"
+        status=0
+        bash "$root/scripts/e2e-display.sh" "$out/display" "${TTEST_E2E_DISPLAY_MIN:-160}" "${TTEST_E2E_DISPLAY_MAX:-169}" "$TTEST_E2E_FONTCONFIG" -- \
+            sbcl --script "$root/tests/e2e-lifetimes.lisp" > "$out/control.log" 2>&1 || status=69
+        if [[ ! -f $out/result.lisp ]]; then
+            printf '(:fixture :input-lifetimes :status :partial :reason "Display or payload failed")\n' > "$out/result.lisp"
+            status=69
         fi
         python3 -I - "$out" "$root" <<'PY' || exit 69
 import json, os, pathlib, signal, socket, stat, subprocess, sys
@@ -111,7 +331,8 @@ receipt = {'status': 'done' if not mounts and not sockets else 'partial',
 assert receipt['status'] == 'done', receipt
 PY
         [[ -f $out/media-manifest.lisp ]] || printf '()\n' > "$out/media-manifest.lisp"
-        exit 69 ;;
+        sbcl --script "$root/tests/e2e-lifetimes.lisp" verify > "$out/verification.log" 2>&1 || exit 69
+        exit "$status" ;;
     case-isolation) exec bash "$root/tests/e2e-isolation.sh" --fixture "$fixture" --out "$out" --group "$group" ;;
     descendant|killed-child)
         [[ $out == /* && ! -e $out ]] || exit 64

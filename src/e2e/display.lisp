@@ -123,6 +123,7 @@
       (e2e-assert-window-gone context)
       (e2e-assert-no-owned-mounts context))
     (remhash process *e2e-supervised-contexts*))
+  (remhash process *e2e-supervised-processes*)
   t)
 
 (defun e2e-stop-process (process &key (grace 1))

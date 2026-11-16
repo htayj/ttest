@@ -77,6 +77,58 @@
     (t (error 'ttest-error
               :message (format nil "~S cannot be written to a data file" object)))))
 
+#+ttest-publication-fault-tests
+(declaim (notinline sb-posix:link rename-file uiop:rename-file-overwriting-target))
+
+(defun publication-fault-point (phase pathname)
+  #-ttest-publication-fault-tests
+  (declare (ignore phase pathname))
+  #+ttest-publication-fault-tests
+  (let* ((root (uiop:getenv "TTEST_PUBLICATION_ROOT"))
+         (receipt (uiop:getenv "TTEST_PUBLICATION_RECEIPT"))
+         (relative (and root (uiop:subpathp (merge-pathnames pathname)
+                                          (uiop:ensure-directory-pathname root)))))
+    (when (and receipt relative)
+      (let* ((path (uiop:unix-namestring relative))
+             (marker (search ".evidence/" path))
+             (instance-end (and marker (position #\/ path :start (+ marker 10))))
+             (stable (if instance-end
+                         (concatenate 'string (subseq path 0 (+ marker 10)) (subseq path (1+ instance-end)))
+                         path))
+             (edge (format nil "~(~A~):~A" phase stable)))
+        (when (or marker (search "/shard.lisp" path)
+                  (member (file-namestring pathname)
+                          '("aggregate.lisp" "repeat.lisp" "generation.lisp" "generation.lisp.repeat.lisp"
+                            "generation.lisp.card.txt" "generation.lisp.card.md" "generation.lisp.complete.lisp"
+                            "generation.lisp.repeat.lisp.complete.lisp") :test #'equal))
+          (with-open-file (stream receipt :direction :output :if-exists :append :if-does-not-exist :create)
+            (format stream "{\"edge\":~S,\"pid\":~D}~%" edge (sb-posix:getpid))
+            (finish-output stream))
+          (when (equal edge (uiop:getenv "TTEST_PUBLICATION_FAULT"))
+            (if (equal "fail" (uiop:getenv "TTEST_PUBLICATION_ACTION"))
+                (control-fail "Injected publication failure at ~A" edge)
+                (sb-posix:kill (sb-posix:getpid) sb-posix:sigkill)))))))
+  nil)
+
+#+ttest-publication-fault-tests
+(progn
+  (defvar *publication-operation-active* nil)
+  (defun publication-operation (function operation arguments)
+    (if *publication-operation-active*
+        (apply function arguments)
+        (let ((*publication-operation-active* t)
+              (destination (second arguments)))
+          (publication-fault-point (intern (format nil "BEFORE-~A" operation) :keyword) destination)
+          (multiple-value-prog1 (apply function arguments)
+            (publication-fault-point (intern (format nil "AFTER-~A" operation) :keyword) destination)))))
+  ;; Encapsulation reaches the evidence publisher without replacing its copy/rename implementation.
+  (dolist (entry '((sb-posix:link "LINK") (rename-file "RENAME")
+                   (uiop:rename-file-overwriting-target "REPLACE")))
+    (let ((operation (second entry)))
+      (sb-int:encapsulate (first entry) 'publication-fault-tests
+                          (lambda (function &rest arguments)
+                            (publication-operation function operation arguments))))))
+
 (defun write-data-forms (forms pathname &key (if-exists :supersede))
   (ensure-directories-exist pathname)
   (let ((temporary (loop for candidate = (make-pathname
@@ -391,6 +443,19 @@
            (ids (mapcar #'result-test-id (run-results run)))
            (files (getf manifest :files)))
       (validate-run-semantic-policies pathname run manifest)
+      (when (getf (run-e2e run) :paired-run)
+        (let* ((name (namestring pathname))
+               (suffix ".repeat.lisp"))
+          (unless (uiop:string-suffix-p name suffix)
+            (control-fail "Repeat aggregate has no primary pathname"))
+          (let* ((primary (pathname (subseq name 0 (- (length name) (length suffix)))))
+                 (completion (e2e-read-completion primary))
+                 (record (find (file-namestring pathname) (getf completion :files)
+                               :key (lambda (item) (getf item :path)) :test #'equal)))
+            (unless (and (equal (getf completion :run) (getf (run-e2e run) :paired-run))
+                         (equal record (e2e-completion-record (uiop:pathname-directory-pathname pathname)
+                                                             (file-namestring pathname))))
+              (control-fail "Repeat aggregate is not committed by its primary generation")))))
       (unless (and (equal (getf manifest :run) (run-id run))
                    (equal (sort (copy-list (getf manifest :results)) #'string<)
                           (sort (copy-list ids) #'string<)))

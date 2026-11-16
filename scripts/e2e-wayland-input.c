@@ -1,5 +1,6 @@
 #include <errno.h>
 #include <stdint.h>
+#include <poll.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -58,7 +59,23 @@ int main(int argc, char **argv)
     if (wl_display_roundtrip(display) < 0) return 1;
     puts("dispatched; device remains alive until stdin closes");
     fflush(stdout);
-    while (getchar() != EOF) {}
+    struct pollfd descriptors[] = {
+        { .fd = STDIN_FILENO, .events = POLLIN },
+        { .fd = wl_display_get_fd(display), .events = POLLIN }
+    };
+    for (;;) {
+        int ready = poll(descriptors, 2, -1);
+        if (ready < 0) { if (errno == EINTR) continue; return 1; }
+        if (descriptors[1].revents & (POLLERR | POLLHUP | POLLNVAL)) return 1;
+        if ((descriptors[1].revents & POLLIN) && wl_display_dispatch(display) < 0) return 1;
+        if (descriptors[0].revents & (POLLERR | POLLNVAL)) return 1;
+        if (descriptors[0].revents & (POLLIN | POLLHUP)) {
+            char byte;
+            ssize_t count = read(STDIN_FILENO, &byte, 1);
+            if (!count) break;
+            if (count < 0 && errno != EINTR) return 1;
+        }
+    }
     zwlr_virtual_pointer_v1_destroy(pointer);
     zwlr_virtual_pointer_manager_v1_destroy(manager);
     wl_registry_destroy(registry);

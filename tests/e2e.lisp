@@ -149,6 +149,22 @@
     (let ((token (getf (t::e2e-geometry-begin context "disagrees" 2 '((nil 132))) :token)))
       (fail (t::e2e-geometry-end context token '(24 132) '(24 80) rectangle '(0 0 800 456)) t::protocol-error))))
 
+(define-test e2e-geometry-height-and-restoration
+  :parent e2e
+  (let* ((rectangle '(:x 0 :y 0 :width 800 :height 456 :cell-width 10 :cell-height 19))
+         (tall '(:x 0 :y 0 :width 800 :height 570 :cell-width 10 :cell-height 19))
+         (context (t::make-e2e-context :geometry '(24 80) :geometry-epoch 0 :text-rectangle rectangle
+                                      :startup-geometry '(24 80) :display-width 1920)))
+    (let ((token (getf (t::e2e-geometry-begin context "height-and-restore" 0 '((30 nil) (24 nil))) :token)))
+      (is = 1 (t::e2e-observe-geometry context '(30 80) tall '(0 0 800 570)))
+      (is = 2 (t::e2e-observe-geometry context '(24 80) rectangle '(0 0 800 456)))
+      (is = 2 (getf (t::e2e-geometry-end context token '(24 80) '(24 80) rectangle '(0 0 800 456))
+                    :geometry-epoch)))
+    (false (t::e2e-context-value context :geometry-token))
+    (is equal '(24 80) (t::e2e-context-value context :startup-geometry))
+    (fail (t::e2e-observe-geometry context '(30 80) tall '(0 0 800 570)) t::protocol-error)
+    (is = 2 (t::e2e-context-value context :geometry-epoch))))
+
 (define-test e2e-media-copy
   :parent e2e-evidence-finalization
   (let* ((root (merge-pathnames (format nil "e2e-media-~A/" (t::e2e-random-nonce))
@@ -678,6 +694,17 @@
              (false (t::e2e-context-value context :geometry-token))))
       (setf (symbol-function 't::e2e-xgeometry-boundary) boundary
             (symbol-function 't::e2e-x11-measure-geometry) measure))))
+
+(define-test e2e-fixture-receipt-integrity
+  :parent e2e
+  (with-results-directory (root)
+    (ensure-directories-exist root)
+    (is = 0 (nth-value 2
+                      (uiop:run-program
+                       (list "python3" "-I"
+                             (namestring (merge-pathnames "tests/e2e-fixture-receipts-test.py" (t::system-root)))
+                             (namestring root))
+                       :output *standard-output* :error-output *error-output* :ignore-error-status t)))))
 
 (define-test e2e-urxvt-full-precision-colours
   :parent e2e-semantic-config

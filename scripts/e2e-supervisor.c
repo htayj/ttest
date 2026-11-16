@@ -149,6 +149,83 @@ static int display_work_root(int argc, char **argv) {
     return -1;
 }
 
+struct display_artifacts {
+    int temporary, sockets, lock;
+    char lock_name[32], socket_name[32];
+    struct stat lock_identity, socket_identity;
+};
+
+static void capture_display(struct display_artifacts *display, pid_t child) {
+    if (display->temporary < 0 || display->lock >= 0) return;
+    int lock = openat(display->temporary, display->lock_name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+    if (lock < 0) return;
+    struct stat identity, socket_identity;
+    char text[128], path[128], command[128], state;
+    long server, parent, process;
+    ssize_t length = read(lock, text, sizeof(text) - 1);
+    if (length <= 0) { close(lock); return; }
+    text[length] = 0;
+    if (fstat(lock, &identity) || !S_ISREG(identity.st_mode) || identity.st_uid != getuid() ||
+        identity.st_nlink != 1 || identity.st_size > 64 || sscanf(text, "%ld", &server) != 1 || server <= 0) {
+        close(lock); return;
+    }
+    snprintf(path, sizeof(path), "/proc/%ld/stat", server);
+    FILE *stat = fopen(path, "r");
+    int owned = stat && fscanf(stat, "%ld %127s %c %ld", &process, command, &state, &parent) == 4 &&
+                process == server && parent == child && !strcmp(command, "(Xvfb)");
+    if (stat) fclose(stat);
+    if (!owned || display->sockets < 0 ||
+        fstatat(display->sockets, display->socket_name, &socket_identity, AT_SYMLINK_NOFOLLOW) ||
+        !S_ISSOCK(socket_identity.st_mode) || socket_identity.st_uid != getuid()) { close(lock); return; }
+    display->lock = lock;
+    display->lock_identity = identity;
+    display->socket_identity = socket_identity;
+}
+
+static int remove_display_artifact(int directory, const char *name, const struct stat *identity, int socket) {
+    struct stat current;
+    if (fstatat(directory, name, &current, AT_SYMLINK_NOFOLLOW)) return errno == ENOENT ? 0 : -1;
+    if (current.st_dev != identity->st_dev || current.st_ino != identity->st_ino ||
+        current.st_mode != identity->st_mode || current.st_uid != getuid()) return -1;
+    if (socket && inactive_socket(directory, name) != 1) return -1;
+    if (fstatat(directory, name, &current, AT_SYMLINK_NOFOLLOW) ||
+        current.st_dev != identity->st_dev || current.st_ino != identity->st_ino ||
+        current.st_mode != identity->st_mode || current.st_uid != getuid()) return -1;
+    return unlinkat(directory, name, 0);
+}
+
+static int clean_display(struct display_artifacts *display) {
+    int failed = 0;
+    if (display->lock >= 0) {
+        if (remove_display_artifact(display->sockets, display->socket_name, &display->socket_identity, 1)) failed = 1;
+        else if (remove_display_artifact(display->temporary, display->lock_name, &display->lock_identity, 0)) failed = 1;
+        close(display->lock);
+    }
+    if (display->sockets >= 0) close(display->sockets);
+    if (display->temporary >= 0) close(display->temporary);
+    return failed ? -1 : 0;
+}
+
+static struct display_artifacts display_artifacts(int argc, char **argv) {
+    struct display_artifacts display = { .temporary = -1, .sockets = -1, .lock = -1 };
+    const char *program = strrchr(argv[2], '/');
+    program = program ? program + 1 : argv[2];
+    if (strcmp(program, "xvfb-run")) return display;
+    for (int i = 3; i + 2 < argc; i++) {
+        if (strcmp(argv[i], "--inside")) continue;
+        char *end;
+        long number = strtol(argv[i + 1], &end, 10);
+        if (*end || number < 140 || number > 199) return display;
+        snprintf(display.lock_name, sizeof(display.lock_name), ".X%ld-lock", number);
+        snprintf(display.socket_name, sizeof(display.socket_name), "X%ld", number);
+        display.temporary = open("/tmp", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+        if (display.temporary >= 0)
+            display.sockets = openat(display.temporary, ".X11-unix", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+        return display;
+    }
+    return display;
+}
+
 int main(int argc, char **argv) {
     int attached = argc > 1 && !strcmp(argv[1], "--attached");
     if (attached) { argc--; argv++; }
@@ -164,6 +241,7 @@ int main(int argc, char **argv) {
                     (attached ? -2 : display_work_root(argc, argv));
     unsigned long long work_mount = 0;
     if (work_root == -1 || (work_root >= 0 && mount_identity(work_root, &work_mount))) return 70;
+    struct display_artifacts display = display_artifacts(argc, argv);
     pid_t parent = getppid();
     if (prctl(PR_SET_CHILD_SUBREAPER, 1) || prctl(PR_SET_PDEATHSIG, SIGTERM)) return 70;
     struct sigaction action = { .sa_handler = stop };
@@ -185,6 +263,7 @@ int main(int argc, char **argv) {
     if (!attached) setpgid(child, child);
     int status = 0, child_status = 0, child_done = 0, failed = 0;
     while (!stopping && !child_done) {
+        capture_display(&display, child);
         pid_t reaped = waitpid(-1, &status, WNOHANG);
         if (reaped == child) { child_status = status; child_done = 1; }
         else if (reaped < 0 && errno != EINTR) { failed = 1; break; }
@@ -208,6 +287,7 @@ int main(int argc, char **argv) {
         if (milliseconds() - started > 3000) { failed = 1; break; }
         usleep(10000);
     }
+    if (!failed && clean_display(&display)) failed = 1;
     if (!failed && work_root >= 0 && clean_sockets(work_root, work_mount, 0)) failed = 1;
     if (work_root >= 0) close(work_root);
     if (failed) return 70;

@@ -8,8 +8,8 @@ pkgs.runCommand "ttest-e2e-smoke" {
   ];
   inherit src;
   TTEST_E2E_FONT_DIR = "${fonts}/fonts";
-  TTEST_E2E_DISPLAY_MIN = "140";
-  TTEST_E2E_DISPLAY_MAX = "149";
+  TTEST_E2E_DISPLAY_MIN = "180";
+  TTEST_E2E_DISPLAY_MAX = "199";
   TTEST_E2E_FONTCONFIG = "${fonts}/fonts.conf";
 } ''
   export HOME="$TMPDIR/home" XDG_CACHE_HOME="$TMPDIR/cache"

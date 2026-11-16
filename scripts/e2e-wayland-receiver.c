@@ -132,5 +132,5 @@ int main(int argc, char **argv)
     wl_surface_commit(surface);
     while (wl_display_dispatch(display) >= 0) {}
     wl_display_disconnect(display);
-    return 0;
+    return 1;
 }
