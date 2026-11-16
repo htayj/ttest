@@ -128,3 +128,43 @@
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :fail :tier 1))
   :status :verified-provisional
   :notes "Record for the dec-vt102 override of the M0 behaviour (§5.5): stand-in pass only, so :verified-provisional. ghostty-vt answers a VT220-class DA1 and so fails the VT102 identity it claims; that is the subject's choice, not a doubt about the rule.")
+
+(verification :behaviour dec-vt102/printer/mc-zero-prints-screen
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT102 UG 5.5.2.23 specifies screen print, but explicitly requires CR LF after each printed line. The authored LF-only expectation is the declared xterm sink convention, not DEC firmware line-ending proof. xterm print.c printLine adds CR only with printAttributes, while printLines supplies LF; adapter uses printAttributes=0.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 0; xterm.man printAttributes/printerNewLine; print.c printLine and printLines" :agrees t))
+  :reference ((:subject :ghostty-vt :run "v7-ghostty-vt102" :outcome :error :tier 1))
+  :status :draft
+  :notes "Retain the documented DEC CR-LF versus xterm LF disagreement. Production printer dispatch is missing: library errors on PRINTER-MARK and xterm cannot publish a completed case. No printer bytes or positive reference capture established; draft.")
+
+(verification :behaviour dec-vt102/printer/mc-five-routes-to-printer
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT102 UG 5.5.2.23 printer-controller on routes received data without inserting line delimiters. RAW CR LF therefore differs from screen-copy LF; MC4 precedes any response query. The byte assertion does not independently assert screen absence.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 5/4; xterm.man printerControlMode" :agrees t))
+  :reference ((:subject :ghostty-vt :run "v7-ghostty-vt102" :outcome :error :tier 1))
+  :status :draft
+  :notes "Production runner errors on PRINTER-MARK before observation. Missing-printer capability must become unobservable in shared runner code, not a data-level pass. Keep draft and exact raw CR LF.")
+
+(verification :behaviour dec-vt102/printer/mc-four-resumes-display
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :tightened
+                 :notes "VT102 UG 5.5.2.23 printer-controller off resumes display interpretation. The exact sink suffix excludes DISPLAY and an independent grid/checksum assertion checks its display placement. Moved the demo's printer observation before that grid assertion so the shown bytes are not overwritten by a different observation.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 4/5; xterm.man printerControlMode" :agrees t))
+  :reference ((:subject :ghostty-vt :run "v7-ghostty-vt102" :outcome :error :tier 1))
+  :status :draft
+  :notes "Observation ordering is statically corrected, not falsely claimed visually validated: missing printer dispatch blocks the demo and both routes error on PRINTER-MARK. The DISPLAY assertion is unchanged; draft.")
+
+(verification :behaviour dec-vt102/printer/decpex-selects-print-extent
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT102 UG 5.5.2.24 and STD070 Chapter 7 DECPEX specify set=whole page, reset=scrolling region. OUT on row 1 is excluded by margins 2-3; IN on row 2 and blank row 3 are included. LF delimiters are explicitly the xterm stand-in convention, not VT102 CR LF.")
+  :cross-suite ((:suite :xterm-doc :where "xterm.man printerExtent; ctlseqs mode 19; print.c xtermPrintScreen" :agrees t))
+  :reference ((:subject :ghostty-vt :run "v7-ghostty-vt102" :outcome :error :tier 1))
+  :status :draft
+  :notes "Two marks must isolate the two printer suffixes. Runtime printer dispatch is absent, so no actual extent observation or demo capture is established. Keep draft and retain the line-ending discrepancy.")
+
+(verification :behaviour dec-vt102/printer/decpff-controls-form-feed
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :tightened
+                 :notes "VT102 UG 5.5.2.25 and STD070 Chapter 7 DECPFF specify a final FF only when mode 18 is set. Corrected notes: xterm's actual resource is printerFormFeed (default false), but the adapter currently emits unrecognized printFormFeed. No byte expectation was changed.")
+  :cross-suite ((:suite :xterm-doc :where "xterm.man printerFormFeed and charproc.c XtNprinterFormFeed registration; ctlseqs mode 18" :agrees t))
+  :reference ((:subject :ghostty-vt :run "v7-ghostty-vt102" :outcome :error :tier 1))
+  :status :draft
+  :notes "Needs both shared printer dispatch and correctly pinned printerFormFeed resource. Current runs error before sink observation; default-false reliance is not explicit resource admission. Keep draft.")

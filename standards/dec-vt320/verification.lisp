@@ -215,3 +215,13 @@
               (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
   :status :draft
   :notes "xterm retains Satt protection after DECSCA is cleared; no available reference passes both states.")
+
+(verification :behaviour dec-vt320/keyboard/decnkm-selects-keypad-encoding
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "STD070 Chapter 6 p.6-68 specifies mode 66 set/reset as DECKPAM/DECKPNM equivalents and labels availability Levels 2x,3. VT510 DECNKM instead states Level 4 only. Checklist names VT320 first use. Preserve the existing Level-3 home and both availability readings.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs DECNKM mode 66 set/reset, VT320; ESC keypad modes" :agrees t))
+  :reference ((:subject :xterm-320 :run "dec-vt320_keyboard_decnkm-selects-keypad-encoding_scored" :outcome :pass :tier 1)
+              (:subject :xterm-320 :run "dec-vt320_keyboard_decnkm-selects-keypad-encoding_demo" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "v7-ghostty-vt320" :outcome :fail :tier 1))
+  :status :draft
+  :notes "Xterm's four naturally authored trials pass and complete cleanup; no dummy keypad actions were added. Library returns numeric 49 in application mode with default mode 1035. This is at most provisional stand-in eligibility, not firmware agreement; retain draft pending admitted keypad-state review and evidence import.")

@@ -483,10 +483,12 @@
     (is equal '() (t::standard-emulates (t::find-standard catalog :dec-vt520)))
     (true (member "pcterm" (t::standard-emulates (t::find-standard catalog :dec-vt510)) :test #'string=))
     (let ((xterm (t::find-standard catalog :xterm)))
-      (is = 12 (length (t::standard-includes xterm)))
+      (is = 13 (length (t::standard-includes xterm)))
       (is equal '("aixterm-bright-colors" "dec-sixel" "dec-regis")
           (mapcar #'t::adoption-target (t::standard-adopts xterm)))
-      (is equal '("SGR") (t::edge-functions (car (last (t::standard-includes xterm))))))
+      (is equal '("SGR") (t::edge-functions (nth 11 (t::standard-includes xterm))))
+      (is equal '("CUP" "CPR") (t::edge-functions (nth 12 (t::standard-includes xterm))))
+      (is equal '("dec-vt220" "dec-vt420") (t::standard-deviates xterm)))
     (is equal '("BEL" "CR" "LF")
         (t::edge-functions (first (t::standard-includes (t::find-standard catalog :dumb)))))
     (is eq :reference (t::standard-kind (t::find-standard catalog :lispm-window-output-semantics)))
@@ -496,7 +498,9 @@
       (let ((behaviour (t::resolved-behaviour entry)))
         (true (some (lambda (edge) (t::edge-admits-p edge behaviour))
                     (t::standard-includes (t::find-standard catalog :genera-terminal))))))
-    (is equal (remove-if (lambda (id) (uiop:string-prefix-p "dec-vt52/" id))
+    (is equal (remove-if (lambda (id)
+                           (or (uiop:string-prefix-p "dec-vt52/" id)
+                               (string= id "dec-vt100/modes/deccolm-selects-column-count")))
                         (eff-ids catalog :dec-vt102))
         (eff-ids catalog :linux-console :bindings '(:kernel "6.1")))))
 
@@ -512,3 +516,51 @@
     (false (member parameters (eff-ids catalog :dec-vt102) :test #'string=))
     (false (member parameters (eff-ids catalog :dec-vt520) :test #'string=))
     (is equal '(:da1 ("?65")) (t::standard-identify (t::find-standard catalog :dec-vt520)))))
+
+(define-test (graph sourced-profile-exclusions)
+  (let ((catalog (t::load-catalog)))
+    (dolist (id '("dec-vt100/lines/decdwl-halves-line-width"
+                  "dec-vt100/lines/decdhl-halves-line-width"
+                  "dec-vt100/lines/erase-restores-single-width"
+                  "dec-vt100/rendering/decdwl-doubles-glyph-width"
+                  "dec-vt100/rendering/decdhl-draws-two-halves"))
+      (true (member id (eff-ids catalog :dec-vt100) :test #'string=))
+      (false (member id (eff-ids catalog :st) :test #'string=))
+      (false (member id (eff-ids catalog :gnu-screen) :test #'string=)))
+    (dolist (id '("dec-vt100/modes/deccolm-selects-column-count"
+                  "dec-vt100/modes/deccolm-clears-screen-and-homes"
+                  "dec-vt100/modes/decanm-reset-enters-vt52-mode"
+                  "dec-vt102/printer/decpex-selects-print-extent"
+                  "dec-vt102/printer/decpff-controls-form-feed"))
+      (true (member id (eff-ids catalog :dec-vt102) :test #'string=))
+      (false (member id (eff-ids catalog :st) :test #'string=)))
+    (dolist (id '("dec-vt102/printer/mc-zero-prints-screen"
+                  "dec-vt102/printer/mc-five-routes-to-printer"
+                  "dec-vt102/printer/mc-four-resumes-display"))
+      (true (member id (eff-ids catalog :st) :test #'string=)))
+    (true (member "dec-vt100/modes/deccolm-clears-screen-and-homes"
+                  (eff-ids catalog :linux-console :bindings '(:kernel "6.1")) :test #'string=))
+    (dolist (id '(:kitty :wcwidth-spec :terminal-unicode-core))
+      (is eq :draft (t::standard-status (t::find-standard catalog id)))
+      (true (t::own-behaviours catalog (t::standard-id (t::find-standard catalog id)))))))
+
+(define-test (graph audited-registry-additions)
+  (let ((catalog (t::load-catalog)))
+    (dolist (name '("DECHEM" "DECSKCV" "DECSLCK" "DECSPP" "DECSTRL" "DECSPPCS"
+                    "DECSFC" "DECSCP" "DECSDPT" "DECSPRTT" "DECSDDT" "DECLTOD"
+                    "DECKBD" "DECRQKT"))
+      (let ((entry (t::registry-entry catalog name)))
+        (true entry)
+        (is equal "dec-vt510" (t::control-function-origin entry))
+        (is = 4 (t::control-function-level entry))
+        (is equal '("dec-vt510" "dec-vt520") (t::control-function-present-on entry))
+        (is = 3 (length (t::control-function-sources entry)))))
+    (is equal "DECHEM" (t::control-function-name (t::registry-alias-owner catalog "DECHCEM")))
+    (let ((entry (t::registry-entry catalog "DECSTUI")))
+      (is equal "dec-vt420" (t::control-function-origin entry))
+      (is = 4 (t::control-function-level entry))
+      (is equal '("dec-vt420" "dec-vt520") (t::control-function-present-on entry)))
+    (dolist (name '("DECARR" "DECATCBM" "DECATCUM" "DECBBSM" "DECCRTST" "DECCTR"
+                    "DECDLDA" "DECECM" "DECES" "DECFWM" "DECHWUM" "DECPS" "DECRPL"
+                    "DECSEST" "DECSIN" "DECSPMA" "DECSTGLT" "DECSZS" "DECSSL"))
+      (false (t::registry-entry catalog name)))))

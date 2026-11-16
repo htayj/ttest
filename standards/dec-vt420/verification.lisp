@@ -364,3 +364,13 @@
   :reference ((:subject :xterm-420 :run "run-2026-11-16T010511Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Fresh native run passes all three cases. Wording disagreement remains unresolved by real VT420 hardware; stand-in evidence only.")
+
+(verification :behaviour dec-vt420/keyboard/decbkm-selects-backarrow-byte
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT420 RM pp.188-189 specifies mode 67 set=BS and reset=DEL. The reset mnemonic typo does not change the wire parameter. Checklist mode table names VT340/VT420, while keyboard table names VT420; no broad VT3xx heading establishes VT320 support. Keep Level-4 home pending VT340-specific audit.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs DECBKM mode 67, VT340/VT420; set backspace/reset delete" :agrees t))
+  :reference ((:subject :xterm-420 :run "dec-vt420_keyboard_decbkm-selects-backarrow-byte_scored" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "dec-vt420_keyboard_decbkm-selects-backarrow-byte_demo" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "v7-ghostty-vt420" :outcome :pass :tier 1))
+  :status :draft
+  :notes "Both xterm and library pass exact bytes 8 and 127; inspected xterm Expected/Observed rows agree. At most verified-provisional, not Q1 verified. Retain draft pending M3c import of complete paired generations and sidecar freshness.")

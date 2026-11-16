@@ -1878,5 +1878,101 @@
 
 (function :name "XTHIGHLIGHT" :origin :xterm-mouse :sequence (:csi "func;startx;starty;firstrow;lastrow" #\T)
   :present-on ()
-  :sources ((:doc :ctlseqs :where "Highlight tracking"))
+  :sources ((:doc :ctlseqs :where "Highlight tracking")
+            (:doc :xterm-button-source :where "TrackMouse and EndExtend; nonempty selection and short-form endpoint conditions"))
   :notes "Documentation name for host feedback during mode 1001 highlight tracking, not the unrelated scroll-down function.")
+
+(function :name "DECSKCV" :origin :dec-vt510 :sequence (:csi "Ps " #\r) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSKCV—Set Key Click Volume")
+            (:doc :dec-host-interface-checklist :where "Audible Indicators, p.6; DECSKCV, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSKCV, p. 5-135")))
+
+(function :name "DECSLCK" :origin :dec-vt510 :sequence (:csi "Ps " #\v) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSLCK—Set Lock Key Style")
+            (:doc :dec-host-interface-checklist :where "Keyboard Processing, p.9; DECSLCK, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSLCK, p. 5-135")))
+
+(function :name "DECSPP" :origin :dec-vt510 :sequence (:csi "Ps1;Ps2;Ps3;Ps4+" #\w) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSPP—Set Port Parameter")
+            (:doc :dec-host-interface-checklist :where "Terminal Communication, p.11; DECSPP, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSPP, p. 5-142")))
+
+(function :name "DECSTRL" :origin :dec-vt510 :sequence (:csi "Ps1;Ps2\"" #\u) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSTRL—Set Transmit Rate Limit")
+            (:doc :dec-host-interface-checklist :where "Terminal Communication, p.11; DECSTRL, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSTRL, p. 5-152")))
+
+(function :name "DECSPPCS" :origin :dec-vt510 :sequence (:csi "Pn*" #\p) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSPPCS—Select ProPrinter Character Set")
+            (:doc :dec-host-interface-checklist :where "Printing, p.10; DECSPPCS, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSPPCS, p. 5-143")))
+
+(function :name "DECSFC" :origin :dec-vt510 :sequence (:csi "Ps1;Ps2;Ps3;Ps4*" #\s) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSFC—Select Flow Control")
+            (:doc :dec-host-interface-checklist :where "Terminal Communication, p.11; DECSFC, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSFC, p. 5-133")))
+
+(function :name "DECSCP" :origin :dec-vt510 :sequence (:csi "Ps1;Ps2*" #\u) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSCP—Select Communication Port")
+            (:doc :dec-host-interface-checklist :where "Terminal Communication, p.11; DECSCP, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSCP, p. 5-124"))
+  :notes "Available serial and parallel port parameter values differ by model; this record does not assert identical parameter universes.")
+
+(function :name "DECSDPT" :origin :dec-vt510 :sequence (:csi "Ps)" #\p) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSDPT—Select Digital Printed Data Type")
+            (:doc :dec-host-interface-checklist :where "Printing, p.10; DECSDPT, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSDPT, p. 5-129")))
+
+(function :name "DECSPRTT" :origin :dec-vt510 :sequence (:csi "Ps$" #\s) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSPRTT—Select Printer Type")
+            (:doc :dec-host-interface-checklist :where "Printing, p.10; DECSPRTT, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSPRTT, p. 5-144")))
+
+(function :name "DECSDDT" :origin :dec-vt510 :sequence (:csi "Ps$" #\q) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECSDDT—Select Disconnect Delay Time")
+            (:doc :dec-host-interface-checklist :where "Terminal Communication, p.11; DECSDDT, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSDDT, p. 5-128")))
+
+(function :name "DECLTOD" :origin :dec-vt510 :sequence (:csi "Ps1;Ps2," #\p) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECLTOD—Load Time of Day")
+            (:doc :dec-host-interface-checklist :where "Terminal Management, p.3; DECLTOD, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECLTOD, p. 5-72")))
+
+(function :name "DECKBD" :origin :dec-vt510 :sequence (:csi "Ps1;Ps2 " #\}) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECKBD—Keyboard Language Selection")
+            (:doc :dec-host-interface-checklist :where "Keyboard Processing, p.9; DECKBD, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECKBD, p. 5-63"))
+  :notes "VT510 and VT520 function-page encodings use SP } (7/13); VT520 Chapter 4 summary prints SP g. Parameter values are keyboard-model dependent.")
+
+(function :name "DECRQKT" :origin :dec-vt510 :sequence (:csi "Ps," #\u) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECRQKT—Request Key Type")
+            (:doc :dec-host-interface-checklist :where "Soft Key Mapping, p.10; DECRQKT, 1st Used VT510")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECRQKT, p. 5-107")))
+
+(function :name "DECHEM" :aliases ("DECHCEM") :kind :dec-mode :number 36
+  :origin :dec-vt510 :sequence (:csi "?36" #\h) :level 4
+  :present-on (:dec-vt510 :dec-vt520)
+  :sources ((:doc :dec-vt510-doc :where "DECHEM—Hebrew Encoding Mode; SM/RM and DECRQM mode 36")
+            (:doc :dec-vt520-doc :where "Chapter 4, DECRQM mode table, Hebrew encoding ?36 DECHCEM")
+            (:doc :dec-host-interface-checklist :where "Mode States p.7 and Keyboard Processing p.9, DECHCEM, 1st Used VT510"))
+  :notes "DECHEM is the VT510 function-heading spelling; DECHCEM occurs in DEC's mode tables/checklist. Both name Hebrew encoding mode 36, not horizontal cursor coupling DECHCCM (mode 60).")
+
+(function :name "DECSTUI" :origin :dec-vt420 :sequence (:dcs "!{D...D") :level 4
+  :present-on (:dec-vt420 :dec-vt520)
+  :sources ((:doc :dec-std-070 :where "Chapter 4, Set Terminal Unit ID, p.26")
+            (:doc :dec-host-interface-checklist :where "Terminal Management p.3, DECSTUI, 1st Used VT420")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSTUI, p.5-153, VT Level 4 or higher"))
+  :notes "Restricted NVR write, normally ignored unless NVR checksum is invalid or internal service jumper is set. Function page and STD070 specify !{; VT520 Chapter 4 summary prints !f. No normal-operation test or NVR modification is proposed. VT510 presence is not established in this audit.")

@@ -213,12 +213,14 @@
              :xterm-color-control :xterm-extended-sgr-color :xterm-alt-screen :xterm-title
              :xterm-queries :xterm-winops
              (:ecma-35 :functions (SCS LS0 LS1 LS2 LS3 LS1R LS2R LS3R SS2 SS3))
-             (:itu-t416-sgr-color :functions (SGR)))
+             (:itu-t416-sgr-color :functions (SGR))
+             (:ecma-48 :functions (CUP CPR)))
+  :deviates (:dec-vt220 :dec-vt420)
   :adopts (:aixterm-bright-colors :dec-sixel :dec-regis)
   :emulates (:dec-vt52 :dec-vt100 :dec-vt102 :dec-vt125 :dec-vt131 :dec-vt220 :dec-vt240
              :dec-vt320 :dec-vt330-vt340 :dec-vt382 :dec-vt420 :dec-vt510 :dec-vt520 :tek-4014)
   :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
-  :sources ((:doc :ctlseqs)))
+  :sources ((:doc :ctlseqs :where "Secondary DA; Tertiary DA; CUP; Device Status Report, Ps = 6 (CPR)")))
 
 (standard :id :sunview-shelltool :kind :emulator :tier 3 :status :stub
   :name "Sun SunView shelltool / cmdtool (1986)"
@@ -332,10 +334,21 @@
 
 (standard :id :st :kind :profile :tier 3 :status :stub
   :name "st (suckless simple terminal)"
-  :includes ((:dec-vt102 :without (:dec-vt52)))
+  :includes ((:dec-vt102 :without (:dec-vt52)
+              :except (dec-vt100/modes/deccolm-selects-column-count
+                       dec-vt100/modes/deccolm-clears-screen-and-homes
+                       dec-vt100/modes/decanm-reset-enters-vt52-mode
+                       dec-vt100/lines/decdwl-halves-line-width
+                       dec-vt100/lines/decdhl-halves-line-width
+                       dec-vt100/lines/erase-restores-single-width
+                       dec-vt102/printer/decpex-selects-print-extent
+                       dec-vt102/printer/decpff-controls-form-feed
+                       dec-vt100/rendering/decdwl-doubles-glyph-width
+                       dec-vt100/rendering/decdhl-draws-two-halves)))
   :adopts (:xterm-mouse :bracketed-paste :osc-52-clipboard :xterm-alt-screen
            :xterm-extended-sgr-color)
-  :sources ((:doc :st-doc)))
+  :notes "The retained DEC edge is a provisional test selection, not a full VT102 claim. st 0.9.3 tsetmode ignores DECANM, DECCOLM, DECPEX and DECPFF; tdectest implements alignment only, not double-width or double-height lines. MC printer operations remain selected independently of printer-sink observability."
+  :sources ((:doc :st-doc :where "st 0.9.3 st.c, tsetmode and tdectest")))
 
 (standard :id :putty :kind :emulator :tier 3 :status :stub
   :name "PuTTY / pterm terminal emulation"
@@ -354,7 +367,7 @@
   :emulates (:dec-vt100 :dec-vt220 :dec-vt320 :sco-ansi-console :linux-console :wyse-50 :tvi-925)
   :sources ((:doc :securecrt-doc)))
 
-(standard :id :kitty :kind :emulator :tier 3 :status :stub
+(standard :id :kitty :kind :emulator :tier 3 :status :draft
   :name "kitty terminal protocol extensions"
   :includes (:kitty-keyboard-protocol :kitty-graphics-protocol :kitty-text-sizing-osc66
              :kitty-desktop-notifications-osc99 :kitty-pointer-shapes-osc22
@@ -681,7 +694,7 @@
   :name "ECMA TR/53 Handling of bidirectional text in ECMA-48"
   :sources ((:doc :ecma-tr-53-doc)))
 
-(standard :id :wcwidth-spec :kind :protocol :tier 5 :status :stub
+(standard :id :wcwidth-spec :kind :protocol :tier 5 :status :draft
   :name "wcwidth specification (python-wcwidth, measured by ucs-detect)"
   :parameters ((:unicode :type :version))
   :includes (:unicode-uts51-emoji-presentation)
@@ -690,7 +703,7 @@
                    :cross-check (ghostty-vt))
   :sources ((:doc :wcwidth-spec-doc)))
 
-(standard :id :terminal-unicode-core :kind :protocol :tier 5 :status :stub :origin :contour
+(standard :id :terminal-unicode-core :kind :protocol :tier 5 :status :draft :origin :contour
   :name "Terminal Unicode Core (DEC mode 2027 grapheme clustering)"
   :parameters ((:unicode :type :version))
   :includes (:unicode-uts51-emoji-presentation)
@@ -709,14 +722,15 @@
 (standard :id :linux-console :kind :emulator :tier 6 :status :stub
   :name "Linux virtual console (VT / fbcon / vgacon, TERM=linux)"
   :parameters ((:kernel :type :version))
-  :includes ((:dec-vt102 :without (:dec-vt52))
+  :includes ((:dec-vt102 :without (:dec-vt52)
+              :except (dec-vt100/modes/deccolm-selects-column-count))
              (:itu-t416-sgr-color :functions (SGR) :when (>= :kernel "7.1")))
   :adopts (:xterm-mouse
            (:xterm-alt-screen :when (>= :kernel "6.18"))
            (:bracketed-paste :when (>= :kernel "6.16")))
   :deviates (:xterm :dec-vt102)
-  :notes "Kernel gates are from code reading, not git tags; 1049 may be 7.0 per ncurses."
-  :sources ((:doc :console-codes-4)))
+  :notes "Kernel gates are from code reading, not git tags; 1049 may be 7.0 per ncurses. DECCOLM column-count selection requires an external resizecons-style hardware change; clearing and homing remain selected."
+  :sources ((:doc :console-codes-4 :where "DEC Private Mode (DECSET/DECRST), ESC [ ? 3 h; resizecons prerequisite")))
 
 (standard :id :kmscon :kind :emulator :tier 6 :status :stub
   :name "kmscon / libtsm (TERM=kmscon)"
@@ -819,8 +833,14 @@
 
 (standard :id :gnu-screen :kind :emulator :tier 7 :status :stub
   :name "GNU screen virtual terminal (TERM=screen)"
-  :includes ((:dec-vt100 :without (:dec-vt52)))
-  :sources ((:doc :gnu-screen-doc)))
+  :includes ((:dec-vt100 :without (:dec-vt52)
+              :except (dec-vt100/lines/decdwl-halves-line-width
+                       dec-vt100/lines/decdhl-halves-line-width
+                       dec-vt100/lines/erase-restores-single-width
+                       dec-vt100/rendering/decdwl-doubles-glyph-width
+                       dec-vt100/rendering/decdhl-draws-two-halves)))
+  :notes "The retained DEC edge is a provisional test selection. The manual explicitly excludes double-high and double-wide characters, including dependent line-width interactions."
+  :sources ((:doc :gnu-screen-doc :where "Bugs: unsupported double-high and double-wide characters")))
 
 (standard :id :tmux :kind :emulator :tier 7 :status :stub
   :name "tmux virtual terminal and outer-terminal feature model"

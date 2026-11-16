@@ -382,8 +382,8 @@
   :notes "Added the inherited saved-position assumption so failure to save cannot count as correct reset of a save buffer.")
 
 (verification :behaviour dec-vt220/reset/decstr-resets-character-sets
-  :source-audit (:date "2026-11-15" :agent "gpt-6.1-sol V4" :result :tightened
-                 :notes "VT220 RM Table 4-10 resets character-set designations and invocation to VT200 defaults. STD 070 DECSTR and VT510 Table 5-9 agree. The tests observe ASCII in GL after G0 graphics or a G1 locking shift, not every G2/G3/GR default.")
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "Independently rechecked VT220 RM 4.18.1 Table 4-10 and VT510 DECSTR Table 5-9: character-set designations and invocation return to defaults. The existing GL subset and both designation assumptions remain. The new before-reset and after-reset targets bracket the reset without replacing either numerical glyph assertion; no G2/G3/GR completeness claim.")
   :cross-suite ((:suite :esctest2 :where "tests/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
                 (:suite :vttest :where "reset.c tst_DECSTR and VT220/VT320 menus: no direct assertion for this specific rule" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule.")
                 (:suite :libvterm :where "t/: no direct assertion for this specific rule found" :agrees :not-covered :notes "Related function coverage is not counted as coverage of this rule."))
@@ -400,9 +400,10 @@
               (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :unobservable :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2)
+              (:subject :ghostty-vt :run "v7-ghostty-vt220" :outcome :fail :tier 2))
   :status :draft
-  :notes "Narrowed the title to the tested GL subset and added ECMA-35 designation/shift assumptions. xterm screenshots visibly pass, but no glyph-readback route can score them; ghostty glyph readback fails. Do not import an unobservable capture as a passing exemplar.")
+  :notes "Historical xterm pictures were judged visually correct but were not glyph-readback passes. The fresh library run still fails the numerical assertions. New E2E regression attempts and their acquisition/prerequisite blockers are recorded separately; no unavailable or unobservable capture is a passing exemplar. Existing historical evidence and both ECMA-35 assumptions are retained.")
 
 (verification :behaviour dec-vt220/level/s7c1t-selects-seven-bit-replies
   :source-audit (:date "2026-11-15" :agent "M2c-1" :result :confirmed
@@ -451,3 +452,33 @@
               (:subject :xterm-220-8bit :run "run-2026-11-16T011852Z" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Fresh full runs in both encodings; native reply and inspected demo agree. No new cross-suite or DEC firmware evidence is claimed.")
+
+(verification :behaviour dec-vt220/keyboard/decudk-invokes-loaded-string
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT220 RM 4.15 and 4.15.1 define Shift-function invocation, F6 selector 17, hex payload, Pc=0 clearing, and Pl=1 not locking (not unlocking). 55444B is UDK. Dedicated per-case process and final empty clear are appropriate; no full UDK claim.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs DECUDK; xterm.man keyboardType/modifyKeyboard Shift-UDK handling" :agrees t))
+  :reference ((:subject :xterm-220 :run "dec-vt220_keyboard_decudk-invokes-loaded-string_scored" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "dec-vt220_keyboard_decudk-invokes-loaded-string_demo" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "v7-ghostty-vt220" :outcome :fail :tier 1))
+  :status :draft
+  :notes "Both current xterm-220 and library return CSI 17;2~ rather than UDK; inspected xterm picture shows the mismatch. A dedicated admitted vt220 keyboard profile remains required. Do not change the Shift-F6 oracle or invoke Q1 on two failures; draft.")
+
+(verification :behaviour dec-vt220/rendering/dectcem-hides-cursor
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT220 RM 4.6.7 specifies that reset mode 25 makes the cursor invisible. The blank target is column 17 inside brackets at columns 16 and 18; the demo does not claim blinking.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs DECTCEM mode 25 reset/set" :agrees t))
+  :reference ((:subject :xterm-220 :run "dec-vt220_rendering_dectcem-hides-cursor_scored" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "dec-vt220_rendering_dectcem-hides-cursor_demo" :outcome :visual-unconfirmed :tier 4)
+              (:subject :ghostty-vt :run "v7-ghostty-vt220" :outcome :visual-unconfirmed :tier 4))
+  :status :draft
+  :notes "Inspected xterm picture has no cursor at the blank bracket target. No approved baseline; library has no raster observer. Q1 does not promote pixel-only observations; draft.")
+
+(verification :behaviour dec-vt220/rendering/decdld-loads-custom-glyph
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT220 RM 4.16.1-4.16.2 and Table 4-9 define Pcn=1, Pcms=4 (7x10), Pw=1 and Pt=1. The supplied seven upper/lower sixel columns independently decode to a hollow 7x10 rectangle; space-@ is its designation. This is one glyph, not full DRCS coverage.")
+  :cross-suite ((:suite :xterm-doc :where "xterm.man DESCRIPTION explicitly excludes soft-font support from VT220 emulation" :agrees :not-covered))
+  :reference ((:subject :xterm-220 :run "dec-vt220_rendering_decdld-loads-custom-glyph_scored" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "dec-vt220_rendering_decdld-loads-custom-glyph_demo" :outcome :visual-unconfirmed :tier 4)
+              (:subject :ghostty-vt :run "v7-ghostty-vt220" :outcome :visual-unconfirmed :tier 4))
+  :status :draft
+  :notes "Inspected xterm picture shows !!! on the Custom line, not boxes, matching the documented missing feature. No positive soft-font reference, approved baseline, or library raster observer. Keep draft; do not import this diagnostic as a passing exemplar.")

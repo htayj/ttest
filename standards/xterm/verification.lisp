@@ -54,3 +54,35 @@
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 2)
               (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :pass :tier 2))
   :status :verified)
+
+(verification :behaviour xterm/queries/da2-has-three-parameters
+  :source-audit (:date "2026-11-16" :agent "V8 (GPT-6-astra; independent verification)" :result :confirmed
+                 :notes "Independently read ctlseqs Secondary DA: omitted/zero request, exactly Pp;Pv;Pc, with model determined by decTerminalID. DEC VT220 4.17.1.2 gives its three-field example; STD070 ch.4 p.24 permits product-dependent additional option fields. The explicit xterm alternative narrows that generic rule without rehoming DA2 or hardcoding version/model.")
+  :cross-suite ((:suite :dec-docs :where "VT220 RM 4.17.1.2; STD070 ch.4 p.24 Secondary DA" :agrees :resolved :notes "VT220's example has three fields; the general architecture permits variable option fields. Exactly three is retained only as the sourced xterm specialization."))
+  :reference ((:subject :ghostty-vt :run "selected-library-xterm-queries-da2-has-three-parameters-demo" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "selected-library-xterm-queries-da2-has-three-parameters-omitted" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "selected-library-xterm-queries-da2-has-three-parameters-zero" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da2-has-three-parameters-demo" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da2-has-three-parameters-demo.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da2-has-three-parameters-omitted" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da2-has-three-parameters-omitted.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da2-has-three-parameters-zero" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da2-has-three-parameters-zero.lisp.repeat" :outcome :pass :tier 1))
+  :status :draft
+  :notes "Native xterm and fresh libghostty-vt cases pass. The xterm plan currently names only xterm-420, not the admitted native xterm subject used here. Keep draft pending the explicit shared-plan proposal and durable generation import; do not silently substitute subject identities. Paired native reply labels were visually reviewed.")
+
+(verification :behaviour xterm/queries/da3-uses-zero-unit-id
+  :source-audit (:date "2026-11-16" :agent "V8 (GPT-6-astra; independent verification)" :result :confirmed
+                 :notes "Independently read ctlseqs Tertiary DA: xterm uses zeros for site code and serial number. Compared DEC VT510 DA3 framing and the inherited VT420 rule: eight hexadecimal digits identify a unit, whereas all-zero payload is specifically xterm policy. Omitted and zero requests both have exact DCS framing.")
+  :cross-suite ((:suite :dec-docs :where "VT510 RM DA3; inherited VT420 unit-id semantics" :agrees t :notes "Framing agrees; no universal zero hardware serial number is inferred."))
+  :reference ((:subject :ghostty-vt :run "selected-library-xterm-queries-da3-uses-zero-unit-id-demo" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "selected-library-xterm-queries-da3-uses-zero-unit-id-omitted" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "selected-library-xterm-queries-da3-uses-zero-unit-id-zero" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da3-uses-zero-unit-id-demo" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da3-uses-zero-unit-id-demo.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da3-uses-zero-unit-id-omitted" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da3-uses-zero-unit-id-omitted.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da3-uses-zero-unit-id-zero" :outcome :pass :tier 1)
+              (:subject :xterm :run "xterm-da3-uses-zero-unit-id-zero.lisp.repeat" :outcome :pass :tier 1))
+  :status :draft
+  :notes "Native xterm and fresh libghostty-vt cases pass. The xterm plan currently names only xterm-420, not the admitted native xterm subject used here. Keep draft pending the explicit shared-plan proposal and durable generation import; do not silently substitute subject identities. Paired native reply labels were visually reviewed.")

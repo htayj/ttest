@@ -1182,3 +1182,10 @@
   :edition "97f31975eb5a037c8f898203d3db110a44c7dd91; MIT; method paraphrased, not terminal width oracle"
   :retrieved "2026-11-16"
   :local "private-docs/refs/ucs-detect-method-doc/measure.py")
+
+(source :id :xterm-button-source
+  :title "xterm selection and mouse implementation (button.c)"
+  :url "https://invisible-island.net/archives/xterm/xterm-412.tgz"
+  :edition "XTerm Patch #412 (2026-10-11); button.c SHA256 a14b0dd0b177d54a1a339b5be13050c346178b065295195bf1b9763f82d714ec; X11-style licence; research only"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/xterm-snapshots/button.c")
