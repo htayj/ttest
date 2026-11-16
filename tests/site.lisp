@@ -164,7 +164,7 @@
           (true (search "<img src=\"exemplar.png\" alt=\"Fixture cursor jump as the original showed it\"" cup))
           (true (search "<a href=\"../../../../cards/xterm-102/dec-vt102.html#ecma-48-cursor-cup\">xterm acting as a VT102</a>" cup))
           (true (search "<a href=\"../../../../cards/tmux-in-xterm/dec-vt102.html#ecma-48-cursor-cup\">tmux inside xterm</a>" cup))
-          (true (search "<a href=\"../../../../cards/xterm-102/dec-vt102/ecma-48/cursor/cup--positions.png\">screenshot positions</a>" cup))
+          (true (search "<a class=\"thumbnail\" href=\"../../../../cards/xterm-102/dec-vt102/ecma-48/cursor/cup--positions.png\"><img src=\"../../../../cards/xterm-102/dec-vt102/ecma-48/cursor/cup--positions.png\" alt=\"screenshot positions\" width=\"240\" loading=\"lazy\"></a>" cup))
           (true (search "<a href=\"ecma-48/cursor/cup/index.html\">Fixture cursor jump</a>" library))
           (true (search "<h2 id=\"ecma-48\">" library))
           (loop for (path . text) in pages
@@ -281,10 +281,9 @@
 
 (define-test animated-thumbnail-rendering
   :parent "site"
-  (let* ((nodes '((:thumbnail "blink.gif" "poster.png" "Animation — open GIF")))
+  (let* ((nodes '((:thumbnail "blink.gif" "animation sgr-five-selects-blink")))
          (html (t::render-html-inlines nodes (t::make-resolver :html nil)))
          (markdown (t::render-markdown-inlines nodes (t::make-resolver :markdown nil))))
-    (true (search "href=\"blink.gif\"" html))
-    (true (search "src=\"poster.png\"" html))
-    (true (search "Animation — open GIF" html))
-    (is equal "[Animation — open GIF](blink.gif)" markdown)))
+    (true (search "<a class=\"thumbnail\" href=\"blink.gif\"><img src=\"blink.gif\"" html))
+    (true (search "alt=\"animation sgr-five-selects-blink\"" html))
+    (true (search "<a href=\"blink.gif\"><img src=\"blink.gif\"" markdown))))

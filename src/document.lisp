@@ -53,6 +53,8 @@
 (defun page-link (path &optional anchor)
   (format nil "~A~@[#~A~]" (url-path path) anchor))
 
+(defparameter *thumbnail-width* 240)
+
 (defun inline-node-p (thing)
   (and (consp thing) (keywordp (first thing))))
 
@@ -147,10 +149,9 @@
                 (:br (write-string "<br>" stream))
                 (:marker (write-string (outcome-marker (first arguments)) stream))
                 (:outcome (write-string (markdown-outcome (first arguments)) stream))
-                (:thumbnail
-                 (destructuring-bind (target poster alt) arguments
-                   (declare (ignore poster))
-                   (format stream "[~A](~A)" (markdown-text alt) (funcall resolver target))))
+                (:thumbnail (let ((href (html-escape (funcall resolver (first arguments)))))
+                              (format stream "<a href=\"~A\"><img src=\"~A\" alt=\"~A\" width=\"~D\"></a>"
+                                      href href (html-escape (second arguments)) *thumbnail-width*)))
                 (:link (let ((href (funcall resolver (first arguments)))
                              (text (inner (rest arguments))))
                          (if href
@@ -251,11 +252,9 @@
                 (:sub (format stream "<small>~A</small>" (inner arguments)))
                 (:br (write-string "<br>" stream))
                 ((:marker :outcome) (write-string (html-outcome-badge (first arguments)) stream))
-                (:thumbnail
-                 (destructuring-bind (target poster alt) arguments
-                   (format stream "<a href=\"~A\"><img src=\"~A\" alt=\"~A\" loading=\"lazy\" style=\"max-width:160px;max-height:100px\"><br>~A</a>"
-                           (html-escape (funcall resolver target))
-                           (html-escape (funcall resolver poster)) (html-escape alt) (html-escape alt))))
+                (:thumbnail (let ((href (html-escape (funcall resolver (first arguments)))))
+                              (format stream "<a class=\"thumbnail\" href=\"~A\"><img src=\"~A\" alt=\"~A\" width=\"~D\" loading=\"lazy\"></a>"
+                                      href href (html-escape (second arguments)) *thumbnail-width*)))
                 (:link (let ((href (funcall resolver (first arguments)))
                              (text (inner (rest arguments))))
                          (if href

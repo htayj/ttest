@@ -19,8 +19,8 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | 🚫 unsupported |  |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png) |
-| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | [screenshot demo](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png" alt="screenshot demo" width="240"></a> |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt520-modes-decncsm-keeps-screen-on-column-change) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/modes/decncsm-keeps-screen-on-column-change--demo.png" alt="screenshot demo" width="240"></a> |
 
 ## Sources
 

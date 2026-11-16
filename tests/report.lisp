@@ -121,7 +121,7 @@
       (true (search "No exemplar has been captured yet; it will come from **xterm acting as a VT102**." cup))
       (true (search "*Caveat:* Fixture caveat." cup))
       (true (search "## How scored terminals did" cup))
-      (true (search "| [xterm acting as a VT102](../../../../results/xterm-102/run-b.lisp.card.md#ecma-48-cursor-cup) | DEC VT102 (DEC Level 1) | ✅ pass | [screenshot positions](../../../../results/xterm-102/run-b.lisp.evidence/ecma-48/cursor/cup--positions.png) |"
+      (true (search "| [xterm acting as a VT102](../../../../results/xterm-102/run-b.lisp.card.md#ecma-48-cursor-cup) | DEC VT102 (DEC Level 1) | ✅ pass | <a href=\"../../../../results/xterm-102/run-b.lisp.evidence/ecma-48/cursor/cup--positions.png\"><img src=\"../../../../results/xterm-102/run-b.lisp.evidence/ecma-48/cursor/cup--positions.png\" alt=\"screenshot positions\" width=\"240\"></a> |"
                     cup))
       (true (search "| tmux inside xterm | DEC VT102 (DEC Level 1) | ✅ pass |  |" cup))
       (true (search "| tmux inside xterm | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail |"

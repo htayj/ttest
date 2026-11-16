@@ -281,14 +281,12 @@
 (defun evidence-links (scored entry)
   (loop for (result . item) in (evidence-items (getf entry :results))
         for target = (evidence-target (getf scored :score) (getf scored :directory) item)
-        collect (if (and (eq :gif (getf item :kind)) (getf item :poster))
-                    (inlines (list :thumbnail target
-                                   (evidence-target (getf scored :score) (getf scored :directory)
-                                                    (list :path (getf item :poster)))
-                                   "Animation — open GIF"))
-                    (inlines (list :link target
-                                   (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
-                                   " " (test-slug-text (result-test-id result)))))))
+        for label = (format nil "~A ~A"
+                            (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
+                            (test-slug-text (result-test-id result)))
+        collect (if (member (getf item :kind) *picture-evidence-kinds*)
+                    (inlines (list :thumbnail target label))
+                    (inlines (list :link target label)))))
 
 (defun card-target (scored &optional anchor)
   (let ((run (getf scored :run)))
@@ -318,7 +316,7 @@
                                                                    " version")
                                                              " above)")))))
                                    (inlines (list :outcome (getf entry :outcome)))
-                                   (join-inlines (evidence-links scored entry) " · "))))))))
+                                   (join-inlines (evidence-links scored entry) (list :br)))))))))
 
 (defun origin-text (origin)
   (cond ((eq origin :unverified) "unverified")
