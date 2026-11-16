@@ -1836,7 +1836,7 @@
 
 (function :name "?2027" :origin :terminal-unicode-core :sequence (:csi "?2027" #\h)
   :kind :dec-mode :number 2027
-  :sources ((:doc :terminal-unicode-core-doc :where "Semantics; Mode 2027")))
+  :sources ((:doc :terminal-unicode-core-doc :where "Feature and Mode State Detection; Mode Switching; Semantics")))
 
 (function :name "?2048" :origin :in-band-resize-2048 :sequence (:csi "?2048" #\h)
   :kind :dec-mode :number 2048
@@ -1849,4 +1849,34 @@
   :sources ((:doc :kitty-keyboard-protocol-doc :where "Progressive enhancement; Key codes")))
 
 (function :name "KITTY-GRAPHICS" :origin :kitty-graphics-protocol :sequence (:apc "Gi=1,a=q,t=d,f=24,s=1,v=1;AAAA")
-  :sources ((:doc :kitty-graphics-protocol-doc :where "Querying; Transferring pixel data")))
+  :sources ((:doc :kitty-graphics-protocol-doc :where "Querying support and available transmission mediums; Transferring pixel data")))
+
+(function :name "KITTY-KEYBOARD-QUERY" :origin :kitty-keyboard-protocol :sequence (:csi "?" #\u)
+  :present-on ()
+  :sources ((:doc :kitty-keyboard-protocol-doc :where "Progressive enhancement"))
+  :notes "Documentation name for querying the current enhancement flags; the reply is CSI ? flags u.")
+
+(function :name "KITTY-KEYBOARD-FLAGS" :origin :kitty-keyboard-protocol :sequence (:csi "=flags;mode" #\u)
+  :present-on ()
+  :sources ((:doc :kitty-keyboard-protocol-doc :where "Progressive enhancement"))
+  :notes "Documentation name for flag replacement (mode 1, the default), bitwise addition (2) and removal (3); not a new encoding.")
+
+(function :name "KITTY-KEYBOARD-PUSH" :origin :kitty-keyboard-protocol :sequence (:csi ">flags" #\u)
+  :present-on ()
+  :sources ((:doc :kitty-keyboard-protocol-doc :where "Progressive enhancement"))
+  :notes "Documentation name for saving flags and selecting new flags, defaulting to zero, on the current screen's stack.")
+
+(function :name "KITTY-KEYBOARD-POP" :origin :kitty-keyboard-protocol :sequence (:csi "<number" #\u)
+  :present-on ()
+  :sources ((:doc :kitty-keyboard-protocol-doc :where "Progressive enhancement"))
+  :notes "Documentation name for popping entries from the current screen's flag stack; the default count is one.")
+
+(function :name "?1001" :kind :dec-mode :number 1001 :origin :xterm-mouse :sequence (:csi "?1001" #\h)
+  :present-on ()
+  :sources ((:doc :ctlseqs :where "Mouse Tracking; Highlight tracking"))
+  :notes "Unnamed private mode for highlight tracking; use only with the bounded host-feedback handshake.")
+
+(function :name "XTHIGHLIGHT" :origin :xterm-mouse :sequence (:csi "func;startx;starty;firstrow;lastrow" #\T)
+  :present-on ()
+  :sources ((:doc :ctlseqs :where "Highlight tracking"))
+  :notes "Documentation name for host feedback during mode 1001 highlight tracking, not the unrelated scroll-down function.")

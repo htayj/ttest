@@ -494,14 +494,14 @@
   :emulates (:hp-2392a)
   :sources ((:doc :hpterm-doc)))
 
-(standard :id :kitty-keyboard-protocol :kind :protocol :tier 4 :status :stub :origin :kitty
+(standard :id :kitty-keyboard-protocol :kind :protocol :tier 4 :status :draft :origin :kitty
   :name "kitty comprehensive keyboard protocol (CSI u progressive enhancement)"
   :reference-impl (:subjects (kitty) :cross-check (ghostty-vt))
   :detection (:query (:csi "?" #\u) (:csi :private "?" :params (:int) :final #\u))
   :deviates (:fixterms :xterm-modified-keys)
   :sources ((:doc :kitty-keyboard-protocol-doc)))
 
-(standard :id :kitty-graphics-protocol :kind :protocol :tier 4 :status :stub :origin :kitty
+(standard :id :kitty-graphics-protocol :kind :protocol :tier 4 :status :draft :origin :kitty
   :name "kitty terminal graphics protocol (APC G)"
   :reference-impl (:subjects (kitty))
   :sources ((:doc :kitty-graphics-protocol-doc)))
@@ -549,13 +549,13 @@
   :name "iTerm2 session status (OSC 21337)"
   :sources ((:doc :iterm2-session-status-osc21337-doc)))
 
-(standard :id :synchronized-output-2026 :kind :protocol :tier 4 :status :stub
+(standard :id :synchronized-output-2026 :kind :protocol :tier 4 :status :draft
   :origin (:disputed :iterm2 :contour)
   :name "Synchronized output (DEC private mode 2026)"
   :detection (:decrqm 2026)
   :notes "foot attributes 2026 to terminal-wg, which has no catalog id."
   :reference-impl (:subjects () :unavailable-reference "Contour origin adapter is outside this wave; origin remains disputed with iTerm2."
-                   :cross-check (ghostty-vt))
+                   :cross-check (ghostty-vt kitty ghostty))
   :sources ((:doc :synchronized-output-2026-doc)))
 
 (standard :id :color-scheme-updates-2031 :kind :protocol :tier 4 :status :stub :origin :contour
@@ -569,15 +569,15 @@
   :notes "Origin is the rockorager spec (no catalog id). The query is DSR ?998; the reply is CSI ? 999 ; 1|2 n."
   :sources ((:doc :visibility-reports-2033-doc)))
 
-(standard :id :in-band-resize-2048 :kind :protocol :tier 4 :status :stub :origin :unverified
+(standard :id :in-band-resize-2048 :kind :protocol :tier 4 :status :draft :origin :unverified
   :name "In-band window resize notifications (DEC 2048)"
   :detection (:decrqm 2048)
   :notes "Origin is the rockorager spec (no catalog id)."
   :reference-impl (:subjects () :unavailable-reference "Originating implementation is not established; library observations are cross-checks only."
-                   :cross-check (ghostty-vt))
+                   :cross-check (ghostty-vt ghostty foot))
   :sources ((:doc :in-band-resize-2048-doc)))
 
-(standard :id :osc8-hyperlinks :kind :protocol :tier 4 :status :stub
+(standard :id :osc8-hyperlinks :kind :protocol :tier 4 :status :draft
   :origin (:disputed :vte :iterm2)
   :name "OSC 8 hyperlinks"
   :reference-impl (:subjects () :unavailable-reference "VTE origin adapter is outside this wave; origin remains disputed with iTerm2."

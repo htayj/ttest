@@ -20,6 +20,7 @@ entries=(
   "synchronized-output-2026-doc|text|https://raw.githubusercontent.com/contour-terminal/vt-extensions/f8a5ee15e272a825261d72c19715790d529901b1/synchronized-output.md|Redistribution licence unconfirmed; paraphrase, never commit"
   "terminal-unicode-core-doc|text|https://raw.githubusercontent.com/contour-terminal/terminal-unicode-core/64f53851ceab9a3cf08db4939bcaef75a0899573/spec/terminal-unicode-core.tex|Redistribution licence unconfirmed; unreleased alpha; paraphrase, never commit"
   "wcwidth-spec-doc|text|https://raw.githubusercontent.com/jquast/wcwidth/cd984fb579b2dc07a1c0a72d1aabd74291263c90/docs/specs.rst|MIT and Kuhn notices"
+  "ucs-detect-method-doc|text|https://raw.githubusercontent.com/jquast/ucs-detect/97f31975eb5a037c8f898203d3db110a44c7dd91/ucs_detect/measure.py|MIT; method research only, never executed"
   "in-band-resize-2048-doc|text|https://gist.githubusercontent.com/rockorager/e695fb2924d36b2bcf1fff4a3704bd83/raw/abca37a71844627772fb0b9528588fb768c48726/in-band-resize-notifications.md|Redistribution licence unconfirmed; paraphrase, never commit||30f0f454fb20bfc21b0d3ebeee989c02bffffcc9cf4cc19432ccefd2dfc7f1e8"
   "vt100-ug|mirror|https://vt100.net/docs/vt100-ug/|$dec_licence"
   "vt100-tm|mirror|https://vt100.net/docs/vt100-tm/|$dec_licence"

@@ -467,6 +467,33 @@
                   :osc-52-clipboard))
       (true (t::reference-plan (t::find-standard catalog id)) "~A has no :reference-impl" id))))
 
+(define-test (verification m3b-registry-contract)
+  (let ((catalog (t::load-catalog)))
+    (dolist (pair '(("?2026" :synchronized-output-2026) ("?2027" :terminal-unicode-core)
+                    ("?2048" :in-band-resize-2048) ("OSC8" :osc8-hyperlinks)
+                    ("KITTY-KEYBOARD" :kitty-keyboard-protocol)
+                    ("KITTY-KEYBOARD-QUERY" :kitty-keyboard-protocol)
+                    ("KITTY-KEYBOARD-FLAGS" :kitty-keyboard-protocol)
+                    ("KITTY-KEYBOARD-PUSH" :kitty-keyboard-protocol)
+                    ("KITTY-KEYBOARD-POP" :kitty-keyboard-protocol)
+                    ("KITTY-GRAPHICS" :kitty-graphics-protocol)
+                    ("?1001" :xterm-mouse) ("XTHIGHLIGHT" :xterm-mouse)))
+      (let ((entry (t::registry-entry catalog (first pair))))
+        (true entry "missing ~A" (first pair))
+        (when entry
+          (is equal (string-downcase (symbol-name (second pair))) (t::control-function-origin entry))
+          (false (t::control-function-level entry))
+          (false (t::control-function-present-on entry))
+          (true (t::control-function-sources entry)))))
+    (dolist (id '(:kitty-keyboard-protocol :kitty-graphics-protocol))
+      (is equal '("kitty") (t::reference-subject-ids (t::find-standard catalog id))))
+    (dolist (id '(:osc8-hyperlinks :synchronized-output-2026 :terminal-unicode-core
+                  :in-band-resize-2048 :wcwidth-spec))
+      (let ((standard (t::find-standard catalog id)))
+        (false (t::reference-plan-problem catalog standard))
+        (false (t::reference-subject-ids standard))
+        (true (getf (t::reference-plan standard) :unavailable-reference))))))
+
 (define-test (verification rule-5-level-acknowledgement)
   (let* ((form (named-behaviour "ecma-48/cursor/later-parameters" '("CUP") :level 2
                                :notes "A note alone is not an acknowledgement."))
