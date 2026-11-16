@@ -51,20 +51,25 @@
 (defun e2e-accept-control (listener capabilities &key (timeout 5) preflight)
   (when (e2e-listener-used-p listener) (control-fail "Authentication nonce already consumed"))
   (let* ((deadline (deadline-after timeout))
-         (socket (progn (control-wait (sb-bsd-sockets:socket-file-descriptor (e2e-listener-socket listener)) :input deadline)
-                        (sb-bsd-sockets:socket-accept (e2e-listener-socket listener))))
-         (controller (%make-controller :socket socket :run (e2e-listener-run listener))))
+         (controller (%make-controller :run (e2e-listener-run listener)
+                                       :trace-path (merge-pathnames "control-trace.lisp" (e2e-listener-path listener))))
+         (socket (with-control-phase (controller "listener-accept")
+                   (control-wait (sb-bsd-sockets:socket-file-descriptor (e2e-listener-socket listener)) :input deadline)
+                   (sb-bsd-sockets:socket-accept (e2e-listener-socket listener)))))
+    (setf (controller-socket controller) socket)
     (setf (e2e-listener-used-p listener) t (sb-bsd-sockets:non-blocking-mode socket) t
           (controller-capabilities controller) (copy-list capabilities))
     (handler-case
         (multiple-value-bind (pid uid) (e2e-peer-credentials socket)
           (unless (= uid (sb-posix:getuid)) (control-fail "Control peer uid mismatch"))
-          (let ((hello (control-check-envelope controller (control-read-message controller deadline) 0 "hello"))
+          (let ((hello (with-control-phase (controller "authenticated-hello")
+                         (let ((message (control-check-envelope controller (control-read-message controller deadline) 0 "hello")))
+                           (unless (and (= pid (gethash "pid" message))
+                                        (equal (gethash "nonce" message) (e2e-listener-nonce listener)))
+                             (control-fail "Control authentication failed"))
+                           (setf (e2e-listener-nonce listener) nil)
+                           message)))
                 (caps (make-hash-table :test #'equal)))
-            (unless (and (= pid (gethash "pid" hello))
-                         (equal (gethash "nonce" hello) (e2e-listener-nonce listener)))
-              (control-fail "Control authentication failed"))
-            (setf (e2e-listener-nonce listener) nil)
             (when preflight
               (control-send-message controller
                                     (control-json-object "v" 1 "run" (controller-run controller)
@@ -76,9 +81,10 @@
               (setf deadline (deadline-after 5)))
             (loop for (key value) on capabilities by #'cddr
                   do (setf (gethash (control-enum-name key) caps) (if value t nil)))
-            (control-send-message controller
-                                  (control-json-object "v" 1 "run" (controller-run controller) "id" 0 "type" "ready"
-                                                       "capabilities" caps "geometry_epoch" (controller-geometry-epoch controller)) deadline)
+            (with-control-phase (controller "ready")
+              (control-send-message controller
+                                    (control-json-object "v" 1 "run" (controller-run controller) "id" 0 "type" "ready"
+                                                         "capabilities" caps "geometry_epoch" (controller-geometry-epoch controller)) deadline))
             (values controller (coerce (gethash "geometry" hello) 'list))))
       (error (condition) (close-control controller) (error condition)))))
 

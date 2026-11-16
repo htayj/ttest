@@ -20,6 +20,12 @@
   (declare (ignore transport action))
   (list :status :unavailable :reason "input injection is unavailable" :observed nil))
 
+(defgeneric transport-finish-case (transport))
+
+(defmethod transport-finish-case (transport)
+  (declare (ignore transport))
+  nil)
+
 (defgeneric transport-cell-link (transport row col))
 
 (defmethod transport-cell-link (transport row col)

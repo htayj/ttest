@@ -110,6 +110,7 @@
 (defclass ghostty-vt-transport ()
   ((rows :initarg :rows :initform 24 :accessor ghostty-vt-rows)
    (cols :initarg :cols :initform 80 :accessor ghostty-vt-cols)
+   (baseline-dimensions :initform nil :accessor ghostty-vt-baseline-dimensions)
    (cell-width :initarg :cell-width :initform 10 :reader ghostty-vt-cell-width)
    (cell-height :initarg :cell-height :initform 19 :reader ghostty-vt-cell-height)
    (mouse-encoder :initform nil :accessor ghostty-vt-mouse-encoder)

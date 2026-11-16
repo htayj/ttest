@@ -1,10 +1,10 @@
 (behaviour :id :wcwidth-spec/width/modifiers :origin :wcwidth-spec :title
  "Skin-tone modifiers attach only to eligible bases" :description
- "The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the terminal's cursor row and column after printing. A missing glyph does not change this numerical check."
+ "The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check."
  :plain-title "Skin-tone modifiers attach only to eligible bases" :explain
- "The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the terminal's cursor row and column after printing. A missing glyph does not change this numerical check."
+ "The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check."
  :you-should-see
- "Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed row must be 10; observed column should equal 10 plus Expected advance. Blank or missing-glyph boxes are possible."
+ "Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible."
  :exemplar
  (:system :ghostty :stand-in t :caveat
   "Ghostty is a diagnostic illustration only. Numerical reference is the pinned wcwidth algorithm, not this terminal illustration. Compared against Unicode 18.0.0; terminal Unicode version unknown. Missing glyphs are not advance failures.")
@@ -15,28 +15,16 @@
  "4 independently measured manifest candidates in this family. Every candidate has its own case; oracle-only candidates are never emitted. Mode 2027 is requested off, without asserting off-mode Core semantics. Compared against Unicode 18.0.0, not a terminal version claim. Missing CPR is unobservable, never zero. The pinned manifest fixes all expected values. Explicit CPR assertions substitute for the currently missing :expect-width runtime observer."
  :tests
  ((test :slug :u000041-01f3fb :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
-   ((:send (:csi "?6" #\l) (:csi "" #\r) (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H))
-    (:expect-cursor 10 10) (:send (:text "AB")) (:expect-cursor 10 12)
-    (:send (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H)) (:expect-cursor 10 10)
-    (:send (:text "A🏻")) (:expect-cursor 10 13))
+   ((:expect-width :sample :u000041-01f3fb))
    :restore ((:send (:csi "?2027" #\l))))
   (test :slug :u01f3fb :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
-   ((:send (:csi "?6" #\l) (:csi "" #\r) (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H))
-    (:expect-cursor 10 10) (:send (:text "AB")) (:expect-cursor 10 12)
-    (:send (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H)) (:expect-cursor 10 10)
-    (:send (:text "🏻")) (:expect-cursor 10 12))
+   ((:expect-width :sample :u01f3fb))
    :restore ((:send (:csi "?2027" #\l))))
   (test :slug :u01f3ff :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
-   ((:send (:csi "?6" #\l) (:csi "" #\r) (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H))
-    (:expect-cursor 10 10) (:send (:text "AB")) (:expect-cursor 10 12)
-    (:send (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H)) (:expect-cursor 10 10)
-    (:send (:text "🏿")) (:expect-cursor 10 12))
+   ((:expect-width :sample :u01f3ff))
    :restore ((:send (:csi "?2027" #\l))))
   (test :slug :u01f44d-01f3fb :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
-   ((:send (:csi "?6" #\l) (:csi "" #\r) (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H))
-    (:expect-cursor 10 10) (:send (:text "AB")) (:expect-cursor 10 12)
-    (:send (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H)) (:expect-cursor 10 10)
-    (:send (:text "👍🏻")) (:expect-cursor 10 12))
+   ((:expect-width :sample :u01f44d-01f3fb))
    :restore ((:send (:csi "?2027" #\l))))
   (test :slug :demo :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
    ((:send (:csi "2" #\J))
@@ -44,9 +32,6 @@
     (:send (:csi "3;1" #\H) (:text "U+1F44D U+1F3FB"))
     (:send (:csi "5;1" #\H) (:text "Expected advance: 2 cells; expected cursor: row 10 col 12"))
     (:send (:csi "9;10" #\H) (:text "0123456789ABCDEF"))
-    (:send (:csi "?6" #\l) (:csi "" #\r) (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H))
-    (:expect-cursor 10 10) (:send (:text "AB")) (:expect-cursor 10 12)
-    (:send (:csi "10;1" #\H) (:csi "2" #\K) (:csi "10;10" #\H)) (:expect-cursor 10 10)
-    (:send (:text "👍🏻")) (:expect-cursor 10 12)
-    (:show-observation :at (13 1) :label "Observed cursor (row column): ") (:snapshot))
+    (:expect-width :sample :u01f44d-01f3fb)
+    (:snapshot))
    :restore ((:send (:csi "?2027" #\l))))))

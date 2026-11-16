@@ -10,15 +10,12 @@
   :area :sgr :observability (:status :reply :reports-only) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-misc-doc :where "Independent control of bold and faint SGR properties; SGR 221 and 222"))
   :status :draft
-  :notes "Homed in kitty as a documented own specialization of SGR, using the existing kitty deviates ecma-48 edge. No new protocol home or inherited ECMA rule is claimed. DECRQSS reads state, not appearance. The DECRQSS observer accepts the equivalent minimal rendition spellings with optional leading 0 and optional 22 before the remaining style. Kitty reports 0;22;2 or 0;22;1: 22 clears both intensities before the final parameter reapplies only the retained one. The existing :sgr-set matcher does not interpret reset parameters, so a bounded explicit reply alternative avoids a false failure without changing that matcher. A missing observer remains unobservable; screenshots alone do not establish conformance."
+  :notes "Homed in kitty as a documented own specialization of SGR, using the existing kitty deviates ecma-48 edge. No new protocol home or inherited ECMA rule is claimed. DECRQSS reads state, not appearance. The separately named :sgr-rendition DECRQSS matcher applies reset parameters in order and compares the resulting supported rendition state. Kitty reports 0;22;2 or 0;22;1: 22 clears both intensities before the final parameter reapplies only the retained one. Exact reply matching and the existing :sgr-set matcher are unchanged; unknown rendition parameters are not silently ignored. A missing observer remains unobservable; screenshots alone do not establish conformance."
   :tests ((test :slug :scored :kind :status
             :steps ((:send (:csi "0;1;2" #\m) (:csi "221" #\m))
                     (:via (:decrqss
                             (:send (:dcs "$qm"))
-                            (:expect-reply (:or (:dcs :params (1) :intermediate "$" :final #\r :payload "2m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "0;2m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "22;2m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "0;22;2m"))))))
+                            (:expect-reply (:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 2))))))
             :restore ((:send (:csi "0" #\m))))
           (test :slug :demo :kind :status :geometry (24 80)
             :steps ((:send (:csi "0" #\m) (:csi "2" #\J) (:csi "1;1" #\H) (:text "Turning off bold without turning off faint")
@@ -28,10 +25,7 @@
                            (:csi "7;1" #\H) (:csi "1;2" #\m) (:csi "221" #\m) (:text "FAINT SAMPLE"))
                     (:via (:decrqss
                             (:send (:dcs "$qm"))
-                            (:expect-reply (:or (:dcs :params (1) :intermediate "$" :final #\r :payload "2m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "0;2m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "22;2m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "0;22;2m")))))
+                            (:expect-reply (:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 2)))))
                     (:send (:csi "0" #\m) (:csi "9;1" #\H) (:text "PLAIN SAMPLE")
                            (:csi "11;1" #\H) (:text "Rows 5 and 7 should match. Row 9 has neither intensity style.")
                            (:csi "13;1" #\H) (:text "Expected state: only SGR 2 (faint); reply is state, not appearance."))
@@ -51,15 +45,12 @@
   :area :sgr :observability (:status :reply :reports-only) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-misc-doc :where "Independent control of bold and faint SGR properties; SGR 221 and 222"))
   :status :draft
-  :notes "Homed in kitty as a documented own specialization of SGR, using the existing kitty deviates ecma-48 edge. No new protocol home or inherited ECMA rule is claimed. DECRQSS reads state, not appearance. The DECRQSS observer accepts the equivalent minimal rendition spellings with optional leading 0 and optional 22 before the remaining style. Kitty reports 0;22;2 or 0;22;1: 22 clears both intensities before the final parameter reapplies only the retained one. The existing :sgr-set matcher does not interpret reset parameters, so a bounded explicit reply alternative avoids a false failure without changing that matcher. A missing observer remains unobservable; screenshots alone do not establish conformance."
+  :notes "Homed in kitty as a documented own specialization of SGR, using the existing kitty deviates ecma-48 edge. No new protocol home or inherited ECMA rule is claimed. DECRQSS reads state, not appearance. The separately named :sgr-rendition DECRQSS matcher applies reset parameters in order and compares the resulting supported rendition state. Kitty reports 0;22;2 or 0;22;1: 22 clears both intensities before the final parameter reapplies only the retained one. Exact reply matching and the existing :sgr-set matcher are unchanged; unknown rendition parameters are not silently ignored. A missing observer remains unobservable; screenshots alone do not establish conformance."
   :tests ((test :slug :scored :kind :status
             :steps ((:send (:csi "0;1;2" #\m) (:csi "222" #\m))
                     (:via (:decrqss
                             (:send (:dcs "$qm"))
-                            (:expect-reply (:or (:dcs :params (1) :intermediate "$" :final #\r :payload "1m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "0;1m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "22;1m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "0;22;1m"))))))
+                            (:expect-reply (:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 1))))))
             :restore ((:send (:csi "0" #\m))))
           (test :slug :demo :kind :status :geometry (24 80)
             :steps ((:send (:csi "0" #\m) (:csi "2" #\J) (:csi "1;1" #\H) (:text "Turning off faint without turning off bold")
@@ -69,10 +60,7 @@
                            (:csi "7;1" #\H) (:csi "1;2" #\m) (:csi "222" #\m) (:text "BOLD SAMPLE"))
                     (:via (:decrqss
                             (:send (:dcs "$qm"))
-                            (:expect-reply (:or (:dcs :params (1) :intermediate "$" :final #\r :payload "1m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "0;1m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "22;1m")
-                                     (:dcs :params (1) :intermediate "$" :final #\r :payload "0;22;1m")))))
+                            (:expect-reply (:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 1)))))
                     (:send (:csi "0" #\m) (:csi "9;1" #\H) (:text "PLAIN SAMPLE")
                            (:csi "11;1" #\H) (:text "Rows 5 and 7 should match. Row 9 has neither intensity style.")
                            (:csi "13;1" #\H) (:text "Expected state: only SGR 1 (bold); reply is state, not appearance."))

@@ -824,6 +824,53 @@
   (dolist (form '((:bytes) (:bytes :name "X")))
     (false (t::variadic-form-valid-p form (lambda (x) (typep x '(unsigned-byte 8))) nil))))
 
+(define-test (catalog input-presentation-caveats-current)
+  (let ((catalog (t::load-catalog)))
+    (dolist (behaviour (t::all-behaviours catalog))
+      (when (member (t::behaviour-home behaviour)
+                    '("kitty-keyboard-protocol" "in-band-resize-2048") :test #'string=)
+        (let ((prose (format nil "~A ~A ~A ~A ~A"
+                             (t::behaviour-explain behaviour)
+                             (t::behaviour-you-should-see behaviour)
+                             (t::behaviour-notes behaviour)
+                             (t::exemplar-caveat (t::behaviour-exemplar behaviour))
+                             (demo-texts (t::send-forms
+                                          (t::ttest-case-steps
+                                           (find :demo (t::behaviour-tests behaviour)
+                                                 :key #'t::ttest-case-slug)))))))
+          (dolist (obsolete '("formatter defect" "renderer defect" "runtime blocker"
+                              "epoch mismatch" "shows (no answer)"))
+            (false (search obsolete prose :test #'char-equal)
+                   "~A retains obsolete caveat ~S" (t::behaviour-id behaviour) obsolete)))))
+    (let* ((rule (t::find-behaviour catalog "in-band-resize-2048/reports/resize-completion-notifies"))
+           (caveat (t::exemplar-caveat (t::behaviour-exemplar rule))))
+      (true (search "origin is unverified" caveat :test #'char-equal)))
+    (let ((rule (t::find-behaviour catalog "kitty-keyboard-protocol/keyboard/repeat-event")))
+      (true (search "does not currently provide" (t::behaviour-explain rule))))))
+
+(define-test (catalog cursor-animation-targets-authored-cell)
+  (let ((catalog (t::load-catalog)))
+    (dolist (slug '("decscusr-zero-selects-blinking-block" "decscusr-selects-block-styles"
+                    "decscusr-selects-underline-styles"))
+      (let* ((rule (t::find-behaviour catalog (concatenate 'string "dec-vt520/cursor/" slug)))
+             (demo (find :demo (t::behaviour-tests rule) :key #'t::ttest-case-slug))
+             (steps (t::ttest-case-steps demo))
+             (position (rest (find :expect-cursor steps :key #'first)))
+             (animation (getf (rest (find :snapshot steps :key #'first)) :animation)))
+        (is equal (append position position) (getf animation :region-cells))
+        (false (getf animation :region))
+        (is = 41 (getf animation :frames))
+        (is = 100 (getf animation :interval-ms))
+        (is = 2000 (getf animation :period-ms))))))
+
+(define-test (catalog udk-exemplar-keyboard-profile)
+  (let* ((catalog (t::load-catalog))
+         (rule (t::find-behaviour catalog "dec-vt220/keyboard/decudk-invokes-loaded-string"))
+         (exemplar (t::behaviour-exemplar rule)))
+    (is equal "xterm-220-udk" (t::exemplar-system exemplar))
+    (true (getf exemplar :stand-in))
+    (true (t::find-subject catalog (t::exemplar-system exemplar)))))
+
 (define-test (catalog m3-input-dsl)
   (dolist (good '((:input (:press :up :mods () :event :tap) (:expect-input (:bytes 27 79 65)))
                   (:input (:paste "paste-test" :selection :primary) (:expect-input (:utf8 "paste-test")))

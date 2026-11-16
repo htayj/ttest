@@ -488,3 +488,87 @@
              (refused (find "ecma-48/cursor/cup" imports :key (lambda (item) (getf item :behaviour)) :test #'equal)))
         (true (search "origin reference is unavailable" (getf refused :problem)))
         (is equalp (report-octets 1 2 3) (report-read-octets old))))))
+
+(define-test unicode-width-summary-export
+  :parent "report"
+  (let* ((pass (t::make-result :test-id "wcwidth-spec/width/narrow#one"
+                             :expected '(:width :sample :u000041 :advance 1)
+                             :observed '(:width :sample :u000041 :advance 1 :mode-2027 3)
+                             :outcome :pass))
+         (missing (t::make-result :test-id "wcwidth-spec/width/narrow#two"
+                                :expected '(:width :sample :u000042 :advance 1)
+                                :observed '(:width :sample :u000042 :advance nil :mode-2027 :unknown)
+                                :outcome :unobservable))
+         (summary (t::unicode-width-summary (list pass pass missing))))
+    (is = 2 (getf summary :selected))
+    (is = 2 (length (getf summary :measurements)))
+    (is eq :unknown (getf summary :terminal-unicode))
+    (is = 286 (getf summary :eligible))
+    (is = 44 (getf summary :oracle-only))
+    (true (getf summary :ucd-files))
+    (let ((ascii (find "ASCII" (getf summary :categories) :test #'equal
+                       :key (lambda (item) (getf item :category)))))
+      (is = 1 (getf ascii :agreement))
+      (is = 1 (getf ascii :observed))
+      (is = 2 (getf ascii :selected)))
+    (uiop:with-temporary-file (:pathname path)
+      (t::write-unicode-width-summary (list pass missing) path)
+      (with-open-file (stream path)
+        (let ((*read-eval* nil))
+          (is equal summary (read stream))
+          (is eq :eof (read stream nil :eof)))))))
+
+(define-test unicode-width-summary-keeps-expectation-profiles
+  :parent "report"
+  (let* ((wcwidth (t::make-result :test-id "wcwidth-spec/width/marks#u000061-000301-000308"
+                                 :expected '(:width :sample :u000061-000301-000308 :advance 1)
+                                 :observed '(:width :advance 1 :mode-2027 2) :outcome :pass))
+         (core (t::make-result :test-id "terminal-unicode-core/width/clusters#scored"
+                              :expected '(:width :sample :u000061-000301-000308 :advance 1)
+                              :observed '(:width :advance 2 :mode-2027 1) :outcome :fail))
+         (summary (t::unicode-width-summary (list wcwidth core wcwidth))))
+    (is = 2 (getf summary :selected))
+    (is = 2 (length (getf summary :measurements)))
+    (is equal '("terminal-unicode-core" "wcwidth-spec")
+        (mapcar (lambda (item) (getf item :standard)) (getf summary :measurements)))
+    (is equal '(:fail :pass)
+        (mapcar (lambda (item) (getf item :outcome)) (getf summary :measurements)))
+    (true (every (lambda (item) (= 1 (getf item :selected))) (getf summary :categories)))
+    (is equal summary (t::unicode-width-summary (list core wcwidth)))))
+
+(define-test unicode-width-summary-keeps-precondition-failures
+  :parent "report"
+  (let* ((catalog (t::load-catalog))
+         (case (first (t::behaviour-tests
+                        (t::find-behaviour catalog "terminal-unicode-core/width/clusters"))))
+         (result (t::run-case (make-fake-session) case '(:geometry (24 80))))
+         (summary (t::unicode-width-summary (list result))))
+    (is eq :unobservable (t::result-outcome result))
+    (false (eq :width (first (t::result-expected result))))
+    (is = 1 (getf summary :selected))
+    (is = 1 (length (getf summary :measurements)))
+    (true (every (lambda (item) (and (= 1 (getf item :selected))
+                                    (zerop (getf item :observed))
+                                    (zerop (getf item :agreement))))
+                 (getf summary :categories)))))
+
+(define-test unicode-width-summary-numerical-agreement-and-duplicate-order
+  :parent "report"
+  (let* ((pass (t::make-result :test-id "wcwidth-spec/width/narrow#scored"
+                              :expected '(:width :sample :u000041 :advance 1)
+                              :observed '(:width :advance 1 :mode-2027 2) :outcome :pass))
+         (failed (copy-structure pass)))
+    (setf (t::result-test-id failed) "wcwidth-spec/width/narrow#demo"
+          (t::result-outcome failed) :error)
+    (let* ((summary (t::unicode-width-summary (list pass failed)))
+           (ascii (find "ASCII" (getf summary :categories) :test #'equal
+                        :key (lambda (item) (getf item :category)))))
+      (is = 1 (getf summary :selected))
+      (is = 1 (getf ascii :agreement))
+      (is = 1 (getf ascii :observed))
+      (is eq :error (getf (first (getf summary :measurements)) :outcome))
+      (is equal summary (t::unicode-width-summary (list failed pass))))
+    (setf (t::result-outcome failed) :pass
+          (t::result-observed failed) '(:width :advance 1 :mode-2027 :unknown))
+    (is equal (t::unicode-width-summary (list pass failed))
+              (t::unicode-width-summary (list failed pass)))))

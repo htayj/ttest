@@ -85,6 +85,11 @@ def main(root, work):
         return process
 
     try:
+        for index, (low, high) in enumerate((('139', maximum), (minimum, '65536'),
+                                             (str(int(maximum) + 1), maximum), ('x', maximum))):
+            assert launch('invalid-' + str(index), low, high,
+                          ['touch', str(work / 'foreign-payload')]).wait(timeout=5) == 64
+            assert not (work / 'foreign-payload').exists()
         first = launch('first')
         wait_for(lambda: (work / 'first.json').exists() or first.poll() is not None)
         assert first.poll() is None
@@ -99,6 +104,9 @@ def main(root, work):
         assert not (work / 'foreign-payload').exists()
         second = launch('second')
         assert second.wait(timeout=20) == 0
+        for role in ('first', 'second'):
+            display = json.loads((work / (role + '.json')).read_text())['display']
+            assert int(minimum) <= int(display[1:]) <= int(maximum)
         assert first.poll() is None
         (work / 'release').touch()
         assert first.wait(timeout=10) == 0

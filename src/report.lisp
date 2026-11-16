@@ -981,3 +981,66 @@
         (declare (ignore condition))
         (setf (getf observation :reason) "Baseline or capture unavailable, incompatible or invalid; no visual verdict.")
         (values observation nil)))))
+
+(defun unicode-width-result-expectation (result catalog samples)
+  (if (eq :width (first (result-expected result)))
+      (result-expected result)
+      (let* ((id (result-test-id result))
+             (behaviour (gethash (subseq id 0 (position #\# id)) (catalog-behaviours catalog)))
+             (case (and behaviour (find id (behaviour-tests behaviour) :key #'ttest-case-id :test #'equal)))
+             (step (and case (find :expect-width (ttest-case-steps case) :key #'first))))
+        (when step
+          (let ((sample (unicode-width-sample (getf (rest step) :sample) samples)))
+            (list :width :sample (getf sample :id) :advance (getf sample :expected)))))))
+
+(defun unicode-width-summary (results &optional (catalog (load-catalog)))
+  (multiple-value-bind (samples header)
+      (load-unicode-width-samples (merge-pathnames "standards/wcwidth-spec/samples.lisp" (system-root)))
+    (let ((selected (make-hash-table :test #'equal)) (categories (make-hash-table :test #'equal)))
+      (dolist (result (stable-sort (copy-list results) #'string< :key #'result-test-id))
+        (let ((expected (unicode-width-result-expectation result catalog samples)))
+          (when expected
+            (let* ((standard (subseq (result-test-id result) 0 (position #\/ (result-test-id result))))
+                   (key (list standard (getf (rest expected) :sample)))
+                   (outcome (or (result-conformance-outcome result) :unobservable))
+                   (previous (gethash key selected)))
+              (when (or (null previous)
+                        (not (eq (third previous) (combined-outcome (list (third previous) outcome)))))
+                (setf (gethash key selected) (list result expected outcome)))))))
+      (let ((measurements
+              (loop for (standard id) being the hash-keys of selected using (hash-value entry)
+                    for (result expected outcome) = entry
+                    for sample = (unicode-width-sample id samples)
+                    for observation = (and (eq :width (first (result-observed result))) (rest (result-observed result)))
+                    for observed = (integerp (getf observation :advance))
+                    for advance = (getf (rest expected) :advance)
+                    for agreed = (and observed (= advance (getf observation :advance)))
+                    do (dolist (category (getf sample :categories))
+                         (let* ((key (list standard category))
+                                (counts (or (gethash key categories)
+                                            (setf (gethash key categories) (list 0 0 0)))))
+                           (incf (third counts))
+                           (when observed (incf (second counts)))
+                           (when agreed (incf (first counts)))))
+                    collect (list :standard standard :sample id :expected advance
+                                  :outcome outcome :observation observation))))
+        (list :schema 1 :unicode +unicode-width-version+ :terminal-unicode :unknown
+              :spec +unicode-width-spec-revision+ :ucd-files (getf header :ucd-files)
+              :candidate-budget 512 :candidates (length samples)
+              :eligible (count :cell-advance samples :key (lambda (sample) (getf sample :emission)))
+              :oracle-only (count :oracle-only samples :key (lambda (sample) (getf sample :emission)))
+              :selected (hash-table-count selected)
+              :categories (loop for (standard name) in
+                                  (sort (loop for key being the hash-keys of categories collect key)
+                                        #'string< :key (lambda (key) (format nil "~A/~A" (first key) (second key))))
+                                for (agreed observed total) = (gethash (list standard name) categories)
+                                collect (list :standard standard :category name :agreement agreed
+                                              :observed observed :selected total))
+              :measurements (sort measurements #'string<
+                                  :key (lambda (item) (format nil "~A/~A" (getf item :standard) (getf item :sample)))))))))
+
+(defun write-unicode-width-summary (results path &optional (catalog (load-catalog)))
+  (write-text-file path (with-output-to-string (stream)
+                          (let ((*print-pretty* nil) (*print-readably* t))
+                            (prin1 (unicode-width-summary results catalog) stream)
+                            (terpri stream)))))

@@ -644,3 +644,24 @@
             (is = (if (eq outcome :pass) 1 0) (getf row :pass))
             (is = (if (member outcome '(:fail :deviant :unsupported)) 1 0)
                 (length (t::known-entries (t::known-from-run run))))))))))
+
+(define-test width-observation-labels
+  :parent scorecard
+  (let ((expected (t::render-markdown-inlines
+                    (t::expectation-inlines '(:width :sample :fixture :advance 2)) (constantly nil)))
+        (observed (t::render-markdown-inlines
+                    (t::observation-inlines '(:width :sample :fixture :advance 1 :mode-2027 3)) (constantly nil))))
+    (true (search "Expected advance: 2 cells" expected))
+    (true (search "Observed advance: 1 cells" observed))
+    (true (search "mode 2027: 3" observed))))
+
+(define-test width-summary-shows-unobserved-selected-samples
+  :parent scorecard
+  (let* ((result (t::make-result :test-id "terminal-unicode-core/width/clusters#scored"
+                                :outcome :unobservable :expected '(:mode (:dec 2027) :set)))
+         (blocks (t::unicode-width-summary-blocks (list (list :results (list result)))))
+         (markdown (t::render-markdown (t::make-document :blocks blocks) nil)))
+    (true blocks)
+    (true (search "| standard | category | sample agreement | observed |" markdown))
+    (true (search "terminal-unicode-core" markdown))
+    (true (search "| 0/0 | 0/1 |" markdown))))

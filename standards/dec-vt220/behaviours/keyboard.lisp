@@ -4,8 +4,8 @@
   :plain-title "A loaded Shift-function key sends its text"
   :explain "The program loads UDK into Shift-F6, presses Shift-F6 and then clears the user-defined keys. Only one unlocked key definition is tested, not the whole programmable keyboard."
   :you-should-see "The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label."
-  :exemplar (:system :xterm-220 :stand-in t
-             :caveat "Xterm stand-in on an owned display, not DEC firmware. Diagnostic evidence does not establish hardware conformance.")
+  :exemplar (:system :xterm-220-udk :stand-in t
+             :caveat "Xterm stand-in with the admitted VT220 keyboard profile on an owned display, not DEC firmware. Diagnostic evidence does not establish hardware conformance.")
   :sequences ((:dcs "Pc;Pl|Ky/St" :name "DECUDK"))
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :dec-vt220-doc :where "Chapter 4, §§4.15, 4.15.1, User Defined Keys (DECUDK), F6 selector 17, clear parameter Pc and lock parameter Pl"))

@@ -985,12 +985,20 @@
       (case kind
         (:send (send-step-forms session arguments))
         (:input (perform-input-block session arguments env))
+        (:printer-mark (session-mark-printer session (first arguments)))
+        (:expect-printer
+         (destructuring-bind (expectation &key since (timeout-ms 1000)) arguments
+           (multiple-value-bind (bytes available reason) (session-read-printer session since timeout-ms)
+             (values (if available (if (match-input expectation bytes) :pass :fail) :unobservable)
+                     (list :printer :bytes bytes :available available :reason reason)
+                     (list :printer expectation) reason 1))))
         (:expect-link
          (destructuring-bind (row col &key uri) arguments
            (multiple-value-bind (actual available) (transport-cell-link (session-transport session) row col)
              (values (if available (if (equal actual uri) :pass :fail) :unobservable)
                      (list :link row col :uri actual) (list :link row col :uri uri)
                      (unless available "cell hyperlink metadata is unavailable") 2))))
+        (:expect-width (expect-width session arguments geometry))
         (:expect-cursor (expect-cursor session arguments geometry))
         (:expect-reply (expect-reply session arguments (env-required env)))
         (:expect-no-reply (expect-no-reply session arguments))
@@ -1064,6 +1072,9 @@
 (defun report-observation-text (observed)
   (when (consp observed)
     (case (first observed)
+      (:printer (if (getf (rest observed) :available)
+                    (format nil "printer bytes ~A" (escaped-input-octets (getf (rest observed) :bytes)))
+                    (format nil "printer not observed: ~A" (getf (rest observed) :reason))))
       (:mode (destructuring-bind (mode state &optional ps) (rest observed)
                (format nil "DECRQM says ~A is ~A~@[ (~D)~]" (mode-name mode)
                        (if (keywordp state) (mode-state-words state) "unknown") ps)))
@@ -1125,6 +1136,9 @@
                  :probe probe
                  :routes (session-routes session probe)))
 
+(defvar *case-evidence* nil)
+(defvar *case-visual* nil)
+
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
   (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes
@@ -1176,6 +1190,7 @@
                    ((eq kind :send)
                     (perform-step session test-step env))
                    (t (setf shown :not-checked)))
+             (setf *case-evidence* evidence *case-visual* (reverse visual))
           until (and decided (not (snapshot-ahead-p later))))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
@@ -1243,11 +1258,7 @@
           (session-send session (list :csi (format nil "?~{~D~^;~}" (session-input-modes session)) #\l))
           (setf (session-input-modes session) nil))
         (perform-restore session case)
-        (when (session-controller session)
-          (session-finish-geometry session)
-          (let ((ack (control-request (session-controller session) :finish-case nil)))
-            (unless (eq :ok (getf ack :status))
-              (step-fail "external case cleanup failed: ~A" (getf ack :reason))))
+        (when (session-finish-case session)
           (multiple-value-bind (ok detail) (session-reset session probe)
             (unless ok (step-fail "case cleanup reset verification failed: ~A" detail))))
         (if (case-sends-decscl-p case)
@@ -1264,12 +1275,15 @@
       (values probe (format nil "restore failed: ~A" (ttest-error-message condition)) t))))
 
 (defun run-case (session case probe &key (required t) context detection)
-  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*case-input-io* nil))
+  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*case-input-io* nil)
+        (*case-evidence* nil) (*case-visual* nil))
     (session-clear-transcript session)
+    (clrhash (session-printer-marks session))
     (multiple-value-bind (outcome observed expected note tier evidence conformance visual)
         (handler-case (perform-case session case probe required context detection)
           (ttest-error (condition)
-            (values :error nil nil (ttest-error-message condition) 1 '() '(:outcome :error :tier 1))))
+            (values :error nil nil (ttest-error-message condition) 1 *case-evidence*
+                    '(:outcome :error :tier 1) *case-visual*)))
       (multiple-value-bind (probe-after restore-note restore-failed)
           (unwind-protect (progn (setf (session-cleaning-p session) t)
                                  (restore-case session case probe))

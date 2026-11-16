@@ -2,6 +2,7 @@
 #include <X11/Xatom.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
+#include <X11/XKBlib.h>
 #include <X11/keysym.h>
 #include <poll.h>
 #include <stdio.h>
@@ -11,9 +12,32 @@
 #include <unistd.h>
 
 int main(int argc, char **argv) {
-    if (argc != 2) return 64;
+    if (argc != 2 && argc != 4) return 64;
     Display *display = XOpenDisplay(NULL);
     if (!display) return 69;
+    if (strcmp(argv[1], "--restore-locks") == 0) {
+        if (argc != 4 || !argv[2][0] || !argv[3][0] ||
+            strspn(argv[2], "0123456789") != strlen(argv[2]) ||
+            strspn(argv[3], "0123456789") != strlen(argv[3])) return 64;
+        char *end;
+        unsigned long mods = strtoul(argv[2], &end, 10);
+        if (*end || mods > 255) return 64;
+        unsigned long group = strtoul(argv[3], &end, 10);
+        if (*end || group > 3) return 64;
+        if (!XkbLockModifiers(display, XkbUseCoreKbd, 255, (unsigned int)mods) ||
+            !XkbLockGroup(display, XkbUseCoreKbd, (unsigned int)group)) return 70;
+        XSync(display, False);
+        XCloseDisplay(display);
+        return 0;
+    }
+    if (argc != 2) return 64;
+    if (strcmp(argv[1], "--locks") == 0) {
+        XkbStateRec state;
+        if (XkbGetState(display, XkbUseCoreKbd, &state) != Success) return 70;
+        printf("(:locked-mods %u :locked-group %u)\n", state.locked_mods, state.locked_group);
+        XCloseDisplay(display);
+        return 0;
+    }
     int screen = DefaultScreen(display);
     if (strcmp(argv[1], "--state") == 0) {
         Window root, child;

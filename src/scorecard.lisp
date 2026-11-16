@@ -480,6 +480,7 @@
 
 (defun expectation-inlines (expected)
   (case (first expected)
+    (:width (inlines (format nil "Expected advance: ~D cells" (getf (rest expected) :advance))))
     (:cursor (inlines (format nil "the terminal to report the cursor at ~A"
                               (position-text (second expected) (third expected)))))
     (:reply (inlines "an answer like " (list :code (human-pattern (second expected)))))
@@ -493,6 +494,7 @@
 
 (defun observation-inlines (observed)
   (case (first observed)
+    (:width (inlines (width-observation-text observed)))
     (:input (inlines "input bytes " (list :code (human-input-observation observed :hexadecimal t :include-source t))))
     (:cursor (inlines (format nil "it reported ~A" (position-text (second observed) (third observed)))))
     (:reply (if (rest observed)
@@ -938,6 +940,7 @@
                                  "Scope: cross-check only; this terminal does not declare this claim.")))))
       (capture-environment-blocks score)
       (summary-blocks behaviours)
+      (unicode-width-summary-blocks behaviours)
       (loop for entry in behaviours
             append (behaviour-section-blocks score entry card-directory directory))
       (numbers-blocks score)))))
@@ -949,3 +952,23 @@
                                    location)
                   stream))
   score)
+
+(defun unicode-width-summary-blocks (behaviours)
+  (let ((results (loop for behaviour in behaviours append (getf behaviour :results))))
+    (when (some (lambda (result)
+                  (or (eq :width (first (result-expected result)))
+                      (uiop:string-prefix-p "wcwidth-spec/" (result-test-id result))
+                      (uiop:string-prefix-p "terminal-unicode-core/" (result-test-id result)))) results)
+      (let ((summary (unicode-width-summary results)))
+        (when (plusp (getf summary :selected))
+          (list (list :heading 2 (inlines "Bounded Unicode width samples"))
+                (list :paragraph
+                      (inlines (format nil "Compared against Unicode ~A; terminal Unicode version unknown. ~D selected standard/sample pairs, ~D eligible manifest samples, ~D oracle-only exclusions; 512 candidate budget. This is not exhaustive Unicode compliance. Agreement is among observed selected samples; observability is among selected samples. Core and wcwidth expectations are counted separately."
+                                       (getf summary :unicode) (getf summary :selected)
+                                       (getf summary :eligible) (getf summary :oracle-only))))
+                (list :table (mapcar #'inlines '("standard" "category" "sample agreement" "observed"))
+                      (loop for category in (getf summary :categories)
+                            collect (list (inlines (getf category :standard))
+                                          (inlines (getf category :category))
+                                          (inlines (format nil "~D/~D" (getf category :agreement) (getf category :observed)))
+                                          (inlines (format nil "~D/~D" (getf category :observed) (getf category :selected))))))))))))

@@ -1572,3 +1572,362 @@
                (result (first (t::run-results run))))
           (is eq :unobservable (t::result-conformance-outcome result))
           (is = 0 (length (fake-received fake))))))))
+
+(defclass printer-fixture-session (t::session)
+  ((responses :initarg :responses :accessor printer-fixture-responses)
+   (requests :initform nil :accessor printer-fixture-requests)))
+
+(defmethod t::session-printer-action ((session printer-fixture-session) operation arguments)
+  (push (cons operation arguments) (printer-fixture-requests session))
+  (or (pop (printer-fixture-responses session))
+      (t::protocol-fail "Unexpected printer request")))
+
+(defun make-printer-fixture (responses)
+  (make-instance 'printer-fixture-session :transport (t::session-transport (make-fake-session))
+                 :timeout 0.05 :responses responses))
+
+(define-test printer-dispatch-exact-suffix-and-case-marks
+  :parent runner
+  (let* ((session (make-printer-fixture
+                   '((:status :ok :observed (:offset 7))
+                     (:status :ok :observed (:bytes #(82 13 10) :offset 10))
+                     (:status :ok :observed (:offset 10))
+                     (:status :ok :observed (:bytes #(83 10 12) :offset 13)))))
+         (result (t::run-case session
+                             (runner-case "s/g/p#demo"
+                                          '((:printer-mark :first)
+                                            (:expect-printer (:bytes 82 13 10) :since :first)
+                                            (:printer-mark :second)
+                                            (:expect-printer (:bytes 83 10 12) :since :second)
+                                            (:show-observation :at (3 1)))) *runner-probe*)))
+    (is eq :pass (t::result-conformance-outcome result))
+    (is equal '((:printer-mark) (:printer-read :offset 7 :timeout-ms 1000 :max-bytes 65536)
+                (:printer-mark) (:printer-read :offset 10 :timeout-ms 1000 :max-bytes 65536))
+        (reverse (printer-fixture-requests session)))
+    (true (search "printer bytes S 0x0A 0x0C" (transcript-text result)))
+    (let ((next (t::run-case session (runner-case "s/g/p#next" '((:expect-printer (:bytes) :since :first)))
+                             *runner-probe*)))
+      (is eq :error (t::result-conformance-outcome next))
+      (true (search "Missing printer mark" (t::result-note next))))))
+
+(define-test printer-exact-bytes-not-expected-text
+  :parent runner
+  (dolist (bytes '(#(82 10) #(82 13 10 88)))
+    (let* ((session (make-printer-fixture (list '(:status :ok :observed (:offset 0))
+                                              (list :status :ok :observed (list :bytes bytes :offset (length bytes))))))
+           (result (t::run-case session (runner-case "s/g/p#bytes"
+                                                   '((:printer-mark :start)
+                                                     (:expect-printer (:bytes 82 13 10) :since :start)
+                                                     (:show-observation :at (3 1)) (:snapshot))) *runner-probe*)))
+      (is eq :fail (t::result-conformance-outcome result))
+      (is equalp bytes (getf (rest (t::result-observed result)) :bytes))
+      (true (search (t::escaped-input-octets bytes) (transcript-text result))))))
+
+(define-test printer-unavailable-and-invalid-observations
+  :parent runner
+  (dolist (session (list (make-fake-session)
+                         (make-printer-fixture '((:status :unavailable :reason "no sink")))
+                         (make-printer-fixture '((:status :ok :observed (:offset 0))
+                                                 (:status :unavailable :reason "sink disappeared")))))
+    (let ((result (t::run-case session (runner-case "s/g/p#missing"
+                                                   '((:printer-mark :start)
+                                                     (:expect-printer (:bytes 82 13 10) :since :start))) *runner-probe*)))
+      (is eq :unobservable (t::result-conformance-outcome result))))
+  (dolist (response '((:status :ok :observed (:offset -1))
+                      (:status :error :reason "mark failed")))
+    (is eq :error (t::result-conformance-outcome
+                   (t::run-case (make-printer-fixture (list response))
+                                (runner-case "s/g/p#invalid" '((:printer-mark :start))) *runner-probe*))))
+  (dolist (response '((:status :ok :observed (:bytes #(65) :offset 9))
+                      (:status :ok :observed (:bytes #(256) :offset 1))
+                      (:status :error :reason "read failed")))
+    (is eq :error (t::result-conformance-outcome
+                   (t::run-case (make-printer-fixture (list '(:status :ok :observed (:offset 0)) response))
+                                (runner-case "s/g/p#invalid" '((:printer-mark :start)
+                                                               (:expect-printer (:bytes 65) :since :start)))
+                                *runner-probe*))))
+  (let ((session (make-printer-fixture '((:status :ok :observed (:offset 0))))))
+    (t::session-mark-printer session :start)
+    (fail (t::session-mark-printer session :start) t::protocol-error)))
+
+(define-test printer-adapter-quiet-tail-and-bounds
+  :parent runner
+  (with-capture-directory (directory)
+    (let* ((path (merge-pathnames "sink" directory))
+           (context (t::make-e2e-context :xterm-printer path)))
+      (flet ((append-bytes (bytes)
+               (with-open-file (stream path :direction :output :element-type '(unsigned-byte 8)
+                                            :if-exists :append :if-does-not-exist :create)
+                 (write-sequence bytes stream)))
+             (read-bytes (offset timeout &optional (maximum 65536))
+               (t::e2e-xterm-printer context (list :kind :printer-read :offset offset
+                                                   :timeout-ms timeout :max-bytes maximum))))
+        (append-bytes #(65 13 10))
+        (is = 3 (getf (getf (t::e2e-xterm-printer context '(:kind :printer-mark)) :observed) :offset))
+        (fail (read-bytes 0 20) t::protocol-error)
+        (is equalp #(65 13 10) (getf (getf (read-bytes 0 300) :observed) :bytes))
+        (append-bytes #(66 10 12))
+        (is equalp #(66 10 12) (getf (getf (read-bytes 3 300) :observed) :bytes))
+        (is equalp #() (getf (getf (read-bytes 6 120) :observed) :bytes))
+        (fail (read-bytes 7 300) t::protocol-error)
+        (fail (read-bytes 0 300 5) t::protocol-error)
+        (is eq :unavailable (getf (t::e2e-xterm-printer (t::make-e2e-context) '(:kind :printer-mark)) :status))))))
+
+(define-test printer-quiet-tail-must-fit-deadline-after-scheduler-stall
+  :parent runner
+  (with-capture-directory (directory)
+    (let* ((path (merge-pathnames "sink" directory))
+           (context (t::make-e2e-context :xterm-printer path))
+           (remaining (symbol-function 't::seconds-until)))
+      (with-open-file (stream path :direction :output :element-type '(unsigned-byte 8))
+        (write-byte 65 stream))
+      (unwind-protect
+           (dolist (stall-after '(0 2))
+             (dolist (offset '(0 1))
+               (let ((calls 0))
+                 (setf (symbol-function 't::seconds-until)
+                       (lambda (deadline)
+                         (declare (ignore deadline))
+                         (if (<= (incf calls) stall-after) 0.001 0)))
+                 (fail (t::e2e-xterm-printer context
+                                           (list :kind :printer-read :offset offset :timeout-ms 20 :max-bytes 64))
+                       t::protocol-error))))
+        (setf (symbol-function 't::seconds-until) remaining)))))
+
+(define-test acquired-evidence-survives-protocol-error
+  :parent runner
+  (with-capture-directory (directory)
+    (let* ((session (capturing-session directory))
+           (result (t::run-case session
+                               (runner-case "s/g/e#before-error"
+                                            '((:snapshot :name "before")
+                                              (:expect-printer (:bytes) :since :missing))) *runner-probe*)))
+      (is eq :error (t::result-conformance-outcome result))
+      (is = 1 (length (t::result-evidence result)))
+      (is = 1 (length (t::result-visual result)))
+      (is equal "before" (getf (first (t::result-visual result)) :snapshot))
+      (true (probe-file (merge-pathnames (getf (first (t::result-evidence result)) :path) directory)))
+      (true (search "Missing printer mark" (t::result-note result)))
+      (let ((next (t::run-case session (runner-case "s/g/e#next" '((:expect-printer (:bytes) :since :missing)))
+                               *runner-probe*)))
+        (false (t::result-evidence next))
+        (false (t::result-visual next))))))
+
+(define-test selected-e2e-prerequisites-only
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (id "xterm/queries/da2-has-three-parameters#demo"))
+    (true (find id (t::e2e-resolve-cases catalog "xterm" :include-draft t :selected id)
+                :key (lambda (item) (getf item :id)) :test #'equal))
+    (let* ((entries (t::effective-behaviours catalog "xterm"))
+           (entry (find-if (lambda (item) (find id (t::resolved-tests item) :key #'t::ttest-case-id :test #'equal)) entries))
+           (behaviour (t::resolved-behaviour entry))
+           (saved (t::behaviour-assumes behaviour)))
+      (unwind-protect
+           (progn
+             (setf (t::behaviour-assumes behaviour) '("absent/prerequisite/rule"))
+             (fail (t::e2e-resolve-cases catalog "xterm" :include-draft t :selected id) t::protocol-error))
+        (setf (t::behaviour-assumes behaviour) saved)))))
+
+(define-test unselected-e2e-prerequisites-do-not-block-selection
+  :parent runner
+  (let* ((catalog (t::load-catalog (t::system-root)))
+         (id "xterm/queries/da2-has-three-parameters#demo")
+         (entries (t::effective-behaviours catalog "xterm"))
+         (other (t::resolved-behaviour
+                 (find-if (lambda (entry) (not (equal "xterm/queries/da2-has-three-parameters"
+                                                      (t::behaviour-id (t::resolved-behaviour entry))))) entries)))
+         (saved (t::behaviour-assumes other)))
+    (unwind-protect
+         (progn
+           (setf (t::behaviour-assumes other) '("absent/prerequisite/rule"))
+           (fail (t::e2e-resolve-cases catalog "xterm" :include-draft t) t::protocol-error)
+           (true (t::e2e-selected-cases (t::e2e-resolve-cases catalog "xterm" :include-draft t :selected id) id)))
+      (setf (t::behaviour-assumes other) saved))))
+
+(defun phase-timeout-message (function)
+  (handler-case (progn (funcall function) nil)
+    (t::protocol-error (condition) (t::ttest-error-message condition))))
+
+(define-test listener-and-hello-timeout-traces
+  :parent runner
+  (with-capture-directory (directory)
+    (let ((listener (t::make-e2e-listener directory "phases")) (peer nil))
+      (unwind-protect
+           (progn
+             (true (search "listener-accept"
+                           (phase-timeout-message (lambda () (t::e2e-accept-control listener nil :timeout 0.02)))))
+             (setf peer (make-instance 'sb-bsd-sockets:local-socket :type :stream))
+             (sb-bsd-sockets:socket-connect peer (t::e2e-listener-address listener))
+             (true (search "authenticated-hello"
+                           (phase-timeout-message (lambda () (t::e2e-accept-control listener nil :timeout 0.02)))))
+             (let* ((path (merge-pathnames "control-trace.lisp" directory))
+                    (trace (t::read-data-file path)))
+               (is equal '("listener-accept" "listener-accept" "authenticated-hello" "authenticated-hello")
+                   (mapcar (lambda (entry) (getf entry :phase)) trace))
+               (is equal '(:start :end :start :error) (mapcar (lambda (entry) (getf entry :event)) trace))
+               (true (apply #'<= (mapcar (lambda (entry) (getf entry :ticks)) trace)))
+               (false (search (t::e2e-listener-nonce listener) (uiop:read-file-string path)))))
+        (when peer (sb-bsd-sockets:socket-close peer))
+        (t::close-e2e-listener listener)))))
+
+(define-test preflight-and-request-timeout-traces
+  :parent runner
+  (let ((reader (symbol-function 't::control-read-message))
+        (sender (symbol-function 't::control-send-message))
+        (action (symbol-function 't::e2e-action))
+        (stages (copy-list t::*control-preflight-stages*)))
+    (unwind-protect
+         (progn
+           (setf (symbol-function 't::control-read-message)
+                 (lambda (controller deadline)
+                   (declare (ignore controller deadline))
+                   (t::control-wait nil :input (t::deadline-after 0)))
+                 (symbol-function 't::control-send-message)
+                 (lambda (&rest arguments) (declare (ignore arguments)) nil)
+                 (symbol-function 't::e2e-action)
+                 (lambda (&rest arguments) (declare (ignore arguments)) '(:status :ok)))
+           (with-capture-directory (directory)
+             (dolist (stage stages)
+               (let* ((controller (t::%make-controller :trace-path (merge-pathnames "trace.lisp" directory)))
+                      (t::*control-preflight-stages* (list stage))
+                      (context (t::make-e2e-context :independent-input '(:present))))
+                 (true (search (format nil "preflight/~A" stage)
+                               (phase-timeout-message
+                                (lambda () (t::e2e-preflight-host controller :xterm context nil)))))
+                 (is eq :error (getf (first (t::controller-phase-trace controller)) :event))))
+             (let* ((socket (make-instance 'sb-bsd-sockets:local-socket :type :stream))
+                    (controller (t::%make-controller :socket socket :trace-path (merge-pathnames "request.lisp" directory))))
+               (true (search "request/1/printer-mark"
+                             (phase-timeout-message (lambda () (t::control-request controller :printer-mark nil :timeout 0.02)))))
+               (true (t::controller-closed-p controller))
+               (false (t::controller-busy-p controller)))))
+      (setf (symbol-function 't::control-read-message) reader
+            (symbol-function 't::control-send-message) sender
+            (symbol-function 't::e2e-action) action))))
+
+(define-test control-phase-trace-bounded-and-ready-timeout
+  :parent runner
+  (let* ((controller (t::%make-controller))
+         (*error-output* (make-string-output-stream)))
+    (dotimes (i 300) (t::control-record-phase controller "bounded" :end))
+    (is = 256 (length (t::controller-phase-trace controller)))
+    (true (search "ready"
+                  (phase-timeout-message
+                   (lambda () (t::with-control-phase (controller "ready")
+                                (t::control-wait nil :input (t::deadline-after 0)))))))
+    (is = 256 (length (t::controller-phase-trace controller)))
+    (is eq :error (getf (first (t::controller-phase-trace controller)) :event))))
+
+(define-test ready-receive-timeout-is-attributed
+  :parent runner
+  (with-capture-directory (directory)
+    (let ((listener (t::make-e2e-listener directory "ready"))
+          (*error-output* (make-string-output-stream)))
+      (unwind-protect
+           (progn
+             (true (search "ready"
+                           (phase-timeout-message
+                            (lambda () (t::open-control (t::e2e-listener-address listener) "ready" '(24 80)
+                                                       :nonce (t::e2e-listener-nonce listener) :timeout 0.02)))))
+             (true (search ":ERROR" (get-output-stream-string *error-output*))))
+        (t::close-e2e-listener listener)))))
+
+(define-test printer-controller-wire-suffix
+  :parent runner
+  (with-capture-directory (directory)
+    (let* ((listener (t::make-e2e-listener directory "printer-wire"))
+           (path (merge-pathnames "sink" directory))
+           (context (t::make-e2e-context :xterm-printer path))
+           (thread nil) (server-error nil))
+      (with-open-file (stream path :direction :output :element-type '(unsigned-byte 8))
+        (write-sequence #(79 76 68) stream))
+      (unwind-protect
+           (progn
+             (setf thread
+                   (sb-thread:make-thread
+                    (lambda ()
+                      (handler-case
+                          (let ((server (t::e2e-accept-control listener '(:printer t))))
+                            (unwind-protect
+                                 (loop for id from 1 to 2
+                                       for message = (t::control-read-message server (t::deadline-after 2))
+                                       do (t::control-check-envelope server message id "request")
+                                          (let* ((op (gethash "op" message))
+                                                 (action (if (equal op "printer-mark") '(:kind :printer-mark)
+                                                             (list :kind :printer-read :offset (gethash "offset" message)
+                                                                   :timeout-ms (gethash "timeout_ms" message)
+                                                                   :max-bytes (gethash "max_bytes" message))))
+                                                 (ack (t::e2e-xterm-printer context action)))
+                                            (t::e2e-send-ack server id ack (get-internal-real-time) (t::deadline-after 2))))
+                              (t::close-control server)))
+                        (error (condition) (setf server-error condition))))))
+             (let* ((controller (t::open-control (t::e2e-listener-address listener) "printer-wire" '(24 80)
+                                                 :nonce (t::e2e-listener-nonce listener)))
+                    (session (make-fake-session)))
+               (setf (t::session-controller session) controller)
+               (unwind-protect
+                    (progn
+                      (t::session-mark-printer session :start)
+                      (with-open-file (stream path :direction :output :element-type '(unsigned-byte 8) :if-exists :append)
+                        (write-sequence #(82 13 10 12) stream))
+                      (multiple-value-bind (bytes available reason) (t::session-read-printer session :start 1000)
+                        (true available) (false reason) (is equalp #(82 13 10 12) bytes)))
+                 (t::close-control controller)))
+             (sb-thread:join-thread thread)
+             (false server-error))
+        (when (and thread (sb-thread:thread-alive-p thread)) (sb-thread:terminate-thread thread))
+        (t::close-e2e-listener listener)))))
+
+(define-test printer-quiet-tail-includes-late-extra-bytes
+  :parent runner
+  (with-capture-directory (directory)
+    (let* ((path (merge-pathnames "sink" directory))
+           (context (t::make-e2e-context :xterm-printer path))
+           (thread nil))
+      (with-open-file (stream path :direction :output :element-type '(unsigned-byte 8))
+        (write-sequence #(65) stream))
+      (unwind-protect
+           (progn
+             (setf thread (sb-thread:make-thread
+                           (lambda ()
+                             (sleep 0.03)
+                             (with-open-file (stream path :direction :output :if-exists :append
+                                                          :element-type '(unsigned-byte 8))
+                               (write-sequence #(13 10 88) stream)))))
+             (let* ((ack (t::e2e-xterm-printer context '(:kind :printer-read :offset 0 :timeout-ms 1000 :max-bytes 64)))
+                    (bytes (getf (getf ack :observed) :bytes)))
+               (is equalp #(65 13 10 88) bytes)
+               (false (t::match-input '(:bytes 65 13 10) bytes)))
+             (sb-thread:join-thread thread))
+        (when (and thread (sb-thread:thread-alive-p thread)) (sb-thread:terminate-thread thread))))))
+
+(define-test printer-admission-requires-observed-sink-bytes
+  :parent runner
+  (let ((action (symbol-function 't::e2e-action)) (reply nil) (calls nil))
+    (unwind-protect
+         (progn
+           (setf (symbol-function 't::e2e-action)
+                 (lambda (adapter context request)
+                   (declare (ignore adapter context)) (push request calls) reply))
+           (let ((context (t::make-e2e-context)))
+             (t::e2e-preflight-printer :kitty context "printer-mark")
+             (t::e2e-preflight-printer :kitty context "printer-result")
+             (false calls)
+             (false (t::e2e-context-value context :printer-proof))
+             (setf reply '(:status :ok :observed (:offset 3)))
+             (t::e2e-preflight-printer :xterm context "printer-mark")
+             (setf reply (list :status :ok :observed
+                               (list :offset 11 :bytes (copy-seq t::*e2e-printer-calibration-bytes*))))
+             (t::e2e-preflight-printer :xterm context "printer-result")
+             (true (getf (t::e2e-capabilities-from-records
+                          (t::e2e-capability-records (list :printer (t::e2e-context-value context :printer-proof)))) :printer))
+             (is equal '(:kind :printer-read :offset 3 :timeout-ms 1000 :max-bytes 64) (first calls)))
+           (dolist (bad '((:status :unavailable :reason "absent")
+                          (:status :ok :observed (:offset 11 :bytes #(116 116 101 115 116 10 12)))
+                          (:status :ok :observed (:offset 11 :bytes #(116 116 101 115 116 13 10 12 88)))))
+             (let ((context (t::make-e2e-context :printer-calibration-offset 3)))
+               (setf reply bad)
+               (fail (t::e2e-preflight-printer :xterm context "printer-result") t::protocol-error)
+               (false (t::e2e-context-value context :printer-proof)))))
+      (setf (symbol-function 't::e2e-action) action))))

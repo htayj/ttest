@@ -233,3 +233,153 @@
     (is eq nil (t::ghostty-vt-mouse-encoder transport))
     (t::transport-open transport)
     (is = 0 (length (t::transport-read transport 0)))))
+
+(define-test ghostty-input-case-geometry-restoration
+  :parent ghostty-input
+  (dolist (exceptional '(nil t))
+    (with-ghostty-transport (transport)
+      (let ((baseline (t::transport-dimensions transport)))
+        (handler-case
+            (unwind-protect
+                 (progn
+                   (ghostty-action transport :kind :resize :rows 24 :cols 120)
+                   (ghostty-feed transport '(:csi "?1000;1005" #\h))
+                   (ghostty-action transport :kind :mouse :event :click :button :left :at '(:cell 2 100))
+                   (is equalp #(27 91 77 32 194 132 34 27 91 77 35 194 132 34)
+                       (t::transport-read transport 0))
+                   (ghostty-action transport :kind :finish-input)
+                   (is = 120 (getf (t::transport-dimensions transport) :cols))
+                   (when exceptional (error "case failed")))
+              (ghostty-feed transport '(:csi "?1000;1005" #\l))
+              (ghostty-action transport :kind :finish-case))
+          (simple-error () (true exceptional)))
+        (is equal baseline (t::transport-dimensions transport))
+        (ghostty-action transport :kind :finish-case)
+        (is equal baseline (t::transport-dimensions transport))
+        (multiple-value-bind (ok detail)
+            (t::session-reset (make-instance 't::session :transport transport)
+                              '(:geometry (24 80) :da1-pp 62))
+          (declare (ignore detail))
+          (true ok))))))
+
+(define-test ghostty-input-persistent-case-cleanup
+  :parent ghostty-input
+  (dolist (exceptional '(nil t))
+    (with-ghostty-transport (transport)
+      (let* ((probe '(:geometry (24 80) :da1-pp 62))
+             (session (make-instance 't::session :transport transport :probe probe))
+             (case (runner-case
+                    "s/g/resize#case"
+                    (append '((:input (:resize 24 120) (:expect-input (:bytes)))
+                              (:send (:csi "?1000;1005" #\h))
+                              (:input (:mouse :click :button :left :at (:cell 2 100))
+                                      (:expect-input (:bytes 27 91 77 32 194 132 34 27 91 77 35 194 132 34))))
+                            (when exceptional '((:expect-printer (:bytes) :since :missing))))
+                    :geometry '(:probe)))
+             (result (t::run-case session case probe)))
+        (is eq (if exceptional :error :pass) (t::result-outcome result))
+        (false (t::result-leaked result))
+        (is = 80 (getf (t::transport-dimensions transport) :cols))
+        (is = 2 (t::session-geometry-epoch session))
+        (true (some (lambda (chunk) (and (getf chunk :cleanup) (eq :rx (getf chunk :direction))))
+                    (t::result-io result)))
+        (let ((next (t::reset-then-run-case
+                     session (runner-case "s/g/baseline#case" '((:expect-cursor 1 1))
+                                          :geometry '(:probe)) probe t nil)))
+          (is eq :pass (t::result-outcome next))
+          (false (t::result-leaked next)))))))
+
+(define-test ghostty-input-runner-cleanup-observation-and-failure
+  :parent ghostty-input
+  (with-ghostty-transport (transport)
+    (let* ((probe '(:geometry (24 80) :da1-pp 62))
+           (session (make-instance 't::session :transport transport :probe probe))
+           (case (runner-case "s/g/cleanup#case" '((:expect-cursor 1 1)) :geometry '(:probe))))
+      (ghostty-feed transport '(:csi "?1004" #\h))
+      (ghostty-action transport :kind :focus :target :sink)
+      (is equalp #(27 91 79) (t::transport-read transport 0))
+      (let* ((result (t::run-case session case probe))
+             (cleanup (remove-if-not
+                       (lambda (chunk) (and (getf chunk :cleanup) (eq :rx (getf chunk :direction))))
+                       (t::result-io result))))
+        (is eq :pass (t::result-outcome result))
+        (true (t::ghostty-vt-focused transport))
+        (true (search #(27 91 73) (t::join-octets (mapcar (lambda (chunk) (getf chunk :octets)) cleanup)))))
+      (incf (getf (t::ghostty-vt-baseline-dimensions transport) :pixel-width))
+      (let ((result (t::run-case session case probe)))
+        (is eq :error (t::result-outcome result))
+        (true (t::result-leaked result))
+        (true (search "Library case cleanup failed" (t::result-note result)))))))
+
+(define-test ghostty-input-case-custom-startup-geometry
+  :parent ghostty-input
+  (with-ghostty-transport (transport :rows 7 :cols 31 :cell-width 8 :cell-height 16)
+    (ghostty-action transport :kind :resize :rows 24 :cols 120)
+    (ghostty-action transport :kind :finish-case)
+    (is equal '(:rows 7 :cols 31 :pixel-width 248 :pixel-height 112)
+        (t::transport-dimensions transport))))
+
+(define-test ghostty-input-case-cleanup-readback-and-release
+  :parent ghostty-input
+  (with-ghostty-transport (transport)
+    (ghostty-action transport :kind :press :key :shift-left :event :down)
+    (ghostty-action transport :kind :mouse :event :down :button :left :at '(:cell 2 4))
+    (ghostty-action transport :kind :focus :target :sink)
+    (ghostty-action transport :kind :finish-input)
+    (is eq nil (t::ghostty-vt-focused transport))
+    (ghostty-action transport :kind :finish-case)
+    (is eq nil (t::ghostty-vt-held-keys transport))
+    (is eq nil (t::ghostty-vt-held-buttons transport))
+    (true (t::ghostty-vt-focused transport))
+    (ghostty-action transport :kind :resize :rows 24 :cols 120)
+    (let ((t::*ghostty-input-symbols* '((:resize "ttest_nonexistent_ghostty_api"))))
+      (is eq :error (getf (t::transport-inject transport '(:kind :finish-case)) :status)))
+    (is = 120 (getf (t::transport-dimensions transport) :cols))
+    (ghostty-action transport :kind :finish-case)
+    (incf (getf (t::ghostty-vt-baseline-dimensions transport) :pixel-width))
+    (is eq :error (getf (t::transport-inject transport '(:kind :finish-case)) :status))))
+
+(define-test ghostty-input-native-pixel-origin
+  :parent ghostty-input
+  (with-ghostty-transport (transport)
+    (ghostty-feed transport '(:csi "?1000;1016" #\h))
+    (dolist (at '((:pixel 0 0) (:pixel 20 12)))
+      (ghostty-action transport :kind :mouse :event :click :button :left :at at)
+      (is string= (format nil "~C[<0;~D;~DM~C[<0;~D;~Dm"
+                          #\Esc (second at) (third at) #\Esc (second at) (third at))
+          (ghostty-input-text transport)))))
+
+(define-test ghostty-input-native-modify-other-keys-limitations
+  :parent ghostty-input
+  (with-ghostty-transport (transport)
+    (ghostty-feed transport '(:csi ">4;1" #\m))
+    (ghostty-action transport :kind :press :key :digit-1 :mods '(:control) :event :tap)
+    (is equalp #(49) (t::transport-read transport 0))
+    (ghostty-feed transport '(:csi ">4;2" #\m))
+    (ghostty-action transport :kind :press :key :space :mods '(:control) :event :tap)
+    (is equalp #(0) (t::transport-read transport 0))
+    (ghostty-action transport :kind :press :key :digit-1 :mods '(:control) :event :tap)
+    (is equalp #(49) (t::transport-read transport 0))
+    (ghostty-action transport :kind :press :key :a :mods '(:shift) :event :tap)
+    (is string= (format nil "~C[27;2;65~C" #\Esc #\~) (ghostty-input-text transport))
+    (ghostty-feed transport '(:csi ">4;1" #\m) '(:csi ">1" #\n))
+    (ghostty-action transport :kind :press :key :digit-1 :mods '(:control) :event :tap)
+    (is equalp #(49) (t::transport-read transport 0))
+    (ghostty-feed transport '(:csi ">4;0" #\m))
+    (ghostty-action transport :kind :press :key :digit-1 :mods '(:control) :event :tap)
+    (is equalp #(49) (t::transport-read transport 0))
+    (ghostty-action transport :kind :press :key :a :mods '(:shift) :event :tap)
+    (is string= "A" (ghostty-input-text transport))))
+
+(define-test ghostty-input-native-highlight-press-is-silent
+  :parent ghostty-input
+  (with-ghostty-transport (transport)
+    (ghostty-feed transport '(:csi "?1001" #\h))
+    (ghostty-action transport :kind :mouse :event :down :button :left :at '(:cell 2 4))
+    (is equalp #() (t::transport-read transport 0))
+    (ghostty-action transport :kind :release-all)
+    (is eq nil (t::ghostty-vt-held-buttons transport))
+    (is equalp #() (t::transport-read transport 0))
+    (ghostty-feed transport '(:csi "?1001" #\l) '(:csi "?1000;1006" #\h))
+    (ghostty-action transport :kind :mouse :event :click :button :left :at '(:cell 2 4))
+    (is string= (format nil "~C[<0;4;2M~:*~C[<0;4;2m" #\Esc) (ghostty-input-text transport))))

@@ -130,3 +130,92 @@
                      (65 #x200b) (65 #xfeff) (#x1f469 #x200d 3) (#xd800) (#x110000)
                      (#x94d #x915)))
       (is eq :oracle-only (t::unicode-emission-policy codes tables)))))
+
+(defun width-measurement-fixture (replies &key (codes '(65)) (expected 1) (emission :cell-advance) (mode 3))
+  (let ((sent '()))
+    (values (multiple-value-list
+             (t::measure-sample-width nil
+               (list :id :fixture :codepoints codes :categories '("fixture") :expected expected :emission emission)
+               '(24 80)
+               :read-cursor (lambda (session) (declare (ignore session)) (values-list (pop replies)))
+               :send (lambda (session &rest forms) (declare (ignore session)) (setf sent (append sent forms)))
+               :read-mode (lambda (session request) (declare (ignore session request)) mode)))
+            sent)))
+
+(define-test unicode-width-production-observer
+  :parent unicode-width
+  (multiple-value-bind (result sent) (width-measurement-fixture '((10 10) (10 12) (10 10) (10 11)))
+    (is eq :pass (first result))
+    (is = 1 (getf (rest (second result)) :advance))
+    (is = 3 (getf (rest (second result)) :mode-2027))
+    (is = 1 (fifth result))
+    (true (member '(:csi "2" #\K) sent :test #'equal))
+    (is equal '(:csi "11;1" #\H) (car (last sent))))
+  (is eq :fail (first (width-measurement-fixture '((10 10) (10 12) (10 10) (10 12)))))
+  (is eq :fail (first (width-measurement-fixture '((10 10) (10 12) (10 10) (11 1)))))
+  (is eq :unobservable (first (width-measurement-fixture '((10 10) (10 12) (10 10) (nil)))))
+  (multiple-value-bind (result sent) (width-measurement-fixture '((10 10) (10 13)))
+    (is eq :unobservable (first result))
+    (is eq :invalid (getf (rest (second result)) :control))
+    (false (member '(:text "A") sent :test #'equal)))
+  (dolist (replies '(((nil)) ((9 10)) ((10 10) (nil)) ((10 10) (11 12))
+                     ((10 10) (10 12) (10 9))))
+    (is eq :unobservable (first (width-measurement-fixture replies))))
+  (multiple-value-bind (result sent)
+      (width-measurement-fixture '((10 10) (10 12) (10 10) (10 10)) :codes '(769) :expected 0 :mode nil)
+    (is eq :pass (first result))
+    (is eq :erased-blank-predecessor (getf (rest (second result)) :anchor))
+    (is eq :unknown (getf (rest (second result)) :mode-2027))
+    (true (member (list :text (string (code-char 769))) sent :test #'equal)))
+  (multiple-value-bind (result sent)
+      (width-measurement-fixture nil :codes '(10) :emission :oracle-only)
+    (is eq :unobservable (first result))
+    (false sent))
+  (let ((result (multiple-value-list (t::perform-step (make-fake-session)
+                       '(:expect-width :sample :u000041) (t::make-step-env :geometry '(24 80))))))
+    (is eq :pass (first result))
+    (is = 1 (getf (rest (second result)) :advance))))
+
+(define-test unicode-width-unobservable-demo-label
+  :parent unicode-width
+  (dolist (replies '(((10 10) (10 13))
+                     ((10 10) (10 12) (10 10) (nil))
+                     ((10 10) (10 12) (10 10) (11 1))))
+    (multiple-value-bind (result sent) (width-measurement-fixture replies)
+      (false (getf (rest (second result)) :advance))
+      (true (some (lambda (form) (and (eq :text (first form))
+                                     (search "Observed advance: unobservable" (second form)))) sent)))))
+
+(define-test unicode-core-overwrite-needs-full-cells
+  :parent unicode-width
+  (let ((steps '((:expect-cursor 1 1)
+                 (:via (:grid (:expect-grid (:cell 1 1 "B")))))))
+    (is eq :unobservable (t::result-outcome (run-steps (make-fake-session) steps)))
+    (let* ((queries 0)
+           (session (make-reporting-session :checksum
+                      (lambda (params) (incf queries) (values (first params) 66))))
+           (probe '(:geometry (24 80) :decrqcra (:calibrated :negated nil :erased 0 :space 32))))
+      (true (member :checksum (t::session-routes session probe)))
+      (is eq :unobservable (t::result-outcome (run-steps session steps probe)))
+      (is = 0 queries)))
+  (let ((grid (grid-from-lines '("B") '(1 1))))
+    (setf (svref (svref (t::grid-rows grid) 0) 0) (format nil "B~A" (code-char 769)))
+    (is eq :fail (t::result-outcome
+                  (run-steps (make-gridded-session grid)
+                             '((:via (:grid (:expect-grid (:cell 1 1 "B"))))))))))
+
+(define-test unicode-width-production-manifest-coverage
+  :parent unicode-width
+  (let* ((catalog (t::load-catalog))
+         (samples (t::load-unicode-width-samples
+                    (merge-pathnames "standards/wcwidth-spec/samples.lisp" (t::system-root))))
+         (seen (make-hash-table)))
+    (dolist (behaviour (loop for behaviour being the hash-values of (t::catalog-behaviours catalog)
+                            when (equal "wcwidth-spec" (t::behaviour-home behaviour)) collect behaviour))
+      (dolist (case (t::behaviour-tests behaviour))
+        (dolist (step (t::ttest-case-steps case))
+          (when (eq :expect-width (first step))
+            (setf (gethash (third step) seen) t)))))
+    (is = 286 (hash-table-count seen))
+    (dolist (sample samples)
+      (is eq (eq :cell-advance (getf sample :emission)) (gethash (getf sample :id) seen)))))

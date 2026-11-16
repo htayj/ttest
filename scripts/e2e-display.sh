@@ -34,8 +34,9 @@ shift 4
 [[ $1 == -- ]] || exit 64
 shift
 [[ $work == /* && $fonts == /* && -f $fonts ]] || exit 64
-[[ $minimum =~ ^[0-9]+$ && $maximum =~ ^[0-9]+$ ]] || exit 64
-(( minimum >= 140 && maximum <= 199 && minimum <= maximum )) || exit 64
+[[ $minimum =~ ^[0-9]{1,5}$ && $maximum =~ ^[0-9]{1,5}$ ]] || exit 64
+minimum=$((10#$minimum)) maximum=$((10#$maximum))
+(( minimum >= 140 && maximum <= 65535 && minimum <= maximum )) || exit 64
 : "${XDG_CACHE_HOME:?task-specific cache required}"
 umask 077
 mkdir -p "$work"/{home,config,runtime,logs,printer,captures}

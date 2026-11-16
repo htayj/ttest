@@ -154,7 +154,7 @@
     (ironclad:byte-array-to-hex-string
      (ironclad:digest-sequence :sha256 (sb-ext:string-to-octets text :external-format :utf-8)))))
 
-(defun e2e-resolve-cases (catalog standard-id &key include-draft max-level subject)
+(defun e2e-resolve-cases (catalog standard-id &key include-draft max-level subject selected)
   (let* ((entries (remove-if-not
                    (lambda (entry)
                      (let ((behaviour (resolved-behaviour entry)))
@@ -164,6 +164,21 @@
                    (effective-behaviours catalog standard-id
                                          :bindings (and subject (subject-claim-bindings subject standard-id)))))
          (by-behaviour (make-hash-table :test #'equal)))
+    (when selected
+      (let ((root (or (find-if (lambda (entry)
+                                (find selected (resolved-tests entry) :key #'ttest-case-id :test #'equal))
+                              entries)
+                      (control-fail "E2E case is not in the selected standard")))
+            (needed nil))
+        (labels ((visit (entry)
+                   (unless (member entry needed)
+                     (push entry needed)
+                     (dolist (id (behaviour-assumes (resolved-behaviour entry)))
+                       (visit (or (find id entries :key (lambda (item) (behaviour-id (resolved-behaviour item)))
+                                        :test #'equal)
+                                  (control-fail "Selected prerequisite ~A is unavailable" id)))))))
+          (visit root))
+        (setf entries (remove-if-not (lambda (entry) (member entry needed)) entries))))
     (dolist (entry entries)
       (setf (gethash (behaviour-id (resolved-behaviour entry)) by-behaviour)
             (mapcar #'ttest-case-id (resolved-tests entry))))
@@ -231,7 +246,7 @@
 (defun e2e-validate-case-plan (plan catalog options)
   (let* ((pins (getf plan :pins))
          (subject (find-subject catalog (getf options :subject)))
-         (cases (e2e-resolve-cases catalog (getf options :standard) :subject subject
+         (cases (e2e-resolve-cases catalog (getf options :standard) :subject subject :selected (getf options :case)
                                   :include-draft (getf options :include-draft)
                                   :max-level (getf options :max-level)))
          (case (find (getf options :case) cases :key (lambda (item) (getf item :id)) :test #'equal)))
@@ -473,7 +488,7 @@
   (let* ((options (getf job :options))
          (catalog (load-catalog (getf job :catalog-root)))
          (subject (find-subject catalog (getf options :subject)))
-         (cases (e2e-resolve-cases catalog (getf options :standard) :subject subject
+         (cases (e2e-resolve-cases catalog (getf options :standard) :subject subject :selected (getf options :case)
                                   :include-draft (getf options :include-draft) :max-level (getf options :max-level)))
          (ordered (e2e-selected-cases cases (getf options :case)))
          (receipts nil) (primary nil) (repeated nil))

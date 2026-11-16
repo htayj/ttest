@@ -219,7 +219,7 @@
   :adopts (:aixterm-bright-colors :dec-sixel :dec-regis)
   :emulates (:dec-vt52 :dec-vt100 :dec-vt102 :dec-vt125 :dec-vt131 :dec-vt220 :dec-vt240
              :dec-vt320 :dec-vt330-vt340 :dec-vt382 :dec-vt420 :dec-vt510 :dec-vt520 :tek-4014)
-  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
+  :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Secondary DA; Tertiary DA; CUP; Device Status Report, Ps = 6 (CPR)")))
 
 (standard :id :sunview-shelltool :kind :emulator :tier 3 :status :stub
@@ -241,19 +241,19 @@
   :name "XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)"
   :detection (:decrqm 1000)
   :notes "1015 behaviours carry :origin :rxvt-unicode."
-  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
+  :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Mouse Tracking")))
 
 (standard :id :xterm-modified-keys :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)"
   :deviates (:dec-vt220)
-  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
+  :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "PC-Style Function Keys")))
 
 (standard :id :bracketed-paste :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "Bracketed paste (DECSET 2004) and xterm readline paste modes"
   :detection (:decrqm 2004)
-  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
+  :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Bracketed Paste Mode")))
 
 (standard :id :osc-52-clipboard :kind :protocol :tier 4 :status :draft :origin :xterm
@@ -374,6 +374,7 @@
              :kitty-color-protocol-osc21 :kitty-clipboard-osc5522 :kitty-dnd-osc72
              :kitty-remote-control :styled-underlines)
   :deviates (:xterm :ecma-48)
+  :reference-impl (:subjects (:kitty) :cross-check (:ghostty-vt))
   :sources ((:doc :kitty-doc)))
 
 (standard :id :ghostty :kind :emulator :tier 3 :status :stub

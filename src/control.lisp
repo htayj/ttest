@@ -2,9 +2,11 @@
 
 (defconstant +control-frame-limit+ 1048576)
 (defvar *control-input-pump* nil)
+(defvar *control-phase* nil)
 
 (defun control-fail (format-control &rest arguments)
-  (error 'protocol-error :message (apply #'format nil format-control arguments)))
+  (error 'protocol-error :message (format nil "~A~@[ [phase ~A]~]"
+                                         (apply #'format nil format-control arguments) *control-phase*)))
 
 (defun control-json-object (&rest pairs)
   (let ((object (make-hash-table :test #'equal)))
@@ -162,7 +164,7 @@
   object)
 
 (defparameter *control-preflight-stages*
-  '("geometry" "ascii" "ascii-result" "paste" "paste-result" "resize-wide" "wide-result"
+  '("geometry" "ascii" "ascii-result" "paste" "paste-result" "printer-mark" "printer-result" "resize-wide" "wide-result"
     "resize-home" "home-result" "palette" "blank" "ruler" "finished"))
 
 (defun validate-control-preflight (stage data)
@@ -346,7 +348,32 @@
 
 (defstruct (controller (:constructor %make-controller))
   socket run (id 0) (capabilities nil) (geometry-epoch 0) text-pixels (request-timeout 5)
-  (framer (make-control-framer)) (inbox nil) (busy-p nil) (closed-p nil))
+  (framer (make-control-framer)) (inbox nil) (busy-p nil) (closed-p nil)
+  trace-path (phase-trace nil))
+
+(defun control-record-phase (controller phase event)
+  (when controller
+    (push (list :phase phase :event event :ticks (get-internal-real-time)
+                :ticks-per-second internal-time-units-per-second)
+          (controller-phase-trace controller))
+    (when (> (length (controller-phase-trace controller)) 256)
+      (setf (cdr (nthcdr 255 (controller-phase-trace controller))) nil))
+    (when (controller-trace-path controller)
+      (ignore-errors
+        (write-data-forms (reverse (controller-phase-trace controller)) (controller-trace-path controller)))))
+  nil)
+
+(defun call-with-control-phase (controller phase function)
+  (let ((*control-phase* phase) (completed nil))
+    (control-record-phase controller phase :start)
+    (unwind-protect
+         (multiple-value-prog1 (funcall function) (setf completed t))
+      (control-record-phase controller phase (if completed :end :error))
+      (when (and controller (not completed) (null (controller-trace-path controller)))
+        (format *error-output* "~&Control phase trace: ~S~%" (reverse (controller-phase-trace controller)))))))
+
+(defmacro with-control-phase ((controller phase) &body body)
+  `(call-with-control-phase ,controller ,phase (lambda () ,@body)))
 
 (defun control-wait (fd direction deadline)
   (loop
@@ -434,6 +461,10 @@
   message)
 
 (defun control-request (controller operation plist &key timeout)
+  (with-control-phase (controller (format nil "request/~D/~(~A~)" (1+ (controller-id controller)) operation))
+    (%control-request controller operation plist :timeout timeout)))
+
+(defun %control-request (controller operation plist &key timeout)
   (when (or (controller-busy-p controller) (controller-closed-p controller))
     (control-fail "Control connection busy or closed"))
   (setf (controller-busy-p controller) t)
@@ -498,7 +529,9 @@
           (when preflight
             (control-check-envelope controller (control-read-message controller deadline) 0 "preflight-start")
             (funcall preflight controller))
-          (let ((ready (control-check-envelope controller (control-read-message controller (if preflight (deadline-after 5) deadline)) 0 "ready")))
+          (let ((ready (with-control-phase (controller "ready")
+                         (control-check-envelope controller
+                                                 (control-read-message controller (if preflight (deadline-after 5) deadline)) 0 "ready"))))
             (setf (controller-capabilities controller) (control-json-plist (gethash "capabilities" ready))
                   (controller-geometry-epoch controller) (gethash "geometry_epoch" ready)))
           (when (or (controller-inbox controller) (plusp (control-framer-header-count (controller-framer controller))))

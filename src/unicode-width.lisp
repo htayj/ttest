@@ -211,3 +211,63 @@
 (defun unicode-width-sample (id samples)
   (or (find id samples :key (lambda (sample) (getf sample :id)))
       (error "Unknown Unicode width sample: ~S" id)))
+
+(defun width-observation-text (observation)
+  (let ((advance (getf (rest observation) :advance)))
+    (format nil "Observed advance: ~A cells; mode 2027: ~A"
+            (if (integerp advance) advance "unobservable")
+            (or (getf (rest observation) :mode-2027) :unknown))))
+
+(defun measure-sample-width (session sample geometry
+                             &key (read-cursor #'session-cpr) (send #'session-send) (read-mode #'query-mode))
+  (let* ((expected (list :width :sample (getf sample :id) :advance (getf sample :expected)))
+         (observation (list :width :sample (getf sample :id) :advance nil
+                            :codepoints (getf sample :codepoints) :categories (getf sample :categories)
+                            :anchor :erased-blank-predecessor :mode-2027 :unknown
+                            :control :invalid :unicode +unicode-width-version+
+                            :spec +unicode-width-spec-revision+)))
+    (labels ((finish (outcome note)
+               (values outcome observation expected note 1))
+             (position-sample ()
+               (funcall send session '(:csi "?6" #\l) '(:csi "?69" #\l)
+                        '(:csi "" #\r) '(:csi "4" #\l) '(:csi "0" #\m)
+                        '(:csi "10;1" #\H) '(:csi "2" #\K) '(:csi "10;10" #\H)))
+             (cursor () (multiple-value-list (funcall read-cursor session))))
+      (unless (and (eq :cell-advance (getf sample :emission))
+                   (eq :cell-advance (unicode-emission-policy (getf sample :codepoints))))
+        (return-from measure-sample-width (finish :unobservable "oracle-only sample is never emitted")))
+      (unless (and geometry (>= (first geometry) 13) (>= (second geometry) 43))
+        (return-from measure-sample-width (finish :unobservable "width measurement needs independently admitted geometry of at least 13 by 43")))
+      (setf (getf (rest observation) :mode-2027) (or (funcall read-mode session '(:dec 2027)) :unknown))
+      (unwind-protect
+           (progn
+             (position-sample)
+             (unless (equal '(10 10) (cursor))
+               (return-from measure-sample-width (finish :unobservable "ASCII control start CPR missing or not at anchor")))
+             (funcall send session '(:text "AB"))
+             (unless (equal '(10 12) (cursor))
+               (return-from measure-sample-width (finish :unobservable "ASCII two-cell control failed; measurement invalidated")))
+             (setf (getf (rest observation) :control) :valid)
+             (position-sample)
+             (let ((before (cursor)))
+               (setf (getf (rest observation) :before) before)
+               (unless (equal '(10 10) before)
+                 (return-from measure-sample-width (finish :unobservable "sample start CPR missing or not at erased anchor"))))
+             (funcall send session (list :text (map 'string #'code-char (getf sample :codepoints))))
+             (let ((after (cursor)))
+               (setf (getf (rest observation) :after) after)
+               (unless (and (= 2 (length after)) (every #'integerp after))
+                 (return-from measure-sample-width (finish :unobservable "sample ending CPR missing")))
+               (unless (= 10 (first after))
+                 (return-from measure-sample-width (finish :fail "admitted cell-advance sample changed row")))
+               (setf (getf (rest observation) :advance) (- (second after) 10))
+               (finish (if (= (getf sample :expected) (getf (rest observation) :advance)) :pass :fail) nil)))
+        (funcall send session '(:csi "13;1" #\H) '(:csi "2" #\K)
+                 (list :text (width-observation-text observation)) '(:csi "11;1" #\H))))))
+
+(defun expect-width (session arguments geometry)
+  (unless (and (= 2 (length arguments)) (eq :sample (first arguments)) (keywordp (second arguments)))
+    (protocol-fail ":expect-width takes :sample ID, not ~S" arguments))
+  (let ((samples (load-unicode-width-samples
+                  (merge-pathnames "standards/wcwidth-spec/samples.lisp" (system-root)))))
+    (measure-sample-width session (unicode-width-sample (second arguments) samples) geometry)))

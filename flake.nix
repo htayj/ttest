@@ -314,6 +314,8 @@
             '';
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         e2e-smoke = (pkgs.callPackage ./nix/e2e-smoke.nix {
+          displayMin = 240;
+          displayMax = 249;
           lisp = lispFor pkgs;
           fonts = e2eFonts pkgs;
           src = pkgs.lib.fileset.toSource {

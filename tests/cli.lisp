@@ -9,6 +9,18 @@
     (true (search "ttest e2e --terminal" text))
     (true (search "--repeat-captures" text))))
 
+(define-test e2e-assigned-display-range
+  :parent cli
+  (is equal '(181 199) (t::e2e-display-range nil nil nil))
+  (is equal '(240 249) (t::e2e-display-range nil "240" "249"))
+  (is equal '(245 249) (t::e2e-display-range '(:display-base "245") "240" "249"))
+  (is equal '(249 249) (t::e2e-display-range '(:display-base "249") "240" "249"))
+  (dolist (base '("239" "250" "-1" "x" ""))
+    (fail (t::e2e-display-range (list :display-base base) "240" "249") t::usage-error))
+  (dolist (bounds '(("139" "249") ("250" "249") ("240" "65536")
+                    ("bad" "249") ("240" "") ("240" nil)))
+    (fail (apply #'t::e2e-display-range nil bounds) t::usage-error)))
+
 (define-test golden-region-options
   :parent cli
   (is equal '(:cells 1 2 3 4) (t::parse-golden-region "1,2,3,4"))

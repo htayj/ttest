@@ -209,8 +209,11 @@
           (setf (e2e-context-value context :x11-clipboard) nil))))
 
 (defun e2e-x11-release-all (context)
-  (dolist (key (copy-list (e2e-context-value context :x11-held-keys)))
-    (e2e-x11-device context :key key nil))
+  (when (e2e-context-value context :x11-held-keys)
+    (e2e-x11-call-with-preserved-locks
+     context (lambda ()
+               (dolist (key (copy-list (e2e-context-value context :x11-held-keys)))
+                 (e2e-x11-device context :key key nil)))))
   (dolist (button (copy-list (e2e-context-value context :x11-held-buttons)))
     (e2e-x11-device context :button button nil))
   (e2e-x11-release-clipboard context))
@@ -266,7 +269,36 @@
           (e2e-xgeometry-boundary context nil))
         (setf (e2e-context-value context :geometry-token) nil)))))
 
+(defun e2e-x11-lock-state ()
+  (let* ((*read-eval* nil)
+         (state (read-from-string (e2e-x11-command '("ttest-e2e-xevent" "--locks")))))
+    (unless (and (recognized-plist-p state '(:locked-mods :locked-group))
+                 (typep (getf state :locked-mods) '(integer 0 255))
+                 (typep (getf state :locked-group) '(integer 0 3)))
+      (control-fail "Invalid independent XKB lock state"))
+    state))
+
+(defun e2e-x11-call-with-preserved-locks (context function)
+  (let ((before (e2e-x11-lock-state)))
+    (unwind-protect (funcall function)
+      (e2e-x11-command (list "ttest-e2e-xevent" "--restore-locks"
+                            (princ-to-string (getf before :locked-mods))
+                            (princ-to-string (getf before :locked-group))))
+      (let ((after (e2e-x11-lock-state)))
+        (unless (equal before after) (control-fail "XKB locks changed after input: ~S -> ~S" before after))
+        (setf (e2e-context-value context :x11-lock-restoration) (list :before before :after after))))))
+
 (defun e2e-x11-action (adapter context action)
+  (handler-case
+      (if (member (getf action :kind) '(:press :mouse :paste))
+          (e2e-x11-call-with-preserved-locks context
+                                          (lambda () (e2e-x11-perform-action adapter context action)))
+          (e2e-x11-perform-action adapter context action))
+    (error (condition)
+      (ignore-errors (e2e-x11-release-all context))
+      (list :status :error :observed nil :reason (princ-to-string condition)))))
+
+(defun e2e-x11-perform-action (adapter context action)
   (declare (ignore adapter))
   (handler-case
       (let ((kind (getf action :kind)))
@@ -283,16 +315,16 @@
            (let ((id (if (eq (getf action :target) :terminal)
                          (getf (e2e-context-value context :window) :id)
                          (e2e-context-value context :x11-focus-sink))))
-             (unless id (return-from e2e-x11-action '(:status :unavailable :observed nil :reason "No admitted owned focus sink")))
+             (unless id (return-from e2e-x11-perform-action '(:status :unavailable :observed nil :reason "No admitted owned focus sink")))
              (e2e-x11-command (list "xdotool" "windowfocus" "--sync" id))
              (unless (equal id (string-trim '(#\Space #\Newline) (e2e-x11-command '("xdotool" "getwindowfocus"))))
                (control-fail "X11 focus did not change"))))
-          (:resize (return-from e2e-x11-action (list :status :ok :observed
+          (:resize (return-from e2e-x11-perform-action (list :status :ok :observed
                                                    (e2e-x11-resize context (getf action :rows) (getf action :cols)))))
           ((:press :mouse :paste)
            (unless (e2e-x11-focused-p context) (control-fail "Input target is not focused"))
            (when (eq (getf action :event) :repeat)
-             (return-from e2e-x11-action '(:status :unavailable :observed nil :reason "Repeat has not been calibrated")))
+             (return-from e2e-x11-perform-action '(:status :unavailable :observed nil :reason "Repeat has not been calibrated")))
            (let ((mods (getf action :mods)))
              (unwind-protect
                   (progn
@@ -313,7 +345,7 @@
                            (unless (eq event :down) (e2e-x11-device context :button button nil)))))
                       (:paste
                        (unless (eq (getf action :selection :primary) :primary)
-                         (return-from e2e-x11-action '(:status :unavailable :observed nil :reason "Clipboard paste not admitted")))
+                         (return-from e2e-x11-perform-action '(:status :unavailable :observed nil :reason "Clipboard paste not admitted")))
                        (e2e-x11-release-clipboard context)
                        (let ((process (e2e-launch-owned-program '("xclip" "-quiet" "-selection" "primary" "-in")
                                                            :input :stream :output nil :error-output :stream)))
@@ -332,7 +364,7 @@
                                     (unwind-protect (e2e-x11-command '("xdotool" "key" "Insert"))
                                       (e2e-x11-device context :key "Shift_L" nil))))))))
                (dolist (mod mods) (e2e-x11-device context :key (e2e-x11-modifier mod) nil)))))
-          (otherwise (return-from e2e-x11-action '(:status :unavailable :observed nil :reason "Unknown X11 action"))))
+          (otherwise (return-from e2e-x11-perform-action '(:status :unavailable :observed nil :reason "Unknown X11 action"))))
         (list :status :ok :observed (list :focus (e2e-x11-focused-p context))))
     (error (condition)
       (ignore-errors (e2e-x11-release-all context))
@@ -454,40 +486,57 @@
           (unless (and (integerp offset) (<= 0 offset size) (<= (- size offset) maximum))
             (control-fail "Invalid printer offset or printer overflow"))
           (if (eql previous size)
-              (when (and (> size offset) quiet (zerop (seconds-until quiet))) (return))
+              (when (and (> size offset) quiet (<= quiet deadline) (zerop (seconds-until quiet))) (return))
               (setf previous size quiet (deadline-after 0.1)))
-          (when (zerop (seconds-until deadline)) (return))
-          (sleep 0.01)))
+          (when (zerop (seconds-until deadline))
+            (unless (and quiet (<= quiet deadline) (zerop (seconds-until quiet)))
+              (control-fail "Printer deadline expired before quiet tail"))
+            (return))
+          (sleep (min 0.01 (seconds-until deadline)))))
       (with-open-file (in path :element-type '(unsigned-byte 8))
         (let* ((size (file-length in))
                (bytes (progn
-                        (unless (<= offset size (+ offset maximum)) (control-fail "Printer suffix overflow"))
+                        (unless (and (= size previous) (<= offset size (+ offset maximum)))
+                          (control-fail "Printer suffix changed after quiet tail"))
                         (make-array (- size offset) :element-type '(unsigned-byte 8)))))
           (file-position in offset)
-          (read-sequence bytes in)
+          (unless (= (length bytes) (read-sequence bytes in))
+            (control-fail "Truncated printer suffix"))
           (list :status :ok :observed (list :bytes bytes :offset size)))))))
 
 (defun e2e-xterm-subject-resources (config)
-  (let ((resources (getf config :xrm)))
+  (let ((resources (getf config :xrm)) (names nil))
     (dolist (resource resources)
-      (let ((colon (and (stringp resource) (position #\: resource))))
-        (unless (and colon
-                     (member (subseq resource 0 colon)
-                             '("*utf8" "*decTerminalID" "*c132" "*showBlinkAsBold" "*cursorBlink"
-                               "*alwaysHighlight" "*allowWindowOps" "*allowSendEvents" "*checksumExtension")
-                             :test #'string=)
-                     (let ((value (string-trim " " (subseq resource (1+ colon)))))
-                       (or (member value '("true" "false") :test #'string-equal)
-                           (and (plusp (length value)) (every #'digit-char-p value)))))
-          (control-fail "Unclassified xterm subject resource"))
-        (when (and (string= (subseq resource 0 colon) "*allowSendEvents")
-                   (not (string-equal (string-trim " " (subseq resource (1+ colon))) "false")))
-          (control-fail "XSendEvent must remain disabled"))))
+      (let* ((colon (and (stringp resource) (position #\: resource)))
+             (name (and colon (subseq resource 0 colon)))
+             (value (and colon (string-trim " " (subseq resource (1+ colon))))))
+        (unless (and name (not (member name names :test #'string=))
+                     (cond
+                       ((member name '("*c132" "*showBlinkAsBold" "*cursorBlink" "*alwaysHighlight"
+                                       "*allowWindowOps") :test #'string=)
+                        (member value '("true" "false") :test #'string-equal))
+                       ((string= name "*allowSendEvents") (string-equal value "false"))
+                       ((string= name "*keyboardType") (string= value "vt220"))
+                       ((string= name "*modifyKeyboard") (string= value "0"))
+                       ((string= name "*keyboardDialect") (member value '("A" "B" "K") :test #'string=))
+                       ((string= name "*utf8") (member value '("0" "1" "2" "3") :test #'string=))
+                       ((string= name "*decTerminalID")
+                        (member value '("100" "102" "220" "320" "420" "520" "525") :test #'string=))
+                       ((string= name "*checksumExtension")
+                        (and (plusp (length value)) (every #'digit-char-p value)))))
+          (control-fail "Unclassified or invalid xterm subject resource: ~S" resource))
+        (push name names)))
     resources))
+
+(defun e2e-xterm-effective-subject-resources (config)
+  (remove-if (lambda (resource) (uiop:string-prefix-p "*cursorBlink:" resource))
+             (e2e-xterm-subject-resources config)))
 
 (defun e2e-xterm-resources (subject context)
   (let* ((config (and subject (subject-config subject)))
-         (subject-resources (e2e-xterm-subject-resources config))
+         (subject-resources (e2e-xterm-effective-subject-resources config))
+         (profile (e2e-policy-value context :render-profile
+                                    (e2e-context-value context :render-profile :m3-static)))
          (identity (or (getf config :identity-standard) :dec-vt420))
          (id (cdr (assoc identity '((:dec-vt100 . 100) (:dec-vt102 . 102) (:dec-vt220 . 220)
                                     (:dec-vt320 . 320) (:dec-vt420 . 420) (:dec-vt520 . 525)))))
@@ -498,7 +547,7 @@
                           (format nil "*foreground: #~A" (e2e-policy-value context :foreground "ffffff"))
                           (format nil "*background: #~A" (e2e-policy-value context :background "000000"))
                           "*showBlinkAsBold: false" "*alwaysHighlight: true"
-                          (format nil "*cursorBlink: ~A" (if (eq (e2e-context-value context :render-profile) :m3-blink) "true" "false"))
+                          (format nil "*cursorBlink: ~A" (ecase profile (:m3-static "false") (:m3-blink "true")))
                           (format nil "*decTerminalID: ~D" (or id 420)))))
     (loop for color in (e2e-policy-value context :palette *e2e-x11-palette*) for n from 0 do
       (push (format nil "*color~D: #~A" n color) resources))
@@ -510,7 +559,7 @@
       (push (format nil "*printerCommand: bash ~A ~A" (uiop:escape-sh-token (namestring helper))
                     (uiop:escape-sh-token (namestring sink))) resources)
       (push "*printAttributes: 0" resources)
-      (push "*printFormFeed: false" resources))
+      (push "*printerFormFeed: false" resources))
     (append resources subject-resources)))
 
 (register-e2e-adapter :xterm)
@@ -582,6 +631,19 @@
              (let ((down (observed :key (lambda (event) (and (eq :down (getf event :event)) (= 97 (getf event :keysym))))))
                    (up (observed :key (lambda (event) (and (eq :up (getf event :event)) (= 97 (getf event :keysym)))))))
                (setf (getf proofs :key) (list down up)))
+             (dolist (probe '((:kp-1 65436 nil) (:kp-enter 65421 nil) (:f6 65475 (:shift))))
+               (destructuring-bind (key keysym mods) probe
+                 (action (list :kind :press :key key :mods mods :event :tap))
+                 (let ((events
+                         (loop for direction in '(:down :up) collect
+                           (observed :key (lambda (event)
+                                            (and (eq direction (getf event :event))
+                                                 (= keysym (getf event :keysym))
+                                                 (or (null mods) (logbitp 0 (getf event :state)))))))))
+                   (setf (getf proofs :key)
+                         (append (getf proofs :key)
+                                 (list (list :gesture key :mods mods :events events
+                                             :locks (e2e-context-value receiver :x11-lock-restoration))))))))
              (action '(:kind :mouse :event :click :button :left :at (:pixel 35 28) :mods ()))
              (let ((motion (observed :motion (lambda (event) (and (= 35 (getf event :x)) (= 28 (getf event :y))))))
                    (down (observed :button (lambda (event) (and (= 1 (getf event :button)) (eq :down (getf event :event))))))
@@ -697,9 +759,9 @@
 (defun e2e-x11-template-policy (adapter subject)
   (ecase adapter
     (:xterm (list :identity (or (and subject (getf (subject-config subject) :identity-standard)) :dec-vt420)
-                  :resources (e2e-xterm-subject-resources (and subject (subject-config subject)))
+                  :resources (e2e-xterm-effective-subject-resources (and subject (subject-config subject)))
                   :render-font t :borders '(0 0) :utf8 2 :window-ops t :send-events nil
-                  :num-lock nil :columns-132 t :blink-as-bold nil :highlight t))
+                  :num-lock nil :columns-132 t :blink-as-bold nil :highlight t :cursor-blink-owner :render-profile))
     (:alacritty '(:ipc nil :padding (0 0) :dynamic-padding nil :decorations :none :history 0 :cursor :steady))
     (:urxvt '(:perl-extensions nil :borders (0 0) :scrollbar nil :cursor :steady))
     (:st '(:package-defaults t :insets (2 2 2 2) :cursor :preflight-steady))
@@ -710,11 +772,14 @@
     (:wezterm '(:tab-bar nil :decorations :none :wayland nil :front-end :opengl :updates nil
                 :always-new-process t :padding (0 0 0 0) :cursor :steady))))
 
+(defun e2e-x11-render-profile-p (adapter profile)
+  (or (eq profile :m3-static) (and (eq adapter :xterm) (eq profile :m3-blink))))
+
 (defun e2e-build-x11-policy (adapter subject context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
     (control-fail "Render policy must be built exactly once before configuration"))
-  (unless (eq :m3-static (e2e-context-value context :render-profile :m3-static))
-    (control-fail "X11 production policy does not yet support the blink profile"))
+  (unless (e2e-x11-render-profile-p adapter (e2e-context-value context :render-profile :m3-static))
+    (control-fail "Unsupported X11 render profile for ~S" adapter))
   (multiple-value-bind (fonts paths) (e2e-observed-fonts adapter context)
     (declare (ignore paths))
     (let* ((sources (loop for relative in (remove-duplicates
@@ -737,7 +802,8 @@
                        :font-features (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t))
                        :font-size 12 :dpi 96 :scale 1 :palette (copy-list *e2e-x11-palette*)
                        :foreground (if (eq adapter :st) "e5e5e5" "ffffff") :background "000000"
-                       :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                       :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us"
+                       :render-profile (e2e-context-value context :render-profile :m3-static)
                        :terminal-flags (e2e-x11-template-policy adapter subject)
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources
                                             :terminal-package (e2e-program-pin (string-downcase (symbol-name adapter)))
@@ -781,7 +847,8 @@
                  (typep (getf data :font-size) '(integer 1 96))
                  (eql 96 (getf data :dpi)) (eql 1 (getf data :scale))
                  (equal "C.UTF-8" (getf data :locale)) (equal "us" (getf data :keyboard-layout))
-                 (eq :m3-static (getf data :render-profile))
+                 (e2e-x11-render-profile-p adapter (getf data :render-profile))
+                 (eq (e2e-context-value context :render-profile :m3-static) (getf data :render-profile))
                  (equal '(24 80) (getf data :geometry))
                  (equal (getf data :font-features)
                         (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t)))
@@ -859,7 +926,8 @@
            (semantic (or policy (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
                            :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
                            :font-size 12 :dpi 96 :scale 1 :palette palette :geometry '(24 80)
-                           :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                           :locale "C.UTF-8" :keyboard-layout "us"
+                              :render-profile (e2e-context-value context :render-profile :m3-static)
                            :terminal-flags (e2e-semantic-launch adapter context)
                            :render-policy (list :files (e2e-semantic-files adapter context)
                                                 :insets (e2e-context-value context :insets))
@@ -875,7 +943,8 @@
                               :adapter-rev revision :semantic-config-sha256 (semantic-config-fingerprint semantic)
                               :display (if wayland :sway :xvfb) :display-version (getf server :package) :renderer renderer :driver-store driver
                               :font-files fonts :font-size 12 :dpi 96 :scale 1 :palette palette
-                              :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                              :locale "C.UTF-8" :keyboard-layout "us"
+                              :render-profile (e2e-context-value context :render-profile :m3-static)
                               :cell-size (list (getf rect :cell-width) (getf rect :cell-height)) :geometry '(24 80)
                               :crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height))))
            (raw-launch (merge-pathnames "raw-launch.lisp" work)))

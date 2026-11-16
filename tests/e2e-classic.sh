@@ -468,7 +468,9 @@ cat > "$out/child.lisp" <<'LISP'
                              (dolist (action actions)
                                (when (member (getf action :kind) '(:press :mouse))
                                  (setf action (list* :mods (getf action :mods) action)))
-                               (assert (eq :ok (getf (session-input-action transaction action) :status))))
+                               (let ((ack (session-input-action transaction action)))
+                                 (assert (eq :ok (getf ack :status)) () "Input action ~S failed (~S): ~A"
+                                         action (getf ack :status) (getf ack :reason))))
                              (let ((observation (session-input-expect transaction expected 3000 100 65536)))
                                (assert (eq :pass (getf observation :outcome)))
                                (push (list :actions actions :outcome :pass :actual (getf observation :actual)) checks)))
