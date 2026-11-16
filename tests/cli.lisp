@@ -167,3 +167,37 @@
   :parent cli
   (do-external-symbols (symbol :ttest)
     (true (fboundp symbol))))
+
+(define-test selected-case-cli-is-internal
+  :parent cli
+  (let ((*standard-output* (make-broadcast-stream)) (*error-output* (make-broadcast-stream)))
+    (dolist (arguments '(("run" "--case" "s/g/b#case")
+                         ("run" "--control" "unix:/missing")
+                         ("run" "--e2e-plan" "/missing")
+                         ("e2e" "--unknown" "x")
+                         ("e2e" "--terminal" "ghostty-vt" "--standard" "ecma-48" "--out" "/nix/store/no.lisp")))
+      (is = 2 (t:main arguments))))
+  (true (search "ttest e2e --terminal" t::*usage*)))
+
+(define-test e2e-cli-publication-boundary
+  :parent cli
+  (let ((catalog (t::load-catalog)) (run (results-sample-run)))
+    (dolist (result (t::run-results run)) (setf (t::result-evidence result) nil))
+    (setf (t::run-environment run) (pixel-environment-fixture)
+          (t::run-e2e run) '(:schema 1 :admitted t :cleanup :verified))
+    (with-results-directory (root)
+      (let ((path (merge-pathnames "run.lisp" root)))
+        (is = 0 (t::publish-e2e-generation run nil path catalog nil))
+        (is equal (t::run-id run) (t::run-id (t::read-run path)))
+        (fail (t::publish-e2e-generation run nil path catalog nil) error)))
+    (with-results-directory (root)
+      (let ((path (merge-pathnames "incomplete.lisp" root)))
+        (fail (t::publish-e2e-generation run nil path catalog nil :before-completion (lambda () (error "fault"))) error)
+        (true (probe-file path))
+        (false (probe-file (t::e2e-completion-path path)))
+        (fail (t::read-run path) t::protocol-error)))
+    (with-results-directory (root)
+      (let ((path (merge-pathnames "unadmitted.lisp" root)))
+        (setf (getf (t::run-e2e run) :admitted) nil)
+        (fail (t::publish-e2e-generation run nil path catalog nil) t::protocol-error)
+        (false (probe-file path))))))

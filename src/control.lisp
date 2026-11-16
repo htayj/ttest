@@ -298,7 +298,7 @@
     (error (condition) (setf (control-framer-failed-p framer) t) (error condition))))
 
 (defstruct (controller (:constructor %make-controller))
-  socket run (id 0) (capabilities nil) (geometry-epoch 0) text-pixels
+  socket run (id 0) (capabilities nil) (geometry-epoch 0) text-pixels (request-timeout 5)
   (framer (make-control-framer)) (inbox nil) (busy-p nil) (closed-p nil))
 
 (defun control-wait (fd direction deadline)
@@ -396,7 +396,7 @@
                   (message (control-plist-json plist))
                   (animation (and (eq operation :screenshot) (getf plist :animation)))
                   (deadline (deadline-after (or timeout
-                                               (+ 5 (if animation
+                                               (+ (controller-request-timeout controller) (if animation
                                                         (/ (* (getf animation :frames) (getf animation :interval-ms)) 1000)
                                                         0))))))
              (when (eq operation :inject) (setf (gethash "action" message) (control-action-json (getf plist :action))))

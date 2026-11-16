@@ -30,6 +30,8 @@
             (lispFor pkgs)
             pkgs.rlwrap
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+            (pkgs.callPackage ./nix/e2e-xevent.nix { })
             pkgs.xterm
             pkgs.kitty
             pkgs.ghostty
@@ -55,6 +57,8 @@
             pkgs.ripgrep
             pkgs.tmux
             pkgs.xvfb-run
+            pkgs.xauth
+            pkgs.util-linux
             pkgs.imagemagick
             pkgs.ffmpeg-full
             pkgs.xdotool
@@ -88,7 +92,10 @@
         unit =
           pkgs.runCommand "ttest-unit"
             {
-              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ]
+                ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+                  (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+                ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
@@ -304,7 +311,7 @@
               done
             '';
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-        e2e-smoke = pkgs.callPackage ./nix/e2e-smoke.nix {
+        e2e-smoke = (pkgs.callPackage ./nix/e2e-smoke.nix {
           lisp = lispFor pkgs;
           fonts = e2eFonts pkgs;
           src = pkgs.lib.fileset.toSource {
@@ -314,7 +321,9 @@
               ./standards ./subjects ./third_party/unicode
             ];
           };
-        };
+        }).overrideAttrs (old: {
+          nativeBuildInputs = old.nativeBuildInputs ++ [ (pkgs.callPackage ./nix/e2e-supervisor.nix { }) ];
+        });
       });
 
       apps = forAllSystems (pkgs: {

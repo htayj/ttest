@@ -1556,6 +1556,8 @@
           (run-e2e aggregate) (append e2e (list :instances
                                                (mapcar (lambda (shard)
                                                          (list :id (run-id shard) :probe (run-probe shard)
+                                                               :case (result-test-id (first (run-results shard)))
+                                                               :environment (run-environment shard)
                                                                :e2e (run-e2e shard))) shards)))
           (run-results aggregate)
           (mapcar (lambda (id)

@@ -6,7 +6,7 @@ shift 2
 [[ $1 == -- && $exit_file == /* && $stderr_file == /* ]] || exit 64
 shift
 umask 077
-"$@" 2> "$stderr_file"
+ttest-e2e-supervisor --attached -- "$@" 2> "$stderr_file"
 status=$?
 printf '%d\n' "$status" > "$exit_file.tmp.$$"
 mv -T -- "$exit_file.tmp.$$" "$exit_file"

@@ -1468,3 +1468,18 @@
         (is eq (or byte visual) (t::result-outcome result))
         (is = (if byte 1 4) (t::result-tier result))
         (is eq visual (t::combined-visual-outcome (t::result-visual result)))))))
+
+(define-test selected-case-failed-prerequisites-never-inject
+  :parent runner
+  (let* ((catalog (runner-catalog))
+         (id "ecma-48/cursor/cup#positions")
+         (entry (t::selected-case-entry catalog "dec-vt102" id :include-draft t)))
+    (setf (t::behaviour-assumes (t::resolved-behaviour entry)) '("ecma-48/reports/cpr-reply"))
+    (dolist (outcome '(nil :fail :error :unobservable :not-applicable :needs-interaction))
+      (multiple-value-bind (session fake) (make-fake-session)
+        (let* ((run (t::run-selected-case catalog "xterm-102" "dec-vt102" session id
+                                          :include-draft t :no-probe t
+                                          :prerequisite-outcomes (when outcome (list (cons "ecma-48/reports/cpr-reply" outcome)))))
+               (result (first (t::run-results run))))
+          (is eq :unobservable (t::result-conformance-outcome result))
+          (is = 0 (length (fake-received fake))))))))

@@ -3,11 +3,15 @@ set -euo pipefail
 
 if [[ ${1:-} == --inside ]]; then
     shift
-    minimum=$1 maximum=$2 work=$3 fonts=$4
+    number=$1 work=$2 fonts=$3 directory=$4
     shift 4
-    number=${DISPLAY#:}
-    number=${number%%.*}
-    [[ $number =~ ^[0-9]+$ && $number -ge $minimum && $number -le $maximum ]] || exit 70
+    [[ $DISPLAY == ":$number" ]] || exit 70
+    read -r server < "/tmp/.X$number-lock"
+    [[ $server =~ ^[0-9]+$ ]] || exit 70
+    children=$(cat "/proc/$PPID/task/$PPID/children")
+    [[ " $children " == *" $server "* ]] && kill -0 "$server" || exit 70
+    export XAUTHORITY="$work/runtime/server.auth"
+    timeout 2 xset q > /dev/null
     export HOME="$work/home" XDG_CONFIG_HOME="$work/config" XDG_RUNTIME_DIR="$work/runtime"
     export XENVIRONMENT="$work/config/Xresources" XAPPLRESDIR="$work/config"
     export FONTCONFIG_FILE="$fonts" FONTCONFIG_PATH="$work/config"
@@ -20,7 +24,8 @@ if [[ ${1:-} == --inside ]]; then
     xset -dpms || true
     xset s off
     printf '%s\n' "$DISPLAY" > "$work/display"
-    exec "$@"
+    cd -- "$directory"
+    exec bash "$(dirname -- "${BASH_SOURCE[0]}")/e2e-bus.sh" "$work" -- "$@"
 fi
 
 [[ $# -ge 6 ]] || { echo 'usage: e2e-display.sh WORK MIN MAX FONTCONFIG -- COMMAND [ARG...]' >&2; exit 64; }
@@ -39,6 +44,29 @@ chmod 700 "$work/runtime"
 unset DISPLAY WAYLAND_DISPLAY SWAYSOCK DBUS_SESSION_BUS_ADDRESS XAUTHORITY
 unset KITTY_LISTEN_ON WEZTERM_UNIX_SOCKET ALACRITTY_SOCKET WINDOWID TTEST_CAPTURE_CMD
 export TMPDIR="$work/runtime"
-exec xvfb-run -a -n "$minimum" -f "$work/runtime/Xauthority" -e "$work/logs/xvfb.log" \
-    -s '-screen 0 1920x1200x24 -dpi 96 -nolisten tcp' \
-    bash "${BASH_SOURCE[0]}" --inside "$minimum" "$maximum" "$work" "$fonts" "$@"
+lease_root="/tmp/ttest-e2e-displays-$UID"
+mkdir -m 700 "$lease_root" 2>/dev/null || true
+[[ ! -L $lease_root && $(stat -c '%u:%a' "$lease_root") == "$UID:700" ]] || exit 70
+selected=
+for ((number=minimum; number<=maximum; number++)); do
+    exec 9> "$lease_root/$number"
+    if flock -n 9; then
+        if [[ ! -e /tmp/.X$number-lock && ! -e /tmp/.X11-unix/X$number ]]; then
+            selected=$number
+            break
+        fi
+    fi
+    exec 9>&-
+done
+[[ -n $selected ]] || { echo 'No owned display slot available' >&2; exit 69; }
+touch "$work/runtime/server.auth"
+xauth -f "$work/runtime/server.auth" add ":$selected" MIT-MAGIC-COOKIE-1 "$(mcookie)"
+exec 7< "$work/runtime/server.auth"
+authority="/proc/$$/fd/7"
+script=$(realpath -- "${BASH_SOURCE[0]}")
+directory=$PWD
+cd -- "$work/runtime"
+# The pinned wrapper evaluates -a immediately; -n keeps allocation inside the leased slot.
+exec ttest-e2e-supervisor -- xvfb-run -a -n "$selected" -f "$work/runtime/Xauthority" -e "$work/logs/xvfb.log" \
+    -s "-screen 0 1920x1200x24 -dpi 96 -nolisten tcp -noreset -auth $authority" \
+    bash "$script" --inside "$selected" "$work" "$fonts" "$directory" "$@"

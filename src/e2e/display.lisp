@@ -7,7 +7,9 @@
                                        :separator " ")))
         (list :pid pid :state (first fields) :parent (parse-integer (second fields))
               :start (parse-integer (nth 19 fields))))
-    (file-error () nil)))
+    (file-error () nil)
+    (stream-error (condition)
+      (when (probe-file (format nil "/proc/~D/stat" pid)) (error condition)))))
 
 (defun e2e-process-live-p (identity)
   (let ((current (and identity (e2e-process-identity (getf identity :pid)))))
@@ -30,7 +32,101 @@
                                       (when child (list child))))
                    (file-error () nil)))))
 
+(defvar *e2e-supervised-processes* (make-hash-table :test #'eq))
+(defvar *e2e-supervised-contexts* (make-hash-table :test #'eq))
+
+(defun e2e-supervised-command (command)
+  (append '("ttest-e2e-supervisor" "--") command))
+
+(defun e2e-launch-owned-program (command &rest options &key context &allow-other-keys)
+  (let* ((arguments (copy-list options))
+         (unused (remf arguments :context))
+         (process (apply #'uiop:launch-program (e2e-supervised-command command) arguments)))
+    (declare (ignore unused))
+    (setf (gethash process *e2e-supervised-processes*)
+          (e2e-process-identity (uiop:process-info-pid process)))
+    (when context
+      (setf (gethash process *e2e-supervised-contexts*) context
+            (e2e-context-value context :supervisor-pid) (uiop:process-info-pid process))
+      (loop with deadline = (deadline-after 5)
+            for children = (e2e-process-children (gethash process *e2e-supervised-processes*))
+            when (= 1 (length children))
+              do (setf (e2e-context-value context :pid) (getf (first children) :pid)) (return)
+            do (unless (and (uiop:process-alive-p process) (plusp (seconds-until deadline)))
+                 (e2e-stop-process process)
+                 (control-fail "Owned program exited before PID admission"))
+               (sleep 0.005)))
+    process))
+
+(defun e2e-assert-window-gone (context)
+  (let* ((window (e2e-context-value context :window)) (id (getf window :id)))
+    (when id
+      (loop with deadline = (deadline-after 2)
+            for present =
+              (if (getf (getf window :evidence) :app-id-and-pid)
+                  (find id (e2e-wayland-tree context) :key (lambda (node) (gethash "id" node)))
+                  (progn
+                    (uiop:run-program (e2e-supervised-command '("timeout" "1" "xdotool" "getdisplaygeometry"))
+                                      :output nil :error-output nil)
+                    (case (nth-value 2
+                            (uiop:run-program
+                             (e2e-supervised-command (list "timeout" "1" "xwininfo" "-id" id))
+                             :output nil :error-output nil :ignore-error-status t))
+                      (0 t) (1 nil)
+                      (otherwise (control-fail "Could not independently query owned window")))))
+            while present
+            do (unless (plusp (seconds-until deadline)) (control-fail "Owned window survived cleanup"))
+               (sleep 0.01))))
+  t)
+
+(defun e2e-mount-path (text)
+  (with-output-to-string (stream)
+    (loop for index from 0 below (length text) do
+      (if (and (char= #\\ (char text index)) (<= (+ index 4) (length text)))
+          (let ((code (subseq text (1+ index) (+ index 4))))
+            (unless (member code '("040" "011" "012" "134") :test #'equal)
+              (control-fail "Invalid mountinfo escape"))
+            (write-char (code-char (parse-integer code :radix 8)) stream)
+            (incf index 3))
+          (write-char (char text index) stream)))))
+
+(defun e2e-owned-mounts (work mountinfo)
+  (let ((root (namestring (uiop:ensure-directory-pathname work))))
+    (loop for line in (uiop:split-string mountinfo :separator '(#\Newline))
+          unless (zerop (length line)) append
+            (let* ((fields (uiop:split-string line :separator " "))
+                   (mount (and (>= (length fields) 10) (e2e-mount-path (fifth fields)))))
+              (unless mount (control-fail "Malformed mountinfo record"))
+              (when (or (equal mount (string-right-trim "/" root)) (uiop:string-prefix-p root mount))
+                (list mount))))))
+
+(defun e2e-assert-no-owned-mounts (context)
+  (let ((work (e2e-context-value context :work-directory)))
+    (when (and work (e2e-owned-mounts (truename work) (uiop:read-file-string "/proc/self/mountinfo")))
+      (control-fail "Owned mounts survived process cleanup")))
+  t)
+
+(defun e2e-stop-supervisor (process identity)
+  (e2e-signal-process identity sb-posix:sigterm)
+  (loop with deadline = (deadline-after 4)
+        while (uiop:process-alive-p process)
+        do (unless (plusp (seconds-until deadline))
+             (control-fail "Owned supervisor failed its cleanup deadline"))
+           (sleep 0.01))
+  (when (= 70 (uiop:wait-process process))
+    (control-fail "Owned supervisor could not verify descendant cleanup"))
+  (when (e2e-process-live-p identity) (control-fail "Owned supervisor survived cleanup"))
+  (let ((context (gethash process *e2e-supervised-contexts*)))
+    (when context
+      (e2e-assert-window-gone context)
+      (e2e-assert-no-owned-mounts context))
+    (remhash process *e2e-supervised-contexts*))
+  t)
+
 (defun e2e-stop-process (process &key (grace 1))
+  (when (and process (gethash process *e2e-supervised-processes*))
+    (return-from e2e-stop-process
+      (e2e-stop-supervisor process (gethash process *e2e-supervised-processes*))))
   (when process
     (let ((owned nil) (deadline (deadline-after (+ grace 2))))
       (labels ((freeze-tree (identity)
@@ -81,7 +177,7 @@
                   (princ-to-string base) (princ-to-string maximum) (namestring fonts) "--") command)))
 
 (defun call-with-e2e-display (context command &key (timeout 1800))
-  (let ((process (uiop:launch-program (e2e-display-command context command)
+  (let ((process (e2e-launch-owned-program (e2e-display-command context command)
                                      :input nil :output :interactive :error-output :interactive))
         (deadline (deadline-after timeout)))
     (unwind-protect

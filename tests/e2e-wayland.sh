@@ -198,11 +198,14 @@ cat > "$out/fixture.lisp" <<'LISP'
                    "palette changes semantic configuration"))
   (with-open-file (stream (merge-pathnames "result.lisp" *fixture-out*) :direction :output :if-exists :error)
     (write (list :fixture :adapter-admission :adapter :foot :status :partial :route-checks :passed :assertions *checks*
-                 :capabilities '(:key t :paste-primary t :focus t :resize t :screenshot t :mouse nil :key-repeat nil)
+                 :capabilities (e2e-capability-records nil)
+                 :route-observations '(:key :paste-primary :focus :resize :screenshot)
+                 :calibration "calibration/result.lisp"
                  :controller :not-tested :geometry-events :not-tested :sha256 first) :stream stream))
   (with-open-file (stream (merge-pathnames "media-manifest.lisp" *fixture-out*) :direction :output :if-exists :error)
     (write (list (list :path "replay-1/captures/admission.png" :sha256 first)
                  (list :path "replay-2/captures/admission.png" :sha256 second)) :stream stream)))
+(e2e-run-admission-fixture (merge-pathnames "calibration/" *fixture-out*) '(:foot))
 LISP
 export TTEST_F_ROOT="$root/" TTEST_F_OUT="$out/"
 sbcl --non-interactive --load "$out/fixture.lisp" > "$out/control.log" 2>&1

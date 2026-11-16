@@ -5,8 +5,23 @@
     "7f7f7f" "ff0000" "00ff00" "ffff00" "5c5cff" "ff00ff" "00ffff" "ffffff"))
 
 (defun e2e-x11-command (argv &key (ignore-error-status nil))
-  (uiop:run-program (append '("timeout" "5") argv) :output :string :error-output :string
+  (uiop:run-program (e2e-supervised-command (append '("timeout" "5") argv)) :output :string :error-output :string
                     :ignore-error-status ignore-error-status))
+
+(defun e2e-x11-input-state ()
+  (let* ((*read-eval* nil)
+         (state (read-from-string (e2e-x11-command '("ttest-e2e-xevent" "--state")))))
+    (unless (and (recognized-plist-p state '(:mask :keys-held :primary :clipboard))
+                 (every (lambda (key) (typep (getf state key) '(integer 0)))
+                        '(:mask :keys-held :primary :clipboard)))
+      (control-fail "Invalid independent X11 input state"))
+    state))
+
+(defun e2e-x11-assert-input-released ()
+  (let ((state (e2e-x11-input-state)))
+    (unless (every (lambda (key) (zerop (getf state key))) '(:mask :keys-held :primary :clipboard))
+      (control-fail "Owned X11 input or selection survived cleanup: ~S" state))
+    state))
 
 (defun e2e-x11-number (text)
   (parse-integer (string-trim '(#\Space #\Tab #\Newline #\Return) text)))
@@ -34,6 +49,7 @@
           (e2e-context-value context :x11-paste) paste
           (e2e-context-value context :insets) (list inset inset (+ inset spare) (+ inset spare))
           (e2e-context-value context :measure-geometry) #'e2e-x11-measure-geometry
+          (e2e-context-value context :observe-geometry-events) #'e2e-x11-observe-events
           (e2e-context-value context :x11-render-settings)
           (list :schema 1 :adapter adapter :template 1 :window-class :window-class
                 :font "DejaVu Sans Mono" :faces '("Book" "Bold" "Oblique" "Bold Oblique")
@@ -43,7 +59,7 @@
                 :render-profile (e2e-context-value context :render-profile :m3-static)))
     (list :argv argv :env (e2e-owned-environment context) :config-files files
           :discovery (list :pid :owned-process :class (or (e2e-context-value context :x11-class) name))
-          :capabilities (copy-list (e2e-context-value context :x11-admitted-capabilities)))))
+          :capabilities (e2e-ready-capabilities context))))
 
 (defun e2e-x11-window-geometry (id)
   (let ((pairs (mapcar (lambda (line) (uiop:split-string line :separator '(#\=)))
@@ -88,7 +104,7 @@
             (setf (e2e-context-value context :window) window
                   (e2e-context-value context :x11-event-buffer) ""
                   (e2e-context-value context :x11-events)
-                  (uiop:launch-program (list "stdbuf" "-oL" "xev" "-id" id "-event" "structure")
+                  (e2e-launch-owned-program (list "stdbuf" "-oL" "xev" "-id" id "-event" "structure")
                                        :output :stream :error-output :stream))
             (return window))))
       (unless (plusp (seconds-until deadline)) (control-fail "Owned X11 window discovery timed out"))
@@ -205,9 +221,18 @@
          (y (if cell (+ (* (1- (second at)) ch) (floor ch 2)) (third at))))
     (unless (and (integerp x) (integerp y) (<= 0 x) (< x (getf rect :width))
                  (<= 0 y) (< y (getf rect :height))) (control-fail "Mouse coordinate outside text"))
-    (e2e-x11-command (list "xdotool" "mousemove" "--sync" "--window"
-                          (getf (e2e-context-value context :window) :id)
-                          (princ-to-string (+ x (getf rect :x))) (princ-to-string (+ y (getf rect :y)))))))
+    (let* ((id (getf (e2e-context-value context :window) :id))
+           (global (e2e-x11-window-geometry id))
+           (target-x (+ (first global) x (getf rect :x)))
+           (target-y (+ (second global) y (getf rect :y))))
+      (e2e-x11-command (list "xdotool" "mousemove" "--window" id
+                            (princ-to-string (+ x (getf rect :x))) (princ-to-string (+ y (getf rect :y)))))
+      (e2e-calibration-wait
+       (lambda ()
+         (let ((pairs (mapcar (lambda (line) (uiop:split-string line :separator "="))
+                             (e2e-x11-lines (e2e-x11-command '("xdotool" "getmouselocation" "--shell"))))))
+           (and (= target-x (e2e-x11-number (second (assoc "X" pairs :test #'equal))))
+                (= target-y (e2e-x11-number (second (assoc "Y" pairs :test #'equal))))))) 2))))
 
 (defun e2e-x11-resize (context rows cols)
   (e2e-check-display-fit context rows cols)
@@ -286,7 +311,7 @@
                        (unless (eq (getf action :selection :primary) :primary)
                          (return-from e2e-x11-action '(:status :unavailable :observed nil :reason "Clipboard paste not admitted")))
                        (e2e-x11-release-clipboard context)
-                       (let ((process (uiop:launch-program '("xclip" "-quiet" "-selection" "primary" "-in")
+                       (let ((process (e2e-launch-owned-program '("xclip" "-quiet" "-selection" "primary" "-in")
                                                            :input :stream :output nil :error-output :stream)))
                          (setf (e2e-context-value context :x11-clipboard) process)
                          (write-string (getf action :text) (uiop:process-info-input process))
@@ -440,3 +465,391 @@
       (e2e-x11-action adapter context action)))
 (defmethod e2e-capture ((adapter (eql :xterm)) context request)
   (e2e-x11-capture context request))
+
+(defmethod e2e-prepare-instance :after (adapter subject context)
+  (declare (ignore adapter subject))
+  (setf (e2e-context-value context :admitted) nil
+        (e2e-context-value context :admitted-capabilities) nil)
+  (when (e2e-context-value context :admission)
+    (setf (e2e-context-value context :admitted-capabilities) (e2e-ready-capabilities context)
+          (e2e-context-value context :environment) (getf (e2e-context-value context :admission) :environment)
+          (e2e-context-value context :admitted) t)))
+
+(defun e2e-xevent-records (file)
+  (when (probe-file file)
+    (let* ((text (uiop:read-file-string file))
+           (end (position #\Newline text :from-end t))
+           (*read-eval* nil))
+      (when end
+        (mapcar #'read-from-string (e2e-x11-lines (subseq text 0 (1+ end))))))))
+
+(defun e2e-xevent-calibrate (context)
+  (let* ((work (merge-pathnames "receiver/" (e2e-context-value context :work-directory)))
+         (log (merge-pathnames "events.lisp" work))
+         (name (concatenate 'string (e2e-context-value context :window-class) "Receiver"))
+         (receiver (make-e2e-context :work-directory work :window-class name
+                                    :x11-paste (e2e-context-value context :x11-paste)
+                                    :geometry '(24 80) :startup-geometry '(24 80)))
+         (process nil) (proofs nil))
+    (ensure-directories-exist log)
+    (unwind-protect
+         (progn
+           (setf process (e2e-launch-owned-program (list "ttest-e2e-xevent" name) :context receiver
+                                                   :output log :error-output (merge-pathnames "stderr.log" work)))
+           (e2e-x11-discover receiver)
+           (setf (e2e-context-value receiver :text-rectangle)
+                 (e2e-x11-text-rectangle receiver '(:geometry (24 80)))
+                 (e2e-context-value receiver :x11-focus-sink)
+                 (getf (e2e-context-value context :window) :id))
+           (flet ((action (value)
+                    (let ((ack (e2e-x11-action nil receiver value)))
+                      (unless (eq :ok (getf ack :status)) (control-fail "Receiver action failed: ~S" ack))))
+                  (observed (kind predicate)
+                    (e2e-calibration-wait
+                     (lambda () (find-if (lambda (event) (and (eq kind (first event))
+                                                             (not (getf (rest event) :synthetic))
+                                                             (funcall predicate (rest event))))
+                                        (e2e-xevent-records log))) 5)))
+             (action '(:kind :focus :target :terminal))
+             (action '(:kind :press :key :a :mods () :event :tap))
+             (let ((down (observed :key (lambda (event) (and (eq :down (getf event :event)) (= 97 (getf event :keysym))))))
+                   (up (observed :key (lambda (event) (and (eq :up (getf event :event)) (= 97 (getf event :keysym)))))))
+               (setf (getf proofs :key) (list down up)))
+             (action '(:kind :mouse :event :click :button :left :at (:pixel 35 28) :mods ()))
+             (let ((motion (observed :motion (lambda (event) (and (= 35 (getf event :x)) (= 28 (getf event :y))))))
+                   (down (observed :button (lambda (event) (and (= 1 (getf event :button)) (eq :down (getf event :event))))))
+                   (up (observed :button (lambda (event) (and (= 1 (getf event :button)) (eq :up (getf event :event)))))))
+               (setf (getf proofs :mouse) (list motion down up)
+                     (getf proofs :mouse-pixel) (list motion down up)))
+             (action '(:kind :paste :text "calibration-primary" :selection :primary))
+             (setf (getf proofs :paste-primary)
+                   (list (observed :selection (lambda (event)
+                                                (equal (getf event :hex)
+                                                       (ironclad:byte-array-to-hex-string
+                                                        (sb-ext:string-to-octets "calibration-primary" :external-format :utf-8)))))))
+             (action '(:kind :finish-input))
+             (action '(:kind :focus :target :sink))
+             (let ((out (observed :focus (lambda (event) (eq :out (getf event :event))))))
+               (action '(:kind :focus :target :terminal))
+               (setf (getf proofs :focus)
+                     (list out (observed :focus (lambda (event) (eq :in (getf event :event)))))))
+             (action '(:kind :resize :rows 24 :cols 81))
+             (let ((changed (observed :configure (lambda (event) (= 810 (getf event :width))))))
+               (action '(:kind :resize :rows 24 :cols 80))
+               (setf (getf proofs :resize)
+                     (list changed (observed :configure (lambda (event) (= 800 (getf event :width)))))))
+             (action '(:kind :focus :target :sink)))
+           (setf (e2e-context-value context :x11-focus-sink) (getf (e2e-context-value receiver :window) :id)
+                 (e2e-context-value context :x11-focus-sink-process) process
+                 process nil)
+           (e2e-capability-records proofs))
+      (e2e-x11-stop receiver)
+      (when process (e2e-stop-process process)))))
+
+(defun e2e-program-pin (program)
+  (let* ((path (or (loop for directory in (uiop:split-string (uiop:getenv "PATH") :separator ":")
+                         for path = (merge-pathnames program (uiop:ensure-directory-pathname directory))
+                         when (probe-file path) return (truename path))
+                   (control-fail "Missing calibration helper ~A" program)))
+         (text (namestring path))
+         (end (and (uiop:string-prefix-p "/nix/store/" text) (position #\/ text :start 11)))
+         (store (and end (subseq text 0 end))))
+    (unless store (control-fail "Helper is not store pinned: ~A" program))
+    (list :program program :file text :store store :package (subseq store 44) :sha256 (media-sha256 path))))
+
+(defun e2e-observed-fonts (adapter context)
+  (let* ((command (list "fc-list" "-f" (format nil "%{file}~%")))
+         (output (if (eq adapter :foot) (e2e-wayland-run context command) (e2e-x11-command command)))
+         (files (sort (remove-duplicates (e2e-x11-lines output) :test #'equal)
+                      #'string< :key #'file-namestring))
+         (names (mapcar #'file-namestring files)))
+    (unless (equal names '("DejaVuSansMono-Bold.ttf" "DejaVuSansMono-BoldOblique.ttf"
+                           "DejaVuSansMono-Oblique.ttf" "DejaVuSansMono.ttf"))
+      (control-fail "Fontconfig exposes other than the four pinned faces: ~S" names))
+    (values (mapcar (lambda (file) (list (file-namestring file) (media-sha256 file))) files) files)))
+
+(defun e2e-semantic-launch (adapter context)
+  (let ((argv (copy-list (e2e-context-value context :launch-prefix)))
+        (class-options (cdr (assoc adapter '((:xterm "-class" "-name") (:urxvt "-name" "-title")
+                                            (:st "-c" "-T") (:kitty "--class" "--name")
+                                            (:alacritty "--class" "--title") (:wezterm "--class")))))
+        (result nil))
+    (loop while argv for arg = (pop argv) do
+      (cond
+        ((member arg class-options :test #'equal)
+         (unless (equal (pop argv) (e2e-context-value context :window-class))
+           (control-fail "Unexpected identity field"))
+         (push (list arg :window-class) result))
+        ((member arg '("--config-file" "--config") :test #'equal)
+         (push (list arg :generated-config (file-namestring (pop argv))) result))
+        ((uiop:string-prefix-p "--config-file=" arg)
+         (push (list "--config-file" :generated-config (file-namestring (subseq arg 14))) result))
+        ((and (eq adapter :foot) (uiop:string-prefix-p "--config=" arg))
+         (push (list "--config" :generated-config (file-namestring (subseq arg 9))) result))
+        ((and (eq adapter :foot) (uiop:string-prefix-p "--app-id=" arg))
+         (unless (equal (subseq arg 9) (foot-e2e-app-id context)) (control-fail "Unknown foot identity"))
+         (push (list "--app-id" :app-id) result))
+        ((and (eq adapter :xterm) (equal arg "-xrm"))
+         (let ((resource (pop argv)))
+           (if (uiop:string-prefix-p "*printerCommand:" resource)
+               (let* ((helper (merge-pathnames "scripts/e2e-printer.sh" (system-root)))
+                      (expected (format nil "*printerCommand: bash ~A ~A"
+                                        (uiop:escape-sh-token (namestring helper))
+                                        (uiop:escape-sh-token (namestring (e2e-context-value context :xterm-printer))))))
+                 (unless (equal expected resource) (control-fail "Unknown printer command"))
+                 (push (list "-xrm" :printer-helper (media-sha256 helper) :printer-sink) result))
+               (push (list "-xrm" resource) result))))
+        (t (push arg result))))
+    (nreverse result)))
+
+(defun e2e-semantic-files (adapter context)
+  (loop for file in (getf (e2e-context-value context :launch-spec) :config-files)
+        collect
+        (list (file-namestring file)
+              (if (member adapter '(:ghostty :foot))
+                  (let ((prefix (if (eq adapter :foot) "app-id=" "class = "))
+                        (identity (if (eq adapter :foot) (foot-e2e-app-id context) (e2e-context-value context :x11-class))))
+                    (loop for line in (e2e-x11-lines (uiop:read-file-string file)) collect
+                      (if (uiop:string-prefix-p prefix line)
+                          (progn
+                            (unless (equal line (concatenate 'string prefix identity))
+                              (control-fail "Unknown generated identity setting"))
+                            (list (if (eq adapter :foot) :app-id :window-class)))
+                          line)))
+                  (uiop:read-file-string file)))))
+
+(defun e2e-mapped-render-library (context name)
+  (let* ((maps (uiop:read-file-string (format nil "/proc/~D/maps" (e2e-context-value context :pid))))
+         (paths (remove-duplicates
+                 (loop for line in (e2e-x11-lines maps)
+                       for start = (search "/nix/store/" line)
+                       when (and start (search name line)) collect (subseq line start)) :test #'equal)))
+    (unless (= 1 (length paths)) (control-fail "Renderer library ~A not uniquely observed" name))
+    (list :file (first paths) :sha256 (media-sha256 (first paths)))))
+
+(defun e2e-observed-environment (adapter context)
+  (multiple-value-bind (fonts font-paths) (e2e-observed-fonts adapter context)
+    (let* ((work (e2e-context-value context :work-directory))
+           (rect (e2e-context-value context :text-rectangle))
+           (terminal (e2e-program-pin (first (e2e-context-value context :launch-prefix))))
+           (wayland (eq adapter :foot))
+           (server (e2e-program-pin (if wayland "sway" "Xvfb")))
+           (gpu (member adapter '(:kitty :ghostty :wezterm :alacritty)))
+           (render-library (unless gpu (e2e-mapped-render-library context (if wayland "libpixman-1.so" "libXft.so"))))
+           (renderer (if gpu
+                         (format nil "~{~A~^; ~}"
+                                 (remove-if-not (lambda (line)
+                                                  (or (uiop:string-prefix-p "OpenGL renderer string:" line)
+                                                      (uiop:string-prefix-p "OpenGL version string:" line)))
+                                                (e2e-x11-lines (e2e-x11-command '("glxinfo" "-B")))))
+                         (format nil "~A; mapped ~A; sha256 ~A" (if wayland "CPU pixman" "X11 Xft")
+                                 (getf render-library :file) (getf render-library :sha256))))
+           (driver (if gpu (namestring (truename "/run/opengl-driver/"))
+                       (subseq (getf render-library :file) 0 (position #\/ (getf render-library :file) :start 11))))
+           (sources (loop for relative in (remove-duplicates
+                                          (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
+                                                (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
+                                                "scripts/e2e-xevent.c") :test #'equal)
+                          collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
+           (revision (canonical-fingerprint sources))
+           (helpers (mapcar #'e2e-program-pin
+                            (if wayland '("wtype" "wl-copy" "wl-paste" "grim" "swaymsg" "fc-list" "bash")
+                                '("xdotool" "xclip" "import" "fc-list" "ttest-e2e-xevent" "bash"))))
+           (palette (e2e-context-value context :observed-palette))
+           (semantic (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
+                           :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
+                           :font-size 12 :dpi 96 :scale 1 :palette palette :geometry '(24 80)
+                           :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                           :terminal-flags (e2e-semantic-launch adapter context)
+                           :render-policy (list :files (e2e-semantic-files adapter context)
+                                                :insets (e2e-context-value context :insets))
+                           :input-policy (list :paste (if wayland :shift-insert (e2e-context-value context :x11-paste)) :repeat nil)
+                           :printer-policy (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil))
+                           :printer-helper (when (eq adapter :xterm) (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
+                           :helper-pins helpers :window-class (e2e-context-value context :window-class)
+                           :work-root (namestring work)))
+           (lock (com.inuoe.jzon:parse (merge-pathnames "flake.lock" (system-root))))
+           (environment (list :schema 1 :terminal adapter :version (getf terminal :package)
+                              :package-store (getf terminal :store)
+                              :nixpkgs (gethash "rev" (gethash "locked" (gethash "nixpkgs" (gethash "nodes" lock))))
+                              :adapter-rev revision :semantic-config-sha256 (semantic-config-fingerprint semantic)
+                              :display (if wayland :sway :xvfb) :display-version (getf server :package) :renderer renderer :driver-store driver
+                              :font-files fonts :font-size 12 :dpi 96 :scale 1 :palette palette
+                              :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                              :cell-size (list (getf rect :cell-width) (getf rect :cell-height)) :geometry '(24 80)
+                              :crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height))))
+           (raw-launch (merge-pathnames "raw-launch.lisp" work)))
+      (unless (environment-p environment) (control-fail "Observed environment is incomplete"))
+      (write-data-forms (list (e2e-context-value context :launch-prefix)) raw-launch :if-exists :error)
+      (write-data-forms (list (list :terminal terminal :display server :sources sources :font-paths font-paths
+                                   :renderer-probe renderer :driver driver
+                                   :process-executable (namestring (truename (format nil "/proc/~D/exe" (e2e-context-value context :pid))))))
+                        (merge-pathnames "observations.lisp" work) :if-exists :error)
+      (write-data-forms (list (canonical-semantic-config semantic)) (merge-pathnames "semantic-config.lisp" work) :if-exists :error)
+      (values environment (canonical-semantic-config semantic)
+              (loop for file in (cons raw-launch (getf (e2e-context-value context :launch-spec) :config-files))
+                    collect (list (file-namestring file) (media-sha256 file)))))))
+
+(defun e2e-check-calibration-images (context)
+  (let* ((work (e2e-context-value context :work-directory))
+         (blank (load-pixel-image (merge-pathnames "captures/blank.png" work)))
+         (ruler (load-pixel-image (merge-pathnames "captures/ruler.png" work)))
+         (rect (e2e-context-value context :text-rectangle))
+         (cw (getf rect :cell-width)) (ch (getf rect :cell-height)))
+    (dolist (image (list blank ruler))
+      (unless (and (= (pixel-image-width image) (* 80 cw)) (= (pixel-image-height image) (* 24 ch)))
+        (control-fail "Calibration crop dimensions disagree")))
+    (when (pixel-image-nonblank-p blank '(0 0 0 255)) (control-fail "Blank calibration contains foreground pixels"))
+    (labels ((cell (row col white)
+               (when (pixel-image-nonblank-p ruler (if white '(255 255 255 255) '(0 0 0 255))
+                                             (list (* (1- col) cw) (* (1- row) ch) cw ch))
+                 (control-fail "Ruler cell ~D,~D disagrees with measured crop" row col))))
+      (dolist (row '(1 24)) (loop for col from 1 to 80 do (cell row col (oddp col))))
+      (loop for row from 2 below 24 do (dolist (col '(1 80)) (cell row col (oddp row)))))
+    (unless (pixel-image-nonblank-p ruler '(0 0 0 255) (list (* 2 cw) (* 2 ch) (* 20 cw) ch))
+      (control-fail "Calibration text token is blank"))
+    (list :blank (pixels-fingerprint blank) :ruler (pixels-fingerprint ruler)
+          :cell-size (list cw ch) :crop (list (getf rect :x) (getf rect :y) (* 80 cw) (* 24 ch)))))
+
+(defun e2e-calibration-child-argv (context)
+  (let ((work (e2e-context-value context :work-directory)))
+    (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
+          (namestring (merge-pathnames "child.exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"
+          "sbcl" "--noinform" "--non-interactive" "--eval" "(require :asdf)"
+          "--eval" (format nil "(asdf:load-asd ~S)" (merge-pathnames "ttest.asd" (system-root)))
+          "--eval" "(asdf:load-system :ttest/e2e)" "--eval" "(ttest::e2e-calibration-child)")))
+
+(defun e2e-serve-calibration (adapter context process independent)
+  (let ((work (e2e-context-value context :work-directory))
+        (captures nil) (geometry nil) (record nil))
+    (loop for number from 0
+          for request = (merge-pathnames (format nil "request-~D.lisp" number) work)
+          for response = (merge-pathnames (format nil "response-~D.lisp" number) work)
+          do (e2e-calibration-wait
+              (lambda ()
+                (unless (uiop:process-alive-p process) (control-fail "Calibration terminal exited"))
+                (probe-file request)))
+             (let* ((data (e2e-calibration-read request))
+                    (stage (getf data :stage))
+                    (ack (case stage
+                           (:geometry
+                            (setf geometry (e2e-admit-geometry adapter context (getf data :probe) (getf data :winsize)
+                                                               (e2e-context-value context :text-rectangle)
+                                                               (getf (e2e-context-value context :window) :client)))
+                            '(:status :ok))
+                           (:input (e2e-action adapter context (getf data :action)))
+                           (:release-input (e2e-action adapter context '(:kind :finish-input)))
+                           (:resize (e2e-action adapter context (list :kind :resize :rows (first (getf data :geometry))
+                                                                     :cols (second (getf data :geometry)))))
+                           (:palette
+                            (setf (e2e-context-value context :observed-palette) (getf data :palette))
+                            '(:status :ok))
+                           (:capture
+                            (push (e2e-capture adapter context
+                                               (list :name (getf data :name) :settle :stable
+                                                     :geometry-epoch (e2e-context-value context :geometry-epoch))) captures)
+                            '(:status :ok))
+                           (:finished
+                            (let* ((images (e2e-check-calibration-images context))
+                                   (proofs (loop for item in independent
+                                                 when (eq :proved (getf item :status)) append
+                                                   (list (getf item :capability) (getf item :evidence)))))
+                              (setf (getf proofs :screenshot) images)
+                              (multiple-value-bind (environment semantic raw) (e2e-observed-environment adapter context)
+                                (setf record
+                                      (list :schema 1 :adapter adapter :status :partial :environment environment
+                                            :semantic-config semantic :raw-config-hashes raw
+                                            :capabilities (e2e-capability-records proofs)
+                                            :calibration (append images (list :geometry geometry :ascii (getf data :checks)
+                                                                             :independent-input independent
+                                                                             :controller-preflight nil :geometry-events nil))
+                                            :captures (reverse captures)
+                                            :limitations '("Calibration child is not the selected-case preflight handshake"
+                                                           "Geometry events are drained on requests, not continuously attributed"
+                                                           "Recipe canonicalization retains generated settings after rendering"
+                                                           "Renderer probe describes the display route, not a terminal GPU attestation")))))
+                            '(:status :ok))
+                           (otherwise (control-fail "Unknown calibration stage")))))
+               (write-data-forms (list ack) response :if-exists :error)
+               (unless (eq :ok (getf ack :status)) (control-fail "Calibration request failed: ~S" ack))
+               (when (eq stage :finished) (return record))))))
+
+(defun e2e-x11-calibration-instance (adapter work instance)
+  (let* ((context (make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
+                                    :window-class instance :render-profile :m3-static))
+         (process nil) (record nil))
+    (unwind-protect
+         (progn
+           (let ((spec (e2e-launch-spec adapter nil context (e2e-calibration-child-argv context))))
+             (let ((portable (copy-list spec)))
+               (setf (getf portable :config-files) (mapcar #'namestring (getf spec :config-files)))
+               (write-data-forms (list portable) (merge-pathnames "launch.lisp" work) :if-exists :error))
+             (setf process
+                   (e2e-launch-owned-program
+                    (append (list "env" (format nil "TTEST_CALIBRATION_ADAPTER=~(~A~)" adapter)
+                                  (format nil "TTEST_CALIBRATION_WORK=~A" work))
+                            (loop for (key . value) in (getf spec :env) collect (format nil "~A=~A" key value))
+                            (getf spec :argv))
+                    :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work))))
+           (e2e-discover-window adapter context)
+           (setf (e2e-context-value context :text-rectangle) (e2e-text-rectangle adapter context '(:geometry (24 80)))
+                 (e2e-context-value context :geometry) '(24 80)
+                 (e2e-context-value context :startup-geometry) '(24 80))
+           (let ((independent (e2e-xevent-calibrate context)))
+             (write-data-forms (list independent) (merge-pathnames "independent-input.lisp" work) :if-exists :error)
+             (setf record (e2e-serve-calibration adapter context process independent)))
+           (e2e-calibration-wait (lambda () (not (uiop:process-alive-p process))))
+           (setf (getf record :terminal-exit) (uiop:wait-process process)
+                 (getf record :child-exit) (parse-integer (string-trim '(#\Newline)
+                                                          (uiop:read-file-string (merge-pathnames "child.exit" work)))))
+           (unless (zerop (getf record :child-exit)) (control-fail "Calibration child failed"))
+           (unless (zerop (getf record :terminal-exit))
+             (push "Terminal exited nonzero after successful calibration child" (getf record :limitations))))
+      (unwind-protect (e2e-x11-stop context)
+        (when process (e2e-stop-process process))))
+    (setf (getf record :cleanup) :verified)
+    (write-data-forms (list record) (merge-pathnames "admission.lisp" work) :if-exists :error)
+    record))
+
+(defun e2e-semantic-mutation-checks (record)
+  (let ((original (getf record :semantic-config))
+        (environment (getf record :environment)))
+    (loop for field in '(:font-size :palette :printer-policy) collect
+      (let ((changed (copy-tree original)) (mutated (copy-tree environment)))
+        (setf (getf changed field)
+              (ecase field (:font-size 13) (:palette (cons "010101" (rest (getf original :palette))))
+                     (:printer-policy '(:enabled t :attributes 1 :form-feed t))))
+        (setf (getf mutated :semantic-config-sha256) (semantic-config-fingerprint changed))
+        (assert (not (equal (environment-fingerprint environment) (environment-fingerprint mutated))))
+        (list :field field :fingerprint (environment-fingerprint mutated))))))
+
+(defun e2e-run-admission-fixture (root adapters)
+  (let ((records nil))
+    (dolist (adapter adapters)
+      (handler-case
+          (let* ((launch (if (eq adapter :foot)
+                             (lambda (work instance) (foot-e2e-calibration-instance work instance))
+                             (lambda (work instance) (e2e-x11-calibration-instance adapter work instance))))
+                 (first (funcall launch (merge-pathnames (format nil "~(~A~)-0/" adapter) root)
+                                 (format nil "TtestCalibration~A0" adapter)))
+                 (second (funcall launch (merge-pathnames (format nil "~(~A~)-1/" adapter) root)
+                                  (format nil "TtestCalibration~A1" adapter)))
+                 (equal-environments (equal (environment-fingerprint (getf first :environment))
+                                            (environment-fingerprint (getf second :environment))))
+                 (different-raw (not (equal (getf first :raw-config-hashes) (getf second :raw-config-hashes))))
+                 (equal-pixels (and (equal (getf (getf first :calibration) :blank) (getf (getf second :calibration) :blank))
+                                    (equal (getf (getf first :calibration) :ruler) (getf (getf second :calibration) :ruler)))))
+            (unless (and equal-environments different-raw) (control-fail "Cold-start semantic/raw hashes violated contract"))
+            (push (list :adapter adapter :status :partial :instances (list first second)
+                        :equal-semantic equal-environments :different-raw different-raw
+                        :equal-pixels equal-pixels :nondeterministic (not equal-pixels)
+                        :semantic-mutations (e2e-semantic-mutation-checks first)
+                        :fail-closed-checks (e2e-admission-negative-checks first)) records)
+            (format t "~&CALIBRATION ~A semantic-equal=~S raw-different=~S pixels-equal=~S; admission remains partial~%"
+                    adapter equal-environments different-raw equal-pixels))
+        (error (condition)
+          (push (list :adapter adapter :status :partial :reason (princ-to-string condition)) records)
+          (format t "~&CALIBRATION ~A INCOMPLETE: ~A~%" adapter condition))))
+    (write-data-forms (list (list :fixture :adapter-admission :status :partial :adapters (reverse records)))
+                      (merge-pathnames "result.lisp" root) :if-exists :error)
+    69))

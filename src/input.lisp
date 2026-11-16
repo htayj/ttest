@@ -73,10 +73,15 @@
 
 (defun session-input-begin (session)
   (when (session-input-transaction session) (control-fail "Nested input transaction"))
-  (multiple-value-bind (replies seen) (session-query session nil)
-    (declare (ignore replies))
-    (unless (and seen (null (session-pending session)) (input-parser-complete-p (session-decoder session)))
-      (control-fail "Cannot establish a clean input boundary")))
+  (when (session-input-fault session) (control-fail "Input session requires instance destruction"))
+  (handler-case
+      (multiple-value-bind (replies seen) (session-query session nil)
+        (unless (and seen (null replies) (null (session-pending session))
+                     (input-parser-complete-p (session-decoder session)))
+          (control-fail "Cannot establish a clean input boundary")))
+    (error (condition)
+      (setf (session-input-fault session) (princ-to-string condition))
+      (error condition)))
   (let ((transaction (%make-input-transaction :session session)))
     (setf (session-input-transaction session) transaction)
     (handler-case
@@ -84,7 +89,8 @@
           (when (plusp (length (input-pump transaction))) (control-fail "Late bytes at input entry"))
           transaction)
       (error (condition)
-        (setf (session-input-transaction session) nil)
+        (setf (session-input-transaction session) nil
+              (session-input-fault session) (princ-to-string condition))
         (error condition)))))
 
 (defun input-action-capability (action)
@@ -218,7 +224,7 @@
                (setf (input-transaction-last-activity transaction) (get-internal-real-time))
                (input-collect-quiet transaction 1000 100)
                (when (plusp (length (input-transaction-buffer transaction)))
-                 (setf leaked t reason "Late input arrived after the final segment"))
+                 (setf leaked t reason (or reason "Late input arrived after the final segment")))
                (unless leaked
                  (setf (session-input-transaction session) nil
                        (session-unanswered session) nil)
@@ -232,6 +238,8 @@
              (let ((*control-input-pump* (lambda () (ignore-errors (input-pump transaction)))))
                (ignore-errors (input-dispatch transaction '(:kind :release-all))))))
       (setf (session-input-transaction session) nil (input-transaction-ended-p transaction) t))
+    (when (or leaked (eq (input-transaction-failure transaction) :error))
+      (setf (session-input-fault session) (or reason "Input transaction failed")))
     (setf (input-transaction-cleanup-result transaction)
           (list :outcome (if leaked :error :pass) :leaked leaked :reason reason))))
 

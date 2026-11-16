@@ -36,6 +36,7 @@
    (capture :initarg :capture :initform nil :accessor session-capture)
    (controller :initarg :controller :initform nil :accessor session-controller)
    (input-transaction :initarg :input-transaction :initform nil :accessor session-input-transaction)
+   (input-fault :initform nil :accessor session-input-fault)
    (io :initform '() :accessor session-io)
    (cleaning-p :initform nil :accessor session-cleaning-p)
    (io-start :initform (get-internal-real-time) :accessor session-io-start)

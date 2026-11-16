@@ -296,3 +296,12 @@
         (fail (t::write-run run path) 'error)
         (is equal before (uiop:read-file-string path))
         (is = 1 (length (uiop:directory-files directory)))))))
+
+(define-test atomic-e2e-scorecard-refuses-overwrite
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((path (merge-pathnames "run.card.txt" directory)))
+      (t::write-new-text-file path "complete failing run")
+      (fail (t::write-new-text-file path "replacement") error)
+      (is equal "complete failing run" (uiop:read-file-string path))
+      (is = 1 (length (uiop:directory-files directory))))))

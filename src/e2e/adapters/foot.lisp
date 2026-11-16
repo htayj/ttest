@@ -37,8 +37,7 @@
                              (format nil "--app-id=~A" (foot-e2e-app-id context))) runner-argv)
           :env (e2e-wayland-environment context) :config-files (list config)
           :discovery (list :app-id (foot-e2e-app-id context) :pid-required t)
-          :capabilities '(:key t :key-repeat nil :paste t :paste-primary t :paste-clipboard nil
-                          :mouse nil :mouse-pixel nil :focus nil :resize nil :screenshot t))))
+          :capabilities (e2e-ready-capabilities context))))
 
 (defun foot-e2e-find-node (context)
   (let* ((app (foot-e2e-app-id context))
@@ -135,7 +134,7 @@
        (return-from e2e-action '(:status :error :observed nil :reason "Foot is not focused")))
      (foot-e2e-release-clipboard context)
      (setf (e2e-context-value context :foot-clipboard)
-           (uiop:launch-program (e2e-wayland-command context '("wl-copy" "--foreground" "--primary"))
+           (e2e-launch-owned-program (e2e-wayland-command context '("wl-copy" "--foreground" "--primary"))
                                 :input (make-string-input-stream (getf action :text))
                                 :output nil :error-output nil))
      (let ((deadline (deadline-after 2)))
@@ -207,3 +206,42 @@
     (e2e-register-capture-file context relative)
     (list :path relative :crop rect :rgba-sha256 previous
           :geometry-epoch (e2e-context-value context :geometry-epoch 0))))
+
+(defun foot-e2e-calibration-instance (work instance)
+  (let* ((context (make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
+                                    :window-class instance :render-profile :m3-static :insets '(0 0 0 0)
+                                    :fontconfig (pathname (uiop:getenv "TTEST_E2E_FONTCONFIG"))))
+         (process nil) (record nil))
+    (call-with-e2e-wayland
+     context
+     (lambda (owned)
+       (declare (ignore owned))
+       (unwind-protect
+            (let ((spec (e2e-launch-spec :foot nil context (e2e-calibration-child-argv context))))
+              (let ((portable (copy-list spec)))
+                (setf (getf portable :config-files) (mapcar #'namestring (getf spec :config-files)))
+                (write-data-forms (list portable) (merge-pathnames "launch.lisp" work) :if-exists :error))
+              (setf process
+                    (e2e-launch-owned-program
+                     (e2e-wayland-command context
+                       (append (list "env" "TTEST_CALIBRATION_ADAPTER=foot" (format nil "TTEST_CALIBRATION_WORK=~A" work))
+                               (getf spec :argv)))
+                     :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work)))
+              (e2e-calibration-wait (lambda () (ignore-errors (e2e-discover-window :foot context))))
+              (setf (e2e-context-value context :text-rectangle) (e2e-text-rectangle :foot context '(:geometry (24 80)))
+                    (e2e-context-value context :geometry) '(24 80)
+                    (e2e-context-value context :startup-geometry) '(24 80))
+              (e2e-action :foot context '(:kind :focus :target :terminal))
+              (setf record (e2e-serve-calibration :foot context process (e2e-capability-records nil)))
+              (push "No independent Wayland event receiver; keyboard/paste/pointer remain unadmitted" (getf record :limitations))
+              (e2e-calibration-wait (lambda () (not (uiop:process-alive-p process))))
+              (setf (getf record :terminal-exit) (uiop:wait-process process)
+                    (getf record :child-exit) (parse-integer (string-trim '(#\Newline)
+                                                             (uiop:read-file-string (merge-pathnames "child.exit" work)))))
+              (unless (and (zerop (getf record :terminal-exit)) (zerop (getf record :child-exit)))
+                (control-fail "Foot calibration process exited nonzero")))
+         (foot-e2e-release-clipboard context)
+         (when process (e2e-stop-process process)))))
+    (setf (getf record :cleanup) :verified)
+    (write-data-forms (list record) (merge-pathnames "admission.lisp" work) :if-exists :error)
+    record))

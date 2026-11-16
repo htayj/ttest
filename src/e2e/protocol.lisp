@@ -139,7 +139,8 @@
           ((member op '("printer-mark" "printer-read") :test #'equal) :printer))))
 
 (defun e2e-serve-control (controller adapter context &key (timeout 1800) finished-validator)
-  (let ((deadline (deadline-after timeout)) (finished nil))
+  (let ((deadline (deadline-after timeout)) (finished nil)
+        (*control-input-pump* (lambda () (e2e-pump-geometry context))))
     (unwind-protect
          (loop
            (let* ((message (control-read-message controller deadline))

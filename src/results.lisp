@@ -479,3 +479,15 @@
             (lambda ()
               (format nil "observed ~S, expected ~S"
                       (result-observed result) (result-expected result)))))))
+
+(defun write-new-text-file (pathname text)
+  (ensure-directories-exist pathname)
+  (let ((temporary (pathname (format nil "~A.partial-~A" (namestring pathname) (make-run-id)))))
+    (unwind-protect
+         (progn
+           (with-open-file (stream temporary :direction :output :if-exists :error :external-format :utf-8)
+             (write-string text stream)
+             (finish-output stream))
+           (sb-posix:link temporary pathname))
+      (when (probe-file temporary) (delete-file temporary))))
+  pathname)

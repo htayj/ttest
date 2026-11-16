@@ -11,8 +11,124 @@ while (( $# )); do
     esac
 done
 case $fixture in
-    route-smoke|adapter-admission|geometry-transitions|input-lifetimes) ;;
-    case-isolation) echo 'case-isolation requires the selected-case CLI bridge; this fixture is not implemented' >&2; exit 69 ;;
+    route-smoke|geometry-transitions) ;;
+    adapter-admission)
+        [[ $out == /* && ! -e $out && $group =~ ^(classic|gpu|xterm)$ ]] || exit 64
+        : "${TTEST_E2E_FONTCONFIG:?pinned font configuration required}"
+        : "${XDG_CACHE_HOME:?task-specific cache required}"
+        mkdir -p "$out"
+        printf '%q ' "$0" --fixture "$fixture" --group "$group" --out "$out" > "$out/command.txt"
+        printf '\n' >> "$out/command.txt"
+        export TTEST_S_ROOT=$root TTEST_S_OUT=$out TTEST_S_GROUP=$group
+        cat > "$out/admission.lisp" <<'LISP'
+(require :asdf)
+(asdf:load-asd (merge-pathnames "ttest.asd" (uiop:ensure-directory-pathname (uiop:getenv "TTEST_S_ROOT"))))
+(asdf:load-system :ttest/e2e)
+(uiop:quit
+ (ttest::e2e-run-admission-fixture
+  (uiop:ensure-directory-pathname (uiop:getenv "TTEST_S_OUT"))
+  (cond ((string= "gpu" (uiop:getenv "TTEST_S_GROUP")) '(:kitty :ghostty :wezterm))
+        ((string= "xterm" (uiop:getenv "TTEST_S_GROUP")) '(:xterm))
+        (t '(:xterm :alacritty :urxvt :st)))))
+LISP
+        status=0
+        bash "$root/scripts/e2e-display.sh" "$out/display" "${TTEST_E2E_DISPLAY_MIN:-180}" "${TTEST_E2E_DISPLAY_MAX:-189}" "$TTEST_E2E_FONTCONFIG" -- \
+            sbcl --script "$TTEST_S_OUT/admission.lisp" > "$out/control.log" 2>&1 || status=$?
+        if [[ ! -f $out/result.lisp ]]; then
+            printf '(:fixture :adapter-admission :status :partial :reason "Display or calibration payload failed")\n' > "$out/result.lisp"
+            status=69
+        fi
+        exit "$status" ;;
+    input-lifetimes)
+        [[ $out == /* && ! -e $out ]] || exit 64
+        : "${TTEST_E2E_FONTCONFIG:?pinned font configuration required}"
+        : "${XDG_CACHE_HOME:?task-specific cache required}"
+        mkdir -p "$out"
+        printf '%q ' "$0" --fixture "$fixture" --out "$out" > "$out/command.txt"
+        printf '\n' >> "$out/command.txt"
+        export TTEST_R_ROOT=$root TTEST_R_OUT=$out
+        if ! bash "$root/scripts/e2e-display.sh" "$out/display" "${TTEST_E2E_DISPLAY_MIN:-160}" "${TTEST_E2E_DISPLAY_MAX:-169}" "$TTEST_E2E_FONTCONFIG" -- \
+            sbcl --script "$root/tests/e2e-lifetimes.lisp" > "$out/control.log" 2>&1; then
+            [[ -f $out/result.lisp ]] || printf '(:fixture :input-lifetimes :status :partial :reason "Display or payload failed")\n' > "$out/result.lisp"
+        fi
+        [[ -f $out/media-manifest.lisp ]] || printf '()\n' > "$out/media-manifest.lisp"
+        exit 69 ;;
+    case-isolation) exec bash "$root/tests/e2e-isolation.sh" --fixture "$fixture" --out "$out" --group "$group" ;;
+    descendant|killed-child)
+        [[ $out == /* && ! -e $out ]] || exit 64
+        : "${TTEST_E2E_FONTCONFIG:?pinned font configuration required}"
+        : "${XDG_CACHE_HOME:?task-specific cache required}"
+        mkdir -p "$out"
+        export TTEST_Q_ROOT=$root TTEST_Q_OUT=$out
+        cat > "$out/containment.lisp" <<'LISP'
+(require :asdf)
+(asdf:load-asd (merge-pathnames "ttest.asd" (uiop:ensure-directory-pathname (uiop:getenv "TTEST_Q_ROOT"))))
+(asdf:load-system :ttest/e2e)
+(in-package :ttest)
+(let* ((root (uiop:ensure-directory-pathname (uiop:getenv "TTEST_Q_OUT")))
+       (sibling (uiop:launch-program '("sleep" "120") :output nil :error-output nil))
+       (records nil))
+  (unwind-protect
+       (dolist (adapter '(:xterm :kitty))
+         (let* ((work (merge-pathnames (format nil "~(~A~)/" adapter) root))
+                (context (make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
+                                           :window-class (format nil "TtestKilled~A" adapter)))
+                (file (merge-pathnames "child.pid" work))
+                (grandchild-file (merge-pathnames "grandchild.pid" work))
+                (process nil) (child nil) (grandchild nil) (window nil))
+           (e2e-owned-environment context)
+           (labels ((read-pid (path)
+                      (loop with deadline = (deadline-after 10)
+                            for text = (and (probe-file path) (uiop:read-file-string path))
+                            when (and text (position #\Newline text))
+                              return (e2e-process-identity (parse-integer text :junk-allowed t))
+                            do (unless (and (uiop:process-alive-p process) (plusp (seconds-until deadline)))
+                                 (error "Terminal child did not start: ~A" adapter))
+                               (sleep 0.01))))
+             (unwind-protect
+                  (progn
+                    (let ((spec (e2e-launch-spec
+                                 adapter nil context
+                                 (list "bash" "-c" "trap '' HUP TERM; printf 'owned terminal child\\n'; echo $BASHPID > \"$1\"; bash -c 'trap \"\" HUP TERM; exec sleep 120' & echo $! > \"$2\"; wait"
+                                       "child" (namestring file) (namestring grandchild-file)))))
+                      (setf process
+                            (e2e-launch-owned-program
+                             (append '("env") (loop for (key . value) in (getf spec :env)
+                                                    collect (format nil "~A=~A" key value))
+                                     (getf spec :argv))
+                             :context context :output (merge-pathnames "stdout.log" work)
+                             :error-output (merge-pathnames "stderr.log" work))))
+                    (setf child (read-pid file) grandchild (read-pid grandchild-file))
+                    (assert (e2e-process-live-p child))
+                    (assert (e2e-process-live-p grandchild))
+                    (setf window (getf (e2e-discover-window adapter context) :id))
+                    (sleep 0.25)
+                    (e2e-x11-command (list "import" "-window" window (namestring (merge-pathnames "before-kill.png" work))))
+                    (e2e-signal-process (e2e-process-identity (e2e-context-value context :pid)) sb-posix:sigkill)
+                    (e2e-stop-process process)
+                    (assert (not (e2e-process-live-p child)))
+                    (assert (not (e2e-process-live-p grandchild)))
+                    (assert (not (zerop (nth-value 2 (uiop:run-program (list "xwininfo" "-id" window)
+                                                       :output nil :error-output nil :ignore-error-status t)))))
+                    (assert (uiop:process-alive-p sibling))
+                    (push (list :adapter adapter :status :done :terminal-killed t :descendants 0 :windows 0 :sibling-alive t
+                                :mounts :absent :input-state (e2e-x11-assert-input-released)) records)
+                    (format t "~&KILLED-CHILD ~A PASSED~%" adapter))
+               (ignore-errors (e2e-x11-stop context))
+               (when process (e2e-stop-process process))
+               (when child (e2e-signal-process child sb-posix:sigkill))
+               (when grandchild (e2e-signal-process grandchild sb-posix:sigkill))))))
+    (e2e-stop-process sibling)
+    (with-open-file (stream (merge-pathnames "result.lisp" root) :direction :output :if-exists :supersede)
+      (write (list :fixture :killed-child :status (if (= 2 (length records)) :done :partial)
+                   :instances (reverse records)) :stream stream))))
+LISP
+        if ! bash "$root/scripts/e2e-display.sh" "$out/display" "${TTEST_E2E_DISPLAY_MIN:-170}" "${TTEST_E2E_DISPLAY_MAX:-179}" "$TTEST_E2E_FONTCONFIG" -- \
+            sbcl --script "$out/containment.lisp" > "$out/control.log" 2>&1; then
+            [[ -f $out/result.lisp ]] || printf '(:fixture :killed-child :status :partial :reason "Display or payload failed")\n' > "$out/result.lisp"
+            exit 69
+        fi
+        exit 0 ;;
     *) exit 64 ;;
 esac
 [[ $out == /* && ! -e $out && $group =~ ^(classic|gpu|xterm)$ ]] || exit 64
@@ -257,7 +373,7 @@ cat > "$out/server.lisp" <<'LISP'
                                  "No independent XTEST calibration event window" "Semantic configuration is incomplete")) :stream out)))
 LISP
 bash "$root/scripts/e2e-display.sh" "$out/display" "${TTEST_E2E_DISPLAY_MIN:-177}" "${TTEST_E2E_DISPLAY_MAX:-179}" "$out/fonts.conf" -- \
-    bash -c 'set -e; if [[ $TTEST_DE_GROUP != xterm ]]; then glxinfo -B > "$TTEST_DE_OUT/renderer.txt"; readlink -f /run/opengl-driver > "$TTEST_DE_OUT/driver-store.txt"; else printf "Xterm Xft (no GL renderer)\n" > "$TTEST_DE_OUT/renderer.txt"; fi; fc-list -f "%{file}\\n" > "$TTEST_DE_OUT/font-files.txt"; exec dbus-run-session --config-file="$(dirname "$(readlink -f "$(command -v dbus-run-session)")")/../share/dbus-1/session.conf" -- sbcl --non-interactive --load "$TTEST_DE_OUT/load.lisp" --load "$TTEST_DE_OUT/server.lisp"' > "$out/control.log" 2>&1
+    bash -c 'set -e; if [[ $TTEST_DE_GROUP != xterm ]]; then glxinfo -B > "$TTEST_DE_OUT/renderer.txt"; readlink -f /run/opengl-driver > "$TTEST_DE_OUT/driver-store.txt"; else printf "Xterm Xft (no GL renderer)\n" > "$TTEST_DE_OUT/renderer.txt"; fi; fc-list -f "%{file}\\n" > "$TTEST_DE_OUT/font-files.txt"; exec sbcl --non-interactive --load "$TTEST_DE_OUT/load.lisp" --load "$TTEST_DE_OUT/server.lisp"' > "$out/control.log" 2>&1
 sha256sum "$out"/*/captures/*.png > "$out/media-manifest.txt"
 if [[ $fixture != route-smoke ]]; then
     echo "$fixture: route checks passed; required admission coverage remains partial (see result.lisp)" >&2

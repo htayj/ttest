@@ -89,6 +89,80 @@
       (when listener (t::close-e2e-listener listener))
       (uiop:delete-directory-tree root :validate t :if-does-not-exist :ignore))))
 
+(define-test control-timeout-lifetimes
+  :parent control
+  (dolist (operation '(:inject :finish-input :release-all))
+    (let* ((root (merge-pathnames (format nil "control-timeout-~A/" (t::e2e-random-nonce))
+                                  (or (uiop:getenv "TTEST_TEST_SCRATCH") (uiop:temporary-directory))))
+           (listener nil) (thread nil) (server-error nil) (pump-count 0))
+      (ensure-directories-exist root)
+      (unwind-protect
+           (progn
+             (setf listener (t::make-e2e-listener root "timeout"))
+             (setf thread
+                   (sb-thread:make-thread
+                    (lambda ()
+                      (handler-case
+                          (let ((server (t::e2e-accept-control listener '(:key t))))
+                            (unwind-protect
+                                 (progn
+                                   (t::control-read-message server (t::deadline-after 2))
+                                   (sleep 0.08)
+                                   (ignore-errors
+                                     (t::e2e-send-ack server 1 '(:status :ok :observed nil)
+                                                      (get-internal-real-time) (t::deadline-after 1))))
+                              (t::close-control server)))
+                        (error (condition) (setf server-error condition))))))
+             (let ((controller (t::open-control (t::e2e-listener-address listener) "timeout" '(24 80)
+                                                 :nonce (t::e2e-listener-nonce listener))))
+               (let ((t::*control-input-pump* (lambda () (incf pump-count))))
+                 (fail (t::control-request controller operation
+                                            (when (eq operation :inject)
+                                              '(:action (:kind :press :key :a :mods () :event :tap)))
+                                            :timeout 0.02) t::protocol-error))
+               (true (t::controller-closed-p controller))
+               (false (t::controller-busy-p controller))
+               (fail (t::control-request controller :finish-input nil) t::protocol-error)
+               (true (plusp pump-count)))
+             (sb-thread:join-thread thread)
+             (false server-error))
+        (when (and thread (sb-thread:thread-alive-p thread)) (sb-thread:terminate-thread thread))
+        (when listener (t::close-e2e-listener listener))
+        (uiop:delete-directory-tree root :validate t :if-does-not-exist :ignore)))))
+
+(define-test control-idle-geometry-observation
+  :parent control
+  (let* ((root (merge-pathnames (format nil "control-geometry-~A/" (t::e2e-random-nonce))
+                                (or (uiop:getenv "TTEST_TEST_SCRATCH") (uiop:temporary-directory))))
+         (listener nil) (thread nil) (server-error nil) (pump-count 0))
+    (ensure-directories-exist root)
+    (unwind-protect
+         (progn
+           (setf listener (t::make-e2e-listener root "geometry"))
+           (setf thread
+                 (sb-thread:make-thread
+                  (lambda ()
+                    (handler-case
+                        (t::e2e-serve-control
+                         (t::e2e-accept-control listener nil) :fake
+                         (t::make-e2e-context :observe-geometry-events
+                                             (lambda (context)
+                                               (declare (ignore context))
+                                               (when (= 3 (incf pump-count))
+                                                 (t::control-fail "Idle geometry event"))))
+                         :timeout 2)
+                      (error (condition) (setf server-error condition))))))
+           (let ((controller (t::open-control (t::e2e-listener-address listener) "geometry" '(24 80)
+                                               :nonce (t::e2e-listener-nonce listener))))
+             (unwind-protect (sb-thread:join-thread thread)
+               (t::close-control controller)))
+           (is = 3 pump-count)
+           (true (typep server-error 't::protocol-error))
+           (true (search "Idle geometry event" (princ-to-string server-error))))
+      (when (and thread (sb-thread:thread-alive-p thread)) (sb-thread:terminate-thread thread))
+      (when listener (t::close-e2e-listener listener))
+      (uiop:delete-directory-tree root :validate t :if-does-not-exist :ignore))))
+
 (define-test control-observation-schema
   :parent control
   (dolist (observed (list (t::control-json-object "path" "../escape.png")

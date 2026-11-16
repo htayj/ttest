@@ -17,7 +17,7 @@
           arguments))
 
 (defun e2e-wayland-run (context arguments &key input)
-  (uiop:run-program (e2e-wayland-command context (append '("timeout" "5") arguments))
+  (uiop:run-program (e2e-supervised-command (e2e-wayland-command context (append '("timeout" "5") arguments)))
                     :input input :output :string :error-output :string))
 
 (defun e2e-wayland-json (context arguments)
@@ -63,7 +63,7 @@
       (with-open-file (stream config :direction :output :if-exists :error)
         (format stream "output HEADLESS-1 mode 1920x1200@60Hz~%output HEADLESS-1 scale 1~%default_border none~%default_floating_border none~%focus_follows_mouse no~%input * xkb_layout us~%input * repeat_delay 0~%seat seat0 hide_cursor 0~%font pango:DejaVu Sans Mono 12~%xwayland disable~%for_window [app_id=\"^ttest-.*\"] floating enable~%"))
       (handler-case
-          (let ((process (uiop:launch-program
+          (let ((process (e2e-launch-owned-program
                           (e2e-wayland-command context
                             (list "sway" "--unsupported-gpu" "-c" (namestring config)))
                           :input nil :output (merge-pathnames "logs/sway.log" work)
@@ -81,7 +81,7 @@
                                 (list (cons "WAYLAND_DISPLAY" (file-namestring (first wayland)))
                                       (cons "SWAYSOCK" (format nil "~A/~A" alias (file-namestring (first ipc)))))))
                   (setf (e2e-context-value context :wayland-keyboard-process)
-                        (uiop:launch-program (e2e-wayland-command context '("wtype" "-s" "1800000"))
+                        (e2e-launch-owned-program (e2e-wayland-command context '("wtype" "-s" "1800000"))
                                              :input nil :output nil :error-output nil))
                   (return context)))
               (unless (plusp (seconds-until deadline)) (control-fail "Owned sway startup timed out"))

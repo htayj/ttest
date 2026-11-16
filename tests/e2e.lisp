@@ -64,6 +64,72 @@
         (t::e2e-stop-process process :grace 0.05)
         (t::e2e-stop-process sibling :grace 0.05)))))
 
+(define-test e2e-independent-device-cleanup
+  :parent e2e-case-isolation
+  (let ((command (symbol-function 't::e2e-x11-command))
+        (state '(:mask 0 :keys-held 0 :primary 0 :clipboard 0)))
+    (unwind-protect
+         (progn
+           (setf (symbol-function 't::e2e-x11-command)
+                 (lambda (argv &key ignore-error-status)
+                   (declare (ignore ignore-error-status))
+                   (assert (equal argv '("ttest-e2e-xevent" "--state")))
+                   (prin1-to-string state)))
+           (is equal state (t::e2e-x11-assert-input-released))
+           (dolist (key '(:mask :keys-held :primary :clipboard))
+             (setf (getf state key) 1)
+             (fail (t::e2e-x11-assert-input-released) t::protocol-error)
+             (setf (getf state key) 0))
+           (setf state '(:mask 0))
+           (fail (t::e2e-x11-assert-input-released) t::protocol-error))
+      (setf (symbol-function 't::e2e-x11-command) command))))
+
+(define-test e2e-owned-mount-boundary
+  :parent e2e-case-isolation
+  (let ((mountinfo (format nil "1 2 0:3 / /owned/runtime/doc rw - fuse.portal portal rw~%2 3 0:4 / /owned-other/runtime/doc rw - fuse.portal portal rw~%3 4 0:5 / /owned/with\\040space/doc rw - fuse.portal portal rw~%")))
+    (is equal '("/owned/runtime/doc" "/owned/with space/doc")
+        (t::e2e-owned-mounts #P"/owned/" mountinfo))
+    (is equal nil (t::e2e-owned-mounts #P"/unrelated/" mountinfo))
+    (fail (t::e2e-owned-mounts #P"/owned/" "invalid") t::protocol-error)))
+
+(define-test e2e-font-observation-context
+  :parent e2e
+  (let ((x11 (symbol-function 't::e2e-x11-command))
+        (wayland (symbol-function 't::e2e-wayland-run))
+        (hash (symbol-function 't::media-sha256))
+        (context (t::make-e2e-context))
+        (observed nil))
+    (unwind-protect
+         (progn
+           (setf (symbol-function 't::e2e-x11-command)
+                 (lambda (command &key ignore-error-status)
+                   (declare (ignore command ignore-error-status))
+                   (error "Caller font environment must not be observed"))
+                 (symbol-function 't::e2e-wayland-run)
+                 (lambda (owned command &key input)
+                   (declare (ignore input))
+                   (is eq context owned)
+                   (is equal "fc-list" (first command))
+                   (setf observed t)
+                   (format nil "/p/DejaVuSansMono.ttf~%/p/DejaVuSansMono-Bold.ttf~%/p/DejaVuSansMono-Oblique.ttf~%/p/DejaVuSansMono-BoldOblique.ttf~%"))
+                 (symbol-function 't::media-sha256) (lambda (file) (declare (ignore file)) (make-string 64 :initial-element #\a)))
+           (is = 4 (length (t::e2e-observed-fonts :foot context)))
+           (true observed))
+      (setf (symbol-function 't::e2e-x11-command) x11
+            (symbol-function 't::e2e-wayland-run) wayland
+            (symbol-function 't::media-sha256) hash))))
+
+(define-test e2e-geometry-pretoken-drain
+  :parent e2e
+  (let* ((rectangle '(:x 0 :y 0 :width 800 :height 456 :cell-width 10 :cell-height 19))
+         (wide '(:x 0 :y 0 :width 1320 :height 456 :cell-width 10 :cell-height 19))
+         (context (t::make-e2e-context :geometry '(24 80) :geometry-epoch 0 :text-rectangle rectangle
+                                      :observe-geometry-events
+                                      (lambda (owned)
+                                        (t::e2e-observe-geometry owned '(24 132) wide '(0 0 1320 456))))))
+    (fail (t::e2e-geometry-begin context "must-not-own-earlier-event" 0 '((nil 132))) t::protocol-error)
+    (false (t::e2e-context-value context :geometry-token))))
+
 (define-test e2e-geometry-tokens
   :parent e2e
   (let* ((rectangle '(:x 0 :y 0 :width 800 :height 456 :cell-width 10 :cell-height 19))
@@ -170,3 +236,227 @@
                                 winsize rectangle '(0 0 804 460)) t::protocol-error)
     (fail (t::e2e-admit-geometry :st context '(:geometry (24 80) :geometry-source :cpr)
                                 '(:rows 25 :cols 80) rectangle '(0 0 804 460)) t::protocol-error)))
+
+(define-test e2e-owned-containment
+  :parent e2e-case-isolation
+  (if (zerop (nth-value 2 (uiop:run-program '("bash" "-c" "command -v ttest-e2e-supervisor")
+                                           :output nil :error-output nil :ignore-error-status t)))
+      (with-results-directory (root)
+        (ensure-directories-exist root)
+        (labels ((read-pid (file)
+                   (loop with deadline = (t::deadline-after 5)
+                         for text = (and (probe-file file) (uiop:read-file-string file))
+                         when (and text (position #\Newline text))
+                           return (t::e2e-process-identity (parse-integer text :junk-allowed t))
+                         do (unless (plusp (t::seconds-until deadline)) (error "Missing PID receipt ~A" file))
+                            (sleep 0.01))))
+          (let ((sibling (uiop:launch-program '("sleep" "60") :output nil :error-output nil)))
+            (unwind-protect
+                 (dolist (scenario '(:resistant :orphan :signal-fork :parent-death))
+                   (let* ((file (merge-pathnames (format nil "~(~A~).pid" scenario) root))
+                          (script (case scenario
+                                    (:resistant "bash -c 'trap \"\" HUP TERM; echo $BASHPID > \"$1\"; exec sleep 60' child \"$1\" & wait")
+                                    (:orphan "bash -c 'trap \"\" HUP TERM; echo $BASHPID > \"$1\"; exec sleep 60' child \"$1\" & sleep 0.1; exit 0")
+                                    (:signal-fork "spawn() { bash -c 'trap \"\" HUP TERM; echo $BASHPID > \"$1\"; exec sleep 60' child \"$1\" & wait; exit; }; trap 'spawn \"$1\"' TERM; echo ready > \"$2\"; while :; do sleep 0.01; done")
+                                    (:parent-death "ttest-e2e-supervisor -- bash -c 'trap \"\" HUP TERM; echo $BASHPID > \"$1\"; exec sleep 60' child \"$1\" & wait")))
+                          (ready (merge-pathnames "signal.ready" root))
+                          (process (if (eq scenario :parent-death)
+                                       (uiop:launch-program (list "bash" "-c" script "parent" (namestring file))
+                                                            :output nil :error-output nil)
+                                       (t::e2e-launch-owned-program
+                                        (list "bash" "-c" script "parent" (namestring file) (namestring ready))
+                                        :output nil :error-output nil)))
+                          (child nil))
+                     (unwind-protect
+                          (progn
+                            (if (eq scenario :signal-fork)
+                                (progn
+                                  (loop with deadline = (t::deadline-after 5) until (probe-file ready)
+                                        do (unless (plusp (t::seconds-until deadline)) (error "Signal handler not ready"))
+                                           (sleep 0.01))
+                                  (t::e2e-stop-process process)
+                                  (setf child (read-pid file)))
+                                (progn
+                                  (setf child (read-pid file))
+                                  (true (t::e2e-process-live-p child))
+                                  (when (eq scenario :parent-death)
+                                    (t::e2e-signal-process (t::e2e-process-identity (uiop:process-info-pid process)) sb-posix:sigkill))
+                                  (when (eq scenario :orphan)
+                                    (loop with deadline = (t::deadline-after 5) while (uiop:process-alive-p process)
+                                          do (unless (plusp (t::seconds-until deadline)) (error "Orphan cleanup timed out"))
+                                             (sleep 0.01)))
+                                  (unless (eq scenario :parent-death) (t::e2e-stop-process process))))
+                            (loop with deadline = (t::deadline-after 5) while (t::e2e-process-live-p child)
+                                  do (unless (plusp (t::seconds-until deadline)) (error "Owned descendant survived ~A" scenario))
+                                     (sleep 0.01))
+                            (false (t::e2e-process-live-p child))
+                            (true (uiop:process-alive-p sibling))
+                            (format t "~&CONTAINMENT ~A PASSED~%" scenario))
+                       (when child (t::e2e-signal-process child sb-posix:sigkill))
+                       (t::e2e-stop-process process))))
+              (t::e2e-stop-process sibling)))))
+      (skip "Supervisor package is not present in the pure unit environment" (true nil))))
+
+(define-test e2e-selected-plan-pins
+  :parent e2e-case-isolation
+  (let* ((catalog (t::load-catalog))
+         (subject (t::find-subject catalog "xterm"))
+         (options '(:subject "xterm" :standard "ecma-48" :include-draft t))
+         (cases (t::e2e-resolve-cases catalog "ecma-48" :subject subject :include-draft t))
+         (case (find-if (lambda (item) (null (getf item :assumes))) cases))
+         (pins (t::e2e-catalog-pins catalog subject "ecma-48" options))
+         (plan (t::e2e-case-plan case "planned" 1 1 pins nil)))
+    (setf (getf options :case) (getf case :id))
+    (true (getf pins :catalog))
+    (true (getf pins :implementation))
+    (is equal nil (t::e2e-validate-case-plan plan catalog options))
+    (dolist (mutation (list (list :source-hash (make-string 64 :initial-element #\0))
+                           (list :case "not-the-selected-case") (list :instance "reused")
+                           (list :replay 3) (list :prerequisites '((:case "unexpected")))))
+      (let ((bad (copy-tree plan)))
+        (setf (getf bad (first mutation)) (second mutation))
+        (fail (t::e2e-validate-case-plan bad catalog options) t::protocol-error)))
+    (let ((bad (copy-tree plan)))
+      (setf (getf (getf bad :pins) :config) "changed")
+      (fail (t::e2e-validate-case-plan bad catalog options) t::protocol-error))))
+
+(define-test e2e-selected-shard-identities
+  :parent e2e-case-isolation
+  (with-results-directory (root)
+    (let* ((plan '(:schema 1 :run "aggregate" :instance "aggregate/1/1" :case "s/g/b#case"
+                   :behaviour "s/g/b" :pins (:subject "s" :standard "s")))
+           (run (t::make-run :id "aggregate/1/1" :subject "s" :standard-id "s"
+                            :e2e (list :plan-hash (t::e2e-data-hash plan))
+                            :results (list (t::make-result :test-id "s/g/b#case" :behaviour-id "s/g/b"
+                                                          :subject "s" :run-id "aggregate/1/1" :outcome :fail))))
+           (path (merge-pathnames "shard.lisp" root)))
+      (t::write-run run path)
+      (fail (t::e2e-validate-child-shard path plan) t::protocol-error)
+      (t::e2e-write-completion path (t::run-id run) '("s/g/b#case") '("shard.lisp"))
+      (is eq :fail (t::result-outcome (first (t::run-results (t::e2e-validate-child-shard path plan)))))
+      (dolist (mutation '((:instance "other/1/1") (:case "s/g/b#other") (:behaviour "s/g/other")))
+        (let ((bad (copy-tree plan)))
+          (setf (getf bad (first mutation)) (second mutation))
+          (fail (t::e2e-validate-child-shard path bad) t::protocol-error))))))
+
+(define-test e2e-aggregate-capture-pair
+  :parent e2e-evidence-finalization
+  (with-results-directory (root)
+    (let* ((id "s/g/b#case")
+           (stem (t::file-name-safe (t::evidence-stem id nil)))
+           (a (format nil "first/~A.png" stem)) (b (format nil "second/~A.png" stem))
+           (first (t::make-result :test-id id :outcome :pass :conformance '(:outcome :pass :tier 1)
+                                   :evidence (list (list :kind :png :path a))
+                                   :visual '((:snapshot "default" :outcome :visual-unconfirmed))))
+           (second (t::make-result :test-id id :outcome :pass :conformance '(:outcome :pass :tier 1)
+                                    :evidence (list (list :kind :png :path b))))
+           (environment (pixel-environment-fixture))
+           (source (make-string 64 :initial-element #\a)))
+      (write-pixel-fixture (ensure-directories-exist (merge-pathnames a root)))
+      (write-pixel-fixture (ensure-directories-exist (merge-pathnames b root)))
+      (t::e2e-pair-result-evidence first second
+                                   (t::make-run :id "r/1/1" :environment environment)
+                                   (t::make-run :id "r/2/1" :environment environment)
+                                   (list :source-hash source)
+                                   (t::make-run :id "r") (t::make-run :id "r-repeat")
+                                   (merge-pathnames "run.lisp" root))
+      (let ((left (first (t::result-evidence first))) (right (first (t::result-evidence second))))
+        (true (t::evidence-item-p left))
+        (true (t::evidence-item-p right))
+        (is equal "default" (getf (getf left :repeat) :snapshot))
+        (is equal "r-repeat" (getf (getf left :repeat) :run))
+        (is equal "r/2/1" (getf (getf left :repeat) :instance))
+        (is equal source (getf (getf left :repeat) :source-hash))
+        (is eq :static (getf left :comparison))
+        (is eq :pass (t::result-conformance-outcome first))))))
+
+(define-test e2e-process-identity-read-race
+  :parent e2e-case-isolation
+  (let* ((process (uiop:launch-program '("sleep" "60") :output nil :error-output nil))
+         (pid (uiop:process-info-pid process))
+         (path (format nil "/proc/~D/stat" pid))
+         (reader (symbol-function 'uiop:read-file-string)))
+    (unwind-protect
+         (progn
+           (true (t::e2e-process-identity pid))
+           (setf (symbol-function 'uiop:read-file-string)
+                 (lambda (file &rest arguments)
+                   (if (equal file path)
+                       (with-open-file (stream file) (error 'stream-error :stream stream))
+                       (apply reader file arguments))))
+           (fail (t::e2e-process-identity pid) stream-error)
+           (setf (symbol-function 'uiop:read-file-string)
+                 (lambda (file &rest arguments)
+                   (if (equal file path)
+                       (with-open-file (stream file)
+                         (sb-posix:kill pid sb-posix:sigkill)
+                         (uiop:wait-process process)
+                         (uiop:slurp-stream-string stream))
+                       (apply reader file arguments))))
+           (false (t::e2e-process-identity pid)))
+      (setf (symbol-function 'uiop:read-file-string) reader)
+      (when (uiop:process-alive-p process) (uiop:terminate-process process :urgent t))
+      (uiop:wait-process process))))
+
+(defun e2e-admission-fixture ()
+  (let* ((environment (pixel-environment-fixture))
+         (semantic (append
+                    (loop for field in '(:schema :terminal :adapter-rev :font-files :font-size :palette
+                                         :geometry :dpi :scale :locale :keyboard-layout :render-profile)
+                          append (list field (getf environment field)))
+                    '(:template-rev "fixture" :font-faces ("fixture") :font-features nil
+                      :foreground "ffffff" :background "000000" :terminal-flags ("fixture")
+                      :input-policy (:repeat nil) :render-policy (:blink nil)
+                      :printer-policy (:enabled nil) :printer-helper nil :helper-pins ("fixture")))))
+    (setf (getf environment :semantic-config-sha256) (t::semantic-config-fingerprint semantic))
+    (list :schema 1 :status :admitted :instance "fixture/1/1"
+          :environment environment :semantic-config semantic
+          :raw-config-hashes (list (list "config" (make-string 64 :initial-element #\a)))
+          :capabilities (t::e2e-capability-records '(:key (:fixture t) :screenshot (:fixture t)))
+          :calibration '(:blank t :ruler t :geometry t :ascii t :independent-input t
+                         :controller-preflight t :geometry-events t))))
+
+(define-test e2e-admission-gate
+  :parent e2e-semantic-config
+  (let* ((record (e2e-admission-fixture))
+         (context (t::make-e2e-context :run-id "fixture/1/1" :admission record)))
+    (labels ((rejected (bad)
+               (setf (t::e2e-context-value context :admission) bad)
+               (fail (t::e2e-ready-capabilities context) error)))
+      (is equal (t::e2e-capabilities-from-records (getf record :capabilities))
+          (t::e2e-ready-capabilities context))
+      (dolist (capability t::*e2e-admission-capabilities*)
+        (is eql (not (null (member capability '(:key :screenshot))))
+            (getf (t::e2e-ready-capabilities context) capability)))
+      (false (t::e2e-ready-capabilities
+              (t::make-e2e-context :x11-admitted-capabilities '(:key t))))
+      (dolist (mutation '((:status :partial) (:instance "other/1/1") (:raw-config-hashes nil)
+                          (:semantic-config nil) (:capabilities nil)))
+        (let ((bad (copy-tree record)))
+          (setf (getf bad (first mutation)) (second mutation))
+          (rejected bad)))
+      (dolist (field t::*environment-fields*)
+        (let ((bad (copy-tree record)))
+          (remf (getf bad :environment) field)
+          (rejected bad)))
+      (dolist (field (set-difference t::*semantic-config-fields* t::*semantic-transient-fields*))
+        (let ((bad (copy-tree record)))
+          (remf (getf bad :semantic-config) field)
+          (setf (getf (getf bad :environment) :semantic-config-sha256)
+                (t::semantic-config-fingerprint (getf bad :semantic-config)))
+          (rejected bad)))
+      (loop for (field nil) on (getf record :calibration) by #'cddr do
+        (let ((bad (copy-tree record)))
+          (remf (getf bad :calibration) field)
+          (rejected bad)))
+      (let ((records (getf record :capabilities)))
+        (dolist (invalid (list (rest records) (cons (first records) records)
+                               (cons '(:capability :unknown :status :proved :evidence (:fixture t))
+                                     (rest records))))
+          (fail (t::e2e-capabilities-from-records invalid) t::protocol-error)))
+      (dolist (mutation '((:font-size 13) (:palette ("010101")) (:printer-policy (:enabled t))))
+        (let ((bad (copy-tree record)))
+          (setf (getf (getf bad :semantic-config) (first mutation)) (second mutation))
+          (false (equal (getf (getf record :environment) :semantic-config-sha256)
+                        (t::semantic-config-fingerprint (getf bad :semantic-config))))
+          (rejected bad))))))
