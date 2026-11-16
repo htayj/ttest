@@ -2,6 +2,25 @@
 
 (define-test scorecard)
 
+(define-test escaped-input-observation-inlines
+  :parent scorecard
+  (dolist (observed '((:input :actual #(27 91 57 55 117))
+                      (:input :actual #())
+                      (:input :actual #(13) :outcome :fail :reason "mismatch")
+                      (:input :outcome :unobservable :reason "unsupported")
+                      (:input :actual nil)
+                      (:input)))
+    (let ((text (t::render-markdown-inlines (t::observation-inlines observed) (constantly nil))))
+      (true (search (t::human-input-observation observed) text))
+      (false (position #\Esc text))
+      (false (search "PASS" text))))
+  (let ((text (t::render-markdown-inlines
+                (t::observation-inlines '(:input :actual #(13) :input-source :library-api))
+                (constantly nil))))
+    (true (search "0x0D" text))
+    (true (search "hex: 0D" text))
+    (true (search "library-api" text))))
+
 (define-test public-renderer-paths
   :parent scorecard
   (is equal "X11 Xft" (t::public-renderer-name "X11 Xft; mapped /nix/store/package/lib/libXft.so; sha256 abc"))

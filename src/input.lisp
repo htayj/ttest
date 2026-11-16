@@ -100,24 +100,35 @@
     (:mouse (if (eq (first (getf action :at)) :pixel) :mouse-pixel :mouse))
     (:focus :focus) (:resize :resize)))
 
+(defun input-action-unavailable (session action)
+  (let ((controller (session-controller session))
+        (transport (session-transport session))
+        (capability (input-action-capability action)))
+    (cond
+      ((and controller capability (not (control-capability-p controller capability)))
+       (list :status :unavailable :capability capability
+             :reason (format nil "Controller action capability ~S is unavailable" capability)))
+      ((and (null controller) (typep transport 'tty-transport))
+       (list :status :unavailable :capability capability
+             :reason "run through ttest e2e" :needs-interaction t))
+      ((and (null controller) capability
+            (not (member capability (transport-input-capabilities transport))))
+       (list :status :unavailable :capability capability
+             :reason (format nil "Library input capability ~S is unavailable" capability))))))
+
 (defun input-dispatch (transaction action)
   (let* ((session (input-transaction-session transaction))
          (controller (session-controller session))
          (kind (getf action :kind))
-         (capability (input-action-capability action)))
+         (unavailable (input-action-unavailable session action)))
     (cond
+      (unavailable unavailable)
       (controller
-       (if (and capability (not (control-capability-p controller capability)))
-           (list :status :unavailable :observed nil :reason "Controller action capability is unavailable")
-           (case kind
-             (:focus (control-request controller :focus (list :target (getf action :target))))
-             (:resize (control-request controller :resize (list :rows (getf action :rows) :cols (getf action :cols))))
-             ((:release-all :finish-input :finish-case) (control-request controller kind nil))
-             (t (control-request controller :inject (list :action action))))))
-      ((typep (session-transport session) 'tty-transport)
-       (list :status :unavailable :observed nil :reason "run through ttest e2e" :needs-interaction t))
-      ((and capability (not (member capability (transport-input-capabilities (session-transport session)))))
-       (list :status :unavailable :observed nil :reason "Library input capability is unavailable"))
+       (case kind
+         (:focus (control-request controller :focus (list :target (getf action :target))))
+         (:resize (control-request controller :resize (list :rows (getf action :rows) :cols (getf action :cols))))
+         ((:release-all :finish-input :finish-case) (control-request controller kind nil))
+         (t (control-request controller :inject (list :action action)))))
       ((eq kind :finish-input) '(:status :ok :observed nil))
       (t (transport-inject (session-transport session) action)))))
 
@@ -141,8 +152,14 @@
   (input-check-active transaction)
   (input-update-holds transaction action t)
   (handler-case
-      (let* ((*control-input-pump* (lambda () (input-pump transaction)))
+      (let* ((session (input-transaction-session transaction))
+             (external-resize (and (session-controller session) (eq :resize (getf action :kind))))
+             (previous-dimensions (when external-resize (transport-dimensions (session-transport session))))
+             (previous-epoch (session-geometry-epoch session))
+             (*control-input-pump* (lambda () (input-pump transaction)))
              (ack (input-dispatch transaction action)))
+        (when (and external-resize (eq :ok (getf ack :status)))
+          (session-reconcile-external-resize session action ack previous-dimensions previous-epoch))
         (input-pump transaction)
         (setf (input-transaction-last-activity transaction) (get-internal-real-time))
         (input-record transaction :control (list :action action :ack ack))

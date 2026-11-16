@@ -706,6 +706,65 @@
                              (namestring root))
                        :output *standard-output* :error-output *error-output* :ignore-error-status t)))))
 
+(define-test e2e-animation-acquisition-contract
+  :parent e2e-evidence-finalization
+  (let ((check (symbol-function 't::e2e-x11-check-window))
+        (run (symbol-function 'uiop:run-program))
+        (supervise (symbol-function 't::e2e-supervised-command)))
+    (unwind-protect
+         (dolist (fault '(nil :stale :changed :timestamps :analysis :missing-poster :helper))
+           (with-results-directory (root)
+             (let* ((context (t::make-e2e-context :work-directory root :geometry-epoch 3
+                                                :text-rectangle '(:x 2 :y 2 :width 40 :height 20)))
+                    (animation '(:frames 5 :interval-ms 20 :period-ms 40 :region (0 0 40 20)))
+                    (request (list :name "held" :settle :immediate :animation animation
+                                   :geometry-epoch (if (eq fault :stale) 2 3)))
+                    (checks 0) (acquisitions 0))
+               (setf (symbol-function 't::e2e-supervised-command) #'identity
+                     (symbol-function 't::e2e-x11-check-window)
+                     (lambda (ctx)
+                       (incf checks)
+                       (when (and (eq fault :changed) (= checks 2))
+                         (setf (t::e2e-context-value ctx :geometry-epoch) 4))
+                       "42")
+                     (symbol-function 'uiop:run-program)
+                     (lambda (argv &rest keys)
+                       (declare (ignore keys))
+                       (incf acquisitions)
+                       (true (member "--admitted" argv :test #'equal))
+                       (true (member "2,2,40,20" argv :test #'equal))
+                       (false (member "--animation" argv :test #'equal))
+                       (if (eq fault :helper) (values "" "timed out" 124)
+                           (progn
+                             (report-write-octets (merge-pathnames "captures/held.gif" root) (report-octets 71 73 70))
+                             (unless (eq fault :missing-poster)
+                               (write-pixel-fixture (merge-pathnames "captures/held-poster.png" root)))
+                             (t::write-data-forms
+                              (list (append (copy-list animation)
+                                            (list :duration-ms (if (eq fault :analysis) 120 100)
+                                                  :distinct-frames 1 :changed-pixels 0
+                                                  :window-changed-pixels 0 :status :no-change)))
+                              (merge-pathnames "captures/held.animation.lisp" root))
+                             (t::write-data-forms
+                              (list (if (eq fault :timestamps) '(1000 1025 1025 1075 1100)
+                                        '(1000 1025 1050 1075 1100)))
+                              (merge-pathnames "captures/held.timestamps.lisp" root))
+                             (values "" "" 0)))))
+               (if fault
+                   (progn (fail (t::e2e-x11-capture context request))
+                          (false (t::e2e-context-value context :created-media)))
+                   (let ((observed (t::e2e-x11-capture context request)))
+                     (is = 0 (getf (getf observed :capture) :retry-count))
+                     (is = 3 (getf observed :geometry-epoch))
+                     (is equal '(1000 1025 1050 1075 1100) (getf (getf observed :capture) :timestamps-ms))
+                     (is = 2 (length (t::e2e-context-value context :created-media)))
+                     (true (t::controller-capture-evidence observed animation :immediate))))
+               (is = (if (eq fault :stale) 0 1) acquisitions))))
+      (setf (symbol-function 't::e2e-x11-check-window) check
+            (symbol-function 'uiop:run-program) run
+            (symbol-function 't::e2e-supervised-command) supervise)))
+  (fail (t::e2e-capture :foot (t::make-e2e-context) '(:animation (:frames 5))) t::protocol-error))
+
 (define-test e2e-urxvt-full-precision-colours
   :parent e2e-semantic-config
   (is equal "#cdcd00000000" (t::e2e-urxvt-color "cd0000"))

@@ -240,13 +240,29 @@
             (push result (cdr entry))
             (push (list (result-behaviour-id result) result) grouped))))
     (loop for (behaviour-id . results) in (nreverse grouped)
+          for conformance = (remove-if-not
+                             (lambda (result)
+                               (member (result-conformance-outcome result)
+                                       (cons :not-applicable *outcome-severity*)))
+                             results)
           collect (list behaviour-id
                         (append (list :subject (data-keyword (run-subject run))
                                       :run run-name)
                                 (let ((level (getf (run-probe run) :max-level)))
                                   (and level (list :max-level level)))
-                                (list :outcome (combined-outcome (mapcar #'result-outcome results))
-                                      :tier (behaviour-tier results)))))))
+                                (if conformance
+                                    (list :outcome (combined-conformance-outcome conformance)
+                                          :tier (reduce #'max conformance :key #'result-conformance-tier))
+                                    (list :outcome
+                                          (or (combined-visual-outcome
+                                               (loop for result in results
+                                                     append (or (result-visual result)
+                                                                (when (member (result-outcome result)
+                                                                              '(:visual-match :visual-mismatch
+                                                                                :visual-unconfirmed))
+                                                                  (list (list :outcome (result-outcome result)))))))
+                                              :unobservable)
+                                          :tier 4)))))))
 
 (defun print-reference-entries (run-pathnames stream)
   (let ((by-behaviour '()))

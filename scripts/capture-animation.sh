@@ -1,5 +1,115 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ ${1:-} == --admitted ]]; then
+  shift
+  exec python3 -I - "$@" <<'PY'
+import argparse, hashlib, json, os, pathlib, subprocess, tempfile, time
+
+parser = argparse.ArgumentParser()
+for name in ('frames', 'interval-ms', 'period-ms', 'epoch'):
+    parser.add_argument('--' + name, type=int, required=True)
+for name in ('region', 'crop', 'window'):
+    parser.add_argument('--' + name, required=True)
+parser.add_argument('stem')
+a = parser.parse_args()
+frames, interval, period = a.frames, a.interval_ms, a.period_ms
+crop = tuple(map(int, a.crop.split(',')))
+region = tuple(map(int, a.region.split(',')))
+assert 2 <= frames <= 601 and 10 <= interval <= 1000 and 0 < period <= 30000
+assert (frames - 1) * interval >= 2 * period and a.epoch >= 0
+assert len(crop) == len(region) == 4 and min(crop + region) >= 0
+cx, cy, width, height = crop
+x, y, rw, rh = region
+assert min(width, height, rw, rh) > 0 and x + rw <= width and y + rh <= height
+assert frames * width * height * 3 <= 256 * 1024 * 1024, 'animation raw-byte ceiling'
+stem = pathlib.Path(a.stem)
+stem.parent.mkdir(parents=True, exist_ok=True)
+for suffix in ('.gif', '-poster.png', '.animation.lisp', '.timing.json', '.timestamps.lisp'):
+    assert not pathlib.Path(str(stem) + suffix).exists(), 'capture name already exists'
+
+def run(argv):
+    result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=4)
+    if result.returncode:
+        raise RuntimeError(f'{argv[0]} exited {result.returncode}: {result.stderr.decode(errors="replace")}')
+    return result.stdout
+
+def target(rgb):
+    return b''.join(rgb[((y + row) * width + x) * 3:((y + row) * width + x + rw) * 3]
+                    for row in range(rh))
+
+def changed(left, right):
+    if left == right:
+        return 0
+    return sum(left[i:i+3] != right[i:i+3] for i in range(0, len(left), 3))
+
+started = time.monotonic_ns()
+wall_started = time.time_ns()
+images, samples = [], []
+for index in range(frames):
+    if samples:
+        origin = samples[0]['end_ns'] if index == frames - 1 else samples[0]['start_ns']
+        delay = (origin + index * interval * 1000000 - time.monotonic_ns()) / 1e9
+        if delay > 0:
+            time.sleep(delay)
+    begin = time.monotonic_ns()
+    rgb = run(['import', '-silent', '-window', a.window, '-crop',
+               f'{width}x{height}+{cx}+{cy}', '+repage', '-depth', '8', 'RGB:-'])
+    end = time.monotonic_ns()
+    assert len(rgb) == width * height * 3, 'capture dimensions changed'
+    images.append(rgb)
+    samples.append(dict(start_ns=begin, end_ns=end, wall_ns=time.time_ns(),
+                        rgb_sha256=hashlib.sha256(rgb).hexdigest()))
+acquired = time.monotonic_ns()
+regions = [target(rgb) for rgb in images]
+distinct = len(set(regions))
+changed_pixels = max(changed(regions[0], rgb) for rgb in set(regions))
+window_changed = max(changed(images[0], rgb) for rgb in set(images))
+times = [sample['end_ns'] // 1000000 for sample in samples]
+coverage = times[-1] - times[0]
+assert coverage >= (frames - 1) * interval, 'short animation capture'
+# Keep all samples, including identical first samples; GIF optimization must not merge them.
+with tempfile.TemporaryDirectory(prefix='animation-', dir=stem.parent) as directory:
+    work = pathlib.Path(directory)
+    paths = []
+    for index, rgb in enumerate(images):
+        path = work / f'frame-{index:04d}.ppm'
+        path.write_bytes(f'P6\n{width} {height}\n255\n'.encode() + rgb)
+        paths.append(str(path))
+    palette = str(work / 'palette.png')
+    palette_paths = list(dict(zip(images, paths)).values())
+    run(['magick', *palette_paths, '-append', '-colors', '256', '-unique-colors', palette])
+    command = ['magick']
+    for index, path in enumerate(paths):
+        delay = times[index + 1] - times[index] if index + 1 < frames else interval
+        command += ['-delay', str(max(1, round(delay / 10))), path]
+    output = str(work / 'output.gif')
+    run(command + ['+dither', '-remap', palette, '-loop', '0', '-strip', '-layers', 'OptimizeFrame', output])
+    encoded = run(['magick', output, '-coalesce', '-alpha', 'off', '-depth', '8', 'RGB:-'])
+    size = width * height * 3
+    assert len(encoded) == frames * size, 'GIF frame count changed'
+    encoded_regions = [target(encoded[i:i+size]) for i in range(0, len(encoded), size)]
+    assert distinct == 1 or len(set(encoded_regions)) > 1, 'GIF encoding erased target motion'
+    assert len(set(encoded_regions)) <= distinct, 'GIF encoding invented target motion'
+    data = pathlib.Path(output).read_bytes()
+    assert len(data) <= int(os.environ.get('TTEST_ANIMATION_MAX_BYTES', '524288')), 'animation size ceiling'
+    best = max(range(frames), key=lambda i: len(set(regions[i])))
+    run(['magick', paths[best], '-strip', 'PNG32:' + str(stem) + '-poster.png'])
+    pathlib.Path(str(stem) + '.gif').write_bytes(data)
+ended = time.monotonic_ns()
+status = 'change-seen' if distinct > 1 else 'no-change'
+pathlib.Path(str(stem) + '.animation.lisp').write_text(
+    f'(:frames {frames} :interval-ms {interval} :duration-ms {coverage} :period-ms {period} '
+    f':region ({x} {y} {rw} {rh}) :distinct-frames {distinct} :changed-pixels {changed_pixels} '
+    f':window-changed-pixels {window_changed} :status :{status})\n')
+pathlib.Path(str(stem) + '.timestamps.lisp').write_text('(' + ' '.join(map(str, times)) + ')\n')
+pathlib.Path(str(stem) + '.timing.json').write_text(json.dumps(dict(
+    clock='CLOCK_MONOTONIC', geometry_epoch=a.epoch, crop=crop, started_ns=started,
+    wall_started_ns=wall_started, acquisition_end_ns=acquired, completed_ns=ended,
+    samples=samples, encoding_ms=(ended-acquired)/1e6,
+    diagnostic='Sample times bracket acquisition, not terminal writes. Encoding delays the next DSL step; '
+               'no universal hold timeout or pixel conformance is inferred.'), indent=2) + '\n')
+PY
+fi
 frames= interval= period= region=
 while [ $# -gt 1 ]; do
   case "$1" in

@@ -493,8 +493,7 @@
 
 (defun observation-inlines (observed)
   (case (first observed)
-    (:input (inlines "input bytes " (list :code (input-octets-text (getf (rest observed) :actual)))
-                     (format nil " (~(~A~))" (or (getf (rest observed) :input-source) :gui))))
+    (:input (inlines "input bytes " (list :code (human-input-observation observed :hexadecimal t :include-source t))))
     (:cursor (inlines (format nil "it reported ~A" (position-text (second observed) (third observed)))))
     (:reply (if (rest observed)
                 (inlines "it answered "

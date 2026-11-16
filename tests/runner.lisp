@@ -538,6 +538,35 @@
   (is string= "run-x.lisp.evidence/a/b/c--d.png"
       (t::evidence-relative-path #p"/r/run-x.lisp" "a/b/c--d" :png)))
 
+(define-test human-input-observation
+  :parent runner
+  (dolist (entry '(((:input :actual #(27 91 57 55 117)) "ESC [ 9 7 u")
+                   ((:input :actual #(13)) "0x0D")
+                   ((:input :actual #(0 9 10 32 92 127 128 255)) "0x00 0x09 0x0A 0x20 \\\\ 0x7F 0x80 0xFF")
+                   ((:input :actual #()) "(empty capture)")
+                   ((:input) "(input capture missing :actual)")
+                   ((:input :actual nil) "(malformed input :actual; expected octet vector)")
+                   ((:input :actual #(256)) "(malformed input :actual; expected octet vector)")
+                   ((:input :actual "abc") "(malformed input :actual; expected octet vector)")
+                   ((:input :actual) "(malformed input observation)")
+                   ((:input :actual #(13) :outcome :fail :reason "mismatch") "0x0D (fail: mismatch)")
+                   ((:input :actual #() :outcome :error :reason "cleanup failed") "(empty capture) (error: cleanup failed)")
+                   ((:input :outcome :error :reason "dispatch failed") "(input capture missing :actual) (error: dispatch failed)")
+                   ((:input :actual nil :outcome :fail) "(malformed input :actual; expected octet vector) (fail)")
+                   ((:input :actual #(97) :outcome :unobservable :reason "unsupported") "(input unavailable: unsupported)")
+                   ((:input :unavailable :key-repeat :reason "unsupported") "(input unavailable: unsupported)")
+                   ((:input :actual #(27 91 49 117 27 91 50 117)) "ESC [ 1 u + ESC [ 2 u")
+                   ((:input :expected (:resize-report 24 80 :pixels :measured)
+                            :actual #(27 91 52 56 59 50 52 59 56 48 59 52 56 48 59 54 52 48 116))
+                    "\\x1b[48;24;80;480;640t")))
+    (is string= (second entry) (t::human-observation (first entry)))
+    (is string= (second entry) (t::observation-text (first entry))))
+  (let ((text (t::human-observation
+               (list :input :outcome :unobservable
+                     :reason (concatenate 'string (string #\Esc) (make-string 200 :initial-element #\a))))))
+    (false (position #\Esc text))
+    (true (< (length text) 200))))
+
 (define-test snapshot-runs-the-capture-command
   :parent runner
   (with-capture-directory (directory)
@@ -1444,6 +1473,66 @@
         (false (t::session-input-transaction session))
         (false (t::session-unanswered session))
         (is = 2 (length (t::scripted-transport-written transport)))))))
+
+(defclass runner-unavailable-input-transport (runner-input-transport) ())
+
+(defmethod t::transport-inject ((transport runner-unavailable-input-transport) action)
+  (if (eq :b (getf action :key))
+      '(:status :unavailable :reason "key route became unavailable")
+      (call-next-method)))
+
+(define-test input-unavailable-never-shows-an-earlier-segment
+  :parent runner
+  (let* ((fake (make-fake-terminal))
+         (transport (make-instance 'runner-unavailable-input-transport :responder (fake-responder fake)
+                                    :input-bytes (session-bytes 97)))
+         (session (make-instance 't::session :transport transport :timeout 0.05)))
+    (t::with-transport (open transport)
+      (multiple-value-bind (outcome observed)
+          (t::perform-input-block session
+            '((:press :a) (:expect-input (:bytes 97) :quiet-ms 10 :timeout-ms 100)
+              (:press :b) (:expect-input (:bytes 98) :quiet-ms 10 :timeout-ms 100)) nil)
+        (is eq :unobservable outcome)
+        (false (getf (rest observed) :actual))
+        (is string= "(input unavailable: key route became unavailable)"
+            (t::observation-text observed))))))
+
+(define-test input-observation-snapshot-preserves-outcomes
+  :parent runner
+  (dolist (entry '((#(13) (:bytes 13) :pass "0x0D" nil)
+                   (#() (:bytes) :pass "(empty capture)" nil)
+                   (#(13) (:bytes 97) :fail "0x0D (fail" nil)
+                   (#(13) (:bytes 13) :fail "(not checked: an earlier step failed)" t)))
+    (destructuring-bind (bytes expectation outcome text earlier-failure) entry
+      (with-capture-directory (directory)
+        (let* ((fake (make-fake-terminal))
+               (transport (make-instance 'runner-input-transport :responder (fake-responder fake)
+                                          :input-bytes bytes :chunk-size 1))
+               (session (make-instance 't::session :transport transport :timeout 0.05
+                            :capture (t::make-capture :run-file (capture-run-file directory)
+                                       :command (fake-capture-command directory) :settle-ms 0)))
+               (steps (append (and earlier-failure '((:expect-cursor 9 9)))
+                              (list `(:input (:press :a)
+                                             (:expect-input ,expectation :quiet-ms 10 :timeout-ms 100)))
+                              '((:show-observation :at (7 1) :label "Observed escaped bytes: ")
+                                (:snapshot)))))
+          (t::with-transport (open transport)
+            (let ((result (t::run-case session (runner-case "s/g/b#demo" steps) *runner-probe*)))
+              (is eq outcome (t::result-conformance-outcome result))
+              (true (t::result-evidence result))
+              (true (search (concatenate 'string "Observed escaped bytes: " text)
+                            (transcript-text result)))
+              (false (search "Observed escaped bytes: PASS" (transcript-text result)))))))))
+  (with-capture-directory (directory)
+    (let ((result (t::run-case (capturing-session directory)
+                   (runner-case "s/g/b#demo"
+                     '((:input (:press :a) (:expect-input (:bytes 97)))
+                       (:show-observation :at (7 1) :label "Observed escaped bytes: ")
+                       (:snapshot))) *runner-probe*)))
+      (is eq :unobservable (t::result-conformance-outcome result))
+      (true (t::result-evidence result))
+      (true (search "Observed escaped bytes: (input unavailable: run through ttest e2e)"
+                    (transcript-text result))))))
 
 (defclass runner-visual-session (t::session)
   ((visual-outcome :initarg :visual-outcome :reader runner-visual-outcome)))

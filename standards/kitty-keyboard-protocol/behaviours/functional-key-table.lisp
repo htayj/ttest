@@ -11,8 +11,8 @@
               (:csi "<number" #\u :name "KITTY-KEYBOARD-POP"))
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-keyboard-protocol-doc :where "Functional key definitions") (:doc :kitty-keyboard-protocol-doc :where "Disambiguate escape codes"))
-  :status :draft
-  :notes "Independently source-audited by V1; pinned US layout.  Draft: captured bytes pass the library cross-check, but the shared observation formatter displays (no answer) for input observations. Kitty captures confirm this display gap; promotion awaits an honest observed-byte demo."
+  :status :verified
+  :notes "Independently source-audited by V1; pinned US layout. V1b re-verification after HF1/HF2: both cold-start Kitty demos show the gesture and matching expected/observed escaped bytes; libghostty-vt agrees. Complete paired evidence is retained privately for M3c import."
   :tests ((test :slug :scored :kind :input
             :setup ((:send (:csi "=0" #\u)))
             :steps ((:send (:csi "=1" #\u))

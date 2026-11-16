@@ -21,6 +21,34 @@
     (true (t::evidence-item-p '(:kind :png :path "legacy.png")))
     (false (t::evidence-item-p '(:kind :png :path "a.png" :kind :png)))))
 
+(define-test controller-animation-wire-roundtrip
+  :parent capture
+  (let* ((options '(:frames 5 :interval-ms 20 :period-ms 40 :region (0 0 40 20)))
+         (observed (list :path "captures/held.gif" :poster "captures/held-poster.png" :geometry-epoch 0
+                         :animation (append (copy-list options)
+                                            '(:duration-ms 100 :distinct-frames 1 :changed-pixels 0
+                                              :window-changed-pixels 0 :status :no-change))
+                         :capture '(:crop (0 0 800 480) :elapsed-ms 350 :retry-count 0
+                                    :timestamps-ms (1000 1025 1050 1075 1100))))
+         (wire (t::control-plist-json observed)))
+    (true (t::validate-control-observed wire))
+    (let ((item (t::controller-capture-evidence (t::control-json-plist wire) options :immediate)))
+      (true (t::evidence-item-p item))
+      (false (t::verified-animation-p item))
+      (is equal '(1000 1025 1050 1075 1100) (getf (getf item :capture) :timestamps-ms))
+      (is eq :immediate (getf (getf item :capture) :settle)))
+    (dolist (mutation '((:poster nil) (:animation nil)
+                        (:capture (:timestamps-ms (1000 1025 1050 1075 1099) :retry-count 0))
+                        (:capture (:timestamps-ms (1000 1025 1050 1075 1100) :retry-count 1))
+                        (:capture (:timestamps-ms (1000 1025 1025 1075 1100) :retry-count 0))
+                        (:capture (:timestamps-ms (1000 1100) :retry-count 0))))
+      (let ((bad (copy-tree observed)))
+        (setf (getf bad (first mutation)) (second mutation))
+        (fail (t::controller-capture-evidence bad options :immediate))))
+    (dolist (times '(#() #(1) #(1 1) #(2 1) #(1 -1) #(1 "2")))
+      (setf (gethash "timestamps_ms" (gethash "capture" wire)) times)
+      (fail (t::validate-control-observed wire) t::protocol-error))))
+
 (define-test controller-evidence-wire-roundtrip
   :parent capture
   (dolist (nested '(nil t))

@@ -921,7 +921,18 @@
               (transport-input-capabilities (session-transport session)))
     (return-from perform-input-block
       (values (if (typep (session-transport session) 'tty-transport) :needs-interaction :unobservable)
-              nil (list :input) "run through ttest e2e" 1)))
+              '(:input :outcome :unobservable :reason "run through ttest e2e")
+              (list :input) "run through ttest e2e" 1)))
+  (dolist (step steps)
+    (unless (member (first step) '(:send :expect-input))
+      (let* ((action (input-step-action step))
+             (unavailable (input-action-unavailable session action)))
+        (when unavailable
+          (return-from perform-input-block
+            (values (if (getf unavailable :needs-interaction) :needs-interaction :unobservable)
+                    (list :input :unavailable (getf unavailable :capability)
+                          :action action :reason (getf unavailable :reason))
+                    (list :input) (getf unavailable :reason) 1))))))
   (let ((transaction (session-input-begin session))
         (outcome :pass) observed expected note
         (offset (elapsed-ms (session-io-start session))))
@@ -935,7 +946,7 @@
                     (rest step)
                   (let ((observation (session-input-expect transaction expectation timeout-ms quiet-ms max-bytes)))
                     (setf outcome (getf observation :outcome)
-                          observed (cons :input (remove-plist-key observation :outcome))
+                          observed (cons :input observation)
                           expected (list :input expectation)
                           note (getf observation :reason))
                     (session-finish-geometry session)
@@ -945,6 +956,7 @@
                   (unless (eq :ok (getf ack :status))
                     (setf outcome (if (eq :unavailable (getf ack :status)) :unobservable :error)
                           note (getf ack :reason)
+                          observed (list :input :outcome outcome :reason note)
                           expected (list :input))
                     (return-from input)))))))
       (let ((cleanup (unwind-protect
@@ -960,6 +972,9 @@
           (setf outcome :error
                 *input-cleanup-leaked* t
                 note (join-notes (list note (getf cleanup :reason)))))))
+    (when observed
+      (setf (getf (rest observed) :outcome) outcome
+            (getf (rest observed) :reason) note))
     (values outcome observed expected note 1)))
 
 (defun perform-step (session test-step env)

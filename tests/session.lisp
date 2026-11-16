@@ -665,3 +665,39 @@
       (t::session-send session '(:csi "80$" #\|))
       (t::session-finish-geometry session)
       (is = 6 (length *geometry-events*)))))
+
+(define-test external-resize-session-reconciliation
+  :parent session
+  (let* ((transport (make-instance 'geometry-fixture-transport))
+         (controller (t::%make-controller :geometry-epoch 4))
+         (session (make-instance 't::session :transport transport :controller controller
+                                :geometry-epoch 3 :timeout 0.01))
+         (action '(:kind :resize :rows 24 :cols 80))
+         (previous '(:rows 30 :cols 100)))
+    (is = 4 (t::session-reconcile-external-resize
+             session action '(:status :ok :observed (:geometry #(24 80) :geometry-epoch 4)) previous 3))
+    (is = 4 (t::session-geometry-epoch session))
+    (false (t::scripted-transport-written transport))
+    (dolist (observed '((:geometry #(24 80))
+                        (:geometry #(24 80) :geometry-epoch 3)
+                        (:geometry #(24 80) :geometry-epoch 5)
+                        (:geometry #(30 100) :geometry-epoch 4)))
+      (setf (t::session-geometry-epoch session) 3)
+      (fail (t::session-reconcile-external-resize session action (list :status :ok :observed observed) previous 3)
+            t::protocol-error)
+      (is = 3 (t::session-geometry-epoch session)))
+    (setf (t::session-geometry-epoch session) 4)
+    (is = 4 (t::session-reconcile-external-resize
+             session action '(:status :ok :observed (:geometry #(24 80) :geometry-epoch 4))
+             '(:rows 24 :cols 80) 4))
+    (setf (t::controller-geometry-epoch controller) 5)
+    (fail (t::session-reconcile-external-resize
+           session action '(:status :ok :observed (:geometry #(24 80) :geometry-epoch 5))
+           '(:rows 24 :cols 80) 4) t::protocol-error)
+    (is = 4 (t::session-geometry-epoch session))
+    (fail (t::session-reconcile-external-resize
+           session '(:kind :resize :rows 30 :cols 100)
+           '(:status :ok :observed (:geometry #(30 100) :geometry-epoch 5))
+           '(:rows 24 :cols 80) 4) t::protocol-error)
+    (is = 4 (t::session-geometry-epoch session))
+    (false (t::scripted-transport-written transport))))

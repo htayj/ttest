@@ -12,7 +12,7 @@
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-keyboard-protocol-doc :where "Event types") (:doc :kitty-keyboard-protocol-doc :where "Report event types"))
   :status :draft
-  :notes "Independently source-audited by V1; pinned US layout. The library encoder supports an explicit repeat action. Real kitty admission does not advertise :key-repeat. The reference attempt aborts after its held press because cleanup release bytes are classified as late input following the unavailable repeat. This is a harness blocker, not a terminal conformance failure or OS autorepeat proof. Draft: captured bytes pass the library cross-check, but the shared observation formatter displays (no answer) for input observations. Kitty captures confirm this display gap; promotion awaits an honest observed-byte demo."
+  :notes "Independently source-audited by V1 and rechecked by V1b; pinned US layout. The library encoder passes the explicit repeat and release actions. Real Kitty does not advertise :key-repeat: whole-block preflight now returns unobservable before any key is injected, and both cold-start demos visibly report the unavailable capability. This is an unavailable harness route, not a terminal conformance failure or OS autorepeat proof. Draft until an admitted reference repeat route exists."
   :tests ((test :slug :scored :kind :input
             :setup ((:send (:csi "=0" #\u)))
             :steps ((:send (:csi "=3" #\u))

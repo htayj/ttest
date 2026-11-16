@@ -137,6 +137,30 @@
         (true (getf (t::session-input-end transaction) :leaked))
         (true (find :release-all (input-test-events transport) :key (lambda (a) (getf a :kind))))))))
 
+(define-test input-preflight-unavailable-repeat
+  :parent input-lifetimes
+  (dolist (controller (list nil (t::%make-controller :capabilities '(:key t))))
+    (let ((transport (make-input-test-transport :reply #(65))))
+      (t::with-transport (transport transport)
+        (let ((session (make-instance 't::session :transport transport :controller controller)))
+          (multiple-value-bind (outcome observed expected note)
+              (t::perform-input-block session
+                                      '((:send (:text "must not send"))
+                                        (:press :a :event :down)
+                                        (:expect-input (:bytes 65))
+                                        (:press :a :event :repeat)
+                                        (:expect-input (:bytes 65))
+                                        (:press :a :event :up)
+                                        (:expect-input (:bytes 65))) nil)
+            (is eq :unobservable outcome)
+            (is eq :key-repeat (getf (rest observed) :unavailable))
+            (is equal '(:input) expected)
+            (true (search "KEY-REPEAT" note)))
+          (false (input-test-events transport))
+          (false (t::scripted-transport-written transport))
+          (false (t::session-input-transaction session))
+          (false (t::session-input-fault session)))))))
+
 (defclass input-noisy-transport (input-test-transport)
   ((noisy :initform nil :accessor input-noisy-p)))
 
