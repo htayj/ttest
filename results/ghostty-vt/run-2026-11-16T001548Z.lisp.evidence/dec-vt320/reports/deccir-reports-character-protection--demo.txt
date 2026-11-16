@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 59
++--------------------------------------------------------------------------------+
+|Asking whether saved-cursor text is protected from erasing                      |
+|                                                                                |
+|Protection switched on, then off; the report should follow it.                  |
+|                                                                                |
+|Correct answer:      DECCIR reports protected T                                 |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|Correct answer:      DECCIR reports protected NIL                               |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

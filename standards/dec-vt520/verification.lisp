@@ -4,9 +4,9 @@
   :cross-suite ((:suite :vttest :where "vt520.c rpt_DECSCUSR: a request of 0 expects a report of 1" :agrees t)
                 (:suite :libvterm :where "src/state.c DECSCUSR (0 and 1 set blink + block) and the DECRQSS SP q query (block + blink reports 1)" :agrees t)
                 (:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_DECSCUSR covers only style 4" :agrees :not-covered))
-  :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :fail :tier 1))
+  :reference ((:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 1)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/cursor/decscusr-selects-block-styles
@@ -15,9 +15,9 @@
   :cross-suite ((:suite :vttest :where "vt520.c rpt_DECSCUSR: styles 1 and 2 report 1 and 2" :agrees t)
                 (:suite :libvterm :where "src/state.c DECSCUSR 1/2 and the DECRQSS SP q query" :agrees t)
                 (:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_DECSCUSR covers only style 4" :agrees :not-covered))
-  :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 1)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/cursor/decscusr-selects-underline-styles
@@ -26,9 +26,9 @@
   :cross-suite ((:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_DECSCUSR: after DECSCUSR 4 the report is 4 SP q" :agrees t)
                 (:suite :vttest :where "vt520.c rpt_DECSCUSR: styles 3 and 4 report 3 and 4" :agrees t)
                 (:suite :libvterm :where "t/26state_query.test: after CSI 3 SP q the DECRQSS reply is 3 SP q" :agrees t))
-  :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 1)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/tabs/decst8c-sets-stops-every-eight-columns
@@ -83,10 +83,11 @@
                 (:suite :esctest2 :where "tests/decscl.py test_DECSCL_Level5_SupportsDECNCSM: at level 5 DECNCSM keeps the text across DECCOLM" :agrees t)
                 (:suite :vttest :where "vt520.c tst_DECNCSM: DECALN pattern survives DECCOLM both ways with DECNCSM set, cleared with it reset" :agrees t)
                 (:suite :libvterm :where "no DECNCSM support" :agrees :not-covered))
-  :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 2)
+  :reference ((:subject :xterm-520 :run "run-2026-11-16T011023Z" :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :refused-by-policy :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unsupported :tier 1))
-  :status :verified-provisional)
+  :status :verified-provisional
+  :notes "Final-run review: removed private mode 40 mutations, relying on the reference subject's c132 permission instead. The fresh complete VT520 run passes this behaviour and the subsequent DECCOLM width/erase tests; the old cleanup disabled column switching and caused their failures. Source rule unchanged.")
 
 (verification :behaviour dec-vt520/colour/decac-assigns-normal-text-colours
   :source-audit (:date "2026-11-15" :agent "V7 (claude-fable-5-2)" :result :tightened
@@ -94,9 +95,9 @@
   :cross-suite ((:suite :vttest :where "vt520.c rpt_DECAC: DECRQSS 1,| must report three numbers Ps1;Pf;Pb with Ps1 echoed and both indices 0–15" :agrees t)
                 (:suite :esctest2 :where "no DECAC test" :agrees :not-covered)
                 (:suite :libvterm :where "no DECAC support" :agrees :not-covered))
-  :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :unsupported :tier 1)
-              (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :fail :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :unsupported :tier 1)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
   :status :draft
   :notes "M2c-1: xterm-525 changes the colours but reports 3,4,| rather than the RM-derived 1;3;4,|. Kept draft: no reference returns the required shape. xterm-520 now scores unsupported on its empty reply.")
 
@@ -106,11 +107,11 @@
   :cross-suite ((:suite :vttest :where "vt520.c rpt_DECATC: DECRQSS Ps1,} must report Ps1;Pf;Pb with Ps1 echoed and both indices 0–15" :agrees t)
                 (:suite :esctest2 :where "no DECATC test" :agrees :not-covered)
                 (:suite :libvterm :where "no DECATC support" :agrees :not-covered))
-  :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :unsupported :tier 1)
-              (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-520 :run "run-2026-11-16T011023Z" :outcome :not-applicable :tier 1)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
   :status :verified-provisional
-  :notes "M2c-1: xterm-525 passes the documented 2;1;6,} report at tier 1. This is a stand-in, not DEC firmware, so provisional is the highest supported promotion. xterm-520 now scores unsupported on its empty reply.")
+  :notes "The existing xterm-525 reference passes the documented 2;1;6,} report at tier 1; stand-in evidence only. Final-run review: the fresh xterm-520 run receives the invalid setting report and now respects this behaviour's :required nil, so the optional colour setting is not applicable rather than a required implementation gap.")
 
 (verification :behaviour dec-vt100/reports/da1-vt100-parameters
   :source-audit (:date "2026-11-15" :agent "V7 (claude-fable-5-2)" :result :confirmed

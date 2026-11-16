@@ -14,6 +14,30 @@ Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.
 
+<a id="in-dec-vt420"></a>
+
+## In DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub>
+
+`dec-vt420` replaces this behaviour's tests and description for this standard.
+
+**An older operating mode does not change the VT420's identity**
+
+A VT420 can run programs written for older terminals without concealing which terminal it really is. Its identity answer should still start with 64 after selecting an older mode.
+
+**What you should see:** After selecting VT100 mode, the terminal's answer starts with ESC \[ ? 6 4, like the correct answer above it. Numbers after 64 describe optional features and may differ.
+
+![An older operating mode does not change the VT420's identity as the original showed it](in-dec-vt420/exemplar.png)
+
+Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-16T010513Z-efb6`, 2026-11-16T01:05:13Z, test `dec-vt320/level/da1-keeps-level-three-after-decscl#demo`</sub>
+
+*Caveat:* xterm configured as a VT420, not DEC firmware or hardware.
+
+### Sources
+
+- [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 4, DA, p. 18: device code is the highest supported level, not current operation
+- [VT420 Programmer Reference Manual EK-VT420-RM.002](https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf), EK-VT420-RM.002, second edition, February 1992 — Chapter 12, Primary DA, pp. 229-230
+- [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps c, response depends on decTerminalID
+
 <a id="in-dec-vt520"></a>
 
 ## In DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
@@ -43,12 +67,15 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT320 (DEC Level 3) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT420 (DEC Level 4) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.txt) |
-| [xterm acting as a VT320](../../../../results/xterm-320/run-2026-11-15T221757Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT320 (DEC Level 3) | ✅ pass | [screenshot demo](../../../../results/xterm-320/run-2026-11-15T221757Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT420 (DEC Level 4) | ❌ fail | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png) |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png) |
-| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | [screenshot demo](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT420 (DEC Level 4) (scored by [its own version](#in-dec-vt420) above) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.txt) |
+| [xterm acting as a VT320](../../../../results/xterm-320/run-2026-11-16T012843Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT320 (DEC Level 3) | ✅ pass | [screenshot demo](../../../../results/xterm-320/run-2026-11-16T012843Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T010753Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT320 (DEC Level 3) | ➖ not-applicable |  |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T010511Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT420 (DEC Level 4) (scored by [its own version](#in-dec-vt420) above) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-16T010511Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011131Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT320 (DEC Level 3) | ➖ not-applicable |  |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T010846Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT420 (DEC Level 4) (scored by [its own version](#in-dec-vt420) above) | ➖ not-applicable |  |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png) |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | [screenshot demo](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png) |
 
 ## Sources
 

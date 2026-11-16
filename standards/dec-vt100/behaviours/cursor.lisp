@@ -492,8 +492,9 @@
   :description "DECSC saves the current graphic rendition (bold, underline, blink, reverse); after SGR changes it, DECRC brings back the saved rendition, so characters written next carry the saved attributes."
   :plain-title "Saving and restoring the text style"
   :explain "Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before."
-  :you-should-see "On row 6 the word REVERSE after the arrow is shown in reverse video (dark letters on a light block), and on row 8 the word normal is shown in ordinary letters. REVERSE was written right after restoring a cursor saved while reverse video was on, with reverse video switched off in between; normal was written after restoring a cursor saved with no style. When the style is not restored, REVERSE comes out in ordinary letters or normal comes out reversed."
-  :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. Without the Advanced Video Option the VT100 shows only one attribute (here reverse video), so only reverse video is drawn.")
+  :you-should-see "Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored."
+  :exemplar (:system :xterm-102 :stand-in t
+             :caveat "The terminal-simulator VT100 has no Advanced Video Option and cannot blink text or combine these attributes. xterm identifying as a VT102 stands in to demonstrate them: a modern reimplementation, not DEC firmware.")
   :sequences ((:esc "7" :name "DECSC") (:esc "8" :name "DECRC") (:csi "Ps" #\m :name "SGR"))
   :area :cursor :observability (:cursor :grid) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply)
@@ -501,7 +502,10 @@
             (:doc :dec-std-070 :where "Chapter 5, SAVE CURSOR (DECSC) and RESTORE CURSOR (DECRC), Current Rendition"))
   :notes "Attributes are readable only through the checksum route (DECRQCRA); the grid backend reports no attributes, so the scored tests name only :checksum and are unobservable elsewhere."
   :status :verified-provisional
-  :tests ((test :slug :restores-reverse :kind :screen
+  :tests ((test :slug :restores-blink :kind :screen
+            :steps ((:send (:csi "3;1" #\H) (:csi "5" #\m) (:esc "7") (:csi "0" #\m) (:csi "10;10" #\H) (:esc "8") (:text "X") (:csi "0" #\m))
+                    (:via (:checksum (:expect-grid (:cell 3 1 "X" :attrs (:blink)))))))
+          (test :slug :restores-reverse :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:csi "7" #\m) (:esc "7") (:csi "0" #\m) (:csi "10;10" #\H) (:esc "8") (:text "X") (:csi "0" #\m))
                     (:via (:checksum (:expect-grid (:cell 3 1 "X" :attrs (:reverse)))))))
           (test :slug :restores-plain :kind :screen
@@ -520,8 +524,10 @@
                            (:text "normal") (:csi "0" #\m))
                     (:expect-cursor 8 40)
                     (:expect-grid (:cell 6 34 "R" :attrs (:reverse)) (:cell 8 34 "n"))
-                    (:send (:csi "12;1" #\H))
-                    (:snapshot)))))
+                    (:send (:csi "10;1" #\H) (:text "saved with blinking on       -> ")
+                           (:csi "10;34" #\H) (:csi "5" #\m) (:esc "7") (:csi "0" #\m) (:csi "20;1" #\H) (:esc "8")
+                           (:text "BLINKING") (:csi "0" #\m) (:csi "12;1" #\H))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (200 119 48 13)))))))
 
 (behaviour :id dec-vt100/cursor/decsc-saves-character-set :origin :dec-vt100
   :title "DECRC restores the character set designation saved by DECSC"

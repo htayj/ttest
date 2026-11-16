@@ -23,12 +23,12 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | DEC VT102 (DEC Level 1) | `dec-vt102` | hardware | 1 | draft | [11](README.md#dec-vt102) | 110 | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
 | DEC VT125 (VT102 + first-generation ReGIS) | `dec-vt125` | hardware | 1 | stub | 0 | 110 |  |
 | DEC VT131 / VT132 (VT102 with block mode) | `dec-vt131` | hardware | 1 | stub | 0 | 110 |  |
-| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware | 1 | draft | [29](README.md#dec-vt220) | 142 |  |
+| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware | 1 | draft | [30](README.md#dec-vt220) | 142 |  |
 | DEC VT240 / VT241 (VT220 + ReGIS + sixel + Tektronix) | `dec-vt240` | hardware | 1 | stub | 0 | 142 |  |
 | DEC VT320 (DEC Level 3) | `dec-vt320` | hardware | 1 | draft | [21](README.md#dec-vt320) | 162 |  |
 | DEC VT330 / VT340 / VT340+ (Level 3 graphics terminals) | `dec-vt330-vt340` | hardware | 1 | stub | 0 | 162 |  |
 | DEC VT382 (Kanji / Hangul / Thai Level 3 terminals) | `dec-vt382` | hardware | 1 | stub | 0 | 162 |  |
-| DEC VT420 (DEC Level 4) | `dec-vt420` | hardware | 1 | draft | [33](README.md#dec-vt420) | 198 |  |
+| DEC VT420 (DEC Level 4) | `dec-vt420` | hardware | 1 | draft | [35](README.md#dec-vt420) | 198 |  |
 | DEC VT510 (Level 4 text terminal with PC/ANSI emulations) | `dec-vt510` | hardware | 1 | stub | 0 | 207 |  |
 | DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware | 1 | draft | [12](README.md#dec-vt520) | 217 |  |
 | DEC Sixel Graphics | `dec-sixel` | protocol | 2 | stub | 0 | 0 |  |

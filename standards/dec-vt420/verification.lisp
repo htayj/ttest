@@ -214,8 +214,11 @@
   :cross-suite ((:suite :esctest2 :where "deccra.py test_DECCRA_nonOverlappingSourceAndDest, test_DECCRA_cursorDoesNotMove" :agrees t)
                 (:suite :vttest :where "vt420.c tst_DECCRA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
+              (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decfra-fills-rectangle
@@ -224,8 +227,11 @@
   :cross-suite ((:suite :esctest2 :where "decfra.py test_DECFRA_basic, test_DECFRA_cursorDoesNotMove" :agrees t)
                 (:suite :vttest :where "vt420.c tst_DECFRA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
+              (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decera-erases-rectangle
@@ -234,8 +240,11 @@
   :cross-suite ((:suite :esctest2 :where "decera.py test_DECERA_basic, test_DECERA_cursorDoesNotMove" :agrees t)
                 (:suite :vttest :where "vt420.c tst_DECERA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
+              (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decsera-skips-protected-cells
@@ -244,8 +253,11 @@
   :cross-suite ((:suite :esctest2 :where "decsera.py test_DECSERA_basic, test_DECSERA_cursorDoesNotMove" :agrees t)
                 (:suite :vttest :where "vt420.c tst_DECSERA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
+              (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/deccara-changes-attributes
@@ -254,8 +266,11 @@
   :cross-suite ((:suite :esctest2 :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :vttest :where "vt420.c tst_DECCARA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decrara-reverses-attributes
@@ -264,8 +279,11 @@
   :cross-suite ((:suite :esctest2 :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :vttest :where "vt420.c tst_DECRARA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decsace-selects-rectangle-or-stream
@@ -274,8 +292,11 @@
   :cross-suite ((:suite :esctest2 :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :vttest :where "vt420.c tst_DECCARA and tst_DECRARA (rectangle and stream modes)" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1)
+              (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/reports/decrqde-reports-displayed-extent
@@ -327,3 +348,19 @@
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
               (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
   :status :verified-provisional)
+
+(verification :behaviour dec-vt100/reports/da1-vt100-parameters
+  :source-audit (:date "2026-11-16" :agent "M2c final-run review" :result :confirmed
+                 :notes "VT420 RM Chapter 12 p. 230 gives native architectural class 64; the preceding table also permits alias classes 62/63. STD 070 Chapter 4 pp. 17-18 identifies the service class by its highest level. The new override tests native identity, not a VT320's inherited 63.")
+  :cross-suite ()
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T010511Z" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Fresh full native run. No new cross-suite assertion or firmware evidence is claimed.")
+
+(verification :behaviour dec-vt320/level/da1-keeps-level-three-after-decscl
+  :source-audit (:date "2026-11-16" :agent "M2c final-run review" :result :tightened
+                 :notes "Override expects native VT420 identity 64. STD 070 Chapter 4 p. 18 explicitly separates reported maximum level from current DECSCL operation. VT420 RM p. 229 instead describes Psc using current operation; both readings are retained in the override notes. The fixed expectation follows STD 070, not the probed answer.")
+  :cross-suite ()
+  :reference ((:subject :xterm-420 :run "run-2026-11-16T010511Z" :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Fresh native run passes all three cases. Wording disagreement remains unresolved by real VT420 hardware; stand-in evidence only.")

@@ -7,7 +7,7 @@ run_file_for() {
 }
 
 known_file_for() {
-  echo "$root/results/$1/known.lisp"
+  echo "$root/results/$1/known-$standard.lisp"
 }
 
 use_x11_capture() {

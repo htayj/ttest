@@ -48,7 +48,9 @@ done < <(rg -o -r '$1' ':env \(([^)]*)\)' "$subject_file" | rg -o -r '$1' '"([^"
 
 out=$(run_file_for "$subject")
 known=$(known_file_for "$subject")
-run_command=("$root/bin/ttest" run --standard "$standard" --subject "$subject" --include-draft
+draft_args=()
+[ "${TTEST_INCLUDE_DRAFT:-1}" = 0 ] || draft_args=(--include-draft)
+run_command=("$root/bin/ttest" run --standard "$standard" --subject "$subject" "${draft_args[@]}"
              --out "$out" "${extra[@]}")
 if [ -f "$known" ]; then
   run_command+=(--known "$known")

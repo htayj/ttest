@@ -1,0 +1,70 @@
+ttest scorecard: xterm-420 412 against ecma-48
+run 2026-11-16T011328Z-39f5  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-48                      100% (21/21)       100% (21/21)        21    21     0     0     0     0     0     0
+  ecma-48 (own)                100% (21/21)       100% (21/21)        21    21     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-48                      100% (51/51)       100% (51/51)        51    51     0     0     0     0     0     0
+  ecma-48 (own)                100% (51/51)       100% (51/51)        51    51     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/controls/bs-moves-back-one-position        verified
+  pass             ecma-48/controls/cr-moves-to-line-home             verified
+  pass             ecma-48/controls/lf-moves-to-following-line        verified
+  pass             ecma-48/controls/vt-preserves-character-position   verified
+  pass             ecma-48/controls/ff-preserves-character-position   verified
+  pass             ecma-48/cursor/cup                                 verified
+  pass             ecma-48/cursor/cup-default-parameters              verified
+  pass             ecma-48/cursor/cuu-moves-cursor-up                 verified
+  pass             ecma-48/cursor/cud-moves-cursor-down               verified
+  pass             ecma-48/cursor/cuf-moves-cursor-right              verified
+  pass             ecma-48/cursor/cub-moves-cursor-left               verified
+  pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column verified
+  pass             ecma-48/cursor/cha-moves-cursor-to-column          verified-provisional
+  pass             ecma-48/cursor/hpa-moves-cursor-to-column          verified-provisional
+  pass             ecma-48/cursor/vpa-moves-cursor-to-line            verified-provisional
+  pass             ecma-48/cursor/cnl-moves-to-start-of-later-line    verified-provisional
+  pass             ecma-48/cursor/cpl-moves-to-start-of-earlier-line  verified-provisional
+  pass             ecma-48/cursor/hpr-moves-cursor-right              verified-provisional
+  pass             ecma-48/cursor/vpr-moves-cursor-down               verified-provisional
+  pass             ecma-48/cursor/cht-moves-to-later-tab-stop         verified-provisional
+  pass             ecma-48/cursor/cbt-moves-to-earlier-tab-stop       verified-provisional
+  pass             ecma-48/edit/ich-inserts-blank-characters          verified-provisional
+  pass             ecma-48/edit/dch-deletes-characters                verified-provisional
+  pass             ecma-48/edit/il-inserts-blank-lines                verified-provisional
+  pass             ecma-48/edit/dl-deletes-lines                      verified-provisional
+  pass             ecma-48/edit/irm-inserts-written-characters        verified-provisional
+  pass             ecma-48/erase/ed-zero-erases-to-end-of-screen      verified-provisional
+  pass             ecma-48/erase/ed-one-erases-from-start-of-screen   verified-provisional
+  pass             ecma-48/erase/ed-two-erases-whole-screen           verified-provisional
+  pass             ecma-48/erase/el-zero-erases-to-end-of-line        verified-provisional
+  pass             ecma-48/erase/el-one-erases-from-start-of-line     verified-provisional
+  pass             ecma-48/erase/el-two-erases-whole-line             verified-provisional
+  pass             ecma-48/erase/ech-erases-characters-at-cursor      verified-provisional
+  pass             ecma-48/reports/cpr-reply                          verified
+  pass             ecma-48/reports/da-request-answered                verified
+  pass             ecma-48/reports/dsr-five-answered-with-status      verified
+  pass             ecma-48/scroll/su-moves-content-up                 verified-provisional
+  pass             ecma-48/scroll/sd-moves-content-down               verified-provisional
+  pass             ecma-48/scroll/su-sd-leave-cursor-in-place         verified-provisional
+  pass             ecma-48/scroll/nel-moves-to-start-of-next-line     verified
+  pass             ecma-48/scroll/ri-moves-cursor-up-one-line         verified
+  pass             ecma-48/sgr/sgr-one-selects-bold                   verified-provisional
+  pass             ecma-48/sgr/sgr-four-selects-underline             verified-provisional
+  pass             ecma-48/sgr/sgr-five-selects-blink                 verified-provisional
+  pass             ecma-48/sgr/sgr-seven-selects-negative-image       verified-provisional
+  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        verified-provisional
+  pass             ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   verified-provisional
+  pass             ecma-48/tabs/hts-sets-tab-stop                     verified
+  pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        verified
+  pass             ecma-48/tabs/tbc-no-parameter-means-zero           verified
+  pass             ecma-48/tabs/tbc-three-clears-all-stops            verified
+
+known-gap ratchet: no mismatches

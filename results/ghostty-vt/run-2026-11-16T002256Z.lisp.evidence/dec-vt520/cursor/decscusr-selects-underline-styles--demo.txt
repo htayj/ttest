@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 68
++--------------------------------------------------------------------------------+
+|Choosing an underline cursor, blinking or steady                                |
+|                                                                                |
+|The cursor was a steady block (style 2) and was then set to a blinking          |
+|underline (style 3). Then the terminal was asked which cursor style is in       |
+|force.                                                                          |
+|                                                                                |
+|Correct answer:      DECRQSS " q" answered "3 q"                                |
+|Terminal answered:   DECRQSS " q" answered "3 q" (flag 1)                       |
+|                                                                                |
+|The cursor should be a thin line under the gap in these brackets: [ ]           |
+|The underline should flash on and off; a block is the wrong shape.              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

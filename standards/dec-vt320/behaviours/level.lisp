@@ -1,5 +1,6 @@
 (behaviour :id dec-vt320/level/da1-keeps-level-three-after-decscl :origin :dec-vt320
   :title "DA1 still reports Level 3 after DECSCL selects VT100 mode"
+  :requires-config (:identity-standard :resolved)
   :description "The first parameter of the primary DA reply (63) is the highest conformance level the terminal supports, not the level DECSCL selected; after CSI 61 \" p the VT320 still answers CSI ? 63 ; … c. The current level is read with DECRQSS \" p instead."
   :plain-title "Imitating a VT100 does not change what the terminal says it is"
   :explain "A VT320 can be told to behave like the older VT100, so that old programs work on it. When asked what kind of terminal it is, it should still give its own identity, Level 3, because the answer describes what the terminal can do, not the mode it happens to be in; a program that wants the current mode asks a different question."

@@ -3,11 +3,14 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
 
+standard=${1:-$standard}
 subject=tmux-in-xterm
 socket=ttest
 out=$(run_file_for "$subject")
 known=$(known_file_for "$subject")
-run_command=("$root/bin/ttest" run --standard "$standard" --subject "$subject" --include-draft
+draft_args=()
+[ "${TTEST_INCLUDE_DRAFT:-1}" = 0 ] || draft_args=(--include-draft)
+run_command=("$root/bin/ttest" run --standard "$standard" --subject "$subject" "${draft_args[@]}"
              --out "$out")
 if [ -f "$known" ]; then
   run_command+=(--known "$known")
@@ -25,9 +28,13 @@ start_tmux='exec tmux -f "$1" -L "$2" new-session -c "$3" \
   -e "TTEST_CAPTURE_SETTLE_MS=${TTEST_CAPTURE_SETTLE_MS:-}" \
   "$4"'
 
-xterm -xrm '*decTerminalID: 102' \
-      -xrm '*allowWindowOps: true' \
-      -xrm '*allowSendEvents: false' \
+host_file="$root/subjects/xterm-102.lisp"
+xrm_args=()
+while IFS= read -r resource; do
+  xrm_args+=(-xrm "$resource")
+done < <(rg -o -r '$1' ':xrm \(([^)]*)\)' "$host_file" | rg -o -r '$1' '"([^"]*)"')
+
+xterm "${xrm_args[@]}" \
       -geometry 80x24 \
       -e sh -c "$start_tmux" sh "$root/subjects/tmux-in-xterm.conf" "$socket" "$root" "$pane_command"
 

@@ -310,7 +310,7 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
   (loop for scored in runs
         for run = (getf scored :run)
         for path = (getf scored :path)
-        for known-path = (probe-file (known-pathname-for root (run-subject run)))
+        for known-path = (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))
         for score = (score-with-known run catalog (and known-path (read-known known-path)))
         for directory = (uiop:pathname-directory-pathname path)
         collect (cons (card-site-path (run-subject run) (run-standard-id run))

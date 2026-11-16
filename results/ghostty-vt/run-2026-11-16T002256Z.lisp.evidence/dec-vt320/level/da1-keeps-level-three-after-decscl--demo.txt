@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 1
++--------------------------------------------------------------------------------+
+|Still identifying as a VT520 after switching to an older mode                   |
+|                                                                                |
+|The terminal was switched to its level 1 (VT100) mode, then asked what kind of  |
+|device it is. A VT520 keeps identifying as a level 5 terminal: the answer must  |
+|start with ESC [ ? 6 5, whatever follows.                                       |
+|                                                                                |
+|Correct answer:      ESC [ ? 6 5 ; ... c   (the list after 65 may vary)         |
+|Terminal answered:   ESC [ ? 6 2 ; 2 2 c                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

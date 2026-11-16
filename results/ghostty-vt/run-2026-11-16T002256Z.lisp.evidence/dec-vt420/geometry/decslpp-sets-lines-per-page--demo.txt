@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 24, column 43
++--------------------------------------------------------------------------------+
+|Making the page taller                                                          |
+|                                                                                |
+|The page was set to 36 lines, and the line below was written on line 999,       |
+|which must stop at the last line of the page, 36.                               |
+|                                                                                |
+|Correct answer:      row 36, column 43                                          |
+|Terminal answered:   row 24, column 43                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|this is line 36, the last line of the page                                      |
++--------------------------------------------------------------------------------+

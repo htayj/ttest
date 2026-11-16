@@ -515,7 +515,8 @@
                      (values :unobservable nil expected "DECRQSS not answered"))
                     ((and (string= "" (third observed))
                           (eql 0 (second (fourth observed))))
-                     (values :unsupported observed expected "DECRQSS cannot report this setting"))
+                     (values (if (env-required env) :unsupported :not-applicable)
+                             observed expected "DECRQSS cannot report this setting"))
                     ((status-matches-p (payload-control (third observed)) selector options)
                      (values :pass observed expected))
                     (t (values :fail observed expected)))))))))
@@ -752,21 +753,36 @@
   (unless (and groups (every #'via-group-p groups))
     (step-fail ":via takes (ROUTE-SPEC STEP…) groups with routes among ~{~(~S~)~^ ~} and no nested :via, :snapshot, :show-observation or :detect, not ~S"
                *runner-routes* groups))
-  (let* ((specs (mapcar #'first groups))
-         (group (find-if (lambda (group) (via-group-available-p group env)) groups)))
-    (if (null group)
-        (values (missing-route-outcome specs env) nil nil (no-route-note specs))
+  (let ((specs (mapcar #'first groups))
+        (unavailable '()))
+    (dolist (group groups)
+      (when (via-group-available-p group env)
         (let ((inner (copy-step-env env)))
           (setf (env-forced-routes inner) (route-spec-routes (first group)))
-          (let ((result (perform-step-list session (rest group) inner)))
-            (values (step-result-outcome result)
-                    (step-result-observed result)
-                    (step-result-expected result)
-                    (step-result-note result)
-                    (step-result-tier result)
-                    (join-notes (remove-duplicates
-                                 (cons (route-note (first group)) (step-result-routes result))
-                                 :test #'equal :from-end t))))))))
+          (let* ((result (perform-step-list session (rest group) inner))
+                 (outcome (step-result-outcome result))
+                 (read-only (every (lambda (step)
+                                     (member (first step)
+                                             '(:expect-mode :expect-status :expect-invalid-status
+                                               :expect-cursor-report :expect-tab-stops
+                                               :expect-checksum :expect-grid :expect-cursor)))
+                                   (rest group))))
+            (if (and read-only (member outcome '(:unobservable :unsupported)))
+                (push (format nil "~A unavailable: ~A" (route-note (first group))
+                              (step-result-note result)) unavailable)
+                (return-from perform-via
+                  (values outcome
+                          (step-result-observed result)
+                          (step-result-expected result)
+                          (join-notes (append (reverse unavailable) (list (step-result-note result))))
+                          (step-result-tier result)
+                          (join-notes (remove-duplicates
+                                       (append (reverse unavailable)
+                                               (list (route-note (first group)))
+                                               (step-result-routes result))
+                                       :test #'equal :from-end t)))))))))
+    (values (if unavailable :unobservable (missing-route-outcome specs env)) nil nil
+            (join-notes (append (reverse unavailable) (list (no-route-note specs)))))))
 
 (defun da1-parameters (probe)
   (let ((da1 (getf probe :da1)))
@@ -1212,14 +1228,32 @@
         (push result results)))
     (values (nreverse results) probe)))
 
-(defun run-behaviour (session entry probe outcomes version)
+(defun subject-applicability-note (entry subject)
+  (when subject
+    (let* ((behaviour (resolved-behaviour entry))
+           (config (subject-config subject))
+           (encoding (getf config :input-encoding))
+           (identity (getf config :identity-standard))
+           (scope (or (resolved-overridden-in entry) (behaviour-home behaviour))))
+      (cond ((and (eq (behaviour-encoding-axis behaviour) :8-bit) (eq encoding :utf-8))
+             "requires eight-bit input; subject is configured for UTF-8")
+            ((and identity
+                  (eq :resolved (getf (behaviour-requires-config behaviour) :identity-standard))
+                  (not (string= (catalog-id identity) scope)))
+             (format nil "identity assertion is for ~A; subject is configured to identify as ~A"
+                     scope (catalog-id identity)))))))
+
+(defun run-behaviour (session entry probe outcomes version &optional subject)
   (let* ((behaviour (resolved-behaviour entry))
          (tests (resolved-tests entry))
          (required (behaviour-required behaviour))
-         (detection (behaviour-detection behaviour)))
+         (detection (behaviour-detection behaviour))
+         (inapplicable (subject-applicability-note entry subject)))
     (multiple-value-bind (results probe-after)
         (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
-          (cond (assumed
+          (cond (inapplicable
+                 (values (skipped-results tests :not-applicable inapplicable) probe))
+                (assumed
                  (run-unobservable-behaviour session entry probe (assumption-note assumed assumed-outcome)))
                 ((below-min-version-p behaviour version)
                  (values (skipped-results tests :not-applicable
@@ -1276,7 +1310,7 @@
          (results '()))
     (dolist (entry (order-by-assumptions entries))
       (multiple-value-bind (behaviour-results probe-after)
-          (run-behaviour session entry probe outcomes version)
+          (run-behaviour session entry probe outcomes version subject)
         (setf probe probe-after
               (gethash (behaviour-id (resolved-behaviour entry)) outcomes)
               (combined-outcome (mapcar #'result-outcome behaviour-results)))

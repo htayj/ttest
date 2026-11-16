@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 17, column 1
++--------------------------------------------------------------------------------+
+|Asking whether one of DEC's own switches is on or off                           |
+|                                                                                |
+|Automatic wrapping (DEC switch number 7) was switched off, then the             |
+|terminal was asked about it. 2 means off.                                       |
+|                                                                                |
+|Correct answer:      DECRQM says ?7 is reset (2)                                |
+|Terminal answered:   DECRQM says ?7 is reset (2)                                |
+|                                                                                |
+|Wrapping was switched back on and the terminal was asked once more.             |
+|1 means on.                                                                     |
+|                                                                                |
+|Correct answer:      DECRQM says ?7 is set (1)                                  |
+|Terminal answered:   DECRQM says ?7 is set (1)                                  |
+|                                                                                |
+|Each "Terminal answered" line should match the line above it.                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

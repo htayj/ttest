@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 17, column 1
++--------------------------------------------------------------------------------+
+|The first digit of a settings report says whether the question made sense       |
+|                                                                                |
+|The terminal was asked for the text style, which it knows. Per the VT320        |
+|manuals the answer starts with 0 ("understood"):                                |
+|                                                                                |
+|Correct answer:      ESC P 0 $ r 0 m ESC \                                      |
+|Terminal answered:   ESC P 1 $ r 0 m ESC \                                      |
+|                                                                                |
+|Then it was asked for a setting named "z", which it does not know; per the      |
+|VT320 manuals the answer is 1 ("not understood") and nothing else:              |
+|                                                                                |
+|Correct answer:      ESC P 1 $ r ESC \                                          |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|DEC's later documents and xterm swap the two digits; this is disputed.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -3,8 +3,9 @@
   :description "With the Advanced Video Option installed, SGR 1, 4, 5 and 7 each turn on one attribute without turning off the others, whether they arrive in one SGR or several; characters written afterwards carry every attribute turned on."
   :plain-title "Text styles add up"
   :explain "With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations."
-  :you-should-see "On a terminal with the Advanced Video Option, row 6 shows ALL bold, underlined, blinking and reversed; row 8 shows BU bold and underlined, switched on one after the other. The base VT100 used for the exemplar can show only its selected underline or reverse style, so its picture cannot demonstrate combinations. A still picture cannot demonstrate blinking either; the scored readback checks the attributes."
-  :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. Without the Advanced Video Option the VT100 shows a single attribute (reverse video or underline, as chosen in its setup), so the picture cannot show the combination; xterm's checksum readback is the scored evidence.")
+  :you-should-see "Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing."
+  :exemplar (:system :xterm-102 :stand-in t
+             :caveat "The terminal-simulator VT100 has no Advanced Video Option and cannot blink text or combine these attributes. xterm identifying as a VT102 stands in to demonstrate them: a modern reimplementation, not DEC firmware.")
   :sequences ((:csi "Ps;…" #\m :name "SGR"))
   :area :sgr :observability (:grid) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply)
@@ -31,7 +32,7 @@
                     (:expect-grid (:cell 6 37 "A" :attrs (:bold :underline :blink :reverse))
                                   (:cell 8 37 "B" :attrs (:bold :underline)))
                     (:send (:csi "12;1" #\H))
-                    (:snapshot)))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (218 67 18 13)))))))
 
 (behaviour :id dec-vt100/sgr/sgr-persists-across-cursor-moves :origin :dec-vt100
   :title "The graphic rendition stays in force across cursor movement"

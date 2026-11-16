@@ -30,6 +30,55 @@
 
 (defparameter *runner-probe* '(:geometry (24 80)))
 
+(define-test subject-applicability-is-configured-not-probed
+  :parent runner
+  (let* ((behaviour (runner-behaviour "s/g/identity"))
+         (entry (runner-resolved behaviour
+                                 (runner-case "s/g/identity#case" '((:expect-cursor 1 1)))))
+         (subject (t::make-subject :config '(:identity-standard :new :input-encoding :utf-8))))
+    (setf (t::behaviour-requires-config behaviour) '(:identity-standard :resolved))
+    (true (search "identity assertion" (t::subject-applicability-note entry subject)))
+    (setf (t::resolved-overridden-in entry) "new")
+    (is eq nil (t::subject-applicability-note entry subject))
+    (setf (t::behaviour-encoding-axis behaviour) :8-bit)
+    (true (search "eight-bit" (t::subject-applicability-note entry subject)))
+    (let ((result (first (t::run-behaviour (make-fake-session) entry *runner-probe*
+                                          (make-hash-table :test 'equal) nil subject))))
+      (is eq :not-applicable (t::result-outcome result))
+      (is = 0 (length (t::result-transcript result))))
+    (setf (t::subject-config subject) '(:identity-standard :new :input-encoding :8-bit))
+    (is eq nil (t::subject-applicability-note entry subject))
+    (is eq nil (t::subject-applicability-note entry nil))
+    (setf (t::resolved-tests entry)
+          (list (runner-case "s/g/identity#case"
+                             '((:send (:csi "" #\c))
+                               (:expect-reply (:csi :private "?" :params (64 :*) :final #\c))))))
+    (let ((result (first (t::run-behaviour (make-fake-session :da1 "?63;1c") entry *runner-probe*
+                                          (make-hash-table :test 'equal) nil subject))))
+      (is eq :fail (t::result-outcome result)))))
+
+(define-test via-falls-back-only-after-unavailable-read-only-observation
+  :parent runner
+  (let ((session (make-reporting-session :status '(("m" 0 "")))))
+    (let ((result (run-steps session
+                            '((:via (:decrqss (:expect-status "m" :params (:sgr-set 1)))
+                                    (:cpr (:expect-cursor 1 1)))))))
+      (is eq :pass (t::result-outcome result))
+      (true (search "unavailable" (t::result-note result))))
+    (is eq :unobservable
+        (t::result-outcome
+         (run-steps session '((:via (:decrqss (:expect-status "m" :params (:sgr-set 1))))))))
+    (is eq :unsupported
+        (t::result-outcome
+         (run-steps session '((:via (:decrqss (:send (:csi "1" #\m))
+                                            (:expect-status "m" :params (:sgr-set 1)))
+                                   (:cpr (:expect-cursor 1 1))))))))
+  (let ((session (make-reporting-session :status '(("m" 1 "0m")))))
+    (is eq :fail
+        (t::result-outcome
+         (run-steps session '((:via (:decrqss (:expect-status "m" :params (:sgr-set 1)))
+                                   (:cpr (:expect-cursor 1 1)))))))))
+
 (define-test combined-outcome
   :parent runner
   (is eq :fail (t::combined-outcome '(:pass :unobservable :fail)))
@@ -1222,7 +1271,11 @@
                              '(:params (:sgr-set (38 2 1 2 3)))))
   (let ((result (run-steps (make-reporting-session :status '(("m" 0 "")))
                            '((:expect-status "m" :params (:sgr-set 1))))))
-    (is eq :unsupported (t::result-outcome result))))
+    (is eq :unsupported (t::result-outcome result)))
+  (let ((result (run-steps (make-reporting-session :status '(("m" 0 "")))
+                           '((:expect-status "m" :params (:sgr-set 1)))
+                           *reporting-probe* :required nil)))
+    (is eq :not-applicable (t::result-outcome result))))
 
 (define-test cursor-report-extra-flags
   :parent runner

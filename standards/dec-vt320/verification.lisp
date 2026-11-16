@@ -179,10 +179,11 @@
   :cross-suite ((:suite :esctest2 :where "tests/da.py checks the DA reply at the configured maximum level only; no DECSCL-then-DA test" :agrees :not-covered)
                 (:suite :vttest :where "no DECSCL-then-DA test" :agrees :not-covered)
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
-  :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1))
+  :reference ((:subject :xterm-320 :run "run-2026-11-16T012843Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-16T010753Z" :outcome :not-applicable :tier 1)
+              (:subject :xterm-520 :run "run-2026-11-16T011131Z" :outcome :not-applicable :tier 1))
   :status :verified-provisional
-  :notes "ghostty-vt came out unobservable because the assumed dec-vt220/level/decscl-performs-soft-reset fails there; in the earlier run (run-2026-11-15T192459Z) it answered ?62 at every level, a fail about the expected 63 rather than about the rule. dec-vt520 overrides this behaviour.")
+  :notes "Final-run review: the native VT320 assertion still passes with the fixed 63 expectation. Explicitly configured higher-model subjects do not have to identify as VT320 in ancestor-compatibility runs. Their native profiles now have model-specific overrides (VT420 and VT520), independently checked in fresh runs. The existing source wording disagreement remains recorded above.")
 
 (verification :behaviour dec-vt320/level/decscl-sixty-one-drops-vt300-reports
   :source-audit (:date "2026-11-15" :agent "V5 (dec-vt320 verification, Claude)" :result :tightened

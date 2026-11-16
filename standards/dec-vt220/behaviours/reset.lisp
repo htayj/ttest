@@ -160,7 +160,7 @@
   :description "After CSI ! p, characters are written with normal rendition (no bold, underline, blink or reverse) and without the DECSCA protection attribute, so DECSEL/DECSED can erase them."
   :plain-title "A soft reset makes new text plain and erasable again"
   :explain "Text styles such as reverse video, and the \"protected\" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. A soft reset must switch both off, so text written after it looks plain and can be erased."
-  :you-should-see "Reverse video and protection were switched on, then the terminal got a soft reset. Row 6 reads \"This line must be plain, not in reverse video.\" in ordinary characters, and row 8, which held some text written after the reset, has been selectively erased and is empty. A terminal that keeps the styles shows row 6 in reverse video (light on dark), and one that keeps the protection still shows the text on row 8."
+  :you-should-see "The word BLINKING on row 14 was written before the soft reset and flashes on and off. Row 6, written after the reset, reads \"This line must be plain, not in reverse video.\" in ordinary, steady characters. Row 8 has been selectively erased and is empty. The reset must clear styles for new text, not change the blinking text already drawn."
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "Stand-in: no VT220 emulator runs here without ROMs, and reading back what is on the screen needs the VT420's checksum report, so this is xterm configured as a VT420 (decTerminalID 420), not DEC VT220 firmware.")
   :sequences ((:csi "!" #\p :name "DECSTR") (:csi "Pm" #\m :name "SGR") (:csi "Ps\"" #\q :name "DECSCA")
@@ -185,19 +185,20 @@
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "A soft reset makes new text plain and erasable again")
                            (:csi "3;1" #\H)
-                           (:text "Reverse video and protection from selective erase were switched on,")
+                           (:text "Bold, underline, blink, reverse and erase protection were switched on,")
                            (:csi "4;1" #\H)
                            (:text "then a soft reset; everything written after it is plain and erasable.")
                            (:csi "10;1" #\H)
                            (:text "Row 8 held text written after the reset; it was selectively erased")
                            (:csi "11;1" #\H) (:text "and must be empty.")
-                           (:csi "6;1" #\H) (:csi "7" #\m) (:csi "1\"" #\q) (:csi "!" #\p)
+                           (:csi "14;1" #\H) (:csi "5" #\m) (:text "BLINKING")
+                           (:csi "6;1" #\H) (:csi "1;4;5;7" #\m) (:csi "1\"" #\q) (:csi "!" #\p)
                            (:text "This line must be plain, not in reverse video.")
                            (:csi "8;1" #\H) (:text "This text must be erased by the selective erase.")
                            (:csi "8;1" #\H) (:csi "?2" #\K))
                     (:expect-grid (:row 6 "This line must be plain, not in reverse video.") (:row 8 ""))
                     (:send (:csi "0" #\m) (:csi "0\"" #\q) (:csi "13;1" #\H))
-                    (:snapshot))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (2 171 48 13))))
             :restore ((:send (:csi "0" #\m) (:csi "0\"" #\q))))))
 
 (behaviour :id dec-vt220/reset/decstr-resets-saved-cursor :origin :dec-vt220

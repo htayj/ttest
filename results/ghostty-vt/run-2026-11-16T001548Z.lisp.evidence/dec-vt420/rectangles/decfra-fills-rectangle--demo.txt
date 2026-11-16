@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Filling a block of the screen with one character                                |
+|                                                                                |
+|The inside of the frame held dots; then the terminal was asked to fill          |
+|exactly that block with # signs.                                                |
+|                                                                                |
+|                            +---------------------+                             |
+|                            |.....................|                             |
+|                            |.....................|                             |
+|                            |.....................|                             |
+|                            +---------------------+                             |
+|                                                                                |
+|The frame should be solid # inside, with no dots left and no # outside.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

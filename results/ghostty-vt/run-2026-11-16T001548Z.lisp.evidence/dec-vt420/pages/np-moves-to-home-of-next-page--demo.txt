@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Turning to the next page of the terminal's memory                               |
+|                                                                                |
+|This explanation is on page 1. The terminal was then asked to turn to the       |
+|next page and write one line at its top. If you can read this, the page         |
+|did not turn and that line was written over the title above.                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                             Page 2: the terminal turned to a new, empty page.  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

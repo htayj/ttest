@@ -16,10 +16,10 @@
             (:doc :dec-vt520-doc :where "Chapter 5, DECCOLM—Selecting 80 or 132 Columns per Page, Notes on DECCOLM, p. 5-34")
             (:doc :ctlseqs :where "CSI ? Pm h, Ps = 9 5, Do not clear screen when DECCOLM is set/reset (DECNCSM), VT510 and up"))
   :status :verified-provisional
-  :notes "The content rule needs grid readback (ghostty-vt) or DECRQCRA (xterm at Level 4 and up); CPR only proves that the width changed (usable-width pattern: CUP 1;999 reports column 132, then 80). DECCOLM also homes the cursor and resets the margins, which is dec-vt100's rule and is not checked here. The tests also send CSI ? 40 h, xterm's private \"allow 80/132 column switching\" mode: xterm ignores DECCOLM without it (c132 resource false), while DEC terminals ignore an unrecognised private mode. The restore resets DECCOLM, DECNCSM and ?40 in that order. The content checks sit in :via groups for the grid and checksum routes only, so a terminal whose screen cannot be read is unobservable rather than passed on the width check alone; the DECRQM detection (?95 not recognised → unsupported) is the only use of DECRQM. esctest2 (decset.py test_DECSET_DECNCSM, decscl.py test_DECSCL_Level5_SupportsDECNCSM) and vttest (vt520.c tst_DECNCSM) expect the same: text survives the switch in both directions with DECNCSM set and is erased with it reset. ghostty-vt does not recognise ?95 (DECRQM answers 0), so it is unsupported there."
+  :notes "The content rule needs grid readback (ghostty-vt) or DECRQCRA (xterm at Level 4 and up); CPR only proves that the width changed (usable-width pattern: CUP 1;999 reports column 132, then 80). DECCOLM also homes the cursor and resets the margins, which is dec-vt100's rule and is not checked here. The subject must permit column switching (xterm's c132 resource is true in the reference subject). The test does not change that permission: resetting private mode 40 would leak a disabled permission into later DECCOLM tests. The restore resets DECCOLM and DECNCSM. The content checks sit in :via groups for the grid and checksum routes only, so a terminal whose screen cannot be read is unobservable rather than passed on the width check alone; the DECRQM detection (?95 not recognised → unsupported) is the only use of DECRQM. esctest2 (decset.py test_DECSET_DECNCSM, decscl.py test_DECSCL_Level5_SupportsDECNCSM) and vttest (vt520.c tst_DECNCSM) expect the same: text survives the switch in both directions with DECNCSM set and is erased with it reset. ghostty-vt does not recognise ?95 (DECRQM answers 0), so it is unsupported there."
   :tests ((test :slug :keeps-text :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "KEEP THIS LINE")
-                           (:csi "?95" #\h) (:csi "?40" #\h) (:csi "?3" #\h) (:csi "1;999" #\H))
+                           (:csi "?95" #\h) (:csi "?3" #\h) (:csi "1;999" #\H))
                     (:expect-cursor 1 132)
                     (:via (:grid (:expect-grid (:row 3 "KEEP THIS LINE")))
                           (:checksum (:expect-grid (:row 3 "KEEP THIS LINE"))))
@@ -27,7 +27,7 @@
                     (:expect-cursor 1 80)
                     (:via (:grid (:expect-grid (:row 3 "KEEP THIS LINE")))
                           (:checksum (:expect-grid (:row 3 "KEEP THIS LINE")))))
-            :restore ((:send (:csi "?3" #\l) (:csi "?95" #\l) (:csi "?40" #\l))))
+            :restore ((:send (:csi "?3" #\l) (:csi "?95" #\l))))
           (test :slug :demo :kind :grid :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Keeping the screen when switching between 80 and 132 columns")
@@ -42,7 +42,7 @@
                            (:csi "10;1" #\H)
                            (:text "While 132 columns wide, the cursor was sent to the far right of row 1.")
                            (:csi "11;1" #\H) (:text "Correct answer:      row 1, column 132"))
-                    (:send (:csi "?95" #\h) (:csi "?40" #\h) (:csi "?3" #\h) (:csi "1;999" #\H))
+                    (:send (:csi "?95" #\h) (:csi "?3" #\h) (:csi "1;999" #\H))
                     (:expect-cursor 1 132)
                     (:send (:csi "?3" #\l))
                     (:show-observation :at (12 1) :label "Terminal answered:   ")
@@ -56,4 +56,4 @@
                                       (:row 8 "0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 012345678"))))
                     (:send (:csi "16;1" #\H))
                     (:snapshot))
-            :restore ((:send (:csi "?3" #\l) (:csi "?95" #\l) (:csi "?40" #\l))))))
+            :restore ((:send (:csi "?3" #\l) (:csi "?95" #\l))))))

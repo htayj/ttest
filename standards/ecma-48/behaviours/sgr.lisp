@@ -71,7 +71,7 @@
   :description "After CSI 5 m, characters written blink slowly until another SGR changes it; text written earlier keeps its rendition."
   :plain-title "Blinking text"
   :explain "A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages."
-  :you-should-see "The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off (the picture may have caught it visible or hidden), while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it."
+  :you-should-see "The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it."
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "The VT100 is the first main implementer of these renditions, but the emulated VT100 has no Advanced Video Option and can show only one kind of highlighting, so xterm set up to identify as a VT420 stands in: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.")
   :sequences ((:csi "Pm" #\m :name "SGR"))
@@ -95,10 +95,10 @@
                     (:via (:decrqss (:expect-status "m" :params (:sgr-set 5)))
                           (:checksum (:expect-grid (:cell 6 23 "B" :attrs (:blink)))))
                     (:send (:csi "0" #\m) (:text "] normal text")
-                           (:csi "9;1" #\H) (:text "The bracketed word should flash on and off; the picture may catch it hidden.")
+                           (:csi "9;1" #\H) (:text "The bracketed word should flash on and off; watch the animation.")
                            (:csi "10;1" #\H) (:text "If it stays steady and looks like the rest, blinking is not supported.")
                            (:csi "22;1" #\H))
-                    (:snapshot)))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (134 67 48 13)))))))
 
 (behaviour :id ecma-48/sgr/sgr-seven-selects-negative-image :origin :ecma-48 :level 1
   :title "SGR 7 selects negative (reverse) image"
@@ -139,7 +139,7 @@
   :description "CSI 0 m, and CSI m (parameter default 0), cancels the effect of every preceding SGR, so text written after it has the default rendition."
   :plain-title "Switching all text styles off at once"
   :explain "A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted."
-  :you-should-see "Bold, underline and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted."
+  :you-should-see "Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted."
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "The VT100 is the first main implementer of these renditions, but the emulated VT100 has no Advanced Video Option and can show only one kind of highlighting, so xterm set up to identify as a VT420 stands in: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.")
   :sequences ((:csi "0" #\m :name "SGR"))
@@ -161,16 +161,16 @@
           (test :slug :demo :kind :status
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Switching all text styles off at once")
-                           (:csi "3;1" #\H) (:text "Bold, underline and reverse video were all switched on for the words in")
+                           (:csi "3;1" #\H) (:text "Bold, underline, blink and reverse video were all switched on for the words in")
                            (:csi "4;1" #\H) (:text "brackets, then all switched off with one code before the rest.")
-                           (:csi "6;10" #\H) (:text "[") (:csi "1;4;7" #\m) (:text "ALL STYLES ON") (:csi "0" #\m)
+                           (:csi "6;10" #\H) (:text "[") (:csi "1;4;5;7" #\m) (:text "ALL STYLES ON") (:csi "0" #\m)
                            (:text "] plain text after the reset"))
                     (:via (:decrqss (:expect-status "m" :params (:sgr-set)))
-                          (:checksum (:expect-grid (:cell 6 11 "A" :attrs (:bold :underline :reverse)) (:cell 6 24 "]"))))
-                    (:send (:csi "9;1" #\H) (:text "The bracketed words should be highlighted; everything after them plain.")
+                          (:checksum (:expect-grid (:cell 6 11 "A" :attrs (:bold :underline :blink :reverse)) (:cell 6 24 "]"))))
+                    (:send (:csi "9;1" #\H) (:text "The bracketed words should flash; everything after them stays plain and steady.")
                            (:csi "10;1" #\H) (:text "If the text after the bracket is still highlighted, the reset failed.")
                            (:csi "22;1" #\H))
-                    (:snapshot)))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (62 67 78 13)))))))
 
 (behaviour :id ecma-48/sgr/sgr-cancel-codes-clear-one-rendition :origin :ecma-48 :level 2
   :level-justified "SGR is Level 1, but the VT100 ignores parameters 22, 24, 25 and 27; these cancelling codes arrive with the VT220 at Level 2 (VT100 UG 3.3.3; VT220 manual 4.9.1)."
@@ -178,7 +178,7 @@
   :description "With cumulative graphic rendition, CSI 22 m cancels bold or faint (normal intensity), CSI 24 m cancels underline, CSI 25 m cancels blinking and CSI 27 m cancels negative image; each leaves the other renditions in effect."
   :plain-title "Switching one text style off"
   :explain "A program can switch off just one style, such as underline, while keeping the others, such as bold. Programs that nest styles, for example an underlined link inside bold text, rely on these codes to end one style without starting over."
-  :you-should-see "Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes (the picture may catch it hidden) and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain."
+  :you-should-see "Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain."
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "No emulator of the DEC VT220, the first DEC terminal to accept these cancelling codes, is available, so xterm set up to identify as a VT420 stands in for it: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.")
   :sequences ((:csi "Pm" #\m :name "SGR"))
@@ -227,4 +227,4 @@
                            (:csi "11;1" #\H) (:text "On each row the words after ALL ON (or BLINKING) should have lost exactly")
                            (:csi "12;1" #\H) (:text "the style they name and kept the others.")
                            (:csi "22;1" #\H))
-                    (:snapshot)))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (296 93 48 13)))))))

@@ -172,7 +172,7 @@
   :description "CSI Pt ; Pl ; Pb ; Pr ; Ps… $ r applies the SGR-style attribute changes Ps (0 all off, 1 bold, 4 underline, 5 blink, 7 reverse, 22/24/25/27 off) cumulatively to the character positions of the area; characters, positions outside the area and the current rendition are unchanged."
   :plain-title "Highlighting a block of text that is already on the screen"
   :explain "A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. Menus and forms use it to highlight the current choice."
-  :you-should-see "On row 8 the words THESE ARE REVERSED appear in reverse video (light on dark, or dark on light), while the words before and after them stay plain. The whole sentence was written plain; only the middle words were then highlighted as a block. If nothing is reversed, the request was ignored; if the highlight covers the wrong words, it used the wrong rectangle."
+  :you-should-see "Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words."
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.")
   :sequences ((:csi "Pt;Pl;Pb;Pr;Ps$" #\r :name "DECCARA"))
@@ -180,9 +180,12 @@
   :sources ((:doc :dec-vt420-doc :where "Chapter 9, Change Attributes in Rectangular Area (DECCARA), p. 167 to 168, and Notes on DECCARA, p. 169")
             (:doc :dec-std-070 :where "Chapter 5, DECCARA, p. 5-173")
             (:doc :dec-vt510-doc :where "DECCARA—Change Attributes in Rectangular Area"))
-  :notes "Attributes can be read back only through DECRQCRA, so the scored tests use the checksum route alone; the grid backend reports no attributes and would pass them on the characters."
+  :notes "Attributes can be read back only through DECRQCRA, so the scored tests use the checksum route alone; the grid backend reports no attributes and would pass them on the characters. xterm 412 stores blink set by DECCARA on a plain row but the captured text stays steady (zero changed target pixels over four seconds). The demo therefore demonstrates clearing blink from existing blinking text, not successful animation of blink newly set on a plain row; the set-clear-blink case checks attribute state independently."
   :status :verified-provisional
-  :tests ((test :slug :bold :kind :grid
+  :tests ((test :slug :set-clear-blink :kind :grid
+            :steps ((:send (:csi "5;10" #\H) (:text "AB") (:csi "5;10;5;11;5$" #\r) (:csi "5;11;5;11;25$" #\r))
+                    (:via (:checksum (:expect-grid (:cell 5 10 "A" :attrs (:blink)) (:cell 5 11 "B"))))))
+          (test :slug :bold :kind :grid
             :steps ((:send (:csi "0" #\m) (:csi "5;10" #\H) (:text "ABCDE") (:csi "20;1" #\H))
                     (:send (:csi "5;10;5;12;1$" #\r))
                     (:via (:checksum (:expect-grid (:cell 5 10 "A" :attrs (:bold)) (:cell 5 11 "B" :attrs (:bold))
@@ -206,15 +209,18 @@
                     (:send (:csi "20;1" #\H) (:csi "8;34;8;51;7$" #\r))
                     (:via (:checksum (:expect-grid (:cell 8 33 " ") (:cell 8 34 "T" :attrs (:reverse))
                                                    (:cell 8 51 "D" :attrs (:reverse)) (:cell 8 52 ","))))
-                    (:send (:csi "22;1" #\H))
-                    (:snapshot)))))
+                    (:send (:csi "14;1" #\H) (:csi "5" #\m) (:text "BLINKING STEADY") (:csi "0" #\m)
+                           (:csi "14;10;14;15;25$" #\r)
+                           (:csi "17;1" #\H) (:text "Both words blinked; the block operation made only STEADY stop blinking.")
+                           (:csi "22;1" #\H))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (2 171 48 13)))))))
 
 (behaviour :id dec-vt420/rectangles/decrara-reverses-attributes :origin :dec-vt420
   :title "DECRARA toggles visual attributes in a rectangular area"
   :description "CSI Pt ; Pl ; Pb ; Pr ; Ps… $ t reverses each selected attribute (0 all, 1 bold, 4 underline, 5 blink, 7 reverse video) of every character position in the area: positions that had it lose it and positions that lacked it gain it; characters are unchanged."
   :plain-title "Flipping highlighting on and off over a block of text"
   :explain "A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. It is a quick way to show a selection, and to undo the same flip later."
-  :you-should-see "Rows 8 and 10 hold the same sentence, with REVERSED WORDS in reverse video in the middle. Row 8 is left as it was written. On row 10 the reverse effect was flipped over the whole sentence, so there the two \"plain words\" parts are highlighted and REVERSED WORDS is plain: the opposite of row 8. If row 10 still looks like row 8, the flip did not happen."
+  :you-should-see "Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second."
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.")
   :sequences ((:csi "Pt;Pl;Pb;Pr;Ps$" #\t :name "DECRARA"))
@@ -224,7 +230,10 @@
             (:doc :dec-vt510-doc :where "DECRARA—Reverse Attributes in Rectangular Area"))
   :notes "Attributes can be read back only through DECRQCRA, so the scored tests use the checksum route alone."
   :status :verified-provisional
-  :tests ((test :slug :toggle-bold :kind :grid
+  :tests ((test :slug :toggle-blink :kind :grid
+            :steps ((:send (:csi "5;10" #\H) (:csi "5" #\m) (:text "A") (:csi "0" #\m) (:text "B") (:csi "5;10;5;11;5$" #\t))
+                    (:via (:checksum (:expect-grid (:cell 5 10 "A") (:cell 5 11 "B" :attrs (:blink)))))))
+          (test :slug :toggle-bold :kind :grid
             :steps ((:send (:csi "5;10" #\H) (:csi "1" #\m) (:text "AB") (:csi "0" #\m) (:text "CD") (:csi "20;1" #\H))
                     (:send (:csi "5;10;5;13;1$" #\t))
                     (:via (:checksum (:expect-grid (:cell 5 10 "A") (:cell 5 11 "B")
@@ -247,8 +256,9 @@
                     (:via (:checksum (:expect-grid (:cell 10 10 "p" :attrs (:reverse)) (:cell 10 23 "R")
                                                    (:cell 10 36 "S") (:cell 10 49 "s" :attrs (:reverse))
                                                    (:cell 8 10 "p") (:cell 8 23 "R" :attrs (:reverse)))))
-                    (:send (:csi "22;1" #\H))
-                    (:snapshot)))))
+                    (:send (:csi "15;1" #\H) (:csi "5" #\m) (:text "STEADY") (:csi "0" #\m) (:text " BLINKING")
+                           (:csi "15;1;15;15;5$" #\t) (:csi "22;1" #\H))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (44 184 48 13)))))))
 
 (behaviour :id dec-vt420/rectangles/decsace-selects-rectangle-or-stream :origin :dec-vt420
   :title "DECSACE selects whether DECCARA and DECRARA act on the exact rectangle or on the character stream"

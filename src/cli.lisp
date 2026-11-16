@@ -338,15 +338,15 @@
           (format t "missing: ~A is referenced but not on disk~%" path))
         (if (or missing (and importing (= 1 (import-exit-code imports)))) 1 0)))))
 
-(defun known-pathname-for (root subject-id)
+(defun known-pathname-for (root subject-id standard-id)
   (merge-pathnames (make-pathname :directory (list :relative "results" subject-id)
-                                  :name "known" :type "lisp")
+                                  :name (format nil "known-~A" standard-id) :type "lisp")
                    root))
 
 (defun rewrite-cards (catalog root out-directory)
   (loop for path in (run-pathnames root)
         for run = (read-run path)
-        for known-path = (probe-file (known-pathname-for root (run-subject run)))
+        for known-path = (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))
         for score = (score-with-known run catalog (and known-path (read-known known-path)))
         for card = (merge-pathnames (uiop:parse-unix-namestring
                                      (root-relative (sibling-pathname path ".card.md") root))

@@ -4,13 +4,15 @@ A program can choose how the cursor looks: a block or an underline, blinking or 
 
 ## What you should see
 
-The cursor style was first set to a steady underline and then reset with the number 0. The terminal was asked which style is now in force: the line "Terminal answered:" must end like the "Correct answer:" line above it, with answered "1 q", where 1 means a blinking block (a "flag" number after it does not matter). The cursor sits as a block on the gap between the brackets at the end of the last text line (drawn as an outline box when the window is not the active one); it blinks, so a still picture can catch it switched off. A terminal that treats 0 as something else answers another number, such as "2 q" for a steady block, and one that ignores the change still shows "4 q" and an underline cursor.
+The cursor style was first set to a steady underline and then reset with the number 0. The terminal was asked which style is now in force: the line "Terminal answered:" must end like the "Correct answer:" line above it, with answered "1 q", where 1 means a blinking block (a "flag" number after it does not matter). The cursor sits as a block on the gap between the brackets at the end of the last text line; it flashes on and off in the animation. A terminal that treats 0 as something else answers another number, such as "2 q" for a steady block, and one that ignores the change still shows "4 q" and an underline cursor.
 
 ## The original
 
-![Asking for the standard cursor shape as the original showed it](exemplar.png)
+![Asking for the standard cursor shape as the original showed it](exemplar.gif)
 
-Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt520/cursor/decscusr-zero-selects-blinking-block#demo`</sub>
+*Change seen during 4.0 seconds (target region).*
+
+Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-16T001530Z-0040`, 2026-11-16T00:15:30Z, test `dec-vt520/cursor/decscusr-zero-selects-blinking-block#demo`</sub>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.
 
@@ -18,9 +20,9 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.txt) |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.png) |
-| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.png) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | [screen render demo](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.txt) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [Animation — open GIF](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.gif) |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt520-cursor-decscusr-zero-selects-blinking-block) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [Animation — open GIF](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/cursor/decscusr-zero-selects-blinking-block--demo.gif) |
 
 ## Sources
 

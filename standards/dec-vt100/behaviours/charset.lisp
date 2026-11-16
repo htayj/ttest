@@ -73,6 +73,6 @@
                            (:csi "6;1" #\H) (:esc "(A") (:text "Price: #5   (ABC unchanged)") (:esc "(B")
                            (:csi "9;1" #\H))
                     (:expect-cursor 9 1)
-                    (:expect-grid (:cell 6 8 "£") (:cell 6 13 "("))
+                    (:via (:grid (:expect-grid (:cell 6 8 "£") (:cell 6 13 "("))))
                     (:snapshot))
             :restore ((:send (:esc "(B"))))))

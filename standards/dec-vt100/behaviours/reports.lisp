@@ -57,6 +57,7 @@
 
 (behaviour :id dec-vt100/reports/da1-vt100-parameters :origin :dec-vt100
   :title "DA1 identifies a VT100, with or without AVO"
+  :requires-config (:identity-standard :resolved)
   :description "The primary DA reply is CSI ? 1 ; Ps c, where Ps is 0 for a terminal without options and 2 for one with the Advanced Video Option."
   :plain-title "Identifying as a VT100"
   :explain "Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. Programs written for DEC terminals read this answer to decide which features they can use."

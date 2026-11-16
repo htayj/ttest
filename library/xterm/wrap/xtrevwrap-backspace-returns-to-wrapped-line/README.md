@@ -19,7 +19,8 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.card.md#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.evidence/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222054Z.lisp.evidence/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line--demo.txt) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222042Z.lisp.card.md#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T222042Z.lisp.evidence/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line--demo.png) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T011431Z.lisp.card.md#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-16T011431Z.lisp.evidence/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line--demo.png) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-wrap-xtrevwrap-backspace-returns-to-wrapped-line) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line--demo.png) |
 
 ## Sources
 

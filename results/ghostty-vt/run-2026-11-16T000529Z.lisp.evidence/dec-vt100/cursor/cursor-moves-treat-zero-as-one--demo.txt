@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|A cursor move of zero steps moves one step                                      |
+|                                                                                |
+|Each letter was written after a move of 0 steps away from the + sign:           |
+|U after a move up, D down, R right and L left.                                  |
+|Each letter should cover the dot on that side of the +.                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                       U                                        |
+|                                      L+R   <- the + is the starting point      |
+|                                       D                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

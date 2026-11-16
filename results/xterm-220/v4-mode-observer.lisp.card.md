@@ -87,7 +87,7 @@ xterm, the long-standing terminal for the X Window System, set to identify itsel
 | ✅ pass | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
 | ✅ pass | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
-| ❌ fail | [Identifying as a VT102](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT102 answers with the code for a VT102. |
+| ❌ fail | [Identifying as a VT220](#dec-vt100-reports-da1-vt100-parameters) | A VT220 answers a device-identification question with 62, followed by numbers for its optional features. |
 | 🚫 unsupported | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
 | ✅ pass | [A full reset removes the scrolling region](#dec-vt100-reset-ris-resets-margins-and-origin-mode) | The full-reset command puts the terminal back as it was at power-on: the screen is cleared, the cursor goes home, any scrolling region is removed and origin mode is switched off. |
 | ❔ unobservable | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
@@ -582,7 +582,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
 
-**What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off (the picture may have caught it visible or hidden), while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
+**What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
 
 ![Blinking text on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.png)
 
@@ -610,7 +610,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
 
-**What you should see:** Bold, underline and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
+**What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
 
 ![Switching all text styles off at once on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.png)
 
@@ -624,7 +624,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 A program can switch off just one style, such as underline, while keeping the others, such as bold. Programs that nest styles, for example an underlined link inside bold text, rely on these codes to end one style without starting over.
 
-**What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes (the picture may catch it hidden) and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
+**What you should see:** Each of rows 5 to 7 switched bold, underline and reverse video on for ALL ON and then switched one of them off: the words NOT BOLD are underlined and reversed but not bold, NOT UNDERLINED is bold and reversed without a line, and NOT REVERSED is bold and underlined on the normal background. On row 8, BLINKING flashes on and off and STEADY does not. When a code is not understood, the words after ALL ON look exactly like ALL ON; when it switches everything off, they look plain.
 
 ![Switching one text style off on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition--demo.png)
 
@@ -1128,7 +1128,7 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
 
-**What you should see:** On row 6 the word REVERSE after the arrow is shown in reverse video (dark letters on a light block), and on row 8 the word normal is shown in ordinary letters. REVERSE was written right after restoring a cursor saved while reverse video was on, with reverse video switched off in between; normal was written after restoring a cursor saved with no style. When the style is not restored, REVERSE comes out in ordinary letters or normal comes out reversed.
+**What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
 ![Saving and restoring the text style on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.png)
 
@@ -1373,22 +1373,22 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 <a id="dec-vt100-reports-da1-vt100-parameters"></a>
 
-## ❌ Identifying as a VT102
+## ❌ Identifying as a VT220
 
-Asked what kind of device it is, a VT102 answers with the code for a VT102. Programs use the answer to tell a VT102 from a VT100, and so to know they can use the VT102's extra editing functions: deleting characters, inserting and deleting lines, and insert mode.
+A VT220 answers a device-identification question with 62, followed by numbers for its optional features. This tells programs which generation of terminal they are using.
 
-**What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102.
+**What you should see:** The terminal's answer starts with ESC \[ ? 6 2, like the correct answer above it. Numbers after 62 describe optional features and may differ.
 
-![Identifying as a VT102 on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png)
+![Identifying as a VT220 on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png)
 
 **What went wrong**
 
 - Test *da1*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 2 ; 1 ; 2 ; 6 ; 9 ; 1 5 ; 1 6 ; 2 2 ; 2 8 ; 2 9 c`
 - Test *demo*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 2 ; 1 ; 2 ; 6 ; 9 ; 1 5 ; 1 6 ; 2 2 ; 2 8 ; 2 9 c`
 
-[Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102)
+[Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt220)
 
-<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified · overridden in dec-vt102 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified · overridden in dec-vt220 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
 
 <a id="dec-vt100-reports-decreqtparm-reply-shape"></a>
 
@@ -1601,7 +1601,7 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations.
 
-**What you should see:** On a terminal with the Advanced Video Option, row 6 shows ALL bold, underlined, blinking and reversed; row 8 shows BU bold and underlined, switched on one after the other. The base VT100 used for the exemplar can show only its selected underline or reverse style, so its picture cannot demonstrate combinations. A still picture cannot demonstrate blinking either; the scored readback checks the attributes.
+**What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
 ![Text styles add up on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.png)
 
@@ -2294,7 +2294,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. A soft reset must switch both off, so text written after it looks plain and can be erased.
 
-**What you should see:** Reverse video and protection were switched on, then the terminal got a soft reset. Row 6 reads "This line must be plain, not in reverse video." in ordinary characters, and row 8, which held some text written after the reset, has been selectively erased and is empty. A terminal that keeps the styles shows row 6 in reverse video (light on dark), and one that keeps the protection still shows the text on row 8.
+**What you should see:** The word BLINKING on row 14 was written before the soft reset and flashes on and off. Row 6, written after the reset, reads "This line must be plain, not in reverse video." in ordinary, steady characters. Row 8 has been selectively erased and is empty. The reset must clear styles for new text, not change the blinking text already drawn.
 
 ![A soft reset makes new text plain and erasable again on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt220/reset/decstr-resets-character-attributes--demo.png)
 
@@ -2416,8 +2416,7 @@ Statuses counted: verified.
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | dec-vt220 | 90.4% (47/52) | 98.1% (52/53) | 53 | 47 | 4 | 0 | 1 | 1 | 0 | 0 |
-| dec-vt220 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt102 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt220 (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | 88.6% (31/35) | 97.2% (35/36) | 36 | 31 | 3 | 0 | 1 | 1 | 0 | 0 |
 | ecma-48 (own) | 100% (16/16) | 100% (16/16) | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -2436,8 +2435,8 @@ Statuses counted: verified, verified-provisional, draft.
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | dec-vt220 | 91.0% (81/89) | 65.9% (89/135) | 135 | 81 | 7 | 0 | 1 | 46 | 0 | 0 |
-| dec-vt220 (own) | 82.4% (14/17) | 65.4% (17/26) | 26 | 14 | 3 | 0 | 0 | 9 | 0 | 0 |
-| dec-vt102 (own) | — (4/5, n<10) | 45.5% (5/11) | 11 | 4 | 1 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt220 (own) | 77.8% (14/18) | 66.7% (18/27) | 27 | 14 | 4 | 0 | 0 | 9 | 0 | 0 |
+| dec-vt102 (own) | — (4/4, n<10) | 40% (4/10) | 10 | 4 | 0 | 0 | 0 | 6 | 0 | 0 |
 | dec-vt100 (own) | 89.2% (33/37) | 74% (37/50) | 50 | 33 | 3 | 0 | 1 | 13 | 0 | 0 |
 | ecma-48 (own) | 100% (22/22) | 64.7% (22/34) | 34 | 22 | 0 | 0 | 0 | 12 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -2477,3 +2476,46 @@ Statuses counted: verified, verified-provisional, draft.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+
+### Known-gap ratchet
+
+The ratchet compares this run with the recorded known gaps; a mismatch means a test got better or worse than recorded.
+
+| test | expected | got |
+|---|---|---|
+| `dec-vt220/level/decstr-ignored-at-level-one#keeps-origin-mode` | pass | fail |
+| `dec-vt220/level/decstr-ignored-at-level-one#demo` | pass | fail |
+| `dec-vt220/level/c1-csi-byte-starts-control-sequence#cup` | not-applicable | fail |
+| `dec-vt220/level/c1-csi-byte-starts-control-sequence#cuf` | not-applicable | fail |
+| `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo` | not-applicable | fail |
+| `dec-vt220/reset/decstr-turns-autowrap-off#last-column-overwrites` | pass | fail |
+| `dec-vt220/reset/decstr-turns-autowrap-off#demo` | pass | fail |
+| `dec-vt220/reset/decstr-resets-insert-mode#overwrites` | pass | unobservable |
+| `dec-vt220/reset/decstr-resets-insert-mode#demo` | pass | unobservable |
+| `dec-vt220/reset/decstr-resets-character-attributes#protection` | pass | unobservable |
+| `dec-vt220/reset/decstr-resets-character-attributes#rendition` | pass | unobservable |
+| `dec-vt220/reset/decstr-resets-character-attributes#demo` | pass | unobservable |
+| `dec-vt220/reset/decstr-resets-character-sets#g0-designation` | pass | unobservable |
+| `dec-vt220/reset/decstr-resets-character-sets#locking-shift` | pass | unobservable |
+| `dec-vt220/reset/decstr-resets-character-sets#demo` | pass | unobservable |
+| `dec-vt102/edit/dch-il-dl-zero-means-one#dch` | pass | unobservable |
+| `dec-vt102/edit/dch-il-dl-zero-means-one#il` | pass | unobservable |
+| `dec-vt102/edit/dch-il-dl-zero-means-one#dl` | pass | unobservable |
+| `dec-vt100/charset/scs-uk-set-shows-pound#demo` | unobservable | pass |
+| `dec-vt100/modes/deccolm-selects-column-count#set-gives-132` | pass | fail |
+| `dec-vt100/modes/deccolm-selects-column-count#demo` | pass | fail |
+| `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` | pass | unobservable |
+| `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` | pass | unobservable |
+| `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` | pass | unobservable |
+| `dec-vt100/reports/da1-vt100-parameters#da1` | pass | fail |
+| `dec-vt100/reports/da1-vt100-parameters#demo` | pass | fail |
+| `dec-vt100/reports/decreqtparm-reply-shape#unsolicited-allowed` | pass | unsupported |
+| `dec-vt100/reports/decreqtparm-reply-shape#no-parameter` | pass | unsupported |
+| `dec-vt100/reports/decreqtparm-reply-shape#on-request-only` | pass | unsupported |
+| `dec-vt100/reports/decreqtparm-reply-shape#demo` | pass | unsupported |
+| `dec-vt100/sgr/sgr-zero-clears-all-attributes#sgr-zero` | pass | unobservable |
+| `dec-vt100/sgr/sgr-zero-clears-all-attributes#no-parameter` | pass | unobservable |
+| `ecma-48/reset/ris-erases-screen#erases` | pass | unobservable |
+| `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` | pass | unobservable |
+| `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` | pass | unobservable |
+| `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` | unobservable | missing |

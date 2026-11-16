@@ -4,13 +4,15 @@ A program can flip an effect such as bold or reverse video over a block of the s
 
 ## What you should see
 
-Rows 8 and 10 hold the same sentence, with REVERSED WORDS in reverse video in the middle. Row 8 is left as it was written. On row 10 the reverse effect was flipped over the whole sentence, so there the two "plain words" parts are highlighted and REVERSED WORDS is plain: the opposite of row 8. If row 10 still looks like row 8, the flip did not happen.
+Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
 ## The original
 
-![Flipping highlighting on and off over a block of text as the original showed it](exemplar.png)
+![Flipping highlighting on and off over a block of text as the original showed it](exemplar.gif)
 
-Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220018Z-2a5d`, 2026-11-15T22:00:18Z, test `dec-vt420/rectangles/decrara-reverses-attributes#demo`</sub>
+*Change seen during 4.0 seconds (target region).*
+
+Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-16T001237Z-9dd1`, 2026-11-16T00:12:37Z, test `dec-vt420/rectangles/decrara-reverses-attributes#demo`</sub>
 
 *Caveat:* Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.
 
@@ -18,11 +20,12 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT420 (DEC Level 4) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T220109Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.txt) |
-| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT420 (DEC Level 4) | ✅ pass | [screenshot demo](../../../../results/xterm-420/run-2026-11-15T220017Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.png) |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [screenshot demo](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.png) |
-| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | [screenshot demo](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.png) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT420 (DEC Level 4) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | [screen render demo](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.svg) · [screen as text demo](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T010511Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT420 (DEC Level 4) | ✅ pass | [Animation — open GIF](../../../../results/xterm-420/run-2026-11-16T010511Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.gif) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T010846Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT420 (DEC Level 4) | ✅ pass | [Animation — open GIF](../../../../results/xterm-520/run-2026-11-16T010846Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.gif) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | [Animation — open GIF](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.gif) |
+| [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt420-rectangles-decrara-reverses-attributes) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | [Animation — open GIF](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.gif) |
 
 ## Sources
 

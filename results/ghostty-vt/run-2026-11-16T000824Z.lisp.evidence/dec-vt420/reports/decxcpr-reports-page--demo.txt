@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Asking where the cursor is, including the page                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|row 5 ->                                                                        |
+|                                                                                |
+|                                                                                |
+|The cursor was put on row 5, column 10, and the terminal was asked for its      |
+|extended position report, which also gives the page.                            |
+|                                                                                |
+|Correct answer:      ESC [ ? 5 ; 1 0 ; 1 R                                      |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

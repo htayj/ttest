@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 15, column 1
++--------------------------------------------------------------------------------+
+|Resetting tab stops to every 8 columns in one step                              |
+|                                                                                |
+|Tab stops were placed in columns 5 and 30, then all stops were reset to every   |
+|8 columns. Then the letters A to I were each written after a tab from column 1. |
+|                                                                                |
+|        A       B       C       D       E       F       G       H       I       |
+|    ^                        ^                                                  |
+|                                                                                |
+|The ^ marks show the old stops at columns 5 and 30: no letter belongs above     |
+|them.                                                                           |
+|                                                                                |
+|Each letter should cover a dot. A letter above a ^, or a dot left uncovered,    |
+|means the old stops were kept or the new ones were not set.                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -114,7 +114,7 @@
           let
             fileset = pkgs.lib.fileset;
             dataPagesAndMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "md" "png" "svg" "mp4" "txt" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "md" "png" "svg" "gif" "mp4" "txt" ]) ./.;
           in
           pkgs.runCommand "ttest-report"
             {
@@ -178,7 +178,7 @@
           let
             fileset = pkgs.lib.fileset;
             pagesMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "png" "svg" "mp4" "txt" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "png" "svg" "gif" "mp4" "txt" ]) ./.;
           in
           pkgs.runCommand "ttest-site"
             {
@@ -228,7 +228,7 @@
                   ./tests
                   ./standards
                   ./subjects
-                  ./results/ghostty-vt/known.lisp
+                  ./results/ghostty-vt/known-dec-vt102.lisp
                   ./results/ghostty-vt/known-ecma-48.lisp
                 ];
               };
@@ -249,9 +249,6 @@
               mkdir -p "$out"
               for standard in $claims; do
                 known="results/ghostty-vt/known-$standard.lisp"
-                if [ "$standard" = dec-vt102 ]; then
-                  known=results/ghostty-vt/known.lisp
-                fi
                 run="$TMPDIR/$standard.lisp"
                 sbcl --script bin/ttest run --backend ghostty-vt --subject ghostty-vt \
                   --standard "$standard" --include-draft --out "$run" --known "$known"

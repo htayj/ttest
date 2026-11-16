@@ -69,9 +69,7 @@
   (let* ((catalog (t::load-catalog))
          (subject (t::find-subject catalog "ghostty-vt")))
     (dolist (standard (t::subject-declared-claims subject))
-      (let* ((known-path (if (string= standard "dec-vt102")
-                             "results/ghostty-vt/known.lisp"
-                             (format nil "results/ghostty-vt/known-~A.lisp" standard)))
+      (let* ((known-path (format nil "results/ghostty-vt/known-~A.lisp" standard))
              (known (t::read-known (merge-pathnames known-path (t::system-root))))
              (run (with-ghostty-transport (transport)
                     (t::run-standard catalog "ghostty-vt" standard
