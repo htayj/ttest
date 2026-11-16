@@ -13,7 +13,7 @@
             (:doc :dec-std-070 :where "Chapter 5, DECTCEM, p. 5-21")
             (:doc :dec-vt510-doc :where "DECTCEM—Text Cursor Enable Mode")
             (:doc :ctlseqs :where "CSI ? Pm h, Ps = 2 5"))
-  :status :verified-provisional
+  :status :verified
   :notes "Reports-only: whether the cursor is drawn is a pixel question deferred to M3 (m2-design §1.3), so the state is read back with DECRQM (a Level 3 report). A genuine VT220 cannot be observed this way; an L2 reference run with --max-level 2 leaves the scored tests unobservable, and the demo picture is the only evidence there. Backends that answer DECRQM (xterm without --max-level, ghostty-vt) observe it."
   :tests ((test :slug :round-trip :kind :mode
             :steps ((:send (:csi "?25" #\l))

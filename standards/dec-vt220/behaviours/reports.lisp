@@ -12,7 +12,7 @@
             (:doc :dec-std-070 :where "Chapter 4, DEVICE ATTRIBUTES (Secondary) DA2")
             (:doc :dec-vt510-doc :where "DA2—Secondary Device Attributes")
             (:doc :ctlseqs :where "CSI > Ps c"))
-  :status :verified-provisional
+  :status :verified
   :notes "The tests check the shape, not the model number: Pp is 1 for a VT220, but later models in the spine (VT320 24, VT420 41, VT510 61, VT520 64/65) inherit this behaviour and answer their own code. The VT220 manual shows three parameters (CSI > 1 ; Pv ; Po c); STD 070 makes the option parameters a variable number of implementation-defined values after the two mandatory ones, so the tests require at least two integers and accept more. vttest and esctest2 both expect exactly three. A real VT100 answers CSI > c with its primary DA reply; that is why DA2 is a Level 2 function on the spine."
   :tests ((test :slug :no-parameter :kind :reply
             :steps ((:send (:csi ">" #\c))

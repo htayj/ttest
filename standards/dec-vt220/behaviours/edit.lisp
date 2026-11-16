@@ -13,7 +13,7 @@
             (:doc :dec-std-070 :where "Chapter 5, INSERT CHARACTER ICH, Note 3, p. 5-142")
             (:doc :dec-vt510-doc :where "ICH—Insert Character, Description")
             (:doc :ecma-48-5 :where "8.3.64 ICH, p. 46"))
-  :status :verified-provisional
+  :status :verified
   :notes "A DEC concrete choice that departs from ECMA-48 5th edition 8.3.64, which moves the active position to the line home position after ICH; STD 070 Note 3 says the Active Position is not affected. The content side (blanks inserted, the rest shifted right, characters pushed past the margin lost) is ECMA-48's and belongs in ecma-48/edit. The demo checks the cursor; the separate zero-parameter behaviour checks insertion content using grid or calibrated checksum readback."
   :tests ((test :slug :cursor :kind :cursor
             :steps ((:send (:csi "5;10" #\H) (:csi "3" #\@))
@@ -52,7 +52,7 @@
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing (\"If you select no parameter or a parameter value of 0, the terminal assumes a parameter value of 1\")")
             (:doc :dec-std-070 :where "Chapter 5, INSERT CHARACTER ICH, p. 5-142")
             (:doc :ecma-48-5 :where "8.3.64 ICH, p. 46"))
-  :status :verified-provisional
+  :status :verified
   :notes "ECMA-48 gives only the default (1) for an omitted parameter; 0 meaning 1 is the VT220 manual's rule (\"A parameter of 0 or 1 inserts one blank character\"), repeated by STD 070 (\"A parameter value of zero or one causes a single empty character to be inserted\"). The omitted-parameter case is ecma-48/edit/ich-inserts-blank-characters's. Content uses grid or calibrated checksum readback; capped Level 1/2 runs still hide the later checksum report."
   :tests ((test :slug :zero :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "abcdef") (:csi "3;2" #\H) (:csi "0" #\@))

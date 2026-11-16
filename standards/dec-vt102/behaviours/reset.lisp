@@ -13,7 +13,7 @@
   :sources ((:doc :vt102-ug :where "Chapter 5, 5.5.2.27 Reset, Reset to Initial State (RIS)")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.1 SET-UP Feature and Mode Selection, Table 5-4 SET-UP Features and Modes")
             (:doc :dec-std-070 :where "Appendix D, D.2 Reset to Initial State (RIS), p. D-5 Note 2 and algorithm p. D-8 (INSERT_REPLACEMENT_MODE := REPLACE)"))
-  :status :verified-provisional
+  :status :verified
   :notes "The VT102 User Guide says RIS reinstates the SET-UP selections held in user memory; its Table 5-4 lists insertion-replacement mode as changeable from the computer only, never in SET-UP, so after RIS it is at its power-up value, replace. STD 070's RIS algorithm sets it to REPLACE; its Note 2 lists INSERT_REPLACEMENT_MODE among the state that *some* implementations let the user store, in which case software cannot rely on the value after RIS — the VT102 is not such an implementation, which is why the rule is homed here and not in ecma-48. A VT220 manual citation (4.18.2 Hard Terminal Reset) was dropped by the source audit: that section lists what RIS clears and does not mention insert mode. DECSTR's reset of IRM is dec-vt220's. The DECRQM group only runs where DECRQM exists (Level 3 and up); a Level 1 run observes the grid. There is no checksum group: xterm 412's DECRQCRA reports the characters cells held before an insert-mode shift, so a terminal still in insert mode would read as replaced."
   :tests ((test :slug :replace-after-reset :kind :grid
             :steps ((:send (:csi "4" #\h) (:esc "c")

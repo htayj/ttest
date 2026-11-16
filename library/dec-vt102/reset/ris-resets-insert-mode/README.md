@@ -50,4 +50,4 @@ Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified-provisional · origin dec-vt102 · home `dec-vt102` · sequences `ESC cNAMERIS`, `IRM: CSI 4 h`</sub>
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified · origin dec-vt102 · home `dec-vt102` · sequences `ESC cNAMERIS`, `IRM: CSI 4 h`</sub>

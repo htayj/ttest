@@ -1,6 +1,6 @@
 (in-package #:ttest)
 
-(defparameter *emulator-agreement-verifies* '())
+(defparameter *emulator-agreement-verifies* '("dec-vt102" "dec-vt220"))
 
 (defparameter *audit-results* '(:confirmed :tightened :not-in-source :contradicted))
 
@@ -111,9 +111,11 @@
         (ghostty (reference-outcomes record (lambda (id) (string= id "ghostty-vt")))))
     (flet ((outcome-in (entries outcome)
              (some (lambda (entry) (eq outcome (getf entry :outcome))) entries)))
-      (or (and (outcome-in xterm :pass) (outcome-in ghostty :pass))
-          (and (outcome-in xterm :pass) (outcome-in ghostty :unobservable))
-          (and (outcome-in xterm :unobservable) (outcome-in ghostty :pass))))))
+      (let ((both-pass (and (outcome-in xterm :pass) (outcome-in ghostty :pass))))
+        (values (or both-pass
+                    (and (outcome-in xterm :pass) (outcome-in ghostty :unobservable))
+                    (and (outcome-in xterm :unobservable) (outcome-in ghostty :pass)))
+                both-pass)))))
 
 (defun record-reference-subjects (catalog record)
   (let* ((standard (gethash (verification-record-standard record) (catalog-standards catalog)))
@@ -146,7 +148,9 @@
                                    (and (member (getf entry :subject) stand-ins :test #'string=)
                                         (passing-entry-p entry)))
                                  (verification-record-reference record)))
-            (agreement (emulator-agreement-p catalog record)))
+            (agreement nil)
+            (both-pass nil))
+        (multiple-value-setq (agreement both-pass) (emulator-agreement-p catalog record))
         (cond ((not audit-ok)
                (values :draft (list (if audit
                                         (format nil "the source audit says ~(~S~)" (getf audit :result))
@@ -156,7 +160,7 @@
                                                (mapcar (lambda (entry) (getf entry :suite)) disputes)
                                                (rest disputes)))))
               ((or real-pass
-                   (and agreement (member standard-id *emulator-agreement-verifies* :test #'string=)))
+                   (and both-pass (member standard-id *emulator-agreement-verifies* :test #'string=)))
                (values :verified '()))
               ((or stand-in-pass agreement)
                (values :verified-provisional

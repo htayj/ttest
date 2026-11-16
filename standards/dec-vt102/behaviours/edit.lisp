@@ -13,7 +13,7 @@
   :sources ((:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, DELETE CHARACTER (DCH), Levels 1X, 2-4, p. 5-144 and algorithm p. 5-145")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, Delete Character (DCH)")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing, Delete Character (DCH)"))
-  :status :verified-provisional
+  :status :verified
   :notes "Only DEC STD 070 states the clamp: its algorithm limits n to the distance from the cursor to the right margin (n = margin - column + 1). The VT102 User Guide and the VT220 manual describe the deletion and the blanks that enter at the right margin without saying what an oversized count does; they are cited for the base effect only. ECMA-48 8.3.26 leaves the case open, so the rule is DEC's. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report."
   :tests ((test :slug :past-line-end :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "ABCDEFGHIJ")
@@ -72,7 +72,7 @@
   :assumes (ecma-48/reports/cpr-reply dec-vt100/cursor/cup-clamps-to-screen)
   :sources ((:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, DELETE CHARACTER (DCH), Levels 1X, 2-4, p. 5-144, Note 4")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, Delete Character (DCH)"))
-  :status :verified-provisional
+  :status :verified
   :notes "STD 070 states the rule outright (Note 4: the Active Position is not affected); the VT102 User Guide only implies it by describing the deletion as starting at, and the shift as moving characters towards, the cursor position. A ctlseqs citation was dropped by the source audit: its DCH entry names the function and says nothing about the cursor. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report."
   :tests ((test :slug :mid-line :kind :cursor
             :steps ((:send (:csi "5;1" #\H) (:text "abcdefghij") (:csi "5;3" #\H) (:csi "2" #\P))
@@ -250,7 +250,7 @@
   :sources ((:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, Insert Line (IL)")
             (:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, INSERT LINE (IL), p. 5-146 and algorithm p. 5-147")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing, Insert Line (IL)"))
-  :status :verified-provisional
+  :status :verified
   :notes "The VT102 User Guide says lines moved past the bottom margin are lost; STD 070's algorithm limits the count to the lines left between the cursor line and the bottom margin and scrolls only the scroll area; the VT220 manual says the lesser number is inserted and that lines within the scrolling region move. The region itself (DECSTBM) is dec-vt100's. Content uses grid or calibrated checksum readback; capped Level 1/2 runs still hide the later checksum report."
   :tests ((test :slug :two-lines :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "r3") (:csi "4;1" #\H) (:text "r4")
@@ -312,7 +312,7 @@
   :sources ((:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, Delete Line (DL)")
             (:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, DELETE LINE (DL), p. 5-148 and algorithm p. 5-149")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing, Delete Line (DL)"))
-  :status :verified-provisional
+  :status :verified
   :notes "The VT102 User Guide says the lines added \"to bottom of screen\" are blank (it does not say \"bottom margin\" here, though its IL entry does); the VT220 manual says blank lines are added at the bottom of the scrolling region and the lesser number is deleted, and STD 070's algorithm scrolls up only the scroll area and clamps the count. The region itself (DECSTBM) is dec-vt100's. Content uses grid or calibrated checksum readback; capped Level 1/2 runs still hide the later checksum report."
   :tests ((test :slug :two-lines :kind :grid
             :steps ((:send (:csi "4;1" #\H) (:text "r4") (:csi "5;1" #\H) (:text "r5")
@@ -374,7 +374,7 @@
   :sources ((:doc :vt102-ug :where "Chapter 5, 5.5.2.21 Computer Editing, Insert Line (IL) and Delete Line (DL)")
             (:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, INSERT LINE (IL), p. 5-146 and algorithm p. 5-147; DELETE LINE (DL), p. 5-148 and algorithm p. 5-149")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.11 Editing, Insert Line (IL) and Delete Line (DL)"))
-  :status :verified-provisional
+  :status :verified
   :notes "All three DEC sources say the sequence is ignored outside the scrolling region; in STD 070's algorithm the cursor column is set only when the line is inside the region, so an ignored IL or DL also leaves the column alone. The cursor check catches a terminal that performs the edit only on terminals that also move the cursor to column 1 (dec-vt102/edit/il-dl-move-cursor-to-column-one); the grid check catches it everywhere a grid can be read."
   :tests ((test :slug :il-below :kind :cursor
             :steps ((:send (:csi "12;1" #\H) (:text "r12") (:csi "13;1" #\H) (:text "r13")
@@ -442,7 +442,7 @@
   :sources ((:doc :vt102-ug :where "Chapter 5, 5.5.2.22 Inserting and Replacing Characters, Insertion-Replacement Mode (IRM)")
             (:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, INSERT OR REPLACE GRAPHIC CHARACTER, p. 5-139, Note 1 (continued p. 5-140)")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.6.4 Insert/Replace Mode (IRM) (\"Characters moved past the right margin are lost\")"))
-  :status :verified-provisional
+  :status :verified
   :notes "ECMA-48 7.2.10 says only that the character is inserted; that the shifted-out character is lost at the right margin is DEC's (VT102 User Guide: characters moved past the right margin are lost). IRM itself shifting the line is ecma-48's rule. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report."
   :tests ((test :slug :at-right-edge :kind :grid
             :steps ((:send (:csi "3;999" #\H) (:csi "4" #\D) (:text "ABCDE")
@@ -507,7 +507,7 @@
   :sources ((:doc :dec-std-070 :where "Chapter 5, 5.11 Editing Functions, INSERT OR REPLACE GRAPHIC CHARACTER, p. 5-139 and algorithm p. 5-141")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.22 Inserting and Replacing Characters, Insertion-Replacement Mode (IRM)")
             (:doc :dec-std-070 :where "Appendix D, D.6 Auto Wrap Mode, D.6.1 Description (the Last Column Flag), p. D-13"))
-  :status :verified-provisional
+  :status :verified
   :notes "STD 070 uses one procedure for replace and insert: the mode changes only whether the line shifts, then the Active Position advances (or sets the Last Column Flag) the same way. The VT102 User Guide describes insert mode only as moving the old characters right; it does not state the cursor rule, and is cited as the VT102's description of the mode. Content uses grid readback or calibrated checksum readback. Xterm checksum reads select csBYTE to follow shifted cells; capped Level 1/2 runs still hide this later report."
   :tests ((test :slug :advance :kind :cursor
             :steps ((:send (:csi "5;1" #\H) (:text "abcdef") (:csi "5;3" #\H)

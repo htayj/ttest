@@ -43,4 +43,4 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/erase/decsc-saves-protection-state` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DECSCA: CSI Ps" q`, `ESC 7NAMEDECSC`, `ESC 8NAMEDECRC`</sub>
+<sub>`dec-vt220/erase/decsc-saves-protection-state` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `DECSCA: CSI Ps" q`, `ESC 7NAMEDECSC`, `ESC 8NAMEDECRC`</sub>

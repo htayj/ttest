@@ -44,4 +44,4 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `ECH: CSI Pn X`</sub>
+<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `ECH: CSI Pn X`</sub>

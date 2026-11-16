@@ -44,4 +44,4 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/reports/da2-reply-shape` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DA2: CSI >Ps c`</sub>
+<sub>`dec-vt220/reports/da2-reply-shape` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `DA2: CSI >Ps c`</sub>

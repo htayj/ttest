@@ -45,4 +45,4 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DECSED: CSI ?Ps J`, `DECSCA: CSI Ps" q`</sub>
+<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `DECSED: CSI ?Ps J`, `DECSCA: CSI Ps" q`</sub>

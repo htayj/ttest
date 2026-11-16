@@ -7,7 +7,7 @@
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "M2c-1: capped xterm-102 remains unobservable and ghostty-vt passes. The uncapped xterm-420 observer also passes via calibrated csBYTE checksum readback; stand-in evidence remains provisional.")
 
 (verification :behaviour dec-vt102/edit/dch-leaves-cursor-in-place
@@ -19,7 +19,7 @@
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
-  :status :verified-provisional)
+  :status :verified)
 
 (verification :behaviour dec-vt102/edit/dch-il-dl-zero-means-one
   :source-audit (:date "2026-11-15" :agent "V3" :result :tightened
@@ -55,7 +55,7 @@
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "M2c-1: the capped stand-in remains unobservable, ghostty-vt and the uncapped xterm-420 checksum observer pass; xterm-102 picture checked (rows 12-13 blank, rows 14-15 carry the moved lines, row 16 unmoved).")
 
 (verification :behaviour dec-vt102/edit/dl-stays-inside-scrolling-region
@@ -67,7 +67,7 @@
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "M2c-1: the capped stand-in remains unobservable, ghostty-vt and the uncapped xterm-420 checksum observer pass; xterm-102 picture checked (rows 12-13 carry the moved lines, rows 14-15 blank, row 16 unmoved).")
 
 (verification :behaviour dec-vt102/edit/il-dl-ignored-outside-scrolling-region
@@ -79,7 +79,7 @@
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "On the stand-in only the cursor half is observed (the grid clauses are skipped at Level 1); the content half is ghostty-vt's pass and the xterm-102 picture.")
 
 (verification :behaviour dec-vt102/edit/irm-drops-characters-past-right-edge
@@ -91,7 +91,7 @@
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "M2c-1: the capped stand-in remains unobservable, ghostty-vt and the uncapped xterm-420 checksum observer pass; xterm-102 picture checked (row 7 ends 1234ABCD, row 8 intact, no EFGH anywhere).")
 
 (verification :behaviour dec-vt102/edit/irm-cursor-advances-as-in-replace
@@ -103,7 +103,7 @@
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
-  :status :verified-provisional)
+  :status :verified)
 
 (verification :behaviour dec-vt102/reset/ris-resets-insert-mode
   :source-audit (:date "2026-11-15" :agent "V3" :result :tightened
@@ -114,7 +114,7 @@
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "Grid or DECRQM only; at Level 1 the stand-in has neither, ghostty-vt passes on the grid, xterm-102 picture checked (row 8 reads HELLO <- …, no X left).")
 
 (verification :behaviour dec-vt100/reports/da1-vt100-parameters

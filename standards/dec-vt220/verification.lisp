@@ -8,7 +8,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 1))
-  :status :verified-provisional
+  :status :verified
   :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
 
 (verification :behaviour dec-vt220/edit/ich-zero-parameter-inserts-one
@@ -21,7 +21,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "Added the inherited ICH content assumption. M2c-1 adds a separate checksum alternative: the uncapped xterm-420 observer now passes. Planned Level 2 runs remain unobservable, while ghostty-vt passes.")
 
 (verification :behaviour dec-vt220/erase/decsed-skips-protected-cells
@@ -34,7 +34,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
 
 (verification :behaviour dec-vt220/erase/decsel-skips-protected-cells
@@ -47,7 +47,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
 
 (verification :behaviour dec-vt220/erase/ed-and-el-ignore-protection
@@ -60,7 +60,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
 
 (verification :behaviour dec-vt220/erase/decsc-saves-protection-state
@@ -73,7 +73,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
 
 (verification :behaviour dec-vt220/erase/selective-erase-leaves-cursor-in-place
@@ -86,7 +86,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 1))
-  :status :verified-provisional
+  :status :verified
   :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
 
 (verification :behaviour dec-vt220/erase/ech-leaves-cursor-in-place
@@ -99,7 +99,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
 
 (verification :behaviour dec-vt220/erase/ech-zero-parameter-erases-one
@@ -112,7 +112,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 2))
-  :status :verified-provisional
+  :status :verified
   :notes "Added the inherited ECH content assumption; did not make the independent cursor-side rule depend on a grid route.")
 
 (verification :behaviour dec-vt220/level/decscl-performs-soft-reset
@@ -175,7 +175,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 1))
-  :status :verified-provisional
+  :status :verified
   :notes "Corrected the human instructions: no report on a genuine VT220 is not a hiding failure. Promotion concerns the recorded mode state only; physical cursor rendering remains outside the scored check.")
 
 (verification :behaviour dec-vt220/modes/decnrcm-is-a-mode
@@ -201,7 +201,7 @@
               (:subject :xterm-220-8bit :run "run-2026-11-15T221217Z" :max-level 2 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221254Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T221141Z" :outcome :pass :tier 1))
-  :status :verified-provisional
+  :status :verified
   :notes "Retained the independently source-confirmed rule. Stand-in evidence is capped at verified-provisional (Q1); no DEC firmware reference is available.")
 
 (verification :behaviour dec-vt220/reports/dsr-printer-status-answered

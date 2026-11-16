@@ -50,4 +50,4 @@ Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status verified-provisional · origin dec-vt102 · home `dec-vt102` · sequences `IL: CSI Pn L`, `DECSTBM: CSI Pt;Pb r`</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status verified · origin dec-vt102 · home `dec-vt102` · sequences `IL: CSI Pn L`, `DECSTBM: CSI Pt;Pb r`</sub>

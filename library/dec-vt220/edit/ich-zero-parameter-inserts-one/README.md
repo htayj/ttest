@@ -46,4 +46,4 @@ Captured on **libghostty-vt, Ghostty's terminal library (no window) (stand-in)**
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `ICH: CSI Pn @`</sub>
+<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `ICH: CSI Pn @`</sub>

@@ -44,4 +44,4 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/edit/ich-leaves-cursor-in-place` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `ICH: CSI Pn @`</sub>
+<sub>`dec-vt220/edit/ich-leaves-cursor-in-place` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `ICH: CSI Pn @`</sub>

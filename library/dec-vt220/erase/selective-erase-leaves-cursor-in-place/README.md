@@ -43,4 +43,4 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/erase/selective-erase-leaves-cursor-in-place` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DECSED: CSI ?Ps J`, `DECSEL: CSI ?Ps K`</sub>
+<sub>`dec-vt220/erase/selective-erase-leaves-cursor-in-place` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `DECSED: CSI ?Ps J`, `DECSEL: CSI ?Ps K`</sub>

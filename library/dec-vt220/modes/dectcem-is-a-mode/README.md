@@ -44,4 +44,4 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/modes/dectcem-is-a-mode` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DECTCEM: CSI ?25 h`</sub>
+<sub>`dec-vt220/modes/dectcem-is-a-mode` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `DECTCEM: CSI ?25 h`</sub>

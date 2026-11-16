@@ -13,7 +13,7 @@
             (:doc :dec-std-070 :where "Chapter 5, SELECTIVE ERASE IN DISPLAY DECSED, p. 5-162")
             (:doc :dec-vt510-doc :where "DECSED—Selective Erase in Display")
             (:doc :ctlseqs :where "CSI ? Ps J"))
-  :status :verified-provisional
+  :status :verified
   :tests ((test :slug :below :kind :grid
             :steps ((:send (:csi "2;1" #\H) (:text "zz")
                            (:csi "3;1" #\H) (:text "ab") (:csi "1\"" #\q) (:text "CD") (:csi "0\"" #\q) (:text "ef")
@@ -71,7 +71,7 @@
             (:doc :dec-std-070 :where "Chapter 5, SELECTIVE ERASE IN LINE DECSEL, p. 5-159")
             (:doc :dec-vt510-doc :where "DECSEL—Selective Erase in Line")
             (:doc :ctlseqs :where "CSI ? Ps K"))
-  :status :verified-provisional
+  :status :verified
   :tests ((test :slug :to-end :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "ab") (:csi "1\"" #\q) (:text "CD") (:csi "0\"" #\q) (:text "ef")
                            (:csi "4;1" #\H) (:text "gh")
@@ -125,7 +125,7 @@
             (:doc :dec-std-070 :where "Chapter 5, ERASE IN LINE EL, p. 5-154")
             (:doc :dec-vt510-doc :where "DECSCA—Select Character Protection Attribute")
             (:doc :ctlseqs :where "CSI Ps \" q"))
-  :status :verified-provisional
+  :status :verified
   :notes "The VT220 manual says DECSCA marks characters as not erasable \"by DECSEL/DECSED\" only, and STD 070's ED and EL set every position in their range to the empty state (empty character, rendition and attribute) with no protection test. ECMA-48's ERM/SPA guarded areas are a different mechanism and are not involved."
   :tests ((test :slug :el :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:csi "1\"" #\q) (:text "PROT") (:csi "0\"" #\q)
@@ -167,7 +167,7 @@
   :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.7 Cursor Positioning, Save Cursor (DECSC), state of selective erase")
             (:doc :dec-vt220-doc :where "Chapter 4, 4.18.1 Soft Terminal Reset (DECSTR), Table 4-10, Save Cursor State, Selective erase attribute bit write state")
             (:doc :dec-std-070 :where "Chapter 5, SAVE CURSOR DECSC, p. 5-187"))
-  :status :verified-provisional
+  :status :verified
   :tests ((test :slug :protection-restored :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:csi "1\"" #\q) (:esc "7") (:csi "0\"" #\q) (:csi "10;1" #\H)
                            (:esc "8") (:text "abc") (:csi "0\"" #\q)
@@ -213,7 +213,7 @@
   :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.12 Erasing (\"The cursor position does not change when erasing characters or lines\")")
             (:doc :dec-std-070 :where "Chapter 5, SELECTIVE ERASE IN DISPLAY DECSED, p. 5-162")
             (:doc :dec-std-070 :where "Chapter 5, SELECTIVE ERASE IN LINE DECSEL, p. 5-159"))
-  :status :verified-provisional
+  :status :verified
   :tests ((test :slug :decsed :kind :cursor
             :steps ((:send (:csi "7;20" #\H) (:csi "?" #\J))
                     (:expect-cursor 7 20)
@@ -263,7 +263,7 @@
   :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.12 Erasing, Erase Character (ECH)")
             (:doc :dec-std-070 :where "Chapter 5, ERASE CHARACTER ECH, p. 5-152")
             (:doc :ecma-48-5 :where "8.3.38 ECH, p. 41"))
-  :status :verified-provisional
+  :status :verified
   :notes "ECMA-48 8.3.38 says only which positions become erased; the VT220 manual adds that the cursor remains in the same position, and STD 070 that the Active Position does not move. The VT510 manual's ECH page says nothing about the cursor, so it is not cited for this rule."
   :tests ((test :slug :cursor :kind :cursor
             :steps ((:send (:csi "5;10" #\H) (:csi "3" #\X))
@@ -303,7 +303,7 @@
             (:doc :dec-std-070 :where "Chapter 5, ERASE CHARACTER ECH, p. 5-152")
             (:doc :dec-vt510-doc :where "ECH—Erase Character, Parameters")
             (:doc :ecma-48-5 :where "8.3.38 ECH, p. 41"))
-  :status :verified-provisional
+  :status :verified
   :notes "ECMA-48 gives only the default (1) for an omitted parameter; 0 meaning 1 is the VT220 manual's rule (\"A parameter of 0 or 1 erases a single character\"), repeated by STD 070 and the VT510 manual. The omitted-parameter case is ecma-48/erase/ech-erases-characters-at-cursor's."
   :tests ((test :slug :zero :kind :grid
             :steps ((:send (:csi "3;1" #\H) (:text "abcdef") (:csi "3;2" #\H) (:csi "0" #\X))
