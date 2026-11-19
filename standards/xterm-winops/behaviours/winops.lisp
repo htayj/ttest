@@ -10,7 +10,7 @@
   :area :winops :observability (:reply) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 1 8, Report the size of the text area in characters")
             (:doc :xterm-man :where "RESOURCES, VT100 Widget Resources, allowWindowOps"))
-  :status :verified
+  :status :verified-provisional
   :notes "Window operations may be switched off by the user (xterm's allowWindowOps and disallowedWindowOps resources); xterm-420 allows them. The test expects the 24 by 80 geometry every ttest harness starts its terminals with."
   :tests ((test :slug :size :kind :reply :geometry (24 80)
             :steps ((:send (:csi "18" #\t))
@@ -74,7 +74,7 @@
   :area :winops :observability (:reply) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 1 4, Report xterm text area size in pixels")
             (:doc :ctlseqs :where "Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 1 6, Report xterm character cell size in pixels"))
-  :status :verified
+  :status :verified-provisional
   :notes "Op 14 is SunView's, op 16 xterm's (ctlseqs history); they are one behaviour because both answer with pixel sizes and fail together on terminals that have no pixel geometry. Pixel sizes depend on the font, so the scored tests check the reply's form."
   :tests ((test :slug :text-area :kind :reply
             :steps ((:send (:csi "14" #\t))
@@ -112,7 +112,7 @@
   :sequences ((:csi "11" #\t :name "XTWINOPS"))
   :area :winops :observability (:reply) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 1 1, Report xterm window state"))
-  :status :verified
+  :status :verified-provisional
   :notes "ttest's harnesses run every terminal in an open window, so the expected answer is 1. A terminal without a window of its own (a library backend, a console) has nothing to report and may leave the question unanswered, which scores as unsupported."
   :tests ((test :slug :open-window :kind :reply
             :steps ((:send (:csi "11" #\t))

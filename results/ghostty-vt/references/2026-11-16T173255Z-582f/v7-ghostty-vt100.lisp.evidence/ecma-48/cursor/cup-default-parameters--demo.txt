@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|A     B  <- an A should cover the first dot and a B the second                  |
+|                                                                                |
+|Leaving out the row or column of a cursor jump                                  |
+|                                                                                |
+|A: a jump with no numbers at all          -> row 1, column 1                    |
+|B: a jump with only a column, 7           -> row 1, column 7                    |
+|C: a jump with row 10 and an empty column -> row 10, column 1                   |
+|D: a jump with only a row, 12             -> row 12, column 1                   |
+|                                                                                |
+|C  <- C should cover this dot                                                   |
+|                                                                                |
+|D  <- D should cover this dot                                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Letters that land here missed their jump:                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

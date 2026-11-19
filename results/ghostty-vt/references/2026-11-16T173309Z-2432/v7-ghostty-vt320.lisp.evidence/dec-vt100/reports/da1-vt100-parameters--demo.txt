@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 41
++--------------------------------------------------------------------------------+
+|Identifying as a VT300-series terminal                                          |
+|                                                                                |
+|The terminal was asked what kind of device it is.                               |
+|                                                                                |
+|Correct answer:      ESC [ ? 6 3 ; ... c                                        |
+|Terminal answered:   ESC [ ? 6 2 ; 2 2 c                                        |
+|                                                                                |
+|                                                                                |
+|63 means a Level 3 (VT300-series) terminal; the numbers after it list           |
+|optional features and may differ.                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

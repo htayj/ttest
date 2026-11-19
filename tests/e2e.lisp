@@ -84,6 +84,52 @@
            (fail (t::e2e-x11-assert-input-released) t::protocol-error))
       (setf (symbol-function 't::e2e-x11-command) command))))
 
+(define-test e2e-primary-acquisition-deadline
+  :parent e2e
+  (dolist (scenario '(:stalled :exited :dies-during :late-exact :flood :wrong :nonzero :exact :large))
+    (let* ((context (t::make-e2e-context))
+           (text (if (eq scenario :large) (make-string 5000 :initial-element #\x) "exact"))
+           (owner (t::e2e-launch-owned-program
+                   (case scenario
+                     (:exited '("sh" "-c" "echo owner-exited >&2; exit 7"))
+                     (:dies-during '("sh" "-c" "sleep 0.08; echo owner-exited >&2; exit 7"))
+                     (otherwise '("sleep" "60")))
+                   :output nil :error-output :stream)))
+      (unwind-protect
+           (progn
+             (when (eq scenario :exited) (uiop:wait-process owner))
+             (let* ((start (get-internal-real-time))
+                    (reader (case scenario
+                              ((:stalled :dies-during) '("sh" "-c" "echo stalled >&2; exec sleep 60"))
+                              (:late-exact '("sh" "-c" "sleep 0.3; printf exact"))
+                              (:flood '("sh" "-c" "while :; do printf 1234567890; printf 1234567890 >&2; done"))
+                              (:wrong '("sh" "-c" "printf wrong; printf reader-error >&2"))
+                              (:nonzero '("sh" "-c" "printf exact; exit 9"))
+                              (otherwise (list "printf" "%s" text))))
+                    (action (lambda () (t::e2e-x11-acquire-primary
+                                        context owner text :deadline (t::deadline-after 0.2)
+                                        :reader reader :state-reader '("printf" "(:primary 42)")))))
+               (if (member scenario '(:exact :large)) (true (funcall action))
+                   (fail (funcall action) t::protocol-error))
+               (true (< (/ (- (get-internal-real-time) start) internal-time-units-per-second) 1.5))
+               (let* ((diagnostic (t::e2e-context-value context :primary-diagnostic))
+                      (readers (getf diagnostic :readers)))
+                 (is eq (not (null (member scenario '(:exact :large)))) (getf diagnostic :success))
+                 (true (<= (length readers) 8))
+                 (true (every (lambda (reader) (and (<= (length (getf reader :stdout)) 1024)
+                                                   (<= (length (getf reader :stderr)) 1024))) readers))
+                 (case scenario
+                   (:stalled (is eq :deadline (getf (car (last readers)) :status))
+                             (is equal (format nil "stalled~%") (getf (first readers) :stderr)))
+                   ((:exited :dies-during) (false (getf diagnostic :owner-live))
+                                          (is = 7 (getf diagnostic :owner-status))
+                                          (true (search "owner-exited" (getf diagnostic :owner-stderr))))
+                   ((:late-exact :flood) (is eq :deadline (getf (car (last readers)) :status)))
+                   (:wrong (is equal "wrong" (getf (first readers) :stdout)))
+                   (:nonzero (is = 9 (getf (first readers) :status)))
+                   (otherwise (is equal "(:primary 42)" (getf (getf diagnostic :selection-state) :stdout)))))))
+        (t::e2e-stop-process owner)))))
+
 (define-test e2e-owned-mount-boundary
   :parent e2e-case-isolation
   (let ((mountinfo (format nil "1 2 0:3 / /owned/runtime/doc rw - fuse.portal portal rw~%2 3 0:4 / /owned-other/runtime/doc rw - fuse.portal portal rw~%3 4 0:5 / /owned/with\\040space/doc rw - fuse.portal portal rw~%")))
@@ -558,6 +604,8 @@
                     (rendered (format nil "~S~{~A~}" (getf spec :argv)
                                       (mapcar #'uiop:read-file-string (getf spec :config-files)))))
                (true (search "13" rendered))
+               (when (eq adapter :ghostty)
+                 (true (search "keybind = ctrl+shift+i=unbind" rendered)))
                (unless (eq adapter :st) (true (search "010101" rendered)))
                (is equal '("runner") (last (getf spec :argv)))
                (false (getf spec :capabilities))))
@@ -836,6 +884,16 @@
                        ("*cursorBlink: 7") ("*allowSendEvents: true") ("*printerFormFeed: true")
                        ("*keyboardType: vt220" "*keyboardType: vt220") ("*cursorBlink: false\n*allowSendEvents: true")))
     (fail (t::e2e-xterm-subject-resources (list :xrm resources)) t::protocol-error)))
+
+(define-test e2e-x11-physical-keypad-identities
+  :parent e2e-case-isolation
+  (loop for key in '(:kp-0 :kp-1 :kp-2 :kp-3 :kp-4 :kp-5 :kp-6 :kp-7 :kp-8 :kp-9)
+        for expected in '("KP_Insert" "KP_End" "KP_Down" "KP_Next" "KP_Left"
+                          "KP_Begin" "KP_Right" "KP_Home" "KP_Up" "KP_Prior")
+        do (is equal expected (t::e2e-x11-key-name key)))
+  (is equal "KP_Delete" (t::e2e-x11-key-name :kp-decimal))
+  (is equal "KP_Enter" (t::e2e-x11-key-name :kp-enter))
+  (is equal "KP_Add" (t::e2e-x11-key-name :kp-add)))
 
 (define-test e2e-x11-lock-restoration
   :parent e2e-case-isolation

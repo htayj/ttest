@@ -8,9 +8,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-exceptions" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-exceptions.lisp.repeat" :outcome :pass
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173040Z-5978/ghostty-demo-exceptions" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173040Z-5978/ghostty-demo-exceptions.lisp.repeat" :outcome :pass
    :tier 1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -25,9 +25,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-hangul" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-hangul.lisp.repeat" :outcome :pass
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173105Z-af2c/ghostty-demo-hangul" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173105Z-af2c/ghostty-demo-hangul.lisp.repeat" :outcome :pass
    :tier 1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -42,9 +42,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-indic" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-indic.lisp.repeat" :outcome :pass :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173132Z-4be0/ghostty-demo-indic" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173132Z-4be0/ghostty-demo-indic.lisp.repeat" :outcome :pass :tier
    1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -59,9 +59,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-marks" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-marks.lisp.repeat" :outcome :pass :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173156Z-ced0/ghostty-demo-marks" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173156Z-ced0/ghostty-demo-marks.lisp.repeat" :outcome :pass :tier
    1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -76,9 +76,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-modifiers" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-modifiers.lisp.repeat" :outcome :fail
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173220Z-0f24/ghostty-demo-modifiers" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173220Z-0f24/ghostty-demo-modifiers.lisp.repeat" :outcome :fail
    :tier 1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -93,9 +93,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-narrow" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-narrow.lisp.repeat" :outcome :pass
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173247Z-ce42/ghostty-demo-narrow" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173247Z-ce42/ghostty-demo-narrow.lisp.repeat" :outcome :pass
    :tier 1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -110,9 +110,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-regional" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-regional.lisp.repeat" :outcome :fail
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173310Z-454a/ghostty-demo-regional" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173310Z-454a/ghostty-demo-regional.lisp.repeat" :outcome :fail
    :tier 1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -127,9 +127,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-spacing-marks" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-spacing-marks.lisp.repeat" :outcome
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173333Z-91f5/ghostty-demo-spacing-marks" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173333Z-91f5/ghostty-demo-spacing-marks.lisp.repeat" :outcome
    :fail :tier 1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -144,9 +144,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-vs15" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-vs15.lisp.repeat" :outcome :fail :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173356Z-12f7/ghostty-demo-vs15" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173356Z-12f7/ghostty-demo-vs15.lisp.repeat" :outcome :fail :tier
    1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -161,9 +161,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-vs16" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-vs16.lisp.repeat" :outcome :fail :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173419Z-4daf/ghostty-demo-vs16" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173419Z-4daf/ghostty-demo-vs16.lisp.repeat" :outcome :fail :tier
    1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -178,9 +178,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-wide" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-demo-wide.lisp.repeat" :outcome :pass :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173444Z-b02d/ghostty-demo-wide" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173444Z-b02d/ghostty-demo-wide.lisp.repeat" :outcome :pass :tier
    1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")
@@ -195,9 +195,9 @@
    :agrees t :notes
    "Bounded algorithm fixtures agree except the six documented leading-virama vectors, which remain excluded from terminal sampling. This is not a terminal-reference claim."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-zwj" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-demo-zwj.lisp.repeat" :outcome :fail :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T171604Z-4132/ghostty-vt-wcwidth-spec" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173508Z-9b65/ghostty-demo-zwj" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T173508Z-9b65/ghostty-demo-zwj.lisp.repeat" :outcome :fail :tier
    1))
  :status :draft :notes
  "The reference is the pinned numerical algorithm, not a terminal. All terminal/library rows are cross-checks and remain draft. The 330-candidate manifest has 286 eligible samples and 44 oracle-only exclusions; every eligible sample maps exactly once to a canonical case. No full-Unicode or terminal-version claim. Missing CPR is never zero. Production width-observer/advance-label integration remains open. References were emitted with bin/ttest verify --from-runs; acquisition details and blockers are in private-docs/m3-jobs/m3b-V5.org. Scratch-only until M3c import.")

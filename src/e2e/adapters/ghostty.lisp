@@ -8,7 +8,7 @@
         (format nil "group.ttest.~A" (e2e-x11-safe-name (e2e-context-value context :window-class))))
   (let ((file (e2e-x11-config-file context "ghostty.conf"
                 (with-output-to-string (out)
-                  (format out "font-family = DejaVu Sans Mono~%font-family-bold = DejaVu Sans Mono~%font-family-italic = DejaVu Sans Mono~%font-family-bold-italic = DejaVu Sans Mono~%font-size = ~D~%font-feature = -calt~%font-feature = -liga~%font-feature = -clig~%cursor-style-blink = false~%window-width = ~D~%window-height = ~D~%window-padding-x = 0~%window-padding-y = 0~%window-decoration = false~%shell-integration = none~%vt-xt-checksum-report = true~%confirm-close-surface = false~%gtk-single-instance = false~%resize-overlay = never~%scrollbar = never~%background = #~A~%foreground = #~A~%class = ~A~%"
+                  (format out "font-family = DejaVu Sans Mono~%font-family-bold = DejaVu Sans Mono~%font-family-italic = DejaVu Sans Mono~%font-family-bold-italic = DejaVu Sans Mono~%font-size = ~D~%font-feature = -calt~%font-feature = -liga~%font-feature = -clig~%cursor-style-blink = false~%window-width = ~D~%window-height = ~D~%window-padding-x = 0~%window-padding-y = 0~%window-decoration = false~%shell-integration = none~%keybind = ctrl+shift+i=unbind~%vt-xt-checksum-report = true~%confirm-close-surface = false~%gtk-single-instance = false~%resize-overlay = never~%scrollbar = never~%background = #~A~%foreground = #~A~%class = ~A~%"
                           (e2e-policy-value context :font-size 12)
                           (second (e2e-policy-value context :geometry '(24 80)))
                           (first (e2e-policy-value context :geometry '(24 80)))

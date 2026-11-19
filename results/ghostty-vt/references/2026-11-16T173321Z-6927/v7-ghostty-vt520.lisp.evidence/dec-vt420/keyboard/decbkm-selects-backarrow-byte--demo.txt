@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 29
++--------------------------------------------------------------------------------+
+|Backarrow can send Backspace or Delete                                          |
+|                                                                                |
+|Gesture: Backspace; mode set                                                    |
+|Expected escaped bytes: 0x08                                                    |
+|Observed escaped bytes: 0x08                                                    |
+|                                                                                |
+|Gesture: Backspace; mode reset                                                  |
+|Expected escaped bytes: 0x7F                                                    |
+|Observed escaped bytes: 0x7F                                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

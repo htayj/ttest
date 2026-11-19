@@ -26,6 +26,8 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt520-cursor-decscusr-selects-block-styles) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/cursor/decscusr-selects-block-styles--demo.gif"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/cursor/decscusr-selects-block-styles--demo.gif" alt="animation demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt520-cursor-decscusr-selects-block-styles) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/cursor/decscusr-selects-block-styles--demo.gif"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/cursor/decscusr-selects-block-styles--demo.gif" alt="animation demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md)
+
 ## Sources
 
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECSCUSR—Set Cursor Style

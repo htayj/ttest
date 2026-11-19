@@ -1,0 +1,24 @@
+ttest scorecard: foot 1.28.0 against terminal-unicode-core
+run 2026-11-16T200355Z-68cb  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?62;4;22;28;52c  DA2 >1;012800;0c  XTVERSION foot(1.28.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;4;22;28;52c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  terminal-unicode-core        —                  —                    0     0     0     0     0     0     0     0
+  terminal-unicode-core (own)  —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  terminal-unicode-core        — (5/6, n<10)      85.7% (6/7)          7     5     1     0     0     1     0     0
+  terminal-unicode-core (own)  — (5/6, n<10)      85.7% (6/7)          7     5     1     0     0     1     0     0
+
+behaviours
+  pass             terminal-unicode-core/width/clusters               draft
+  pass             terminal-unicode-core/width/disable                draft
+  pass             terminal-unicode-core/width/enable                 draft
+  unobservable     terminal-unicode-core/width/overwrite              draft
+  fail             terminal-unicode-core/width/vs15                   draft
+  pass             terminal-unicode-core/width/vs16                   draft
+  pass             terminal-unicode-core/width/zwj                    draft

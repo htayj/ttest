@@ -1,0 +1,37 @@
+ttest scorecard: urxvt 9.31 against kitty-keyboard-protocol
+run 2026-11-17T081546Z-9ade  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?1;2c  DA2 >85;95;0c  XTVERSION none  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?1;2c (DEC Level 1)
+routes: decrqm :answered  decrqss :unanswered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-keyboard-protocol      10.5% (2/19)       100% (19/19)        19     2     7     0    10     0     0     0
+  kitty-keyboard-protocol (own) 10.5% (2/19)       100% (19/19)        19     2     7     0    10     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-keyboard-protocol      10.5% (2/19)       95% (19/20)         20     2     7     0    10     1     0     0
+  kitty-keyboard-protocol (own) 10.5% (2/19)       95% (19/20)         20     2     7     0    10     1     0     0
+
+behaviours
+  fail             kitty-keyboard-protocol/keyboard/all-keys-as-escape verified
+  fail             kitty-keyboard-protocol/keyboard/alternate-key-identity verified
+  fail             kitty-keyboard-protocol/keyboard/associated-text   verified
+  unsupported      kitty-keyboard-protocol/keyboard/clear-selected-flags verified
+  fail             kitty-keyboard-protocol/keyboard/disambiguated-control-i verified
+  fail             kitty-keyboard-protocol/keyboard/disambiguated-escape verified
+  pass             kitty-keyboard-protocol/keyboard/functional-key-table verified
+  unsupported      kitty-keyboard-protocol/keyboard/independent-screen-stacks verified
+  pass             kitty-keyboard-protocol/keyboard/legacy-enter-exception verified
+  fail             kitty-keyboard-protocol/keyboard/modifier-mask     verified
+  unsupported      kitty-keyboard-protocol/keyboard/multi-pop         verified
+  unsupported      kitty-keyboard-protocol/keyboard/nested-stack      verified
+  unsupported      kitty-keyboard-protocol/keyboard/or-flags          verified
+  unsupported      kitty-keyboard-protocol/keyboard/pop-default-one   verified
+  unsupported      kitty-keyboard-protocol/keyboard/push-default-zero verified
+  unsupported      kitty-keyboard-protocol/keyboard/query-current-flags verified
+  fail             kitty-keyboard-protocol/keyboard/release-event     verified
+  unobservable     kitty-keyboard-protocol/keyboard/repeat-event      draft
+  unsupported      kitty-keyboard-protocol/keyboard/replace-flags     verified
+  unsupported      kitty-keyboard-protocol/keyboard/stack-underflow   verified

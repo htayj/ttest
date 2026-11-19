@@ -37,6 +37,8 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt220-level-decscl-performs-soft-reset) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt220-level-decscl-performs-soft-reset) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt420](../../../../results/matrix/xterm-520--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt420](../../../../results/matrix/xterm-525--dec-vt420.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md)
+
 ## Sources
 
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — Chapter 4, 4.5 Select C1 Controls, DECSCL soft-reset comparison

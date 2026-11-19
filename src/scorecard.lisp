@@ -884,7 +884,7 @@
   (let ((mismatches (getf score :known-mismatches :absent)))
     (unless (eq mismatches :absent)
       (list (list :heading 3 (inlines "Known-gap ratchet"))
-            (list :paragraph (inlines "The ratchet compares this run with the recorded known gaps; a mismatch means a test got better or worse than recorded."))
+            (list :paragraph (inlines "The ratchet compares recorded outcomes, not just terminal defects. An unobservable case can differ from its expected outcome because a prerequisite failed; a missing case was not in this selection. Neither is a measured change in terminal behaviour."))
             (if mismatches
                 (list :table (mapcar #'inlines '("test" "expected" "got"))
                       (loop for (test-id expected actual) in mismatches

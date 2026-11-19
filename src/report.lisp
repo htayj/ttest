@@ -58,10 +58,17 @@
 (defun run-prune-plan (catalog root)
   (let ((keep (make-hash-table :test 'equal))
         (groups (make-hash-table :test 'equal))
+        (archived (make-hash-table :test 'equal))
         (runs (mapcar (lambda (path) (cons path (read-run path))) (run-pathnames root))))
     (labels ((retain (path)
                (when path
                  (setf (gethash (root-relative path root) keep) t))))
+      (map-acquisitions root (lambda (path run repeat lane)
+                               (declare (ignore lane))
+                               (let ((relative (root-relative path root)))
+                                 (setf (gethash (run-id run) archived) t (gethash relative archived) t
+                                       (gethash relative keep) t (gethash relative groups) (list path))
+                                 (when repeat (setf (gethash (run-id repeat) archived) t)))))
       (dolist (entry (latest-runs catalog root))
         (retain (getf entry :path)))
       (dolist (record (catalog-verifications catalog))
@@ -85,9 +92,10 @@
       (dolist (file (directory (merge-pathnames "goldens/**/baseline.lisp" root)))
         (let ((baseline (read-golden file)))
           (dolist (name (getf baseline :source-runs))
-            (unless (some (lambda (entry)
-                            (or (equal name (run-id (cdr entry)))
-                                (equal name (root-relative (car entry) root)))) runs)
+            (unless (or (gethash name archived)
+                        (some (lambda (entry)
+                                (or (equal name (run-id (cdr entry)))
+                                    (equal name (root-relative (car entry) root)))) runs))
               (error "Baseline provenance references a missing run; pruning refused"))
             (dolist (entry runs)
               (when (or (equal name (run-id (cdr entry)))
@@ -331,7 +339,7 @@
   (let ((rows (behaviour-run-rows behaviour-id runs)))
     (list (list :heading 2 (inlines "How scored terminals did"))
           (if (null rows)
-              (list :paragraph (inlines "No scored run includes this behaviour yet."))
+              (list :paragraph (inlines "No whole-standard score is shown for this behaviour."))
               (list :table (mapcar #'inlines '("terminal" "scored against" "outcome" "evidence"))
                     (loop for (scored . entry) in rows
                           for run = (getf scored :run)
@@ -359,7 +367,7 @@
          (format nil "disputed between ~{~A~^, ~}" (rest origin)))
         (t (princ-to-string origin))))
 
-(defun behaviour-document (catalog behaviour runs library-directory)
+(defun behaviour-document (catalog behaviour runs library-directory &optional acquisition-groups)
   (let* ((id (behaviour-id behaviour))
          (fields (plain-fields behaviour nil))
          (title (getf fields :plain-title)))
@@ -380,6 +388,11 @@
       (loop for override in (overrides-of catalog id)
             append (override-section-blocks catalog behaviour override library-directory))
       (run-rows-blocks catalog id runs)
+      (when acquisition-groups
+        (list (list :paragraph
+                    (inlines "Selected cold-run evidence: "
+                             (join-inlines (loop for group in (sort (copy-list acquisition-groups) #'string<)
+                                                 collect (inlines (list :link (list :acquisition group) group))) ", ")))))
       (sources-blocks catalog (behaviour-sources behaviour) 2)
       (list (list :paragraph (inlines '(:link (:library) "All behaviours") " · "
                                       '(:link (:standards) "all standards")))
@@ -503,7 +516,7 @@
           :align '(:left :left :left :right :left :right :right :left)))))
 
 (defun library-documents (catalog root library-directory)
-  (let ((runs (scored-runs catalog root)))
+  (let ((runs (scored-runs catalog root)) (groups (behaviour-acquisition-groups root)))
     (sort (append (list (list "README.md" "library/index.html" '("library")
                               (library-index-document catalog library-directory) :library)
                         (list "standards.md" "library/standards.html" '("library")
@@ -513,7 +526,7 @@
                         collect (list (format nil "~A/README.md" id)
                                       (format nil "library/~A/index.html" id)
                                       (behaviour-location id)
-                                      (behaviour-document catalog behaviour runs library-directory)
+                                      (behaviour-document catalog behaviour runs library-directory (gethash id groups))
                                       :library)))
           #'string< :key #'first)))
 
@@ -664,7 +677,7 @@
                         (case-steps test))))
            (or (and override (override-tests override)) (behaviour-tests behaviour))))
 
-(defun import-exemplars (catalog run-path library-directory &key storage-admission)
+(defun import-exemplars (catalog run-path library-directory &key storage-admission selection)
   (let* ((run (read-run run-path))
          (run-directory (uiop:pathname-directory-pathname run-path))
          (overridden (overriding-standards catalog (run-standard-id run))))
@@ -677,7 +690,8 @@
                            (find (ttest-case-id animated) (behaviour-results run id)
                                  :key #'result-test-id :test #'equal)
                            (demo-result (behaviour-results run id)))
-          when (and behaviour (equal (exemplar-system-id exemplar) (run-subject run)))
+          when (and behaviour (equal (exemplar-system-id exemplar) (run-subject run))
+                    (or (not selection) (funcall selection behaviour override-in result)))
             collect (cond ((getf (standard-reference-impl (find-standard catalog (behaviour-home behaviour)))
                                   :unavailable-reference)
                            (refused-import id override-in "origin reference is unavailable; cross-check evidence is not an original exemplar"))
@@ -781,6 +795,9 @@
                          " line appears once verified behaviours exist. "
                          '(:verbatim "A det-score shows as — with the raw count, such as — (6/9, n<10), while fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.")
                          " Click a cell for the full scorecard, with a picture of every demo: a screenshot for terminals with a window, a drawing of the screen contents for libraries without one.")))
+    (when (and (catalog-root catalog) (probe-file (merge-pathnames "results/acquisitions.lisp" (catalog-root catalog))))
+      (list (list :paragraph (inlines '(:link (:acquisition "index") "Cold-run matrix")
+                                      " — selected cases, declared and cross-check families, both cold outcomes, and their captures. These are separate from the latest whole-run scorecards."))))
     (overview-subject-blocks catalog runs)
     (list (list :heading 2 (inlines "Find your way"))
           (list :list (list (inlines '(:link (:library) "Behaviour library")
@@ -990,8 +1007,10 @@
              (case (and behaviour (find id (behaviour-tests behaviour) :key #'ttest-case-id :test #'equal)))
              (step (and case (find :expect-width (ttest-case-steps case) :key #'first))))
         (when step
-          (let ((sample (unicode-width-sample (getf (rest step) :sample) samples)))
-            (list :width :sample (getf sample :id) :advance (getf sample :expected)))))))
+          (let ((sample (width-profile-sample (unicode-width-sample (getf (rest step) :sample) samples)
+                                              (getf (rest step) :profile :wcwidth-spec))))
+            (list :width :sample (getf sample :id) :advance (getf sample :expected)
+                  :profile (getf sample :profile)))))))
 
 (defun unicode-width-summary (results &optional (catalog (load-catalog)))
   (multiple-value-bind (samples header)
@@ -1023,6 +1042,7 @@
                            (when observed (incf (second counts)))
                            (when agreed (incf (first counts)))))
                     collect (list :standard standard :sample id :expected advance
+                                  :profile (getf (rest expected) :profile :wcwidth-spec)
                                   :outcome outcome :observation observation))))
         (list :schema 1 :unicode +unicode-width-version+ :terminal-unicode :unknown
               :spec +unicode-width-spec-revision+ :ucd-files (getf header :ucd-files)

@@ -176,6 +176,43 @@
     (is eq :pass (first result))
     (is = 1 (getf (rest (second result)) :advance))))
 
+(define-test unicode-core-vs15-profile
+  :parent unicode-width
+  (let* ((samples (t::load-unicode-width-samples
+                   (merge-pathnames "standards/wcwidth-spec/samples.lisp" (t::system-root))))
+         (original (t::unicode-width-sample :u00231a-00fe0e samples))
+         (sample (t::width-profile-sample original :terminal-unicode-core-vs15)))
+    (is = 1 (getf original :expected))
+    (is = 2 (getf sample :expected))
+    (is = 1 (getf (t::width-profile-sample original :wcwidth-spec) :expected))
+    (is equal "64f53851ceab9a3cf08db4939bcaef75a0899573" (getf sample :spec))
+    (fail (t::width-profile-sample (t::unicode-width-sample :u000041 samples) :terminal-unicode-core-vs15)
+          t::protocol-error)
+    (false (t::step-problem '(:expect-width :sample :u00231a-00fe0e :profile :terminal-unicode-core-vs15)))
+    (dolist (step '((:expect-width :sample :u000041 :profile :terminal-unicode-core-vs15)
+                    (:expect-width :sample :u00231a-00fe0e :profile :invented)
+                    (:expect-width :sample :u00231a-00fe0e :profile)
+                    (:expect-width :sample :u00231a-00fe0e :expected 2)))
+      (true (t::step-problem step)))
+    (dolist (mode '(0 1 2 3 4 nil))
+      (let ((sent nil) (replies '((10 10) (10 12) (10 10) (10 12))))
+        (multiple-value-bind (outcome actual expected)
+            (t::measure-sample-width nil sample '(24 80)
+                                    :read-cursor (lambda (session) (declare (ignore session)) (values-list (pop replies)))
+                                    :send (lambda (session &rest forms) (declare (ignore session)) (push forms sent))
+                                    :read-mode (lambda (session request) (declare (ignore session request)) mode))
+          (is eq (if (member mode '(1 3)) :pass :unobservable) outcome)
+          (is = 2 (getf (rest expected) :advance))
+          (is eq :terminal-unicode-core-vs15 (getf (rest actual) :profile))
+          (unless (member mode '(1 3)) (false sent)))))
+    (let* ((result (t::make-result :test-id "terminal-unicode-core/width/vs15#demo" :outcome :unsupported))
+           (summary (t::unicode-width-summary (list result)))
+           (measurement (first (getf summary :measurements))))
+      (is = 1 (getf summary :selected))
+      (is = 2 (getf measurement :expected))
+      (is eq :terminal-unicode-core-vs15 (getf measurement :profile))
+      (false (getf measurement :observation)))))
+
 (define-test unicode-width-unobservable-demo-label
   :parent unicode-width
   (dolist (replies '(((10 10) (10 13))

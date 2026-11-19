@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Opening a gap in a row                                                          |
+|                                                                                |
+|The alphabet was written on the lower row below, then five blank characters     |
+|were inserted in front of its letter J, pushing J to Z five columns right.      |
+|                                                                                |
+|                                                                                |
+|Correct result:      ABCDEFGHI     JKLMNOPQRSTUVWXYZ                            |
+|Terminal's result:   ABCDEFGHI     JKLMNOPQRSTUVWXYZ                            |
+|                                                                                |
+|The two lines above should match exactly.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

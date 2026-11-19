@@ -520,9 +520,9 @@
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :pass :tier 1)
-              (:subject :xterm :run "blink-after-native" :outcome :pass :tier 1)
-              (:subject :xterm :run "blink-after-native.lisp.repeat" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "library-ecma48-final" :outcome :pass :tier 1))
+              (:subject :xterm :run "references/2026-11-16T173508Z-6fcf/blink-after-native" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T173508Z-6fcf/blink-after-native.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T173635Z-2759/library-ecma48-final" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar; a still frame cannot establish blinking over time. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction. V8 independently reacquired two cold native xterm animations on 2026-11-16 after replacing the stale pixel ROI with row 6 columns 23-30. Both GIFs decode to 41 frames with two target phases; the word blinks while brackets and surrounding text stay steady. The corrected ROI records 458 changed pixels instead of zero. Existing GIFs, source audit and state verdict are preserved; fresh references were emitted by verify --from-runs. Scratch import remains an M3c requirement.")
 

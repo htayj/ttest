@@ -1,0 +1,18 @@
+ttest scorecard: wezterm 0-unstable-2026-11-08 against wcwidth-spec
+run 2026-11-17T130343Z-53c1  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?65;4;6;18;22;52c  DA2 >1;277;0c  XTVERSION WezTerm 0-unstable-2026-11-08  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;4;6;18;22;52c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  wcwidth-spec                 —                  —                    0     0     0     0     0     0     0     0
+  wcwidth-spec (own)           —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  wcwidth-spec                 — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  wcwidth-spec (own)           — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+
+behaviours
+  pass             wcwidth-spec/width/regional                        draft

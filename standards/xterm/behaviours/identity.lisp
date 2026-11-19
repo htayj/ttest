@@ -10,7 +10,7 @@
   :sequences ((:csi ">0" #\c :name "DA2"))
   :area :queries :observability (:reply) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Functions using CSI, CSI > Ps c, Send Device Attributes (Secondary DA); response CSI > Pp ; Pv ; Pc c"))
-  :status :draft
+  :status :verified
   :notes "This is an xterm-specific narrowing of the inherited DEC reply shape, not a new origin for DA2. The base DEC rule deliberately accepts a variable number of option parameters; it is not changed. No model-number-to-capability inference is made."
   :tests ((test :slug :omitted :kind :reply
             :steps ((:send (:csi ">" #\c))
@@ -41,7 +41,7 @@
   :sequences ((:csi "=0" #\c :name "DA3"))
   :area :queries :observability (:reply) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Functions using CSI, CSI = Ps c, Send Device Attributes (Tertiary DA); xterm uses zeros for the site code and serial number in DECRPTUI"))
-  :status :draft
+  :status :verified
   :notes "DA3 remains DEC VT420-origin. This own clarification specializes its payload for xterm without weakening or rehoming the inherited eight-hex-digit rule. It is tested at the adapter's configured VT420 identity, not as a requirement on xterm's VT100 configuration."
   :tests ((test :slug :omitted :kind :reply
             :steps ((:send (:csi "=" #\c))

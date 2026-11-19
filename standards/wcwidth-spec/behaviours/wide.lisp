@@ -12,7 +12,7 @@
  :encoding-axis :utf-8 :detection :none :sources
  ((:doc :wcwidth-spec-doc :where "Width of 2: East Asian W/F and FULLWIDTH modifier symbols")) :status
  :draft :notes
- "44 independently measured manifest candidates in this family. Every candidate has its own case; oracle-only candidates are never emitted. Mode 2027 is requested off, without asserting off-mode Core semantics. Compared against Unicode 18.0.0, not a terminal version claim. Missing CPR is unobservable, never zero. The pinned manifest fixes all expected values. Explicit CPR assertions substitute for the currently missing :expect-width runtime observer."
+ "44 independently measured manifest candidates in this family. Every candidate has its own case; oracle-only candidates are never emitted. Mode 2027 is requested off, without asserting off-mode Core semantics. Compared against Unicode 18.0.0, not a terminal version claim. Missing CPR is unobservable, never zero. The pinned manifest fixes all expected values. The :expect-width step checks cursor advance only after an ASCII control succeeds."
  :tests
  ((test :slug :u00274e :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
    ((:expect-width :sample :u00274e))

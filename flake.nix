@@ -204,7 +204,7 @@
               done < <(cd "$generated" && rg --files README.md library results -g '*.md' 2>/dev/null | sort)
               while IFS= read -r page; do
                 [ -e "$generated/$page" ] || stale+=("$page")
-              done < <(rg --files library results -g '*.md' 2>/dev/null | sort)
+              done < <(rg --files library results -g '*.md' -g '!**/pairs/**' -g '!**/references/**' 2>/dev/null | sort)
               if [ "''${#stale[@]}" -gt 0 ]; then
                 echo "Generated pages are out of date; run bin/ttest library && bin/ttest report and commit:" >&2
                 for page in "''${stale[@]}"; do
@@ -226,7 +226,7 @@
           let
             fileset = pkgs.lib.fileset;
             pagesMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "png" "svg" "gif" "mp4" "txt" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "md" "png" "svg" "gif" "mp4" "txt" ]) ./.;
           in
           pkgs.runCommand "ttest-site"
             {
@@ -314,8 +314,8 @@
             '';
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         e2e-smoke = (pkgs.callPackage ./nix/e2e-smoke.nix {
-          displayMin = 240;
-          displayMax = 249;
+          displayMin = 200;
+          displayMax = 209;
           lisp = lispFor pkgs;
           fonts = e2eFonts pkgs;
           src = pkgs.lib.fileset.toSource {

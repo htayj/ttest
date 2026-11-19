@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 42
++--------------------------------------------------------------------------------+
+|Combining Shift and Control in a key report                                     |
+|                                                                                |
+|Gesture: Tap Control-Shift-I                                                    |
+|                                                                                |
+|Expected escaped bytes: ESC [ 1 0 5 ; 6 u                                       |
+|                                                                                |
+|Observed escaped bytes: ESC [ 1 0 5 ; 6 u                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

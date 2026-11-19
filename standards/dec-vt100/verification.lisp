@@ -954,9 +954,9 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :tightened
                  :notes "VT100 UG Chapter 3 DECCKM and Tables 3-6 through 3-8: ANSI mode plus application keypad are prerequisites; reset uses CSI and set uses SS3 for the four arrows. Both prerequisites and all four actual keys are present. Corrected Expected labels to match the independently captured escaped-byte formatter, without changing byte expectations.")
   :cross-suite ((:suite :libvterm :where "t/25state_input.test, cursor keys in reset/application modes; independently read, not copied" :agrees t))
-  :reference ((:subject :xterm-102 :run "dec-vt100_keyboard_decckm-selects-cursor-encoding_scored" :outcome :pass :tier 1)
-              (:subject :xterm-102 :run "dec-vt100_keyboard_decckm-selects-cursor-encoding_demo" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "v7-ghostty-vt100" :outcome :pass :tier 1))
+  :reference ((:subject :xterm-102 :run "references/2026-11-16T172548Z-ee90/dec-vt100_keyboard_decckm-selects-cursor-encoding_scored" :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "references/2026-11-16T172614Z-2895/dec-vt100_keyboard_decckm-selects-cursor-encoding_demo" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T173255Z-582f/v7-ghostty-vt100" :outcome :pass :tier 1))
   :status :draft
   :notes "Xterm and library bytes agree. Provisional eligibility only: no admitted firmware keyboard route; retain draft until complete paired generations are imported through M3c's existing freshness work.")
 
@@ -964,7 +964,7 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT100 UG Chapter 3 DECKPAM and ANSI keypad table specify ESC O q for keypad 1 and ESC O M for keypad Enter. Actual keypad identities are used; LNM is reset.")
   :cross-suite ((:suite :libvterm :where "t/25state_input.test, numeric/application KP0 examples confirm the encoding family, not this exact KP1/Enter pair" :agrees t))
-  :reference ((:subject :ghostty-vt :run "v7-ghostty-vt100" :outcome :fail :tier 1))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173255Z-582f/v7-ghostty-vt100" :outcome :fail :tier 1))
   :status :draft
   :notes "Xterm acquisition aborts at cleanup with MASK 16 despite no held keys. No failed-generation shard is a reference run. Library returns 49 instead of ESC O q with its default mode-1035 preference. Keep oracle and draft; adapter/library configuration proposals are separate.")
 
@@ -972,7 +972,7 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT100 UG Chapter 3 DECKPNM and ANSI keypad table specify numeric keypad characters; VT102 UG Chapter 5 keypad note makes keypad Enter follow LNM. The fixture selects application first, then numeric, and resets LNM to require CR.")
   :cross-suite ((:suite :libvterm :where "t/25state_input.test, DECKPNM KP0 and Enter linefeed/newline-mode examples; exact KP1 is independently sourced" :agrees t))
-  :reference ((:subject :ghostty-vt :run "v7-ghostty-vt100" :outcome :pass :tier 1))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173255Z-582f/v7-ghostty-vt100" :outcome :pass :tier 1))
   :status :draft
   :notes "Library passes. Xterm cleanup independently rejects MASK 16 after keypad injection; no complete positive xterm generation or admitted firmware route, so retain draft.")
 
@@ -980,9 +980,9 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT100 UG Chapter 3 DECSCNM explicitly exchanges the default light characters/dark screen with dark characters/light screen. The authored target covers the whole 24-by-80 page, not only a mode bit.")
   :cross-suite ((:suite :xterm-doc :where "ctlseqs DECSET/DECRST mode 5, reverse/normal video" :agrees t))
-  :reference ((:subject :xterm-102 :run "dec-vt100_rendering_decscnm-reverses-screen_scored" :outcome :visual-unconfirmed :tier 4)
-              (:subject :xterm-102 :run "dec-vt100_rendering_decscnm-reverses-screen_demo" :outcome :visual-unconfirmed :tier 4)
-              (:subject :ghostty-vt :run "v7-ghostty-vt100" :outcome :visual-unconfirmed :tier 4))
+  :reference ((:subject :xterm-102 :run "references/2026-11-16T172741Z-3cca/dec-vt100_rendering_decscnm-reverses-screen_scored" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-102 :run "references/2026-11-16T172805Z-c15d/dec-vt100_rendering_decscnm-reverses-screen_demo" :outcome :visual-unconfirmed :tier 4)
+              (:subject :ghostty-vt :run "references/2026-11-16T173255Z-582f/v7-ghostty-vt100" :outcome :visual-unconfirmed :tier 4))
   :status :draft
   :notes "Pixel-only diagnostic. Inspected xterm image has dark NORMAL COLOURS on a light whole-page background. No approved baseline or firmware appearance proof; library raster observer unavailable. Keep draft.")
 
@@ -990,9 +990,9 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT100 UG Chapter 3 DECDWL specifies double width with unchanged height on the selected line. Identical ABCDEFGH rows isolate width. The independent usable-width and cursor-pull-in assertions remain unchanged.")
   :cross-suite ((:suite :libvterm :where "t/28state_dbl_wh.test, Double Width Single Height; glyph flags and wrap boundary, not raster appearance" :agrees t))
-  :reference ((:subject :xterm-102 :run "dec-vt100_rendering_decdwl-doubles-glyph-width_scored" :outcome :visual-unconfirmed :tier 4)
-              (:subject :xterm-102 :run "dec-vt100_rendering_decdwl-doubles-glyph-width_demo" :outcome :visual-unconfirmed :tier 4)
-              (:subject :ghostty-vt :run "v7-ghostty-vt100" :outcome :visual-unconfirmed :tier 4))
+  :reference ((:subject :xterm-102 :run "references/2026-11-16T172831Z-fdeb/dec-vt100_rendering_decdwl-doubles-glyph-width_scored" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-102 :run "references/2026-11-16T172855Z-9a6c/dec-vt100_rendering_decdwl-doubles-glyph-width_demo" :outcome :visual-unconfirmed :tier 4)
+              (:subject :ghostty-vt :run "references/2026-11-16T173255Z-582f/v7-ghostty-vt100" :outcome :visual-unconfirmed :tier 4))
   :status :draft
   :notes "Pixel-only diagnostic, no approved baseline. Existing xterm CPR failures are not excused by a correctly widened image. Library raster observer unavailable; keep draft.")
 
@@ -1000,8 +1000,8 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT100 UG Chapter 3 DECDHL requires matching text in top and bottom halves on adjacent lines and doubles both dimensions. Rows 8 and 9 send the same text with ESC #3 and ESC #4.")
   :cross-suite ((:suite :libvterm :where "t/28state_dbl_wh.test, Double Height; paired top/bottom glyph flags, not raster appearance" :agrees t))
-  :reference ((:subject :xterm-102 :run "dec-vt100_rendering_decdhl-draws-two-halves_scored" :outcome :visual-unconfirmed :tier 4)
-              (:subject :xterm-102 :run "dec-vt100_rendering_decdhl-draws-two-halves_demo" :outcome :visual-unconfirmed :tier 4)
-              (:subject :ghostty-vt :run "v7-ghostty-vt100" :outcome :visual-unconfirmed :tier 4))
+  :reference ((:subject :xterm-102 :run "references/2026-11-16T172919Z-53bf/dec-vt100_rendering_decdhl-draws-two-halves_scored" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-102 :run "references/2026-11-16T172943Z-e394/dec-vt100_rendering_decdhl-draws-two-halves_demo" :outcome :visual-unconfirmed :tier 4)
+              (:subject :ghostty-vt :run "references/2026-11-16T173255Z-582f/v7-ghostty-vt100" :outcome :visual-unconfirmed :tier 4))
   :status :draft
   :notes "Inspected xterm picture joins the two halves into one tall wide ABCDEFGH. Pixel-only draft without approved baseline; existing CPR tests and their failures remain independent.")

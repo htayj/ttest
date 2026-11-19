@@ -56,6 +56,8 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#ecma-48-controls-vt-preserves-character-position) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#ecma-48-controls-vt-preserves-character-position) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md)
+
 ## Sources
 
 - [ECMA-48 Control Functions for Coded Character Sets](https://ecma-international.org/wp-content/uploads/ECMA-48_5th_edition_june_1991.pdf), 5th edition, June 1991 — 8.3.161 VT - LINE TABULATION, p. 74

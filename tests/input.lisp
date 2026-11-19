@@ -87,6 +87,26 @@
         (is = 2 (length (t::scripted-transport-written transport)))
         (true (t::input-transaction-io transaction))))))
 
+(define-test focus-enable-notification-boundary
+  :parent input-lifetimes
+  (dolist (notification '(#() #(27 91 73) #(27 91 79) #(27 91 73 0) #(88 27 91 73) #(27 91 73 27 91 73)))
+    (let* ((setup '(:csi "?1004" #\h))
+           (transport (make-instance 'input-test-transport :chunk-size 1
+                       :responder (lambda (bytes)
+                                    (cond ((equalp bytes (t::encode-form setup)) notification)
+                                          ((equalp bytes (t::encode-form '(:csi "" #\c)))
+                                           (t::encode-form '(:csi "?1;2" #\c)))
+                                          (t #()))))))
+      (t::with-transport (transport transport)
+        (let ((session (make-instance 't::session :transport transport)))
+          (if (member notification '(#() #(27 91 73)) :test #'equalp)
+              (progn (is eq :pass (t::send-step-forms session (list setup)))
+                     (let ((transaction (t::session-input-begin session)))
+                       (t::session-input-action transaction '(:kind :focus :target :sink))
+                       (is eq :pass (getf (t::session-input-expect transaction '(:bytes 27 91 79) 100 10 100) :outcome))
+                       (is eq :pass (getf (t::session-input-end transaction) :outcome))))
+              (fail (t::send-step-forms session (list setup)) t::protocol-error)))))))
+
 (define-test input-focus-and-multisegment
   :parent input-lifetimes
   (let ((transport (make-input-test-transport :reply #(65))))

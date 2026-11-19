@@ -10,7 +10,7 @@
                 (:suite :libvterm :where "t/18state_termprops.test: OSC 2 sets the title property; no report" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222105Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1))
-  :status :verified)
+  :status :verified-provisional)
 
 (verification :behaviour xterm-title/title/osc-zero-sets-title-and-icon-label
   :source-audit (:date "2026-11-15" :agent "V8 (Claude, verification job; independent of E8)" :result :confirmed
@@ -20,7 +20,7 @@
                 (:suite :libvterm :where "no icon label" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222105Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1))
-  :status :verified)
+  :status :verified-provisional)
 
 (verification :behaviour xterm-title/title/title-stack-push-and-pop
   :source-audit (:date "2026-11-15" :agent "V8 (Claude, verification job; independent of E8)" :result :confirmed

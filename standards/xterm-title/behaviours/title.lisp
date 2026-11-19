@@ -12,7 +12,7 @@
   :sources ((:doc :ctlseqs :where "Operating System Commands, OSC Ps ; Pt ST, Ps = 2, Change Window Title to Pt")
             (:doc :ctlseqs :where "Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 2 1, Report xterm window's title")
             (:doc :xterm-man :where "RESOURCES, VT100 Widget Resources, allowWindowOps"))
-  :status :verified
+  :status :verified-provisional
   :notes "Reporting the title is a window operation that xterm disables unless allowWindowOps is set (GetWinTitle is in the default disallowedWindowOps); a terminal that sets titles but never reports them is unsupported here because the setting cannot be observed in-band."
   :tests ((test :slug :reported :kind :reply
             :steps ((:send (:osc "2;ttest window title") (:csi "21" #\t))
@@ -46,7 +46,7 @@
   :area :title :observability (:reply) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Operating System Commands, OSC Ps ; Pt ST, Ps = 0, Change Icon Name and Window Title to Pt")
             (:doc :ctlseqs :where "Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 2 0, Report xterm window's icon label; Ps = 2 1, Report xterm window's title"))
-  :status :verified
+  :status :verified-provisional
   :tests ((test :slug :icon-label :kind :reply
             :steps ((:send (:osc "0;ttest both names") (:csi "20" #\t))
                     (:expect-reply (:osc :terminator :st :payload "Lttest both names"))))

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Bold text                                                                       |
+|                                                                                |
+|The word between the brackets below was written with this style switched on;    |
+|the words around it were written without it.                                    |
+|                                                                                |
+|         normal text [BOLD] normal text                                         |
+|                                                                                |
+|                                                                                |
+|The bracketed word should look brighter or thicker than the rest of the row.    |
+|If it looks just like the words around it, bold is not supported.               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

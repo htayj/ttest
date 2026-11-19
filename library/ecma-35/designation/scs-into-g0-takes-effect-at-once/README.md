@@ -55,6 +55,8 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#ecma-35-designation-scs-into-g0-takes-effect-at-once) | XTerm extensions (xterm-originated control functions, modes and protocols) | ❔ unobservable | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#ecma-35-designation-scs-into-g0-takes-effect-at-once) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm--xterm](../../../../results/matrix/xterm--xterm.md)
+
 ## Sources
 
 - [ECMA-35 Character Code Structure and Extension Techniques](https://ecma-international.org/wp-content/uploads/ECMA-35_6th_edition_december_1994.pdf), 6th edition, December 1994 — 14.3.2 Specifications (a set designated to a code element that has shift status is invoked immediately), p. 35

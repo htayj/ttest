@@ -48,6 +48,8 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt100-cursor-cup-clamps-to-screen) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt100-cursor-cup-clamps-to-screen) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md)
+
 ## Sources
 
 - [VT100 Series Video Terminal Technical Manual](https://vt100.net/docs/vt100-tm/), EK-VT100-TM-003, July 1982 — Appendix D, ANSI Code Extension Techniques, Error Recovery, p. D-7 (a request to move the cursor beyond the right margin leaves it at the right margin)

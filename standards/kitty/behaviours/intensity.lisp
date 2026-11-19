@@ -9,7 +9,7 @@
   :sequences ((:csi "221" #\m :name "SGR"))
   :area :sgr :observability (:status :reply :reports-only) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-misc-doc :where "Independent control of bold and faint SGR properties; SGR 221 and 222"))
-  :status :draft
+  :status :verified
   :notes "Homed in kitty as a documented own specialization of SGR, using the existing kitty deviates ecma-48 edge. No new protocol home or inherited ECMA rule is claimed. DECRQSS reads state, not appearance. The separately named :sgr-rendition DECRQSS matcher applies reset parameters in order and compares the resulting supported rendition state. Kitty reports 0;22;2 or 0;22;1: 22 clears both intensities before the final parameter reapplies only the retained one. Exact reply matching and the existing :sgr-set matcher are unchanged; unknown rendition parameters are not silently ignored. A missing observer remains unobservable; screenshots alone do not establish conformance."
   :tests ((test :slug :scored :kind :status
             :steps ((:send (:csi "0;1;2" #\m) (:csi "221" #\m))
@@ -44,7 +44,7 @@
   :sequences ((:csi "222" #\m :name "SGR"))
   :area :sgr :observability (:status :reply :reports-only) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-misc-doc :where "Independent control of bold and faint SGR properties; SGR 221 and 222"))
-  :status :draft
+  :status :verified
   :notes "Homed in kitty as a documented own specialization of SGR, using the existing kitty deviates ecma-48 edge. No new protocol home or inherited ECMA rule is claimed. DECRQSS reads state, not appearance. The separately named :sgr-rendition DECRQSS matcher applies reset parameters in order and compares the resulting supported rendition state. Kitty reports 0;22;2 or 0;22;1: 22 clears both intensities before the final parameter reapplies only the retained one. Exact reply matching and the existing :sgr-set matcher are unchanged; unknown rendition parameters are not silently ignored. A missing observer remains unobservable; screenshots alone do not establish conformance."
   :tests ((test :slug :scored :kind :status
             :steps ((:send (:csi "0;1;2" #\m) (:csi "222" #\m))

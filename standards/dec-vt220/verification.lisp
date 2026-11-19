@@ -401,7 +401,7 @@
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :unobservable :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2)
-              (:subject :ghostty-vt :run "v7-ghostty-vt220" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "references/2026-11-16T173304Z-e426/v7-ghostty-vt220" :outcome :fail :tier 2))
   :status :draft
   :notes "Historical xterm pictures were judged visually correct but were not glyph-readback passes. The fresh library run still fails the numerical assertions. New E2E regression attempts and their acquisition/prerequisite blockers are recorded separately; no unavailable or unobservable capture is a passing exemplar. Existing historical evidence and both ECMA-35 assumptions are retained.")
 
@@ -457,19 +457,35 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT220 RM 4.15 and 4.15.1 define Shift-function invocation, F6 selector 17, hex payload, Pc=0 clearing, and Pl=1 not locking (not unlocking). 55444B is UDK. Dedicated per-case process and final empty clear are appropriate; no full UDK claim.")
   :cross-suite ((:suite :xterm-doc :where "ctlseqs DECUDK; xterm.man keyboardType/modifyKeyboard Shift-UDK handling" :agrees t))
-  :reference ((:subject :xterm-220 :run "dec-vt220_keyboard_decudk-invokes-loaded-string_scored" :outcome :fail :tier 1)
-              (:subject :xterm-220 :run "dec-vt220_keyboard_decudk-invokes-loaded-string_demo" :outcome :fail :tier 1)
-              (:subject :ghostty-vt :run "v7-ghostty-vt220" :outcome :fail :tier 1))
-  :status :draft
-  :notes "Both current xterm-220 and library return CSI 17;2~ rather than UDK; inspected xterm picture shows the mismatch. A dedicated admitted vt220 keyboard profile remains required. Do not change the Shift-F6 oracle or invoke Q1 on two failures; draft.")
+  :reference ((:subject :xterm-220 :run "references/2026-11-16T173232Z-312d/dec-vt220_keyboard_decudk-invokes-loaded-string_scored" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "references/2026-11-16T173256Z-1540/dec-vt220_keyboard_decudk-invokes-loaded-string_demo" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T173304Z-e426/v7-ghostty-vt220" :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "pairs/2026-11-16T200531Z-cbe9/run" :max-level 2 :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "pairs/2026-11-16T200531Z-cbe9/run.lisp.repeat" :max-level 2 :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "pairs/2026-11-16T200618Z-9720/run" :max-level 2 :outcome :fail :tier 1)
+              (:subject :xterm-220 :run "pairs/2026-11-16T200618Z-9720/run.lisp.repeat" :max-level 2 :outcome :fail :tier 1)
+              (:subject :xterm-220-udk :run "pairs/2026-11-16T195929Z-3572/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-220-udk :run "pairs/2026-11-16T195929Z-3572/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-220-udk :run "pairs/2026-11-17T144414Z-5a27/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-220-udk :run "pairs/2026-11-17T144414Z-5a27/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
+  :status :verified-provisional
+  :notes "Both dedicated xterm VT220-keyboard captures send UDK. The ordinary keyboard profile and the library do not; this stand-in does not verify hardware behaviour.")
 
 (verification :behaviour dec-vt220/rendering/dectcem-hides-cursor
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT220 RM 4.6.7 specifies that reset mode 25 makes the cursor invisible. The blank target is column 17 inside brackets at columns 16 and 18; the demo does not claim blinking.")
   :cross-suite ((:suite :xterm-doc :where "ctlseqs DECTCEM mode 25 reset/set" :agrees t))
-  :reference ((:subject :xterm-220 :run "dec-vt220_rendering_dectcem-hides-cursor_scored" :outcome :visual-unconfirmed :tier 4)
-              (:subject :xterm-220 :run "dec-vt220_rendering_dectcem-hides-cursor_demo" :outcome :visual-unconfirmed :tier 4)
-              (:subject :ghostty-vt :run "v7-ghostty-vt220" :outcome :visual-unconfirmed :tier 4))
+  :reference ((:subject :xterm-220 :run "references/2026-11-16T173321Z-bb70/dec-vt220_rendering_dectcem-hides-cursor_scored" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "references/2026-11-16T173343Z-22d1/dec-vt220_rendering_dectcem-hides-cursor_demo" :outcome :visual-unconfirmed :tier 4)
+              (:subject :ghostty-vt :run "references/2026-11-16T173304Z-e426/v7-ghostty-vt220" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-16T200649Z-6b76/run" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-16T200649Z-6b76/run.lisp.repeat" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-18T100957Z-79d5/run" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-18T100957Z-79d5/run.lisp.repeat" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-18T124624Z-5b40/run" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-18T124624Z-5b40/run.lisp.repeat" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-18T124651Z-5d0c/run" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-18T124651Z-5d0c/run.lisp.repeat" :max-level 2 :outcome :visual-unconfirmed :tier 4))
   :status :draft
   :notes "Inspected xterm picture has no cursor at the blank bracket target. No approved baseline; library has no raster observer. Q1 does not promote pixel-only observations; draft.")
 
@@ -477,8 +493,16 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT220 RM 4.16.1-4.16.2 and Table 4-9 define Pcn=1, Pcms=4 (7x10), Pw=1 and Pt=1. The supplied seven upper/lower sixel columns independently decode to a hollow 7x10 rectangle; space-@ is its designation. This is one glyph, not full DRCS coverage.")
   :cross-suite ((:suite :xterm-doc :where "xterm.man DESCRIPTION explicitly excludes soft-font support from VT220 emulation" :agrees :not-covered))
-  :reference ((:subject :xterm-220 :run "dec-vt220_rendering_decdld-loads-custom-glyph_scored" :outcome :visual-unconfirmed :tier 4)
-              (:subject :xterm-220 :run "dec-vt220_rendering_decdld-loads-custom-glyph_demo" :outcome :visual-unconfirmed :tier 4)
-              (:subject :ghostty-vt :run "v7-ghostty-vt220" :outcome :visual-unconfirmed :tier 4))
+  :reference ((:subject :xterm-220 :run "references/2026-11-16T173406Z-ad3b/dec-vt220_rendering_decdld-loads-custom-glyph_scored" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "references/2026-11-16T173429Z-38b3/dec-vt220_rendering_decdld-loads-custom-glyph_demo" :outcome :visual-unconfirmed :tier 4)
+              (:subject :ghostty-vt :run "references/2026-11-16T173304Z-e426/v7-ghostty-vt220" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-18T101022Z-ab5d/run" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-18T101022Z-ab5d/run.lisp.repeat" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-18T101047Z-438f/run" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-18T101047Z-438f/run.lisp.repeat" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-18T124718Z-b9e2/run" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-18T124718Z-b9e2/run.lisp.repeat" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-18T124844Z-d4d4/run" :max-level 2 :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-18T124844Z-d4d4/run.lisp.repeat" :max-level 2 :outcome :visual-unconfirmed :tier 4))
   :status :draft
   :notes "Inspected xterm picture shows !!! on the Custom line, not boxes, matching the documented missing feature. No positive soft-font reference, approved baseline, or library raster observer. Keep draft; do not import this diagnostic as a passing exemplar.")

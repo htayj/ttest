@@ -1,0 +1,32 @@
+# xterm-320--terminal-unicode-core
+
+Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Each generation link opens the original text scorecard for that selection.
+
+## Cell width: bounded sample agreement
+
+Unicode 18.0.0; terminal Unicode version unknown. Of 330 candidates (budget 512), 286 are eligible for cell measurement and 44 are oracle-only. This selection contains 4 distinct samples. Categories overlap; these are numerical cursor advances, not a score for all Unicode.
+
+| Standard | Category | Agree / observed | Observed / selected |
+|---|---|---|---|
+| terminal-unicode-core | emoji-zwj | 0 / 0 | 0 / 1 |
+| terminal-unicode-core | multiple-marks | 0 / 0 | 0 / 1 |
+| terminal-unicode-core | variation | 0 / 0 | 0 / 2 |
+
+## Cross-check; draft-inclusive
+
+| Case | Outcomes | Observation | Evidence | Source generation |
+|---|---|---|---|---|
+| [Adding accents does not advance the cursor](../../library/terminal-unicode-core/width/clusters/README.md) · scored | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T212813Z-5d20](../xterm-320/pairs/2026-11-17T212813Z-5d20/run.lisp.card.txt) |
+| demo | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T212837Z-a10e](../xterm-320/pairs/2026-11-17T212837Z-a10e/run.lisp.card.txt) |
+| [The cluster switch reports off after disabling](../../library/terminal-unicode-core/width/disable/README.md) · scored | fail ×2 | expected `(:MODE (:DEC 2027) :SET)`; `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)` |  | [2026-11-17T212901Z-65a5](../xterm-320/pairs/2026-11-17T212901Z-65a5/run.lisp.card.txt) |
+| demo | fail · visual-unconfirmed ×2 | expected `(:MODE (:DEC 2027) :SET)`; `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)` | <a href="../xterm-320/pairs/2026-11-17T212926Z-5021/run.lisp.evidence/2026-11-17T212926Z-5021/1/1/captures/terminal-unicode-core-width-disable--demo.png"><img src="../xterm-320/pairs/2026-11-17T212926Z-5021/run.lisp.evidence/2026-11-17T212926Z-5021/1/1/captures/terminal-unicode-core-width-disable--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T212926Z-5021](../xterm-320/pairs/2026-11-17T212926Z-5021/run.lisp.card.txt) |
+| [The cluster switch reports on after enabling](../../library/terminal-unicode-core/width/enable/README.md) · scored | fail ×2 | expected `(:MODE (:DEC 2027) :SET)`; `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)` |  | [2026-11-17T212952Z-240b](../xterm-320/pairs/2026-11-17T212952Z-240b/run.lisp.card.txt) |
+| demo | fail · visual-unconfirmed ×2 | expected `(:MODE (:DEC 2027) :SET)`; `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)` | <a href="../xterm-320/pairs/2026-11-17T213017Z-2772/run.lisp.evidence/2026-11-17T213017Z-2772/1/1/captures/terminal-unicode-core-width-enable--demo.png"><img src="../xterm-320/pairs/2026-11-17T213017Z-2772/run.lisp.evidence/2026-11-17T213017Z-2772/1/1/captures/terminal-unicode-core-width-enable--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T213017Z-2772](../xterm-320/pairs/2026-11-17T213017Z-2772/run.lisp.card.txt) |
+| [Moving back replaces a cluster instead of extending it](../../library/terminal-unicode-core/width/overwrite/README.md) · scored | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T213043Z-d804](../xterm-320/pairs/2026-11-17T213043Z-d804/run.lisp.card.txt) |
+| demo | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T213107Z-0645](../xterm-320/pairs/2026-11-17T213107Z-0645/run.lisp.card.txt) |
+| [Text presentation does not narrow a wide watch](../../library/terminal-unicode-core/width/vs15/README.md) · scored | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T213130Z-8ee0](../xterm-320/pairs/2026-11-17T213130Z-8ee0/run.lisp.card.txt) |
+| demo | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T213153Z-b3f9](../xterm-320/pairs/2026-11-17T213153Z-b3f9/run.lisp.card.txt) |
+| [Emoji presentation expands a heart to two cells](../../library/terminal-unicode-core/width/vs16/README.md) · scored | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T213216Z-97e1](../xterm-320/pairs/2026-11-17T213216Z-97e1/run.lisp.card.txt) |
+| demo | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T213239Z-b174](../xterm-320/pairs/2026-11-17T213239Z-b174/run.lisp.card.txt) |
+| [A joined emoji stays two cells wide](../../library/terminal-unicode-core/width/zwj/README.md) · scored | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T213303Z-d505](../xterm-320/pairs/2026-11-17T213303Z-d505/run.lisp.card.txt) |
+| demo | unsupported ×2 | detection: DECRQM says ?2027 is not recognised (0) |  | [2026-11-17T213326Z-8e45](../xterm-320/pairs/2026-11-17T213326Z-8e45/run.lisp.card.txt) |

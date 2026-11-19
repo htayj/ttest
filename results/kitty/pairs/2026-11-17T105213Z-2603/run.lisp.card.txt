@@ -1,0 +1,22 @@
+ttest scorecard: kitty 0.50.0 against in-band-resize-2048
+run 2026-11-17T105213Z-2603  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?62;52;c  DA2 >1;4000;50c  XTVERSION kitty(0.50.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;52;c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  in-band-resize-2048          —                  —                    0     0     0     0     0     0     0     0
+  in-band-resize-2048 (own)    —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  in-band-resize-2048          — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  in-band-resize-2048 (own)    — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+
+behaviours
+  pass             in-band-resize-2048/modes/resize-mode-is-stored    draft
+  pass             in-band-resize-2048/reports/resize-enable-notifies draft
+  pass             in-band-resize-2048/reports/resize-reenable-notifies draft
+  pass             in-band-resize-2048/reports/resize-completion-notifies draft
+  pass             in-band-resize-2048/reports/resize-reset-suppresses draft

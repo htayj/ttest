@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 36
++--------------------------------------------------------------------------------+
+|Keeping main and alternate screen settings separate                             |
+|                                                                                |
+|Gesture: Save main 1, use main 9; save alternate 2, use 10; restore both        |
+|                                                                                |
+|Expected escaped bytes: ESC [ ? 1 u                                             |
+|                                                                                |
+|Observed escaped bytes: ESC [ ? 1 u                                             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

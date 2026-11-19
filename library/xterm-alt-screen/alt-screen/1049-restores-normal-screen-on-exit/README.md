@@ -26,6 +26,8 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) | XTerm alternate screen buffer (47, 1046-1049, ED 3) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-restores-normal-screen-on-exit) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md)
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm l, DECRST, Ps = 1 0 4 9, Use Normal Screen Buffer and restore cursor as in DECRC

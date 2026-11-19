@@ -10,7 +10,7 @@
                 (:suite :libvterm :where "no window operations" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
-  :status :verified)
+  :status :verified-provisional)
 
 (verification :behaviour xterm-winops/winops/xtwinops-19-reports-screen-in-characters
   :source-audit (:date "2026-11-15" :agent "V8 (GPT-6.1-sol, independent re-audit)" :result :tightened
@@ -30,7 +30,7 @@
                 (:suite :libvterm :where "no window operations" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
-  :status :verified)
+  :status :verified-provisional)
 
 (verification :behaviour xterm-winops/winops/xtwinops-11-reports-window-state
   :source-audit (:date "2026-11-15" :agent "V8 (Claude, verification job; independent of E8)" :result :confirmed
@@ -40,4 +40,4 @@
                 (:suite :libvterm :where "no window operations" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
-  :status :verified)
+  :status :verified-provisional)

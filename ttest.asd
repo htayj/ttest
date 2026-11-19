@@ -30,6 +30,7 @@
                              (:file "document")
                              (:file "scorecard")
                              (:file "report")
+                             (:file "acquisitions")
                              (:file "site")
                              (:file "cli"))))
   :in-order-to ((test-op (test-op "ttest/tests"))))

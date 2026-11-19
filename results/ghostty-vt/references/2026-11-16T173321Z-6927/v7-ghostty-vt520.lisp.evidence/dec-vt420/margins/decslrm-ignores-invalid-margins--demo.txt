@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Impossible side margins are ignored                                             |
+|                                                                                |
+|Margins at columns 10 and 20 were set, then a left margin right of the          |
+|right one, and a margin area one column wide, were asked for. Both must be      |
+|ignored, so the alphabet below wraps between the bars:                          |
+|                                                                                |
+|                                                                                |
+|        |abcdefghijk|                                                           |
+|        |lmnopqrstuv|                                                           |
+|        |wxyz       |                                                           |
+|                                                                                |
+|                                                                                |
+|If a bad request was obeyed, the letters run straight across the bars.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

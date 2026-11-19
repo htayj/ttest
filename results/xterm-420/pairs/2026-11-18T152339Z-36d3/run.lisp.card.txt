@@ -1,0 +1,41 @@
+ttest scorecard: xterm-420 412 against dec-vt420
+run 2026-11-18T152339Z-36d3  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)  max-level 4
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt420                    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  dec-vt420 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 4)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L4             — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt420                    — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  dec-vt420 (own)              — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  dec-vt220 (own)              — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  dec-vt100 (own)              — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 4)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  L2 dec-vt220                 — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  L3 dec-vt320                 — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L4             — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          verified
+  pass             dec-vt100/cursor/cup-honours-origin-mode           verified
+  pass             dec-vt100/reports/cpr-honours-origin-mode          verified
+  pass             dec-vt220/level/decscl-performs-soft-reset         verified-provisional
+  pass             dec-vt320/level/da1-keeps-level-three-after-decscl verified-provisional, overridden in dec-vt420

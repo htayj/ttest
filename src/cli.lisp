@@ -465,6 +465,7 @@
                     (user-pathname (getf options :out))
                     (merge-pathnames "README.md" root))))
       (let ((catalog (load-catalog root)))
+        (write-acquisition-cards catalog root (uiop:pathname-directory-pathname out))
         (write-text-file out (readme-text catalog root))
         (format t "~A written~%" (uiop:native-namestring out))
         (format t "~D scorecard~:P rewritten~%"

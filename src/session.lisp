@@ -406,7 +406,7 @@
 (defun reply-control-p (control)
   (not (member (control-kind control) '(:text :c0))))
 
-(defun session-query (session forms &key sentinel)
+(defun session-query (session forms &key sentinel all-controls)
   (when (session-input-transaction session)
     (protocol-fail "queries are forbidden during an input transaction"))
   (apply #'session-send session forms)
@@ -415,7 +415,7 @@
         (:da1 (session-collect session *da1-reply-pattern* *da1-request*))
         (:cpr (session-collect session *cpr-reply-pattern* *cpr-request*)))
     (session-finish-geometry session)
-    (values (remove-if-not #'reply-control-p replies) seen)))
+    (values (if all-controls replies (remove-if-not #'reply-control-p replies)) seen)))
 
 (defun first-match (pattern controls)
   (dolist (control controls)

@@ -887,7 +887,11 @@
 
 (defun send-step-forms (session forms)
   (if (notany #'reset-form-p forms)
-      (apply #'session-send session forms)
+      (if (and (equal forms '((:csi "?1004" #\h))) (not (session-input-transaction session))
+               (or (session-controller session) (transport-input-capabilities (session-transport session))))
+          (progn (input-boundary-query session nil)
+                 (input-boundary-query session forms :allow-focus-in t))
+          (apply #'session-send session forms))
       (progn
         (when (session-input-transaction session)
           (step-fail "reset barriers are forbidden during an input transaction"))

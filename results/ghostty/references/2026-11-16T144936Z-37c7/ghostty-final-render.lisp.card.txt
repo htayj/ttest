@@ -1,0 +1,25 @@
+ttest scorecard: ghostty 1.4.0 against kitty-graphics-protocol
+run 2026-11-16T144936Z-37c7  backend tty  nixpkgs unknown  catalog uncommitted
+probe: DA1 ?62;22;52c  DA2 >1;10;0c  XTVERSION ghostty 1.4.0  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;22;52c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-graphics-protocol      — (7/7, n<10)      100% (7/7)           7     7     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (7/7, n<10)      100% (7/7)           7     7     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-graphics-protocol      — (7/7, n<10)      87.5% (7/8)          8     7     0     0     0     1     0     0
+  kitty-graphics-protocol (own) — (7/7, n<10)      87.5% (7/8)          8     7     0     0     0     1     0     0
+
+behaviours
+  unobservable     kitty-graphics-protocol/graphics/opaque-rgb-placement draft
+  pass             kitty-graphics-protocol/graphics/query-rgb-replies verified
+  pass             kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix verified
+  pass             kitty-graphics-protocol/graphics/query-does-not-store verified
+  pass             kitty-graphics-protocol/graphics/transmission-acknowledged verified
+  pass             kitty-graphics-protocol/graphics/placement-acknowledged verified
+  pass             kitty-graphics-protocol/graphics/missing-image-enoent verified
+  pass             kitty-graphics-protocol/graphics/delete-frees-image verified

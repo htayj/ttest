@@ -1,0 +1,18 @@
+ttest scorecard: xterm-420 412 against kitty-graphics-protocol
+run 2026-11-18T160513Z-e40d  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)  max-level 4
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-graphics-protocol      — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+  kitty-graphics-protocol (own) — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-graphics-protocol      — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+  kitty-graphics-protocol (own) — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+
+behaviours
+  unsupported      kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix verified

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 48
++--------------------------------------------------------------------------------+
+|Indic conjuncts have a two-cell measurement cap                                 |
+|                                                                                |
+|U+0915 U+094D U+0937                                                            |
+|                                                                                |
+|Expected advance: 2 cells; expected cursor: row 10 col 12                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         0123456789ABCDEF                                                       |
+|         क्ष                                                                     |
+|                                                                                |
+|                                                                                |
+|Observed cursor (row column): row 10, column 12                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

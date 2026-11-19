@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 48
++--------------------------------------------------------------------------------+
+|Hangul joining pieces share their base cells                                    |
+|                                                                                |
+|U+1100 U+1161 U+11A8                                                            |
+|                                                                                |
+|Expected advance: 2 cells; expected cursor: row 10 col 12                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         0123456789ABCDEF                                                       |
+|         각                                                                     |
+|                                                                                |
+|                                                                                |
+|Observed cursor (row column): row 10, column 12                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

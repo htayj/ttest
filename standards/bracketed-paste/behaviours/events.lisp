@@ -8,8 +8,8 @@
   :sequences ((:csi "?2004" #\h :name "?2004"))
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Bracketed Paste Mode"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?2004" #\h))
                     (:input (:paste "  paste me  " :selection :primary) (:expect-input (:bytes 27 91 50 48 48 126 32 32 112 97 115 116 101 32 109 101 32 32 27 91 50 48 49 126))))
@@ -34,8 +34,8 @@
   :sequences ((:csi "?2004" #\h :name "?2004"))
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Bracketed Paste Mode"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?2004" #\l))
                     (:input (:paste "  paste me  " :selection :primary) (:expect-input (:bytes 32 32 112 97 115 116 101 32 109 101 32 32))))

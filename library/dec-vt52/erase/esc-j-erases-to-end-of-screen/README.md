@@ -35,6 +35,8 @@ Captured on **Genuine VT100 firmware (emulated) (stand-in)** <sub>`terminal-simu
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.card.md#dec-vt52-erase-esc-j-erases-to-end-of-screen) | DEC VT100 (strict; AVO optional) | ❔ unobservable | <a href="../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.png"><img src="../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt52-erase-esc-j-erases-to-end-of-screen) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md)
+
 ## Sources
 
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.5 Valid VT52 Mode Control Sequences, Erase to End of Screen (the active position is not changed)

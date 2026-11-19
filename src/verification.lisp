@@ -111,10 +111,10 @@
         (ghostty (reference-outcomes record (lambda (id) (string= id "ghostty-vt")))))
     (flet ((outcome-in (entries outcome)
              (some (lambda (entry) (eq outcome (getf entry :outcome))) entries)))
-      (let ((both-pass (and (outcome-in xterm :pass) (outcome-in ghostty :pass))))
+      (let ((both-pass (and (some #'passing-entry-p xterm) (some #'passing-entry-p ghostty))))
         (values (or both-pass
-                    (and (outcome-in xterm :pass) (outcome-in ghostty :unobservable))
-                    (and (outcome-in xterm :unobservable) (outcome-in ghostty :pass)))
+                    (and (some #'passing-entry-p xterm) (outcome-in ghostty :unobservable))
+                    (and (outcome-in xterm :unobservable) (some #'passing-entry-p ghostty)))
                 both-pass)))))
 
 (defun record-reference-subjects (catalog record)
@@ -125,13 +125,23 @@
          (exemplar (and behaviour (behaviour-exemplar behaviour)))
          (exemplar-system (exemplar-system exemplar))
          (exemplar-subject (and exemplar-system (gethash exemplar-system (catalog-subjects catalog)))))
+    (when behaviour
+      (let ((origin (behaviour-origin behaviour)))
+        (cond ((and (equal (behaviour-home behaviour) "xterm-mouse") (equal origin "rxvt-unicode"))
+               (return-from record-reference-subjects (values '("urxvt") nil)))
+              ((and (member (behaviour-home behaviour) '("xterm-title" "xterm-winops" "xterm-extended-sgr-color") :test #'equal)
+                    (member origin '("dtterm" "sunview-shelltool" "konsole") :test #'equal))
+               (return-from record-reference-subjects (values nil planned))))))
     (values (append (and (not (getf plan :stand-in)) planned)
                     (and (not (getf plan :unavailable-reference)) exemplar-subject
                          (subject-reference exemplar-subject)
                          (not (exemplar-stand-in exemplar))
                          (null planned)
                          (list exemplar-system)))
-            (and (getf plan :stand-in) planned))))
+            (when (getf plan :stand-in)
+              (remove-duplicates (append planned (when (and exemplar-subject (exemplar-stand-in exemplar)
+                                                            (xterm-subject-p catalog exemplar-system))
+                                                   (list exemplar-system))) :test #'equal)))))
 
 (defun record-supported-status (catalog record)
   (let* ((audit (verification-record-source-audit record))
@@ -264,6 +274,11 @@
                                               :unobservable)
                                           :tier 4)))))))
 
+(defun reference-run-name (pathname subject root)
+  (let* ((base (merge-pathnames (format nil "results/~A/" subject) root))
+         (rel (uiop:subpathp pathname base)))
+    (if rel (uiop:unix-namestring (make-pathname :type nil :defaults rel)) (pathname-name pathname))))
+
 (defun print-reference-entries (run-pathnames stream)
   (let ((by-behaviour '()))
     (dolist (pathname run-pathnames)
@@ -271,7 +286,7 @@
         (format stream ";; ~A: subject ~A, standard ~A~@[, max-level ~D~]~%"
                 (pathname-name pathname) (run-subject run) (run-standard-id run)
                 (getf (run-probe run) :max-level))
-        (loop for (behaviour-id entry) in (reference-entries-from-run run (pathname-name pathname))
+        (loop for (behaviour-id entry) in (reference-entries-from-run run (reference-run-name pathname (run-subject run) (system-root)))
               do (let ((existing (assoc behaviour-id by-behaviour :test #'string=)))
                    (if existing
                        (setf (cdr existing) (append (cdr existing) (list entry)))
@@ -284,11 +299,9 @@
     (length by-behaviour)))
 
 (defun run-file-for (root entry)
-  (let ((pathname (merge-pathnames (make-pathname :directory (list :relative "results"
-                                                                   (getf entry :subject))
-                                                  :name (getf entry :run) :type "lisp")
-                                   root)))
-    (probe-file pathname)))
+  (let ((subject (getf entry :subject)) (name (getf entry :run)))
+    (when (and (control-basename-p subject) (e2e-safe-relative-path-p name))
+      (probe-file (merge-pathnames (format nil "results/~A/~A.lisp" subject name) root)))))
 
 (defun file-write-time (pathname)
   (and pathname (probe-file pathname) (file-write-date pathname)))

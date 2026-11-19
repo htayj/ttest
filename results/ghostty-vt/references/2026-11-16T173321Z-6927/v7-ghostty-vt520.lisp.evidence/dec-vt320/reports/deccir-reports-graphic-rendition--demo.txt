@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 15, column 1
++--------------------------------------------------------------------------------+
+|Asking for the saved-cursor details: the text style                             |
+|                                                                                |
+|Bold and underline were switched on, then the full cursor report requested.     |
+|                                                                                |
+|Correct answer:      DECCIR reports attrs (:BOLD :UNDERLINE)                    |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|Then only blinking and reverse colours were switched on, and asked again.       |
+|                                                                                |
+|Correct answer:      DECCIR reports attrs (:BLINK :REVERSE)                     |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|Each answer should match the line above it.                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

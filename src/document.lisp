@@ -107,6 +107,8 @@
   (let ((markdown (eq flavour :markdown)))
     (destructuring-bind (kind &rest arguments) target
       (ecase kind
+        (:acquisition (format nil (if markdown "results/matrix/~A.md" "cards/matrix/~A.html") (first arguments)))
+        (:acquisition-file (if markdown (first arguments) (format nil "cards/media/~A" (second arguments))))
         (:overview
          (values (if markdown "README.md" "index.html") (first arguments)))
         (:library

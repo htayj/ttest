@@ -8,8 +8,8 @@
   :sequences ((:csi ">4;1" #\m :name "XTMODKEYS") (:csi ">4;0" #\f :name "XTFMTKEYS"))
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Alt and Meta Keys, modifyOtherKeys levels 1 and 2 and formatOtherKeys") (:doc :ctlseqs :where "CSI > Pp ; Pv f, XTFMTKEYS") (:doc :xterm-man :where "VT100 Widget Resources, modifyOtherKeys levels 1/2 and formatOtherKeys values 0/1"))
-  :status :draft
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. The library cross-check fails, so current policy leaves this draft. Complete evidence remains in V6 scratch pending M3c import.  The ctlseqs Alt-Tab and Shift-Tab examples conflict with the man page exclusion of labeled special keys and with admitted xterm 412 (Alt-Tab produced C2 89, Shift-Tab CSI Z). These fixtures use ordinary Control-1 and the documented Control-Space collision instead. Level 3 is deliberately outside this extraction."
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. The ctlseqs Alt-Tab and Shift-Tab examples conflict with the man page exclusion of labeled special keys and with admitted xterm 412 (Alt-Tab produced C2 89, Shift-Tab CSI Z). These fixtures use ordinary Control-1 and the documented Control-Space collision instead. Level 3 is deliberately outside this extraction."
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi ">4;0" #\f) (:csi ">4;1" #\m))
                     (:input (:press :digit-1 :mods (:control)) (:expect-input (:bytes 27 91 50 55 59 53 59 52 57 126)))
@@ -38,8 +38,8 @@
   :sequences ((:csi ">4;2" #\m :name "XTMODKEYS") (:csi ">4;0" #\f :name "XTFMTKEYS"))
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Alt and Meta Keys, modifyOtherKeys levels 1 and 2 and formatOtherKeys") (:doc :ctlseqs :where "CSI > Pp ; Pv f, XTFMTKEYS") (:doc :xterm-man :where "VT100 Widget Resources, modifyOtherKeys levels 1/2 and formatOtherKeys values 0/1"))
-  :status :draft
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. The library cross-check fails, so current policy leaves this draft. Complete evidence remains in V6 scratch pending M3c import.  The ctlseqs Alt-Tab and Shift-Tab examples conflict with the man page exclusion of labeled special keys and with admitted xterm 412 (Alt-Tab produced C2 89, Shift-Tab CSI Z). These fixtures use ordinary Control-1 and the documented Control-Space collision instead. Level 3 is deliberately outside this extraction."
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. The ctlseqs Alt-Tab and Shift-Tab examples conflict with the man page exclusion of labeled special keys and with admitted xterm 412 (Alt-Tab produced C2 89, Shift-Tab CSI Z). These fixtures use ordinary Control-1 and the documented Control-Space collision instead. Level 3 is deliberately outside this extraction."
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi ">4;0" #\f) (:csi ">4;2" #\m))
                     (:input (:press :space :mods (:control)) (:expect-input (:bytes 27 91 50 55 59 53 59 51 50 126))))
@@ -64,8 +64,8 @@
   :sequences ((:csi ">4;1" #\m :name "XTMODKEYS") (:csi ">4;1" #\f :name "XTFMTKEYS"))
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Alt and Meta Keys, modifyOtherKeys levels 1 and 2 and formatOtherKeys") (:doc :ctlseqs :where "CSI > Pp ; Pv f, XTFMTKEYS") (:doc :xterm-man :where "VT100 Widget Resources, modifyOtherKeys levels 1/2 and formatOtherKeys values 0/1"))
-  :status :draft
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. The library cross-check fails, so current policy leaves this draft. Complete evidence remains in V6 scratch pending M3c import.  The ctlseqs Alt-Tab and Shift-Tab examples conflict with the man page exclusion of labeled special keys and with admitted xterm 412 (Alt-Tab produced C2 89, Shift-Tab CSI Z). These fixtures use ordinary Control-1 and the documented Control-Space collision instead. Level 3 is deliberately outside this extraction."
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. The ctlseqs Alt-Tab and Shift-Tab examples conflict with the man page exclusion of labeled special keys and with admitted xterm 412 (Alt-Tab produced C2 89, Shift-Tab CSI Z). These fixtures use ordinary Control-1 and the documented Control-Space collision instead. Level 3 is deliberately outside this extraction."
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi ">4;1" #\f) (:csi ">4;1" #\m))
                     (:input (:press :digit-1 :mods (:control)) (:expect-input (:bytes 27 91 52 57 59 53 117))))

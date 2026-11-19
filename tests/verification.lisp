@@ -637,3 +637,14 @@
                   (:subjects (:sim :sim)) (:subjects (:sim) :cross-check (:ghostty-vt :ghostty-vt))))
     (let ((catalog (verification-catalog :draft nil :reference-impl plan)))
       (true (t::reference-plan-problem catalog (t::find-standard catalog :h))))))
+
+(define-test (verification mixed-origin-records)
+  (let ((c (t::load-catalog)))
+    (dolist (fixture '(("xterm-mouse/events/urxvt-encodes-coordinates" ("urxvt") nil)
+                       ("xterm-title/title/osc-two-sets-window-title" nil ("xterm-420"))
+                       ("xterm-mouse/events/normal-reports-press-release" ("xterm-420" "xterm") nil)))
+      (destructuring-bind (id origins substitutes) fixture
+        (let ((record (t::home-record c (t::find-behaviour c id))))
+          (multiple-value-bind (references stand-ins) (t::record-reference-subjects c record)
+            (is equal origins references)
+            (is equal substitutes stand-ins)))))))

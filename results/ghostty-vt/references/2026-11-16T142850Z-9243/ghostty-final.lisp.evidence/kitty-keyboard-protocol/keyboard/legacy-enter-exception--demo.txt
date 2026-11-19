@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 36
++--------------------------------------------------------------------------------+
+|Keeping Enter usable with disambiguation                                        |
+|                                                                                |
+|Gesture: Tap Enter                                                              |
+|                                                                                |
+|Expected escaped bytes: 0x0D                                                    |
+|                                                                                |
+|Observed escaped bytes: (no answer)                                             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -8,8 +8,8 @@
   :sequences ((:csi "?1000" #\h :name "?1000"))
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, Normal tracking mode"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:send (:csi "?1000" #\h))
@@ -37,8 +37,8 @@
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, Highlight tracking, host feedback parameters and short endpoint report")
             (:doc :xterm-button-source :where "TrackMouse and EndExtend: nonempty selection, raw/start and pointer/end comparisons for the short endpoint report"))
-  :status :draft
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. The library cross-check fails, so current policy leaves this draft. Complete evidence remains in V6 scratch pending M3c import.  The ctlseqs short-report condition is ambiguous about matching start/end locations. xterm button.c EndExtend uses the short report when the raw starting point equals selection start and the released pointer equals selection end. A zero-length selection sent no report in xterm 412; this demo selects two characters and expects the short endpoint report. Both expectations share one input block so the button remains held across host feedback; transactional timeout/watchdog cleanup owns release."
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. The ctlseqs short-report condition is ambiguous about matching start/end locations. xterm button.c EndExtend uses the short report when the raw starting point equals selection start and the released pointer equals selection end. A zero-length selection sent no report in xterm 412; this demo selects two characters and expects the short endpoint report. Both expectations share one input block so the button remains held across host feedback; transactional timeout/watchdog cleanup owns release."
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:send (:csi "2;1" #\H) (:text "abcdefghijklmnop"))
@@ -67,8 +67,8 @@
   :sequences ((:csi "?1002" #\h :name "?1002"))
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, Button-event tracking"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:input (:mouse :move :at (:cell 2 4)) (:expect-input (:bytes )))
@@ -101,8 +101,8 @@
   :sequences ((:csi "?1003" #\h :name "?1003"))
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, Any-event tracking"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:input (:mouse :move :at (:cell 2 4)) (:expect-input (:bytes )))
@@ -131,8 +131,8 @@
   :sequences ((:csi "?1000" #\h :name "?1000") (:csi "?1005" #\h :name "?1005"))
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, Extended coordinates, UTF-8 (1005)"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:input (:resize 24 120) (:expect-input (:bytes )))
@@ -161,8 +161,8 @@
   :sequences ((:csi "?1000" #\h :name "?1000") (:csi "?1006" #\h :name "?1006"))
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, Extended coordinates, SGR (1006)"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:send (:csi "?1000" #\h) (:csi "?1006" #\h))
@@ -190,8 +190,8 @@
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, Extended coordinates, URXVT (1015)")
             (:doc :rxvt-unicode-doc :where "Mouse Reporting, Mode 1015: decimal fields, button offset 32 only"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. The originating urxvt implementation also passes both scored/demo cold pairs; the shared reference plan still names only xterm-420. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The originating rxvt-unicode implementation passes the 1015 byte assertions. xterm and libghostty-vt results are adoption cross-checks. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:send (:csi "?1000" #\h) (:csi "?1015" #\h))
@@ -219,8 +219,8 @@
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, Extended coordinates, SGR-Pixels (1016)")
             (:doc :xterm-button-source :where "EmitMousePosition: SET_PIXEL_POSITION_MOUSE emits the zero-based text position plus one"))
-  :status :draft
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. The library cross-check fails, so current policy leaves this draft. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:send (:csi "?1000" #\h) (:csi "?1016" #\h))
@@ -247,8 +247,8 @@
   :sequences ((:csi "?1004" #\h :name "?1004"))
   :area :modes :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Mouse Tracking, FocusIn/FocusOut"))
-  :status :verified-provisional
-  :notes "Independent V6 source audit and two cold xterm scored/demo runs pass. The declared xterm-420 profile fails capture stabilization, while subject xterm is not yet in the shared reference plan. Current policy permits emulator-agreement provisional status. Complete evidence remains in V6 scratch pending M3c import. "
+  :status :verified
+  :notes "The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes. "
   :tests ((test :slug :scored :kind :input
             :steps ((:send (:csi "?1000;1001;1002;1003;1004;1005;1006;1015;1016" #\l))
                     (:send (:csi "?1004" #\h))

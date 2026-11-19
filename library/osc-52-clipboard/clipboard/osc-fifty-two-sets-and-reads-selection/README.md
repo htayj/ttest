@@ -26,6 +26,8 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222122Z.lisp.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | OSC 52 Manipulate Selection Data | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222122Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222122Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md)
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 5 2, Manipulate Selection Data; "If the second parameter is a ? , xterm replies to the host with the selection data encoded using the same protocol"

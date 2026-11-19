@@ -22,7 +22,7 @@
                 (:suite :vttest :where "no direct-colour readback" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222116Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1))
-  :status :verified)
+  :status :verified-provisional)
 
 (verification :behaviour xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours
   :source-audit (:date "2026-11-15" :agent "V8 (Claude, verification job; independent of E8)" :result :confirmed

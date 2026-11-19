@@ -1,0 +1,116 @@
+ttest scorecard: st 0.9.3 against st
+run 2026-11-16T211226Z-b873  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?6c  DA2 none  XTVERSION none  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
+routes: decrqm :unanswered  decrqss :unanswered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  st                           90% (45/50)        83.3% (50/60)       60    45     5     0     0    10     0     0
+  st (own)                     —                  —                    0     0     0     0     0     0     0     0
+  dec-vt102 (own)              — (3/3, n<10)      33.3% (3/9)          9     3     0     0     0     6     0     0
+  dec-vt100 (own)              80.8% (21/26)      86.7% (26/30)       30    21     5     0     0     4     0     0
+  ecma-48 (own)                100% (21/21)       100% (21/21)        21    21     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  st                           88.5% (46/52)      56.5% (52/92)       92    46     6     0     0    40     0     0
+  st (own)                     —                  —                    0     0     0     0     0     0     0     0
+  dec-vt102 (own)              — (3/3, n<10)      33.3% (3/9)          9     3     0     0     0     6     0     0
+  dec-vt100 (own)              78.6% (22/28)      65.1% (28/43)       43    22     6     0     0    15     0     0
+  ecma-48 (own)                100% (21/21)       58.3% (21/36)       36    21     0     0     0    15     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+
+behaviours
+  pass             ecma-48/controls/bs-moves-back-one-position        verified
+  pass             ecma-48/controls/cr-moves-to-line-home             verified
+  pass             ecma-48/controls/lf-moves-to-following-line        verified
+  pass             ecma-48/controls/vt-preserves-character-position   verified
+  pass             ecma-48/controls/ff-preserves-character-position   verified
+  pass             ecma-48/cursor/cup                                 verified
+  pass             ecma-48/cursor/cup-default-parameters              verified
+  pass             ecma-48/cursor/cuu-moves-cursor-up                 verified
+  pass             ecma-48/cursor/cud-moves-cursor-down               verified
+  pass             ecma-48/cursor/cuf-moves-cursor-right              verified
+  pass             ecma-48/cursor/cub-moves-cursor-left               verified
+  pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column verified
+  unobservable     ecma-48/edit/dch-deletes-characters                verified-provisional
+  unobservable     ecma-48/edit/il-inserts-blank-lines                verified-provisional
+  unobservable     ecma-48/edit/dl-deletes-lines                      verified-provisional
+  unobservable     ecma-48/edit/irm-inserts-written-characters        verified-provisional
+  unobservable     ecma-48/erase/ed-zero-erases-to-end-of-screen      verified-provisional
+  unobservable     ecma-48/erase/ed-one-erases-from-start-of-screen   verified-provisional
+  unobservable     ecma-48/erase/ed-two-erases-whole-screen           verified-provisional
+  unobservable     ecma-48/erase/el-zero-erases-to-end-of-line        verified-provisional
+  unobservable     ecma-48/erase/el-one-erases-from-start-of-line     verified-provisional
+  unobservable     ecma-48/erase/el-two-erases-whole-line             verified-provisional
+  pass             ecma-48/reports/cpr-reply                          verified
+  pass             ecma-48/reports/da-request-answered                verified
+  pass             ecma-48/reports/dsr-five-answered-with-status      verified
+  pass             ecma-48/scroll/nel-moves-to-start-of-next-line     verified
+  pass             ecma-48/scroll/ri-moves-cursor-up-one-line         verified
+  unobservable     ecma-48/sgr/sgr-one-selects-bold                   verified-provisional
+  unobservable     ecma-48/sgr/sgr-four-selects-underline             verified-provisional
+  unobservable     ecma-48/sgr/sgr-five-selects-blink                 verified-provisional
+  unobservable     ecma-48/sgr/sgr-seven-selects-negative-image       verified-provisional
+  unobservable     ecma-48/sgr/sgr-zero-cancels-all-renditions        verified-provisional
+  pass             ecma-48/tabs/hts-sets-tab-stop                     verified
+  pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        verified
+  pass             ecma-48/tabs/tbc-no-parameter-means-zero           verified
+  pass             ecma-48/tabs/tbc-three-clears-all-stops            verified
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once verified-provisional
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out verified-provisional
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 verified-provisional
+  unobservable     ecma-35/designation/designation-survives-locking-shifts verified-provisional
+  unobservable     dec-vt100/charset/special-graphics-draws-lines     verified-provisional
+  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           verified-provisional
+  pass             dec-vt100/cursor/cup-clamps-to-screen              verified
+  pass             dec-vt100/cursor/cup-zero-parameter-means-one      verified
+  unobservable     dec-vt100/cursor/cup-honours-origin-mode           verified
+  fail             dec-vt100/cursor/cuu-stops-at-top-margin           verified
+  fail             dec-vt100/cursor/cud-stops-at-bottom-margin        verified
+  pass             dec-vt100/cursor/cuf-stops-at-right-margin         verified
+  pass             dec-vt100/cursor/cub-stops-at-left-margin          verified
+  pass             dec-vt100/cursor/cursor-moves-treat-zero-as-one    verified
+  unobservable     dec-vt100/cursor/cursor-moves-never-scroll         verified-provisional
+  pass             dec-vt100/cursor/bs-stops-at-left-margin           verified
+  pass             dec-vt100/cursor/vt-and-ff-act-as-line-feed        verified
+  pass             dec-vt100/cursor/decsc-saves-cursor-position       verified
+  unobservable     dec-vt100/cursor/decsc-saves-graphic-rendition     verified-provisional
+  unobservable     dec-vt100/cursor/decsc-saves-character-set         verified-provisional
+  unobservable     dec-vt100/cursor/decsc-saves-origin-mode           verified
+  pass             dec-vt100/erase/ed-leaves-cursor-in-place          verified
+  pass             dec-vt100/erase/ed-two-leaves-cursor-in-place      verified
+  pass             dec-vt100/erase/el-leaves-cursor-in-place          verified
+  pass             dec-vt100/modes/lnm-applies-to-vt-and-ff           verified
+  unobservable     dec-vt100/modes/decscnm-is-a-mode                  verified-provisional
+  fail             dec-vt100/reports/cpr-honours-origin-mode          verified
+  pass             dec-vt100/reports/da1-vt100-parameters             verified, overridden in dec-vt102
+  pass             dec-vt100/reset/ris-resets-margins-and-origin-mode verified-provisional
+  fail             dec-vt100/reset/decaln-fills-screen-with-e         verified-provisional
+  fail             dec-vt100/reset/decaln-resets-margins-and-origin-mode verified
+  fail             dec-vt100/scroll/decstbm-homes-cursor              verified
+  unobservable     dec-vt100/scroll/decstbm-rejects-single-line-region verified
+  unobservable     dec-vt100/scroll/decstbm-defaults-to-full-screen   verified
+  pass             dec-vt100/scroll/ind-moves-down-one-line           verified
+  pass             dec-vt100/scroll/ind-stays-on-bottom-margin        verified
+  unobservable     dec-vt100/scroll/ind-scrolls-only-the-region       verified-provisional
+  pass             dec-vt100/scroll/ri-stays-on-top-margin            verified
+  unobservable     dec-vt100/scroll/ri-scrolls-only-the-region        verified-provisional
+  pass             dec-vt100/scroll/index-outside-region-never-scrolls verified
+  unobservable     dec-vt100/sgr/sgr-attributes-combine               verified-provisional
+  unobservable     dec-vt100/sgr/sgr-persists-across-cursor-moves     verified-provisional
+  unobservable     dec-vt100/sgr/erase-leaves-cells-unattributed      verified-provisional
+  pass             dec-vt100/tabs/ht-stops-at-last-column             verified
+  pass             dec-vt100/wrap/decawm-pending-wrap                 verified
+  pass             dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion verified
+  pass             dec-vt100/wrap/pending-wrap-survives-sgr           verified
+  pass             dec-vt100/wrap/decawm-reset-overwrites-last-column verified
+  unobservable     dec-vt102/edit/dch-clamps-at-line-end              verified
+  pass             dec-vt102/edit/dch-leaves-cursor-in-place          verified
+  unobservable     dec-vt102/edit/il-stays-inside-scrolling-region    verified
+  unobservable     dec-vt102/edit/dl-stays-inside-scrolling-region    verified
+  unobservable     dec-vt102/edit/il-dl-ignored-outside-scrolling-region verified
+  unobservable     dec-vt102/edit/irm-drops-characters-past-right-edge verified
+  pass             dec-vt102/edit/irm-cursor-advances-as-in-replace   verified
+  unobservable     dec-vt102/reset/ris-resets-insert-mode             verified

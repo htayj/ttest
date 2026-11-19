@@ -212,6 +212,19 @@
   (or (find id samples :key (lambda (sample) (getf sample :id)))
       (error "Unknown Unicode width sample: ~S" id)))
 
+(defun width-profile-sample (sample profile)
+  (let ((result (copy-list sample)))
+    (ecase profile
+      (:wcwidth-spec (setf (getf result :spec) +unicode-width-spec-revision+))
+      (:terminal-unicode-core-vs15
+       (unless (equal '(#x231a #xfe0e) (getf sample :codepoints))
+         (protocol-fail "Core VS15 profile is sourced only for the watch/VS15 sample"))
+       (setf (getf result :expected) 2
+             (getf result :spec) "64f53851ceab9a3cf08db4939bcaef75a0899573"
+             (getf result :source) '(:doc :terminal-unicode-core-doc :where "Semantics / Variation Selector 15"))))
+    (setf (getf result :profile) profile)
+    result))
+
 (defun width-observation-text (observation)
   (let ((advance (getf (rest observation) :advance)))
     (format nil "Observed advance: ~A cells; mode 2027: ~A"
@@ -220,12 +233,14 @@
 
 (defun measure-sample-width (session sample geometry
                              &key (read-cursor #'session-cpr) (send #'session-send) (read-mode #'query-mode))
-  (let* ((expected (list :width :sample (getf sample :id) :advance (getf sample :expected)))
+  (let* ((expected (list :width :sample (getf sample :id) :advance (getf sample :expected)
+                         :profile (getf sample :profile :wcwidth-spec)))
          (observation (list :width :sample (getf sample :id) :advance nil
                             :codepoints (getf sample :codepoints) :categories (getf sample :categories)
                             :anchor :erased-blank-predecessor :mode-2027 :unknown
                             :control :invalid :unicode +unicode-width-version+
-                            :spec +unicode-width-spec-revision+)))
+                            :spec (getf sample :spec +unicode-width-spec-revision+)
+                            :profile (getf sample :profile :wcwidth-spec) :source (getf sample :source))))
     (labels ((finish (outcome note)
                (values outcome observation expected note 1))
              (position-sample ()
@@ -239,6 +254,9 @@
       (unless (and geometry (>= (first geometry) 13) (>= (second geometry) 43))
         (return-from measure-sample-width (finish :unobservable "width measurement needs independently admitted geometry of at least 13 by 43")))
       (setf (getf (rest observation) :mode-2027) (or (funcall read-mode session '(:dec 2027)) :unknown))
+      (when (and (eq :terminal-unicode-core-vs15 (getf sample :profile))
+                 (not (member (getf (rest observation) :mode-2027) '(1 3))))
+        (return-from measure-sample-width (finish :unobservable "Core VS15 requires positively detected mode 2027 on")))
       (unwind-protect
            (progn
              (position-sample)
@@ -266,8 +284,12 @@
                  (list :text (width-observation-text observation)) '(:csi "11;1" #\H))))))
 
 (defun expect-width (session arguments geometry)
-  (unless (and (= 2 (length arguments)) (eq :sample (first arguments)) (keywordp (second arguments)))
-    (protocol-fail ":expect-width takes :sample ID, not ~S" arguments))
+  (unless (and (recognized-plist-p arguments '(:sample :profile))
+               (getf arguments :sample) (keywordp (getf arguments :sample))
+               (member (getf arguments :profile :wcwidth-spec) '(:wcwidth-spec :terminal-unicode-core-vs15)))
+    (protocol-fail ":expect-width takes :sample ID and an optional sourced :profile, not ~S" arguments))
   (let ((samples (load-unicode-width-samples
                   (merge-pathnames "standards/wcwidth-spec/samples.lisp" (system-root)))))
-    (measure-sample-width session (unicode-width-sample (second arguments) samples) geometry)))
+    (measure-sample-width session
+                          (width-profile-sample (unicode-width-sample (getf arguments :sample) samples)
+                                                (getf arguments :profile :wcwidth-spec)) geometry)))

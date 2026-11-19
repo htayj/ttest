@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|Eight-bit replies use a one-byte command prefix                                 |
+|                                                                                |
+|Cursor answer requested at row 5, column 17.                                    |
+|The scored check also checks the invisible reply prefix.                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Terminal answered: ESC [ 5 ; 1 7 R                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

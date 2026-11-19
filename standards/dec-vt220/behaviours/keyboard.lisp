@@ -9,7 +9,7 @@
   :sequences ((:dcs "Pc;Pl|Ky/St" :name "DECUDK"))
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :dec-vt220-doc :where "Chapter 4, §§4.15, 4.15.1, User Defined Keys (DECUDK), F6 selector 17, clear parameter Pc and lock parameter Pl"))
-  :status :draft
+  :status :verified-provisional
   :notes "Each e2e case is a dedicated fresh process. Pc=0 clears prior definitions and Pl=1 leaves keys unlocked; Pl=1 does not unlock an already locked keyboard. Restore clears all definitions without locking. No storage limit, key catalogue, locking or persistence claim. An unavailable or locked route stays unobservable/draft."
   :tests ((test :slug :scored :kind :input :geometry (24 80)
             :steps ((:send (:dcs "0;1|17/55444B"))

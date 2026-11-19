@@ -7,12 +7,12 @@
    "t/61screen_unicode.test: single-width, wide and combining-char examples; no mode-2027 contract"
    :agrees t))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final.lisp.repeat" :outcome :pass :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T172357Z-71f7/ghostty-vt-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.repeat" :outcome :pass :tier
    1)
-  (:subject :kitty :run "kitty-core-final" :outcome :unsupported :tier 1)
-  (:subject :kitty :run "kitty-core-final.lisp.repeat" :outcome :unsupported
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
    :tier 1))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
@@ -26,12 +26,12 @@
    "t/61screen_unicode.test: single-width, wide and combining-char examples; no mode-2027 contract"
    :agrees :not-covered))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final.lisp.repeat" :outcome :pass :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T172357Z-71f7/ghostty-vt-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.repeat" :outcome :pass :tier
    1)
-  (:subject :kitty :run "kitty-core-final" :outcome :fail :tier 1)
-  (:subject :kitty :run "kitty-core-final.lisp.repeat" :outcome :fail :tier 1))
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :fail :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :fail :tier 1))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
 
@@ -44,12 +44,12 @@
    "t/61screen_unicode.test: single-width, wide and combining-char examples; no mode-2027 contract"
    :agrees :not-covered))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final.lisp.repeat" :outcome :pass :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T172357Z-71f7/ghostty-vt-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.repeat" :outcome :pass :tier
    1)
-  (:subject :kitty :run "kitty-core-final" :outcome :fail :tier 1)
-  (:subject :kitty :run "kitty-core-final.lisp.repeat" :outcome :fail :tier 1))
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :fail :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :fail :tier 1))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
 
@@ -62,12 +62,12 @@
    "t/61screen_unicode.test: single-width, wide and combining-char examples; no mode-2027 contract"
    :agrees :not-covered))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-core-final" :outcome :pass :tier 2)
-  (:subject :ghostty :run "ghostty-core-final" :outcome :unobservable :tier 1)
-  (:subject :ghostty :run "ghostty-core-final.lisp.repeat" :outcome
+ ((:subject :ghostty-vt :run "references/2026-11-16T172357Z-71f7/ghostty-vt-core-final" :outcome :pass :tier 2)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final" :outcome :unobservable :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.repeat" :outcome
    :unobservable :tier 1)
-  (:subject :kitty :run "kitty-core-final" :outcome :unsupported :tier 1)
-  (:subject :kitty :run "kitty-core-final.lisp.repeat" :outcome :unsupported
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
    :tier 1))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
@@ -82,12 +82,12 @@
    :resolved :notes
    "Different explicit conventions: wcwidth narrows this pair; Core does not. Kept as alternatives, not majority vote."))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-core-final" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-core-final" :outcome :fail :tier 1)
-  (:subject :ghostty :run "ghostty-core-final.lisp.repeat" :outcome :fail :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T172357Z-71f7/ghostty-vt-core-final" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final" :outcome :fail :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.repeat" :outcome :fail :tier
    1)
-  (:subject :kitty :run "kitty-core-final" :outcome :unsupported :tier 1)
-  (:subject :kitty :run "kitty-core-final.lisp.repeat" :outcome :unsupported
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
    :tier 1))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
@@ -101,12 +101,12 @@
    "t/61screen_unicode.test: single-width, wide and combining-char examples; no mode-2027 contract"
    :agrees :not-covered))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final.lisp.repeat" :outcome :pass :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T172357Z-71f7/ghostty-vt-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.repeat" :outcome :pass :tier
    1)
-  (:subject :kitty :run "kitty-core-final" :outcome :unsupported :tier 1)
-  (:subject :kitty :run "kitty-core-final.lisp.repeat" :outcome :unsupported
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
    :tier 1))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
@@ -120,12 +120,12 @@
    "t/61screen_unicode.test: single-width, wide and combining-char examples; no mode-2027 contract"
    :agrees :not-covered))
  :reference
- ((:subject :ghostty-vt :run "ghostty-vt-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final" :outcome :pass :tier 1)
-  (:subject :ghostty :run "ghostty-core-final.lisp.repeat" :outcome :pass :tier
+ ((:subject :ghostty-vt :run "references/2026-11-16T172357Z-71f7/ghostty-vt-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final" :outcome :pass :tier 1)
+  (:subject :ghostty :run "references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.repeat" :outcome :pass :tier
    1)
-  (:subject :kitty :run "kitty-core-final" :outcome :unsupported :tier 1)
-  (:subject :kitty :run "kitty-core-final.lisp.repeat" :outcome :unsupported
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
    :tier 1))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")

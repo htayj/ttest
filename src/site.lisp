@@ -383,19 +383,23 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 (defun site-contents (catalog root commit)
   (when (missing-media catalog root (merge-pathnames "library/" root))
     (error "Site publication has missing, unsafe or hash-mismatched evidence"))
-  (let* ((library-directory (merge-pathnames "library/" root))
+  (multiple-value-bind (cohorts media) (acquisition-documents catalog root)
+    (let* ((library-directory (merge-pathnames "library/" root))
          (runs (scored-runs catalog root))
          (*site-behaviour-ids* (mapcar #'behaviour-id (all-behaviours catalog)))
-         (files (remove-duplicates (append (site-card-files runs)
+         (files (remove-duplicates (append media (site-card-files runs)
                                            (site-exemplar-files catalog library-directory))
                                    :key #'car :test #'string= :from-end t)))
     (multiple-value-bind (unique *site-file-aliases*) (unique-site-files files)
       (let ((pages (append (list (cons "index.html"
                                       (site-page (overview-document catalog runs) '() commit :current :overview))
                                 (cons "style.css" (string-left-trim '(#\Newline) *site-css*)))
+                          (loop for (name . document) in cohorts
+                                collect (cons (target-path (list :acquisition name) :html)
+                                              (site-page document '("cards" "matrix") commit)))
                           (site-card-pages catalog root runs commit)
                           (site-library-pages catalog root library-directory commit))))
-        (values (sort pages #'string< :key #'car) unique)))))
+        (values (sort pages #'string< :key #'car) unique))))))
 
 (defparameter *site-top-level-entries* '("index.html" "style.css" "cards/" "library/"))
 

@@ -1,0 +1,94 @@
+# How xterm acting as a colour VT525 did against kitty terminal graphics protocol (APC G)
+
+xterm set to identify itself as a DEC VT525, the colour member of the VT520 family, in an 80×24 window. It stands in for a real VT525, which ttest cannot run. Screen checksum requests are disabled.
+
+1 behaviour was scored: 1 unsupported.
+
+<sub>ttest scorecard · terminal `xterm-525` 412 · standard `kitty-graphics-protocol` · run `2026-11-18T200331Z-a090`</sub>
+
+Scope: cross-check only; this terminal does not declare this claim.
+
+Capture: XTERM; 12 pt; renderer X11 Xft; grid (24 80); crop (0 0 800 456); environment 1471036fa528d63589c9092439ba951cb75bd139a145d2db3d7bdaa1cfd2beac.
+
+## Summary
+
+| outcome | behaviour | what it means |
+|---|---|---|
+| 🚫 unsupported | [Saving a picture without asking to show it](#kitty-graphics-protocol-graphics-transmission-acknowledged) | Programs can upload a small picture now and display it later. |
+
+<a id="kitty-graphics-protocol-graphics-transmission-acknowledged"></a>
+
+## 🚫 Saving a picture without asking to show it
+
+Programs can upload a small picture now and display it later. This trial sends a two-by-two red picture using the save-only action and asks for an acknowledgement.
+
+**What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
+
+*No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *scored*: the terminal did not answer at all, so it does not support this
+
+[Compare with the original](../../library/kitty-graphics-protocol/graphics/transmission-acknowledged/README.md)
+
+<sub>`kitty-graphics-protocol/graphics/transmission-acknowledged` · status verified · tests `kitty-graphics-protocol/graphics/transmission-acknowledged#scored` 🚫</sub>
+
+## The numbers
+
+**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
+
+**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
+
+The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is larger and less certain.
+
+Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
+
+The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+### Headline set
+
+Statuses counted: verified.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| kitty-graphics-protocol | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| kitty-graphics-protocol (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+### Provisional set
+
+Statuses counted: verified, verified-provisional, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| kitty-graphics-protocol | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| kitty-graphics-protocol (own) | — (0/1, n<10) | 100% (1/1) | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+### Probe
+
+| | |
+|---|---|
+| run | `2026-11-18T200331Z-a090` |
+| backend | `tty` |
+| nixpkgs | `d5cc6833999746cffdfe0598f7bc801a57b887a9` |
+| catalog | `uncommitted` |
+| device attributes (DA1) | `?65;1;2;6;9;15;16;17;18;21;22;28;29c` |
+| secondary device attributes (DA2) | `>65;412;0c` |
+| version (XTVERSION) | `XTerm(412)` |
+| screen size | 24 rows × 80 columns, found by asking the window size |
+| DEC level claimed on the wire | Level 5 |
+| mode report (DECRQM) | `:answered` |
+| setting report (DECRQSS) | `:answered` |
+| cursor and tab-stop report (DECRQPSR) | `:answered` |
+| xterm policy (OSC 60/61) | `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))` |
+| screen checksum (DECRQCRA) | `:refused` |
+| level limit (--max-level) | `5` |
+
+**How ttest looked at the terminal**
+
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
+- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.

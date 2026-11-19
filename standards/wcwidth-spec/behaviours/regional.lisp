@@ -13,7 +13,7 @@
  ((:doc :wcwidth-spec-doc :where
    "Width of 0: second Regional Indicator; Width of 2: Regional Indicator"))
  :status :draft :notes
- "5 independently measured manifest candidates in this family. Every candidate has its own case; oracle-only candidates are never emitted. Mode 2027 is requested off, without asserting off-mode Core semantics. Compared against Unicode 18.0.0, not a terminal version claim. Missing CPR is unobservable, never zero. The pinned manifest fixes all expected values. Explicit CPR assertions substitute for the currently missing :expect-width runtime observer."
+ "5 independently measured manifest candidates in this family. Every candidate has its own case; oracle-only candidates are never emitted. Mode 2027 is requested off, without asserting off-mode Core semantics. Compared against Unicode 18.0.0, not a terminal version claim. Missing CPR is unobservable, never zero. The pinned manifest fixes all expected values. The :expect-width step checks cursor advance only after an ASCII control succeeds."
  :tests
  ((test :slug :u01f1e6 :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
    ((:expect-width :sample :u01f1e6))

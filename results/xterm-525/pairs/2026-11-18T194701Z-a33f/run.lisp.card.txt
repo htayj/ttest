@@ -1,0 +1,38 @@
+ttest scorecard: xterm-525 412 against dec-vt520
+run 2026-11-18T194701Z-a33f  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >65;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :refused  max-level 5
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  ecma-48 (own)                — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  L5 dec-vt520                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  ecma-48 (own)                — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  L5 dec-vt520                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 verified
+  pass             ecma-48/reports/cpr-reply                          verified
+  pass             ecma-48/sgr/sgr-five-selects-blink                 verified-provisional

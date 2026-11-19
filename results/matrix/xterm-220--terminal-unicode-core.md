@@ -1,0 +1,32 @@
+# xterm-220--terminal-unicode-core
+
+Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Each generation link opens the original text scorecard for that selection.
+
+## Cell width: bounded sample agreement
+
+Unicode 18.0.0; terminal Unicode version unknown. Of 330 candidates (budget 512), 286 are eligible for cell measurement and 44 are oracle-only. This selection contains 4 distinct samples. Categories overlap; these are numerical cursor advances, not a score for all Unicode.
+
+| Standard | Category | Agree / observed | Observed / selected |
+|---|---|---|---|
+| terminal-unicode-core | emoji-zwj | 0 / 0 | 0 / 1 |
+| terminal-unicode-core | multiple-marks | 0 / 0 | 0 / 1 |
+| terminal-unicode-core | variation | 0 / 0 | 0 / 2 |
+
+## Cross-check; draft-inclusive
+
+| Case | Outcomes | Observation | Evidence | Source generation |
+|---|---|---|---|---|
+| [Adding accents does not advance the cursor](../../library/terminal-unicode-core/width/clusters/README.md) · scored | unobservable ×2 | no route: needs one of :decrqm |  | [2026-11-17T170126Z-03f0](../xterm-220/pairs/2026-11-17T170126Z-03f0/run.lisp.card.txt) |
+| demo | unobservable · visual-unconfirmed ×2 | no route: needs one of :decrqm | <a href="../xterm-220/pairs/2026-11-17T170149Z-5aaa/run.lisp.evidence/2026-11-17T170149Z-5aaa/1/1/captures/terminal-unicode-core-width-clusters--demo.png"><img src="../xterm-220/pairs/2026-11-17T170149Z-5aaa/run.lisp.evidence/2026-11-17T170149Z-5aaa/1/1/captures/terminal-unicode-core-width-clusters--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T170149Z-5aaa](../xterm-220/pairs/2026-11-17T170149Z-5aaa/run.lisp.card.txt) |
+| [The cluster switch reports off after disabling](../../library/terminal-unicode-core/width/disable/README.md) · scored | unobservable ×2 | no route: needs one of :decrqm |  | [2026-11-17T170214Z-3fbb](../xterm-220/pairs/2026-11-17T170214Z-3fbb/run.lisp.card.txt) |
+| demo | unobservable · visual-unconfirmed ×2 | no route: needs one of :decrqm | <a href="../xterm-220/pairs/2026-11-17T170237Z-61fe/run.lisp.evidence/2026-11-17T170237Z-61fe/1/1/captures/terminal-unicode-core-width-disable--demo.png"><img src="../xterm-220/pairs/2026-11-17T170237Z-61fe/run.lisp.evidence/2026-11-17T170237Z-61fe/1/1/captures/terminal-unicode-core-width-disable--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T170237Z-61fe](../xterm-220/pairs/2026-11-17T170237Z-61fe/run.lisp.card.txt) |
+| [The cluster switch reports on after enabling](../../library/terminal-unicode-core/width/enable/README.md) · scored | unobservable ×2 | no route: needs one of :decrqm |  | [2026-11-17T170302Z-5de9](../xterm-220/pairs/2026-11-17T170302Z-5de9/run.lisp.card.txt) |
+| demo | unobservable · visual-unconfirmed ×2 | no route: needs one of :decrqm | <a href="../xterm-220/pairs/2026-11-17T170325Z-e2b0/run.lisp.evidence/2026-11-17T170325Z-e2b0/1/1/captures/terminal-unicode-core-width-enable--demo.png"><img src="../xterm-220/pairs/2026-11-17T170325Z-e2b0/run.lisp.evidence/2026-11-17T170325Z-e2b0/1/1/captures/terminal-unicode-core-width-enable--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T170325Z-e2b0](../xterm-220/pairs/2026-11-17T170325Z-e2b0/run.lisp.card.txt) |
+| [Moving back replaces a cluster instead of extending it](../../library/terminal-unicode-core/width/overwrite/README.md) · scored | unobservable ×2 | no route: needs one of :decrqm |  | [2026-11-17T170350Z-332e](../xterm-220/pairs/2026-11-17T170350Z-332e/run.lisp.card.txt) |
+| demo | unobservable · visual-unconfirmed ×2 | no route: needs one of :decrqm | <a href="../xterm-220/pairs/2026-11-17T170413Z-85e8/run.lisp.evidence/2026-11-17T170413Z-85e8/1/1/captures/terminal-unicode-core-width-overwrite--demo.png"><img src="../xterm-220/pairs/2026-11-17T170413Z-85e8/run.lisp.evidence/2026-11-17T170413Z-85e8/1/1/captures/terminal-unicode-core-width-overwrite--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T170413Z-85e8](../xterm-220/pairs/2026-11-17T170413Z-85e8/run.lisp.card.txt) |
+| [Text presentation does not narrow a wide watch](../../library/terminal-unicode-core/width/vs15/README.md) · scored | unobservable ×2 | no route: needs one of :decrqm |  | [2026-11-17T170438Z-df32](../xterm-220/pairs/2026-11-17T170438Z-df32/run.lisp.card.txt) |
+| demo | unobservable · visual-unconfirmed ×2 | no route: needs one of :decrqm | <a href="../xterm-220/pairs/2026-11-17T170501Z-43a8/run.lisp.evidence/2026-11-17T170501Z-43a8/1/1/captures/terminal-unicode-core-width-vs15--demo.png"><img src="../xterm-220/pairs/2026-11-17T170501Z-43a8/run.lisp.evidence/2026-11-17T170501Z-43a8/1/1/captures/terminal-unicode-core-width-vs15--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T170501Z-43a8](../xterm-220/pairs/2026-11-17T170501Z-43a8/run.lisp.card.txt) |
+| [Emoji presentation expands a heart to two cells](../../library/terminal-unicode-core/width/vs16/README.md) · scored | unobservable ×2 | no route: needs one of :decrqm |  | [2026-11-17T170526Z-7a79](../xterm-220/pairs/2026-11-17T170526Z-7a79/run.lisp.card.txt) |
+| demo | unobservable · visual-unconfirmed ×2 | no route: needs one of :decrqm | <a href="../xterm-220/pairs/2026-11-17T170551Z-99a0/run.lisp.evidence/2026-11-17T170551Z-99a0/1/1/captures/terminal-unicode-core-width-vs16--demo.png"><img src="../xterm-220/pairs/2026-11-17T170551Z-99a0/run.lisp.evidence/2026-11-17T170551Z-99a0/1/1/captures/terminal-unicode-core-width-vs16--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T170551Z-99a0](../xterm-220/pairs/2026-11-17T170551Z-99a0/run.lisp.card.txt) |
+| [A joined emoji stays two cells wide](../../library/terminal-unicode-core/width/zwj/README.md) · scored | unobservable ×2 | no route: needs one of :decrqm |  | [2026-11-17T170648Z-fe52](../xterm-220/pairs/2026-11-17T170648Z-fe52/run.lisp.card.txt) |
+| demo | unobservable · visual-unconfirmed ×2 | no route: needs one of :decrqm | <a href="../xterm-220/pairs/2026-11-17T170812Z-e29d/run.lisp.evidence/2026-11-17T170812Z-e29d/1/1/captures/terminal-unicode-core-width-zwj--demo.png"><img src="../xterm-220/pairs/2026-11-17T170812Z-e29d/run.lisp.evidence/2026-11-17T170812Z-e29d/1/1/captures/terminal-unicode-core-width-zwj--demo.png" alt="Captured terminal output" width="240"></a> | [2026-11-17T170812Z-e29d](../xterm-220/pairs/2026-11-17T170812Z-e29d/run.lisp.card.txt) |

@@ -139,8 +139,8 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT510 DECSCUSR parameter table specifies 2=steady block and 4=steady underline; checklist gives VT510 first use. Keep existing VT510 origin/Level-4 metadata in the VT520 home. No unsupported vertical-bar or temporal assertion.")
   :cross-suite ((:suite :xterm-doc :where "ctlseqs CSI Ps SP q, steady block and steady underline" :agrees t))
-  :reference ((:subject :xterm-520 :run "dec-vt520_rendering_decscusr-selects-visible-shape_scored" :outcome :visual-unconfirmed :tier 4)
-              (:subject :xterm-520 :run "dec-vt520_rendering_decscusr-selects-visible-shape_demo" :outcome :visual-unconfirmed :tier 4)
-              (:subject :ghostty-vt :run "v7-ghostty-vt520" :outcome :visual-unconfirmed :tier 4))
+  :reference ((:subject :xterm-520 :run "references/2026-11-16T173642Z-0983/dec-vt520_rendering_decscusr-selects-visible-shape_scored" :outcome :visual-unconfirmed :tier 4)
+              (:subject :xterm-520 :run "references/2026-11-16T173710Z-b24f/dec-vt520_rendering_decscusr-selects-visible-shape_demo" :outcome :visual-unconfirmed :tier 4)
+              (:subject :ghostty-vt :run "references/2026-11-16T173321Z-6927/v7-ghostty-vt520" :outcome :visual-unconfirmed :tier 4))
   :status :draft
   :notes "Inspected both named xterm images: filled block and thin underline at column 17, unchanged brackets. No approved baseline or library raster observer; existing cursor-state rules and GIFs are unchanged. Pixel-only draft.")
