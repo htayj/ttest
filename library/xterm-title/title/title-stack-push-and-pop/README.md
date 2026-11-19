@@ -26,11 +26,13 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-title-title-title-stack-push-and-pop) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/title-stack-push-and-pop--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md)
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 2 2 ; 0, Save xterm icon and window title on stack; Ps = 2 3 ; 0, Restore xterm icon and window title from stack
+
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

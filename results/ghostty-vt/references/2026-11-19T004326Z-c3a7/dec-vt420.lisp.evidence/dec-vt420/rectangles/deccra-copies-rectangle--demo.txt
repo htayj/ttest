@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Copying a block of text to another place                                        |
+|                                                                                |
+|The box on the left was drawn; then the terminal was asked to copy it, as       |
+|a block, onto the dots on the right.                                            |
+|                                                                                |
+|         +-----+                                 .......                        |
+|         |ABCDE|                                 .......                        |
+|         +-----+                                 .......                        |
+|                                                                                |
+|                                                                                |
+|Both boxes should look the same, and no dots should be left on the right.       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

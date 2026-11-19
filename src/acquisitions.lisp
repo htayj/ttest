@@ -121,9 +121,18 @@
                               (pushnew group (gethash (result-behaviour-id r) groups) :test #'equal))))))
     groups))
 
+(defun acquisition-lost-coverage (root catalog run repeat)
+  (let ((path (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))))
+    (when path
+      (loop with known = (read-known path) for replay in (list run repeat)
+            append (multiple-value-bind (mismatches blocked) (compare-known replay known catalog)
+                     (when blocked
+                       (prerequisite-blocks blocked (format nil "~A (mismatches: ~D) · prerequisite-blocked"
+                                                            (run-id replay) (length mismatches)))))))))
+
 (defun acquisition-documents (catalog root)
   (let ((groups (make-hash-table :test 'equal)) (widths (make-hash-table :test 'equal))
-        (files (make-hash-table :test 'equal)))
+        (lost-coverage (make-hash-table :test 'equal)) (files (make-hash-table :test 'equal)))
     (map-acquisitions
      root (lambda (path run repeat purpose)
             (when purpose
@@ -134,6 +143,8 @@
                                           (:declared-diagnostic "Declared diagnostic")
                                           (:cross-check "Cross-check")))
                      (draft (getf (getf (run-e2e run) :pins) :include-draft)))
+                (when (eq purpose :ratchet)
+                  (push (acquisition-lost-coverage root catalog run repeat) (gethash group lost-coverage)))
                 (when (member std '("terminal-unicode-core" "wcwidth-spec") :test #'equal)
                   (setf (gethash group widths) (append (run-results run) (gethash group widths))))
                 (loop for r in (run-results run) for rr in (run-results repeat)
@@ -160,14 +171,15 @@
       (values (when keys
                 (cons (cons "index" (make-document :title "Cold-run matrix"
                          :blocks (list* (list :heading 1 (inlines "Cold-run matrix"))
-                                       (list :paragraph (inlines "Each row is an actual primary case and its cold repeat. Selections overlap and can replay prerequisites; these are not additional whole-standard scores. Missing pairs are not passes."))
+                                       (list :paragraph (inlines "Each row records a selected case on two cold runs. Selections overlap and may include prerequisites. A declared ratchet selection is not necessarily a whole-standard comparison: a partial run can omit cases from the known file, or there may be no known file for that subject and standard. Proven prerequisite blocks are listed separately for each replay. Missing or blocked cases are not passes."))
                                        (list :list (loop for k in keys collect (inlines (list :link (list :acquisition k) k))))
                                        (acquisition-golden-blocks root files))))
                       (loop for k in keys collect
                         (cons k (make-document :title k :blocks
                                    (list* (list :heading 1 (inlines k))
                                           (list :paragraph (inlines "Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Each generation link opens the original text scorecard for that selection."))
-                                          (append (acquisition-width-blocks (gethash k widths) catalog)
+                                          (append (loop for sections in (reverse (gethash k lost-coverage)) append sections)
+                                                  (acquisition-width-blocks (gethash k widths) catalog)
                                                   (acquisition-tables (gethash k groups)))))))))
               (loop for k being the hash-keys of files using (hash-value v) collect (cons k v))))))
 

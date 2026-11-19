@@ -34,6 +34,8 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 4, SOFT TERMINAL RESET DECSTR, Current Rendition; Current Attributes
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECSTR—Soft Terminal Reset, Table 5–9, SGR; DECSCA
 
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · origin dec-vt220 · home `dec-vt220` · sequences `DECSTR: CSI ! p`, `SGR: CSI Pm m`, `DECSCA: CSI Ps" q`, `DECSEL: CSI ?Ps K`</sub>

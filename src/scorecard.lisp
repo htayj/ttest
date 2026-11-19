@@ -272,6 +272,16 @@
               (loop for (key value) on routes by #'cddr
                     collect (format nil "~(~A~) ~A" key (probe-value-text value)))))))
 
+(defun print-ratchet-comparison (score stream label)
+  (let ((mismatches (getf score :known-mismatches :absent)) (blocked (getf score :prerequisite-blocked)))
+    (unless (eq mismatches :absent)
+      (format stream "~%~A: ~:[no mismatches~;~:*~D mismatch~:*~[es~;~:;es~]~]~%"
+              label (and mismatches (length mismatches)))
+      (loop for (test-id expected actual) in mismatches
+            do (format stream "  ~A expected ~(~A~), got ~(~A~)~%" test-id expected actual))
+      (format stream "  prerequisite-blocked: ~D (not executed; not passes)~%" (length blocked))
+      (loop for (id . causes) in blocked do (format stream "  ~A blocked by ~{~A~^, ~}~%" id causes)))))
+
 (defun print-scorecard (score stream)
   (format stream "ttest scorecard: ~A~@[ ~A~] against ~A~%"
           (getf score :subject) (getf score :version) (getf score :standard))
@@ -290,12 +300,8 @@
     (format stream "  ~16A ~50A ~(~A~)~@[, overridden in ~A~]~%"
             (string-downcase (getf entry :outcome)) (getf entry :id) (getf entry :status)
             (getf entry :overridden-in)))
-  (let ((mismatches (getf score :known-mismatches :absent)))
-    (unless (eq mismatches :absent)
-      (format stream "~%known-gap ratchet: ~:[no mismatches~;~:*~D mismatch~:*~[es~;~:;es~]~]~%"
-              (and mismatches (length mismatches)))
-      (loop for (test-id expected actual) in mismatches
-            do (format stream "  ~A expected ~(~A~), got ~(~A~)~%" test-id expected actual))))
+  (print-ratchet-comparison score stream "known-gap ratchet")
+  (print-ratchet-comparison (getf score :repeat-comparison) stream "cold repeat known-gap ratchet")
   score)
 
 
@@ -880,10 +886,18 @@
                   (loop for (key value) on (probe-route-plist probe) by #'cddr
                         collect (row (cdr (assoc key *probe-route-labels*)) (probe-route-value value))))))))
 
-(defun ratchet-blocks (score)
-  (let ((mismatches (getf score :known-mismatches :absent)))
+(defun prerequisite-blocks (blocked &optional (label "Prerequisite-blocked"))
+  (cons (list :paragraph (inlines (format nil "~A: ~D. These cases did not execute; they are neither passes nor measured terminal failures." label (length blocked))))
+        (when blocked
+          (list (list :table (mapcar #'inlines '("Case not executed" "Blocked by"))
+                      (loop for (id . causes) in blocked
+                            collect (list (inlines (list :code id))
+                                          (join-inlines (loop for cause in causes collect (inlines (list :code cause))) ", "))))))))
+
+(defun comparison-blocks (score heading)
+  (let ((mismatches (getf score :known-mismatches :absent)) (blocked (getf score :prerequisite-blocked)))
     (unless (eq mismatches :absent)
-      (list (list :heading 3 (inlines "Known-gap ratchet"))
+      (list* (list :heading 3 (inlines heading))
             (list :paragraph (inlines "The ratchet compares recorded outcomes, not just terminal defects. An unobservable case can differ from its expected outcome because a prerequisite failed; a missing case was not in this selection. Neither is a measured change in terminal behaviour."))
             (if mismatches
                 (list :table (mapcar #'inlines '("test" "expected" "got"))
@@ -891,7 +905,12 @@
                             collect (list (inlines (list :code test-id))
                                           (verbatim "~(~A~)" expected)
                                           (verbatim "~(~A~)" actual))))
-                (list :paragraph (inlines "No mismatches.")))))))
+                (list :paragraph (inlines "No mismatches.")))
+            (prerequisite-blocks blocked)))))
+
+(defun ratchet-blocks (score)
+  (append (comparison-blocks score "Known-gap ratchet")
+          (comparison-blocks (getf score :repeat-comparison) "Cold repeat known-gap ratchet")))
 
 (defun numbers-blocks (score)
   (append

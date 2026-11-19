@@ -2,6 +2,64 @@
 
 Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Each generation link opens the original text scorecard for that selection.
 
+2026-11-16T211226Z-b873 (mismatches: 0) · prerequisite-blocked: 24. These cases did not execute; they are neither passes nor measured terminal failures.
+
+| Case not executed | Blocked by |
+|---|---|
+| `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt100/cursor/cup-honours-origin-mode#relative-line` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
+| `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
+| `dec-vt100/cursor/cup-honours-origin-mode#demo` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
+| `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
+| `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
+| `dec-vt100/cursor/decsc-saves-origin-mode#demo` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
+| `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
+| `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
+| `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
+
+2026-11-16T211226Z-b873-repeat (mismatches: 0) · prerequisite-blocked: 24. These cases did not execute; they are neither passes nor measured terminal failures.
+
+| Case not executed | Blocked by |
+|---|---|
+| `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt100/cursor/cup-honours-origin-mode#relative-line` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
+| `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
+| `dec-vt100/cursor/cup-honours-origin-mode#demo` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
+| `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
+| `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
+| `dec-vt100/cursor/decsc-saves-origin-mode#demo` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
+| `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
+| `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
+| `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
+| `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
+
 ## Declared diagnostic; draft-inclusive
 
 | Case | Outcomes | Observation | Evidence | Source generation |

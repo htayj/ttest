@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|With origin mode, rows and columns count from the margins                       |
+|                                                                                |
+|Origin mode was on, with the margins just inside the frame. A was sent to       |
+|row 1, column 1 and Z to row 99, column 99. Counted from the margins, A         |
+|is in the frame's top-left inside corner and Z in its bottom-right one.         |
+|                                                                                |
+|                            +---------------------+                             |
+|                            |A                    |                             |
+|                            |                     |                             |
+|                            |                     |                             |
+|                            |                    Z|                             |
+|                            +---------------------+                             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

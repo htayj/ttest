@@ -26,12 +26,14 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222110Z.lisp.card.md#xterm-color-control-colour-osc-ten-eleven-set-default-colours) | XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222110Z.lisp.evidence/xterm-color-control/colour/osc-ten-eleven-set-default-colours--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222110Z.lisp.evidence/xterm-color-control/colour/osc-ten-eleven-set-default-colours--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-color-control-colour-osc-ten-eleven-set-default-colours) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-color-control/colour/osc-ten-eleven-set-default-colours--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-color-control/colour/osc-ten-eleven-set-default-colours--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md)
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 1 0, Change VT100 text foreground color to Pt; Ps = 1 1, Change VT100 text background color to Pt; "If a ? is given ... xterm replies with a control sequence of the same form"
 - [xterm(1) manual page](https://invisible-island.net/xterm/manpage/xterm.html), XTerm Patch #412 source snapshot (2026-10-11) — RESOURCES, VT100 Widget Resources, allowColorOps
+
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

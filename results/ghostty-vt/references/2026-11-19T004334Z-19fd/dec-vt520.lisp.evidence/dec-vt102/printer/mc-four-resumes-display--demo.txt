@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 74
++--------------------------------------------------------------------------------+
+|RAW                                                                             |
+|DISPLAY                                                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Returning from the printer to the screen                                        |
+|                                                                                |
+|Printer sink bytes are captured separately; this is not printer hardware.       |
+|                                                                                |
+|Observed escaped bytes: printer not observed: printer byte observation is unavai|
+|lable                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -34,6 +34,8 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECSCPP—Select 80 or 132 Columns per Page
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps $ |, Select columns per page (DECSCPP)
 
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt420/geometry/decscpp-selects-132-columns` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `DECSCPP: CSI Pn$ |`</sub>

@@ -26,7 +26,7 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md)
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
@@ -34,6 +34,8 @@ Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xte
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI &gt; Pm T, Reset title mode features to default value (XTRMTITLE)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), &gt; Pm t -&gt; XTSMTITLE (xterm)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Title Modes
+
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

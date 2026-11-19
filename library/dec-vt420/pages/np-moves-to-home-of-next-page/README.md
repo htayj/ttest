@@ -29,6 +29,8 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT420**
 - [VT420 Programmer Reference Manual EK-VT420-RM.002](https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf), EK-VT420-RM.002, second edition, February 1992 — Chapter 10, Page Cursor-Coupling Mode (DECPCCM), p. 184
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — NP—Next Page
 
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt420/pages/np-moves-to-home-of-next-page` · status draft · origin dec-vt420 · home `dec-vt420` · sequences `NP: CSI Pn U`, `DECXCPR: CSI ?6 n`</sub>

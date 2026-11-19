@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 30
++--------------------------------------------------------------------------------+
+|Three numbers in xterm's model and version answer                               |
+|                                                                                |
+|The model and version request was sent with a zero parameter.                   |
+|                                                                                |
+|Expected: ESC [ > model ; version ; cartridge c                                 |
+|                                                                                |
+|Observed: ESC [ > 1 ; 0 ; 0 c                                                   |
+|                                                                                |
+|Exactly three numbers; their values are configuration dependent.                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

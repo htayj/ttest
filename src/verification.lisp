@@ -39,7 +39,12 @@
   entry)
 
 (defun parse-reference-entry (entry file form)
-  (check-plist entry '(:subject :run :max-level :outcome :tier :notes) file form)
+  (check-plist entry '(:subject :run :max-level :outcome :tier :notes :superseded-by) file form)
+  (let ((replacement (getf entry :superseded-by)))
+    (when (and replacement
+               (not (and (stringp replacement) (e2e-safe-relative-path-p replacement)
+                         (not (equal replacement (getf entry :run))))))
+      (data-fail file form ":superseded-by must name a different subject-relative run")))
   (unless (getf entry :subject)
     (data-fail file form "a :reference entry needs :subject"))
   (unless (stringp (getf entry :run))
@@ -100,11 +105,11 @@
 
 (defun reference-outcomes (record subject-test)
   (loop for entry in (verification-record-reference record)
-        when (funcall subject-test (getf entry :subject))
+        when (and (not (getf entry :superseded-by)) (funcall subject-test (getf entry :subject)))
           collect entry))
 
 (defun passing-entry-p (entry)
-  (and (eq :pass (getf entry :outcome)) (<= (getf entry :tier) 2)))
+  (and (not (getf entry :superseded-by)) (eq :pass (getf entry :outcome)) (<= (getf entry :tier) 2)))
 
 (defun emulator-agreement-p (catalog record)
   (let ((xterm (reference-outcomes record (lambda (id) (xterm-subject-p catalog id))))
@@ -303,47 +308,116 @@
     (when (and (control-basename-p subject) (e2e-safe-relative-path-p name))
       (probe-file (merge-pathnames (format nil "results/~A/~A.lisp" subject name) root)))))
 
-(defun file-write-time (pathname)
-  (and pathname (probe-file pathname) (file-write-date pathname)))
+(defun reference-revision-blob (root relative revision)
+  (when (and (stringp revision) (<= 7 (length revision) 64)
+             (every (lambda (digit) (digit-char-p digit 16)) revision))
+    (let ((commit (git-output root "rev-parse" "--verify" (concatenate 'string revision "^{commit}"))))
+      (when commit
+        (git-output root "rev-parse" "--verify" (format nil "~A:~A" commit relative))))))
 
-(defun stale-reason (root behaviour-file entry)
-  (let ((run-file (run-file-for root entry)))
-    (if (null run-file)
-        (format nil "run ~A of ~A is not under results/" (getf entry :run) (getf entry :subject))
-        (let* ((revision (ignore-errors (run-catalog-rev (read-run run-file))))
-               (relative (root-relative behaviour-file root))
-               (dirty (let ((status (git-output root "status" "--porcelain" "--" relative)))
-                        (and status (string/= status ""))))
-               (last-commit (git-output root "log" "-1" "--format=%H" "--" relative))
-               (newer-file (let ((run-time (file-write-time run-file))
-                                 (file-time (file-write-time behaviour-file)))
-                             (and run-time file-time (< run-time file-time)))))
-          (cond ((and (or dirty (equal revision "uncommitted") (null revision)) newer-file)
-                 (format nil "~A changed after run ~A" relative (getf entry :run)))
-                ((and revision (string/= revision "uncommitted") last-commit
-                      (not (git-ancestor-p root last-commit revision)))
-                 (format nil "~A changed in ~A, after catalog ~A of run ~A"
-                         relative (subseq last-commit 0 (min 12 (length last-commit)))
-                         (subseq revision 0 (min 12 (length revision))) (getf entry :run))))))))
+(defun reference-source-state (root relative run hash-file)
+  (let ((pins (getf (getf (run-e2e run) :pins) :catalog)))
+    (cond (pins
+           (let ((pin (second (assoc relative pins :test #'equal))))
+             (cond ((not (sha256-string-p pin)) :unpinned)
+                   ((equal pin (funcall hash-file relative :sha256)) :current)
+                   (t :changed))))
+          (t
+           (let ((blob (reference-revision-blob root relative (run-catalog-rev run))))
+             (cond ((not blob) :unpinned)
+                   ((equal blob (funcall hash-file relative :git)) :current)
+                   (t :changed)))))))
 
-(defun git-ancestor-p (root ancestor descendant)
-  (handler-case
-      (zerop (nth-value 2 (uiop:run-program (list "git" "-C" (namestring root) "merge-base"
-                                                   "--is-ancestor" ancestor descendant)
-                                             :output nil :error-output nil :ignore-error-status t)))
-    (error () t)))
+(defun stale-reason (root behaviour-file behaviour entry read-reference hash-file)
+  (let* ((path (run-file-for root entry))
+         (run (and path (funcall read-reference path)))
+         (subject (getf entry :subject))
+         (name (getf entry :run))
+         (relative (root-relative behaviour-file root)))
+    (cond ((null path) (format nil "~A run ~A is not under results/" subject name))
+          ((null run) (format nil "~A run ~A is unreadable" subject name))
+          ((not (and (equal subject (run-subject run))
+                     (find behaviour (run-results run) :key #'result-behaviour-id :test #'equal)))
+           (format nil "~A run ~A does not contain this subject and behaviour" subject name))
+          (t
+           (case (reference-source-state root relative run hash-file)
+             (:changed (format nil "~A differs from the source recorded by ~A run ~A" relative subject name))
+             (:unpinned (format nil "~A has no verifiable source pin in ~A run ~A" relative subject name)))))))
+
+(defun reference-case-ids (run behaviour)
+  (loop for result in (run-results run)
+        when (equal behaviour (result-behaviour-id result)) collect (result-test-id result)))
+
+(defun reference-replacement-covers-p (original replacement behaviour)
+  (let ((cases (reference-case-ids original behaviour)))
+    (and cases (equal (run-subject original) (run-subject replacement))
+         (equal (run-standard-id original) (run-standard-id replacement))
+         (equal (or (run-max-level original) (getf (run-probe original) :max-level))
+                (or (run-max-level replacement) (getf (run-probe replacement) :max-level)))
+         (subsetp cases (reference-case-ids replacement behaviour) :test #'equal))))
+
+(defun reference-replacement-problem (root file id entry entries read-reference hash-file)
+  (let* ((name (getf entry :superseded-by))
+         (subject (getf entry :subject))
+         (replacement (find-if (lambda (other)
+                                 (and (equal subject (getf other :subject))
+                                      (equal name (getf other :run))
+                                      (not (getf other :superseded-by))))
+                               entries))
+         (old (run-file-for root entry))
+         (original (and old (funcall read-reference old))))
+    (cond ((not original) (format nil "historical ~A run ~A is missing or unreadable" subject (getf entry :run)))
+          ((not replacement) (format nil "supersession of ~A run ~A lacks active replacement ~A"
+                                     subject (getf entry :run) name))
+          ((stale-reason root file id replacement read-reference hash-file))
+          (t
+           (let* ((new (funcall read-reference (run-file-for root replacement)))
+                  (derived (second (assoc id (reference-entries-from-run new name) :test #'equal)))
+                  (unexercised (find-if (lambda (r) (and (equal id (result-behaviour-id r))
+                                                         (not (case-execution-evidence-p r))))
+                                        (run-results new))))
+             (cond ((not (and (equal subject (run-subject original))
+                              (reference-replacement-covers-p original new id)))
+                    (format nil "~A run ~A does not cover the original scope of run ~A"
+                            subject name (getf entry :run)))
+                   (unexercised
+                    (format nil "~A run ~A lacks case execution evidence for ~A; cannot supersede ~A"
+                            subject name (result-test-id unexercised) (getf entry :run)))
+                   ((not (every (lambda (key) (equal (getf replacement key) (getf derived key)))
+                                '(:outcome :tier :max-level)))
+                    (format nil "~A run ~A does not support the recorded replacement verdict" subject name))))))))
 
 (defun stale-records (catalog root)
-  (loop for record in (catalog-verifications catalog)
-        for behaviour = (gethash (verification-record-behaviour record) (catalog-behaviours catalog))
-        for file = (and behaviour (gethash (behaviour-id behaviour) (catalog-locations catalog)))
-        append (and file
-                    (loop for entry in (verification-record-reference record)
-                          for reason = (stale-reason root file entry)
-                          when reason
-                            collect (list (verification-record-behaviour record)
-                                          (verification-record-standard record)
-                                          reason)))))
+  (let ((runs (make-hash-table :test #'equal))
+        (hashes (make-hash-table :test #'equal))
+        (stale nil) (historical nil))
+    (labels ((read-reference (path)
+               (multiple-value-bind (run presentp) (gethash path runs)
+                 (if presentp run (setf (gethash path runs) (ignore-errors (read-run path))))))
+             (hash-file (relative method)
+               (let ((key (list relative method)))
+                 (or (gethash key hashes)
+                     (setf (gethash key hashes)
+                           (ecase method
+                             (:sha256 (e2e-sha256-file (merge-pathnames relative root)))
+                             (:git (git-output root "hash-object" "--no-filters" "--" relative))))))))
+      (loop for record in (catalog-verifications catalog)
+            for id = (verification-record-behaviour record)
+            for file = (gethash id (catalog-locations catalog))
+            for entries = (verification-record-reference record)
+            when file do
+              (dolist (entry entries)
+                (let* ((replacement (getf entry :superseded-by))
+                       (reason (if replacement
+                                   (reference-replacement-problem root file id entry entries #'read-reference #'hash-file)
+                                   (stale-reason root file id entry #'read-reference #'hash-file)))
+                       (standard (verification-record-standard record)))
+                  (cond (reason (push (list id standard reason) stale))
+                        (replacement
+                         (push (list id standard (format nil "historical ~A run ~A; superseded by ~A"
+                                                        (getf entry :subject) (getf entry :run) replacement))
+                               historical))))))
+      (values (nreverse stale) (nreverse historical)))))
 
 (defun verification-rows (catalog)
   (append

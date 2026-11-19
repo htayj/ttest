@@ -43,6 +43,8 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — Chapter 4, 4.18.1 Soft Terminal Reset (DECSTR), Table 4-10, Save Cursor State, Selective erase attribute bit write state
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, SAVE CURSOR DECSC, p. 5-187
 
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt220/erase/decsc-saves-protection-state` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `DECSCA: CSI Ps" q`, `ESC 7NAMEDECSC`, `ESC 8NAMEDECRC`</sub>

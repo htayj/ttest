@@ -33,6 +33,8 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, 5.4.3, SET LEFT AND RIGHT MARGINS DECSLRM, Note 2 and algorithm, p. 5-27 to 5-28
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECSLRM—Set Left and Right Margins, Notes on DECSLRM
 
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt420/margins/decslrm-ignores-invalid-margins` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `DECSLRM: CSI Pl;Pr s`, `DECLRMM: CSI ?69 h`</sub>

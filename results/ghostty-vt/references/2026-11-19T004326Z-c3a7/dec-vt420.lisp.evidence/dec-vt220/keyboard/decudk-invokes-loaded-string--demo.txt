@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 5, column 47
++--------------------------------------------------------------------------------+
+|A loaded Shift-function key sends its text                                      |
+|                                                                                |
+|Gesture: Shift-F6 after loading UDK                                             |
+|Expected escaped bytes: U D K                                                   |
+|Observed escaped bytes: ESC [ 1 7 ; 2 ~ (fail)                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

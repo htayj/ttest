@@ -28,6 +28,8 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT320**
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, 5.13.2 Terminal State Interrogation, p. 5-191 (all TSI controls operate at Levels 2, 3 and 4)
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 4 (EL-00070-04), SELECT CONFORMANCE LEVEL DECSCL, Note 1, p. 22 (Level 2 functions only work in Level 2 operation; DECSCL is the exception)
 
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt320/level/decscl-sixty-one-drops-vt300-reports` · status draft · origin dec-vt320 · home `dec-vt320` · sequences `DECSCL: CSI 61" p`, `DECRQPSR: CSI Ps$ w`, `DECRQM: CSI ?Pd$ p`</sub>

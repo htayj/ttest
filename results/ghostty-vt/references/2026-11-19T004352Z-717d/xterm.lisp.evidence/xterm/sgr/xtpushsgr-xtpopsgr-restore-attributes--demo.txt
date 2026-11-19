@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 62
++--------------------------------------------------------------------------------+
+|Saving the text style and getting it back later                                 |
+|                                                                                |
+|"bold" was written in bold, then the style was saved; "underlined-reverse"      |
+|was written in a new style; then the saved style was restored for "bold-again". |
+|                                                                                |
+|bold underlined-reverse bold-again                                              |
+|                                                                                |
+|"bold-again" must be bold only, not underlined or reversed.                     |
+|                                                                                |
+|The style asked for after the restore:                                          |
+|Correct answer:      DECRQSS "m" answered "0;1m" (flag 1)                       |
+|Terminal answered:   DECRQSS "m" answered "0;1;4;7m" (flag 1)                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

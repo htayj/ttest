@@ -26,11 +26,13 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry) | XTerm alternate screen buffer (47, 1046-1049, ED 3) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T194431Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-alt-screen-alt-screen-1049-clears-alternate-screen-on-entry) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md)
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 1 0 4 9, ... switch to the Alternate Screen Buffer, clearing it first
+
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

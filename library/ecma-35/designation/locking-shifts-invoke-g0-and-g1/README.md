@@ -55,12 +55,14 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | XTerm extensions (xterm-originated control functions, modes and protocols) | ❔ unobservable | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm--xterm](../../../../results/matrix/xterm--xterm.md)
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
 - [ECMA-35 Character Code Structure and Extension Techniques](https://ecma-international.org/wp-content/uploads/ECMA-35_6th_edition_december_1994.pdf), 6th edition, December 1994 — 9.3.1 SHIFT-IN, SHIFT-OUT, LOCKING-SHIFT TWO, and LOCKING-SHIFT THREE (each locking shift invokes the set last designated as the element into GL), p. 23
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.1, Table 3-10 Control Characters, SO and SI
+
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

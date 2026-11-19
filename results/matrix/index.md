@@ -1,6 +1,6 @@
 # Cold-run matrix
 
-Each row is an actual primary case and its cold repeat. Selections overlap and can replay prerequisites; these are not additional whole-standard scores. Missing pairs are not passes.
+Each row records a selected case on two cold runs. Selections overlap and may include prerequisites. A declared ratchet selection is not necessarily a whole-standard comparison: a partial run can omit cases from the known file, or there may be no known file for that subject and standard. Proven prerequisite blocks are listed separately for each replay. Missing or blocked cases are not passes.
 
 - [alacritty--bracketed-paste](alacritty--bracketed-paste.md)
 - [alacritty--in-band-resize-2048](alacritty--in-band-resize-2048.md)

@@ -9,7 +9,8 @@
                 (:suite :vttest :where "no 18 t test" :agrees :not-covered)
                 (:suite :libvterm :where "no window operations" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :unsupported :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour xterm-winops/winops/xtwinops-19-reports-screen-in-characters
@@ -19,7 +20,8 @@
                 (:suite :vttest :where "no 19 t test" :agrees :not-covered)
                 (:suite :libvterm :where "no window operations" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-winops/winops/xtwinops-14-16-report-pixel-sizes
@@ -29,7 +31,8 @@
                 (:suite :vttest :where "no 14/16 t test" :agrees :not-covered)
                 (:suite :libvterm :where "no window operations" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :unsupported :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour xterm-winops/winops/xtwinops-11-reports-window-state
@@ -39,5 +42,6 @@
                 (:suite :vttest :where "no 11 t test" :agrees :not-covered)
                 (:suite :libvterm :where "no window operations" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :unsupported :tier 1))
   :status :verified-provisional)

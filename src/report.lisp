@@ -367,6 +367,10 @@
          (format nil "disputed between ~{~A~^, ~}" (rest origin)))
         (t (princ-to-string origin))))
 
+(defun verification-freshness-block ()
+  (list :paragraph
+        (inlines "A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.")))
+
 (defun behaviour-document (catalog behaviour runs library-directory &optional acquisition-groups)
   (let* ((id (behaviour-id behaviour))
          (fields (plain-fields behaviour nil))
@@ -392,9 +396,11 @@
         (list (list :paragraph
                     (inlines "Selected cold-run evidence: "
                              (join-inlines (loop for group in (sort (copy-list acquisition-groups) #'string<)
-                                                 collect (inlines (list :link (list :acquisition group) group))) ", ")))))
+                                                 collect (inlines (list :link (list :acquisition group) group))) ", ")
+                             ". In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately."))))
       (sources-blocks catalog (behaviour-sources behaviour) 2)
-      (list (list :paragraph (inlines '(:link (:library) "All behaviours") " · "
+      (list (verification-freshness-block)
+            (list :paragraph (inlines '(:link (:library) "All behaviours") " · "
                                       '(:link (:standards) "all standards")))
             (list :paragraph
                   (inlines (list* :sub
@@ -786,6 +792,7 @@
                          '(:link (:library) "behaviour library")
                          ", next to a capture of how it looked on the system it comes from."))
           (list :heading 2 (inlines "Latest scorecards"))
+          (verification-freshness-block)
           (overview-matrix-block catalog runs)
           (list :paragraph
                 (inlines "Each cell is the latest run of that terminal against that standard: the marker is its worst behaviour outcome, "
@@ -797,7 +804,7 @@
                          " Click a cell for the full scorecard, with a picture of every demo: a screenshot for terminals with a window, a drawing of the screen contents for libraries without one.")))
     (when (and (catalog-root catalog) (probe-file (merge-pathnames "results/acquisitions.lisp" (catalog-root catalog))))
       (list (list :paragraph (inlines '(:link (:acquisition "index") "Cold-run matrix")
-                                      " — selected cases, declared and cross-check families, both cold outcomes, and their captures. These are separate from the latest whole-run scorecards."))))
+                                      " — selected cases, declared and cross-check families, both cold outcomes, and their captures. These are separate from the latest whole-run scorecards. A ratchet can match its known gaps without covering every case: the matrix lists how many cases were blocked by prerequisites and identifies them by case ID. They are not passes."))))
     (overview-subject-blocks catalog runs)
     (list (list :heading 2 (inlines "Find your way"))
           (list :list (list (inlines '(:link (:library) "Behaviour library")
@@ -810,6 +817,9 @@
                   (inlines "After a run, or after changing the catalog or a known file, refresh the generated pages and commit them ("
                            '(:code "bin/ttest report") " also rewrites every scorecard):"))
             (list :code-block (format nil "bin/ttest library~%bin/ttest report~%"))
+            (list :paragraph
+                  (inlines "Use " '(:code "bin/ttest verify --stale")
+                           " to list unresolved references separately from historical runs with valid replacements."))
             (list :paragraph
                   (inlines "Preview obsolete runs with " '(:code "bin/ttest prune-runs")
                            "; add " '(:code "--delete")

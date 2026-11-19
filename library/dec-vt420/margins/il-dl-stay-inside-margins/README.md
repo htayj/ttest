@@ -34,6 +34,8 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, 5.11, DELETE LINE DL, Description and algorithm, p. 5-148 to 5-149
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, 5.14.2, Scroll Up and 5.14.3 Scroll Down, p. 5-210 to 5-211
 
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt420/margins/il-dl-stay-inside-margins` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `IL: CSI Pn L`, `DL: CSI Pn M`, `DECSLRM: CSI Pl;Pr s`</sub>

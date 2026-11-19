@@ -9,7 +9,8 @@
                 (:suite :vttest :where "xterm.c sets titles with OSC 0 only and does not read them back" :agrees :not-covered)
                 (:suite :libvterm :where "t/18state_termprops.test: OSC 2 sets the title property; no report" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222105Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004403Z-cb07/xterm-title")
+  (:subject :ghostty-vt :run "references/2026-11-19T004403Z-cb07/xterm-title" :outcome :unsupported :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour xterm-title/title/osc-zero-sets-title-and-icon-label
@@ -19,7 +20,8 @@
                 (:suite :vttest :where "xterm.c sets OSC 0 but does not read back" :agrees :not-covered)
                 (:suite :libvterm :where "no icon label" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222105Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004403Z-cb07/xterm-title")
+  (:subject :ghostty-vt :run "references/2026-11-19T004403Z-cb07/xterm-title" :outcome :unsupported :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour xterm-title/title/title-stack-push-and-pop
@@ -29,7 +31,8 @@
                 (:suite :vttest :where "xterm.c tst_XTTITLEPOS pushes with 22;0 t and pops with 23;0 t but observes the stack depth through CSI # S, not the title" :agrees :not-covered)
                 (:suite :libvterm :where "no title stack" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222105Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004403Z-cb07/xterm-title")
+  (:subject :ghostty-vt :run "references/2026-11-19T004403Z-cb07/xterm-title" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-title/title/xtsmtitle-reports-title-in-hexadecimal
@@ -39,5 +42,6 @@
                 (:suite :vttest :where "xterm.c rpt_XTSMTITLE: sets each title mode with CSI > n t, asks DECRQSS > n t, resets with CSI > n T and asks again (interactive display of the replies)" :agrees t)
                 (:suite :libvterm :where "no title modes" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222105Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222106Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004403Z-cb07/xterm-title")
+  (:subject :ghostty-vt :run "references/2026-11-19T004403Z-cb07/xterm-title" :outcome :unsupported :tier 1))
   :status :verified)

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Switching one text style off                                                    |
+|                                                                                |
+|Each row switched styles on for ALL ON, then one style off for the rest.        |
+|                                                                                |
+|Bold, underline, reverse; then not bold:         ALL ON NOT BOLD                |
+|Bold, underline, reverse; then not underlined:   ALL ON NOT UNDERLINED          |
+|Bold, underline, reverse; then not reversed:     ALL ON NOT REVERSED            |
+|Blinking; then steady:                           BLINKING STEADY                |
+|                                                                                |
+|                                                                                |
+|On each row the words after ALL ON (or BLINKING) should have lost exactly       |
+|the style they name and kept the others.                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

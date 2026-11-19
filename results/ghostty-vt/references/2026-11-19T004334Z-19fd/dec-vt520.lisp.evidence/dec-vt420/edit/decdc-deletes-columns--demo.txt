@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Deleting columns                                                                |
+|                                                                                |
+|The top and bottom margins were set to the five middle rows, and three          |
+|columns were deleted at the K of the middle row.                                |
+|                                                                                |
+|         ABCDEFGHIJKLMNOPQRSTUVWXYZ                                             |
+|         ABCDEFGHIJKLMNOPQRSTUVWXYZ                                             |
+|         ABCDEFGHIJKLMNOPQRSTUVWXYZ                                             |
+|         ABCDEFGHIJKLMNOPQRSTUVWXYZ                                             |
+|         ABCDEFGHIJKLMNOPQRSTUVWXYZ                                             |
+|         ABCDEFGHIJKLMNOPQRSTUVWXYZ                                             |
+|         ABCDEFGHIJKLMNOPQRSTUVWXYZ                                             |
+|                                                                                |
+|The five middle rows should go straight from J to N; the top and bottom         |
+|rows lie outside the margins and keep the whole alphabet.                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

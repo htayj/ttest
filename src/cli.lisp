@@ -79,14 +79,16 @@
            (print-markdown-scorecard score stream :card-directory card-directory)))
         (t (usage-fail "--format must be text or markdown, not ~A" format-name))))
 
+(defun known-comparison (run catalog known)
+  (when known
+    (multiple-value-bind (mismatches blocked) (compare-known run known catalog)
+      (list :known-mismatches mismatches :prerequisite-blocked blocked))))
+
 (defun score-with-known (run catalog known)
-  (let ((score (score-run run catalog)))
-    (if known
-        (append score (list :known-mismatches (compare-known run known)))
-        score)))
+  (append (score-run run catalog) (known-comparison run catalog known)))
 
 (defun ratchet-exit-code (score)
-  (if (getf score :known-mismatches) 1 0))
+  (if (or (getf score :known-mismatches) (getf (getf score :repeat-comparison) :known-mismatches)) 1 0))
 
 (defun parse-seconds (text)
   (let ((value (ignore-errors
@@ -528,9 +530,11 @@
              0)
             ((getf options :stale)
              (expect-positionals positionals 0 "verify --stale")
-             (let ((stale (stale-records (load-catalog root) root)))
-               (loop for (behaviour standard reason) in stale
+             (multiple-value-bind (stale historical) (stale-records (load-catalog root) root)
+               (loop for (behaviour standard reason) in (append historical stale)
                      do (format t "~A in ~A: ~A~%" behaviour standard reason))
+               (when historical
+                 (format t "~D superseded historical reference~:P~%" (length historical)))
                (format t "~D stale reference~:P~%" (length stale))
                (if stale 1 0)))
             (t
@@ -758,7 +762,8 @@
   (unless (and (getf (run-e2e run) :admitted) (eq :verified (getf (run-e2e run) :cleanup))
                (environment-p (run-environment run)))
     (control-fail "Cannot publish an unadmitted or unclean E2E generation"))
-  (let ((score (score-with-known run catalog known))
+  (let ((score (append (score-with-known run catalog known)
+                       (when (and repeat known) (list :repeat-comparison (known-comparison repeat catalog known)))))
         (text (sibling-pathname out ".card.txt")) (markdown (sibling-pathname out ".card.md"))
         (repeat-path (sibling-pathname out ".repeat.lisp")))
     (validate-run-semantic-policies out run)

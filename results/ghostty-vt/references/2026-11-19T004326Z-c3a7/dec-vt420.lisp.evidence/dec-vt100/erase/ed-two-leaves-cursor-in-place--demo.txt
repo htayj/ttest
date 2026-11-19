@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 16, column 1
++--------------------------------------------------------------------------------+
+|  Clearing the whole screen does not move the cursor                            |
+|                                                                                |
+|The screen was full of x's. It was cleared while the cursor was on row 12,      |
+|column 40, and then A was written without moving the cursor.                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|A should follow this arrow ----------->A                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

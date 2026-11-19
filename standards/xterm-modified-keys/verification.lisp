@@ -9,7 +9,8 @@
                 (:suite :esctest2 :where "no XTMODKEYS test" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTMODKEYS; t/26state_query.test has no key-modifier query" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss
@@ -19,7 +20,8 @@
                 (:suite :esctest2 :where "tests/decrqss.py has no > Pm m selector" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTMODKEYS; t/26state_query.test has no key-modifier query" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T200405Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T200417Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :unobservable :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-modified-keys/encoding/modify-other-keys-level-one

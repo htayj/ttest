@@ -20,11 +20,13 @@ Captured on **kitty in an isolated X11 window** <sub>`kitty 0.50.0` · run `2026
 
 No whole-standard score is shown for this behaviour.
 
-Selected cold-run evidence: [kitty--kitty](../../../../results/matrix/kitty--kitty.md)
+Selected cold-run evidence: [kitty--kitty](../../../../results/matrix/kitty--kitty.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
 - [kitty miscellaneous protocol extensions](https://sw.kovidgoyal.net/kitty/misc-protocol/), Unversioned upstream page, retrieved 2026-11-16; Independent control of bold and faint SGR properties — Independent control of bold and faint SGR properties; SGR 221 and 222
+
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

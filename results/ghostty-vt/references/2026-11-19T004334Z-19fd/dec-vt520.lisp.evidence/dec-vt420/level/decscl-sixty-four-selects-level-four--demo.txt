@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Choosing to work as a VT420                                                     |
+|                                                                                |
+|The terminal was told to work at level 4, as a VT420, with 7-bit replies,       |
+|and then asked which level it is working at.                                    |
+|                                                                                |
+|                                                                                |
+|Correct answer:      DECRQSS "\"p" answered "64;1\"p"                           |
+|Terminal answered:   DECRQSS "\"p" answered nothing (flag 0)                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

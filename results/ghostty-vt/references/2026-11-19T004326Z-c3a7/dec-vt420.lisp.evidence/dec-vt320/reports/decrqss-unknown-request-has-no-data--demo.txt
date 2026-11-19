@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 1
++--------------------------------------------------------------------------------+
+|Asking about a setting the terminal cannot report                               |
+|                                                                                |
+|The terminal was asked for a setting named "z", which does not exist.           |
+|It should answer, but with an empty report.                                     |
+|                                                                                |
+|Correct answer:      DECRQSS "z" answered nothing                               |
+|Terminal answered:   DECRQSS "z" answered nothing (flag 0)                      |
+|                                                                                |
+|The terminal's answer should start the same way as the correct answer.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

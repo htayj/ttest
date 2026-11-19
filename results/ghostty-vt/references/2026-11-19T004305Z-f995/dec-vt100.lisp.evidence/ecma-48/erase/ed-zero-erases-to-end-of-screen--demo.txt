@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Erasing from the cursor to the end of the screen                                |
+|Rows 5 to 9 were filled with E, then everything from row 7, column 30 to the    |
+|end of the screen was erased. (The cursor was first checked to be there.)       |
+|                                                                                |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Rows 5 and 6 should still be full of E, and row 7 should keep exactly 29 E.     |
+|No E may remain after column 29 on row 7, or anywhere on rows 8 and 9.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

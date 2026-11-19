@@ -5,7 +5,8 @@
                 (:suite :vttest :where "vt420.c parse_DECCKSR and check_DECCKSR (Pid echo and four hexadecimal digits)" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/checksum/decrqcra-same-text-same-sum
@@ -15,7 +16,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/checksum/decrqcra-one-cell-changes-sum
@@ -25,7 +27,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/edit/decic-inserts-columns
@@ -35,7 +38,8 @@
                 (:suite :vttest :where "vt420.c tst_DECIC" :agrees t)
                 (:suite :libvterm :where "13state_edit.test DECIC with DECSTBM+DECSLRM" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/edit/decdc-deletes-columns
@@ -45,7 +49,8 @@
                 (:suite :vttest :where "vt420.c tst_DECDC" :agrees t)
                 (:suite :libvterm :where "13state_edit.test DECDC with DECSTBM+DECSLRM" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/geometry/decscpp-selects-132-columns
@@ -55,7 +60,8 @@
                 (:suite :vttest :where "vt320.c tst_DECSCPP" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/geometry/decslpp-sets-lines-per-page
@@ -65,7 +71,8 @@
                 (:suite :vttest :where "vt320.c tst_DECSLPP" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/geometry/decsnls-sets-lines-per-screen
@@ -75,7 +82,8 @@
                 (:suite :vttest :where "vt420.c tst_DECSNLS (requests 24/36/48; setting readback, not physical capacity)" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/level/decscl-sixty-four-selects-level-four
@@ -85,7 +93,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/declrmm-gates-left-right-margins
@@ -95,7 +104,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "12state_scroll.test Setting invalid DECSLRM with !DECVSSM is still rejected; SD/SU after mode reset" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/decslrm-sets-left-and-right-margins
@@ -105,7 +115,8 @@
                 (:suite :vttest :where "vt420.c rpt_DECSLRM" :agrees t)
                 (:suite :libvterm :where "12state_scroll.test DECRQSS on DECSLRM" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/decslrm-homes-cursor
@@ -115,7 +126,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "12state_scroll.test SD/SU in DECSTBM+DECSLRM checks cursor home" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/decslrm-ignores-invalid-margins
@@ -125,7 +137,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/cup-honours-left-right-margins
@@ -135,7 +148,8 @@
                 (:suite :vttest :where "vt420.c tst_cursor_margins" :agrees t)
                 (:suite :libvterm :where "15state_mode.test Origin mode with DECSLRM" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/decawm-wraps-at-right-margin
@@ -145,7 +159,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/cr-returns-to-left-margin
@@ -155,7 +170,8 @@
                 (:suite :vttest :where "vt420.c tst_other_margins" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/ind-scrolls-only-margin-box
@@ -165,7 +181,8 @@
                 (:suite :vttest :where "vt420.c tst_IND_RI" :agrees t)
                 (:suite :libvterm :where "12state_scroll.test Linefeed in DECSTBM+DECSLRM; IND/RI in DECSTBM+DECSLRM" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/ich-dch-stay-inside-margins
@@ -175,7 +192,8 @@
                 (:suite :vttest :where "vt420.c tst_ICH_DCH" :agrees t)
                 (:suite :libvterm :where "13state_edit.test ICH/DCH with DECSLRM and outside DECSLRM" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/margins/il-dl-stay-inside-margins
@@ -185,7 +203,8 @@
                 (:suite :vttest :where "vt420.c tst_IL_DL" :agrees t)
                 (:suite :libvterm :where "13state_edit.test IL/DL with DECSTBM+DECSLRM" :agrees t))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/pages/np-moves-to-home-of-next-page
@@ -195,7 +214,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :not-applicable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :draft)
 
 (verification :behaviour dec-vt420/pages/pp-moves-to-home-of-preceding-page
@@ -205,7 +225,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :not-applicable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :draft)
 
 (verification :behaviour dec-vt420/rectangles/deccra-copies-rectangle
@@ -215,10 +236,12 @@
                 (:suite :vttest :where "vt420.c tst_DECCRA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decfra-fills-rectangle
@@ -228,10 +251,12 @@
                 (:suite :vttest :where "vt420.c tst_DECFRA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decera-erases-rectangle
@@ -241,10 +266,12 @@
                 (:suite :vttest :where "vt420.c tst_DECERA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decsera-skips-protected-cells
@@ -254,10 +281,12 @@
                 (:suite :vttest :where "vt420.c tst_DECSERA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/deccara-changes-attributes
@@ -267,10 +296,12 @@
                 (:suite :vttest :where "vt420.c tst_DECCARA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decrara-reverses-attributes
@@ -280,10 +311,12 @@
                 (:suite :vttest :where "vt420.c tst_DECRARA" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/rectangles/decsace-selects-rectangle-or-stream
@@ -293,10 +326,12 @@
                 (:suite :vttest :where "vt420.c tst_DECCARA and tst_DECRARA (rectangle and stream modes)" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :refused-by-policy :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/reports/decrqde-reports-displayed-extent
@@ -306,7 +341,8 @@
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unsupported :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/reports/decxcpr-reports-page
@@ -316,7 +352,8 @@
                 (:suite :vttest :where "vt320.c tst_DSR_cursor and show_ExtendedCursorPosition (three-parameter report)" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unsupported :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/reports/da3-reports-unit-id
@@ -326,7 +363,8 @@
                 (:suite :vttest :where "reports.c tst_DA_3 (requires eight hex digits, now also enforced by our automated assertion)" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/scroll/decfi-scrolls-left-at-right-margin
@@ -336,7 +374,8 @@
                 (:suite :vttest :where "vt420.c tst_DECFI" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt420/scroll/decbi-scrolls-right-at-left-margin
@@ -346,7 +385,8 @@
                 (:suite :vttest :where "vt420.c tst_DECBI" :agrees t)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt100/reports/da1-vt100-parameters
@@ -371,6 +411,7 @@
   :cross-suite ((:suite :xterm-doc :where "ctlseqs DECBKM mode 67, VT340/VT420; set backspace/reset delete" :agrees t))
   :reference ((:subject :xterm-420 :run "references/2026-11-16T173550Z-7154/dec-vt420_keyboard_decbkm-selects-backarrow-byte_scored" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "references/2026-11-16T173615Z-4e53/dec-vt420_keyboard_decbkm-selects-backarrow-byte_demo" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "references/2026-11-16T173314Z-0951/v7-ghostty-vt420" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "references/2026-11-16T173314Z-0951/v7-ghostty-vt420" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :pass :tier 1))
   :status :draft
   :notes "Both xterm and library pass exact bytes 8 and 127; inspected xterm Expected/Observed rows agree. At most verified-provisional, not Q1 verified. Retain draft pending M3c import of complete paired generations and sidecar freshness.")

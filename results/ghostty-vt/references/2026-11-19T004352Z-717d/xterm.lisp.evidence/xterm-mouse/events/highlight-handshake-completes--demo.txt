@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 47
++--------------------------------------------------------------------------------+
+|Finishing a mouse selection handshake                                           |
+|abcdefghijklmnop                                                                |
+|Gesture: Hold left at (2,4); host permits rows; drag to (2,6); release          |
+|Expected escaped bytes: ESC [ t & "                                             |
+|                                                                                |
+|Observed escaped bytes: (empty capture) (fail)                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

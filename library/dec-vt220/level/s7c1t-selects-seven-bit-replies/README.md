@@ -42,6 +42,8 @@ Captured on **xterm acting as an eight-bit VT220 (stand-in)** <sub>`xterm-220-8b
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 3, S7C1T, p. 3-71
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — Chapter 4, 4.5.1
 
+A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt220/level/s7c1t-selects-seven-bit-replies` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `ESC  FNAMES7C1T`</sub>

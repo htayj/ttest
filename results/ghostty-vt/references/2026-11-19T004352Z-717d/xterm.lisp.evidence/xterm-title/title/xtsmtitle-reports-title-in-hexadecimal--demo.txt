@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 59
++--------------------------------------------------------------------------------+
+|Getting the window title back as hexadecimal digits                             |
+|                                                                                |
+|The title was set to abc. With hexadecimal reports switched on:                 |
+|Correct answer:      ESC ] l 6 1 6 2 6 3 ESC \                                  |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|With hexadecimal reports switched off again:                                    |
+|Correct answer:      ESC ] l a b c ESC \                                        |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|61, 62 and 63 are the codes of a, b and c. Each pair of lines should match.     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 33
++--------------------------------------------------------------------------------+
+|Asking how many colours are available for pictures                              |
+|                                                                                |
+|The terminal was asked how many colour slots it has for pictures.               |
+|                                                                                |
+|Correct answer:      ESC [ ? 1 ; status ; slots S   (or ESC [ ? 1 ; 3 S)        |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|Status 0 means success; 3 means pictures are not available. A build with        |
+|picture support disabled at run time still answers. No answer is a failure.     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

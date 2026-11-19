@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|* <- a star should cover this dot                                               |
+|                                                                                |
+|Setting side margins sends the cursor home                                      |
+|                                                                                |
+|The cursor was put on row 12, column 30, and then the side margins were         |
+|set. That must send the cursor to the top-left corner of the screen, where      |
+|a star was written straight afterwards.                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                             . <- a star here means the cursor stayed           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

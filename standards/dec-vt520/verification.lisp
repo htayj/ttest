@@ -6,7 +6,8 @@
                 (:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_DECSCUSR covers only style 4" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/cursor/decscusr-selects-block-styles
@@ -17,7 +18,8 @@
                 (:suite :esctest2 :where "tests/decrqss.py test_DECRQSS_DECSCUSR covers only style 4" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/cursor/decscusr-selects-underline-styles
@@ -28,7 +30,8 @@
                 (:suite :libvterm :where "t/26state_query.test: after CSI 3 SP q the DECRQSS reply is 3 SP q" :agrees t))
   :reference ((:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :pass :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/tabs/decst8c-sets-stops-every-eight-columns
@@ -39,7 +42,8 @@
                 (:suite :libvterm :where "doc/seqs.txt lists no DECST8C" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :pass :tier 2))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/level/decscl-sixty-five-selects-level-five
@@ -51,7 +55,8 @@
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/reports/dectid-selects-primary-da-answer
@@ -62,7 +67,8 @@
                 (:suite :libvterm :where "no DECTID support" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :fail :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/reports/da2-identifies-vt520
@@ -73,7 +79,8 @@
                 (:suite :libvterm :where "no DA2 test" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :fail :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/modes/decncsm-keeps-screen-on-column-change
@@ -85,7 +92,8 @@
                 (:suite :libvterm :where "no DECNCSM support" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-16T011023Z" :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :refused-by-policy :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unsupported :tier 1))
   :status :verified-provisional
   :notes "Final-run review: removed private mode 40 mutations, relying on the reference subject's c132 permission instead. The fresh complete VT520 run passes this behaviour and the subsequent DECCOLM width/erase tests; the old cleanup disabled column switching and caused their failures. Source rule unchanged.")
 
@@ -97,7 +105,8 @@
                 (:suite :libvterm :where "no DECAC support" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :unsupported :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :fail :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :draft
   :notes "M2c-1: xterm-525 changes the colours but reports 3,4,| rather than the RM-derived 1;3;4,|. Kept draft: no reference returns the required shape. xterm-520 now scores unsupported on its empty reply.")
 
@@ -109,7 +118,8 @@
                 (:suite :libvterm :where "no DECATC support" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-16T011023Z" :outcome :not-applicable :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :verified-provisional
   :notes "The existing xterm-525 reference passes the documented 2;1;6,} report at tier 1; stand-in evidence only. Final-run review: the fresh xterm-520 run receives the invalid setting report and now respects this behaviour's :required nil, so the optional colour setting is not applicable rather than a required implementation gap.")
 
@@ -121,7 +131,8 @@
                 (:suite :libvterm :where "answers as a VT220; no VT520 case" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :fail :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt320/level/da1-keeps-level-three-after-decscl
@@ -132,7 +143,8 @@
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
   :reference ((:subject :xterm-520 :run "run-2026-11-15T221843Z" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
 (verification :behaviour dec-vt520/rendering/decscusr-selects-visible-shape
@@ -141,6 +153,7 @@
   :cross-suite ((:suite :xterm-doc :where "ctlseqs CSI Ps SP q, steady block and steady underline" :agrees t))
   :reference ((:subject :xterm-520 :run "references/2026-11-16T173642Z-0983/dec-vt520_rendering_decscusr-selects-visible-shape_scored" :outcome :visual-unconfirmed :tier 4)
               (:subject :xterm-520 :run "references/2026-11-16T173710Z-b24f/dec-vt520_rendering_decscusr-selects-visible-shape_demo" :outcome :visual-unconfirmed :tier 4)
-              (:subject :ghostty-vt :run "references/2026-11-16T173321Z-6927/v7-ghostty-vt520" :outcome :visual-unconfirmed :tier 4))
+              (:subject :ghostty-vt :run "references/2026-11-16T173321Z-6927/v7-ghostty-vt520" :outcome :visual-unconfirmed :tier 4 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+  (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :visual-unconfirmed :tier 4))
   :status :draft
   :notes "Inspected both named xterm images: filled block and thin underline at column 17, unchanged brackets. No approved baseline or library raster observer; existing cursor-state rules and GIFs are unchanged. Pixel-only draft.")

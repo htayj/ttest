@@ -1,0 +1,7731 @@
+# How libghostty-vt, Ghostty's terminal library (no window) did against DEC VT102 (DEC Level 1)
+
+The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
+
+125 behaviours were scored: 93 pass, 15 fail, 1 unsupported, 16 unobservable.
+
+<sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt102` · run `2026-11-19T004310Z-7532`</sub>
+
+## Summary
+
+| outcome | behaviour | what it means |
+|---|---|---|
+| ✅ pass | [Moving back one character](#ecma-48-controls-bs-moves-back-one-position) | In this left-to-right example, a backspace moves the cursor left without printing a character. |
+| ✅ pass | [Returning to the start of a line](#ecma-48-controls-cr-moves-to-line-home) | With the line starting at the left edge, a carriage return sends the cursor back there without moving down. |
+| ✅ pass | [Moving down without returning left](#ecma-48-controls-lf-moves-to-following-line) | A line feed moves the cursor down a line while keeping its column. |
+| ✅ pass | [Keeping the column during a vertical tab](#ecma-48-controls-vt-preserves-character-position) | This old printer control asks for the next line tabulation stop. |
+| ✅ pass | [Keeping the column during a form feed](#ecma-48-controls-ff-preserves-character-position) | This old printer control asks for the page home line of the next form or page. |
+| ✅ pass | [Jumping the cursor to a row and column](#ecma-48-cursor-cup) | A program can tell the terminal to move the cursor straight to a given row and column, counted from 1 at the top-left corner. |
+| ✅ pass | [Leaving out the row or column of a cursor jump](#ecma-48-cursor-cup-default-parameters) | When a program leaves a number out of a cursor jump, the terminal uses 1 in its place: with no numbers at all the cursor goes to the top-left corner, and with no column it goes to column 1. |
+| ✅ pass | [Moving the cursor up](#ecma-48-cursor-cuu-moves-cursor-up) | A program can move the cursor up a given number of rows while it stays in the same column. |
+| ✅ pass | [Moving the cursor down](#ecma-48-cursor-cud-moves-cursor-down) | A program can move the cursor down a given number of rows while it stays in the same column. |
+| ✅ pass | [Moving the cursor right](#ecma-48-cursor-cuf-moves-cursor-right) | A program can move the cursor a given number of columns to the right on the same row without printing anything, so whatever is already on the screen there stays untouched. |
+| ✅ pass | [Moving the cursor left](#ecma-48-cursor-cub-moves-cursor-left) | A program can move the cursor a given number of columns to the left on the same row. |
+| ✅ pass | [Jumping the cursor to a row and column (second form)](#ecma-48-cursor-hvp-moves-cursor-to-line-and-column) | Besides the usual cursor jump, the standard has a second code that also moves the cursor straight to a given row and column. |
+| ✅ pass | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
+| ✅ pass | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. |
+| ✅ pass | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. |
+| ✅ pass | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
+| ✅ pass | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. |
+| ✅ pass | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. |
+| ✅ pass | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step. |
+| ✅ pass | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. |
+| ✅ pass | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. |
+| ✅ pass | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row. |
+| ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
+| ✅ pass | [Asking the terminal what kind of device it is](#ecma-48-reports-da-request-answered) | A program can ask the terminal to identify itself, and the terminal answers with a short coded reply describing what kind of device it is. |
+| ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
+| ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
+| ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
+| ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
+| ✅ pass | [Underlined text](#ecma-48-sgr-sgr-four-selects-underline) | A program can switch on underlining for whatever it writes next, until it switches it off again. |
+| ✅ pass | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+| ✅ pass | [Reverse-video text](#ecma-48-sgr-sgr-seven-selects-negative-image) | A program can swap the text and background colours for whatever it writes next, until it switches back. |
+| ✅ pass | [Switching all text styles off at once](#ecma-48-sgr-sgr-zero-cancels-all-renditions) | A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. |
+| ✅ pass | [Setting a tab stop](#ecma-48-tabs-hts-sets-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. |
+| ✅ pass | [Removing one tab stop](#ecma-48-tabs-tbc-zero-clears-stop-at-cursor) | A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. |
+| ❌ fail | [Removing one tab stop with the short form](#ecma-48-tabs-tbc-no-parameter-means-zero) | When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. |
+| ✅ pass | [Removing all tab stops](#ecma-48-tabs-tbc-three-clears-all-stops) | A program can remove every tab stop at once, so it can then set exactly the stops it wants. |
+| ✅ pass | [Switching the main character set](#ecma-35-designation-scs-into-g0-takes-effect-at-once) | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. |
+| ✅ pass | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time. |
+| ✅ pass | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. |
+| ✅ pass | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else. |
+| ✅ pass | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
+| ✅ pass | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
+| ✅ pass | [Using character slot G3 until switching back](#ecma-35-invocation-ls3-invokes-g3-until-shift-in) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
+| ✅ pass | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
+| ❌ fail | [VT52 arrow commands move one step and stop at the edge](#dec-vt52-cursor-cursor-moves-stop-at-edges) | The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. |
+| ❌ fail | [The VT52 home command](#dec-vt52-cursor-esc-h-homes-cursor) | The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. |
+| ❌ fail | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
+| ❔ unobservable | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. |
+| ❌ fail | [The VT52 reverse line feed moves up a row](#dec-vt52-cursor-esc-i-moves-cursor-up) | The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping. |
+| ❌ fail | [The VT52 erase to the end of the screen](#dec-vt52-erase-esc-j-erases-to-end-of-screen) | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. |
+| ❌ fail | [The VT52 erase to the end of the line](#dec-vt52-erase-esc-k-erases-to-end-of-line) | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. |
+| ❔ unobservable | [Leaving VT52 mode](#dec-vt52-modes-esc-less-than-returns-to-ansi-mode) | A terminal in VT52 mode returns to its normal command set when it receives a short "enter ANSI mode" command. |
+| 🚫 unsupported | [Identifying VT52 compatibility mode](#dec-vt52-reports-esc-z-identifies-as-vt52) | A program can ask whether a terminal is using the older VT52 commands. |
+| ❌ fail | [The VT52 reverse line feed scrolls back at the top](#dec-vt52-scroll-esc-i-at-top-scrolls-down) | On the top row, the VT52's reverse line feed pushes the whole screen down one row and opens an empty row at the top, keeping the cursor there. |
+| ✅ pass | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set. |
+| ✅ pass | [The British character set shows a pound sign for #](#dec-vt100-charset-scs-uk-set-shows-pound) | The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. |
+| ✅ pass | [Jumping past the edge of the screen stops at the edge](#dec-vt100-cursor-cup-clamps-to-screen) | If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. |
+| ✅ pass | [A zero row or column in a cursor jump means 1](#dec-vt100-cursor-cup-zero-parameter-means-one) | DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column 0 the first column. |
+| ✅ pass | [Cursor jumps inside a scrolling region (origin mode)](#dec-vt100-cursor-cup-honours-origin-mode) | A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. |
+| ✅ pass | [Moving the cursor up stops at the top of the scrolling region](#dec-vt100-cursor-cuu-stops-at-top-margin) | When a program moves the cursor up by more rows than there are, the terminal stops it instead of wrapping around or scrolling. |
+| ✅ pass | [Moving the cursor down stops at the bottom of the scrolling region](#dec-vt100-cursor-cud-stops-at-bottom-margin) | When a program moves the cursor down by more rows than there are, the terminal stops it instead of scrolling or wrapping around. |
+| ✅ pass | [Moving the cursor right stops at the right edge](#dec-vt100-cursor-cuf-stops-at-right-margin) | When a program moves the cursor right by more columns than are left on the line, the terminal stops it at the last column instead of carrying it on to the next line. |
+| ✅ pass | [Moving the cursor left stops at the left edge](#dec-vt100-cursor-cub-stops-at-left-margin) | When a program moves the cursor left by more columns than there are, the terminal stops it in the first column instead of carrying it back to the end of the line above. |
+| ✅ pass | [A cursor move of zero steps moves one step](#dec-vt100-cursor-cursor-moves-treat-zero-as-one) | DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" moves up one row. |
+| ✅ pass | [Moving the cursor never scrolls the screen](#dec-vt100-cursor-cursor-moves-never-scroll) | Moving the cursor up from the top row or down from the bottom row leaves the text on the screen where it is. |
+| ✅ pass | [Backspace in the first column stays put](#dec-vt100-cursor-bs-stops-at-left-margin) | Backspace moves the cursor one place to the left. |
+| ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
+| ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
+| ❔ unobservable | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
+| ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
+| ✅ pass | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
+| ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
+| ✅ pass | [Clearing the whole screen does not move the cursor](#dec-vt100-erase-ed-two-leaves-cursor-in-place) | Clearing the whole screen on a DEC terminal does not send the cursor to the top-left corner; programs that want that send a separate "go home" command. |
+| ✅ pass | [Erasing part of a line leaves the cursor where it is](#dec-vt100-erase-el-leaves-cursor-in-place) | A program can erase the rest of a line, the start of it, or all of it, for example to clear an old status message before writing a new one. |
+| ✅ pass | [Arrow keys switch their reports](#dec-vt100-keyboard-decckm-selects-cursor-encoding) | The four arrow keys send cursor movements in normal mode and application reports in application mode. |
+| ❌ fail | [The keypad can send application reports](#dec-vt100-keyboard-deckpam-selects-application-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. |
+| ✅ pass | [The keypad returns to numbers](#dec-vt100-keyboard-deckpnm-restores-numeric-keypad) | The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. |
+| ❌ fail | [Double-width lines hold half as many characters](#dec-vt100-lines-decdwl-halves-line-width) | A DEC terminal can show a whole line in characters twice as wide, for headings. |
+| ❌ fail | [Double-height lines hold half as many characters](#dec-vt100-lines-decdhl-halves-line-width) | A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. |
+| ❔ unobservable | [Clearing the screen makes wide lines normal again](#dec-vt100-lines-erase-restores-single-width) | When the screen, or the part holding a double-width line, is erased, the line goes back to ordinary width. |
+| ❌ fail | [Switching between 80 and 132 columns](#dec-vt100-modes-deccolm-selects-column-count) | A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. |
+| ❔ unobservable | [Switching the line width clears the screen](#dec-vt100-modes-deccolm-clears-screen-and-homes) | Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. |
+| ✅ pass | [New-line mode also applies to vertical tab and form feed](#dec-vt100-modes-lnm-applies-to-vt-and-ff) | On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. |
+| ✅ pass | [Switching the whole screen to dark-on-light](#dec-vt100-modes-decscnm-is-a-mode) | A DEC terminal can turn its whole screen to dark letters on a light background and back. |
+| ❌ fail | [Switching to the older VT52 command set](#dec-vt100-modes-decanm-reset-enters-vt52-mode) | A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. |
+| ❔ unobservable | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
+| ❔ unobservable | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
+| ❔ unobservable | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
+| ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
+| ❌ fail | [Identifying as a VT102](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT102 answers with the code for a VT102. |
+| ✅ pass | [A full reset removes the scrolling region](#dec-vt100-reset-ris-resets-margins-and-origin-mode) | The full-reset command puts the terminal back as it was at power-on: the screen is cleared, the cursor goes home, any scrolling region is removed and origin mode is switched off. |
+| ✅ pass | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
+| ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
+| ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
+| ✅ pass | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region) | The smallest scrolling region a DEC terminal accepts is two rows. |
+| ✅ pass | [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. |
+| ✅ pass | [Index: moving down one row](#dec-vt100-scroll-ind-moves-down-one-line) | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. |
+| ✅ pass | [Moving down at the bottom of the region keeps the cursor there](#dec-vt100-scroll-ind-stays-on-bottom-margin) | When the cursor is on the last row of the scrolling region and the program moves down a row, the text in the region scrolls up and the cursor stays on that last row. |
+| ✅ pass | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. |
+| ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
+| ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
+| ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
+| ❔ unobservable | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
+| ❔ unobservable | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
+| ❔ unobservable | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
+| ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
+| ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
+| ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
+| ✅ pass | [Changing the text style keeps a waiting wrap](#dec-vt100-wrap-pending-wrap-survives-sgr) | Changing the text style, for example switching reverse video off, does not move the cursor, so it must not cancel a wrap that is waiting in the last column. |
+| ✅ pass | [With wrapping off, the last column is overwritten](#dec-vt100-wrap-decawm-reset-overwrites-last-column) | With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. |
+| ✅ pass | [Deleting more characters than the line has left](#dec-vt102-edit-dch-clamps-at-line-end) | A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. |
+| ✅ pass | [Deleting characters leaves the cursor where it was](#dec-vt102-edit-dch-leaves-cursor-in-place) | When a program deletes characters at the cursor, the rest of the line slides left to close the gap and the cursor stays put, now resting on the first character that slid in. |
+| ❌ fail | [A count of zero deletes or inserts one](#dec-vt102-edit-dch-il-dl-zero-means-one) | Commands that delete characters, insert lines or delete lines take a count. |
+| ✅ pass | [Inserting or deleting a line sends the cursor to the start of the line](#dec-vt102-edit-il-dl-move-cursor-to-column-one) | When a program inserts a blank line or deletes a line at the cursor, the cursor stays on that line but moves to its first column, ready for the program to write the new line from the start. |
+| ✅ pass | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
+| ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
+| ✅ pass | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
+| ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
+| ✅ pass | [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. |
+| ❔ unobservable | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. |
+| ❔ unobservable | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text. |
+| ❔ unobservable | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. |
+| ❔ unobservable | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside. |
+| ❔ unobservable | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice. |
+| ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
+
+<a id="ecma-48-controls-bs-moves-back-one-position"></a>
+
+## ✅ Moving back one character
+
+In this left-to-right example, a backspace moves the cursor left without printing a character. A program can then replace the character it has just written.
+
+**What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
+
+![Moving back one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/controls/bs-moves-back-one-position--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Moving back one character                                                       |
+|                                                                                |
+|A should cover the dot below; the move starts at row 8, column 20.              |
+|                                                                                |
+|Correct position: row 8, column 19                                              |
+|Terminal reported: row 8, column 19                                             |
+|                                                                                |
+|                  A                                                             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|A dot left behind means the move went wrong.                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
+
+<sub>`ecma-48/controls/bs-moves-back-one-position` · status verified · tests `ecma-48/controls/bs-moves-back-one-position#interior` ✅, `ecma-48/controls/bs-moves-back-one-position#demo` ✅</sub>
+
+<a id="ecma-48-controls-cr-moves-to-line-home"></a>
+
+## ✅ Returning to the start of a line
+
+With the line starting at the left edge, a carriage return sends the cursor back there without moving down. It lets a program rewrite a progress message in place.
+
+**What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
+
+![Returning to the start of a line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/controls/cr-moves-to-line-home--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Returning to the start of a line                                                |
+|                                                                                |
+|A should cover the dot below; the move starts at row 8, column 20.              |
+|                                                                                |
+|Correct position: row 8, column 1                                               |
+|Terminal reported: row 8, column 1                                              |
+|                                                                                |
+|A                                                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|A dot left behind means the move went wrong.                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
+
+<sub>`ecma-48/controls/cr-moves-to-line-home` · status verified · tests `ecma-48/controls/cr-moves-to-line-home#interior` ✅, `ecma-48/controls/cr-moves-to-line-home#demo` ✅</sub>
+
+<a id="ecma-48-controls-lf-moves-to-following-line"></a>
+
+## ✅ Moving down without returning left
+
+A line feed moves the cursor down a line while keeping its column. A program sends a separate carriage return when it also wants to go back to the left edge.
+
+**What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
+
+![Moving down without returning left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/controls/lf-moves-to-following-line--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Moving down without returning left                                              |
+|                                                                                |
+|A should cover the dot below; the move starts at row 8, column 20.              |
+|                                                                                |
+|Correct position: row 9, column 20                                              |
+|Terminal reported: row 9, column 20                                             |
+|                                                                                |
+|                                                                                |
+|                   A                                                            |
+|                                                                                |
+|                                                                                |
+|A dot left behind means the move went wrong.                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
+
+<sub>`ecma-48/controls/lf-moves-to-following-line` · status verified · tests `ecma-48/controls/lf-moves-to-following-line#interior` ✅, `ecma-48/controls/lf-moves-to-following-line#demo` ✅</sub>
+
+<a id="ecma-48-controls-vt-preserves-character-position"></a>
+
+## ✅ Keeping the column during a vertical tab
+
+This old printer control asks for the next line tabulation stop. The character position across the line stays the same. Here only that sideways position is checked, not where the terminal moves vertically. DEC terminals instead move down just one row.
+
+**What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
+
+![Keeping the column during a vertical tab on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Keeping the column during a vertical tab                                        |
+|                                                                                |
+|Only the column is tested. DEC moves down one row; ECMA asks for                |
+|the next line tab stop. That destination is NOT tested here.                    |
+|                                                                                |
+|                   |                                                            |
+|                                                                                |
+|                                                                                |
+|                   A                                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                   |                                                            |
+|                                                                                |
+|Correct reply: any row, column 20. A should line up with the bars.              |
+|Terminal reported: ESC [ 9 ; 2 0 R                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
+
+<sub>`ecma-48/controls/vt-preserves-character-position` · status verified · tests `ecma-48/controls/vt-preserves-character-position#column` ✅, `ecma-48/controls/vt-preserves-character-position#demo` ✅</sub>
+
+<a id="ecma-48-controls-ff-preserves-character-position"></a>
+
+## ✅ Keeping the column during a form feed
+
+This old printer control asks for the page home line of the next form or page. The character position across the line stays the same. Here only that sideways position is checked, not where the terminal moves vertically. DEC terminals instead move down just one row.
+
+**What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
+
+![Keeping the column during a form feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/controls/ff-preserves-character-position--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Keeping the column during a form feed                                           |
+|                                                                                |
+|Only the column is tested. DEC moves down one row; ECMA asks for                |
+|the next form or page. That destination is NOT tested here.                     |
+|                                                                                |
+|                   |                                                            |
+|                                                                                |
+|                                                                                |
+|                   A                                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                   |                                                            |
+|                                                                                |
+|Correct reply: any row, column 20. A should line up with the bars.              |
+|Terminal reported: ESC [ 9 ; 2 0 R                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
+
+<sub>`ecma-48/controls/ff-preserves-character-position` · status verified · tests `ecma-48/controls/ff-preserves-character-position#column` ✅, `ecma-48/controls/ff-preserves-character-position#demo` ✅</sub>
+
+<a id="ecma-48-cursor-cup"></a>
+
+## ✅ Jumping the cursor to a row and column
+
+A program can tell the terminal to move the cursor straight to a given row and column, counted from 1 at the top-left corner. Full-screen programs such as text editors, file managers and status bars depend on it to put each piece of text exactly where it belongs.
+
+**What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
+
+![Jumping the cursor to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/cursor/cup--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 49
++--------------------------------------------------------------------------------+
+|Jumping the cursor to a row and column                                          |
+|                                                                                |
+|Each corner and side of the frame below was drawn after a jump to it.           |
+|                                                                                |
+|                   +---------------------------------------+                    |
+|                   |                                       |                    |
+|                   |                                       |                    |
+|                   |   This line should be inside the box  |                    |
+|                   |                                       |                    |
+|                   |                                       |                    |
+|                   +---------------------------------------+                    |
+|                                                                                |
+|If the jumps work, the frame is a clean rectangle with the sentence inside.     |
+|The cursor should rest between these brackets: [ ]                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/cursor/cup/README.md)
+
+<sub>`ecma-48/cursor/cup` · status verified · tests `ecma-48/cursor/cup#positions` ✅, `ecma-48/cursor/cup#demo` ✅</sub>
+
+<a id="ecma-48-cursor-cup-default-parameters"></a>
+
+## ✅ Leaving out the row or column of a cursor jump
+
+When a program leaves a number out of a cursor jump, the terminal uses 1 in its place: with no numbers at all the cursor goes to the top-left corner, and with no column it goes to column 1. Programs and terminal libraries send these short forms all the time, for example to return to the top-left corner before redrawing the screen.
+
+**What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
+
+![Leaving out the row or column of a cursor jump on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|A     B  <- an A should cover the first dot and a B the second                  |
+|                                                                                |
+|Leaving out the row or column of a cursor jump                                  |
+|                                                                                |
+|A: a jump with no numbers at all          -> row 1, column 1                    |
+|B: a jump with only a column, 7           -> row 1, column 7                    |
+|C: a jump with row 10 and an empty column -> row 10, column 1                   |
+|D: a jump with only a row, 12             -> row 12, column 1                   |
+|                                                                                |
+|C  <- C should cover this dot                                                   |
+|                                                                                |
+|D  <- D should cover this dot                                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Letters that land here missed their jump:                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
+
+<sub>`ecma-48/cursor/cup-default-parameters` · status verified · tests `ecma-48/cursor/cup-default-parameters#no-parameters` ✅, `ecma-48/cursor/cup-default-parameters#empty-line` ✅, `ecma-48/cursor/cup-default-parameters#empty-column` ✅, `ecma-48/cursor/cup-default-parameters#trailing-column-omitted` ✅, `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
+
+<a id="ecma-48-cursor-cuu-moves-cursor-up"></a>
+
+## ✅ Moving the cursor up
+
+A program can move the cursor up a given number of rows while it stays in the same column. Editors use it to step back to an earlier line, and progress displays use it to go back up and redraw what they printed before.
+
+**What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
+
+![Moving the cursor up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/cursor/cuu-moves-cursor-up--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor up                                                            |
+|                                                                                |
+|Two letters were written after moving the cursor up from row 20.                |
+|                                                                                |
+|Right after the first move the terminal was asked where the cursor is.          |
+|Correct answer:      row 15, column 10                                          |
+|Terminal answered:   row 15, column 10                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         A <- A, moved up 5 rows, should cover this dot                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                             B <- B, moved up with no number                    |
+|Both moves start on this row.                                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
+
+<sub>`ecma-48/cursor/cuu-moves-cursor-up` · status verified · tests `ecma-48/cursor/cuu-moves-cursor-up#by-count` ✅, `ecma-48/cursor/cuu-moves-cursor-up#no-parameter` ✅, `ecma-48/cursor/cuu-moves-cursor-up#demo` ✅</sub>
+
+<a id="ecma-48-cursor-cud-moves-cursor-down"></a>
+
+## ✅ Moving the cursor down
+
+A program can move the cursor down a given number of rows while it stays in the same column. Programs use it to step to a later line without printing anything and without going back to the start of the line.
+
+**What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
+
+![Moving the cursor down on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/cursor/cud-moves-cursor-down--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor down                                                          |
+|                                                                                |
+|Two letters were written after moving the cursor down from row 8.               |
+|                                                                                |
+|Right after the first move the terminal was asked where the cursor is.          |
+|                                                                                |
+|                                                                                |
+|Both moves start on this row.                                                   |
+|                             B <- B, moved down with no number                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         A <- A, moved down 7 rows, should cover this dot                       |
+|                                                                                |
+|                                                                                |
+|Correct answer:      row 15, column 10                                          |
+|Terminal answered:   row 15, column 10                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
+
+<sub>`ecma-48/cursor/cud-moves-cursor-down` · status verified · tests `ecma-48/cursor/cud-moves-cursor-down#by-count` ✅, `ecma-48/cursor/cud-moves-cursor-down#no-parameter` ✅, `ecma-48/cursor/cud-moves-cursor-down#demo` ✅</sub>
+
+<a id="ecma-48-cursor-cuf-moves-cursor-right"></a>
+
+## ✅ Moving the cursor right
+
+A program can move the cursor a given number of columns to the right on the same row without printing anything, so whatever is already on the screen there stays untouched. Programs use it to skip over text they do not want to rewrite.
+
+**What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
+
+![Moving the cursor right on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/cursor/cuf-moves-cursor-right--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor right                                                         |
+|                                                                                |
+|Two letters were written after moving right from the bar in column 10.          |
+|                                                                                |
+|Right after the first move the terminal was asked where the cursor is.          |
+|                                                                                |
+|                                                                                |
+|         |                   A <- A, moved 20 columns right                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         |B  <- B, moved right with no number, should cover the dot             |
+|                                                                                |
+|                                                                                |
+|Correct answer:      row 8, column 30                                           |
+|Terminal answered:   row 8, column 30                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
+
+<sub>`ecma-48/cursor/cuf-moves-cursor-right` · status verified · tests `ecma-48/cursor/cuf-moves-cursor-right#by-count` ✅, `ecma-48/cursor/cuf-moves-cursor-right#no-parameter` ✅, `ecma-48/cursor/cuf-moves-cursor-right#demo` ✅</sub>
+
+<a id="ecma-48-cursor-cub-moves-cursor-left"></a>
+
+## ✅ Moving the cursor left
+
+A program can move the cursor a given number of columns to the left on the same row. Line editors in shells use it when you press the left arrow key or delete characters, to put the cursor back over text already shown.
+
+**What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
+
+![Moving the cursor left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/cursor/cub-moves-cursor-left--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor left                                                          |
+|                                                                                |
+|Two letters were written after moving left from the bar in column 50.           |
+|                                                                                |
+|Right after the first move the terminal was asked where the cursor is.          |
+|                                                                                |
+|                                                                                |
+|                             A                   | <- A starts here             |
+|                             ^ A, moved 20 left, should cover this dot          |
+|                                                                                |
+|                                                                                |
+|                                                B| <- B starts here             |
+|              no number: B should cover the dot ^                               |
+|                                                                                |
+|Correct answer:      row 8, column 30                                           |
+|Terminal answered:   row 8, column 30                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
+
+<sub>`ecma-48/cursor/cub-moves-cursor-left` · status verified · tests `ecma-48/cursor/cub-moves-cursor-left#by-count` ✅, `ecma-48/cursor/cub-moves-cursor-left#no-parameter` ✅, `ecma-48/cursor/cub-moves-cursor-left#demo` ✅</sub>
+
+<a id="ecma-48-cursor-hvp-moves-cursor-to-line-and-column"></a>
+
+## ✅ Jumping the cursor to a row and column (second form)
+
+Besides the usual cursor jump, the standard has a second code that also moves the cursor straight to a given row and column. Older programs and some printers' drivers send this form, so a terminal has to understand both.
+
+**What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
+
+![Jumping the cursor to a row and column (second form) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/cursor/hvp-moves-cursor-to-line-and-column--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Jumping the cursor with the second form                                       C |
+|                                       C, sent only column 79, covers the dot ^ |
+|                                                                                |
+|Three letters were written after jumps with the second form of the jump.        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                       A <- A, sent to row 8, column 40         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|B <- B, sent only row 12                                                        |
+|                                                                                |
+|                                                                                |
+|Right after the jump of A the terminal was asked where the cursor is.           |
+|Correct answer:      row 8, column 40                                           |
+|Terminal answered:   row 8, column 40                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
+
+<sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status verified · tests `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#positions` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#no-parameters` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#empty-line` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#column-omitted` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#demo` ✅</sub>
+
+<a id="ecma-48-edit-dch-deletes-characters"></a>
+
+## ✅ Deleting characters from a row
+
+A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. Editors and shells use it when you press Delete or Backspace in the middle of a line.
+
+**What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
+
+![Deleting characters from a row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/edit/dch-deletes-characters--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Deleting characters from a row                                                  |
+|                                                                                |
+|The alphabet was written on the lower row below, then five characters were      |
+|deleted starting at its letter J, pulling O to Z five columns left.             |
+|                                                                                |
+|                                                                                |
+|Correct result:      ABCDEFGHIOPQRSTUVWXYZ                                      |
+|Terminal's result:   ABCDEFGHIOPQRSTUVWXYZ                                      |
+|                                                                                |
+|The two lines above should match exactly.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
+
+<sub>`ecma-48/edit/dch-deletes-characters` · status verified-provisional · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+
+<a id="ecma-48-edit-il-inserts-blank-lines"></a>
+
+## ✅ Inserting blank rows
+
+A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. Editors and mail readers use it to make room for new lines in the middle of the screen without redrawing everything below.
+
+**What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
+
+![Inserting blank rows on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/edit/il-inserts-blank-lines--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Inserting blank rows                                                            |
+|                                                                                |
+|Five numbered lines were written on rows 8 to 12, then two blank rows were      |
+|inserted at row 10. Lines 3, 4 and 5 should have moved two rows down.           |
+|                                                                                |
+|Correct result: line 1, line 2, two empty rows, then lines 3, 4 and 5.          |
+|                                                                                |
+|line 1 (written on row 8)                                                       |
+|line 2 (written on row 9)                                                       |
+|                                                                                |
+|                                                                                |
+|line 3 (written on row 10)                                                      |
+|line 4 (written on row 11)                                                      |
+|line 5 (written on row 12)                                                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|The empty rows should be rows 10 and 11, right below line 2.                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
+
+<sub>`ecma-48/edit/il-inserts-blank-lines` · status verified-provisional · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅</sub>
+
+<a id="ecma-48-edit-dl-deletes-lines"></a>
+
+## ✅ Deleting rows
+
+A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. Editors and mail readers use it to remove lines from the middle of the screen without redrawing everything below.
+
+**What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
+
+![Deleting rows on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/edit/dl-deletes-lines--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Deleting rows                                                                   |
+|                                                                                |
+|Seven numbered lines were written on rows 8 to 14, then two rows were deleted   |
+|at row 10. Lines 3 and 4 should be gone, and line 5 should now be on row 10.    |
+|                                                                                |
+|Correct result: lines 1, 2, 5, 6 and 7 on rows 8 to 12, then empty rows.        |
+|                                                                                |
+|line 1 (written on row 8)                                                       |
+|line 2 (written on row 9)                                                       |
+|line 5 (written on row 12)                                                      |
+|line 6 (written on row 13)                                                      |
+|line 7 (written on row 14)                                                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Line 5 should be right below line 2, and rows 13 and 14 should be empty.        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
+
+<sub>`ecma-48/edit/dl-deletes-lines` · status verified-provisional · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅</sub>
+
+<a id="ecma-48-edit-irm-inserts-written-characters"></a>
+
+## ✅ Typing in insert mode
+
+A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. Some editors and line editors switch insert mode on so that typing in the middle of a line does not destroy the rest of it.
+
+**What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
+
+![Typing in insert mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/edit/irm-inserts-written-characters--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Typing in insert mode                                                           |
+|                                                                                |
+|The alphabet was written on the lower row below, then insert mode was           |
+|switched on and the digits 123 were typed at its letter K.                      |
+|                                                                                |
+|                                                                                |
+|Correct result:      ABCDEFGHIJ123KLMNOPQRSTUVWXYZ                              |
+|Terminal's result:   ABCDEFGHIJ123KLMNOPQRSTUVWXYZ                              |
+|                                                                                |
+|The two lines above should match exactly.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
+
+<sub>`ecma-48/edit/irm-inserts-written-characters` · status verified-provisional · tests `ecma-48/edit/irm-inserts-written-characters#insert` ✅, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+
+<a id="ecma-48-erase-ed-zero-erases-to-end-of-screen"></a>
+
+## ✅ Erasing from the cursor to the end of the screen
+
+A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. Full-screen programs use it to clear the rest of the screen before redrawing it.
+
+**What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
+
+![Erasing from the cursor to the end of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Erasing from the cursor to the end of the screen                                |
+|Rows 5 to 9 were filled with E, then everything from row 7, column 30 to the    |
+|end of the screen was erased. (The cursor was first checked to be there.)       |
+|                                                                                |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Rows 5 and 6 should still be full of E, and row 7 should keep exactly 29 E.     |
+|No E may remain after column 29 on row 7, or anywhere on rows 8 and 9.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
+
+<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status verified-provisional · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+
+<a id="ecma-48-erase-ed-one-erases-from-start-of-screen"></a>
+
+## ✅ Erasing from the top of the screen to the cursor
+
+A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. It is the mirror image of erasing to the end of the screen.
+
+**What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
+
+![Erasing from the top of the screen to the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Erasing from the top of the screen to the cursor                                |
+|Rows 5 to 9 were filled with E, then everything from the top of the screen to   |
+|row 7, column 30 was erased. This text was written afterwards.                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                              EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|                                                                                |
+|Rows 5 and 6 should be empty, row 7 should start with 30 blanks and then E,     |
+|and rows 8 and 9 should still be full of E.                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
+
+<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status verified-provisional · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+
+<a id="ecma-48-erase-ed-two-erases-whole-screen"></a>
+
+## ✅ Clearing the whole screen
+
+A program can wipe the entire screen in one step. This is what the clear command and full-screen programs do when they start, so that they draw on an empty screen.
+
+**What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
+
+![Clearing the whole screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Clearing the whole screen                                                       |
+|Rows 5 to 9 were filled with E, then the whole screen was erased with the       |
+|cursor on row 7, column 30. This text was written afterwards.                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|No E should remain anywhere on the screen.                                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
+
+<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status verified-provisional · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+
+<a id="ecma-48-erase-el-zero-erases-to-end-of-line"></a>
+
+## ✅ Erasing from the cursor to the end of the row
+
+A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. Shells and editors use it constantly to clear what is left of a line after rewriting its start.
+
+**What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
+
+![Erasing from the cursor to the end of the row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Erasing from the cursor to the end of the row                                   |
+|Rows 5 to 9 were filled with E, then row 7 was erased from column 30 to its     |
+|end. (The cursor was first checked to be there.)                                |
+|                                                                                |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                                   |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|                                                                                |
+|Row 7 should keep exactly 29 E; every other row of E should be complete.        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
+
+<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status verified-provisional · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+
+<a id="ecma-48-erase-el-one-erases-from-start-of-line"></a>
+
+## ✅ Erasing from the start of the row to the cursor
+
+A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. It is the mirror image of erasing to the end of the row.
+
+**What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
+
+![Erasing from the start of the row to the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Erasing from the start of the row to the cursor                                 |
+|Rows 5 to 9 were filled with E, then row 7 was erased from its start up to      |
+|column 30. (The cursor was first checked to be there.)                          |
+|                                                                                |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|                              EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|                                                                                |
+|Row 7 should show 30 blanks, then E; every other row of E should be complete.   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
+
+<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status verified-provisional · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+
+<a id="ecma-48-erase-el-two-erases-whole-line"></a>
+
+## ✅ Erasing the whole row
+
+A program can wipe the entire row the cursor is on without touching any other row. Programs that update a status line or a progress bar in place use it to clear the old text first.
+
+**What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
+
+![Erasing the whole row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Erasing the whole row                                                           |
+|Rows 5 to 9 were filled with E, then row 7 was erased while the cursor was on   |
+|its column 30. (The cursor was first checked to be there.)                      |
+|                                                                                |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|                                                                                |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                    |
+|                                                                                |
+|Row 7 should be empty; every other row of E should be complete.                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
+
+<sub>`ecma-48/erase/el-two-erases-whole-line` · status verified-provisional · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+
+<a id="ecma-48-reports-cpr-reply"></a>
+
+## ✅ Asking the terminal where the cursor is
+
+A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. Shells and line editors use it to find where a prompt ended, and full-screen programs use it to learn the size of the screen.
+
+**What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
+
+![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 37
++--------------------------------------------------------------------------------+
+|Asking the terminal where the cursor is                                         |
+|                                                                                |
+|The cursor was moved into the gap of the brackets below (row 6, column 20)      |
+|and the terminal was asked to report where it is.                               |
+|                                                                                |
+|                  [ ]  <- the cursor was moved into this gap                    |
+|                                                                                |
+|Correct answer:      ESC [ 6 ; 2 0 R   (row 6, column 20)                       |
+|Terminal answered:   ESC [ 6 ; 2 0 R                                            |
+|                                                                                |
+|The two lines above should match exactly.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
+
+<sub>`ecma-48/reports/cpr-reply` · status verified · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
+
+<a id="ecma-48-reports-da-request-answered"></a>
+
+## ✅ Asking the terminal what kind of device it is
+
+A program can ask the terminal to identify itself, and the terminal answers with a short coded reply describing what kind of device it is. Editors and terminal libraries use the answer to decide which features they can rely on, and some ask while starting up, so a terminal that never answers can leave them waiting.
+
+**What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
+
+![Asking the terminal what kind of device it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/reports/da-request-answered--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 5, column 41
++--------------------------------------------------------------------------------+
+|Asking the terminal what kind of device it is                                   |
+|                                                                                |
+|The terminal was asked to identify itself.                                      |
+|                                                                                |
+|Terminal answered:   ESC [ ? 6 2 ; 2 2 c                                        |
+|                                                                                |
+|A correct answer is ESC [, maybe a mark such as ?, numbers separated by ;       |
+|and a final c. A VT100 without options, for example, answers ESC [ ? 1 ; 0 c.   |
+|                                                                                |
+|No answer at all, or one that does not end in c, is a failure.                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
+
+<sub>`ecma-48/reports/da-request-answered` · status verified · tests `ecma-48/reports/da-request-answered#no-parameter` ✅, `ecma-48/reports/da-request-answered#zero-parameter` ✅, `ecma-48/reports/da-request-answered#demo` ✅</sub>
+
+<a id="ecma-48-reports-dsr-five-answered-with-status"></a>
+
+## ✅ Asking the terminal whether it is working
+
+A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". Programs use it to check that a terminal is connected and responding before sending it more work.
+
+**What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
+
+![Asking the terminal whether it is working on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/reports/dsr-five-answered-with-status--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 6, column 31
++--------------------------------------------------------------------------------+
+|Asking the terminal whether it is working                                       |
+|                                                                                |
+|The terminal was asked to report its status.                                    |
+|                                                                                |
+|Usual ready answer:  ESC [ 0 n   (ready, no malfunction)                        |
+|Terminal answered:   ESC [ 0 n                                                  |
+|                                                                                |
+|Replies with numbers 0 to 4 are valid status reports.                           |
+|ESC [ 3 n would mean the terminal reports a malfunction.                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
+
+<sub>`ecma-48/reports/dsr-five-answered-with-status` · status verified · tests `ecma-48/reports/dsr-five-answered-with-status#answered` ✅, `ecma-48/reports/dsr-five-answered-with-status#demo` ✅</sub>
+
+<a id="ecma-48-scroll-nel-moves-to-start-of-next-line"></a>
+
+## ✅ Going to the start of the next row in one step
+
+A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. Some systems end their lines with it instead of the usual pair of characters.
+
+**What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
+
+![Going to the start of the next row in one step on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/scroll/nel-moves-to-start-of-next-line--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Going to the start of the next row in one step                                  |
+|                                                                                |
+|Two letters were written after next-line steps that start in column 40.         |
+|                                                                                |
+|                                       <- A starts here, one step               |
+|A <- A should cover this dot                                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                       <- B starts here, two steps              |
+|                                                                                |
+|B <- B should cover this dot                                                    |
+|                                                                                |
+|                                                                                |
+|Right after the first step the terminal was asked where the cursor is.          |
+|Correct answer:      row 6, column 1                                            |
+|Terminal answered:   row 6, column 1                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
+
+<sub>`ecma-48/scroll/nel-moves-to-start-of-next-line` · status verified · tests `ecma-48/scroll/nel-moves-to-start-of-next-line#one-step` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#two-steps` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#demo` ✅</sub>
+
+<a id="ecma-48-scroll-ri-moves-cursor-up-one-line"></a>
+
+## ✅ Stepping the cursor up one row
+
+A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. Pagers and editors use it, together with its scrolling at the top of the screen, to show the line above when you scroll backwards.
+
+**What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
+
+![Stepping the cursor up one row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/scroll/ri-moves-cursor-up-one-line--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Stepping the cursor up one row                                                  |
+|                                                                                |
+|Two letters were written after stepping the cursor up from a start point.       |
+|                                                                                |
+|Right after the first step the terminal was asked where the cursor is.          |
+|Correct answer:      row 9, column 40                                           |
+|Terminal answered:   row 9, column 40                                           |
+|                                                                                |
+|                                       A <- A should cover this dot             |
+|                                       ^ A starts here, one step up             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         B <- B should cover this dot                                           |
+|                                                                                |
+|                                                                                |
+|         ^ B starts here, three steps up                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
+
+<sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status verified · tests `ecma-48/scroll/ri-moves-cursor-up-one-line#one-step` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#three-steps` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#demo` ✅</sub>
+
+<a id="ecma-48-sgr-sgr-one-selects-bold"></a>
+
+## ✅ Bold text
+
+A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. Programs use it for headings, warnings and the names of things you should notice.
+
+**What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
+
+![Bold text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Bold text                                                                       |
+|                                                                                |
+|The word between the brackets below was written with this style switched on;    |
+|the words around it were written without it.                                    |
+|                                                                                |
+|         normal text [BOLD] normal text                                         |
+|                                                                                |
+|                                                                                |
+|The bracketed word should look brighter or thicker than the rest of the row.    |
+|If it looks just like the words around it, bold is not supported.               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
+
+<sub>`ecma-48/sgr/sgr-one-selects-bold` · status verified-provisional · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅, `ecma-48/sgr/sgr-one-selects-bold#demo` ✅</sub>
+
+<a id="ecma-48-sgr-sgr-four-selects-underline"></a>
+
+## ✅ Underlined text
+
+A program can switch on underlining for whatever it writes next, until it switches it off again. Programs use it to mark links, file names and the current choice in a menu.
+
+**What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
+
+![Underlined text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Underlined text                                                                 |
+|                                                                                |
+|The word between the brackets below was written with this style switched on;    |
+|the words around it were written without it.                                    |
+|                                                                                |
+|         normal text [UNDERLINED] normal text                                   |
+|                                                                                |
+|                                                                                |
+|The bracketed word should have a line under it; the rest of the row should not. |
+|If it has no line under it, underlining is not supported.                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
+
+<sub>`ecma-48/sgr/sgr-four-selects-underline` · status verified-provisional · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅, `ecma-48/sgr/sgr-four-selects-underline#demo` ✅</sub>
+
+<a id="ecma-48-sgr-sgr-five-selects-blink"></a>
+
+## ✅ Blinking text
+
+A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
+
+**What you should see:** The word BLINKING between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BLINKING flashes on and off, while the surrounding words look ordinary. When the terminal does not support this style, BLINKING looks exactly like the words around it.
+
+(:route :decrqss); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+
+![Blinking text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Blinking text                                                                   |
+|                                                                                |
+|The word between the brackets below was written with this style switched on;    |
+|the words around it were written without it.                                    |
+|                                                                                |
+|         normal text [BLINKING] normal text                                     |
+|                                                                                |
+|                                                                                |
+|The bracketed word should flash on and off; watch the animation.                |
+|If it stays steady and looks like the rest, blinking is not supported.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable. |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
+
+<sub>`ecma-48/sgr/sgr-five-selects-blink` · status verified-provisional · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ✅, `ecma-48/sgr/sgr-five-selects-blink#demo` ✅</sub>
+
+<a id="ecma-48-sgr-sgr-seven-selects-negative-image"></a>
+
+## ✅ Reverse-video text
+
+A program can swap the text and background colours for whatever it writes next, until it switches back. Menus, status bars and selected items are usually drawn this way so they stand out as a solid block.
+
+**What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
+
+![Reverse-video text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Reverse-video text                                                              |
+|                                                                                |
+|The word between the brackets below was written with this style switched on;    |
+|the words around it were written without it.                                    |
+|                                                                                |
+|         normal text [REVERSED] normal text                                     |
+|                                                                                |
+|                                                                                |
+|The bracketed word should be a solid block with the colours swapped.            |
+|If it looks like the words around it, reverse video is not supported.           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
+
+<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status verified-provisional · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅</sub>
+
+<a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
+
+## ✅ Switching all text styles off at once
+
+A program can switch off bold, underline, blinking and reverse video all at once with a single code, going back to plain text. Nearly every program that uses styled text sends it after each styled word, so a terminal that misses it leaves everything after highlighted.
+
+**What you should see:** Bold, underline, blink and reverse video were all switched on for the words ALL STYLES ON in brackets on row 6, and switched off with one code before the closing bracket. The bracketed words are bold, underlined, blinking and reversed (a solid block with the colours swapped), while the closing bracket and the words plain text after the reset look ordinary. When the reset fails, the text after the brackets is still highlighted.
+
+(:route :decrqss); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+
+![Switching all text styles off at once on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Switching all text styles off at once                                           |
+|                                                                                |
+|Bold, underline, blink and reverse video were all switched on for the words in  |
+|brackets, then all switched off with one code before the rest.                  |
+|                                                                                |
+|         [ALL STYLES ON] plain text after the reset                             |
+|                                                                                |
+|                                                                                |
+|The bracketed words should flash; everything after them stays plain and steady. |
+|If the text after the bracket is still highlighted, the reset failed.           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable. |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
+
+<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status verified-provisional · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅</sub>
+
+<a id="ecma-48-tabs-hts-sets-tab-stop"></a>
+
+## ✅ Setting a tab stop
+
+Tab stops are columns the terminal remembers, like the stops on a typewriter: the tab character moves the cursor forward to the next one. A program can set a stop at the column where the cursor is, so that later tabs line text up in columns of its choosing.
+
+**What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
+
+![Setting a tab stop on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/tabs/hts-sets-tab-stop--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Setting a tab stop                                                              |
+|                                                                                |
+|All tab stops were cleared, then stops were set at the columns marked v.        |
+|On row 8, A, B and C were each written after one tab, starting at column 1.     |
+|                                                                                |
+|           v                 v                    v                             |
+|                                                                                |
+|           A                 B                    C                             |
+|                                                                                |
+|Each letter should cover the dot under its mark.                                |
+|                                                                                |
+|Right after the first tab the terminal was asked where the cursor is.           |
+|Correct answer:      row 8, column 12                                           |
+|Terminal answered:   row 8, column 12                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
+
+<sub>`ecma-48/tabs/hts-sets-tab-stop` · status verified · tests `ecma-48/tabs/hts-sets-tab-stop#tab-reaches-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#from-between-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#demo` ✅</sub>
+
+<a id="ecma-48-tabs-tbc-zero-clears-stop-at-cursor"></a>
+
+## ✅ Removing one tab stop
+
+A program can remove the tab stop at the column where the cursor is, leaving all the other stops in place. Programs that change a table's layout use it to drop one column boundary without resetting the rest.
+
+**What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
+
+![Removing one tab stop on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/tabs/tbc-zero-clears-stop-at-cursor--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Removing one tab stop                                                           |
+|                                                                                |
+|Tab stops were set at the columns marked v and x, then the x stop removed.      |
+|On row 8, A and B were each written after one tab, starting at column 1.        |
+|                                                                                |
+|           v                 x                    v                             |
+|                                                                                |
+|           A                                      B                             |
+|                                                                                |
+|Each letter should cover a dot; nothing should land under the x.                |
+|                                                                                |
+|Right after the second tab the terminal was asked where the cursor is.          |
+|Correct answer:      row 8, column 51                                           |
+|Terminal answered:   row 8, column 51                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
+
+<sub>`ecma-48/tabs/tbc-zero-clears-stop-at-cursor` · status verified · tests `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#zero-parameter` ✅, `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#demo` ✅</sub>
+
+<a id="ecma-48-tabs-tbc-no-parameter-means-zero"></a>
+
+## ❌ Removing one tab stop with the short form
+
+When a program sends the code for removing tab stops without a number, the terminal must treat it as "remove the stop at the cursor" and leave all other stops alone. Terminal libraries usually send this short form, so getting the default wrong removes the wrong stops or none.
+
+**What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
+
+![Removing one tab stop with the short form on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/tabs/tbc-no-parameter-means-zero--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Removing one tab stop with the short form (no number)                           |
+|                                                                                |
+|Stops were set at the columns marked v and x; the x stop was then removed.      |
+|On row 8, A and B were each written after one tab, starting at column 1.        |
+|                                                                                |
+|           v                 x                    v                             |
+|                                                                                |
+|           A                 B                    .                             |
+|                                                                                |
+|Each letter should cover a dot; nothing should land under the x.                |
+|                                                                                |
+|Right after the second tab the terminal was asked where the cursor is.          |
+|Correct answer:      row 8, column 51                                           |
+|Terminal answered:   row 8, column 30                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *no-parameter*: expected the terminal to report the cursor at row 5, column 50; it reported row 5, column 33
+- Test *demo*: expected the terminal to report the cursor at row 8, column 51; it reported row 8, column 30
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
+
+<sub>`ecma-48/tabs/tbc-no-parameter-means-zero` · status verified · tests `ecma-48/tabs/tbc-no-parameter-means-zero#no-parameter` ❌, `ecma-48/tabs/tbc-no-parameter-means-zero#demo` ❌</sub>
+
+<a id="ecma-48-tabs-tbc-three-clears-all-stops"></a>
+
+## ✅ Removing all tab stops
+
+A program can remove every tab stop at once, so it can then set exactly the stops it wants. Programs that print tables of their own layout clear the stops first so leftover stops from an earlier program do not get in the way.
+
+**What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
+
+![Removing all tab stops on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-48/tabs/tbc-three-clears-all-stops--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Removing all tab stops                                                          |
+|                                                                                |
+|Stops were set at the columns marked x, then all stops were removed and         |
+|one new stop was set at the column marked v. A was written after one tab.       |
+|                                                                                |
+|           x                 x         v                                        |
+|                                                                                |
+|                                       A                                        |
+|                                                                                |
+|A should cover the dot under the v; nothing should land under an x.             |
+|                                                                                |
+|Right after the tab the terminal was asked where the cursor is.                 |
+|Correct answer:      row 8, column 40                                           |
+|Terminal answered:   row 8, column 40                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
+
+<sub>`ecma-48/tabs/tbc-three-clears-all-stops` · status verified · tests `ecma-48/tabs/tbc-three-clears-all-stops#only-new-stop-remains` ✅, `ecma-48/tabs/tbc-three-clears-all-stops#demo` ✅</sub>
+
+<a id="ecma-35-designation-scs-into-g0-takes-effect-at-once"></a>
+
+## ✅ Switching the main character set
+
+A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. A program can put a different set into G0, such as the DEC line-drawing set, and the very next characters it sends are shown from that set; putting ASCII back returns to ordinary letters.
+
+**What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
+
+![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 1
++--------------------------------------------------------------------------------+
+|Switching the main character set                                                |
+|                                                                                |
+|Row 6 was written as ten q's after the line-drawing set was put into G0,        |
+|then the word ascii after ASCII was put back into G0.                           |
+|                                                                                |
+|──────────ascii                                                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
+
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status verified-provisional · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+
+<a id="ecma-35-designation-scs-into-g1-waits-for-shift-out"></a>
+
+## ✅ Loading the second character set does not switch to it
+
+The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time. Loading it changes nothing on its own; the terminal switches to it only when the program sends the "shift out" control. Programs load G1 once at start-up and then flip between the two sets cheaply.
+
+**What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
+
+![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 11, column 1
++--------------------------------------------------------------------------------+
+|Loading the second character set does not switch to it                          |
+|                                                                                |
+|The line-drawing set was loaded into G1. Row 6 was then written as q's          |
+|without a shift; row 8 after the shift-out control.                             |
+|                                                                                |
+|qqqqqqqqqq   <- q's: G1 was loaded but not switched to                          |
+|                                                                                |
+|──────────   <- a line: after shift-out                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
+
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status verified-provisional · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+
+<a id="ecma-35-designation-locking-shifts-invoke-g0-and-g1"></a>
+
+## ✅ Flipping between the two character sets
+
+With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. The switch stays in effect for every following character, so a program can draw a whole frame and then return to text with two single-byte controls.
+
+**What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
+
+![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 1
++--------------------------------------------------------------------------------+
+|Flipping between the two character sets                                         |
+|                                                                                |
+|G0 holds ordinary letters and G1 line drawing. Row 6 was written as q's after   |
+|each shift-out and as the word text after each shift-in.                        |
+|                                                                                |
+|────text────text                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
+
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status verified-provisional · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+
+<a id="ecma-35-designation-designation-survives-locking-shifts"></a>
+
+## ✅ Switching sets does not forget what was loaded
+
+Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else. Programs load the set once and rely on it staying loaded.
+
+**What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
+
+![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Switching sets does not forget what was loaded                                  |
+|                                                                                |
+|Line drawing was loaded into G1 once. Rows 6 to 8 were written as q's after     |
+|a shift-out each, with shifts in between. Row 10 came after ASCII was loaded.   |
+|                                                                                |
+|────  row 6                                                                     |
+|────  row 7                                                                     |
+|────  row 8                                                                     |
+|                                                                                |
+|qqqq  row 10: ASCII loaded, so q's                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
+
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status verified-provisional · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+
+<a id="ecma-35-invocation-ls2-invokes-g2-until-shift-in"></a>
+
+## ✅ Using character slot G2 until switching back
+
+A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
+
+**What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
+
+![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-35/invocation/ls2-invokes-g2-until-shift-in--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 64
++--------------------------------------------------------------------------------+
+|Using character slot G2 until switching back                                    |
+|                                                                                |
+|G0 holds ordinary letters; G2 holds line drawing. Three q bytes follow.         |
+|                                                                                |
+|                                                                                |
+|──q                                                                             |
+|                                                                                |
+|EXPECTED: two line segments, then one ordinary q letter                         |
+|                                                                                |
+|The trial is on row 6; this explanation is ordinary ASCII text.                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-35/invocation/ls2-invokes-g2-until-shift-in/README.md)
+
+<sub>`ecma-35/invocation/ls2-invokes-g2-until-shift-in` · status draft · tests `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored` ✅, `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo` ✅</sub>
+
+<a id="ecma-35-invocation-ss2-invokes-g2-for-one-character"></a>
+
+## ✅ Using character slot G2 for just one character
+
+A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
+
+**What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
+
+![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-35/invocation/ss2-invokes-g2-for-one-character--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 64
++--------------------------------------------------------------------------------+
+|Using character slot G2 for just one character                                  |
+|                                                                                |
+|G0 holds ordinary letters; G2 holds line drawing. Three q bytes follow.         |
+|                                                                                |
+|                                                                                |
+|─qq                                                                             |
+|                                                                                |
+|EXPECTED: one line segment, then two ordinary q letters                         |
+|                                                                                |
+|The trial is on row 6; this explanation is ordinary ASCII text.                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-35/invocation/ss2-invokes-g2-for-one-character/README.md)
+
+<sub>`ecma-35/invocation/ss2-invokes-g2-for-one-character` · status draft · tests `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored` ✅, `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo` ✅</sub>
+
+<a id="ecma-35-invocation-ls3-invokes-g3-until-shift-in"></a>
+
+## ✅ Using character slot G3 until switching back
+
+A program can load line drawing into character slot G3 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
+
+**What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
+
+![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-35/invocation/ls3-invokes-g3-until-shift-in--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 64
++--------------------------------------------------------------------------------+
+|Using character slot G3 until switching back                                    |
+|                                                                                |
+|G0 holds ordinary letters; G3 holds line drawing. Three q bytes follow.         |
+|                                                                                |
+|                                                                                |
+|──q                                                                             |
+|                                                                                |
+|EXPECTED: two line segments, then one ordinary q letter                         |
+|                                                                                |
+|The trial is on row 6; this explanation is ordinary ASCII text.                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-35/invocation/ls3-invokes-g3-until-shift-in/README.md)
+
+<sub>`ecma-35/invocation/ls3-invokes-g3-until-shift-in` · status draft · tests `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored` ✅, `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo` ✅</sub>
+
+<a id="ecma-35-invocation-ss3-invokes-g3-for-one-character"></a>
+
+## ✅ Using character slot G3 for just one character
+
+A program can load line drawing into character slot G3 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
+
+**What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
+
+![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/ecma-35/invocation/ss3-invokes-g3-for-one-character--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 64
++--------------------------------------------------------------------------------+
+|Using character slot G3 for just one character                                  |
+|                                                                                |
+|G0 holds ordinary letters; G3 holds line drawing. Three q bytes follow.         |
+|                                                                                |
+|                                                                                |
+|─qq                                                                             |
+|                                                                                |
+|EXPECTED: one line segment, then two ordinary q letters                         |
+|                                                                                |
+|The trial is on row 6; this explanation is ordinary ASCII text.                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/ecma-35/invocation/ss3-invokes-g3-for-one-character/README.md)
+
+<sub>`ecma-35/invocation/ss3-invokes-g3-for-one-character` · status draft · tests `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored` ✅, `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo` ✅</sub>
+
+<a id="dec-vt52-cursor-cursor-moves-stop-at-edges"></a>
+
+## ❌ VT52 arrow commands move one step and stop at the edge
+
+The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. At the edge of the screen the cursor simply stays put, so a program can push it against an edge without wrapping or scrolling.
+
+**What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
+
+![VT52 arrow commands move one step and stop at the edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/cursor/cursor-moves-stop-at-edges--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|VT52 arrow commands move one step and stop at the edge                         .|
+|                                                                                |
+|U, D, R and L were each written after one VT52 move up, down, right or          |
+|left from the + sign. E was moved up 3 and right 3 from row 2, column 78:       |
+|it belongs on the dot in the top-right corner, where the moves must stop.       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                       .                                        |
+|                                      .+.   <- the + is the starting point)GU)GD|
+|)GR)G                                  .                                        |
+|     L!mE                                                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *up*: expected the terminal to report the cursor at row 9, column 10; it reported row 1, column 3
+- Test *down*: expected the terminal to report the cursor at row 11, column 10; it reported row 1, column 3
+- Test *right*: expected the terminal to report the cursor at row 10, column 11; it reported row 1, column 3
+- Test *left*: expected the terminal to report the cursor at row 10, column 9; it reported row 2, column 3
+- Test *top-left-edge*: expected the terminal to report the cursor at row 1, column 1; it reported row 3, column 1
+- Test *bottom-right-edge*: expected the terminal to report the cursor at row 24, column 80; it reported row 1, column 3
+- Test *demo*: expected the terminal to report the cursor at row 1, column 80; it reported row 12, column 9
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/cursor/cursor-moves-stop-at-edges/README.md)
+
+<sub>`dec-vt52/cursor/cursor-moves-stop-at-edges` · status verified-provisional · tests `dec-vt52/cursor/cursor-moves-stop-at-edges#up` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#down` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#right` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#left` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#demo` ❌</sub>
+
+<a id="dec-vt52-cursor-esc-h-homes-cursor"></a>
+
+## ❌ The VT52 home command
+
+The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. Programs written for it use it before redrawing the screen.
+
+**What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
+
+![The VT52 home command on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/cursor/esc-h-homes-cursor--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 8, column 1
++--------------------------------------------------------------------------------+
+|.  The VT52 home command                                                        |
+|^ H belongs on this dot in the top-left corner.                                 |
+|                                                                                |
+|The cursor was put on row 20, column 60, the terminal switched to VT52          |
+|commands, sent the home command, switched back and wrote H.                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                         H <- start             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *from-middle*: expected the terminal to report the cursor at row 1, column 1; it reported row 12, column 40
+- Test *demo*: expected the terminal to report the cursor at row 1, column 1; it reported row 20, column 58
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
+
+<sub>`dec-vt52/cursor/esc-h-homes-cursor` · status verified-provisional · tests `dec-vt52/cursor/esc-h-homes-cursor#from-middle` ❌, `dec-vt52/cursor/esc-h-homes-cursor#demo` ❌</sub>
+
+<a id="dec-vt52-cursor-esc-y-addresses-line-and-column"></a>
+
+## ❌ The VT52 jump to a row and column
+
+The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. Every full-screen VT52 program relies on it.
+
+**What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
+
+![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|The VT52 jump to a row and column                                               |
+|                                                                                |
+|Each letter was written after a VT52 jump straight to its dot.                  |
+|                                                                                |
+|                   .  <- A: row 5, column 20                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                       .  <- B: row 12, column 40               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                     .          |
+|                                                C: row 18, column 70 ^$3A+GB1eC |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *middle*: expected the terminal to report the cursor at row 5, column 20; it reported row 1, column 3
+- Test *home-with-spaces*: expected the terminal to report the cursor at row 1, column 1; it reported row 9, column 11
+- Test *bottom-right*: expected the terminal to report the cursor at row 24, column 80; it reported row 1, column 3
+- Test *demo*: expected the terminal to report the cursor at row 18, column 70; it reported row 19, column 79
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/cursor/esc-y-addresses-line-and-column/README.md)
+
+<sub>`dec-vt52/cursor/esc-y-addresses-line-and-column` · status verified-provisional · tests `dec-vt52/cursor/esc-y-addresses-line-and-column#middle` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#demo` ❌</sub>
+
+<a id="dec-vt52-cursor-esc-y-ignores-out-of-range-values"></a>
+
+## ❔ A VT52 jump past the edge keeps that coordinate
+
+If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. This differs from the ANSI cursor jump, which stops at the edge.
+
+**What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
+
+![A VT52 jump past the edge keeps that coordinate on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|A VT52 jump past the edge keeps that coordinate                                 |
+|                                                                                |
+|A: from row 6, a VT52 jump to row 25 (one past the bottom), column 30.          |
+|B: from A, a VT52 jump to row 9, column 81 (one past the edge).                 |
+|                                                                                |
+|8=A(pB                       .  <- A belongs here: only the column changed      |
+|                                                                                |
+|                                                                                |
+|                              .  <- B belongs here: only the row changed        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *demo*: reprobed after DECSCL: level 2
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
+
+<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status verified-provisional · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ❔, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ❔, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ❔</sub>
+
+<a id="dec-vt52-cursor-esc-i-moves-cursor-up"></a>
+
+## ❌ The VT52 reverse line feed moves up a row
+
+The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping.
+
+**What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
+
+![The VT52 reverse line feed moves up a row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/cursor/esc-i-moves-cursor-up--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|The VT52 reverse line feed moves up a row                                       |
+|                                                                                |
+|A was written after one VT52 reverse line feed from row 10, column 20.          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                   .  <- A belongs here                                         |
+|                      <- start)3A                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *one-line*: expected the terminal to report the cursor at row 9, column 10; it reported row 1, column 3
+- Test *demo*: expected the terminal to report the cursor at row 9, column 20; it reported row 10, column 33
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/cursor/esc-i-moves-cursor-up/README.md)
+
+<sub>`dec-vt52/cursor/esc-i-moves-cursor-up` · status verified-provisional · tests `dec-vt52/cursor/esc-i-moves-cursor-up#one-line` ❌, `dec-vt52/cursor/esc-i-moves-cursor-up#demo` ❌</sub>
+
+<a id="dec-vt52-erase-esc-j-erases-to-end-of-screen"></a>
+
+## ❌ The VT52 erase to the end of the screen
+
+The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. Programs use it to clear the area below a menu before redrawing it.
+
+**What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
+
+![The VT52 erase to the end of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|The VT52 erase to the end of the screen                                         |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|The screen was full of x's. It was erased from row 9, column 40 to the end      |
+|with the VT52 command; then A was written without moving the cursor.(GA         |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *cursor-stays*: expected the terminal to report the cursor at row 5, column 10; it reported row 1, column 3
+- Test *erases*: expected row 5 to read “abcdefghi”; row 5 read “abcdefghijkl”; expected row 6 to read “”; row 6 read “gone$)”
+- Test *demo*: expected the terminal to report the cursor at row 9, column 40; it reported row 4, column 71
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/erase/esc-j-erases-to-end-of-screen/README.md)
+
+<sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ❌</sub>
+
+<a id="dec-vt52-erase-esc-k-erases-to-end-of-line"></a>
+
+## ❌ The VT52 erase to the end of the line
+
+The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. Programs use it to replace a message that may be longer than the new one.
+
+**What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
+
+![The VT52 erase to the end of the line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|The VT52 erase to the end of the line                                           |
+|                                                                                |
+|Rows 5 to 7 were full of x's. Row 6 was erased from column 40 to its end        |
+|with the VT52 command; then A was written without moving the cursor.            |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%|
+|GA                                                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *cursor-stays*: expected the terminal to report the cursor at row 5, column 10; it reported row 1, column 3
+- Test *erases*: expected row 5 to read “abcdefghi”; row 5 read “abcdefghijkl”; expected row 6 to read “keep”; row 6 read “keep$)”
+- Test *demo*: expected the terminal to report the cursor at row 6, column 40; it reported row 8, column 2
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/erase/esc-k-erases-to-end-of-line/README.md)
+
+<sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ❌</sub>
+
+<a id="dec-vt52-modes-esc-less-than-returns-to-ansi-mode"></a>
+
+## ❔ Leaving VT52 mode
+
+A terminal in VT52 mode returns to its normal command set when it receives a short "enter ANSI mode" command. Without it, a program that switched to VT52 commands could never get the normal commands back.
+
+**What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
+
+![Leaving VT52 mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/modes/esc-less-than-returns-to-ansi-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|Leaving VT52 mode                                                               |
+|                                                                                |
+|In VT52 mode the cursor was put on row 6, column 10; the terminal was then      |
+|switched back to normal commands and moved right one column before A.           |
+|                                                                                |
+|          .  <- A belongs here%) A                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *demo*: reprobed after DECSCL: level 2
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
+
+<sub>`dec-vt52/modes/esc-less-than-returns-to-ansi-mode` · status verified-provisional · tests `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works` ❔, `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo` ❔</sub>
+
+<a id="dec-vt52-reports-esc-z-identifies-as-vt52"></a>
+
+## 🚫 Identifying VT52 compatibility mode
+
+A program can ask whether a terminal is using the older VT52 commands. A VT100 in that compatibility mode answers with a fixed three-character code. A physical VT52 has a different identifier.
+
+**What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
+
+![Identifying VT52 compatibility mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/reports/esc-z-identifies-as-vt52--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 1
++--------------------------------------------------------------------------------+
+|Identifying VT52 compatibility mode                                             |
+|                                                                                |
+|The terminal was switched to VT52 commands and asked to identify itself.        |
+|                                                                                |
+|Correct answer:      ESC / Z                                                    |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *answered*: the terminal did not answer at all, so it does not support this
+- Test *demo*: the terminal did not answer at all, so it does not support this
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/reports/esc-z-identifies-as-vt52/README.md)
+
+<sub>`dec-vt52/reports/esc-z-identifies-as-vt52` · status verified-provisional · tests `dec-vt52/reports/esc-z-identifies-as-vt52#answered` 🚫, `dec-vt52/reports/esc-z-identifies-as-vt52#demo` 🚫</sub>
+
+<a id="dec-vt52-scroll-esc-i-at-top-scrolls-down"></a>
+
+## ❌ The VT52 reverse line feed scrolls back at the top
+
+On the top row, the VT52's reverse line feed pushes the whole screen down one row and opens an empty row at the top, keeping the cursor there. Programs use it to scroll back through text.
+
+**What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
+
+![The VT52 reverse line feed scrolls back at the top on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|was on row 1: The VT52 reverse line feed scrolls back at the top                |
+|was on row 2: a VT52 reverse line feed was sent on the top row, so              |
+|was on row 3: every line should now be one row lower, and S was                 |
+|was on row 4: written on the new empty top row.S                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *scrolls*: expected the terminal to report the cursor at row 1, column 1; it reported row 2, column 5
+- Test *demo*: expected the terminal to report the cursor at row 1, column 1; it reported row 4, column 48
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md)
+
+<sub>`dec-vt52/scroll/esc-i-at-top-scrolls-down` · status verified-provisional · tests `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls` ❌, `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo` ❌</sub>
+
+<a id="dec-vt100-charset-special-graphics-draws-lines"></a>
+
+## ✅ Drawing boxes with the line-drawing characters
+
+DEC terminals have a line-drawing character set. After switching to it, some lowercase letters appear as pieces of lines and corners, which programs use to draw boxes, menus and tables. A terminal that gets the mapping wrong draws broken frames or plain letters.
+
+**What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
+
+![Drawing boxes with the line-drawing characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/charset/special-graphics-draws-lines--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|Drawing boxes with the line-drawing characters                                  |
+|                                                                                |
+|The frame below was drawn with letters while the line-drawing set was on.       |
+|                                                                                |
+|         ┌───────────────────┬───────────────────┐                              |
+|         │                   │                   │                              |
+|         ├───────────────────┼───────────────────┤                              |
+|         │                   │                   │                              |
+|         └───────────────────┴───────────────────┘                              |
+|                                                                                |
+|Each letter followed by the piece it stands for in the line-drawing set:        |
+|j ┘  k ┐  l ┌  m └  n ┼  q ─  t ├  u ┤  v ┴  w ┬  x │                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
+
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+
+<a id="dec-vt100-charset-scs-uk-set-shows-pound"></a>
+
+## ✅ The British character set shows a pound sign for #
+
+The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
+
+**What you should see:** Row 6 reads "Price: £5" followed by "(ABC unchanged)": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads "Price: #5".
+
+![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 1
++--------------------------------------------------------------------------------+
+|The British character set shows a pound sign for #                              |
+|                                                                                |
+|The next line was written with the British (United Kingdom) set selected,       |
+|using # for the pound sign. It should read: Price: (pound sign)5                |
+|                                                                                |
+|Price: £5   (ABC unchanged)                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
+
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cup-clamps-to-screen"></a>
+
+## ✅ Jumping past the edge of the screen stops at the edge
+
+If a program jumps the cursor to a row or column beyond the edge of the screen, the terminal stops it on the last row or column instead, and nothing scrolls. Programs rely on this to find the size of the screen: they jump to row 999, column 999 and ask where the cursor ended up.
+
+**What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
+
+![Jumping past the edge of the screen stops at the edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 24, column 80
++--------------------------------------------------------------------------------+
+|Jumping past the edge of the screen stops at the edge                          R|
+|                                                                                |
+|Each letter was placed by a jump to row or column 999, far past the edge:       |
+|  R  row 1, column 999   -> should be in the top-right corner                   |
+|  B  row 999, column 1   -> should be in the bottom-left corner                 |
+|  C  row 999, column 999 -> should be in the bottom-right corner                |
+|                                                                                |
+|The screen must not scroll: the title stays on the top row.                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|B                                                                              C|
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cup-clamps-to-screen/README.md)
+
+<sub>`dec-vt100/cursor/cup-clamps-to-screen` · status verified · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cup-zero-parameter-means-one"></a>
+
+## ✅ A zero row or column in a cursor jump means 1
+
+DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column 0 the first column. The first edition of the ECMA-48 standard said the same and later editions dropped the rule, but software written for DEC terminals still sends 0 and expects this.
+
+**What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
+
+![A zero row or column in a cursor jump means 1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cup-zero-parameter-means-one--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|A    B   <- an A should cover the first dot and a B the second                  |
+|                                                                                |
+|A zero row or column in a cursor jump means 1                                   |
+|                                                                                |
+|A: a jump to row 0, column 0  -> row 1, column 1                                |
+|B: a jump to row 0, column 6  -> row 1, column 6                                |
+|C: a jump to row 10, column 0 -> row 10, column 1                               |
+|                                                                                |
+|                                                                                |
+|C  <- C should cover this dot                                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Letters that land here missed their jump:                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
+
+<sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status verified · tests `dec-vt100/cursor/cup-zero-parameter-means-one#both-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#line-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#column-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cup-honours-origin-mode"></a>
+
+## ✅ Cursor jumps inside a scrolling region (origin mode)
+
+A program can set aside a band of rows as a scrolling region, so that only those rows scroll, and switch on origin mode; cursor jumps then count rows from the top of the band, and a jump past its bottom stops on its last row. A program that keeps a fixed header and footer on screen can then draw in the band between them as if it were a small screen of its own.
+
+**What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
+
+![Cursor jumps inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cup-honours-origin-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 15, column 1
++--------------------------------------------------------------------------------+
+|Cursor jumps inside a scrolling region (origin mode)                            |
+|Rows 5 to 10, between the bars, are the scrolling region; origin mode is on.    |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                                                                                |
+|                                                                                |
+|   A   <- A belongs on this dot: row 3 of the region, column 4                  |
+|                                                                                |
+|                                                                                |
+|B      <- B belongs here: row 99 stops on the region's last row                 |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|If origin mode is ignored, A lands on row 3 and B on the bottom row.            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cup-honours-origin-mode/README.md)
+
+<sub>`dec-vt100/cursor/cup-honours-origin-mode` · status verified · tests `dec-vt100/cursor/cup-honours-origin-mode#relative-line` ✅, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` ✅, `dec-vt100/cursor/cup-honours-origin-mode#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cuu-stops-at-top-margin"></a>
+
+## ✅ Moving the cursor up stops at the top of the scrolling region
+
+When a program moves the cursor up by more rows than there are, the terminal stops it instead of wrapping around or scrolling. Inside a scrolling region it stops on the region's first row, so a program cannot accidentally leave the area it is drawing in.
+
+**What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 8, the region's first row, although it was moved up 20 rows from row 12. The letter B covers the dot at the end of the top row: it started on row 5, above the region, and stopped on row 1. When the region is ignored, A lands on row 1 and overwrites part of the title; when the cursor wraps around, a letter turns up near the bottom of the screen and its dot stays visible.
+
+![Moving the cursor up stops at the top of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cuu-stops-at-top-margin--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor up stops at the region's top                       B          |
+|B belongs on the dot at the end of the top row:                                 |
+|it was moved up 20 rows from row 5, above the scrolling region.                 |
+|                                                                                |
+|Rows 8 to 14, between the bars, are the scrolling region.                       |
+|                                                                                |
+|==================== scrolling region: rows 8 to 14 ====================        |
+|         A   <- A belongs here: it was moved up 20 rows from row 12             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|==================== end of the scrolling region =======================        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cuu-stops-at-top-margin/README.md)
+
+<sub>`dec-vt100/cursor/cuu-stops-at-top-margin` · status verified · tests `dec-vt100/cursor/cuu-stops-at-top-margin#inside-region` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#screen-top` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#above-region` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cud-stops-at-bottom-margin"></a>
+
+## ✅ Moving the cursor down stops at the bottom of the scrolling region
+
+When a program moves the cursor down by more rows than there are, the terminal stops it instead of scrolling or wrapping around. Inside a scrolling region it stops on the region's last row, so a status line kept below the region is never overwritten by accident.
+
+**What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 14, the region's last row, although it was moved down 20 rows from row 9. The letter B covers the dot on the bottom row of the screen: it started on row 18, below the region. When the region is ignored, A lands on the bottom row next to B; when the screen scrolls, the bars and the title move up.
+
+![Moving the cursor down stops at the bottom of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cud-stops-at-bottom-margin--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 20, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor down stops at the region's bottom                             |
+|                                                                                |
+|Rows 8 to 14, between the bars, are the scrolling region. Each letter           |
+|was moved down 20 rows from above the dot where it belongs.                     |
+|                                                                                |
+|                                                                                |
+|==================== scrolling region: rows 8 to 14 ====================        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         A   <- A belongs here: it was moved down 20 rows from row 9            |
+|==================== end of the scrolling region =======================        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         B   <- B belongs here: it started on row 18, below the region          |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cud-stops-at-bottom-margin/README.md)
+
+<sub>`dec-vt100/cursor/cud-stops-at-bottom-margin` · status verified · tests `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#screen-bottom` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#below-region` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cuf-stops-at-right-margin"></a>
+
+## ✅ Moving the cursor right stops at the right edge
+
+When a program moves the cursor right by more columns than are left on the line, the terminal stops it at the last column instead of carrying it on to the next line. Programs use this to reach the right edge without knowing how wide the screen is.
+
+**What you should see:** The letters A and B sit in the last column of rows 5 and 7, at the far right, each at the end of the arrow that points to its place. A was moved right 200 columns from the start of its row, B 40 columns from column 60. When the cursor wraps instead of stopping, the letters land at the start of rows 6 and 8, under the arrows.
+
+![Moving the cursor right stops at the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cuf-stops-at-right-margin--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor right stops at the right edge                                 |
+|                                                                                |
+|A and B were moved far to the right. Each should stop in the last column.       |
+|                                                                                |
+|A: moved right 200 columns from column 1. A belongs at the far right ->        A|
+|  (A letter at the start of the next row means the cursor wrapped.)             |
+|B: moved right 40 columns from column 60. B belongs at the far right ->        B|
+|  (A letter at the start of the next row means the cursor wrapped.)             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
+
+<sub>`dec-vt100/cursor/cuf-stops-at-right-margin` · status verified · tests `dec-vt100/cursor/cuf-stops-at-right-margin#from-start-of-line` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#near-the-edge` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cub-stops-at-left-margin"></a>
+
+## ✅ Moving the cursor left stops at the left edge
+
+When a program moves the cursor left by more columns than there are, the terminal stops it in the first column instead of carrying it back to the end of the line above. Programs rely on this to return to the start of a line without counting.
+
+**What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was moved left 99 columns from column 40, B 3 columns from column 2. When the cursor wraps back instead of stopping, a letter lands at the end of the row above and its dot stays visible.
+
+![Moving the cursor left stops at the left edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cub-stops-at-left-margin--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor left stops at the left edge                                   |
+|                                                                                |
+|A and B were moved far to the left. Each should stop in the first column.       |
+|                                                                                |
+|A  <- A belongs on this dot: it was moved left 99 columns from column 40        |
+|                                                                                |
+|B  <- B belongs on this dot: it was moved left 3 columns from column 2          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cub-stops-at-left-margin/README.md)
+
+<sub>`dec-vt100/cursor/cub-stops-at-left-margin` · status verified · tests `dec-vt100/cursor/cub-stops-at-left-margin#far-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#just-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cursor-moves-treat-zero-as-one"></a>
+
+## ✅ A cursor move of zero steps moves one step
+
+DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" moves up one row. Software written for DEC terminals sometimes sends 0, and on a terminal that reads it literally the cursor would not move at all.
+
+**What you should see:** A plus sign marks the middle of a small cross on row 10. The letters U, D, R and L cover the dots directly above, below, right and left of it: each was written after moving the cursor 0 steps from the plus sign. When 0 means no movement, the letters all land on the plus sign itself (only the last, L, stays visible there) and the four dots remain.
+
+![A cursor move of zero steps moves one step on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cursor-moves-treat-zero-as-one--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|A cursor move of zero steps moves one step                                      |
+|                                                                                |
+|Each letter was written after a move of 0 steps away from the + sign:           |
+|U after a move up, D down, R right and L left.                                  |
+|Each letter should cover the dot on that side of the +.                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                       U                                        |
+|                                      L+R   <- the + is the starting point      |
+|                                       D                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cursor-moves-treat-zero-as-one/README.md)
+
+<sub>`dec-vt100/cursor/cursor-moves-treat-zero-as-one` · status verified · tests `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuu-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cud-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuf-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cub-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-cursor-moves-never-scroll"></a>
+
+## ✅ Moving the cursor never scrolls the screen
+
+Moving the cursor up from the top row or down from the bottom row leaves the text on the screen where it is. Only line feeds and the index commands scroll; full-screen programs depend on this to move around without disturbing what is drawn.
+
+**What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
+
+![Moving the cursor never scrolls the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/cursor-moves-never-scroll--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor never scrolls the screen                 T  <- T here         |
+|                                                                                |
+|T was written after moving up 5 rows from the top row, and B after              |
+|moving down 5 rows from the bottom row. Neither move may scroll.                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|bottom row: this text must stay on row 24                  B  <- B here         |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
+
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-bs-stops-at-left-margin"></a>
+
+## ✅ Backspace in the first column stays put
+
+Backspace moves the cursor one place to the left. In the first column there is nowhere to go, so a DEC terminal leaves the cursor where it is instead of jumping to the end of the line above; programs that send extra backspaces to be sure they reached the start of a line depend on it.
+
+**What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was written after five backspaces from column 3, B after three backspaces from column 1. When backspace wraps to the line above, a letter turns up at the end of the row above its dot and the dot stays visible.
+
+![Backspace in the first column stays put on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/bs-stops-at-left-margin--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Backspace in the first column stays put                                         |
+|                                                                                |
+|Each letter was written after more backspaces than there was room for.          |
+|                                                                                |
+|A  <- A belongs on this dot: five backspaces from column 3                      |
+|                                                                                |
+|B  <- B belongs on this dot: three backspaces from column 1                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md)
+
+<sub>`dec-vt100/cursor/bs-stops-at-left-margin` · status verified · tests `dec-vt100/cursor/bs-stops-at-left-margin#at-column-one` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#several-past-the-edge` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-vt-and-ff-act-as-line-feed"></a>
+
+## ✅ Vertical tab and form feed act as a line feed
+
+Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. A DEC terminal simply moves the cursor down one row for each of them, as for an ordinary line feed, so text meant for a printer still comes out readable on the screen.
+
+**What you should see:** The letters V and F cover the dots on rows 6 and 9, column 20: each was written after one vertical tab or form feed sent from the row above, column 20. The legend stays on screen. When form feed clears the screen, everything above F disappears; when either control jumps elsewhere, its letter lands on another row and its dot stays visible.
+
+![Vertical tab and form feed act as a line feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/vt-and-ff-act-as-line-feed--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Vertical tab and form feed act as a line feed                                   |
+|                                                                                |
+|V was written after a vertical tab from row 5, column 20, and F after a         |
+|form feed from row 8, column 20. Each should cover the dot below its start.     |
+|                                                                                |
+|                   V   <- V belongs here                                        |
+|                                                                                |
+|                                                                                |
+|                   F   <- F belongs here                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/vt-and-ff-act-as-line-feed/README.md)
+
+<sub>`dec-vt100/cursor/vt-and-ff-act-as-line-feed` · status verified · tests `dec-vt100/cursor/vt-and-ff-act-as-line-feed#vt` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-decsc-saves-cursor-position"></a>
+
+## ✅ Saving and restoring the cursor position
+
+A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. Status bars and full-screen programs do this constantly.
+
+**What you should see:** The letter A covers the dot on row 8, column 30, where the cursor was saved before it moved to the bottom-right corner to write "far away". When restoring fails, A appears right after "far away" in the bottom-right corner, or at the top-left corner, and the dot stays visible.
+
+![Saving and restoring the cursor position on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/decsc-saves-cursor-position--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Saving and restoring the cursor position                                        |
+|                                                                                |
+|The cursor was saved on the dot below, moved to the bottom-right corner to      |
+|write "far away", then restored. A was written after restoring it.              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                             A   <- A belongs on this dot (row 8, column 30)    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                               far away         |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/decsc-saves-cursor-position/README.md)
+
+<sub>`dec-vt100/cursor/decsc-saves-cursor-position` · status verified · tests `dec-vt100/cursor/decsc-saves-cursor-position#restores-position` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#after-writing` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
+
+## ❔ Saving and restoring the text style
+
+Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
+
+**What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
+
+attribute expectations skipped: the grid backend reports no attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+
+![Saving and restoring the text style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Saving and restoring the text style                                             |
+|                                                                                |
+|Each word was written right after restoring a saved cursor; the style was       |
+|changed in between, so only the restore can bring the saved style back.         |
+|                                                                                |
+|saved with reverse video on  ->  REVERSE                                        |
+|                                                                                |
+|saved with no style          ->  normal                                         |
+|                                                                                |
+|saved with blinking on       ->  BLINKING                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+- Test *restores-blink*: this could not be checked: no route: needs one of :checksum
+- Test *restores-reverse*: this could not be checked: no route: needs one of :checksum
+- Test *restores-plain*: this could not be checked: no route: needs one of :checksum
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable. |
+
+[Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
+
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-decsc-saves-character-set"></a>
+
+## ✅ Saving and restoring the character set
+
+The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. A program can switch to plain letters to write a label and return to drawing lines just by restoring.
+
+**What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
+
+![Saving and restoring the character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/decsc-saves-character-set--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Saving and restoring the character set                                          |
+|                                                                                |
+|Each group was written as four q's right after restoring a saved cursor;        |
+|the set was changed in between, so only the restore can bring it back.          |
+|                                                                                |
+|saved with line drawing: a line ->  ────                                        |
+|                                                                                |
+|saved with plain letters: qqqq   -> qqqq                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
+
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+
+<a id="dec-vt100-cursor-decsc-saves-origin-mode"></a>
+
+## ✅ Saving and restoring origin mode
+
+When origin mode is on, cursor jumps count from the top of the scrolling region. The terminal remembers whether that mode was on when a program saves the cursor and switches it back on restore, so a program that saved its place inside the region can return to it with its counting unchanged.
+
+**What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
+
+![Saving and restoring origin mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/cursor/decsc-saves-origin-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Saving and restoring origin mode                                                |
+|Rows 5 to 10, between the bars, are the scrolling region.                       |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|A  <- A belongs here: row 99 stops on the region's last row                     |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|The cursor was saved with origin mode on; origin mode was then switched         |
+|off, the cursor restored, and A written after a jump to row 99, column 1.       |
+|If origin mode is not restored, A lands on the bottom row instead.              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
+
+<sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status verified · tests `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#demo` ✅</sub>
+
+<a id="dec-vt100-erase-ed-leaves-cursor-in-place"></a>
+
+## ✅ Erasing part of the screen leaves the cursor where it is
+
+A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. The cursor does not move, so the program can carry on writing at the same place.
+
+**What you should see:** The rows above row 8 and the start of row 8 were erased, then the letter B was written: it sits right after the arrow on row 8. Rows 9 to 15 still show their x's. Everything after row 16, column 40 was erased, then A was written: it sits right after the arrow on row 16. When an erase moves the cursor, B or A appears somewhere else, often in a corner.
+
+![Erasing part of the screen leaves the cursor where it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/erase/ed-leaves-cursor-in-place--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 20, column 1
++--------------------------------------------------------------------------------+
+|Erasing part of the screen leaves the cursor where it is                        |
+|                                                                                |
+|Everything up to row 8, column 40 was erased, then B was written.               |
+|Everything from row 16, column 40 on was erased, then A was written.            |
+|Rows 9 to 15 were not erased and still show their x's.                          |
+|                                                                                |
+|                                                                                |
+|B should follow this arrow ----------->Bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|A should follow this arrow ----------->A                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/erase/ed-leaves-cursor-in-place/README.md)
+
+<sub>`dec-vt100/erase/ed-leaves-cursor-in-place` · status verified · tests `dec-vt100/erase/ed-leaves-cursor-in-place#ed-default` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-zero` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-one` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#demo` ✅</sub>
+
+<a id="dec-vt100-erase-ed-two-leaves-cursor-in-place"></a>
+
+## ✅ Clearing the whole screen does not move the cursor
+
+Clearing the whole screen on a DEC terminal does not send the cursor to the top-left corner; programs that want that send a separate "go home" command. Some other terminals (the IBM PC's ANSI.SYS, for one) do move it home, so a program that relies on either behaviour can draw in the wrong place.
+
+**What you should see:** The screen was full of x's and was cleared while the cursor was on row 12, column 40; then the letter A was written. A sits right after the arrow on row 12. When clearing moves the cursor home, A appears in the top-left corner (overwriting the title's first letter) and nothing follows the arrow.
+
+![Clearing the whole screen does not move the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/erase/ed-two-leaves-cursor-in-place--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 16, column 1
++--------------------------------------------------------------------------------+
+|  Clearing the whole screen does not move the cursor                            |
+|                                                                                |
+|The screen was full of x's. It was cleared while the cursor was on row 12,      |
+|column 40, and then A was written without moving the cursor.                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|A should follow this arrow ----------->A                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/erase/ed-two-leaves-cursor-in-place/README.md)
+
+<sub>`dec-vt100/erase/ed-two-leaves-cursor-in-place` · status verified · tests `dec-vt100/erase/ed-two-leaves-cursor-in-place#mid-screen` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#last-line` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo` ✅</sub>
+
+<a id="dec-vt100-erase-el-leaves-cursor-in-place"></a>
+
+## ✅ Erasing part of a line leaves the cursor where it is
+
+A program can erase the rest of a line, the start of it, or all of it, for example to clear an old status message before writing a new one. The cursor stays where it was, so the program can write straight away.
+
+**What you should see:** Rows 6, 8 and 10 were full of x's. On row 6 everything from column 40 on was erased, on row 8 everything up to column 40, and row 10 completely, each time with the cursor on column 40; then A, B and C were written. A follows the remaining x's on row 6; B and C sit right after their arrows on rows 8 and 10. When an erase moves the cursor, the letter appears at the start or end of its row instead.
+
+![Erasing part of a line leaves the cursor where it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/erase/el-leaves-cursor-in-place--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|Erasing part of a line leaves the cursor where it is                            |
+|                                                                                |
+|Rows 6, 8 and 10 were full of x's. With the cursor on column 40, row 6          |
+|was erased to its end, row 8 from its start, and row 10 completely.             |
+|                                                                                |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxA                                        |
+|                                                                                |
+|B should follow this arrow ----------->Bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|                                                                                |
+|C should follow this arrow ----------->C                                        |
+|                                                                                |
+|On row 6, A should be the first letter after the x's.                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
+
+<sub>`dec-vt100/erase/el-leaves-cursor-in-place` · status verified · tests `dec-vt100/erase/el-leaves-cursor-in-place#el-zero` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-one` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-two` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#demo` ✅</sub>
+
+<a id="dec-vt100-keyboard-decckm-selects-cursor-encoding"></a>
+
+## ✅ Arrow keys switch their reports
+
+The four arrow keys send cursor movements in normal mode and application reports in application mode. The demo taps Up, Down, Right and Left in that order in each mode.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+![Arrow keys switch their reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/keyboard/decckm-selects-cursor-encoding--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 56
++--------------------------------------------------------------------------------+
+|Arrow keys switch their reports                                                 |
+|                                                                                |
+|Gesture: Up, Down, Right, Left; normal                                          |
+|Expected escaped bytes: ESC [ A + ESC [ B + ESC [ C + ESC [ D                   |
+|Observed escaped bytes: ESC [ A + ESC [ B + ESC [ C + ESC [ D                   |
+|                                                                                |
+|Gesture: Up, Down, Right, Left; application                                     |
+|Expected escaped bytes: ESC O A ESC O B ESC O C ESC O D                         |
+|Observed escaped bytes: ESC O A ESC O B ESC O C ESC O D                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/keyboard/decckm-selects-cursor-encoding/README.md)
+
+<sub>`dec-vt100/keyboard/decckm-selects-cursor-encoding` · status draft · tests `dec-vt100/keyboard/decckm-selects-cursor-encoding#scored` ✅, `dec-vt100/keyboard/decckm-selects-cursor-encoding#demo` ✅</sub>
+
+<a id="dec-vt100-keyboard-deckpam-selects-application-keypad"></a>
+
+## ❌ The keypad can send application reports
+
+The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting application mode. They send short escape reports instead of a number and carriage return.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+![The keypad can send application reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/keyboard/deckpam-selects-application-keypad--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 62
++--------------------------------------------------------------------------------+
+|The keypad can send application reports                                         |
+|                                                                                |
+|Gesture: KP-1                                                                   |
+|Expected escaped bytes: ESC O q                                                 |
+|Observed escaped bytes: 1 (fail)                                                |
+|                                                                                |
+|Gesture: KP-ENTER                                                               |
+|Expected escaped bytes: ESC O M                                                 |
+|Observed escaped bytes: (not checked: an earlier step failed)                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *scored*: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `1 (fail) [hex: 31] (gui)`
+- Test *demo*: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `1 (fail) [hex: 31] (gui)`
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/keyboard/deckpam-selects-application-keypad/README.md)
+
+<sub>`dec-vt100/keyboard/deckpam-selects-application-keypad` · status draft · tests `dec-vt100/keyboard/deckpam-selects-application-keypad#scored` ❌, `dec-vt100/keyboard/deckpam-selects-application-keypad#demo` ❌</sub>
+
+<a id="dec-vt100-keyboard-deckpnm-restores-numeric-keypad"></a>
+
+## ✅ The keypad returns to numbers
+
+The demo presses the physical-keypad identities KP\_1 and KP\_Enter after selecting numeric mode. They send the digit 1 and a carriage return instead of application reports.
+
+**What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
+
+![The keypad returns to numbers on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/keyboard/deckpnm-restores-numeric-keypad--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 29
++--------------------------------------------------------------------------------+
+|The keypad returns to numbers                                                   |
+|                                                                                |
+|Gesture: KP-1                                                                   |
+|Expected escaped bytes: 1                                                       |
+|Observed escaped bytes: 1                                                       |
+|                                                                                |
+|Gesture: KP-ENTER                                                               |
+|Expected escaped bytes: 0x0D                                                    |
+|Observed escaped bytes: 0x0D                                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/keyboard/deckpnm-restores-numeric-keypad/README.md)
+
+<sub>`dec-vt100/keyboard/deckpnm-restores-numeric-keypad` · status draft · tests `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#scored` ✅, `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo` ✅</sub>
+
+<a id="dec-vt100-lines-decdwl-halves-line-width"></a>
+
+## ❌ Double-width lines hold half as many characters
+
+A DEC terminal can show a whole line in characters twice as wide, for headings. Such a line holds only half as many characters, so the cursor cannot go past its middle; making the line single-width again restores the full width.
+
+**What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
+
+![Double-width lines hold half as many characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/lines/decdwl-halves-line-width--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|Double-width lines hold half as many characters                                 |
+|                                                                                |
+|Row 5 was made double-width. On each of rows 5 and 7, Z was written after a     |
+|jump to column 999, so it marks the last position of its line.                  |
+|WIDE LETTERS                                                                   Z|
+|                                                                                |
+|ordinary line                                                                  Z|
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *usable-width*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80
+- Test *cursor-pulled-in*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 60
+- Test *demo*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/lines/decdwl-halves-line-width/README.md)
+
+<sub>`dec-vt100/lines/decdwl-halves-line-width` · status verified · tests `dec-vt100/lines/decdwl-halves-line-width#usable-width` ❌, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in` ❌, `dec-vt100/lines/decdwl-halves-line-width#decswl-restores` ✅, `dec-vt100/lines/decdwl-halves-line-width#demo` ❌</sub>
+
+<a id="dec-vt100-lines-decdhl-halves-line-width"></a>
+
+## ❌ Double-height lines hold half as many characters
+
+A DEC terminal can show a heading in characters twice as tall and twice as wide, drawn on two rows: one row shows the top half and the next row the bottom half. Each of those rows holds only half as many characters as an ordinary line.
+
+**What you should see:** Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, "BIG" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen.
+
+![Double-height lines hold half as many characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/lines/decdhl-halves-line-width--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Double-height lines hold half as many characters                                |
+|                                                                                |
+|Rows 5 and 6 are the top and bottom halves of one double-height line.           |
+|                                                                                |
+|BIG                                                                            Z|
+|BIG                                                                            Z|
+|                                                                                |
+|                                                                                |
+|Z was written after a jump to column 999 on each half; it belongs at the        |
+|right edge of the screen, the last position of a double-width line.             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *top-half*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80
+- Test *bottom-half*: expected the terminal to report the cursor at row 6, column 40; it reported row 6, column 80
+- Test *demo*: expected the terminal to report the cursor at row 5, column 40; it reported row 5, column 80
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/lines/decdhl-halves-line-width/README.md)
+
+<sub>`dec-vt100/lines/decdhl-halves-line-width` · status verified · tests `dec-vt100/lines/decdhl-halves-line-width#top-half` ❌, `dec-vt100/lines/decdhl-halves-line-width#bottom-half` ❌, `dec-vt100/lines/decdhl-halves-line-width#demo` ❌</sub>
+
+<a id="dec-vt100-lines-erase-restores-single-width"></a>
+
+## ❔ Clearing the screen makes wide lines normal again
+
+When the screen, or the part holding a double-width line, is erased, the line goes back to ordinary width. A program that clears the screen therefore starts with ordinary lines everywhere and does not inherit a heading's double width.
+
+**What you should see:** Row 5 was a double-width line before the screen was cleared. After the clear, "ordinary again" on row 5 is in normal-width letters and a Z, written after a jump to column 999 on that row, is at the far right of the screen. When the line stays double-width, the text is wide and Z sits where column 40 ends.
+
+![Clearing the screen makes wide lines normal again on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/lines/erase-restores-single-width--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 8, column 1
++--------------------------------------------------------------------------------+
+|Clearing the screen makes wide lines normal again                               |
+|                                                                                |
+|Row 5 was double-width before the screen was cleared. Z was written after       |
+|a jump to column 999 on row 5; it belongs at the far right.                     |
+|ordinary again                                                                 Z|
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+It depends on [“Double-width lines hold half as many characters”](#dec-vt100-lines-decdwl-halves-line-width), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/lines/erase-restores-single-width/README.md)
+
+<sub>`dec-vt100/lines/erase-restores-single-width` · status verified · tests `dec-vt100/lines/erase-restores-single-width#ed-two` ❔, `dec-vt100/lines/erase-restores-single-width#ed-zero-from-above` ❔, `dec-vt100/lines/erase-restores-single-width#demo` ❔</sub>
+
+<a id="dec-vt100-modes-deccolm-selects-column-count"></a>
+
+## ❌ Switching between 80 and 132 columns
+
+A DEC terminal can show either 80 or 132 characters per line, and programs switch to 132 columns to fit wide tables or listings. After the switch the cursor can reach the 132nd column; switching back gives the usual 80.
+
+**What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
+
+![Switching between 80 and 132 columns on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/modes/deccolm-selects-column-count--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|Switching between 80 and 132 columns                                            |
+|                                                                                |
+|The terminal was switched to 132 columns. The ruler below runs to column 132,   |
+|and Z was written after a jump to column 999, which stops in the last column.   |
+|12345678901234567890123456789012345678901234567890123456789012345678901234567890|
+|1234567890123456789012345678901234567890123456789012                            |
+|...............................................................................Z|
+|...................................................                             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *set-gives-132*: expected the terminal to report the cursor at row 1, column 132; it reported row 1, column 80
+- Test *demo*: expected the terminal to report the cursor at row 7, column 132; it reported row 7, column 80
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
+
+<sub>`dec-vt100/modes/deccolm-selects-column-count` · status verified · tests `dec-vt100/modes/deccolm-selects-column-count#set-gives-132` ❌, `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80` ✅, `dec-vt100/modes/deccolm-selects-column-count#demo` ❌</sub>
+
+<a id="dec-vt100-modes-deccolm-clears-screen-and-homes"></a>
+
+## ❔ Switching the line width clears the screen
+
+Switching between 80 and 132 columns wipes the screen, cancels any scrolling region and puts the cursor in the top-left corner. Programs that switch width must redraw everything afterwards, and they can rely on starting from a clean screen.
+
+**What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
+
+![Switching the line width clears the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/modes/deccolm-clears-screen-and-homes--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|Switching the line width clears the screenxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|Before the switch to 132 columns the screen was full of x's, rows 5 to 10xxxxxx |
+|were a scrolling region and the cursor was on row 12. H was written rightxxxxxx |
+|after the switch: it belongs in the top-left corner. B was written afterxxxxxxx |
+|moving up 99 rows from row 7: it belongs on the top row. No x may remain.xxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxHxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+It depends on [“Switching between 80 and 132 columns”](#dec-vt100-modes-deccolm-selects-column-count), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/modes/deccolm-clears-screen-and-homes/README.md)
+
+<sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status verified-provisional · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ❔</sub>
+
+<a id="dec-vt100-modes-lnm-applies-to-vt-and-ff"></a>
+
+## ✅ New-line mode also applies to vertical tab and form feed
+
+On a DEC terminal in new-line mode, a line feed also returns the cursor to the start of the line. The terminal treats vertical tab and form feed as line feeds, so in this mode they too go to the start of the next line.
+
+**What you should see:** The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible.
+
+![New-line mode also applies to vertical tab and form feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/modes/lnm-applies-to-vt-and-ff--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|New-line mode also applies to vertical tab and form feed                        |
+|                                                                                |
+|With new-line mode on, V was written after a vertical tab from row 5,           |
+|column 30, and F after a form feed from row 8, column 30.                       |
+|                                                                                |
+|V  <- V belongs here, at the start of the row                                   |
+|                                                                                |
+|                                                                                |
+|F  <- F belongs here, at the start of the row                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md)
+
+<sub>`dec-vt100/modes/lnm-applies-to-vt-and-ff` · status verified · tests `dec-vt100/modes/lnm-applies-to-vt-and-ff#vt` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#ff` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo` ✅</sub>
+
+<a id="dec-vt100-modes-decscnm-is-a-mode"></a>
+
+## ✅ Switching the whole screen to dark-on-light
+
+A DEC terminal can turn its whole screen to dark letters on a light background and back. Programs use it as a visual bell, flashing the screen instead of beeping. This checks that the terminal keeps track of the setting; how the screen actually looks is checked from the pictures.
+
+**What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
+
+![Switching the whole screen to dark-on-light on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/modes/decscnm-is-a-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 6, column 1
++--------------------------------------------------------------------------------+
+|Switching the whole screen to dark-on-light                                     |
+|                                                                                |
+|The terminal was asked for a light screen with dark letters (reverse screen).   |
+|If this text is light on a dark background, the request was ignored.            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/modes/decscnm-is-a-mode/README.md)
+
+<sub>`dec-vt100/modes/decscnm-is-a-mode` · status verified-provisional · tests `dec-vt100/modes/decscnm-is-a-mode#set` ✅, `dec-vt100/modes/decscnm-is-a-mode#reset` ✅, `dec-vt100/modes/decscnm-is-a-mode#demo` ✅</sub>
+
+<a id="dec-vt100-modes-decanm-reset-enters-vt52-mode"></a>
+
+## ❌ Switching to the older VT52 command set
+
+A VT100 can pretend to be its predecessor, the VT52, which used a different and simpler set of commands, so that older programs keep working. After the switch, a VT52 command such as "cursor up" is obeyed; switching back restores the normal commands.
+
+**What you should see:** The letter A covers the dot on row 8, column 20. It was written after the switch to VT52 commands, two VT52 "cursor up" commands from row 10, and the switch back. When the switch is ignored, the VT52 commands do nothing and A lands on row 10, under the dot; stray characters may also appear there.
+
+![Switching to the older VT52 command set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/modes/decanm-reset-enters-vt52-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|Switching to the older VT52 command set                                         |
+|                                                                                |
+|The cursor was put on row 10, column 20. The terminal was switched to VT52      |
+|commands, sent two VT52 cursor-up commands, switched back, and wrote A.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                   .  <- A belongs here, two rows up                            |
+|                                                                                |
+|                   A  <- the cursor started here                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *esc-a-moves-up*: expected the terminal to report the cursor at row 8, column 10; it reported row 10, column 10
+- Test *demo*: expected the terminal to report the cursor at row 8, column 20; it reported row 10, column 20
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md)
+
+<sub>`dec-vt100/modes/decanm-reset-enters-vt52-mode` · status verified · tests `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up` ❌, `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo` ❌</sub>
+
+<a id="dec-vt100-rendering-decscnm-reverses-screen"></a>
+
+## ❔ Reversing the screen colours
+
+Screen reversal exchanges the foreground and background for the whole page. This demo draws NORMAL COLOURS and then reverses the screen.
+
+**What you should see:** The page has a light background and dark letters, including NORMAL COLOURS on row 6. The dark default background should have become light across the entire page.
+
+![Reversing the screen colours on libghostty-vt, Ghostty's terminal library (no window) (test scored)](dec-vt102.lisp.evidence/dec-vt100/rendering/decscnm-reverses-screen--scored-appearance.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test scored)</summary>
+
+```
+24 rows x 80 columns; cursor at row 6, column 15
++--------------------------------------------------------------------------------+
+|Reversing the screen colours                                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|NORMAL COLOURS                                                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+![Reversing the screen colours on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/rendering/decscnm-reverses-screen--demo-appearance.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 6, column 15
++--------------------------------------------------------------------------------+
+|Reversing the screen colours                                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|NORMAL COLOURS                                                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: visual-unconfirmed
+- Test *demo*: visual-unconfirmed
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| appearance | visual-unconfirmed | Baseline or capture unavailable, incompatible or invalid; no visual verdict. |
+| appearance | visual-unconfirmed | capture has no reviewed regression comparison |
+| appearance | visual-unconfirmed | Baseline or capture unavailable, incompatible or invalid; no visual verdict. |
+| appearance | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
+
+<sub>`dec-vt100/rendering/decscnm-reverses-screen` · status draft · tests `dec-vt100/rendering/decscnm-reverses-screen#scored` incomparable, `dec-vt100/rendering/decscnm-reverses-screen#demo` incomparable</sub>
+
+<a id="dec-vt100-rendering-decdwl-doubles-glyph-width"></a>
+
+## ❔ A line of wider letters
+
+The same ABCDEFGH text is drawn on two rows. The lower row uses double-width letters; its height stays unchanged.
+
+**What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
+
+![A line of wider letters on libghostty-vt, Ghostty's terminal library (no window) (test scored)](dec-vt102.lisp.evidence/dec-vt100/rendering/decdwl-doubles-glyph-width--scored-appearance.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test scored)</summary>
+
+```
+24 rows x 80 columns; cursor at row 8, column 9
++--------------------------------------------------------------------------------+
+|A line of wider letters                                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|ABCDEFGH                                                                        |
+|                                                                                |
+|ABCDEFGH                                                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+![A line of wider letters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/rendering/decdwl-doubles-glyph-width--demo-appearance.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 8, column 9
++--------------------------------------------------------------------------------+
+|A line of wider letters                                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|ABCDEFGH                                                                        |
+|                                                                                |
+|ABCDEFGH                                                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: visual-unconfirmed
+- Test *demo*: visual-unconfirmed
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| appearance | visual-unconfirmed | Baseline or capture unavailable, incompatible or invalid; no visual verdict. |
+| appearance | visual-unconfirmed | capture has no reviewed regression comparison |
+| appearance | visual-unconfirmed | Baseline or capture unavailable, incompatible or invalid; no visual verdict. |
+| appearance | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
+
+<sub>`dec-vt100/rendering/decdwl-doubles-glyph-width` · status draft · tests `dec-vt100/rendering/decdwl-doubles-glyph-width#scored` incomparable, `dec-vt100/rendering/decdwl-doubles-glyph-width#demo` incomparable</sub>
+
+<a id="dec-vt100-rendering-decdhl-draws-two-halves"></a>
+
+## ❔ Two rows make one tall line
+
+A top half and bottom half of the same letters are written on adjacent rows. Together they form letters twice the normal height and width.
+
+**What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
+
+![Two rows make one tall line on libghostty-vt, Ghostty's terminal library (no window) (test scored)](dec-vt102.lisp.evidence/dec-vt100/rendering/decdhl-draws-two-halves--scored-appearance.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test scored)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 9
++--------------------------------------------------------------------------------+
+|Two rows make one tall line                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|ABCDEFGH                                                                        |
+|                                                                                |
+|ABCDEFGH                                                                        |
+|ABCDEFGH                                                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+![Two rows make one tall line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/rendering/decdhl-draws-two-halves--demo-appearance.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 9, column 9
++--------------------------------------------------------------------------------+
+|Two rows make one tall line                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|ABCDEFGH                                                                        |
+|                                                                                |
+|ABCDEFGH                                                                        |
+|ABCDEFGH                                                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: visual-unconfirmed
+- Test *demo*: visual-unconfirmed
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| appearance | visual-unconfirmed | Baseline or capture unavailable, incompatible or invalid; no visual verdict. |
+| appearance | visual-unconfirmed | capture has no reviewed regression comparison |
+| appearance | visual-unconfirmed | Baseline or capture unavailable, incompatible or invalid; no visual verdict. |
+| appearance | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
+
+<sub>`dec-vt100/rendering/decdhl-draws-two-halves` · status draft · tests `dec-vt100/rendering/decdhl-draws-two-halves#scored` incomparable, `dec-vt100/rendering/decdhl-draws-two-halves#demo` incomparable</sub>
+
+<a id="dec-vt100-reports-cpr-honours-origin-mode"></a>
+
+## ✅ Cursor reports inside a scrolling region (origin mode)
+
+With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. A program working inside the region gets the position back in the terms it used to move there.
+
+**What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
+
+![Cursor reports inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 35
++--------------------------------------------------------------------------------+
+|Cursor reports inside a scrolling region (origin mode)                          |
+|Rows 5 to 10, between the bars, are the scrolling region; origin mode is on.    |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                                                                                |
+|                                                                                |
+|  [ ]  <- the cursor was moved into this gap: region row 3, column 4            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|Correct answer:      ESC [ 3 ; 4 R   (row 3 of the region, column 4)            |
+|Terminal answered:   ESC [ 3 ; 4 R                                              |
+|                                                                                |
+|Counting from the top of the screen instead gives ESC [ 7 ; 4 R.                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
+
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status verified · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` ✅</sub>
+
+<a id="dec-vt100-reports-da1-vt100-parameters"></a>
+
+## ❌ Identifying as a VT102
+
+Asked what kind of device it is, a VT102 answers with the code for a VT102. Programs use the answer to tell a VT102 from a VT100, and so to know they can use the VT102's extra editing functions: deleting characters, inserting and deleting lines, and insert mode.
+
+**What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102.
+
+![Identifying as a VT102 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 5, column 41
++--------------------------------------------------------------------------------+
+|Identifying as a VT102                                                          |
+|                                                                                |
+|The terminal was asked what kind of device it is.                               |
+|                                                                                |
+|Terminal answered:   ESC [ ? 6 2 ; 2 2 c                                        |
+|                                                                                |
+|Correct answer:      ESC [ ? 6 c                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *da1*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 2 ; 2 2 c`
+- Test *demo*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 2 ; 2 2 c`
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102)
+
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified · overridden in dec-vt102 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+
+<a id="dec-vt100-reset-ris-resets-margins-and-origin-mode"></a>
+
+## ✅ A full reset removes the scrolling region
+
+The full-reset command puts the terminal back as it was at power-on: the screen is cleared, the cursor goes home, any scrolling region is removed and origin mode is switched off. Settings the user chose in the terminal's setup screen (such as automatic wrapping and tab stops) come back from that setup, so they are not checked here.
+
+**What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
+
+![A full reset removes the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/reset/ris-resets-margins-and-origin-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|A full reset removes the scrolling region                                       |
+|                                                                                |
+|Before a full reset, rows 5 to 10 were a scrolling region and origin mode       |
+|was on. After the reset, A was written after a jump to row 99: with the         |
+|region and origin mode gone, it belongs on the dot on the bottom row.           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|A  <- A belongs here                                                            |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md)
+
+<sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status verified-provisional · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ✅</sub>
+
+<a id="dec-vt100-reset-decaln-fills-screen-with-e"></a>
+
+## ✅ The screen-alignment test pattern
+
+DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. Terminal test suites use the same command to fill the screen quickly, so emulators are expected to support it.
+
+**What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
+
+![The screen-alignment test pattern on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/reset/decaln-fills-screen-with-e--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 16, column 40
++--------------------------------------------------------------------------------+
+|*EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEE+----------------------------------------------------------+EEEEEEEEEEE|
+|EEEEEEEEE| The screen-alignment test pattern                          |EEEEEEEEE|
+|EEEEEEEEE| The screen should be full of E's around this box, with a   |EEEEEEEEE|
+|EEEEEEEEE| star in the top-left corner: it was written right after    |EEEEEEEEE|
+|EEEEEEEEE| the pattern, so the cursor had gone home.                  |EEEEEEEEE|
+|EEEEEEEEE+----------------------------------------------------------+EEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/reset/decaln-fills-screen-with-e/README.md)
+
+<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status verified-provisional · tests `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
+
+<a id="dec-vt100-reset-decaln-resets-margins-and-origin-mode"></a>
+
+## ✅ The test pattern also removes the scrolling region
+
+Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. Test programs use the pattern as a quick way to start from a known screen, so the cursor rules afterwards must be the ordinary ones.
+
+**What you should see:** The screen is full of E's except a box in the middle holding this explanation. The bottom-left corner shows the letter A instead of an E: before the pattern, rows 5 to 10 were a scrolling region with origin mode on, and A was written after a jump to row 99 once the pattern had been drawn. When the region or origin mode survives, A replaces an E at the start of row 10 instead and the bottom-left corner shows E.
+
+![The test pattern also removes the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/reset/decaln-resets-margins-and-origin-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 16, column 40
++--------------------------------------------------------------------------------+
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEE+----------------------------------------------------------+EEEEEEEEEEE|
+|EEEEEEEEE| The test pattern also removes the scrolling region         |EEEEEEEEE|
+|EEEEEEEEE| Rows 5 to 10 were a scrolling region with origin mode on.  |EEEEEEEEE|
+|EEEEEEEEE| After the pattern, A was written after a jump to row 99:   |EEEEEEEEE|
+|EEEEEEEEE| it belongs in the bottom-left corner of the screen.        |EEEEEEEEE|
+|EEEEEEEEE+----------------------------------------------------------+EEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
+|AEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE|
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md)
+
+<sub>`dec-vt100/reset/decaln-resets-margins-and-origin-mode` · status verified · tests `dec-vt100/reset/decaln-resets-margins-and-origin-mode#origin-mode-reset` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#margins-removed` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-decstbm-homes-cursor"></a>
+
+## ✅ Setting a scrolling region sends the cursor home
+
+A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner (or at the top of the region when origin mode is on), so the program always knows where the cursor is afterwards.
+
+**What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark a region, rows 5 to 10, and the letter O covers the dot at the start of row 5: it was written after the region was set again with origin mode on. When setting a region leaves the cursor where it was, H and O appear near the bottom of the screen and the dots stay visible.
+
+![Setting a scrolling region sends the cursor home on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 16, column 1
++--------------------------------------------------------------------------------+
+|H  Setting a scrolling region sends the cursor home                             |
+|^ H belongs on this dot: the first region was set from near the bottom          |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|O  <- O belongs here: the region was set again with origin mode on              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|Before each region was set, the cursor was near the bottom-right corner.        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
+
+<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status verified · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-decstbm-rejects-single-line-region"></a>
+
+## ✅ A scrolling region must be at least two rows
+
+The smallest scrolling region a DEC terminal accepts is two rows. A request for a one-row region, or one whose bottom is above its top, is ignored completely: the old region stays and the cursor stays where it was.
+
+**What you should see:** Two bars of = mark a region, rows 5 to 10. The letter A covers the dot on row 7, where the cursor was when a one-row region (row 8 only) was requested: the request did nothing. B covers the dot on row 10: it was written after moving the cursor down 20 rows from A, which stops at the old region's last row. When the bad request is obeyed, A lands in the top-left corner, and B lands below the bars.
+
+![A scrolling region must be at least two rows on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/decstbm-rejects-single-line-region--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 17, column 1
++--------------------------------------------------------------------------------+
+|A scrolling region must be at least two rows                                    |
+|                                                                                |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                                                                                |
+|                                                                                |
+|                   A   <- A belongs here: a one-row region was requested        |
+|                                                                                |
+|                                                                                |
+|                   B   <- B belongs here: 20 rows down from A                   |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|The request must be ignored: the cursor stays, and rows 5 to 10 stay the        |
+|region, so moving down stops on row 10.                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/decstbm-rejects-single-line-region/README.md)
+
+<sub>`dec-vt100/scroll/decstbm-rejects-single-line-region` · status verified · tests `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-decstbm-defaults-to-full-screen"></a>
+
+## ✅ Leaving out the region's limits means the whole screen
+
+When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. Sending it with no numbers at all is how programs switch the region off again before they exit.
+
+**What you should see:** The letters A and B cover the dots on the bottom row and C covers the dot on row 10. Each was written after moving the cursor down 99 rows: after a region was cleared with no limits (A), after a region with only a top row, 5 (B), and after a region with only a bottom row, 10 (C). When a missing limit is not taken as the edge of the screen, a letter stops on an earlier row and its dot stays visible.
+
+![Leaving out the region's limits means the whole screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/decstbm-defaults-to-full-screen--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 15, column 1
++--------------------------------------------------------------------------------+
+|Leaving out the region's limits means the whole screen                          |
+|                                                                                |
+|Each letter was written after moving the cursor down 99 rows:                   |
+|  A after the region was cleared with no limits at all,                         |
+|  B after a region with only a top row (5): it reaches the bottom row,          |
+|  C after a region with only a bottom row (10): it stops on row 10.             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                             C  <- C belongs here                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         A  <- A here        B  <- B here                                       |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md)
+
+<sub>`dec-vt100/scroll/decstbm-defaults-to-full-screen` · status verified · tests `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-ind-moves-down-one-line"></a>
+
+## ✅ Index: moving down one row
+
+With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. Later DEC terminals keep that column even with the setting on, but the VT100 is documented as an exception, so this check uses the setting off.
+
+**What you should see:** The letters A and B cover the dots on rows 6 and 10, column 20: A was written after one index from row 5, B after two from row 8. When index does not move the cursor, the letters land on rows 5 and 8; when it also returns to the first column, they land at the start of the row.
+
+![Index: moving down one row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/ind-moves-down-one-line--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|Index: moving down one row                                                      |
+|                                                                                |
+|A was written after one index from row 5, column 20, and B after two            |
+|from row 8, column 20. Each should cover the dot in its own column.             |
+|                                                                                |
+|                   A   <- A belongs here                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                   B   <- B belongs here                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/ind-moves-down-one-line/README.md)
+
+<sub>`dec-vt100/scroll/ind-moves-down-one-line` · status verified · tests `dec-vt100/scroll/ind-moves-down-one-line#one-step` ✅, `dec-vt100/scroll/ind-moves-down-one-line#two-steps` ✅, `dec-vt100/scroll/ind-moves-down-one-line#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-ind-stays-on-bottom-margin"></a>
+
+## ✅ Moving down at the bottom of the region keeps the cursor there
+
+When the cursor is on the last row of the scrolling region and the program moves down a row, the text in the region scrolls up and the cursor stays on that last row. This is how a terminal keeps showing new output at the bottom of a window.
+
+**What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region, ending with 3 on row 10, the region's last row: each digit was written after an index at the bottom row, so the earlier ones moved up with the scroll. Nothing is below the lower bar. When the cursor leaves the region, the digits land below the lower bar.
+
+![Moving down at the bottom of the region keeps the cursor there on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/ind-stays-on-bottom-margin--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Moving down at the bottom of the region keeps the cursor there                  |
+|Rows 5 to 10, between the bars, are the scrolling region.                       |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                   1                                                            |
+|                     2                                                          |
+|                       3                                                        |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|From row 10, the region's last row, the cursor moved down one row three         |
+|times (index, next line, line feed), writing 1, 2 and 3 in columns 20,          |
+|22 and 24. They should form a staircase ending on row 10, inside the bars.      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/ind-stays-on-bottom-margin/README.md)
+
+<sub>`dec-vt100/scroll/ind-stays-on-bottom-margin` · status verified · tests `dec-vt100/scroll/ind-stays-on-bottom-margin#ind` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#nel` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#lf` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#screen-bottom` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-ind-scrolls-only-the-region"></a>
+
+## ✅ Scrolling up moves only the rows of the scrolling region
+
+When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. Without a region the whole screen scrolls, which is what makes an ordinary command line move up as output arrives.
+
+**What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
+
+![Scrolling up moves only the rows of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/ind-scrolls-only-the-region--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Scrolling up moves only the rows of the scrolling region                        |
+|Rows 5 to 10 are the scrolling region; it was scrolled up twice.                |
+|=============================================================================== |
+|above the region                                                                |
+|region row 7                                                                    |
+|region row 8                                                                    |
+|region row 9                                                                    |
+|region row 10                                                                   |
+|                                                                                |
+|                                                                                |
+|below the region                                                                |
+|=============================================================================== |
+|                                                                                |
+|The region should now hold region rows 7 to 10 on rows 5 to 8, then two         |
+|empty rows. The lines above and below the region must not have moved.           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
+
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-ri-stays-on-top-margin"></a>
+
+## ✅ Moving up at the top of the region keeps the cursor there
+
+Reverse index moves the cursor up one row. When the cursor is already on the first row of the scrolling region, the region's text scrolls down instead and the cursor stays on that first row, which is how programs insert a line at the top of a window.
+
+**What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region going up to 3 on row 5, the region's first row: each was written after a reverse index on that row, so the earlier ones moved down with the scroll. Nothing is above the upper bar. When the cursor leaves the region, the digits land above the upper bar.
+
+![Moving up at the top of the region keeps the cursor there on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/ri-stays-on-top-margin--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Moving up at the top of the region keeps the cursor there                       |
+|Rows 5 to 10, between the bars, are the scrolling region.                       |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                       3                                                        |
+|                     2                                                          |
+|                   1                                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|From row 5, the region's first row, the cursor moved up one row three           |
+|times (reverse index), writing 1, 2 and 3 in columns 20, 22 and 24.             |
+|They should form a staircase going up to row 5, inside the bars.                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/ri-stays-on-top-margin/README.md)
+
+<sub>`dec-vt100/scroll/ri-stays-on-top-margin` · status verified · tests `dec-vt100/scroll/ri-stays-on-top-margin#at-top-margin` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#screen-top` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-ri-scrolls-only-the-region"></a>
+
+## ✅ Scrolling down moves only the rows of the scrolling region
+
+Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. Editors use it to scroll a window backwards while keeping their header and status line fixed.
+
+**What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
+
+![Scrolling down moves only the rows of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/ri-scrolls-only-the-region--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Scrolling down moves only the rows of the scrolling region                      |
+|Rows 5 to 10 are the scrolling region; it was scrolled down twice.              |
+|=============================================================================== |
+|above the region                                                                |
+|                                                                                |
+|                                                                                |
+|region row 5                                                                    |
+|region row 6                                                                    |
+|region row 7                                                                    |
+|region row 8                                                                    |
+|below the region                                                                |
+|=============================================================================== |
+|                                                                                |
+|Rows 5 and 6 should now be empty, with region rows 5 to 8 on rows 7 to 10.      |
+|The lines above and below the region must not have moved.                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
+
+<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
+
+<a id="dec-vt100-scroll-index-outside-region-never-scrolls"></a>
+
+## ✅ Outside the scrolling region nothing scrolls
+
+Once a scrolling region is set, only the region scrolls. If the cursor has been placed on a row outside the region, for example on a status line at the bottom, line feeds and reverse index move it but never scroll anything: at the edge of the screen the cursor simply stays put.
+
+**What you should see:** The title stays on the top row and the line "bottom row: must stay on row 24" stays on the bottom row. The letter L covers the dot at the end of the bottom row (written after a line feed there) and R covers the dot at the end of the top row (written after a reverse index there). Two bars of = mark the region, rows 5 to 10, which must be unchanged. When the screen scrolls, the title or the bottom line moves and a letter lands one row away from its dot.
+
+![Outside the scrolling region nothing scrolls on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/scroll/index-outside-region-never-scrolls--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Outside the scrolling region nothing scrolls                         R <- R     |
+|Rows 5 to 10, between the bars, are the scrolling region.                       |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                                                                                |
+|                                                                                |
+|inside the region                                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|L was written after a line feed on the bottom row and R after a reverse         |
+|index on the top row. Both rows are outside the region, so neither may          |
+|scroll: each letter should cover its dot.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|bottom row: must stay on row 24                                      L <- L     |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/scroll/index-outside-region-never-scrolls/README.md)
+
+<sub>`dec-vt100/scroll/index-outside-region-never-scrolls` · status verified · tests `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ind-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#demo` ✅</sub>
+
+<a id="dec-vt100-sgr-sgr-attributes-combine"></a>
+
+## ❔ Text styles add up
+
+With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations.
+
+**What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
+
+attribute expectations skipped: the grid backend reports no attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+
+![Text styles add up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Text styles add up                                                              |
+|                                                                                |
+|Bold, underline, blink and reverse video are separate switches.                 |
+|                                                                                |
+|                                                                                |
+|all four switched on at once     -> ALL                                         |
+|                                                                                |
+|bold, then underline switched on -> BU                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+- Test *one-sgr*: this could not be checked: no route: needs one of :checksum
+- Test *separate-sgrs*: this could not be checked: no route: needs one of :checksum
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable. |
+
+[Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
+
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+
+<a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
+
+## ❔ A text style stays on when the cursor moves
+
+Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. Programs that draw a highlighted block line by line depend on not having to repeat the style each time.
+
+**What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
+
+![A text style stays on when the cursor moves on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|A text style stays on when the cursor moves                                     |
+|                                                                                |
+|Reverse video was switched on once, before "one". The cursor then jumped        |
+|to row 8 for "two" and started a new line for "three". All three words          |
+|should be in reverse video.                                                     |
+|                                                                                |
+|                   one                                                          |
+|                   two                                                          |
+|three                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+- Test *after-cup*: this could not be checked: no route: needs one of :checksum
+- Test *after-cr-lf*: this could not be checked: no route: needs one of :checksum
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
+
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+
+<a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
+
+## ❔ Erasing leaves plain blanks, whatever the style
+
+When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
+
+**What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
+
+![Erasing leaves plain blanks, whatever the style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 1, column 60
++--------------------------------------------------------------------------------+
+|Erasing leaves plain blanks, whatever the style                                 |
+|                                                                                |
+|Rows 6 and 8 were full of x's. After "keep", the rest of row 6 was erased       |
+|by erase-line and everything from row 8 on by erase-display, both with          |
+|reverse video on. The erased space must be plain, not a light bar.              |
+|keep                                                                            |
+|                                                                                |
+|keep                                                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+- Test *el*: this could not be checked: no route: needs one of :checksum
+- Test *ed*: this could not be checked: no route: needs one of :checksum
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
+
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+
+<a id="dec-vt100-tabs-ht-stops-at-last-column"></a>
+
+## ✅ A tab past the last tab stop stops at the right edge
+
+A tab moves the cursor to the next tab stop. When there are no more stops on the line, a DEC terminal moves the cursor to the last column and keeps it there, even with automatic wrapping on; it never continues onto the next line. Programs that line up columns with tabs depend on a tab never breaking a line.
+
+**What you should see:** On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row.
+
+![A tab past the last tab stop stops at the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|A tab past the last tab stop stops at the right edge                            |
+|                                                                                |
+|Row 6 has tab stops only at columns 20 and 40. 1, 2 and 3 were written          |
+|after one tab each from the start of the row; 3 goes to the last column.        |
+|                                                                                |
+|                   1                   2                                       3|
+|                                                                                |
+|4 was written after three tabs from column 75; it belongs at the far right     4|
+|                                                                                |
+|                                                                                |
+|A digit at the start of row 7 or row 9 means a tab wrapped to the next line.    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/tabs/ht-stops-at-last-column/README.md)
+
+<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status verified · tests `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅, `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ✅, `dec-vt100/tabs/ht-stops-at-last-column#demo` ✅</sub>
+
+<a id="dec-vt100-wrap-decawm-pending-wrap"></a>
+
+## ✅ Writing in the last column waits before wrapping
+
+With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. This lets a program fill a line right up to its last column, or write in the bottom-right corner of the screen, without the screen jumping to the next line or scrolling.
+
+**What you should see:** X sits in the last column of row 5, and Y covers the dot at the start of row 6: the wrap happened only when Y arrived. Right after X was written, the terminal was asked where the cursor is; the line "Terminal answered:" must match the line above it, "Correct answer: row 5, column 80", the column X is in. Z sits in the bottom-right corner with the cursor on it, and the title is still on the top row, because writing Z did not scroll the screen. A terminal that moves the cursor off the edge answers column 81 or row 6, column 1, even when the letters land in the right places; a terminal that wraps as soon as it writes in the last column also scrolls everything up one row when Z is written: the title disappears and Z ends up on the second-to-last row.
+
+![Writing in the last column waits before wrapping on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 24, column 80
++--------------------------------------------------------------------------------+
+|Writing in the last column waits before wrapping                                |
+|                                                                                |
+|X is written in the last column of row 5, then Y straight after it.             |
+|                                                                                |
+|X should be in the last column of this row, at the far right ->                X|
+|Y <- Y should cover this dot: it wraps only when it arrives                     |
+|                                                                                |
+|Z is written in the bottom-right corner. The screen must not scroll, so the     |
+|title stays on the top row and the cursor sits on Z, waiting.                   |
+|                                                                                |
+|Right after X was written, the terminal was asked where the cursor is.          |
+|Correct answer:      row 5, column 80                                           |
+|Terminal answered:   row 5, column 80                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Z should be in the bottom-right corner ->                                      Z|
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
+
+<sub>`dec-vt100/wrap/decawm-pending-wrap` · status verified · tests `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅, `dec-vt100/wrap/decawm-pending-wrap#demo` ✅</sub>
+
+<a id="dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion"></a>
+
+## ✅ Moving the cursor away cancels a waiting wrap
+
+After a character lands in the last column, the terminal waits to wrap until the next character arrives. If the program moves the cursor away from that column in between, for example back to the start of the line, the waiting wrap is cancelled and the next character goes where the cursor now is. Programs that redraw a full-width line rely on this to avoid an unwanted jump to the next line.
+
+**What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
+
+![Moving the cursor away cancels a waiting wrap on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor away cancels a waiting wrap                                   |
+|                                                                                |
+|X was written in the last column of rows 5 and 8, the cursor was moved          |
+|away from that column, and then Y was written.                                  |
+|Y  <- Y belongs here: the cursor returned to the start of the row              X|
+|.  <- nothing may land here                                                     |
+|                                                                                |
+|the cursor stepped one place left: Y belongs just before X ->                 YX|
+|.  <- nothing may land here                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion/README.md)
+
+<sub>`dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion` · status verified · tests `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo` ✅</sub>
+
+<a id="dec-vt100-wrap-pending-wrap-survives-sgr"></a>
+
+## ✅ Changing the text style keeps a waiting wrap
+
+Changing the text style, for example switching reverse video off, does not move the cursor, so it must not cancel a wrap that is waiting in the last column. Programs that write coloured text right up to the edge of the screen depend on the next character still starting the next line.
+
+**What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
+
+![Changing the text style keeps a waiting wrap on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/wrap/pending-wrap-survives-sgr--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|Changing the text style keeps a waiting wrap                                    |
+|                                                                                |
+|X was written in the last column of row 5, the text style was changed,          |
+|then Y was written: it should wrap to the start of row 6.                       |
+|X belongs at the far right of this row ->                                      X|
+|Y  <- Y belongs here                                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
+
+<sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status verified · tests `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ✅</sub>
+
+<a id="dec-vt100-wrap-decawm-reset-overwrites-last-column"></a>
+
+## ✅ With wrapping off, the last column is overwritten
+
+With automatic wrapping switched off, text that runs past the right edge does not continue on the next line: each further character replaces the one in the last column. Programs switch wrapping off to write a long line without disturbing the rows below it.
+
+**What you should see:** Row 5 ends with the letter Z in the last column: "XYZ" was written starting in that column with wrapping off, so Y replaced X and Z replaced Y. Row 6 starts with a dot that nothing covers. When the terminal wraps anyway, Y and Z appear at the start of row 6.
+
+![With wrapping off, the last column is overwritten on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt100/wrap/decawm-reset-overwrites-last-column--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|With wrapping off, the last column is overwritten                               |
+|                                                                                |
+|With wrapping off, XYZ was written starting in the last column of row 5.        |
+|Each letter replaces the one before, so only Z remains, at the far right.       |
+|Z belongs at the far right of this row ->                                      Z|
+|.  <- nothing may land here                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt100/wrap/decawm-reset-overwrites-last-column/README.md)
+
+<sub>`dec-vt100/wrap/decawm-reset-overwrites-last-column` · status verified · tests `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#long-line` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo` ✅</sub>
+
+<a id="dec-vt102-edit-dch-clamps-at-line-end"></a>
+
+## ✅ Deleting more characters than the line has left
+
+A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. When it asks for more characters than the line still holds, the terminal deletes only up to the end of the line, leaving the rest of that line blank. Editors rely on this to clear the tail of a line with one large delete without disturbing the line below.
+
+**What you should see:** Row 6 first held ABCD followed by a long run of x's reaching the right edge. The cursor went to the first x and the terminal was told to delete 99 characters, more than the row had left. Row 6 now reads only ABCD, every x is gone, and row 7 underneath is unchanged. A terminal that ignores an oversized count leaves the x's in place; one that carries the deletion onto the next row eats the start of row 7.
+
+![Deleting more characters than the line has left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/dch-clamps-at-line-end--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 6, column 5
++--------------------------------------------------------------------------------+
+|Deleting more characters than the line has left                                 |
+|                                                                                |
+|Row 6 held ABCD and then x's up to the right edge. The cursor went to the       |
+|first x and the terminal was told to delete 99 characters.                      |
+|                                                                                |
+|ABCD                                                                            |
+|Row 7 must stay as it is: the deletion stops at the end of row 6.               |
+|                                                                                |
+|Correct: row 6 reads only ABCD, no x is left, and the cursor waits on           |
+|the first blank after the D.                                                    |
+|                                                                                |
+|If x's remain, or row 7 lost its first letters, the terminal got it wrong.      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
+
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status verified · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ✅, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+
+<a id="dec-vt102-edit-dch-leaves-cursor-in-place"></a>
+
+## ✅ Deleting characters leaves the cursor where it was
+
+When a program deletes characters at the cursor, the rest of the line slides left to close the gap and the cursor stays put, now resting on the first character that slid in. Editors depend on this: after deleting a word they type the replacement at the same spot without moving the cursor again.
+
+**What you should see:** Row 8 first read "Hello, XXXXworld". The cursor went to the first X, the terminal deleted four characters, and a capital W was then written wherever the cursor had stopped. Row 8 now reads "Hello, World", and the line "Terminal answered:" matches "Correct answer: row 8, column 8" above it. A terminal that moves the cursor while deleting puts the W somewhere else on the row and answers a different position.
+
+![Deleting characters leaves the cursor where it was on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/dch-leaves-cursor-in-place--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 13, column 1
++--------------------------------------------------------------------------------+
+|Deleting characters leaves the cursor where it was                              |
+|                                                                                |
+|Row 8 read "Hello, XXXXworld". The cursor went to the first X, the              |
+|terminal deleted four characters, and then a capital W was written              |
+|wherever the cursor had stopped.                                                |
+|Correct: row 8 reads "Hello, World", with the W in column 8.                    |
+|                                                                                |
+|Hello, World                                                                    |
+|                                                                                |
+|Correct answer:      row 8, column 8                                            |
+|Terminal answered:   row 8, column 8                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
+
+<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status verified · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
+
+<a id="dec-vt102-edit-dch-il-dl-zero-means-one"></a>
+
+## ❌ A count of zero deletes or inserts one
+
+Commands that delete characters, insert lines or delete lines take a count. DEC terminals read a count of 0 the same as 1, so the command always does something. Programs that compute the count and send 0 for "just one" rely on this; a terminal that treats 0 as "do nothing" leaves their screens out of date.
+
+**What you should see:** Each edit below was sent with a count of 0. On row 5 the X has been deleted, so the digits read 1234 without a gap. Under "Insert one blank line above B" a blank row now separates A from B, and C follows B. Under "Delete the X line" the X line is gone, so E sits directly under D. A terminal that treats 0 as "nothing" still shows 12X34, no blank row between A and B, and the X line between D and E.
+
+![A count of zero deletes or inserts one on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/dch-il-dl-zero-means-one--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 20, column 1
++--------------------------------------------------------------------------------+
+|A count of zero deletes or inserts one                                          |
+|                                                                                |
+|Each edit below was sent with a count of 0, which must act like 1.              |
+|                                                                                |
+|Delete one character at the X:   12X34                                          |
+|                                                                                |
+|Insert one blank line above B:                                                  |
+|    A                                                                           |
+|    B                                                                           |
+|    C                                                                           |
+|                                                                                |
+|Delete the X line between D and E:                                              |
+|    D                                                                           |
+|    X                                                                           |
+|    E                                                                           |
+|                                                                                |
+|Correct: 1234 has no gap, a blank row separates A from B, and the X line        |
+|is gone, so E sits right under D.                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**What went wrong**
+
+- Test *dch*: expected row 3 to read “ACDEF”; row 3 read “ABCDEF”
+- Test *il*: expected row 4 to read “”; row 4 read “two”; expected row 5 to read “two”; row 5 read “three”; expected row 6 to read “three”; row 6 was blank
+- Test *dl*: expected row 4 to read “three”; row 4 read “two”; expected row 5 to read “”; row 5 read “three”
+- Test *demo*: expected row 5 to read “Delete one character at the X:   1234”; row 5 read “Delete one character at the X:   12X34”; expected row 9 to read “”; row 9 read “    B”; expected row 10 to read “    B”; row 10 read “    C”; expected row 11 to read “    C”; row 11 was blank; expected row 14 to read “    D”; row 14 read “    X”
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt102/edit/dch-il-dl-zero-means-one/README.md)
+
+<sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ❌</sub>
+
+<a id="dec-vt102-edit-il-dl-move-cursor-to-column-one"></a>
+
+## ✅ Inserting or deleting a line sends the cursor to the start of the line
+
+When a program inserts a blank line or deletes a line at the cursor, the cursor stays on that line but moves to its first column, ready for the program to write the new line from the start. A program that assumes this, and writes straight after inserting a line, puts its text in the wrong place on a terminal that leaves the cursor where it was.
+
+**What you should see:** The cursor was placed in column 40 of row 18 and a blank line was inserted there; the letter I and its label were then written wherever the cursor stood, so they start in column 1 of row 18. Then a line was deleted from column 40 of row 21, and the letter D with its label starts in column 1 of row 21. Both "Terminal answered:" lines match the "Correct answer:" lines above them. A terminal that leaves the cursor in column 40 answers column 40 and writes the I and D lines halfway across the screen.
+
+![Inserting or deleting a line sends the cursor to the start of the line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/il-dl-move-cursor-to-column-one--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 23, column 1
++--------------------------------------------------------------------------------+
+|Inserting or deleting a line sends the cursor to the start of the line          |
+|                                                                                |
+|The cursor went to column 40 of row 18 and a blank line was inserted;           |
+|then it went to column 40 of row 21 and that line was deleted. After            |
+|each, the terminal was asked where the cursor is, and a line starting           |
+|with I or D was written wherever the cursor stood.                              |
+|                                                                                |
+|After inserting:                                                                |
+|Correct answer:      row 18, column 1                                           |
+|Terminal answered:   row 18, column 1                                           |
+|                                                                                |
+|After deleting:                                                                 |
+|Correct answer:      row 21, column 1                                           |
+|Terminal answered:   row 21, column 1                                           |
+|                                                                                |
+|Correct: the I and D lines below start at the left edge of the screen.          |
+|                                                                                |
+|I <- written straight after inserting a line                                    |
+|                                                                                |
+|                                                                                |
+|D <- written straight after deleting a line                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/edit/il-dl-move-cursor-to-column-one/README.md)
+
+<sub>`dec-vt102/edit/il-dl-move-cursor-to-column-one` · status draft · tests `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#il-inside-region` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl-inside-region` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` ✅</sub>
+
+<a id="dec-vt102-edit-il-stays-inside-scrolling-region"></a>
+
+## ✅ Inserting lines inside a scrolling region
+
+A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. Inserting blank lines inside the band pushes the band's lower lines down; the ones that reach the bottom of the band disappear rather than spilling onto the fixed rows below.
+
+**What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
+
+![Inserting lines inside a scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/il-stays-inside-scrolling-region--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 21, column 1
++--------------------------------------------------------------------------------+
+|Inserting lines inside a scrolling region                                       |
+|                                                                                |
+|Rows 10 to 15 form a scrolling region. Two blank lines were inserted at         |
+|row 12: the lines below moved down, the two at the bottom of the region         |
+|fell out of it, and the rows outside it did not move.                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|row  9  above the region: stays here                                            |
+|row 10  top of the region: stays here                                           |
+|row 11  stays here                                                              |
+|                                                                                |
+|                                                                                |
+|row 12  moves down two rows, to row 14                                          |
+|row 13  moves down two rows, to row 15                                          |
+|row 16  below the region: stays here                                            |
+|                                                                                |
+|Correct: rows 12 and 13 are blank, no "must vanish" line is left, and           |
+|every other line sits on the row its text names.                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
+
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+
+<a id="dec-vt102-edit-dl-stays-inside-scrolling-region"></a>
+
+## ✅ Deleting lines inside a scrolling region
+
+Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. Rows below the band, such as a status line, must not be pulled up into it.
+
+**What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
+
+![Deleting lines inside a scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/dl-stays-inside-scrolling-region--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 21, column 1
++--------------------------------------------------------------------------------+
+|Deleting lines inside a scrolling region                                        |
+|                                                                                |
+|Rows 10 to 15 form a scrolling region. Two lines were deleted at row 12:        |
+|the lines below them moved up, blank lines appeared at the bottom of the        |
+|region, and the rows outside it did not move.                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|row  9  above the region: stays here                                            |
+|row 10  top of the region: stays here                                           |
+|row 11  stays here                                                              |
+|row 14  moves up two rows, to row 12                                            |
+|row 15  bottom of the region: moves up to row 13                                |
+|                                                                                |
+|                                                                                |
+|row 16  below the region: stays here                                            |
+|                                                                                |
+|Correct: no "must vanish" line is left, rows 14 and 15 are blank, and           |
+|every other line sits on the row its text names.                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
+
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+
+<a id="dec-vt102-edit-il-dl-ignored-outside-scrolling-region"></a>
+
+## ✅ Inserting or deleting lines outside the scrolling region does nothing
+
+When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. Asking to insert or delete lines while the cursor is on one of those fixed rows is ignored, so the fixed rows can never be shifted by accident.
+
+**What you should see:** Rows 6 to 9 formed a scrolling region and the cursor was on row 12, below it, in column 30. The terminal was told to insert one line and then to delete two. Rows 12, 13 and 14 still say they are on rows 12, 13 and 14, and the line "Terminal answered:" matches "Correct answer: row 12, column 30". A terminal that carries out the commands anyway moves or removes those lines and usually answers column 1.
+
+![Inserting or deleting lines outside the scrolling region does nothing on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/il-dl-ignored-outside-scrolling-region--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 21, column 1
++--------------------------------------------------------------------------------+
+|Inserting or deleting lines outside the scrolling region does nothing           |
+|                                                                                |
+|Rows 6 to 9 form a scrolling region. With the cursor in column 30 of row 12,    |
+|below the region, the terminal was told to insert one line, then delete two.    |
+|                                                                                |
+|row  6  top of the region                                                       |
+|row  7  inside the region                                                       |
+|row  8  inside the region                                                       |
+|row  9  bottom of the region                                                    |
+|                                                                                |
+|                                                                                |
+|row 12  below the region: must stay on row 12                                   |
+|row 13  below the region: must stay on row 13                                   |
+|row 14  below the region: must stay on row 14                                   |
+|                                                                                |
+|Correct answer:      row 12, column 30                                          |
+|Terminal answered:   row 12, column 30                                          |
+|                                                                                |
+|Correct: rows 12 to 14 did not move and the cursor stayed in column 30.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
+
+<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status verified · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+
+<a id="dec-vt102-edit-irm-drops-characters-past-right-edge"></a>
+
+## ✅ Insert mode drops what is pushed off the right edge
+
+In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. Whatever is pushed past the right edge of the screen is thrown away; it does not reappear on the next line. Programs that insert text in the middle of a line count on the line below staying as it was.
+
+**What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
+
+![Insert mode drops what is pushed off the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/irm-drops-characters-past-right-edge--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 13, column 1
++--------------------------------------------------------------------------------+
+|Insert mode drops what is pushed off the right edge                             |
+|                                                                                |
+|Row 7 ended in ABCDEFGH at the right edge. In insert mode, 1234 was             |
+|written just before the A: the letters slid right, and the four pushed          |
+|past the edge were dropped instead of moving to the next row.                   |
+|                                                                                |
+|Row 7 ends at the right edge ->                                         1234ABCD|
+|Row 8 must stay exactly like this.                                              |
+|                                                                                |
+|Correct: row 7 ends in 1234ABCD at the right edge, and no E, F, G or H          |
+|is anywhere on the screen.                                                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
+
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status verified · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+
+<a id="dec-vt102-edit-irm-cursor-advances-as-in-replace"></a>
+
+## ✅ Insert mode moves the cursor along as it writes
+
+In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. Programs rely on this to know where the cursor is after inserting a word, so they can carry on writing without asking.
+
+**What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
+
+![Insert mode moves the cursor along as it writes on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/edit/irm-cursor-advances-as-in-replace--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 13, column 1
++--------------------------------------------------------------------------------+
+|Insert mode moves the cursor along as it writes                                 |
+|                                                                                |
+|The cursor went to the ] on row 8 and the word "inserted" was written           |
+|in insert mode. Then the terminal was asked where the cursor is.                |
+|Correct: the word sits between the brackets and the cursor is on the ].         |
+|                                                                                |
+|                                                                                |
+|In insert mode: [inserted] <- the word goes between the brackets                |
+|                                                                                |
+|Correct answer:      row 8, column 26                                           |
+|Terminal answered:   row 8, column 26                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
+
+<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status verified · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
+
+<a id="dec-vt102-printer-mc-zero-prints-screen"></a>
+
+## ❔ Printing the displayed page
+
+The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. The printer sink should receive the displayed text and line endings.
+
+**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows SCREEN followed by 24 line feeds from the xterm sink. Those line feeds are distinct from the raw carriage-return/line-feed pair in printer-controller mode.
+
+![Printing the displayed page on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/printer/mc-zero-prints-screen--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 15, column 6
++--------------------------------------------------------------------------------+
+|SCREEN                                                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Printing the displayed page                                                     |
+|                                                                                |
+|Printer sink bytes are captured separately; this is not printer hardware.       |
+|                                                                                |
+|Observed escaped bytes: printer not observed: printer byte observation is unavai|
+|lable                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: printer byte observation is unavailable
+- Test *demo*: this could not be checked: printer byte observation is unavailable
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt102/printer/mc-zero-prints-screen/README.md)
+
+<sub>`dec-vt102/printer/mc-zero-prints-screen` · status draft · tests `dec-vt102/printer/mc-zero-prints-screen#scored` ❔, `dec-vt102/printer/mc-zero-prints-screen#demo` ❔</sub>
+
+<a id="dec-vt102-printer-mc-five-routes-to-printer"></a>
+
+## ❔ Sending raw text to the printer
+
+Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.
+
+**What you should see:** The printer sink line shows RAW then 0x0D 0x0A, not just a line feed. The explanatory text is drawn only after printer-controller mode is turned off.
+
+![Sending raw text to the printer on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/printer/mc-five-routes-to-printer--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 15, column 6
++--------------------------------------------------------------------------------+
+|RAW                                                                             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Sending raw text to the printer                                                 |
+|                                                                                |
+|Printer sink bytes are captured separately; this is not printer hardware.       |
+|                                                                                |
+|Observed escaped bytes: printer not observed: printer byte observation is unavai|
+|lable                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: printer byte observation is unavailable
+- Test *demo*: this could not be checked: printer byte observation is unavailable
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt102/printer/mc-five-routes-to-printer/README.md)
+
+<sub>`dec-vt102/printer/mc-five-routes-to-printer` · status draft · tests `dec-vt102/printer/mc-five-routes-to-printer#scored` ❔, `dec-vt102/printer/mc-five-routes-to-printer#demo` ❔</sub>
+
+<a id="dec-vt102-printer-mc-four-resumes-display"></a>
+
+## ❔ Returning from the printer to the screen
+
+After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. The printer sink should contain only the earlier RAW line.
+
+**What you should see:** DISPLAY appears at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
+
+![Returning from the printer to the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/printer/mc-four-resumes-display--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 12, column 74
++--------------------------------------------------------------------------------+
+|RAW                                                                             |
+|DISPLAY                                                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Returning from the printer to the screen                                        |
+|                                                                                |
+|Printer sink bytes are captured separately; this is not printer hardware.       |
+|                                                                                |
+|Observed escaped bytes: printer not observed: printer byte observation is unavai|
+|lable                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: printer byte observation is unavailable
+- Test *demo*: this could not be checked: printer byte observation is unavailable
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt102/printer/mc-four-resumes-display/README.md)
+
+<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` ❔, `dec-vt102/printer/mc-four-resumes-display#demo` ❔</sub>
+
+<a id="dec-vt102-printer-decpex-selects-print-extent"></a>
+
+## ❔ Printing the margin region or the whole page
+
+OUT is outside a two-row margin region and IN is inside. One print selects only the region; the next selects the full page.
+
+**What you should see:** OUT and IN remain on rows 1 and 2. The final sink observation contains both words for the full-page print; the separately scored first print contains only IN.
+
+![Printing the margin region or the whole page on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/printer/decpex-selects-print-extent--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 62
++--------------------------------------------------------------------------------+
+|OUT                                                                             |
+|IN                                                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Printing the margin region or the whole page                                    |
+|                                                                                |
+|Printer sink bytes are captured separately; this is not printer hardware.       |
+|                                                                                |
+|Observed escaped bytes: (not checked: an earlier step failed)                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: printer byte observation is unavailable
+- Test *demo*: this could not be checked: printer byte observation is unavailable
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt102/printer/decpex-selects-print-extent/README.md)
+
+<sub>`dec-vt102/printer/decpex-selects-print-extent` · status draft · tests `dec-vt102/printer/decpex-selects-print-extent#scored` ❔, `dec-vt102/printer/decpex-selects-print-extent#demo` ❔</sub>
+
+<a id="dec-vt102-printer-decpff-controls-form-feed"></a>
+
+## ❔ Ending a printed page with form feed
+
+The same page is printed twice. Form-feed mode is off for the first print and on for the second. Only the second print should end with byte 12.
+
+**What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the line feeds; the earlier scored print has no 0x0C.
+
+![Ending a printed page with form feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/printer/decpff-controls-form-feed--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 14, column 62
++--------------------------------------------------------------------------------+
+|FORM                                                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Ending a printed page with form feed                                            |
+|                                                                                |
+|Printer sink bytes are captured separately; this is not printer hardware.       |
+|                                                                                |
+|Observed escaped bytes: (not checked: an earlier step failed)                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: printer byte observation is unavailable
+- Test *demo*: this could not be checked: printer byte observation is unavailable
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+[Compare with the original](../../library/dec-vt102/printer/decpff-controls-form-feed/README.md)
+
+<sub>`dec-vt102/printer/decpff-controls-form-feed` · status draft · tests `dec-vt102/printer/decpff-controls-form-feed#scored` ❔, `dec-vt102/printer/decpff-controls-form-feed#demo` ❔</sub>
+
+<a id="dec-vt102-reset-ris-resets-insert-mode"></a>
+
+## ✅ A full reset turns insert mode off
+
+A full reset puts the terminal back to how it was when it was switched on. Insert mode cannot be chosen in the VT102's set-up screen, so after a reset it is always off and new characters type over old ones. A program that resets the terminal before it starts relies on this; if insert mode survived, everything it wrote over old text would push that text along instead.
+
+**What you should see:** Insert mode was switched on, the terminal was fully reset (which also clears the screen), and then this explanation was drawn. Row 8 first read "XXXXX &lt;- HELLO must replace these five X's"; then HELLO was written at the start of row 8. Row 8 now reads "HELLO &lt;- HELLO must replace these five X's" with no X left. If insert mode survived the reset, the X's are pushed right and row 8 reads "HELLOXXXXX &lt;- ...".
+
+![A full reset turns insert mode off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](dec-vt102.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|A full reset turns insert mode off                                              |
+|                                                                                |
+|Insert mode was switched on and then the terminal was fully reset, which        |
+|also cleared the screen. Then HELLO was written over the X's on row 8.          |
+|                                                                                |
+|Correct: row 8 starts with HELLO and a space, and no X is left on it.           |
+|                                                                                |
+|HELLO <- HELLO must replace these five X's                                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
+
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+
+## The numbers
+
+**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
+
+**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
+
+The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is larger and less certain.
+
+Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
+
+The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+The **by DEC level** tables count the same behaviours again, split by the DEC conformance level at which each first appears: Level 1 is the VT102, Level 2 the VT220, Level 3 the VT320, Level 4 the VT420 and Level 5 the VT520. The cumulative row adds the levels up. This terminal's device attributes claim Level 2; a row above that is marked *not claimed on the wire*. Passes on such a row show a terminal doing more than it claims; ttest reports that and draws no verdict from it.
+
+### Headline set
+
+Statuses counted: verified.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| dec-vt102 | 90.6% (58/64) | 98.5% (64/65) | 65 | 58 | 6 | 0 | 0 | 1 | 0 | 0 |
+| dec-vt102 (own) | — (8/9, n<10) | 100% (9/9) | 9 | 8 | 1 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | 88.2% (30/34) | 97.1% (34/35) | 35 | 30 | 4 | 0 | 0 | 1 | 0 | 0 |
+| ecma-48 (own) | 95.2% (20/21) | 100% (21/21) | 21 | 20 | 1 | 0 | 0 | 0 | 0 | 0 |
+
+**Headline set by DEC level**
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| L1 dec-vt102 | 90.6% (58/64) | 98.5% (64/65) | 65 | 58 | 6 | 0 | 0 | 1 | 0 | 0 |
+| cumulative L1 | 90.6% (58/64) | 98.5% (64/65) | 65 | 58 | 6 | 0 | 0 | 1 | 0 | 0 |
+
+### Provisional set
+
+Statuses counted: verified, verified-provisional, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| dec-vt102 | 85.3% (93/109) | 87.2% (109/125) | 125 | 93 | 15 | 0 | 1 | 16 | 0 | 0 |
+| dec-vt102 (own) | 81.8% (9/11) | 68.8% (11/16) | 16 | 9 | 2 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt100 (own) | 89.1% (41/46) | 83.6% (46/55) | 55 | 41 | 5 | 0 | 0 | 9 | 0 | 0 |
+| ecma-48 (own) | 97.2% (35/36) | 100% (36/36) | 36 | 35 | 1 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
+
+**Provisional set by DEC level**
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| L1 dec-vt102 | 85.3% (93/109) | 87.2% (109/125) | 125 | 93 | 15 | 0 | 1 | 16 | 0 | 0 |
+| cumulative L1 | 85.3% (93/109) | 87.2% (109/125) | 125 | 93 | 15 | 0 | 1 | 16 | 0 | 0 |
+
+### Probe
+
+| | |
+|---|---|
+| run | `2026-11-19T004310Z-7532` |
+| backend | `ghostty-vt` |
+| nixpkgs | `d5cc6833999746cffdfe0598f7bc801a57b887a9` |
+| catalog | `2a71e93659d214ab482bdb508ce48159185eabf9` |
+| device attributes (DA1) | `?62;22c` |
+| secondary device attributes (DA2) | `>1;0;0c` |
+| version (XTVERSION) | `libghostty` |
+| screen size | 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is |
+| DEC level claimed on the wire | Level 2 |
+| mode report (DECRQM) | `:answered` |
+| setting report (DECRQSS) | `:answered` |
+| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
+| xterm policy (OSC 60/61) | `nil` |
+| screen checksum (DECRQCRA) | `:unanswered` |
+
+**How ttest looked at the terminal**
+
+- ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.

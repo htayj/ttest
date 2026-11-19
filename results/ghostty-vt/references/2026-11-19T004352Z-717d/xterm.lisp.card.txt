@@ -1,0 +1,110 @@
+ttest scorecard: ghostty-vt 0.1.0-unstable-2026-08-06 against xterm
+run 2026-11-19T004352Z-717d  backend ghostty-vt  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 2a71e93659d214ab482bdb508ce48159185eabf9
+probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm                        61.2% (30/49)      98% (49/50)         50    30     8     0    11     1     0     0
+  xterm (own)                  — (4/7, n<10)      100% (7/7)           7     4     1     0     2     0     0     0
+  xterm-mouse (own)            69.2% (9/13)       100% (13/13)        13     9     4     0     0     0     0     0
+  xterm-modified-keys (own)    — (0/4, n<10)      80% (4/5)            5     0     3     0     1     1     0     0
+  bracketed-paste (own)        — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  osc-52-clipboard (own)       — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+  xterm-color-control (own)    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-extended-sgr-color (own) — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  xterm-alt-screen (own)       — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-title (own)            — (0/2, n<10)      100% (2/2)           2     0     0     0     2     0     0     0
+  xterm-queries (own)          — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
+  xterm-winops (own)           — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+  ecma-48 (own)                — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm                        65.2% (45/69)      98.6% (69/70)       70    45     8     0    16     1     0     0
+  xterm (own)                  — (4/7, n<10)      100% (7/7)           7     4     1     0     2     0     0     0
+  xterm-mouse (own)            69.2% (9/13)       100% (13/13)        13     9     4     0     0     0     0     0
+  xterm-modified-keys (own)    — (0/4, n<10)      80% (4/5)            5     0     3     0     1     1     0     0
+  bracketed-paste (own)        — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  osc-52-clipboard (own)       — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+  xterm-color-control (own)    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-extended-sgr-color (own) — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-alt-screen (own)       — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-title (own)            — (0/4, n<10)      100% (4/4)           4     0     0     0     4     0     0     0
+  xterm-queries (own)          — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
+  xterm-winops (own)           — (0/4, n<10)      100% (4/4)           4     0     0     0     4     0     0     0
+  ecma-35 (own)                — (8/8, n<10)      100% (8/8)           8     8     0     0     0     0     0     0
+  ecma-48 (own)                — (9/9, n<10)      100% (9/9)           9     9     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 verified
+  pass             ecma-48/cursor/cup-default-parameters              verified
+  pass             ecma-48/reports/cpr-reply                          verified
+  pass             ecma-48/sgr/sgr-one-selects-bold                   verified-provisional
+  pass             ecma-48/sgr/sgr-four-selects-underline             verified-provisional
+  pass             ecma-48/sgr/sgr-five-selects-blink                 verified-provisional
+  pass             ecma-48/sgr/sgr-seven-selects-negative-image       verified-provisional
+  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        verified-provisional
+  pass             ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   verified-provisional
+  pass             ecma-35/designation/scs-into-g0-takes-effect-at-once verified-provisional
+  pass             ecma-35/designation/scs-into-g1-waits-for-shift-out verified-provisional
+  pass             ecma-35/designation/locking-shifts-invoke-g0-and-g1 verified-provisional
+  pass             ecma-35/designation/designation-survives-locking-shifts verified-provisional
+  pass             ecma-35/invocation/ls2-invokes-g2-until-shift-in   draft
+  pass             ecma-35/invocation/ss2-invokes-g2-for-one-character draft
+  pass             ecma-35/invocation/ls3-invokes-g3-until-shift-in   draft
+  pass             ecma-35/invocation/ss3-invokes-g3-for-one-character draft
+  pass             xterm/queries/da2-has-three-parameters             verified
+  pass             xterm/queries/da3-uses-zero-unit-id                verified
+  pass             xterm/modes/xtsave-xtrestore-private-modes         verified
+  unsupported      xterm/queries/xtsmgraphics-answers-in-same-form    verified
+  unsupported      xterm/queries/xtqallowed-lists-allowed-features    verified
+  fail             xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes    verified
+  pass             xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line verified
+  pass             xterm-mouse/events/normal-reports-press-release    verified
+  fail             xterm-mouse/events/highlight-handshake-completes   verified
+  pass             xterm-mouse/events/button-motion-requires-button   verified
+  pass             xterm-mouse/events/any-motion-reports-movement     verified
+  pass             xterm-mouse/events/utf8-encodes-coordinates        verified
+  pass             xterm-mouse/events/sgr-encodes-press-release       verified
+  pass             xterm-mouse/events/urxvt-encodes-coordinates       verified
+  fail             xterm-mouse/events/sgr-pixel-uses-text-pixels      verified
+  pass             xterm-mouse/events/focus-reports-transitions       verified
+  pass             xterm-mouse/modes/mouse-tracking-modes-are-stored  verified
+  fail             xterm-mouse/modes/mouse-protocols-are-mutually-exclusive verified
+  fail             xterm-mouse/modes/mouse-encodings-are-mutually-exclusive verified
+  pass             xterm-mouse/modes/focus-event-mode-is-stored       verified
+  fail             xterm-modified-keys/encoding/modify-other-keys-level-one verified
+  fail             xterm-modified-keys/encoding/modify-other-keys-level-two verified
+  fail             xterm-modified-keys/encoding/format-other-keys-selects-csi-u verified
+  unsupported      xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys verified
+  unobservable     xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss verified
+  pass             bracketed-paste/events/paste-wraps-when-enabled    verified
+  pass             bracketed-paste/events/paste-unwrapped-when-disabled verified
+  pass             bracketed-paste/modes/bracketed-paste-mode-is-stored verified
+  unsupported      osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection verified
+  pass             xterm-color-control/colour/osc-four-reports-palette-colour verified
+  pass             xterm-color-control/colour/osc-four-sets-palette-colour verified
+  pass             xterm-color-control/colour/osc-ten-eleven-set-default-colours verified
+  pass             xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour verified
+  pass             xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour verified-provisional
+  pass             xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours verified
+  pass             xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor verified
+  pass             xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry verified
+  pass             xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit verified
+  pass             xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit verified
+  pass             xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor verified
+  unsupported      xterm-title/title/osc-two-sets-window-title        verified-provisional
+  unsupported      xterm-title/title/osc-zero-sets-title-and-icon-label verified-provisional
+  unsupported      xterm-title/title/title-stack-push-and-pop         verified
+  unsupported      xterm-title/title/xtsmtitle-reports-title-in-hexadecimal verified
+  unsupported      xterm-queries/checksum/xtchecksum-bit-one-stops-negation verified
+  pass             xterm-queries/queries/xtversion-reports-name-and-version verified
+  unsupported      xterm-queries/queries/xtgettcap-answers-known-capability verified
+  unsupported      xterm-queries/queries/xtgettcap-rejects-unknown-capability verified
+  unsupported      xterm-queries/queries/xtreportsgr-reports-common-attributes verified
+  unsupported      xterm-winops/winops/xtwinops-18-reports-text-area-in-characters verified-provisional
+  unsupported      xterm-winops/winops/xtwinops-19-reports-screen-in-characters verified
+  unsupported      xterm-winops/winops/xtwinops-14-16-report-pixel-sizes verified-provisional
+  unsupported      xterm-winops/winops/xtwinops-11-reports-window-state verified-provisional

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 1
++--------------------------------------------------------------------------------+
+|Text-style selectors can narrow eligible symbols                                |
+|                                                                                |
+|U+231A U+FE0E                                                                   |
+|                                                                                |
+|Expected advance: 1 cells; expected cursor: row 10 col 11                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         0123456789ABCDEF                                                       |
+|         ⌚︎                                                                     |
+|                                                                                |
+|                                                                                |
+|Observed advance: 2 cells; mode 2027: 2                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

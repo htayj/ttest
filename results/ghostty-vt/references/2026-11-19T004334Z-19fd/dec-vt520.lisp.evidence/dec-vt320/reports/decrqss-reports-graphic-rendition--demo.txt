@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 1
++--------------------------------------------------------------------------------+
+|Asking which text style is switched on                                          |
+|                                                                                |
+|Bold (1), underline (4) and reverse colours (7) were switched on, the           |
+|word below was written, and the terminal was asked which styles were on.        |
+|                                                                                |
+|Correct answer:      DECRQSS "m" answered "0;1;4;7m"                            |
+|Terminal answered:   DECRQSS "m" answered "0;1;4;7m" (flag 1)                   |
+|                                                                                |
+|The terminal's answer should list the same numbers, in any order.               |
+|                                                                                |
+|Written in those styles: Sample                                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

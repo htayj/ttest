@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 33
++--------------------------------------------------------------------------------+
+|Asking whether the terminal window is open or minimised                         |
+|                                                                                |
+|The terminal's window is open on the screen, and it was asked about that.       |
+|                                                                                |
+|Correct answer:      ESC [ 1 t   (1 means open)                                 |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|ESC [ 2 t would mean minimised. No answer at all is a failure.                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -2520,3 +2520,5 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` | pass | unobservable |
 | `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` | pass | unobservable |
 | `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` | unobservable | missing |
+
+Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

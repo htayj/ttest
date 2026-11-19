@@ -119,6 +119,8 @@
       (true (search (format nil "# Fixture cursor jump~%~%Moves the cursor. Second sentence.") cup))
       (true (search (format nil "## What you should see~%~%A box with \\[brackets\\].") cup))
       (true (search "## The original" cup))
+      (true (search "recorded assessment, not a freshness check" cup))
+      (true (search "`bin/ttest verify --stale`" (t::readme-text catalog root)))
       (true (search "No exemplar has been captured yet; it will come from **xterm acting as a VT102**." cup))
       (true (search "*Caveat:* Fixture caveat." cup))
       (true (search "## How scored terminals did" cup))
