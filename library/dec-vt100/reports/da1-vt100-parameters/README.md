@@ -20,7 +20,7 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 
 ## In DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>
 
-`dec-vt102` replaces this behaviour's tests and description for this standard.
+`dec-vt102` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT102**
 
@@ -45,7 +45,7 @@ Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `
 
 ## In DEC VT220 (DEC Level 2) <sub>`dec-vt220`</sub>
 
-`dec-vt220` replaces this behaviour's tests and description for this standard.
+`dec-vt220` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT220**
 
@@ -70,7 +70,7 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 
 ## In DEC VT320 (DEC Level 3) <sub>`dec-vt320`</sub>
 
-`dec-vt320` replaces this behaviour's tests and description for this standard.
+`dec-vt320` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT300-series terminal**
 
@@ -97,7 +97,7 @@ Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `
 
 ## In DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub>
 
-`dec-vt420` replaces this behaviour's tests and description for this standard.
+`dec-vt420` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT420**
 
@@ -123,7 +123,7 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 
 ## In DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
 
-`dec-vt520` replaces this behaviour's tests and description for this standard.
+`dec-vt520` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT520**
 
@@ -184,8 +184,8 @@ Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urx
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.3, DA (option table)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps c
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified · origin dec-vt100 · home `dec-vt100` · sequences `DA: CSI c`</sub>
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status Awaiting re-verification (recorded: verified) · origin dec-vt100 · home `dec-vt100` · sequences `DA: CSI c`</sub>

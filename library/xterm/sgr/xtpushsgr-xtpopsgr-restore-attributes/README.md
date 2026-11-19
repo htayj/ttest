@@ -31,8 +31,8 @@ Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xte
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI # { / CSI Pm # {, Push video attributes onto stack (XTPUSHSGR)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI # }, Pop video attributes from stack (XTPOPSGR)
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes` · status verified · origin xterm · home `xterm` · sequences `XTPUSHSGR: CSI Pm# {`, `XTPOPSGR: CSI # }`</sub>
+<sub>`xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm` · sequences `XTPUSHSGR: CSI Pm# {`, `XTPOPSGR: CSI # }`</sub>

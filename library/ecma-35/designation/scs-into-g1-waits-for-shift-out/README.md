@@ -63,8 +63,8 @@ Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urx
 - [ECMA-35 Character Code Structure and Extension Techniques](https://ecma-international.org/wp-content/uploads/ECMA-35_6th_edition_december_1994.pdf), 6th edition, December 1994 — 9.3.3 Shift status, p. 23
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.3, SCS (G0 and G1 are invoked by SI and SO)
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status verified-provisional · origin ecma-35 · home `ecma-35` · sequences `ESC )0NAMESCS`, `SO`, `SI`</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · origin ecma-35 · home `ecma-35` · sequences `ESC )0NAMESCS`, `SO`, `SI`</sub>

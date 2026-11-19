@@ -311,9 +311,10 @@
 (defun reference-revision-blob (root relative revision)
   (when (and (stringp revision) (<= 7 (length revision) 64)
              (every (lambda (digit) (digit-char-p digit 16)) revision))
-    (let ((commit (git-output root "rev-parse" "--verify" (concatenate 'string revision "^{commit}"))))
-      (when commit
-        (git-output root "rev-parse" "--verify" (format nil "~A:~A" commit relative))))))
+    (or (witnessed-revision-blob revision relative)
+        (let ((commit (git-output root "rev-parse" "--verify" (concatenate 'string revision "^{commit}"))))
+          (when commit
+            (git-output root "rev-parse" "--verify" (format nil "~A:~A" commit relative)))))))
 
 (defun reference-source-state (root relative run hash-file)
   (let ((pins (getf (getf (run-e2e run) :pins) :catalog)))
@@ -387,10 +388,10 @@
                                 '(:outcome :tier :max-level)))
                     (format nil "~A run ~A does not support the recorded replacement verdict" subject name))))))))
 
-(defun stale-records (catalog root)
-  (let ((runs (make-hash-table :test #'equal))
-        (hashes (make-hash-table :test #'equal))
-        (stale nil) (historical nil))
+(defun call-with-reference-readers (root function)
+  (let ((*reference-trees* (reference-trees root))
+        (runs (make-hash-table :test #'equal))
+        (hashes (make-hash-table :test #'equal)))
     (labels ((read-reference (path)
                (multiple-value-bind (run presentp) (gethash path runs)
                  (if presentp run (setf (gethash path runs) (ignore-errors (read-run path))))))
@@ -400,24 +401,88 @@
                      (setf (gethash key hashes)
                            (ecase method
                              (:sha256 (e2e-sha256-file (merge-pathnames relative root)))
-                             (:git (git-output root "hash-object" "--no-filters" "--" relative))))))))
-      (loop for record in (catalog-verifications catalog)
-            for id = (verification-record-behaviour record)
-            for file = (gethash id (catalog-locations catalog))
-            for entries = (verification-record-reference record)
-            when file do
-              (dolist (entry entries)
-                (let* ((replacement (getf entry :superseded-by))
-                       (reason (if replacement
-                                   (reference-replacement-problem root file id entry entries #'read-reference #'hash-file)
-                                   (stale-reason root file id entry #'read-reference #'hash-file)))
-                       (standard (verification-record-standard record)))
-                  (cond (reason (push (list id standard reason) stale))
-                        (replacement
-                         (push (list id standard (format nil "historical ~A run ~A; superseded by ~A"
-                                                        (getf entry :subject) (getf entry :run) replacement))
-                               historical))))))
-      (values (nreverse stale) (nreverse historical)))))
+                             (:git (git-object-id :blob (read-octets (merge-pathnames relative root))))))))))
+      (funcall function #'read-reference #'hash-file))))
+
+(defun stale-records (catalog root)
+  (call-with-reference-readers root
+    (lambda (read-reference hash-file)
+      (let ((stale nil) (historical nil))
+        (loop for record in (catalog-verifications catalog)
+              for id = (verification-record-behaviour record)
+              for file = (gethash id (catalog-locations catalog))
+              for entries = (verification-record-reference record)
+              when file do
+                (dolist (entry entries)
+                  (let* ((replacement (getf entry :superseded-by))
+                         (reason (if replacement
+                                     (reference-replacement-problem root file id entry entries read-reference hash-file)
+                                     (stale-reason root file id entry read-reference hash-file)))
+                         (standard (verification-record-standard record)))
+                    (cond (reason (push (list id standard reason) stale))
+                          (replacement
+                           (push (list id standard (format nil "historical ~A run ~A; superseded by ~A"
+                                                          (getf entry :subject) (getf entry :run) replacement))
+                                 historical))))))
+        (values (nreverse stale) (nreverse historical))))))
+
+(defun current-reference-p (root file id entry entries read-reference hash-file)
+  (and file (not (getf entry :superseded-by))
+       (not (stale-reason root file id entry read-reference hash-file))
+       (let* ((name (getf entry :run))
+              (run (funcall read-reference (run-file-for root entry)))
+              (results (remove id (run-results run) :key #'result-behaviour-id :test-not #'equal))
+              (derived (second (assoc id (reference-entries-from-run run name) :test #'equal))))
+         (and results (every #'case-execution-evidence-p results)
+              (every (lambda (key) (equal (getf entry key) (getf derived key))) '(:outcome :tier))
+              (notany (lambda (old)
+                        (and (equal name (getf old :superseded-by))
+                             (equal (getf entry :subject) (getf old :subject))
+                             (reference-replacement-problem root file id old entries read-reference hash-file)))
+                      entries)))))
+
+(defun compute-current-support (catalog)
+  (let ((root (catalog-root catalog)) (support (make-hash-table :test 'equal)))
+    (call-with-reference-readers root
+      (lambda (read-reference hash-file)
+        (dolist (record (catalog-verifications catalog))
+          (let* ((id (verification-record-behaviour record))
+                 (file (gethash id (catalog-locations catalog)))
+                 (entries (verification-record-reference record))
+                 (current (copy-verification-record record)))
+            (setf (verification-record-reference current)
+                  (remove-if-not (lambda (entry)
+                                   (current-reference-p root file id entry entries read-reference hash-file))
+                                 entries)
+                  (gethash (list id (verification-record-standard record)) support)
+                  (record-supported-status catalog current))))))
+    support))
+
+(defun current-ceiling (catalog id standard)
+  (gethash (list id standard) (or (catalog-current-support catalog)
+                                  (setf (catalog-current-support catalog) (compute-current-support catalog)))
+           :draft))
+
+(defun effective-claim (recorded supported)
+  (if (> (status-rank recorded) (status-rank supported)) :awaiting-reverification recorded))
+
+(defun effective-status (catalog behaviour &optional overridden-in)
+  (let* ((id (behaviour-id behaviour))
+         (record (and overridden-in (find overridden-in (records-for catalog id)
+                                          :key #'verification-record-standard :test #'equal)))
+         (recorded (if record (verification-record-status record) (behaviour-status behaviour))))
+    (values (if (plusp (status-rank recorded))
+                (effective-claim recorded (current-ceiling catalog id (or overridden-in (behaviour-home behaviour))))
+                recorded)
+            recorded)))
+
+(defun status-label (status &optional recorded)
+  (if (eq status :awaiting-reverification)
+      (format nil "Awaiting re-verification~@[ (recorded: ~(~A~))~]" recorded)
+      (string-downcase status)))
+
+(defun behaviour-status-label (catalog behaviour &optional overridden-in)
+  (multiple-value-call #'status-label (effective-status catalog behaviour overridden-in)))
 
 (defun verification-rows (catalog)
   (append
@@ -426,6 +491,9 @@
                    (list :behaviour (verification-record-behaviour record)
                          :standard (verification-record-standard record)
                          :status (verification-record-status record)
+                         :effective (effective-claim (verification-record-status record)
+                                                    (current-ceiling catalog (verification-record-behaviour record)
+                                                                     (verification-record-standard record)))
                          :supported supported
                          :reasons reasons)))
    (loop for behaviour in (all-behaviours catalog)
@@ -433,24 +501,25 @@
            collect (list :behaviour (behaviour-id behaviour)
                          :standard (behaviour-home behaviour)
                          :status (behaviour-status behaviour)
+                         :effective (effective-claim (behaviour-status behaviour) :draft)
                          :supported :draft
                          :reasons (list "no verification record")))))
 
 (defun print-verification-rows (rows stream)
   (dolist (row rows)
-    (format stream "~A~@[ in ~A~]  ~(~A~)~:[ (supported: ~(~A~))~;~*~]~@[  ~{~A~^; ~}~]~%"
+    (format stream "~A~@[ in ~A~]  ~A~:[ (declared support: ~(~A~))~;~*~]~@[  ~{~A~^; ~}~]~%"
             (getf row :behaviour)
             (let ((standard (getf row :standard))
                   (home (subseq (getf row :behaviour) 0 (position #\/ (getf row :behaviour)))))
               (and (string/= standard home) standard))
-            (getf row :status)
+            (status-label (getf row :effective) (getf row :status))
             (eq (getf row :status) (getf row :supported))
             (getf row :supported)
             (getf row :reasons)))
   (let ((by-status '()))
     (dolist (row rows)
-      (incf (getf by-status (getf row :status) 0)))
-    (format stream "~D behaviour~:P and override~:P:~{ ~(~A~) ~D~^,~}; ~D without a record~%"
-            (length rows) by-status
+      (incf (getf by-status (getf row :effective) 0)))
+    (format stream "~D behaviour~:P and override~:P:~{ ~A ~D~^,~}; ~D without a record~%"
+            (length rows) (loop for (key n) on by-status by #'cddr append (list (status-label key) n))
             (count "no verification record" rows
                    :key (lambda (row) (first (getf row :reasons))) :test #'equal))))

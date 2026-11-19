@@ -26,6 +26,7 @@
                              (:file "unicode-width")
                              (:file "runner")
                              (:file "results")
+                             (:file "reference-trees")
                              (:file "verification")
                              (:file "document")
                              (:file "scorecard")

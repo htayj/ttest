@@ -1,5 +1,7 @@
 # Cold-run matrix
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 Each row records a selected case on two cold runs. Selections overlap and may include prerequisites. A declared ratchet selection is not necessarily a whole-standard comparison: a partial run can omit cases from the known file, or there may be no known file for that subject and standard. Proven prerequisite blocks are listed separately for each replay. Missing or blocked cases are not passes.
 
 - [alacritty--bracketed-paste](alacritty--bracketed-paste.md)

@@ -683,3 +683,12 @@
           (multiple-value-bind (references stand-ins) (t::record-reference-subjects c record)
             (is equal origins references)
             (is equal substitutes stand-ins)))))))
+
+(define-test (verification exported-revision-proof)
+  (let* ((revision "2a71e93659d214ab482bdb508ce48159185eabf9")
+         (path "standards/ecma-48/behaviours/sgr.lisp")
+         (t::*reference-trees* (t::reference-trees (t::system-root))))
+    (is equal "dbe0f8498f3307ff014c9f39c07bbf9098d36b21" (t::witnessed-revision-blob revision path))
+    (false (t::witnessed-revision-blob revision "standards/ecma-48/behaviours/missing.lisp"))
+    (remhash (gethash revision t::*reference-trees*) t::*reference-trees*)
+    (false (t::witnessed-revision-blob revision path))))

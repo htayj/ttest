@@ -32,8 +32,8 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 - [VT100 Series Video Terminal Technical Manual](https://vt100.net/docs/vt100-tm/), EK-VT100-TM-003, July 1982 — Chapter 7, 7.4.2.3 (DECREPTPARM parameters, defaults and ranges)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps x (DECREQTPARM)
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/reports/decreqtparm-reply-shape` · status verified · origin dec-vt100 · home `dec-vt100` · sequences `DECREQTPARM: CSI Ps x`, `DECREPTPARM: CSI Ps;… x`</sub>
+<sub>`dec-vt100/reports/decreqtparm-reply-shape` · status Awaiting re-verification (recorded: verified) · origin dec-vt100 · home `dec-vt100` · sequences `DECREQTPARM: CSI Ps x`, `DECREPTPARM: CSI Ps;… x`</sub>

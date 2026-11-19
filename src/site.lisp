@@ -383,7 +383,7 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 (defun site-contents (catalog root commit)
   (when (missing-media catalog root (merge-pathnames "library/" root))
     (error "Site publication has missing, unsafe or hash-mismatched evidence"))
-  (multiple-value-bind (cohorts media) (acquisition-documents catalog root)
+  (multiple-value-bind (cohorts media cards) (acquisition-documents catalog root :site t)
     (let* ((library-directory (merge-pathnames "library/" root))
          (runs (scored-runs catalog root))
          (*site-behaviour-ids* (mapcar #'behaviour-id (all-behaviours catalog)))
@@ -391,7 +391,7 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                                            (site-exemplar-files catalog library-directory))
                                    :key #'car :test #'string= :from-end t)))
     (multiple-value-bind (unique *site-file-aliases*) (unique-site-files files)
-      (let ((pages (append (list (cons "index.html"
+      (let ((pages (append cards (list (cons "index.html"
                                       (site-page (overview-document catalog runs) '() commit :current :overview))
                                 (cons "style.css" (string-left-trim '(#\Newline) *site-css*)))
                           (loop for (name . document) in cohorts

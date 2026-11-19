@@ -157,7 +157,7 @@
     (true (search "# How xterm acting as a VT102 did against DEC VT102" markdown))
     (true (search "set to identify itself as a DEC VT102" markdown))
     (true (search "<sub>ttest scorecard · terminal `xterm-102`" markdown))
-    (true (search "10 behaviours were scored: 6 pass, 3 fail, 1 unobservable." markdown))
+    (true (search "This run recorded outcomes for 10 behaviours: 6 pass, 3 fail, 1 unobservable." markdown))
     (true (scorecard-before-p markdown "## Summary" "<a id=\"ecma-48-cursor-cup\"></a>"))
     (true (scorecard-before-p markdown "<a id=\"ecma-48-cursor-cup\"></a>" "## The numbers"))
     (true (search "| ✅ pass | [Fixture cursor jump](#ecma-48-cursor-cup) | Moves the cursor. |" markdown))
@@ -291,9 +291,9 @@
   (is equal '("results" "xterm-102") (t::card-location (merge-pathnames "results/xterm-102/" (t::system-root))))
   (is equal '("results" "a" "b") (t::card-location (merge-pathnames "results/a/b/" (t::system-root))))
   (is string= "One." (t::first-sentence "One. Two."))
-  (is string= "1 behaviour was scored: 1 pass."
+  (is string= "This run recorded outcomes for 1 behaviour: 1 pass."
       (t::outcome-count-sentence '((:outcome :pass))))
-  (is string= "0 behaviours were scored." (t::outcome-count-sentence '())))
+  (is string= "This run recorded outcomes for 0 behaviours." (t::outcome-count-sentence '())))
 
 (define-test markdown-escaping
   :parent scorecard

@@ -167,4 +167,5 @@
   (duplicates '() :type list)
   (functions (make-id-table) :type hash-table)
   (function-order '() :type list)
-  (verifications '() :type list))
+  (verifications '() :type list)
+  current-support)

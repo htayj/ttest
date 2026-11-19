@@ -33,8 +33,8 @@ Selected cold-run evidence: [alacritty--xterm-mouse](../../../../results/matrix/
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 1 0 0 0, Send Mouse X &amp; Y on button press and release; Ps = 1 0 0 2, Use Cell Motion Mouse Tracking; Ps = 1 0 0 3, Use All Motion Mouse Tracking
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Mouse Tracking
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status verified · origin xterm · home `xterm-mouse` · sequences `?1000: CSI ?1000 h`, `?1002: CSI ?1002 h`, `?1003: CSI ?1003 h`</sub>
+<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-mouse` · sequences `?1000: CSI ?1000 h`, `?1002: CSI ?1002 h`, `?1003: CSI ?1003 h`</sub>

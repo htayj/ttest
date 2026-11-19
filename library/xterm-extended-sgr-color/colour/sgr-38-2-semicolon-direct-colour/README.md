@@ -33,8 +33,8 @@ Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xte
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Pm m, Character Attributes (SGR), "This variation on ISO-8613-6 is supported for compatibility with KDE konsole", Ps = 3 8 ; 2 ; Pr ; Pg ; Pb and Ps = 4 8 ; 2 ; Pr ; Pg ; Pb
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), m -&gt; SGR
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour` · status verified-provisional · origin konsole · home `xterm-extended-sgr-color` · sequences `SGR: CSI 38;2;Pr;Pg;Pb m`, `SGR: CSI 48;2;Pr;Pg;Pb m`</sub>
+<sub>`xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour` · status Awaiting re-verification (recorded: verified-provisional) · origin konsole · home `xterm-extended-sgr-color` · sequences `SGR: CSI 38;2;Pr;Pg;Pb m`, `SGR: CSI 48;2;Pr;Pg;Pb m`</sub>

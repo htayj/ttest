@@ -22,7 +22,7 @@ Selected cold-run evidence: [alacritty--in-band-resize-2048](../../../../results
 
 - [in-band-resize-notifications.md](https://gist.githubusercontent.com/rockorager/e695fb2924d36b2bcf1fff4a3704bd83/raw/abca37a71844627772fb0b9528588fb768c48726/in-band-resize-notifications.md), abca37a71844627772fb0b9528588fb768c48726; SHA256 30f0f454fb20bfc21b0d3ebeee989c02bffffcc9cf4cc19432ccefd2dfc7f1e8; normative detection includes $ omitted in final example; redistribution licence unconfirmed — Implementation Notes, repeated enable; Reports
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

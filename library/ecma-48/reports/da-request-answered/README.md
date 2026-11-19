@@ -64,8 +64,8 @@ Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urx
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.3, DA
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps c
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`ecma-48/reports/da-request-answered` · status verified · origin ecma-48 · home `ecma-48` · sequences `DA: CSI c`</sub>
+<sub>`ecma-48/reports/da-request-answered` · status Awaiting re-verification (recorded: verified) · origin ecma-48 · home `ecma-48` · sequences `DA: CSI c`</sub>

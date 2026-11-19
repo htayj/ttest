@@ -28,8 +28,8 @@ Selected cold-run evidence: [alacritty--xterm-modified-keys](../../../../results
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI &gt; Pp ; Pv f, XTFMTKEYS
 - [xterm(1) manual page](https://invisible-island.net/xterm/manpage/xterm.html), XTerm Patch #412 source snapshot (2026-10-11) — VT100 Widget Resources, modifyOtherKeys levels 1/2 and formatOtherKeys values 0/1
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-modified-keys/encoding/format-other-keys-selects-csi-u` · status verified · origin xterm · home `xterm-modified-keys` · sequences `XTMODKEYS: CSI >4;1 m`, `XTFMTKEYS: CSI >4;1 f`</sub>
+<sub>`xterm-modified-keys/encoding/format-other-keys-selects-csi-u` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-modified-keys` · sequences `XTMODKEYS: CSI >4;1 m`, `XTFMTKEYS: CSI >4;1 f`</sub>

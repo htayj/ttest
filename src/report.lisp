@@ -300,7 +300,8 @@
                           (if (or (override-plain-title override) (override-explain override)
                                   (override-description override))
                               " replaces this behaviour's tests and description for this standard."
-                              " replaces this behaviour's tests for this standard."))))
+                              " replaces this behaviour's tests for this standard.")
+                          (list* :sub (verbatim " Status: ~A" (behaviour-status-label catalog behaviour in))))))
      (when (override-plain-title override)
        (list (list :paragraph (inlines (list :strong title)))))
      (when explain
@@ -369,7 +370,7 @@
 
 (defun verification-freshness-block ()
   (list :paragraph
-        (inlines "A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.")))
+        (inlines "Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.")))
 
 (defun behaviour-document (catalog behaviour runs library-directory &optional acquisition-groups)
   (let* ((id (behaviour-id behaviour))
@@ -405,7 +406,7 @@
             (list :paragraph
                   (inlines (list* :sub
                                   (inlines (list :code id)
-                                           (verbatim " · status ~(~A~)" (behaviour-status behaviour))
+                                           (verbatim " · status ~A" (behaviour-status-label catalog behaviour))
                                            " · origin " (origin-text (behaviour-origin behaviour))
                                            " · home " (list :code (behaviour-home behaviour))
                                            (when (behaviour-sequences behaviour)
@@ -436,7 +437,7 @@
          for fields = (plain-fields behaviour nil)
          collect (index-row catalog (getf fields :plain-title)
                             (list :behaviour id)
-                            (inlines (list :code id))
+                            (inlines (list :code id) " · " (behaviour-status-label catalog behaviour))
                             (getf fields :explain)
                             (getf fields :exemplar)
                             (read-exemplar-provenance library-directory id)))
@@ -448,7 +449,7 @@
                             (list :behaviour of (override-anchor standard-id))
                             (inlines "replaces " (quoted-text (getf (plain-fields behaviour nil) :plain-title))
                                      " from " (standard-display-name catalog (behaviour-home behaviour))
-                                     " for this standard · " (list :code of))
+                                     " for this standard · " (list :code of) " · " (behaviour-status-label catalog behaviour standard-id))
                             (getf fields :explain)
                             (getf fields :exemplar)
                             (read-exemplar-provenance library-directory of standard-id)))))
@@ -485,6 +486,13 @@
                         (let ((tier (standard-tier (gethash id (catalog-standards catalog)))))
                           (if (realp tier) tier most-positive-fixnum))))))
 
+(defun status-summary (catalog behaviours)
+  (let ((statuses (mapcar (lambda (behaviour) (effective-status catalog behaviour)) behaviours)))
+    (format nil "~{~A~^; ~}" (loop for status in '(:verified :verified-provisional :awaiting-reverification
+                                                  :draft :disputed :misattributed :stub)
+                                  for n = (count status statuses) when (plusp n)
+                                    collect (format nil "~A: ~D" (status-label status) n)))))
+
 (defun standards-document (catalog)
   (make-document
    :title "Standards"
@@ -504,7 +512,7 @@
     (list :paragraph (inlines "See also: " '(:link (:library) "behaviour library") " · "
                               '(:link (:overview) "overview")))
     (list :table
-          (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "summary"))
+          (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "own behaviours by verification status (excluding overrides)" "summary"))
           (loop for standard-id in (tier-order catalog)
                 for standard = (gethash standard-id (catalog-standards catalog))
                 for overrides = (gethash standard-id (catalog-overrides catalog))
@@ -518,8 +526,9 @@
                                   (inlines (list :link (list :library standard-id) (list :verbatim (format nil "~D" own))))
                                   (inlines "0"))
                               (verbatim "~:[—~;~:*~D~]" (effective-count catalog standard-id))
+                              (inlines (status-summary catalog (own-behaviours catalog standard-id)))
                               (inlines (or (standard-summary standard) ""))))
-          :align '(:left :left :left :right :left :right :right :left)))))
+          :align '(:left :left :left :right :left :right :right :left :left)))))
 
 (defun library-documents (catalog root library-directory)
   (let ((runs (scored-runs catalog root)) (groups (behaviour-acquisition-groups root)))
@@ -793,6 +802,8 @@
                          ", next to a capture of how it looked on the system it comes from."))
           (list :heading 2 (inlines "Latest scorecards"))
           (verification-freshness-block)
+          (list :paragraph (inlines "Catalogue behaviours (each counted once): "
+                                    (status-summary catalog (all-behaviours catalog)) "."))
           (overview-matrix-block catalog runs)
           (list :paragraph
                 (inlines "Each cell is the latest run of that terminal against that standard: the marker is its worst behaviour outcome, "

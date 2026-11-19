@@ -33,8 +33,8 @@ Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xte
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 1 8, Report the size of the text area in characters
 - [xterm(1) manual page](https://invisible-island.net/xterm/manpage/xterm.html), XTerm Patch #412 source snapshot (2026-10-11) — RESOURCES, VT100 Widget Resources, allowWindowOps
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-winops/winops/xtwinops-18-reports-text-area-in-characters` · status verified-provisional · origin sunview-shelltool · home `xterm-winops` · sequences `XTWINOPS: CSI 18 t`</sub>
+<sub>`xterm-winops/winops/xtwinops-18-reports-text-area-in-characters` · status Awaiting re-verification (recorded: verified-provisional) · origin sunview-shelltool · home `xterm-winops` · sequences `XTWINOPS: CSI 18 t`</sub>

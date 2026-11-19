@@ -33,8 +33,8 @@ Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xte
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 5 2, Manipulate Selection Data; "If the second parameter is a ? , xterm replies to the host with the selection data encoded using the same protocol"
 - [xterm(1) manual page](https://invisible-island.net/xterm/manpage/xterm.html), XTerm Patch #412 source snapshot (2026-10-11) — RESOURCES, VT100 Widget Resources, allowWindowOps; disallowedWindowOps, GetSelection and SetSelection
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status verified · origin xterm · home `osc-52-clipboard` · sequences `OSC 52;Pc;Pd ST`</sub>
+<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status Awaiting re-verification (recorded: verified) · origin xterm · home `osc-52-clipboard` · sequences `OSC 52;Pc;Pd ST`</sub>

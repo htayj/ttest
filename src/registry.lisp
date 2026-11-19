@@ -675,8 +675,8 @@
                 (registry-suggestion catalog name)))
     (let ((behaviours (behaviours-naming catalog (if entry (control-function-name entry) name))))
       (dolist (behaviour behaviours)
-        (format stream "  ~A  [~(~A~)~@[, L~D~]] ~A~%"
-                (behaviour-id behaviour) (behaviour-status behaviour) (behaviour-level behaviour)
+        (format stream "  ~A  [~A~@[, L~D~]] ~A~%"
+                (behaviour-id behaviour) (behaviour-status-label catalog behaviour) (behaviour-level behaviour)
                 (or (behaviour-title behaviour) ""))
         (dolist (override (overrides-of-behaviour catalog (behaviour-id behaviour)))
           (format stream "      overridden in ~A~%" (override-in override))))

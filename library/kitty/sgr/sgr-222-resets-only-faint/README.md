@@ -26,8 +26,8 @@ Selected cold-run evidence: [kitty--kitty](../../../../results/matrix/kitty--kit
 
 - [kitty miscellaneous protocol extensions](https://sw.kovidgoyal.net/kitty/misc-protocol/), Unversioned upstream page, retrieved 2026-11-16; Independent control of bold and faint SGR properties — Independent control of bold and faint SGR properties; SGR 221 and 222
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`kitty/sgr/sgr-222-resets-only-faint` · status verified · origin kitty · home `kitty` · sequences `SGR: CSI 222 m`</sub>
+<sub>`kitty/sgr/sgr-222-resets-only-faint` · status Awaiting re-verification (recorded: verified) · origin kitty · home `kitty` · sequences `SGR: CSI 222 m`</sub>

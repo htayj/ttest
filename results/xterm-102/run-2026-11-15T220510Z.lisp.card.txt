@@ -11,21 +11,11 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  ecma-35                      —                  0% (0/4)             4     0     0     0     0     4     0     0
-  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  ecma-35                      —                  —                    0     0     0     0     0     0     0     0
+  ecma-35 (own)                —                  —                    0     0     0     0     0     0     0     0
 
 behaviours
-  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once verified-provisional
-  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out verified-provisional
-  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 verified-provisional
-  unobservable     ecma-35/designation/designation-survives-locking-shifts verified-provisional
-
-known-gap ratchet: 8 mismatches
-  ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics expected pass, got unobservable
-  ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again expected pass, got unobservable
-  ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so expected pass, got unobservable
-  ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so expected pass, got unobservable
-  ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si expected pass, got unobservable
-  ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts expected pass, got unobservable
-  ecma-35/designation/designation-survives-locking-shifts#after-several-shifts expected pass, got unobservable
-  ecma-35/designation/designation-survives-locking-shifts#until-redesignated expected pass, got unobservable
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/designation-survives-locking-shifts Awaiting re-verification (recorded: verified-provisional)

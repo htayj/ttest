@@ -22,7 +22,7 @@ Selected cold-run evidence: [alacritty--wcwidth-spec](../../../../results/matrix
 
 - [wcwidth Specification](https://github.com/jquast/wcwidth/blob/cd984fb579b2dc07a1c0a72d1aabd74291263c90/docs/specs.rst), cd984fb579b2dc07a1c0a72d1aabd74291263c90; Unicode 18.0.0; MIT and Kuhn notices — Width of 0: second Regional Indicator; Width of 2: Regional Indicator
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

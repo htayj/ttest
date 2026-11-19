@@ -56,8 +56,8 @@ Selected cold-run evidence: [urxvt--rxvt-unicode](../../../../results/matrix/urx
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.5 Valid VT52 Mode Control Sequences, Cursor Up and Enter ANSI Mode
 - [VT102 Video Terminal User Guide](https://vt100.net/docs/vt102-ug/), EK-VT102-UG-003 — Chapter 5, 5.5.2.2 ANSI/VT52 Compatibility, VT52 Mode (DECANM)
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/modes/decanm-reset-enters-vt52-mode` · status verified · origin dec-vt100 · home `dec-vt100` · sequences `DECANM: CSI ?2 l`</sub>
+<sub>`dec-vt100/modes/decanm-reset-enters-vt52-mode` · status Awaiting re-verification (recorded: verified) · origin dec-vt100 · home `dec-vt100` · sequences `DECANM: CSI ?2 l`</sub>

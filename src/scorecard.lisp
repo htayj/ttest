@@ -129,12 +129,13 @@
            (loop for (id . outcome) in outcomes
                  for behaviour = (gethash id (catalog-behaviours catalog))
                  for overridden-in = (cdr (assoc id overridden :test #'string=))
+                 for (status recorded) = (when behaviour (multiple-value-list (effective-status catalog behaviour overridden-in)))
                  collect (list* :id id
                                 :home (and behaviour (behaviour-home behaviour))
                                 :level (scoring-level behaviour id deltas)
                                 :overridden-in overridden-in
                                 :row (or overridden-in (and behaviour (behaviour-home behaviour)))
-                                :status (if behaviour (behaviour-status behaviour) :unknown)
+                                :status (or status :unknown) :recorded-status recorded
                                 :required (if behaviour (behaviour-required behaviour) t)
                                 :outcome outcome
                                 :visual (combined-visual-outcome
@@ -297,8 +298,8 @@
              (print-rows (getf (getf score :levels) key) stream)))
   (format stream "~%behaviours~%")
   (dolist (entry (getf score :behaviours))
-    (format stream "  ~16A ~50A ~(~A~)~@[, overridden in ~A~]~%"
-            (string-downcase (getf entry :outcome)) (getf entry :id) (getf entry :status)
+    (format stream "  ~16A ~50A ~A~@[, overridden in ~A~]~%"
+            (string-downcase (getf entry :outcome)) (getf entry :id) (status-label (getf entry :status) (getf entry :recorded-status))
             (getf entry :overridden-in)))
   (print-ratchet-comparison score stream "known-gap ratchet")
   (print-ratchet-comparison (getf score :repeat-comparison) stream "cold repeat known-gap ratchet")
@@ -308,7 +309,7 @@
 (defparameter *measure-explanations*
   '(((:strong "Det-score") " is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.")
     ((:strong "Coverage") " is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.")
-    ("The " (:strong "headline set") " counts only behaviours whose sources have been checked and verified; the " (:strong "provisional set") " also counts behaviours still being verified, so it is larger and less certain.")
+    ("The " (:strong "headline set") " counts only behaviours whose sources have been checked and verified; the " (:strong "provisional set") " also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.")
     ("Each table has one row for the whole standard and one row per standard its behaviours come from; " (:em "(own)") " marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: " (:em "n") " in the set, then " (:em "pass") ", " (:em "fail") ", " (:em "dev") " (deviates in a documented way), " (:em "unsup") " (a required feature is missing), " (:em "unobs") " (could not be observed), " (:em "n/a") " (does not apply to this terminal) and " (:em "err") " (the test could not run).")
     ("The " (:strong "probe") " records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.")))
 
@@ -724,8 +725,8 @@
                  (inlines (list* :sub
                                  (inlines (list :code id)
                                           (list :verbatim
-                                                (format nil " · status ~(~A~)~@[ · overridden in ~A~] · tests "
-                                                        (getf entry :status) overridden-in))
+                                                (format nil " · status ~A~@[ · overridden in ~A~] · tests "
+                                                        (status-label (getf entry :status) (getf entry :recorded-status)) overridden-in))
                                           (join-inlines (mapcar (lambda (result)
                                                                   (inlines (list :code (result-test-id result))
                                                                            " "
@@ -738,7 +739,7 @@
                       for count = (count outcome behaviours :key (lambda (entry) (getf entry :outcome)))
                       when (plusp count)
                         collect (format nil "~D ~(~A~)" count outcome))))
-    (format nil "~D behaviour~:P ~:*~[were~;was~:;were~] scored~:[.~;: ~:*~{~A~^, ~}.~]"
+    (format nil "This run recorded outcomes for ~D behaviour~:P~:[.~;: ~:*~{~A~^, ~}.~]"
             (length behaviours) counts)))
 
 (defun summary-blocks (behaviours)

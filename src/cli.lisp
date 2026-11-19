@@ -228,11 +228,11 @@
     (format t "catalog: ~D error~:P, ~D warning~:P~%" errors (- (length problems) errors))
     (if (zerop errors) 0 1)))
 
-(defun print-resolved (entry stream)
+(defun print-resolved (catalog entry stream)
   (let ((behaviour (resolved-behaviour entry))
         (context (resolved-context entry)))
-    (format stream "~A  [~(~A~), ~D test~:P]~%    via ~{~A~^ > ~}~%"
-            (behaviour-id behaviour) (behaviour-status behaviour)
+    (format stream "~A  [~A, ~D test~:P]~%    via ~{~A~^ > ~}~%"
+            (behaviour-id behaviour) (behaviour-status-label catalog behaviour (resolved-overridden-in entry))
             (length (resolved-tests entry)) (resolved-provenance entry))
     (when (resolved-overridden-in entry)
       (format stream "    overridden in ~A~%" (resolved-overridden-in entry)))
@@ -244,7 +244,7 @@
     (format t "eff(~A): ~D behaviour~:P~%linearisation: ~{~A~^ ~}~%~%"
             id (length entries) (linearize catalog id))
     (dolist (entry entries)
-      (print-resolved entry *standard-output*))))
+      (print-resolved catalog entry *standard-output*))))
 
 (defun command-index (arguments)
   (multiple-value-bind (positionals options)
@@ -457,6 +457,8 @@
                                     out-directory)
         do (write-text-file card (scorecard-markdown score :card-directory
                                                      (uiop:pathname-directory-pathname path)))
+        unless (run-e2e run)
+          do (write-text-file (make-pathname :type "txt" :defaults card) (scorecard-text score))
         collect card))
 
 (defun command-report (arguments)

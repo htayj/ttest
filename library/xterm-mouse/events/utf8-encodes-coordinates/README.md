@@ -26,8 +26,8 @@ Selected cold-run evidence: [alacritty--xterm-mouse](../../../../results/matrix/
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Mouse Tracking, Extended coordinates, UTF-8 (1005)
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-mouse/events/utf8-encodes-coordinates` · status verified · origin xterm · home `xterm-mouse` · sequences `?1000: CSI ?1000 h`, `?1005: CSI ?1005 h`</sub>
+<sub>`xterm-mouse/events/utf8-encodes-coordinates` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-mouse` · sequences `?1000: CSI ?1000 h`, `?1005: CSI ?1005 h`</sub>

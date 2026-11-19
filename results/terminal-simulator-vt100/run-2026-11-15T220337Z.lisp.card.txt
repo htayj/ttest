@@ -11,17 +11,17 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt52                     — (8/8, n<10)      80% (8/10)          10     8     0     0     0     2     0     0
-  dec-vt52 (own)               — (8/8, n<10)      80% (8/10)          10     8     0     0     0     2     0     0
+  dec-vt52                     —                  0% (0/2)             2     0     0     0     0     2     0     0
+  dec-vt52 (own)               —                  0% (0/2)             2     0     0     0     0     2     0     0
 
 behaviours
-  pass             dec-vt52/cursor/cursor-moves-stop-at-edges         verified-provisional
-  pass             dec-vt52/cursor/esc-h-homes-cursor                 verified-provisional
-  pass             dec-vt52/cursor/esc-y-addresses-line-and-column    verified-provisional
-  pass             dec-vt52/cursor/esc-y-ignores-out-of-range-values  verified-provisional
-  pass             dec-vt52/cursor/esc-i-moves-cursor-up              verified-provisional
+  pass             dec-vt52/cursor/cursor-moves-stop-at-edges         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-h-homes-cursor                 Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-y-addresses-line-and-column    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-y-ignores-out-of-range-values  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-i-moves-cursor-up              Awaiting re-verification (recorded: verified-provisional)
   unobservable     dec-vt52/erase/esc-j-erases-to-end-of-screen       draft
   unobservable     dec-vt52/erase/esc-k-erases-to-end-of-line         draft
-  pass             dec-vt52/modes/esc-less-than-returns-to-ansi-mode  verified-provisional
-  pass             dec-vt52/reports/esc-z-identifies-as-vt52          verified-provisional
-  pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          verified-provisional
+  pass             dec-vt52/modes/esc-less-than-returns-to-ansi-mode  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/reports/esc-z-identifies-as-vt52          Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          Awaiting re-verification (recorded: verified-provisional)

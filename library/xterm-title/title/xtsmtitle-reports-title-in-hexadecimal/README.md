@@ -35,8 +35,8 @@ Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xte
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), &gt; Pm t -&gt; XTSMTITLE (xterm)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Title Modes
 
-A verification status is the catalog's recorded assessment, not a freshness check. A historical run can still be linked even when its source has changed or the case needs to be tested again.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-title/title/xtsmtitle-reports-title-in-hexadecimal` · status verified · origin xterm · home `xterm-title` · sequences `XTSMTITLE: CSI >1 t`, `XTRMTITLE: CSI >1 T`, `XTWINOPS: CSI 21 t`</sub>
+<sub>`xterm-title/title/xtsmtitle-reports-title-in-hexadecimal` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-title` · sequences `XTSMTITLE: CSI >1 t`, `XTRMTITLE: CSI >1 T`, `XTWINOPS: CSI 21 t`</sub>
