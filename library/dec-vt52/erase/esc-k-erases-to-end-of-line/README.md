@@ -10,6 +10,8 @@ Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; row
 
 ![The VT52 erase to the end of the line as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated) (stand-in)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`</sub>
 
 *Caveat:* Stand-in: the VT52 mode of genuine DEC VT100 firmware running in an emulator (terminal-simulator), not a VT52; MAME's vt52 driver replaces it when ROMs are available. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.
@@ -33,10 +35,14 @@ Captured on **Genuine VT100 firmware (emulated) (stand-in)** <sub>`terminal-simu
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.card.md#dec-vt52-erase-esc-k-erases-to-end-of-line) | DEC VT100 (strict; AVO optional) | ❔ unobservable | <a href="../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.png"><img src="../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt52-erase-esc-k-erases-to-end-of-line) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.5 Valid VT52 Mode Control Sequences, Erase to End of Line (the active position is not changed)
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Appendix A, VT52 Emulation, A.7 Control Functions, ERASE TO END OF LINE
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

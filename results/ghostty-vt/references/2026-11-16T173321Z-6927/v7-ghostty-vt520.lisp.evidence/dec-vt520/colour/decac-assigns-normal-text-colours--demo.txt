@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 1
++--------------------------------------------------------------------------------+
+|Changing the colours of ordinary text (VT525)                                   |
+|                                                                                |
+|Normal text was set to colour 3 (yellow) on colour 4 (blue), then the terminal  |
+|was asked for that setting.                                                     |
+|                                                                                |
+|Correct answer:      DECRQSS "1,|" answered "1;3;4,|"                           |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|This line was written after the change and should be yellow on blue.            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

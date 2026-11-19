@@ -10,6 +10,8 @@ The terminal was asked to switch to national alphabets. On a terminal that can r
 
 ![Switching between national and international alphabets as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `2026-11-15T195225Z-cc07`, 2026-11-15T19:52:25Z, test `dec-vt220/modes/decnrcm-is-a-mode#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware. The switch is read back with DECRQM, a VT320 report a real VT220 does not have.
@@ -30,6 +32,8 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, DECNRCM, p. 5-126
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECNRCM—National Replacement Character Set Mode
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI ? Pm h, Ps = 4 2
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

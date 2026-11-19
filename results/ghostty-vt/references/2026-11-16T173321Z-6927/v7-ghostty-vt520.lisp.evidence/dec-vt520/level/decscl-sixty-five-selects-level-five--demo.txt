@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 1
++--------------------------------------------------------------------------------+
+|Switching the terminal into its VT520 (level 5) mode                            |
+|                                                                                |
+|The terminal was switched to its level 5 (VT520) mode with 7-bit replies, then  |
+|asked which level and reply form are in force. In the answer, 65 means level 5  |
+|and 1 means 7-bit replies.                                                      |
+|                                                                                |
+|Correct answer:      DECRQSS "\"p" answered "65;1\"p"                           |
+|Terminal answered:   DECRQSS "\"p" answered nothing (flag 0)                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

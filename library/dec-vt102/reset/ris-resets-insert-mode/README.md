@@ -10,6 +10,8 @@ Insert mode was switched on, the terminal was fully reset (which also clears the
 
 ![A full reset turns insert mode off as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221101Z-aaa6`, 2026-11-15T22:11:01Z, test `dec-vt102/reset/ris-resets-insert-mode#demo`</sub>
 
 *Caveat:* Stand-in: no VT102 emulator is available, so this is xterm configured to identify as a VT102 (decTerminalID 102), not DEC VT102 firmware.
@@ -42,12 +44,16 @@ Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt102-reset-ris-resets-insert-mode) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt102-reset-ris-resets-insert-mode) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT102 Video Terminal User Guide](https://vt100.net/docs/vt102-ug/), EK-VT102-UG-003 — Chapter 5, 5.5.2.27 Reset, Reset to Initial State (RIS)
 - [VT102 Video Terminal User Guide](https://vt100.net/docs/vt102-ug/), EK-VT102-UG-003 — Chapter 5, 5.5.2.1 SET-UP Feature and Mode Selection, Table 5-4 SET-UP Features and Modes
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Appendix D, D.2 Reset to Initial State (RIS), p. D-5 Note 2 and algorithm p. D-8 (INSERT\_REPLACEMENT\_MODE := REPLACE)
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified · origin dec-vt102 · home `dec-vt102` · sequences `ESC cNAMERIS`, `IRM: CSI 4 h`</sub>
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status Awaiting re-verification (recorded: verified) · origin dec-vt102 · home `dec-vt102` · sequences `ESC cNAMERIS`, `IRM: CSI 4 h`</sub>

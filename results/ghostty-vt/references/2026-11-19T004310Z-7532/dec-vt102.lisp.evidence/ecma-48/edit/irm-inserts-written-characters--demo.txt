@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Typing in insert mode                                                           |
+|                                                                                |
+|The alphabet was written on the lower row below, then insert mode was           |
+|switched on and the digits 123 were typed at its letter K.                      |
+|                                                                                |
+|                                                                                |
+|Correct result:      ABCDEFGHIJ123KLMNOPQRSTUVWXYZ                              |
+|Terminal's result:   ABCDEFGHIJ123KLMNOPQRSTUVWXYZ                              |
+|                                                                                |
+|The two lines above should match exactly.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

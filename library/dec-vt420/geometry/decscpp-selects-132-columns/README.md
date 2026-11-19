@@ -10,6 +10,8 @@ The screen is wide: on row 8 the sentence "the screen is 132 columns wide -&gt;|
 
 ![Setting the page width to 80 or 132 columns without clearing the screen as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T220018Z-2a5d`, 2026-11-15T22:00:18Z, test `dec-vt420/geometry/decscpp-selects-132-columns#demo`</sub>
 
 *Caveat:* Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware. xterm widens its window instead of switching to a narrower font, so the screenshot is wider than an 80-column one, and the X screen must be at least 792 pixels wide for the window to reach 132 columns.
@@ -32,6 +34,8 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECSCPP—Select 80 or 132 Columns per Page
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps $ |, Select columns per page (DECSCPP)
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt420/geometry/decscpp-selects-132-columns` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `DECSCPP: CSI Pn$ |`</sub>
+<sub>`dec-vt420/geometry/decscpp-selects-132-columns` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt420 · home `dec-vt420` · sequences `DECSCPP: CSI Pn$ |`</sub>

@@ -10,6 +10,8 @@ There should be no cursor block at the end of the arrow on row 6. On a terminal 
 
 ![Hiding and showing the cursor as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `2026-11-15T195225Z-cc07`, 2026-11-15T19:52:25Z, test `dec-vt220/modes/dectcem-is-a-mode#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware. The switch is read back with DECRQM, a VT320 report a real VT220 does not have; on the picture only the missing cursor is VT220 evidence.
@@ -42,6 +44,8 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECTCEM—Text Cursor Enable Mode
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI ? Pm h, Ps = 2 5
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/modes/dectcem-is-a-mode` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `DECTCEM: CSI ?25 h`</sub>
+<sub>`dec-vt220/modes/dectcem-is-a-mode` · status Awaiting re-verification (recorded: verified) · origin dec-vt220 · home `dec-vt220` · sequences `DECTCEM: CSI ?25 h`</sub>

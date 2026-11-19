@@ -14,6 +14,14 @@ dec_licence="DEC copyright; scan hosted by vt100.net/bitsavers; paraphrase, neve
 ecma_licence="ECMA, free download; paraphrase, never commit"
 
 entries=(
+  "kitty-keyboard-protocol-doc|text|https://raw.githubusercontent.com/kovidgoyal/kitty/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst|GPLv3 research only; paraphrase, never commit"
+  "kitty-graphics-protocol-doc|text|https://raw.githubusercontent.com/kovidgoyal/kitty/3dc4f8d5aa0092b77c839145aff5602ca8664cd4/docs/graphics-protocol.rst|GPLv3 research only; paraphrase, never commit"
+  "osc8-hyperlinks-doc|text|https://gist.githubusercontent.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda/raw/f3a87fa140772f2686f06d17f32cee383bcc3e50/Hyperlinks_in_Terminal_Emulators.md|Redistribution licence unconfirmed; paraphrase, never commit"
+  "synchronized-output-2026-doc|text|https://raw.githubusercontent.com/contour-terminal/vt-extensions/f8a5ee15e272a825261d72c19715790d529901b1/synchronized-output.md|Redistribution licence unconfirmed; paraphrase, never commit"
+  "terminal-unicode-core-doc|text|https://raw.githubusercontent.com/contour-terminal/terminal-unicode-core/64f53851ceab9a3cf08db4939bcaef75a0899573/spec/terminal-unicode-core.tex|Redistribution licence unconfirmed; unreleased alpha; paraphrase, never commit"
+  "wcwidth-spec-doc|text|https://raw.githubusercontent.com/jquast/wcwidth/cd984fb579b2dc07a1c0a72d1aabd74291263c90/docs/specs.rst|MIT and Kuhn notices"
+  "ucs-detect-method-doc|text|https://raw.githubusercontent.com/jquast/ucs-detect/97f31975eb5a037c8f898203d3db110a44c7dd91/ucs_detect/measure.py|MIT; method research only, never executed"
+  "in-band-resize-2048-doc|text|https://gist.githubusercontent.com/rockorager/e695fb2924d36b2bcf1fff4a3704bd83/raw/abca37a71844627772fb0b9528588fb768c48726/in-band-resize-notifications.md|Redistribution licence unconfirmed; paraphrase, never commit||30f0f454fb20bfc21b0d3ebeee989c02bffffcc9cf4cc19432ccefd2dfc7f1e8"
   "vt100-ug|mirror|https://vt100.net/docs/vt100-ug/|$dec_licence"
   "vt100-tm|mirror|https://vt100.net/docs/vt100-tm/|$dec_licence"
   "vt100-tm|pdf|$bitsavers/terminal/vt100/EK-VT100-TM-003_VT100_Technical_Manual_Jul82.pdf|$dec_licence"
@@ -49,7 +57,7 @@ entry_field() { cut -d'|' -f"$2" <<<"$1"; }
 file_name_for() {
   local kind=$1 url=$2
   case "$kind" in
-    pdf) case "$url" in *govinfo.gov*) echo fips-86.pdf ;; *) basename "$url" ;; esac ;;
+    pdf|text) case "$url" in *govinfo.gov*) echo fips-86.pdf ;; *) basename "$url" ;; esac ;;
     mirror) echo "$(basename "$url")/" ;;
   esac
 }
@@ -210,6 +218,11 @@ for e in "${entries[@]}"; do
   file=$(file_name_for "$kind" "$url")
   dir="$refs/$id"
   recorded=$(manifest_value "$file" 5)
+  pin=$(entry_field "$e" 6)
+  if [ -n "$pin" ]; then
+    [ -z "$recorded" ] || [ "$recorded" = "$pin" ] || die "$id manifest disagrees with pinned hash"
+    recorded=$pin
+  fi
   retrieved=$(manifest_value "$file" 6)
   if ! selected "$id"; then
     if [ -n "$recorded" ]; then
@@ -220,7 +233,7 @@ for e in "${entries[@]}"; do
   mkdir -p "$dir"
   echo "== $id ($kind) $url" >&2
   case "$kind" in
-    pdf)
+    pdf|text)
       outcome=$(fetch_pdf "$dir" "$url" "$file" "$recorded")
       if [ "$outcome" = failed ]; then
         [ "$optional" = optional ] || die "could not fetch $url"
@@ -230,7 +243,11 @@ for e in "${entries[@]}"; do
         continue
       fi
       sha=$(sha256sum "$dir/$file" | cut -d' ' -f1)
-      extraction=$(extract_text "$dir/$file")
+      if [ "$kind" = text ]; then
+        extraction="pinned upstream text, no execution"
+      else
+        extraction=$(extract_text "$dir/$file")
+      fi
       ;;
     mirror)
       outcome=$(fetch_mirror "$dir" "$url" "$file")

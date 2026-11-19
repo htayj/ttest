@@ -10,6 +10,8 @@ Rows 5 to 10 were made a scrolling region with positions counted from its top, t
 
 ![Choosing a compatibility level also tidies up the terminal as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `2026-11-15T221136Z-124a`, 2026-11-15T22:11:36Z, test `dec-vt220/level/decscl-performs-soft-reset#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware.
@@ -35,6 +37,8 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt220-level-decscl-performs-soft-reset) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt220-level-decscl-performs-soft-reset) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt220/level/decscl-performs-soft-reset--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt420](../../../../results/matrix/xterm-520--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt420](../../../../results/matrix/xterm-525--dec-vt420.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — Chapter 4, 4.5 Select C1 Controls, DECSCL soft-reset comparison
@@ -42,6 +46,8 @@ Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECSCL—Select Conformance Level, Note (says a hard reset, RIS)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Pl ; Pc " p, and the notes on DEC's manuals in the closing sections
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/level/decscl-performs-soft-reset` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DECSCL: CSI Pl;Pc" p`, `DECOM: CSI ?6 h`, `DECSTBM: CSI Pt;Pb r`</sub>
+<sub>`dec-vt220/level/decscl-performs-soft-reset` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt220 · home `dec-vt220` · sequences `DECSCL: CSI Pl;Pc" p`, `DECOM: CSI ?6 h`, `DECSTBM: CSI Pt;Pb r`</sub>

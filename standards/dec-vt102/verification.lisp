@@ -5,7 +5,8 @@
                 (:suite :vttest :where "main.c tst_insdel (DCH of sw-2 characters, staggered deletes; no oversized count)" :agrees :not-covered)
                 (:suite :libvterm :where "t/13state_edit.test !DCH (counts of 1 and 3 only)" :agrees :not-covered))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :verified
   :notes "M2c-1: capped xterm-102 remains unobservable and ghostty-vt passes. The uncapped xterm-420 observer also passes via calibrated csBYTE checksum readback; stand-in evidence remains provisional.")
@@ -17,7 +18,8 @@
                 (:suite :esctest2 :where "tests/dch.py (content assertions only)" :agrees :not-covered)
                 (:suite :vttest :where "main.c tst_insdel (visual only)" :agrees :not-covered))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :verified)
 
@@ -28,7 +30,8 @@
                 (:suite :vttest :where "main.c tst_insdel (no zero parameter)" :agrees :not-covered)
                 (:suite :libvterm :where "t/13state_edit.test (no zero parameter)" :agrees :not-covered))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :fail :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :fail :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :draft
   :notes "M2c-1: capped xterm-102 is unobservable, ghostty-vt fails explicit zero, and the uncapped xterm-420 checksum observer passes all cases. The latter is not a planned reference for dec-vt102, so a lone observer pass does not qualify for promotion; retained draft.")
@@ -41,7 +44,8 @@
                 (:suite :esctest2 :where "tests/il.py, dl.py (content assertions only, no cursor check)" :agrees :not-covered)
                 (:suite :vttest :where "main.c tst_insdel accordion (cursor not reported)" :agrees :not-covered))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :draft
   :notes "M2c-1: kept :draft because the source audit is :contradicted; record-supported-status returns :draft before considering cross-suite disagreements. This is no longer a runnable-status workaround: :disputed now runs under --include-draft. The VT102 home manual and the competing STD 070 / VT220 table readings are retained explicitly in the behaviour notes. Both emulators follow STD 070, but no VT102 firmware evidence settles the contradiction. A disputed status would differ from the current supported-status result; no source audit was relabelled merely to obtain it.")
@@ -53,7 +57,8 @@
                 (:suite :vttest :where "main.c tst_insdel screen accordion (IL/DL inside DECSTBM 2..max-1 leave the top and bottom rows)" :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test !IL with DECSTBM (scrollrect 4..15 only)" :agrees t))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :verified
   :notes "M2c-1: the capped stand-in remains unobservable, ghostty-vt and the uncapped xterm-420 checksum observer pass; xterm-102 picture checked (rows 12-13 blank, rows 14-15 carry the moved lines, row 16 unmoved).")
@@ -65,7 +70,8 @@
                 (:suite :vttest :where "main.c tst_insdel screen accordion" :agrees t)
                 (:suite :libvterm :where "t/13state_edit.test !DL with DECSTBM (scrollrect 4..15 only)" :agrees t))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :verified
   :notes "M2c-1: the capped stand-in remains unobservable, ghostty-vt and the uncapped xterm-420 checksum observer pass; xterm-102 picture checked (rows 12-13 carry the moved lines, rows 14-15 blank, row 16 unmoved).")
@@ -77,7 +83,8 @@
                 (:suite :libvterm :where "t/13state_edit.test !IL outside DECSTBM, !DL outside DECSTBM (nothing happens)" :agrees t)
                 (:suite :vttest :where "main.c tst_insdel (cursor is always inside the region)" :agrees :not-covered))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :verified
   :notes "On the stand-in only the cursor half is observed (the grid clauses are skipped at Level 1); the content half is ghostty-vt's pass and the xterm-102 picture.")
@@ -89,7 +96,8 @@
                 (:suite :libvterm :where "t/15state_mode.test !Insert/Replace Mode (moverect 0..79 -> 1..80; column 80 is dropped)" :agrees t)
                 (:suite :vttest :where "main.c tst_insdel insert-mode line (fills exactly to the last column; no overflow)" :agrees :not-covered))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :verified
   :notes "M2c-1: the capped stand-in remains unobservable, ghostty-vt and the uncapped xterm-420 checksum observer pass; xterm-102 picture checked (row 7 ends 1234ABCD, row 8 intact, no EFGH anywhere).")
@@ -101,7 +109,8 @@
                 (:suite :vttest :where "main.c tst_insdel insert-mode line (stars written one after another in insert mode form A***…***B)" :agrees t)
                 (:suite :libvterm :where "t/15state_mode.test !Insert/Replace Mode (putglyph positions advance after each inserted character)" :agrees t))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :verified)
 
@@ -112,7 +121,8 @@
                 (:suite :vttest :where "reset.c (no IRM check)" :agrees :not-covered)
                 (:suite :libvterm :where "t/27state_reset.test (no IRM check)" :agrees :not-covered))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :pass :tier 2)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :pass :tier 2))
   :status :verified
   :notes "Grid or DECRQM only; at Level 1 the stand-in has neither, ghostty-vt passes on the grid, xterm-102 picture checked (row 8 reads HELLO <- …, no X left).")
@@ -124,7 +134,81 @@
                 (:suite :esctest2 :where "tests/da.py (accepts whatever the terminal under test claims)" :agrees :not-covered)
                 (:suite :libvterm :where "t/26state_query.test !DA (libvterm's own answer)" :agrees :not-covered))
   :reference ((:subject :xterm-102 :run "run-2026-11-15T221101Z" :max-level 1 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :fail :tier 1)
+              (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :fail :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :fail :tier 1))
   :status :verified-provisional
   :notes "Record for the dec-vt102 override of the M0 behaviour (§5.5): stand-in pass only, so :verified-provisional. ghostty-vt answers a VT220-class DA1 and so fails the VT102 identity it claims; that is the subject's choice, not a doubt about the rule.")
+
+(verification :behaviour dec-vt102/printer/mc-zero-prints-screen
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT102 UG 5.5.2.23 specifies screen print, but explicitly requires CR LF after each printed line. The authored LF-only expectation is the declared xterm sink convention, not DEC firmware line-ending proof. xterm print.c printLine adds CR only with printAttributes, while printLines supplies LF; adapter uses printAttributes=0.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 0; xterm.man printAttributes/printerNewLine; print.c printLine and printLines" :agrees t))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200302Z-3900/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200302Z-3900/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200412Z-1526/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200412Z-1526/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200531Z-03cd/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200531Z-03cd/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200617Z-85b0/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200617Z-85b0/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
+  :status :draft
+  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. The documented raw line-ending difference is unresolved; retain draft.")
+
+(verification :behaviour dec-vt102/printer/mc-five-routes-to-printer
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT102 UG 5.5.2.23 printer-controller on routes received data without inserting line delimiters. RAW CR LF therefore differs from screen-copy LF; MC4 precedes any response query. The byte assertion does not independently assert screen absence.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 5/4; xterm.man printerControlMode" :agrees t))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200515Z-38c5/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200515Z-38c5/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200549Z-631c/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200549Z-631c/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200649Z-2507/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200649Z-2507/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200729Z-ec9e/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-16T200729Z-ec9e/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
+  :status :draft
+  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. Both stand-in runs meet the exact raw controller-byte assertion, but the printer family retains its draft ceiling.")
+
+(verification :behaviour dec-vt102/printer/mc-four-resumes-display
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :tightened
+                 :notes "VT102 UG 5.5.2.23 printer-controller off resumes display interpretation. The exact sink suffix excludes DISPLAY and an independent grid/checksum assertion checks its display placement. Moved the demo's printer observation before that grid assertion so the shown bytes are not overwritten by a different observation.")
+  :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 4/5; xterm.man printerControlMode" :agrees t))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-17T144215Z-970d/run" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-17T144215Z-970d/run.lisp.repeat" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T083829Z-8360/run" :max-level 2 :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T083829Z-8360/run.lisp.repeat" :max-level 2 :outcome :unobservable :tier 1))
+  :status :draft
+  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. Resumed display placement lacks grid readback; sink bytes alone cannot prove this rule.")
+
+(verification :behaviour dec-vt102/printer/decpex-selects-print-extent
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
+                 :notes "VT102 UG 5.5.2.24 and STD070 Chapter 7 DECPEX specify set=whole page, reset=scrolling region. OUT on row 1 is excluded by margins 2-3; IN on row 2 and blank row 3 are included. LF delimiters are explicitly the xterm stand-in convention, not VT102 CR LF.")
+  :cross-suite ((:suite :xterm-doc :where "xterm.man printerExtent; ctlseqs mode 19; print.c xtermPrintScreen" :agrees t))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T083912Z-8c12/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T083912Z-8c12/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T083953Z-2e8b/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T083953Z-2e8b/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
+  :status :draft
+  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. The documented raw line-ending difference is unresolved; retain draft.")
+
+(verification :behaviour dec-vt102/printer/decpff-controls-form-feed
+  :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :tightened
+                 :notes "VT102 UG 5.5.2.25 and STD070 Chapter 7 DECPFF specify a final FF only when mode 18 is set. Corrected notes: xterm's actual resource is printerFormFeed (default false), but the adapter currently emits unrecognized printFormFeed. No byte expectation was changed.")
+  :cross-suite ((:suite :xterm-doc :where "xterm.man printerFormFeed and charproc.c XtNprinterFormFeed registration; ctlseqs mode 18" :agrees t))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T084036Z-4584/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T084036Z-4584/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T084117Z-3997/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-102 :run "pairs/2026-11-18T084117Z-3997/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
+  :status :draft
+  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. The documented raw line-ending difference is unresolved; retain draft.")

@@ -10,6 +10,8 @@ The terminal was asked how much text would fit on its whole display. The line "T
 
 ![Asking how much text would fit on the whole display as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm-winops/winops/xtwinops-19-reports-screen-in-characters#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm added this report to the SunView and dtterm window operations, so it is the reference itself; the picture is xterm's own window.
@@ -24,10 +26,14 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T194419Z.lisp.card.md#xterm-winops-winops-xtwinops-19-reports-screen-in-characters) | XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T194419Z.lisp.evidence/xterm-winops/winops/xtwinops-19-reports-screen-in-characters--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T194419Z.lisp.evidence/xterm-winops/winops/xtwinops-19-reports-screen-in-characters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-winops-winops-xtwinops-19-reports-screen-in-characters) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-winops/winops/xtwinops-19-reports-screen-in-characters--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-winops/winops/xtwinops-19-reports-screen-in-characters--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Ps ; Ps ; Ps t, Window manipulation (XTWINOPS), Ps = 1 9, Report the size of the screen in characters
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-winops/winops/xtwinops-19-reports-screen-in-characters` · status verified · origin xterm · home `xterm-winops` · sequences `XTWINOPS: CSI 19 t`</sub>
+<sub>`xterm-winops/winops/xtwinops-19-reports-screen-in-characters` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-winops` · sequences `XTWINOPS: CSI 19 t`</sub>

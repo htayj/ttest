@@ -9,7 +9,8 @@
                 (:suite :vttest :where "no XTSAVE test" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTSAVE and XTRESTORE; no matching test in t/" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :pass :tier 1))
   :status :verified)
 
 (verification :behaviour xterm/queries/xtsmgraphics-answers-in-same-form
@@ -19,7 +20,8 @@
                 (:suite :vttest :where "sixel.c draws, no attribute query" :agrees :not-covered)
                 (:suite :libvterm :where "no graphics" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm/queries/xtqallowed-lists-allowed-features
@@ -29,7 +31,8 @@
                 (:suite :vttest :where "no OSC 60/61 test" :agrees :not-covered)
                 (:suite :libvterm :where "no OSC 60/61" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :unsupported :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :unsupported :tier 1))
   :status :verified)
 
 (verification :behaviour xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes
@@ -39,7 +42,8 @@
                 (:suite :vttest :where "no XTPUSHSGR test" :agrees :not-covered)
                 (:suite :libvterm :where "doc/seqs.txt, Unimplemented sequences: XTPUSHSGR and XTPOPSGR; no matching test in t/" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :fail :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :fail :tier 1))
   :notes "libghostty-vt (cross-check) does not implement the stack and fails rather than scoring unsupported, since the DECRQSS route cannot tell an ignored push from a wrong pop."
   :status :verified)
 
@@ -52,5 +56,56 @@
                 (:suite :vttest :where "main.c resets ?45 before the movement tests; no reverse-wrap test" :agrees :not-covered)
                 (:suite :libvterm :where "t/20state_wrapping.test has no reverse wrap" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222042Z" :outcome :pass :tier 2)
-              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "run-2026-11-15T222054Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :pass :tier 2))
   :status :verified)
+
+(verification :behaviour xterm/queries/da2-has-three-parameters
+  :source-audit (:date "2026-11-16" :agent "V8 (GPT-6-astra; independent verification)" :result :confirmed
+                 :notes "Independently read ctlseqs Secondary DA: omitted/zero request, exactly Pp;Pv;Pc, with model determined by decTerminalID. DEC VT220 4.17.1.2 gives its three-field example; STD070 ch.4 p.24 permits product-dependent additional option fields. The explicit xterm alternative narrows that generic rule without rehoming DA2 or hardcoding version/model.")
+  :cross-suite ((:suite :dec-docs :where "VT220 RM 4.17.1.2; STD070 ch.4 p.24 Secondary DA" :agrees :resolved :notes "VT220's example has three fields; the general architecture permits variable option fields. Exactly three is retained only as the sourced xterm specialization."))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T172228Z-a9d5/selected-library-xterm-queries-da2-has-three-parameters-demo" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T172227Z-869d/selected-library-xterm-queries-da2-has-three-parameters-omitted" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+              (:subject :ghostty-vt :run "references/2026-11-16T172228Z-026f/selected-library-xterm-queries-da2-has-three-parameters-zero" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+              (:subject :xterm :run "references/2026-11-16T171710Z-30b4/xterm-da2-has-three-parameters-demo" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171710Z-30b4/xterm-da2-has-three-parameters-demo.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171627Z-2129/xterm-da2-has-three-parameters-omitted" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171627Z-2129/xterm-da2-has-three-parameters-omitted.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171647Z-f240/xterm-da2-has-three-parameters-zero" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171647Z-f240/xterm-da2-has-three-parameters-zero.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232723Z-5bc6/xterm-lowmem-declared" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232723Z-5bc6/xterm-lowmem-declared.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163237Z-b3ae/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163237Z-b3ae/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163300Z-df45/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163300Z-df45/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163323Z-20b8/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163323Z-20b8/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1))
+  :status :verified
+  :notes "Native xterm and fresh libghostty-vt cases pass. Native xterm passes its own documented identity rule. The library observation is a cross-check, not the origin.")
+
+(verification :behaviour xterm/queries/da3-uses-zero-unit-id
+  :source-audit (:date "2026-11-16" :agent "V8 (GPT-6-astra; independent verification)" :result :confirmed
+                 :notes "Independently read ctlseqs Tertiary DA: xterm uses zeros for site code and serial number. Compared DEC VT510 DA3 framing and the inherited VT420 rule: eight hexadecimal digits identify a unit, whereas all-zero payload is specifically xterm policy. Omitted and zero requests both have exact DCS framing.")
+  :cross-suite ((:suite :dec-docs :where "VT510 RM DA3; inherited VT420 unit-id semantics" :agrees t :notes "Framing agrees; no universal zero hardware serial number is inferred."))
+  :reference ((:subject :ghostty-vt :run "references/2026-11-16T172228Z-c9fc/selected-library-xterm-queries-da3-uses-zero-unit-id-demo" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+  (:subject :ghostty-vt :run "references/2026-11-19T004352Z-717d/xterm" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T172228Z-e000/selected-library-xterm-queries-da3-uses-zero-unit-id-omitted" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+              (:subject :ghostty-vt :run "references/2026-11-16T172228Z-f5bf/selected-library-xterm-queries-da3-uses-zero-unit-id-zero" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004352Z-717d/xterm")
+              (:subject :xterm :run "references/2026-11-16T171828Z-83ee/xterm-da3-uses-zero-unit-id-demo" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171828Z-83ee/xterm-da3-uses-zero-unit-id-demo.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171743Z-143f/xterm-da3-uses-zero-unit-id-omitted" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171743Z-143f/xterm-da3-uses-zero-unit-id-omitted.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171804Z-a924/xterm-da3-uses-zero-unit-id-zero" :outcome :pass :tier 1)
+              (:subject :xterm :run "references/2026-11-16T171804Z-a924/xterm-da3-uses-zero-unit-id-zero.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232723Z-5bc6/xterm-lowmem-declared" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232723Z-5bc6/xterm-lowmem-declared.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163348Z-8089/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163348Z-8089/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163411Z-830a/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163411Z-830a/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163436Z-e066/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T163436Z-e066/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1))
+  :status :verified
+  :notes "Native xterm and fresh libghostty-vt cases pass. Native xterm passes its own documented identity rule. The library observation is a cross-check, not the origin.")

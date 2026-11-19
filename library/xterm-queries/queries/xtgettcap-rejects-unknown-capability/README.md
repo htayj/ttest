@@ -10,6 +10,8 @@ The terminal was asked about a capability called zz, which no terminal has (sent
 
 ![Being told plainly that a capability is unknown as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222059Z-6ba1`, 2026-11-15T22:20:59Z, test `xterm-queries/queries/xtgettcap-rejects-unknown-capability#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where this feature comes from, so it is the reference itself, not a stand-in; the picture is xterm's own window.
@@ -24,10 +26,14 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222059Z.lisp.card.md#xterm-queries-queries-xtgettcap-rejects-unknown-capability) | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222059Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222059Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-queries-queries-xtgettcap-rejects-unknown-capability) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-queries/queries/xtgettcap-rejects-unknown-capability--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS + q Pt ST, Request Termcap/Terminfo String (XTGETTCAP), "DCS 0 + r ST for invalid requests"
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-queries/queries/xtgettcap-rejects-unknown-capability` · status verified · origin xterm · home `xterm-queries` · sequences `DCS +qPt ST`</sub>
+<sub>`xterm-queries/queries/xtgettcap-rejects-unknown-capability` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-queries` · sequences `DCS +qPt ST`</sub>

@@ -10,6 +10,8 @@ The terminal was told to behave like a VT100 and then asked what kind of device 
 
 ![Imitating a VT100 does not change what the terminal says it is as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt320/level/da1-keeps-level-three-after-decscl#demo`</sub>
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.
@@ -18,7 +20,7 @@ Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `
 
 ## In DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub>
 
-`dec-vt420` replaces this behaviour's tests and description for this standard.
+`dec-vt420` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **An older operating mode does not change the VT420's identity**
 
@@ -27,6 +29,8 @@ A VT420 can run programs written for older terminals without concealing which te
 **What you should see:** After selecting VT100 mode, the terminal's answer starts with ESC \[ ? 6 4, like the correct answer above it. Numbers after 64 describe optional features and may differ.
 
 ![An older operating mode does not change the VT420's identity as the original showed it](in-dec-vt420/exemplar.png)
+
+Legacy capture: rendering environment unpinned.
 
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-16T010513Z-efb6`, 2026-11-16T01:05:13Z, test `dec-vt320/level/da1-keeps-level-three-after-decscl#demo`</sub>
 
@@ -42,7 +46,7 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 
 ## In DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
 
-`dec-vt520` replaces this behaviour's tests and description for this standard.
+`dec-vt520` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Still identifying as a VT520 after switching to an older mode**
 
@@ -51,6 +55,8 @@ When a VT520 is told to behave like an older terminal, it still tells programs t
 **What you should see:** The terminal was switched to its level 1 (VT100) mode and then asked what kind of device it is. The line "Terminal answered:" must start with ESC \[ ? 6 5, as the "Correct answer:" line above it does; the numbers after 65 list optional features and may differ, and a long answer continues on the next line. A terminal that changes its identity with the level answers something else, for example ESC \[ ? 1 ; 2 c, the answer of a VT100.
 
 ![Still identifying as a VT520 after switching to an older mode as the original showed it](in-dec-vt520/exemplar.png)
+
+Legacy capture: rendering environment unpinned.
 
 Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt320/level/da1-keeps-level-three-after-decscl#demo`</sub>
 
@@ -77,6 +83,8 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt320-level-da1-keeps-level-three-after-decscl) | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt320/level/da1-keeps-level-three-after-decscl--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt420](../../../../results/matrix/xterm-520--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt420](../../../../results/matrix/xterm-525--dec-vt420.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT330/VT340 Text Programming EK-VT3XX-TP-002](https://bitsavers.org/pdf/dec/terminal/vt340/EK-VT3XX-TP-002_VT330_VT340_Text_Programming_198805.pdf), EK-VT3XX-TP-002, May 1988 — Chapter 12, VT300 Reports, Primary DA, Terminal Response, p. 197 (Psc is the maximum operating level, regardless of the current one)
@@ -84,6 +92,8 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 - [Installing and Using the VT320 Video Terminal EK-VT320-UU-001](https://vt100.net/docs/vt320-uu/), EK-VT320-UU-001 — Appendix E, VT320 Programming Summary, 4 Emulating VT Series Terminals, Selecting an Operating Level (DECSCL)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps c
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt320/level/da1-keeps-level-three-after-decscl` · status verified-provisional · origin dec-vt320 · home `dec-vt320` · sequences `DECSCL: CSI 61" p`, `DA: CSI c`</sub>
+<sub>`dec-vt320/level/da1-keeps-level-three-after-decscl` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt320 · home `dec-vt320` · sequences `DECSCL: CSI 61" p`, `DA: CSI c`</sub>

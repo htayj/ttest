@@ -10,6 +10,8 @@ The title, the explanation and the form labels "Name:" and "City:" were written 
 
 ![Selective erase of the screen spares protected text as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-15T221141Z-5742`, 2026-11-15T22:11:41Z, test `dec-vt220/erase/decsed-skips-protected-cells#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs, and reading back what is on the screen needs the VT420's checksum report, so this is xterm configured as a VT420 (decTerminalID 420), not DEC VT220 firmware.
@@ -43,6 +45,8 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECSED—Selective Erase in Display
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI ? Ps J
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `DECSED: CSI ?Ps J`, `DECSCA: CSI Ps" q`</sub>
+<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · origin dec-vt220 · home `dec-vt220` · sequences `DECSED: CSI ?Ps J`, `DECSCA: CSI Ps" q`</sub>

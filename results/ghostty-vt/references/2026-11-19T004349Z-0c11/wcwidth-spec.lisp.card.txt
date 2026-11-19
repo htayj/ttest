@@ -1,0 +1,29 @@
+ttest scorecard: ghostty-vt 0.1.0-unstable-2026-08-06 against wcwidth-spec
+run 2026-11-19T004349Z-0c11  backend ghostty-vt  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 2a71e93659d214ab482bdb508ce48159185eabf9
+probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  wcwidth-spec                 —                  —                    0     0     0     0     0     0     0     0
+  wcwidth-spec (own)           —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  wcwidth-spec                 25% (3/12)         100% (12/12)        12     3     9     0     0     0     0     0
+  wcwidth-spec (own)           25% (3/12)         100% (12/12)        12     3     9     0     0     0     0     0
+
+behaviours
+  pass             wcwidth-spec/width/exceptions                      draft
+  fail             wcwidth-spec/width/hangul                          draft
+  pass             wcwidth-spec/width/indic                           draft
+  fail             wcwidth-spec/width/marks                           draft
+  fail             wcwidth-spec/width/modifiers                       draft
+  pass             wcwidth-spec/width/narrow                          draft
+  fail             wcwidth-spec/width/regional                        draft
+  fail             wcwidth-spec/width/spacing-marks                   draft
+  fail             wcwidth-spec/width/vs15                            draft
+  fail             wcwidth-spec/width/vs16                            draft
+  fail             wcwidth-spec/width/wide                            draft
+  fail             wcwidth-spec/width/zwj                             draft

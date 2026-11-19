@@ -10,6 +10,8 @@ Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved 
 
 ![Cursor reports inside a scrolling region (origin mode) as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt100/reports/cpr-honours-origin-mode#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.
@@ -46,12 +48,16 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt100-reports-cpr-honours-origin-mode) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt100-reports-cpr-honours-origin-mode) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt420](../../../../results/matrix/xterm-520--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt420](../../../../results/matrix/xterm-525--dec-vt420.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.3, CPR and DECOM
 - [VT102 Video Terminal User Guide](https://vt100.net/docs/vt102-ug/), EK-VT102-UG-003 — Chapter 5, 5.5.2.26 Reports, CPR
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, 5.4.4, CURSOR POSITION REPORT (CPR), note 1
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status verified · origin dec-vt100 · home `dec-vt100` · sequences `DSR: CSI 6 n`, `CPR: CSI Pl;Pc R`, `DECOM: CSI ?6 h`, `DECSTBM: CSI Pt;Pb r`</sub>
+<sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · origin dec-vt100 · home `dec-vt100` · sequences `DSR: CSI 6 n`, `CPR: CSI Pl;Pc R`, `DECOM: CSI ?6 h`, `DECSTBM: CSI Pt;Pb r`</sub>

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|With wrapping off, the last column is overwritten                               |
+|                                                                                |
+|With wrapping off, XYZ was written starting in the last column of row 5.        |
+|Each letter replaces the one before, so only Z remains, at the far right.       |
+|Z belongs at the far right of this row ->                                      Z|
+|.  <- nothing may land here                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

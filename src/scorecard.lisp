@@ -7,7 +7,7 @@
     (:provisional "provisional" (:verified :verified-provisional :draft))))
 
 (defparameter *tallied-outcomes*
-  '(:pass :fail :deviant :unsupported :refused-by-policy :unobservable :error))
+  '(:pass :fail :deviant :unsupported :refused-by-policy :unobservable :needs-interaction :error))
 
 (defun ratio-or-nil (numerator denominator)
   (and (plusp denominator) (/ numerator denominator)))
@@ -129,14 +129,18 @@
            (loop for (id . outcome) in outcomes
                  for behaviour = (gethash id (catalog-behaviours catalog))
                  for overridden-in = (cdr (assoc id overridden :test #'string=))
+                 for (status recorded) = (when behaviour (multiple-value-list (effective-status catalog behaviour overridden-in)))
                  collect (list* :id id
                                 :home (and behaviour (behaviour-home behaviour))
                                 :level (scoring-level behaviour id deltas)
                                 :overridden-in overridden-in
                                 :row (or overridden-in (and behaviour (behaviour-home behaviour)))
-                                :status (if behaviour (behaviour-status behaviour) :unknown)
+                                :status (or status :unknown) :recorded-status recorded
                                 :required (if behaviour (behaviour-required behaviour) t)
                                 :outcome outcome
+                                :visual (combined-visual-outcome
+                                         (loop for result in (behaviour-results run id)
+                                               append (result-visual result)))
                                 :results (behaviour-results run id)
                                 :unmet-assumptions (unmet-assumptions catalog behaviour outcomes overridden)
                                 (plain-fields behaviour (find-override catalog id overridden-in))))))
@@ -188,6 +192,14 @@
       (reduce #'max behaviours :key (lambda (entry) (or (getf entry :level) 0))
                                :initial-value level))))
 
+(defun run-claim-role (run catalog)
+  (when (run-e2e run)
+    (let ((subject (gethash (run-subject run) (catalog-subjects catalog))))
+      (if (and subject
+               (some (lambda (claim) (member (run-standard-id run) (linearize catalog claim) :test #'equal))
+                     (subject-declared-claims subject)))
+          :declared :cross-check))))
+
 (defun score-run (run catalog)
   (let* ((standard-id (run-standard-id run))
          (standard (find-standard catalog standard-id))
@@ -201,10 +213,13 @@
                   :version (run-version run))
             (subject-plain-fields catalog (run-subject run))
             (list :standard standard-id
+                  :claim-role (run-claim-role run catalog)
                   :standard-name (standard-name standard)
                   :nixpkgs (run-nixpkgs run)
                   :catalog-rev (run-catalog-rev run)
                   :backend (run-backend run)
+                  :environment (run-environment run)
+                  :e2e (run-e2e run)
                   :probe (run-probe run))
             (loop for (key nil statuses) in *score-sets*
                   append (list key (set-rows standard-id order behaviours statuses)))
@@ -258,6 +273,16 @@
               (loop for (key value) on routes by #'cddr
                     collect (format nil "~(~A~) ~A" key (probe-value-text value)))))))
 
+(defun print-ratchet-comparison (score stream label)
+  (let ((mismatches (getf score :known-mismatches :absent)) (blocked (getf score :prerequisite-blocked)))
+    (unless (eq mismatches :absent)
+      (format stream "~%~A: ~:[no mismatches~;~:*~D mismatch~:*~[es~;~:;es~]~]~%"
+              label (and mismatches (length mismatches)))
+      (loop for (test-id expected actual) in mismatches
+            do (format stream "  ~A expected ~(~A~), got ~(~A~)~%" test-id expected actual))
+      (format stream "  prerequisite-blocked: ~D (not executed; not passes)~%" (length blocked))
+      (loop for (id . causes) in blocked do (format stream "  ~A blocked by ~{~A~^, ~}~%" id causes)))))
+
 (defun print-scorecard (score stream)
   (format stream "ttest scorecard: ~A~@[ ~A~] against ~A~%"
           (getf score :subject) (getf score :version) (getf score :standard))
@@ -273,22 +298,18 @@
              (print-rows (getf (getf score :levels) key) stream)))
   (format stream "~%behaviours~%")
   (dolist (entry (getf score :behaviours))
-    (format stream "  ~16A ~50A ~(~A~)~@[, overridden in ~A~]~%"
-            (string-downcase (getf entry :outcome)) (getf entry :id) (getf entry :status)
+    (format stream "  ~16A ~50A ~A~@[, overridden in ~A~]~%"
+            (string-downcase (getf entry :outcome)) (getf entry :id) (status-label (getf entry :status) (getf entry :recorded-status))
             (getf entry :overridden-in)))
-  (let ((mismatches (getf score :known-mismatches :absent)))
-    (unless (eq mismatches :absent)
-      (format stream "~%known-gap ratchet: ~:[no mismatches~;~:*~D mismatch~:*~[es~;~:;es~]~]~%"
-              (and mismatches (length mismatches)))
-      (loop for (test-id expected actual) in mismatches
-            do (format stream "  ~A expected ~(~A~), got ~(~A~)~%" test-id expected actual))))
+  (print-ratchet-comparison score stream "known-gap ratchet")
+  (print-ratchet-comparison (getf score :repeat-comparison) stream "cold repeat known-gap ratchet")
   score)
 
 
 (defparameter *measure-explanations*
   '(((:strong "Det-score") " is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.")
     ((:strong "Coverage") " is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.")
-    ("The " (:strong "headline set") " counts only behaviours whose sources have been checked and verified; the " (:strong "provisional set") " also counts behaviours still being verified, so it is larger and less certain.")
+    ("The " (:strong "headline set") " counts only behaviours whose sources have been checked and verified; the " (:strong "provisional set") " also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.")
     ("Each table has one row for the whole standard and one row per standard its behaviours come from; " (:em "(own)") " marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: " (:em "n") " in the set, then " (:em "pass") ", " (:em "fail") ", " (:em "dev") " (deviates in a documented way), " (:em "unsup") " (a required feature is missing), " (:em "unobs") " (could not be observed), " (:em "n/a") " (does not apply to this terminal) and " (:em "err") " (the test could not run).")
     ("The " (:strong "probe") " records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.")))
 
@@ -466,6 +487,7 @@
 
 (defun expectation-inlines (expected)
   (case (first expected)
+    (:width (inlines (format nil "Expected advance: ~D cells" (getf (rest expected) :advance))))
     (:cursor (inlines (format nil "the terminal to report the cursor at ~A"
                               (position-text (second expected) (third expected)))))
     (:reply (inlines "an answer like " (list :code (human-pattern (second expected)))))
@@ -473,8 +495,14 @@
     (:grid (join-inlines (mapcar #'expected-grid-clause-inlines (rest expected)) ", and "))
     (t (inlines (list :code (prin1-to-string expected))))))
 
+(defun input-octets-text (octets)
+  (format nil "~{~2,'0X~^ ~} |~A|" (coerce octets 'list)
+          (map 'string (lambda (octet) (if (<= 32 octet 126) (code-char octet) #\.)) octets)))
+
 (defun observation-inlines (observed)
   (case (first observed)
+    (:width (inlines (width-observation-text observed)))
+    (:input (inlines "input bytes " (list :code (human-input-observation observed :hexadecimal t :include-source t))))
     (:cursor (inlines (format nil "it reported ~A" (position-text (second observed) (third observed)))))
     (:reply (if (rest observed)
                 (inlines "it answered "
@@ -644,6 +672,31 @@
      (when unscored
        (unscored-blocks entry unscored)))))
 
+(defun visual-regression-blocks (entry)
+  (let ((observations (loop for result in (getf entry :results) append (result-visual result))))
+    (when observations
+      (list (list :paragraph
+                  (inlines (format nil "Visual regression: ~(~A~). This compares a reviewed baseline, not conformance."
+                                   (getf entry :visual))))
+            (list :table (mapcar #'inlines '("snapshot" "regression" "reason"))
+                  (mapcar (lambda (item)
+                            (list (inlines (princ-to-string (getf item :snapshot)))
+                                  (inlines (string-downcase (symbol-name (getf item :outcome))))
+                                  (inlines (or (getf item :reason) "")))) observations))))))
+
+(defun public-renderer-name (renderer)
+  (let ((name (string-trim " " (subseq renderer 0 (position #\; renderer)))))
+    (if (or (find #\/ name) (find #\\ name)) "recorded renderer" name)))
+
+(defun capture-environment-blocks (score)
+  (let ((environment (getf score :environment)))
+    (when environment
+      (list (list :paragraph
+                  (inlines (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~S; crop ~S; environment ~A."
+                                   (getf environment :terminal) (getf environment :font-size)
+                                   (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
+                                   (getf environment :crop) (environment-fingerprint environment))))))))
+
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
         (results (getf entry :results))
@@ -659,6 +712,12 @@
      (evidence-blocks score results (format nil "~A on ~A" (entry-title entry) subject-title)
                       card-directory directory)
      (problem-blocks entry)
+     (visual-regression-blocks entry)
+     (when (and (eq :pass (getf entry :outcome)) (getf entry :visual))
+       (list (list :paragraph (inlines "The conformance pass covers byte/grid assertions, not visual semantics."))))
+     (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
+                                       (result-evidence result))) results)
+       (list (list :paragraph (inlines "Nondeterministic capture: baseline comparison and import are unavailable."))))
      (list (list :paragraph
                  (inlines (list :link (list :behaviour id (and overridden-in (override-anchor overridden-in)))
                                 "Compare with the original")))
@@ -666,8 +725,8 @@
                  (inlines (list* :sub
                                  (inlines (list :code id)
                                           (list :verbatim
-                                                (format nil " · status ~(~A~)~@[ · overridden in ~A~] · tests "
-                                                        (getf entry :status) overridden-in))
+                                                (format nil " · status ~A~@[ · overridden in ~A~] · tests "
+                                                        (status-label (getf entry :status) (getf entry :recorded-status)) overridden-in))
                                           (join-inlines (mapcar (lambda (result)
                                                                   (inlines (list :code (result-test-id result))
                                                                            " "
@@ -680,7 +739,7 @@
                       for count = (count outcome behaviours :key (lambda (entry) (getf entry :outcome)))
                       when (plusp count)
                         collect (format nil "~D ~(~A~)" count outcome))))
-    (format nil "~D behaviour~:P ~:*~[were~;was~:;were~] scored~:[.~;: ~:*~{~A~^, ~}.~]"
+    (format nil "This run recorded outcomes for ~D behaviour~:P~:[.~;: ~:*~{~A~^, ~}.~]"
             (length behaviours) counts)))
 
 (defun summary-blocks (behaviours)
@@ -828,18 +887,31 @@
                   (loop for (key value) on (probe-route-plist probe) by #'cddr
                         collect (row (cdr (assoc key *probe-route-labels*)) (probe-route-value value))))))))
 
-(defun ratchet-blocks (score)
-  (let ((mismatches (getf score :known-mismatches :absent)))
+(defun prerequisite-blocks (blocked &optional (label "Prerequisite-blocked"))
+  (cons (list :paragraph (inlines (format nil "~A: ~D. These cases did not execute; they are neither passes nor measured terminal failures." label (length blocked))))
+        (when blocked
+          (list (list :table (mapcar #'inlines '("Case not executed" "Blocked by"))
+                      (loop for (id . causes) in blocked
+                            collect (list (inlines (list :code id))
+                                          (join-inlines (loop for cause in causes collect (inlines (list :code cause))) ", "))))))))
+
+(defun comparison-blocks (score heading)
+  (let ((mismatches (getf score :known-mismatches :absent)) (blocked (getf score :prerequisite-blocked)))
     (unless (eq mismatches :absent)
-      (list (list :heading 3 (inlines "Known-gap ratchet"))
-            (list :paragraph (inlines "The ratchet compares this run with the recorded known gaps; a mismatch means a test got better or worse than recorded."))
+      (list* (list :heading 3 (inlines heading))
+            (list :paragraph (inlines "The ratchet compares recorded outcomes, not just terminal defects. An unobservable case can differ from its expected outcome because a prerequisite failed; a missing case was not in this selection. Neither is a measured change in terminal behaviour."))
             (if mismatches
                 (list :table (mapcar #'inlines '("test" "expected" "got"))
                       (loop for (test-id expected actual) in mismatches
                             collect (list (inlines (list :code test-id))
                                           (verbatim "~(~A~)" expected)
                                           (verbatim "~(~A~)" actual))))
-                (list :paragraph (inlines "No mismatches.")))))))
+                (list :paragraph (inlines "No mismatches.")))
+            (prerequisite-blocks blocked)))))
+
+(defun ratchet-blocks (score)
+  (append (comparison-blocks score "Known-gap ratchet")
+          (comparison-blocks (getf score :repeat-comparison) "Cold repeat known-gap ratchet")))
 
 (defun numbers-blocks (score)
   (append
@@ -881,7 +953,14 @@
                                                 (and (getf score :version) (inlines " " (getf score :version)))
                                                 " · standard " (list :code (getf score :standard))
                                                 " · run " (list :code (getf score :run-id)))))))
+      (when (getf score :claim-role)
+        (list (list :paragraph
+                    (inlines (if (eq :declared (getf score :claim-role))
+                                 "Scope: declared claim."
+                                 "Scope: cross-check only; this terminal does not declare this claim.")))))
+      (capture-environment-blocks score)
       (summary-blocks behaviours)
+      (unicode-width-summary-blocks behaviours)
       (loop for entry in behaviours
             append (behaviour-section-blocks score entry card-directory directory))
       (numbers-blocks score)))))
@@ -893,3 +972,23 @@
                                    location)
                   stream))
   score)
+
+(defun unicode-width-summary-blocks (behaviours)
+  (let ((results (loop for behaviour in behaviours append (getf behaviour :results))))
+    (when (some (lambda (result)
+                  (or (eq :width (first (result-expected result)))
+                      (uiop:string-prefix-p "wcwidth-spec/" (result-test-id result))
+                      (uiop:string-prefix-p "terminal-unicode-core/" (result-test-id result)))) results)
+      (let ((summary (unicode-width-summary results)))
+        (when (plusp (getf summary :selected))
+          (list (list :heading 2 (inlines "Bounded Unicode width samples"))
+                (list :paragraph
+                      (inlines (format nil "Compared against Unicode ~A; terminal Unicode version unknown. ~D selected standard/sample pairs, ~D eligible manifest samples, ~D oracle-only exclusions; 512 candidate budget. This is not exhaustive Unicode compliance. Agreement is among observed selected samples; observability is among selected samples. Core and wcwidth expectations are counted separately."
+                                       (getf summary :unicode) (getf summary :selected)
+                                       (getf summary :eligible) (getf summary :oracle-only))))
+                (list :table (mapcar #'inlines '("standard" "category" "sample agreement" "observed"))
+                      (loop for category in (getf summary :categories)
+                            collect (list (inlines (getf category :standard))
+                                          (inlines (getf category :category))
+                                          (inlines (format nil "~D/~D" (getf category :agreement) (getf category :observed)))
+                                          (inlines (format nil "~D/~D" (getf category :observed) (getf category :selected))))))))))))

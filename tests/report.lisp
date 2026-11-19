@@ -37,7 +37,8 @@
                           :tmux-like t :da1 "?1;2;4c")))
     (setf (t::result-evidence (report-find-result newer "ecma-48/cursor/cup#positions"))
           (list (list :kind :png :path "run-b.lisp.evidence/ecma-48/cursor/cup--positions.png")))
-    (setf (t::result-outcome (report-find-result older "ecma-48/cursor/cup#positions")) :fail)
+    (setf (t::result-conformance (report-find-result older "ecma-48/cursor/cup#positions")) :legacy
+          (t::result-outcome (report-find-result older "ecma-48/cursor/cup#positions")) :fail)
     (report-save-run root older "run-z" :card t)
     (report-save-run root newer "run-b" :card t)
     (report-save-run root tmux "run-c")
@@ -89,7 +90,9 @@
       (true (search "[Standards](library/standards.md)" readme))
       (true (search "bin/ttest report" readme))
       (is string= readme (t::readme-text catalog root))
-      (setf (t::behaviour-status (t::find-behaviour catalog "ecma-48/cursor/cup")) :verified)
+      (setf (t::standard-reference-impl (t::find-standard catalog "ecma-48")) '(:subjects (:xterm-102))
+            (t::catalog-current-support catalog) nil
+            (t::behaviour-status (t::find-behaviour catalog "ecma-48/cursor/cup")) :verified)
       (true (search "<br>headline: det — (1/1, n<10) · cov 100% (1/1)" (t::readme-text catalog root)))))
   (with-results-directory (root)
     (true (search "No runs have been recorded yet." (t::readme-text (report-catalog) root)))))
@@ -108,16 +111,19 @@
       (is = (+ 2 (length (t::all-behaviours catalog))) (length pages))
       (true (search "## ECMA-48 Control Functions" index))
       (true (search "<a id=\"ecma-48\"></a>" index))
-      (true (search "| [Fixture cursor jump](ecma-48/cursor/cup/README.md) <sub>`ecma-48/cursor/cup`</sub> | Moves the cursor. | xterm acting as a VT102 (not captured yet) |"
+      (true (search "| [Fixture cursor jump](ecma-48/cursor/cup/README.md) <sub>`ecma-48/cursor/cup` · verified-provisional</sub> | Moves the cursor. | xterm acting as a VT102 (not captured yet) |"
                     index))
       (true (search "| [Fixture VT102 identity](dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102) <sub>replaces “Identifying as a VT100” from "
                     index))
-      (true (search "for this standard · `dec-vt100/reports/da1-vt100-parameters`</sub> | Answers as a VT102. | xterm acting as a VT102 (not captured yet) |"
+      (true (search "for this standard · `dec-vt100/reports/da1-vt100-parameters` · verified-provisional</sub> | Answers as a VT102. | xterm acting as a VT102 (not captured yet) |"
                     index))
       (true (search "[all standards](standards.md)" index))
       (true (search (format nil "# Fixture cursor jump~%~%Moves the cursor. Second sentence.") cup))
       (true (search (format nil "## What you should see~%~%A box with \\[brackets\\].") cup))
       (true (search "## The original" cup))
+      (true (search "available test runs do not back up the recorded rating for the rule as written today" cup))
+      (true (search "a rule with this label counts toward neither score set" cup))
+      (true (search "`bin/ttest verify --stale`" (t::readme-text catalog root)))
       (true (search "No exemplar has been captured yet; it will come from **xterm acting as a VT102**." cup))
       (true (search "*Caveat:* Fixture caveat." cup))
       (true (search "## How scored terminals did" cup))
@@ -135,7 +141,7 @@
       (true (search (format nil "<a id=\"in-dec-vt102\"></a>~%~%## In DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>") da1))
       (true (search "**Fixture VT102 identity**" da1))
       (true (search "*Caveat:* Fixture stand-in." da1))
-      (true (search "| standard | id | kind | tier | status | own | effective | summary |" standards))
+      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | summary |" standards))
       (true (search (format nil "| `ecma-48` | spec | 0 | draft | [~D](README.md#ecma-48) |"
                             (length (t::own-behaviours catalog "ecma-48")))
                     standards))
@@ -243,7 +249,8 @@
                                      "ecma-48/cursor/cup/README.md")))
           (setf (t::behaviour-exemplar (t::find-behaviour catalog "ecma-48/cursor/cup"))
                 '(:system :xterm-102 :caveat "Fixture caveat.")))
-        (setf (t::result-outcome (report-find-result run "ecma-48/cursor/cup#positions")) :fail)
+        (setf (t::result-conformance (report-find-result run "ecma-48/cursor/cup#positions")) :legacy
+              (t::result-outcome (report-find-result run "ecma-48/cursor/cup#positions")) :fail)
         (let* ((failed-path (report-save-run root run "run-f"))
                (imports (t::import-exemplars catalog failed-path library))
                (cup-import (find "ecma-48/cursor/cup" imports
@@ -411,3 +418,243 @@
                                        (t::exemplar-blocks catalog '(:system :xterm-102)
                                                            '(:system :xterm-102 :evidence ((:kind :png :path "old.png")))
                                                            "Blink" "ecma-48/cursor/cup" nil)) nil))))))
+
+(define-test evidence-retention)
+
+(define-test baseline-replay-retention
+  :parent evidence-retention
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (first (report-run catalog "xterm-102" "2026-11-15T090000Z-first"))
+           (second (report-run catalog "xterm-102" "2026-11-15T100000Z-second"))
+           (latest (report-run catalog "xterm-102" "2026-11-15T120000Z-latest"))
+           (hash (make-string 64 :initial-element #\a))
+           (baseline-dir (merge-pathnames "goldens/xterm/fixture/" root))
+           (media (merge-pathnames "baseline.png" baseline-dir)))
+      (setf (t::result-evidence (first (t::run-results first)))
+            (list (list :kind :png :path "first.png"
+                        :repeat (list :run (t::run-id second) :test "fixture" :hash hash))))
+      (report-save-run root first "first")
+      (report-save-run root second "second")
+      (report-save-run root latest "latest")
+      (report-write-octets media (report-octets 1 2 3))
+      (t::write-data-forms
+       (list (list 't::golden :schema 1 :subject "xterm-102" :environment-id hash
+                   :behaviour "ecma-48/cursor/cup" :test "fixture" :snapshot "demo"
+                   :method :rgba-exact :region '(:cells 1 1 1 1) :file "baseline.png"
+                   :sha256 (t::media-sha256 media) :pixels-sha256 hash :source-hash hash
+                   :source-runs (list (t::run-id first) (t::run-id second))
+                   :review '(:source-citation "fixture" :reviewer "fixture" :observation "stable" :date "2026-11-16")
+                   :purpose :regression))
+       (merge-pathnames "baseline.lisp" baseline-dir))
+      (t::write-data-forms '((t::e2e-complete :schema 1))
+                           (merge-pathnames "results/xterm-102/first.lisp.complete.lisp" root))
+      (is = 3 (length (t::run-pathnames root)))
+      (multiple-value-bind (kept removed) (t::run-prune-plan catalog root)
+        (is = 3 (length kept))
+        (is equal nil removed))
+      (delete-file (merge-pathnames "baseline.lisp" baseline-dir))
+      (setf (t::result-evidence (first (t::run-results latest)))
+            (list (list :kind :png :path "latest.png"
+                        :repeat (list :run (t::run-id first) :test "fixture" :hash hash))))
+      (t::write-run latest (report-run-path root "xterm-102" "latest"))
+      (multiple-value-bind (kept removed) (t::run-prune-plan catalog root)
+        (is = 3 (length kept))
+        (is equal nil removed))
+      (delete-file (report-run-path root "xterm-102" "second"))
+      (fail (t::run-prune-plan catalog root)))))
+
+(define-test evidence-storage-admission
+  :parent evidence-retention
+  (true (t::check-storage-admission (* 100 1024 1024) (* 128 1024 1024)))
+  (fail (t::check-storage-admission (1+ (* 100 1024 1024)) 0))
+  (fail (t::check-storage-admission 0 (1+ (* 128 1024 1024))))
+  (fail (t::check-storage-admission nil 0))
+  (with-results-directory (root)
+    (let ((file (merge-pathnames "too-large.png" root)))
+      (ensure-directories-exist file)
+      (with-open-file (stream file :direction :output :element-type '(unsigned-byte 8))
+        (file-position stream 262144)
+        (write-byte 0 stream))
+      (fail (t::check-media-budget file :png)))))
+
+(define-test cross-check-cannot-import-original
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (run (report-run catalog "xterm-102" "2026-11-15T120000Z-fixture"))
+           (library (merge-pathnames "library/" root))
+           (old (merge-pathnames "ecma-48/cursor/cup/exemplar.png" library)))
+      (setf (t::standard-reference-impl (t::find-standard catalog "ecma-48"))
+            '(:subjects () :unavailable-reference "Origin adapter unavailable" :cross-check ("xterm-102")))
+      (report-write-octets old (report-octets 1 2 3))
+      (let* ((path (report-save-run root run "run"))
+             (imports (t::import-exemplars catalog path library))
+             (refused (find "ecma-48/cursor/cup" imports :key (lambda (item) (getf item :behaviour)) :test #'equal)))
+        (true (search "origin reference is unavailable" (getf refused :problem)))
+        (is equalp (report-octets 1 2 3) (report-read-octets old))))))
+
+(define-test unicode-width-summary-export
+  :parent "report"
+  (let* ((pass (t::make-result :test-id "wcwidth-spec/width/narrow#one"
+                             :expected '(:width :sample :u000041 :advance 1)
+                             :observed '(:width :sample :u000041 :advance 1 :mode-2027 3)
+                             :outcome :pass))
+         (missing (t::make-result :test-id "wcwidth-spec/width/narrow#two"
+                                :expected '(:width :sample :u000042 :advance 1)
+                                :observed '(:width :sample :u000042 :advance nil :mode-2027 :unknown)
+                                :outcome :unobservable))
+         (summary (t::unicode-width-summary (list pass pass missing))))
+    (is = 2 (getf summary :selected))
+    (is = 2 (length (getf summary :measurements)))
+    (is eq :unknown (getf summary :terminal-unicode))
+    (is = 286 (getf summary :eligible))
+    (is = 44 (getf summary :oracle-only))
+    (true (getf summary :ucd-files))
+    (let ((ascii (find "ASCII" (getf summary :categories) :test #'equal
+                       :key (lambda (item) (getf item :category)))))
+      (is = 1 (getf ascii :agreement))
+      (is = 1 (getf ascii :observed))
+      (is = 2 (getf ascii :selected)))
+    (uiop:with-temporary-file (:pathname path)
+      (t::write-unicode-width-summary (list pass missing) path)
+      (with-open-file (stream path)
+        (let ((*read-eval* nil))
+          (is equal summary (read stream))
+          (is eq :eof (read stream nil :eof)))))))
+
+(define-test unicode-width-summary-keeps-expectation-profiles
+  :parent "report"
+  (let* ((wcwidth (t::make-result :test-id "wcwidth-spec/width/marks#u000061-000301-000308"
+                                 :expected '(:width :sample :u000061-000301-000308 :advance 1)
+                                 :observed '(:width :advance 1 :mode-2027 2) :outcome :pass))
+         (core (t::make-result :test-id "terminal-unicode-core/width/clusters#scored"
+                              :expected '(:width :sample :u000061-000301-000308 :advance 1)
+                              :observed '(:width :advance 2 :mode-2027 1) :outcome :fail))
+         (summary (t::unicode-width-summary (list wcwidth core wcwidth))))
+    (is = 2 (getf summary :selected))
+    (is = 2 (length (getf summary :measurements)))
+    (is equal '("terminal-unicode-core" "wcwidth-spec")
+        (mapcar (lambda (item) (getf item :standard)) (getf summary :measurements)))
+    (is equal '(:fail :pass)
+        (mapcar (lambda (item) (getf item :outcome)) (getf summary :measurements)))
+    (true (every (lambda (item) (= 1 (getf item :selected))) (getf summary :categories)))
+    (is equal summary (t::unicode-width-summary (list core wcwidth)))))
+
+(define-test unicode-width-summary-keeps-precondition-failures
+  :parent "report"
+  (let* ((catalog (t::load-catalog))
+         (case (first (t::behaviour-tests
+                        (t::find-behaviour catalog "terminal-unicode-core/width/clusters"))))
+         (result (t::run-case (make-fake-session) case '(:geometry (24 80))))
+         (summary (t::unicode-width-summary (list result))))
+    (is eq :unobservable (t::result-outcome result))
+    (false (eq :width (first (t::result-expected result))))
+    (is = 1 (getf summary :selected))
+    (is = 1 (length (getf summary :measurements)))
+    (let ((page (t::render-markdown
+                 (t::make-document :blocks (t::acquisition-width-blocks (list result) catalog)) nil)))
+      (true (search "44 are oracle-only" page))
+      (true (search "0 / 0 | 0 / 1" page)))
+    (true (every (lambda (item) (and (= 1 (getf item :selected))
+                                    (zerop (getf item :observed))
+                                    (zerop (getf item :agreement))))
+                 (getf summary :categories)))))
+
+(define-test unicode-width-summary-numerical-agreement-and-duplicate-order
+  :parent "report"
+  (let* ((pass (t::make-result :test-id "wcwidth-spec/width/narrow#scored"
+                              :expected '(:width :sample :u000041 :advance 1)
+                              :observed '(:width :advance 1 :mode-2027 2) :outcome :pass))
+         (failed (copy-structure pass)))
+    (setf (t::result-test-id failed) "wcwidth-spec/width/narrow#demo"
+          (t::result-outcome failed) :error)
+    (let* ((summary (t::unicode-width-summary (list pass failed)))
+           (ascii (find "ASCII" (getf summary :categories) :test #'equal
+                        :key (lambda (item) (getf item :category)))))
+      (is = 1 (getf summary :selected))
+      (is = 1 (getf ascii :agreement))
+      (is = 1 (getf ascii :observed))
+      (is eq :error (getf (first (getf summary :measurements)) :outcome))
+      (is equal summary (t::unicode-width-summary (list failed pass))))
+    (setf (t::result-outcome failed) :pass
+          (t::result-observed failed) '(:width :advance 1 :mode-2027 :unknown))
+    (is equal (t::unicode-width-summary (list pass failed))
+              (t::unicode-width-summary (list failed pass)))))
+
+(define-test indexed-acquisition-reachability
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (run (report-run catalog "xterm-102" "fixture"))
+           (relative "xterm-102/references/fixture/run.lisp")
+           (path (merge-pathnames relative (merge-pathnames "results/" root)))
+           (index (merge-pathnames "results/acquisitions.lisp" root)))
+      (t::write-run run path)
+      (let ((link (t::generation-target path root run)))
+        (is equal (concatenate 'string "results/" relative) (t::target-path link :markdown))
+        (is equal "cards/generations/xterm-102/fixture.txt" (t::target-path link :html)))
+      (t::write-data-forms (list (list relative :legacy)) index)
+      (is equal "references/fixture/run" (t::reference-run-name path "xterm-102" root))
+      (is equal path (t::run-file-for root '(:subject "xterm-102" :run "references/fixture/run")))
+      (false (t::run-file-for root '(:subject "xterm-102" :run "../fixture/run")))
+      (is equal (list (concatenate 'string "results/" relative))
+          (t::prune-runs catalog root :stream (make-broadcast-stream)))
+      (t::write-data-forms (list (list relative :pair)) index)
+      (fail (t::map-acquisitions root #'list))
+      (t::write-data-forms nil index)
+      (fail (t::map-acquisitions root #'list)))))
+
+(define-test current-execution-status
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((id "h/cursor/cup") (path "standards/h/behaviours/cursor.lisp")
+           (file (merge-pathnames path root))
+           (catalog (verification-catalog :verified nil))
+           (behaviour (t::find-behaviour catalog id))
+           (scope "h"))
+      (t::write-text-file file "fixture rule")
+      (setf (t::catalog-root catalog) root (gethash id (t::catalog-locations catalog)) file)
+      (labels ((vote (subject name pin observed &optional (outcome :pass))
+                 (let* ((result (t::make-result :behaviour-id id :test-id "h/cursor/cup#one" :outcome outcome
+                                                :tier 1 :observed observed :subject subject :run-id name))
+                        (run (t::make-run :id name :subject subject :standard-id "h" :results (list result)
+                                          :e2e (and pin `(:pins (:catalog ((,path ,pin)))))))
+                        (output (report-run-path root subject name)))
+                   (t::write-run run output)
+                   (when pin (t::e2e-write-completion output name (list (t::result-test-id result))
+                                                      (list (file-namestring output))))
+                   (list :subject subject :run name :outcome :pass :tier 1)))
+               (status (recorded &rest votes)
+                 (setf (t::catalog-current-support catalog) nil
+                       (t::behaviour-status behaviour) recorded
+                       (t::catalog-verifications catalog)
+                       (list (t::make-verification-record :behaviour id :standard scope :status recorded
+                                                          :source-audit '(:result :confirmed) :reference votes)))
+                 (t::effective-status catalog behaviour scope)))
+        (let* ((pin (t::e2e-sha256-file file)) (seen '(:cursor 1 1))
+               (pass (vote "sim" "current" pin seen))
+               (unpinned (vote "sim" "legacy" nil seen))
+               (changed (vote "sim" "older" (make-string 64 :initial-element #\0) seen))
+               (unexercised (vote "sim" "skipped" pin nil))
+               (wrong (vote "sim" "disagrees" pin seen :fail))
+               (xterm (vote "xterm-420" "current" pin seen))
+               (ghostty (vote "ghostty-vt" "current" pin seen)))
+          (is eq :verified (status :verified pass unpinned))
+          (is eq :verified-provisional (status :verified-provisional pass))
+          (is eq :draft (status :draft pass))
+          (dolist (claim '(:verified :verified-provisional))
+            (dolist (bad (list unpinned changed unexercised wrong))
+              (is eq :awaiting-reverification (status claim bad))))
+          (dolist (q1 '("dec-vt102" "dec-vt220"))
+            (setf scope q1 (gethash q1 (t::catalog-standards catalog))
+                  (t::make-standard :id q1 :reference-impl '(:subjects (:xterm-420) :stand-in t)))
+            (is eq :verified (status :verified xterm ghostty))
+            (is eq :awaiting-reverification (status :verified xterm))
+            (is eq :awaiting-reverification (status :verified ghostty))
+            (setf (t::standard-reference-impl (t::find-standard catalog q1))
+                  '(:subjects () :unavailable-reference "No original" :cross-check (:ghostty-vt)))
+            (is eq :awaiting-reverification (status :verified xterm ghostty)))
+          (setf scope "h")
+          (t::write-text-file file "changed fixture rule")
+          (is eq :awaiting-reverification (status :verified pass)))))))

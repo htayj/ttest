@@ -10,6 +10,8 @@ The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a 
 
 ![A VT52 jump past the edge keeps that coordinate as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated) (stand-in)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`</sub>
 
 *Caveat:* Stand-in: the VT52 mode of genuine DEC VT100 firmware running in an emulator (terminal-simulator), not a VT52; MAME's vt52 driver replaces it when ROMs are available. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.
@@ -50,10 +52,14 @@ Captured on **Genuine VT100 firmware (emulated) (stand-in)** <sub>`terminal-simu
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Appendix A, VT52 Emulation, A.7 Control Functions, DIRECT CURSOR ADDRESS (note 1 and Algorithm, p. A-28: each coordinate outside its range is not changed)
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status verified-provisional · origin dec-vt52 · home `dec-vt52` · sequences `ESC YPlPc`</sub>
+<sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt52 · home `dec-vt52` · sequences `ESC YPlPc`</sub>

@@ -10,6 +10,8 @@ The heading and explanation remain on screen. The terminal was asked for the cur
 
 ![The compatibility command chooses the reply prefix as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as an eight-bit VT220 (stand-in)** <sub>`xterm-220-8bit 412` · run `2026-11-15T221217Z-1afc`, 2026-11-15T22:12:17Z, test `dec-vt220/level/decscl-pc-selects-reply-form#demo`</sub>
 
 *Caveat:* Stand-in: xterm configured as an eight-bit VT220, not DEC VT220 firmware.
@@ -40,6 +42,8 @@ Captured on **xterm acting as an eight-bit VT220 (stand-in)** <sub>`xterm-220-8b
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 4, DECSCL, p. 22
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — Chapter 4, 4.3
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/level/decscl-pc-selects-reply-form` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DECSCL: CSI Pl;Pc" p`</sub>
+<sub>`dec-vt220/level/decscl-pc-selects-reply-form` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt220 · home `dec-vt220` · sequences `DECSCL: CSI Pl;Pc" p`</sub>

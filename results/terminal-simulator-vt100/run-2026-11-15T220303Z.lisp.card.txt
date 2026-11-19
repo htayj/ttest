@@ -6,64 +6,64 @@ routes: decrqm :unanswered  decrqss :unanswered  decrqpsr :unanswered  policy ni
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  ecma-48                      100% (16/16)       100% (16/16)        16    16     0     0     0     0     0     0
-  ecma-48 (own)                100% (16/16)       100% (16/16)        16    16     0     0     0     0     0     0
+  ecma-48                      —                  —                    0     0     0     0     0     0     0     0
+  ecma-48 (own)                —                  —                    0     0     0     0     0     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  ecma-48                      70% (21/30)        57.7% (30/52)       52    21     9     0     0    22     0     0
-  ecma-48 (own)                70% (21/30)        57.7% (30/52)       52    21     9     0     0    22     0     0
+  ecma-48                      —                  0% (0/1)             1     0     0     0     0     1     0     0
+  ecma-48 (own)                —                  0% (0/1)             1     0     0     0     0     1     0     0
 
 behaviours
-  pass             ecma-48/controls/bs-moves-back-one-position        draft
-  pass             ecma-48/controls/cr-moves-to-line-home             draft
-  pass             ecma-48/controls/lf-moves-to-following-line        draft
-  pass             ecma-48/controls/vt-preserves-character-position   draft
-  pass             ecma-48/controls/ff-preserves-character-position   draft
-  unobservable     ecma-48/controls/bel-leaves-screen-content-unchanged draft
-  pass             ecma-48/cursor/cup                                 verified
-  pass             ecma-48/cursor/cup-default-parameters              verified
-  pass             ecma-48/cursor/cuu-moves-cursor-up                 verified
-  pass             ecma-48/cursor/cud-moves-cursor-down               verified
-  pass             ecma-48/cursor/cuf-moves-cursor-right              verified
-  pass             ecma-48/cursor/cub-moves-cursor-left               verified
-  pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column verified
-  fail             ecma-48/cursor/cha-moves-cursor-to-column          verified-provisional
-  fail             ecma-48/cursor/hpa-moves-cursor-to-column          verified-provisional
-  fail             ecma-48/cursor/vpa-moves-cursor-to-line            verified-provisional
-  fail             ecma-48/cursor/cnl-moves-to-start-of-later-line    verified-provisional
-  fail             ecma-48/cursor/cpl-moves-to-start-of-earlier-line  verified-provisional
-  fail             ecma-48/cursor/hpr-moves-cursor-right              verified-provisional
-  fail             ecma-48/cursor/vpr-moves-cursor-down               verified-provisional
-  fail             ecma-48/cursor/cht-moves-to-later-tab-stop         verified-provisional
-  fail             ecma-48/cursor/cbt-moves-to-earlier-tab-stop       verified-provisional
-  unobservable     ecma-48/edit/ich-inserts-blank-characters          verified-provisional
-  unobservable     ecma-48/edit/dch-deletes-characters                verified-provisional
-  unobservable     ecma-48/edit/il-inserts-blank-lines                verified-provisional
-  unobservable     ecma-48/edit/dl-deletes-lines                      verified-provisional
-  unobservable     ecma-48/edit/irm-inserts-written-characters        verified-provisional
-  unobservable     ecma-48/erase/ed-zero-erases-to-end-of-screen      verified-provisional
-  unobservable     ecma-48/erase/ed-one-erases-from-start-of-screen   verified-provisional
-  unobservable     ecma-48/erase/ed-two-erases-whole-screen           verified-provisional
-  unobservable     ecma-48/erase/el-zero-erases-to-end-of-line        verified-provisional
-  unobservable     ecma-48/erase/el-one-erases-from-start-of-line     verified-provisional
-  unobservable     ecma-48/erase/el-two-erases-whole-line             verified-provisional
-  unobservable     ecma-48/erase/ech-erases-characters-at-cursor      verified-provisional
-  pass             ecma-48/reports/cpr-reply                          verified
-  pass             ecma-48/reports/da-request-answered                verified
-  pass             ecma-48/reports/dsr-five-answered-with-status      verified
-  unobservable     ecma-48/scroll/su-moves-content-up                 verified-provisional
-  unobservable     ecma-48/scroll/sd-moves-content-down               verified-provisional
-  unobservable     ecma-48/scroll/su-sd-leave-cursor-in-place         verified-provisional
-  pass             ecma-48/scroll/nel-moves-to-start-of-next-line     verified
-  pass             ecma-48/scroll/ri-moves-cursor-up-one-line         verified
-  unobservable     ecma-48/sgr/sgr-one-selects-bold                   verified-provisional
-  unobservable     ecma-48/sgr/sgr-four-selects-underline             verified-provisional
+  pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/cr-moves-to-line-home             Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/lf-moves-to-following-line        Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/vt-preserves-character-position   Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/ff-preserves-character-position   Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cup-default-parameters              Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cuu-moves-cursor-up                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cud-moves-cursor-down               Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cuf-moves-cursor-right              Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cub-moves-cursor-left               Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column Awaiting re-verification (recorded: verified)
+  fail             ecma-48/cursor/cha-moves-cursor-to-column          Awaiting re-verification (recorded: verified-provisional)
+  fail             ecma-48/cursor/hpa-moves-cursor-to-column          Awaiting re-verification (recorded: verified-provisional)
+  fail             ecma-48/cursor/vpa-moves-cursor-to-line            Awaiting re-verification (recorded: verified-provisional)
+  fail             ecma-48/cursor/cnl-moves-to-start-of-later-line    Awaiting re-verification (recorded: verified-provisional)
+  fail             ecma-48/cursor/cpl-moves-to-start-of-earlier-line  Awaiting re-verification (recorded: verified-provisional)
+  fail             ecma-48/cursor/hpr-moves-cursor-right              Awaiting re-verification (recorded: verified-provisional)
+  fail             ecma-48/cursor/vpr-moves-cursor-down               Awaiting re-verification (recorded: verified-provisional)
+  fail             ecma-48/cursor/cht-moves-to-later-tab-stop         Awaiting re-verification (recorded: verified-provisional)
+  fail             ecma-48/cursor/cbt-moves-to-earlier-tab-stop       Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/ich-inserts-blank-characters          Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/dch-deletes-characters                Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/il-inserts-blank-lines                Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/dl-deletes-lines                      Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/irm-inserts-written-characters        Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/ed-zero-erases-to-end-of-screen      Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/ed-one-erases-from-start-of-screen   Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/ed-two-erases-whole-screen           Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/el-zero-erases-to-end-of-line        Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/el-one-erases-from-start-of-line     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/el-two-erases-whole-line             Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/ech-erases-characters-at-cursor      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-48/reports/da-request-answered                Awaiting re-verification (recorded: verified)
+  pass             ecma-48/reports/dsr-five-answered-with-status      Awaiting re-verification (recorded: verified)
+  unobservable     ecma-48/scroll/su-moves-content-up                 Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/scroll/sd-moves-content-down               Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/scroll/su-sd-leave-cursor-in-place         Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/scroll/nel-moves-to-start-of-next-line     Awaiting re-verification (recorded: verified)
+  pass             ecma-48/scroll/ri-moves-cursor-up-one-line         Awaiting re-verification (recorded: verified)
+  unobservable     ecma-48/sgr/sgr-one-selects-bold                   Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/sgr/sgr-four-selects-underline             Awaiting re-verification (recorded: verified-provisional)
   unobservable     ecma-48/sgr/sgr-five-selects-blink                 verified-provisional
-  unobservable     ecma-48/sgr/sgr-seven-selects-negative-image       verified-provisional
-  unobservable     ecma-48/sgr/sgr-zero-cancels-all-renditions        verified-provisional
-  unobservable     ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   verified-provisional
-  pass             ecma-48/tabs/hts-sets-tab-stop                     verified
-  pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        verified
-  pass             ecma-48/tabs/tbc-no-parameter-means-zero           verified
-  pass             ecma-48/tabs/tbc-three-clears-all-stops            verified
+  unobservable     ecma-48/sgr/sgr-seven-selects-negative-image       Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/sgr/sgr-zero-cancels-all-renditions        Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/tabs/hts-sets-tab-stop                     Awaiting re-verification (recorded: verified)
+  pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        Awaiting re-verification (recorded: verified)
+  pass             ecma-48/tabs/tbc-no-parameter-means-zero           Awaiting re-verification (recorded: verified)
+  pass             ecma-48/tabs/tbc-three-clears-all-stops            Awaiting re-verification (recorded: verified)
+  unobservable     ecma-48/controls/bel-leaves-screen-content-unchanged unknown

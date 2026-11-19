@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|Colours for bold, underlined or reverse text (VT525)                            |
+|                                                                                |
+|The terminal was told to show reverse text as colour 1 (red) on colour 6        |
+|(cyan) when it uses its alternate colour mode, then asked for that setting.     |
+|                                                                                |
+|Correct answer:      DECRQSS "2,}" answered "2;1;6,}"                           |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

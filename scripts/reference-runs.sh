@@ -176,7 +176,7 @@ done
 if [ "$import" = 1 ]; then
   for entry in "${runs[@]}"; do
     IFS='|' read -r _ _ out <<<"$entry"
-    if ! "$root/bin/ttest" library --import-exemplars "$out"; then
+    if ! "$root/bin/ttest" library --import-exemplars "$out" --site "${TTEST_SITE_DIRECTORY:-$root/_site}"; then
       echo "FAILED: exemplar import for $out" >&2
       import_failures=$((import_failures + 1))
     fi

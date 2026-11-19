@@ -183,3 +183,27 @@
   (dolist (pattern '((:or) (:or (:bogus)) (:dcs :payload (:hex 0))
                      (:csi :terminator :st) (:csi :introducer :bad)))
     (fail (t::check-pattern pattern) 't::protocol-error)))
+
+(define-test match-sgr-rendition-reset-order
+  :parent match
+  (let ((pattern '(:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 2))))
+    (dolist (payload '("2m" "0;22;2m" "1;22;2m" "2;2m" ";2m"))
+      (true (t::match-reply pattern (parsed-reply +test-esc+ "P1$r" payload +test-esc+ "\\"))))
+    (dolist (payload '("2;22m" "2;0m" "1;2m" "0;22;1m" "2;31m" "2:1m" "-2m" "2mX"))
+      (false (t::match-reply pattern (parsed-reply +test-esc+ "P1$r" payload +test-esc+ "\\"))))
+    (false (t::match-reply pattern (parsed-reply +test-esc+ "P0$r2m" +test-esc+ "\\")))
+    (false (t::match-reply '(:dcs :params (1) :intermediate "$" :final #\r :payload "2m")
+                            (parsed-reply +test-esc+ "P1$r0;22;2m" +test-esc+ "\\")))
+    (fail (t::check-pattern '(:csi :payload (:sgr-rendition 2))))
+    (fail (t::check-pattern '(:dcs :params (1) :intermediate "$" :final #\r :payload (:sgr-rendition 31))))))
+
+(define-test match-sgr-rendition-permanent-resets
+  :parent match
+  (loop for set in '(1 2 3 4 5 7 8 9)
+        for reset in '(22 22 23 24 25 27 28 29)
+        do (let ((pattern (list :dcs :params '(1) :intermediate "$" :final #\r
+                               :payload (list :sgr-rendition set))))
+             (true (t::match-reply pattern (parsed-reply +test-esc+ "P1$r"
+                     (format nil "0;~D;~Dm" reset set) +test-esc+ "\\")))
+             (false (t::match-reply pattern (parsed-reply +test-esc+ "P1$r"
+                      (format nil "0;~D;~Dm" set reset) +test-esc+ "\\"))))))

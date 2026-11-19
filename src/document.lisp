@@ -9,6 +9,11 @@
   '((:pass . "✅") (:fail . "❌") (:deviant . "⚠️") (:unsupported . "🚫")
     (:refused-by-policy . "🔒") (:unobservable . "❔") (:not-applicable . "➖") (:error . "💥")))
 
+(setf *outcome-markers*
+      (append *outcome-markers* '((:needs-interaction . "input needed")
+                                  (:visual-match . "unchanged") (:visual-mismatch . "changed")
+                                  (:visual-unconfirmed . "incomparable"))))
+
 (defun outcome-marker (outcome)
   (or (cdr (assoc outcome *outcome-markers*)) ""))
 
@@ -102,6 +107,9 @@
   (let ((markdown (eq flavour :markdown)))
     (destructuring-bind (kind &rest arguments) target
       (ecase kind
+        (:acquisition (format nil (if markdown "results/matrix/~A.md" "cards/matrix/~A.html") (first arguments)))
+        (:generation (if markdown (first arguments) (format nil "cards/generations/~A/~A.txt" (second arguments) (third arguments))))
+        (:acquisition-file (if markdown (first arguments) (format nil "cards/media/~A" (second arguments))))
         (:overview
          (values (if markdown "README.md" "index.html") (first arguments)))
         (:library

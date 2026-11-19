@@ -2,6 +2,33 @@
 
 (define-test scorecard)
 
+(define-test escaped-input-observation-inlines
+  :parent scorecard
+  (dolist (observed '((:input :actual #(27 91 57 55 117))
+                      (:input :actual #())
+                      (:input :actual #(13) :outcome :fail :reason "mismatch")
+                      (:input :outcome :unobservable :reason "unsupported")
+                      (:input :actual nil)
+                      (:input)))
+    (let ((text (t::render-markdown-inlines (t::observation-inlines observed) (constantly nil))))
+      (true (search (t::human-input-observation observed) text))
+      (false (position #\Esc text))
+      (false (search "PASS" text))))
+  (let ((text (t::render-markdown-inlines
+                (t::observation-inlines '(:input :actual #(13) :input-source :library-api))
+                (constantly nil))))
+    (true (search "0x0D" text))
+    (true (search "hex: 0D" text))
+    (true (search "library-api" text))))
+
+(define-test public-renderer-paths
+  :parent scorecard
+  (is equal "X11 Xft" (t::public-renderer-name "X11 Xft; mapped /nix/store/package/lib/libXft.so; sha256 abc"))
+  (is equal "CPU pixman" (t::public-renderer-name "CPU pixman; mapped /nix/store/package/lib/libpixman.so; sha256 abc"))
+  (is equal "OpenGL renderer string: llvmpipe (LLVM 21)"
+      (t::public-renderer-name "OpenGL renderer string: llvmpipe (LLVM 21); OpenGL version string: 4.5"))
+  (is equal "recorded renderer" (t::public-renderer-name "/private/renderer")))
+
 (defun scorecard-run (&rest fake-initargs)
   (let ((catalog (fixture-catalog)))
     (values (apply #'runner-run catalog fake-initargs) catalog)))
@@ -130,7 +157,7 @@
     (true (search "# How xterm acting as a VT102 did against DEC VT102" markdown))
     (true (search "set to identify itself as a DEC VT102" markdown))
     (true (search "<sub>ttest scorecard · terminal `xterm-102`" markdown))
-    (true (search "10 behaviours were scored: 6 pass, 3 fail, 1 unobservable." markdown))
+    (true (search "This run recorded outcomes for 10 behaviours: 6 pass, 3 fail, 1 unobservable." markdown))
     (true (scorecard-before-p markdown "## Summary" "<a id=\"ecma-48-cursor-cup\"></a>"))
     (true (scorecard-before-p markdown "<a id=\"ecma-48-cursor-cup\"></a>" "## The numbers"))
     (true (search "| ✅ pass | [Fixture cursor jump](#ecma-48-cursor-cup) | Moves the cursor. |" markdown))
@@ -264,9 +291,9 @@
   (is equal '("results" "xterm-102") (t::card-location (merge-pathnames "results/xterm-102/" (t::system-root))))
   (is equal '("results" "a" "b") (t::card-location (merge-pathnames "results/a/b/" (t::system-root))))
   (is string= "One." (t::first-sentence "One. Two."))
-  (is string= "1 behaviour was scored: 1 pass."
+  (is string= "This run recorded outcomes for 1 behaviour: 1 pass."
       (t::outcome-count-sentence '((:outcome :pass))))
-  (is string= "0 behaviours were scored." (t::outcome-count-sentence '())))
+  (is string= "This run recorded outcomes for 0 behaviours." (t::outcome-count-sentence '())))
 
 (define-test markdown-escaping
   :parent scorecard
@@ -316,8 +343,8 @@
   (with-results-directory (directory)
     (let ((run-path (merge-pathnames "run.lisp" directory))
           (known-path (merge-pathnames "known.lisp" directory)))
-      (let ((gaps (count :pass (t::run-results (scorecard-run :tmux-like t :da1 "?1;2;4c"))
-                         :key #'t::result-outcome :test-not #'eq)))
+      (let ((gaps (length (t::known-entries
+                           (t::known-from-run (scorecard-run :tmux-like t :da1 "?1;2;4c"))))))
       (t::write-run (scorecard-run :tmux-like t :da1 "?1;2;4c") run-path)
       (multiple-value-bind (code output) (scorecard-main "score" (namestring run-path))
         (is = 0 code)
@@ -594,3 +621,47 @@
     (true (search warning (scorecard-markdown-of score)))
     (true (search warning (t::render-html-body (t::scorecard-document score) nil)))
     (is eq :pass (t::result-outcome result))))
+
+(define-test e2e-two-axis-outcomes)
+
+(define-test score-conformance-visual-product
+  :parent e2e-two-axis-outcomes
+  (let ((catalog (scorecard-fixture-text (fixture-catalog))))
+    (dolist (outcome '(nil :pass :fail :deviant :unsupported :not-applicable :unobservable
+                       :needs-interaction :refused-by-policy :error))
+      (dolist (visual '(nil :visual-match :visual-mismatch :visual-unconfirmed))
+        (let* ((run (scorecard-run)) (result (first (t::run-results run))))
+          (setf (t::run-results run) (list result)
+                (t::result-conformance result) (and outcome (list :outcome outcome :tier 1))
+                (t::result-visual result) (and visual (list (list :snapshot "demo" :outcome visual :tier 4))))
+          (t::project-result result)
+          (let* ((score (t::score-run run catalog))
+                 (entry (first (getf score :behaviours)))
+                 (row (first (getf score :provisional))))
+            (is eq (or outcome :unobservable) (getf entry :outcome))
+            (is eq visual (getf entry :visual))
+            (is = (if (member outcome '(:pass :fail :deviant :unsupported)) 1 0) (getf row :determinable))
+            (is = (if (eq outcome :pass) 1 0) (getf row :pass))
+            (is = (if (member outcome '(:fail :deviant :unsupported)) 1 0)
+                (length (t::known-entries (t::known-from-run run))))))))))
+
+(define-test width-observation-labels
+  :parent scorecard
+  (let ((expected (t::render-markdown-inlines
+                    (t::expectation-inlines '(:width :sample :fixture :advance 2)) (constantly nil)))
+        (observed (t::render-markdown-inlines
+                    (t::observation-inlines '(:width :sample :fixture :advance 1 :mode-2027 3)) (constantly nil))))
+    (true (search "Expected advance: 2 cells" expected))
+    (true (search "Observed advance: 1 cells" observed))
+    (true (search "mode 2027: 3" observed))))
+
+(define-test width-summary-shows-unobserved-selected-samples
+  :parent scorecard
+  (let* ((result (t::make-result :test-id "terminal-unicode-core/width/clusters#scored"
+                                :outcome :unobservable :expected '(:mode (:dec 2027) :set)))
+         (blocks (t::unicode-width-summary-blocks (list (list :results (list result)))))
+         (markdown (t::render-markdown (t::make-document :blocks blocks) nil)))
+    (true blocks)
+    (true (search "| standard | category | sample agreement | observed |" markdown))
+    (true (search "terminal-unicode-core" markdown))
+    (true (search "| 0/0 | 0/1 |" markdown))))

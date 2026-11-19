@@ -10,6 +10,8 @@ Row 6 alternates: a short line, the word text, another short line, the word text
 
 ![Flipping between the two character sets as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`</sub>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. The VT100 is an implementer of ECMA-35 designation, not the standard itself, and the DEC special graphics set (a private set, final byte 0) is the test vehicle.
@@ -53,11 +55,15 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | XTerm extensions (xterm-originated control functions, modes and protocols) | ❔ unobservable | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | DEC VT520 / VT525 (DEC Level 5) | ❔ unobservable | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [ECMA-35 Character Code Structure and Extension Techniques](https://ecma-international.org/wp-content/uploads/ECMA-35_6th_edition_december_1994.pdf), 6th edition, December 1994 — 9.3.1 SHIFT-IN, SHIFT-OUT, LOCKING-SHIFT TWO, and LOCKING-SHIFT THREE (each locking shift invokes the set last designated as the element into GL), p. 23
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.1, Table 3-10 Control Characters, SO and SI
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status verified-provisional · origin ecma-35 · home `ecma-35` · sequences `ESC )0NAMESCS`, `ESC (BNAMESCS`, `SO`, `SI`</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · origin ecma-35 · home `ecma-35` · sequences `ESC )0NAMESCS`, `ESC (BNAMESCS`, `SO`, `SI`</sub>

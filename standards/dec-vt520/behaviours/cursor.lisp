@@ -40,7 +40,7 @@
                     (:show-observation :at (8 1) :label "Terminal answered:   ")
                     (:send (:csi "10;61" #\H))
                     (:expect-cursor 10 61)
-                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (362 119 6 13))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region-cells (10 61 10 61))))
             :restore ((:send (:csi "2 " #\q))))))
 
 (behaviour :id dec-vt520/cursor/decscusr-selects-block-styles :origin :dec-vt510
@@ -84,7 +84,7 @@
                     (:show-observation :at (7 1) :label "Terminal answered:   ")
                     (:send (:csi "9;73" #\H))
                     (:expect-cursor 9 73)
-                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (434 106 6 13))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region-cells (9 73 9 73))))
             :restore ((:send (:csi "2 " #\q))))))
 
 (behaviour :id dec-vt520/cursor/decscusr-selects-underline-styles :origin :dec-vt510
@@ -129,5 +129,5 @@
                     (:show-observation :at (8 1) :label "Terminal answered:   ")
                     (:send (:csi "10;68" #\H))
                     (:expect-cursor 10 68)
-                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (404 119 6 13))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region-cells (10 68 10 68))))
             :restore ((:send (:csi "2 " #\q))))))

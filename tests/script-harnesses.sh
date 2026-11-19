@@ -26,7 +26,7 @@ SH
 cat >"$work/mocks/xterm" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
-printf 'LANG=%s\n' "$LANG" >>"$HARNESS_LOG"
+printf 'LANG=%s\n' "${LANG-}" >>"$HARNESS_LOG"
 printf '%s\n' "$@" >>"$HARNESS_LOG"
 while [ "$1" != -e ]; do shift; done
 shift
@@ -55,6 +55,11 @@ case "$1" in
 esac
 SH
 chmod +x "$work"/mocks/* "$work/bin/ttest"
+if [ ! -x /usr/bin/env ]; then
+  for script in "$work"/mocks/* "$work"/bin/ttest "$work"/scripts/*.sh; do
+    sed -i "1s|^#!/usr/bin/env bash|#!$(command -v bash)|" "$script"
+  done
+fi
 export PATH="$work/mocks:$PATH" HARNESS_LOG="$work/invocations" TTEST_LOG="$work/ttest-invocations"
 unset DISPLAY
 "$work/scripts/run-xterm.sh" xterm-220-8bit dec-vt220 -- --max-level 2 >"$work/run.log"
@@ -67,7 +72,7 @@ DISPLAY=:small "$work/scripts/run-xterm.sh" xterm-220-8bit dec-vt220 >"$work/sma
 status=0
 "$work/scripts/reference-runs.sh" dec-vt520 >"$work/reference.log" 2>&1 || status=$?
 [ "$status" = 1 ]
-rg -q 'summary: 1 reference runs, 0 run failures, 1 exemplar import failures' "$work/reference.log"
+rg -q 'summary: 1 reference runs, 0 run failures, 1 exemplar import failures' "$work/reference.log" || { cat "$work/reference.log" >&2; exit 1; }
 "$work/scripts/reference-runs.sh" --no-import dec-vt520 >"$work/no-import.log" 2>&1
 rg -q 'summary: 1 reference runs, 0 run failures, 0 exemplar import failures' "$work/no-import.log"
 rg -q -- '^--include-draft$' "$TTEST_LOG"
@@ -86,3 +91,71 @@ TTEST_INCLUDE_DRAFT=0 "$work/scripts/run-ghostty-vt.sh" ecma-48 >"$work/ghostty.
 rg -q '^ecma-48$' "$TTEST_LOG"
 ! rg -q -- '^--include-draft$' "$TTEST_LOG"
 echo 'subject harness checks passed: Xvfb geometry, subject resources, importer failures, standard selection, draft filtering'
+python3 -I - "$root" "$work" <<'PY'
+import hashlib
+import json
+import pathlib
+import runpy
+import sys
+
+module = runpy.run_path(str(pathlib.Path(sys.argv[1]) / 'scripts/evidence-inventory.py'))
+inventory = module['inventory']
+root = pathlib.Path(sys.argv[2]) / 'inventory'
+(root / 'results').mkdir(parents=True)
+(root / 'library').mkdir()
+(root / 'site').mkdir()
+(root / 'results/a.png').write_bytes(b'old')
+(root / 'library/a.png').write_bytes(b'old')
+(root / 'library/b.png').write_bytes(b'new image')
+(root / 'site/index.html').write_text('site', encoding='utf-8')
+oid = hashlib.sha1(b'blob 3\0old').hexdigest()
+def fake_git(root, *args, data=None):
+    if args[0] == 'rev-parse':
+        return b'sha1\n'
+    if args[0] == 'ls-tree':
+        return ('100644 blob ' + oid + '\tresults/a.png\0').encode()
+    if args[0] == 'count-objects':
+        return b'size-pack: 2\n'
+    raise AssertionError(args)
+inventory.__globals__['git'] = fake_git
+result = inventory(root, root / 'site')
+assert result == inventory(root, root / 'site')
+assert result['file_count'] == 3
+assert result['logical_bytes'] == 15
+assert result['unique_content_bytes'] == 12
+assert result['new_unique_bytes'] == 9
+assert result['git_size_pack_bytes'] == 2048
+assert result['projected_pack_growth_bytes'] > 9
+assert result['site_bytes'] == 4 and result['site_budget_ok']
+assert inventory(root)['site_budget_ok'] is None
+baseline = root / 'baseline.json'
+baseline.write_text(json.dumps({'schema': 1, 'revision': 'a' * 40,
+                                'sha256': [hashlib.sha256(b'old').hexdigest()]}))
+def no_git(*args, **kwargs):
+    raise AssertionError('Git used with pinned baseline')
+inventory.__globals__['git'] = no_git
+pinned = inventory(root, root / 'site', baseline)
+assert pinned['new_unique_bytes'] == result['new_unique_bytes']
+assert pinned['unique_content_bytes'] == result['unique_content_bytes']
+assert pinned['projected_pack_growth_bytes'] == result['projected_pack_growth_bytes']
+assert pinned['git_size_pack_bytes'] is None and pinned['projected_pack_bytes'] is None
+assert pinned['baseline'] == 'a' * 40
+baseline.write_text('{"schema": 0}')
+try:
+    inventory(root, root / 'site', baseline)
+except ValueError:
+    pass
+else:
+    raise AssertionError('invalid baseline accepted')
+inventory.__globals__['git'] = fake_git
+(root / 'library/large.gif').write_bytes(b'x' * (512 * 1024 + 1))
+assert inventory(root)['oversized_files'] == ['library/large.gif']
+(root / 'results/link.png').symlink_to(root / 'library/b.png')
+try:
+    inventory(root)
+except ValueError:
+    pass
+else:
+    raise AssertionError('symlink accepted')
+print('evidence inventory checks passed: 17')
+PY

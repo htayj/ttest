@@ -10,6 +10,8 @@ The whole top part of the screen, from the title down to the row of digit groups
 
 ![Keeping the screen when switching between 80 and 132 columns as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt520/modes/decncsm-keeps-screen-on-column-change#demo`</sub>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware. xterm changes its window size to switch to 132 columns.
@@ -29,6 +31,8 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 - [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECCOLM—Selecting 80 or 132 Columns per Page, Notes on DECCOLM, p. 5-34
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI ? Pm h, Ps = 9 5, Do not clear screen when DECCOLM is set/reset (DECNCSM), VT510 and up
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt520/modes/decncsm-keeps-screen-on-column-change` · status verified-provisional · origin dec-vt510 · home `dec-vt520` · sequences `DECNCSM: CSI ?95 h`, `DECCOLM: CSI ?3 h`</sub>
+<sub>`dec-vt520/modes/decncsm-keeps-screen-on-column-change` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt510 · home `dec-vt520` · sequences `DECNCSM: CSI ?95 h`, `DECCOLM: CSI ?3 h`</sub>

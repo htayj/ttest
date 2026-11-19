@@ -588,3 +588,116 @@
     (dolist (form '((:esc "(B") (:esc ")B") (:c0 :si) (:csi "4" #\l)
                     (:csi "0" #\m) (:csi "0\"" #\q)))
       (false (search (t::encode-form form) (t::result-transcript result))))))
+
+(define-test geometry-intent-decoder
+  :parent session
+  (is equal '((:rows nil :cols 132) (:rows nil :cols 80)
+              (:rows nil :cols 132) (:rows 49 :cols nil)
+              (:rows 30 :cols 100) (:rows 40 :cols nil))
+      (t::decode-geometry-intents
+       (t::join-octets (mapcar #'t::encode-form
+                              '((:csi "?3" #\h) (:csi "?3" #\l) (:csi "132$" #\|)
+                                (:csi "49*" #\|) (:csi "8;30;100" #\t) (:csi "40" #\t))))))
+  (false (t::decode-geometry-intents (t::encode-form '(:text "hello"))))
+  (false (t::decode-geometry-intents (t::encode-form '(:csi "18" #\t))))
+  (is equal '((:rows nil :cols nil))
+      (t::decode-geometry-intents (t::encode-form '(:csi "8;0;0" #\t)))))
+
+(define-test raw-session-ownership
+  :parent session
+  (let* ((transport (make-instance 't::scripted-transport
+                                    :responder (lambda (bytes) (declare (ignore bytes))
+                                                 (session-bytes 3 27 91 49 59 50 82))))
+         (session (make-instance 't::session :transport transport)))
+    (t::with-transport (open transport)
+      (true (eq open transport))
+      (setf (t::session-input-transaction session) :armed)
+      (t::session-send session '(:text "a"))
+      (false (t::session-unanswered session))
+      (fail (t::session-query session '((:csi "6" #\n))) 't::protocol-error)
+      (fail (t::session-collect session t::*da1-reply-pattern* t::*da1-request*) 't::protocol-error)
+      (fail (t::session-receive session 0) 't::protocol-error)
+      (is = 1 (length (t::scripted-transport-written transport)))
+      (is equalp (session-bytes 3 27 91 49 59 50 82) (t::session-raw-read session 0))
+      (false (t::session-pending session))
+      (is = 2 (length (t::session-io session)))
+      (setf (t::session-input-transaction session) nil)
+      (fail (t::session-raw-read session 0) 't::protocol-error))))
+
+(defvar *geometry-events*)
+
+(defmethod t::controller-geometry-begin ((controller (eql :session-fixture)) session intents)
+  (declare (ignore controller session))
+  (push (list :begin intents) *geometry-events*)
+  :token)
+
+(defmethod t::controller-geometry-end ((controller (eql :session-fixture)) session token dimensions)
+  (declare (ignore controller session))
+  (push (list :end token dimensions) *geometry-events*)
+  1)
+
+(defclass geometry-fixture-transport (t::scripted-transport) ())
+
+(defmethod t::transport-dimensions ((transport geometry-fixture-transport))
+  (declare (ignore transport))
+  '(:rows 24 :cols 80 :pixel-width 800 :pixel-height 456))
+
+(define-test geometry-session-tokens
+  :parent session
+  (let* ((*geometry-events* nil)
+         (transport (make-instance 'geometry-fixture-transport
+                                    :responder (lambda (bytes)
+                                                 (push (list :write bytes) *geometry-events*)
+                                                 (t::empty-octets))))
+         (session (make-instance 't::session :transport transport :controller :session-fixture)))
+    (t::with-transport (open transport)
+      (true (eq open transport))
+      (t::session-send session '(:csi "?3" #\h) '(:csi "?3" #\l))
+      (is equal '(:begin ((:rows nil :cols 132) (:rows nil :cols 80)))
+          (second *geometry-events*))
+      (is eq :write (first (first *geometry-events*)))
+      (is eq :token (t::session-geometry-token session))
+      (fail (t::session-send session '(:csi "132$" #\|)) 't::protocol-error)
+      (t::session-finish-geometry session)
+      (is equal '(:end :token (24 80)) (first *geometry-events*))
+      (false (t::session-geometry-token session))
+      (is = 1 (t::session-geometry-epoch session))
+      (t::session-send session '(:csi "80$" #\|))
+      (t::session-finish-geometry session)
+      (is = 6 (length *geometry-events*)))))
+
+(define-test external-resize-session-reconciliation
+  :parent session
+  (let* ((transport (make-instance 'geometry-fixture-transport))
+         (controller (t::%make-controller :geometry-epoch 4))
+         (session (make-instance 't::session :transport transport :controller controller
+                                :geometry-epoch 3 :timeout 0.01))
+         (action '(:kind :resize :rows 24 :cols 80))
+         (previous '(:rows 30 :cols 100)))
+    (is = 4 (t::session-reconcile-external-resize
+             session action '(:status :ok :observed (:geometry #(24 80) :geometry-epoch 4)) previous 3))
+    (is = 4 (t::session-geometry-epoch session))
+    (false (t::scripted-transport-written transport))
+    (dolist (observed '((:geometry #(24 80))
+                        (:geometry #(24 80) :geometry-epoch 3)
+                        (:geometry #(24 80) :geometry-epoch 5)
+                        (:geometry #(30 100) :geometry-epoch 4)))
+      (setf (t::session-geometry-epoch session) 3)
+      (fail (t::session-reconcile-external-resize session action (list :status :ok :observed observed) previous 3)
+            t::protocol-error)
+      (is = 3 (t::session-geometry-epoch session)))
+    (setf (t::session-geometry-epoch session) 4)
+    (is = 4 (t::session-reconcile-external-resize
+             session action '(:status :ok :observed (:geometry #(24 80) :geometry-epoch 4))
+             '(:rows 24 :cols 80) 4))
+    (setf (t::controller-geometry-epoch controller) 5)
+    (fail (t::session-reconcile-external-resize
+           session action '(:status :ok :observed (:geometry #(24 80) :geometry-epoch 5))
+           '(:rows 24 :cols 80) 4) t::protocol-error)
+    (is = 4 (t::session-geometry-epoch session))
+    (fail (t::session-reconcile-external-resize
+           session '(:kind :resize :rows 30 :cols 100)
+           '(:status :ok :observed (:geometry #(30 100) :geometry-epoch 5))
+           '(:rows 24 :cols 80) 4) t::protocol-error)
+    (is = 4 (t::session-geometry-epoch session))
+    (false (t::scripted-transport-written transport))))

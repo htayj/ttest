@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 62
++--------------------------------------------------------------------------------+
+|The keypad can send application reports                                         |
+|                                                                                |
+|Gesture: KP-1                                                                   |
+|Expected escaped bytes: ESC O q                                                 |
+|Observed escaped bytes: 1 (fail)                                                |
+|                                                                                |
+|Gesture: KP-ENTER                                                               |
+|Expected escaped bytes: ESC O M                                                 |
+|Observed escaped bytes: (not checked: an earlier step failed)                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

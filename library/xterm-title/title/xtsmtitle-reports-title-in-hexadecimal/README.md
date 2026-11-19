@@ -10,6 +10,8 @@ The title was set to abc. With the hexadecimal setting on, asking for the title 
 
 ![Getting the window title back as hexadecimal digits as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222105Z-2399`, 2026-11-15T22:21:05Z, test `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the title modes come from, so it is the reference itself; the picture shows xterm's text area only, so the titles appear only as the terminal's answers.
@@ -24,6 +26,8 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-title-title-xtsmtitle-reports-title-in-hexadecimal) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI &gt; Pm t, Set one or more features of the title modes (XTSMTITLE), Ps = 1, Query window/icon labels using hexadecimal
@@ -31,6 +35,8 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), &gt; Pm t -&gt; XTSMTITLE (xterm)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Title Modes
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-title/title/xtsmtitle-reports-title-in-hexadecimal` · status verified · origin xterm · home `xterm-title` · sequences `XTSMTITLE: CSI >1 t`, `XTRMTITLE: CSI >1 T`, `XTWINOPS: CSI 21 t`</sub>
+<sub>`xterm-title/title/xtsmtitle-reports-title-in-hexadecimal` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-title` · sequences `XTSMTITLE: CSI >1 t`, `XTRMTITLE: CSI >1 T`, `XTWINOPS: CSI 21 t`</sub>

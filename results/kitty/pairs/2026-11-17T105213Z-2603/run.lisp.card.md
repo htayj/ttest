@@ -1,0 +1,198 @@
+# How kitty in an isolated X11 window did against In-band window resize notifications (DEC 2048)
+
+kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
+
+5 behaviours were scored: 5 pass.
+
+<sub>ttest scorecard · terminal `kitty` 0.50.0 · standard `in-band-resize-2048` · run `2026-11-17T105213Z-2603`</sub>
+
+Scope: cross-check only; this terminal does not declare this claim.
+
+Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid (24
+                                                                                                80); crop (0
+                                                                                                           0
+                                                                                                           800
+                                                                                                           456); environment 9378276076ec3d485f60bd54062638a59c8eaa6ba92a075f6eb9945178dce142.
+
+## Summary
+
+| outcome | behaviour | what it means |
+|---|---|---|
+| ✅ pass | [Remembering the resize-report switch](#in-band-resize-2048-modes-resize-mode-is-stored) | Programs can ask for automatic messages whenever the window size changes. |
+| ✅ pass | [Turning size messages on sends the current size](#in-band-resize-2048-reports-resize-enable-notifies) | A program should learn the current window size as soon as it requests automatic size messages. |
+| ✅ pass | [Turning size messages on again sends another message](#in-band-resize-2048-reports-resize-reenable-notifies) | Asking again for size messages should send the current size again, even though the switch is already on. |
+| ✅ pass | [Resizing the window sends its completed new size](#in-band-resize-2048-reports-resize-completion-notifies) | When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change. |
+| ✅ pass | [Turning size messages off stops automatic updates](#in-band-resize-2048-reports-resize-reset-suppresses) | Turning automatic messages off should stop size-change messages, not stop the terminal answering questions. |
+
+<a id="in-band-resize-2048-modes-resize-mode-is-stored"></a>
+
+## ✅ Remembering the resize-report switch
+
+Programs can ask for automatic messages whenever the window size changes. This example turns that switch on and off and displays the reported off state.
+
+**What you should see:** Terminal answered should say reset (2), matching Correct answer. The initial size message is collected separately before the switch is queried.
+
+![Remembering the resize-report switch on kitty in an isolated X11 window (test demo)](run.lisp.evidence/2026-11-17T105213Z-2603/1/2/captures/in-band-resize-2048-modes-resize-mode-is-stored--demo.png)
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/in-band-resize-2048/modes/resize-mode-is-stored/README.md)
+
+<sub>`in-band-resize-2048/modes/resize-mode-is-stored` · status draft · tests `in-band-resize-2048/modes/resize-mode-is-stored#stored` ✅, `in-band-resize-2048/modes/resize-mode-is-stored#demo` ✅</sub>
+
+<a id="in-band-resize-2048-reports-resize-enable-notifies"></a>
+
+## ✅ Turning size messages on sends the current size
+
+A program should learn the current window size as soon as it requests automatic size messages. This demo enables messages in a 24-row, 80-column window.
+
+**What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
+
+![Turning size messages on sends the current size on kitty in an isolated X11 window (test demo)](run.lisp.evidence/2026-11-17T105213Z-2603/1/4/captures/in-band-resize-2048-reports-resize-enable-notifies--demo.png)
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/in-band-resize-2048/reports/resize-enable-notifies/README.md)
+
+<sub>`in-band-resize-2048/reports/resize-enable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-enable-notifies#notification` ✅, `in-band-resize-2048/reports/resize-enable-notifies#demo` ✅</sub>
+
+<a id="in-band-resize-2048-reports-resize-reenable-notifies"></a>
+
+## ✅ Turning size messages on again sends another message
+
+Asking again for size messages should send the current size again, even though the switch is already on. This demo enables the switch, requests it again, and displays the second request's captured input. An absent first message is checked by a separate rule.
+
+**What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
+
+![Turning size messages on again sends another message on kitty in an isolated X11 window (test demo)](run.lisp.evidence/2026-11-17T105213Z-2603/1/6/captures/in-band-resize-2048-reports-resize-reenable-notifies--demo.png)
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| default | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/in-band-resize-2048/reports/resize-reenable-notifies/README.md)
+
+<sub>`in-band-resize-2048/reports/resize-reenable-notifies` · status draft · tests `in-band-resize-2048/reports/resize-reenable-notifies#notification` ✅, `in-band-resize-2048/reports/resize-reenable-notifies#demo` ✅</sub>
+
+<a id="in-band-resize-2048-reports-resize-completion-notifies"></a>
+
+## ✅ Resizing the window sends its completed new size
+
+When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change. This demo changes the actual window from 24 by 80 to 30 by 100, records that size, and takes a resized picture. A second picture shows the original window size restored, with the captured message still visible.
+
+**What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
+
+![Resizing the window sends its completed new size on kitty in an isolated X11 window (test demo)](run.lisp.evidence/2026-11-17T105213Z-2603/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-resized.png)
+
+![Resizing the window sends its completed new size on kitty in an isolated X11 window (test demo)](run.lisp.evidence/2026-11-17T105213Z-2603/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-restored.png)
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| resized | visual-unconfirmed | capture has no reviewed regression comparison |
+| restored | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/in-band-resize-2048/reports/resize-completion-notifies/README.md)
+
+<sub>`in-band-resize-2048/reports/resize-completion-notifies` · status draft · tests `in-band-resize-2048/reports/resize-completion-notifies#notification` ✅, `in-band-resize-2048/reports/resize-completion-notifies#demo` ✅</sub>
+
+<a id="in-band-resize-2048-reports-resize-reset-suppresses"></a>
+
+## ✅ Turning size messages off stops automatic updates
+
+Turning automatic messages off should stop size-change messages, not stop the terminal answering questions. This demo resizes the actual window with messages off, listens briefly for silence, then separately checks cursor reporting. The resized picture shows the larger window; the restored picture shows the original size again. Both retain the empty-input observation and the separate cursor answer.
+
+**What you should see:** Expected escaped bytes says empty; Observed escaped bytes should show an empty capture, not a size message. The separately labelled channel-health answer should report row 12, column 7.
+
+![Turning size messages off stops automatic updates on kitty in an isolated X11 window (test demo)](run.lisp.evidence/2026-11-17T105213Z-2603/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-resized.png)
+
+![Turning size messages off stops automatic updates on kitty in an isolated X11 window (test demo)](run.lisp.evidence/2026-11-17T105213Z-2603/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-restored.png)
+
+Visual regression: visual-unconfirmed. This compares a reviewed baseline, not conformance.
+
+| snapshot | regression | reason |
+|---|---|---|
+| resized | visual-unconfirmed | capture has no reviewed regression comparison |
+| restored | visual-unconfirmed | capture has no reviewed regression comparison |
+
+The conformance pass covers byte/grid assertions, not visual semantics.
+
+[Compare with the original](../../library/in-band-resize-2048/reports/resize-reset-suppresses/README.md)
+
+<sub>`in-band-resize-2048/reports/resize-reset-suppresses` · status draft · tests `in-band-resize-2048/reports/resize-reset-suppresses#notification` ✅, `in-band-resize-2048/reports/resize-reset-suppresses#demo` ✅</sub>
+
+## The numbers
+
+**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
+
+**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
+
+The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is larger and less certain.
+
+Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
+
+The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+### Headline set
+
+Statuses counted: verified.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| in-band-resize-2048 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| in-band-resize-2048 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Provisional set
+
+Statuses counted: verified, verified-provisional, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| in-band-resize-2048 | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| in-band-resize-2048 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Probe
+
+| | |
+|---|---|
+| run | `2026-11-17T105213Z-2603` |
+| backend | `tty` |
+| nixpkgs | `d5cc6833999746cffdfe0598f7bc801a57b887a9` |
+| catalog | `uncommitted` |
+| device attributes (DA1) | `?62;52;c` |
+| secondary device attributes (DA2) | `>1;4000;50c` |
+| version (XTVERSION) | `kitty(0.50.0)` |
+| screen size | 24 rows × 80 columns, found by asking the window size |
+| DEC level claimed on the wire | Level 2 |
+| mode report (DECRQM) | `:answered` |
+| setting report (DECRQSS) | `:answered` |
+| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
+| xterm policy (OSC 60/61) | `nil` |
+| screen checksum (DECRQCRA) | `:unanswered` |
+
+**How ttest looked at the terminal**
+
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.

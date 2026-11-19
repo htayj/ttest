@@ -10,6 +10,8 @@ The cursor was moved with the one-byte form of the command prefix to row 6, colu
 
 ![The one-byte form of the command prefix works as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as an eight-bit VT220 (stand-in)** <sub>`xterm-220-8bit 412` · run `2026-11-15T221217Z-1afc`, 2026-11-15T22:12:17Z, test `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo`</sub>
 
 *Caveat:* Stand-in: xterm configured as a VT220 with UTF-8 disabled for raw eight-bit controls, not DEC VT220 firmware.
@@ -41,6 +43,8 @@ Captured on **xterm acting as an eight-bit VT220 (stand-in)** <sub>`xterm-220-8b
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — Chapter 4, 4.3 Compatibility Level (DECSCL), Table 4-3, 7 or 8 bits
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — Chapter 4, 4.5 Select C1 Controls ("The terminal always accepts 7-bit or 8-bit forms for C1 controls")
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `9B NAME CSI`</sub>
+<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt220 · home `dec-vt220` · sequences `9B NAME CSI`</sub>

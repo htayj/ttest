@@ -147,6 +147,8 @@
               (card (site-page-text pages "cards/xterm-102/dec-vt102.html"))
               (cup (site-page-text pages "library/ecma-48/cursor/cup/index.html"))
               (library (site-page-text pages "library/index.html")))
+          (dolist (projection (list index (t::readme-text catalog root)))
+            (true (search "Catalogue behaviours (each counted once): verified-provisional: 9; draft: 1." projection)))
           (true (search "<a href=\"cards/xterm-102/dec-vt102.html\"><span class=\"outcome outcome-pass\">✅ pass</span> det 100% (10/10) · cov 100% (10/10)</a>" index))
           (true (search "<a href=\"cards/tmux-in-xterm/dec-vt102.html\">" index))
           (true (search "<p id=\"terminal-xterm-102\"><strong>xterm acting as a VT102</strong>" index))

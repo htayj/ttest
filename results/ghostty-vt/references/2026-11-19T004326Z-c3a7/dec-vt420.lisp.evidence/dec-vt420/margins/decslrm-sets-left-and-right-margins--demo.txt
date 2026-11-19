@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Setting the left and right margins                                              |
+|                                                                                |
+|The side margins were set to columns 10 and 20, and origin mode was turned      |
+|on. L was sent to the first column inside the margins and R to column 99,       |
+|which must stop at the right margin:                                            |
+|                                                                                |
+|                                                                                |
+|        [L.........R]                                                           |
+|                                                                                |
+|L and R should sit just inside the brackets, covering the end dots.             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

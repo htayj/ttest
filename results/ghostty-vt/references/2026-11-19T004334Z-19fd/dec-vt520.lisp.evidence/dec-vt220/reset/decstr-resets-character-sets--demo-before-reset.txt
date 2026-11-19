@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 26
++--------------------------------------------------------------------------------+
+|A soft reset brings back ordinary letters                                       |
+|                                                                                |
+|The line-drawing alphabet turns the letters lqqk into the top of a box:         |
+|                                                                                |
+|                                                                                |
+|Line drawing on:     ┌──┐                                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 33
++--------------------------------------------------------------------------------+
+|Asking how many rows and columns the screen has                                 |
+|                                                                                |
+|The terminal, 24 rows by 80 columns, was asked for the size of its screen.      |
+|                                                                                |
+|Correct answer:      ESC [ 8 ; 2 4 ; 8 0 t   (24 rows, 80 columns)              |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|8 marks the kind of answer. Other numbers, or no answer, are a failure.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

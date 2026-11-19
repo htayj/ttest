@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 59
++--------------------------------------------------------------------------------+
+|Asking which text styles a stretch of the screen has                            |
+|                                                                                |
+|Below, A and B are bold and underlined; C is plain.                             |
+|                                                                                |
+|ABC                                                                             |
+|                                                                                |
+|Styles shared by A and B:                                                       |
+|Correct answer:      ESC [ 0 ; 1 ; 4 m                                          |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|Styles shared by A, B and C:                                                    |
+|Correct answer:      ESC [ 0 m                                                  |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|1 means bold and 4 underline; each pair of lines should match.                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

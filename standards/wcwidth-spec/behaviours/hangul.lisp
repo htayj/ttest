@@ -1,0 +1,41 @@
+(behaviour :id :wcwidth-spec/width/hangul :origin :wcwidth-spec :title
+ "Hangul joining pieces share their base cells" :description
+ "The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check."
+ :plain-title "Hangul joining pieces share their base cells" :explain
+ "The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check."
+ :you-should-see
+ "Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible."
+ :exemplar
+ (:system :ghostty :stand-in t :caveat
+  "Ghostty is a diagnostic illustration only. Numerical reference is the pinned wcwidth algorithm, not this terminal illustration. Compared against Unicode 18.0.0; terminal Unicode version unknown. Missing glyphs are not advance failures.")
+ :sequences ((:csi "?2027" #\l :name "?2027")) :area :rendering :observability (:cursor :mode)
+ :encoding-axis :utf-8 :detection :none :sources
+ ((:doc :wcwidth-spec-doc :where "Width of 0: Hangul Jamo Jungseong and Extended-B; Width of 2"))
+ :status :draft :notes
+ "5 independently measured manifest candidates in this family. Every candidate has its own case; oracle-only candidates are never emitted. Mode 2027 is requested off, without asserting off-mode Core semantics. Compared against Unicode 18.0.0, not a terminal version claim. Missing CPR is unobservable, never zero. The pinned manifest fixes all expected values. The :expect-width step checks cursor advance only after an ASCII control succeeds."
+ :tests
+ ((test :slug :u001100-001161-0011a8 :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l)))
+   :steps
+   ((:expect-width :sample :u001100-001161-0011a8))
+   :restore ((:send (:csi "?2027" #\l))))
+  (test :slug :u00115f :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
+   ((:expect-width :sample :u00115f))
+   :restore ((:send (:csi "?2027" #\l))))
+  (test :slug :u001160 :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
+   ((:expect-width :sample :u001160))
+   :restore ((:send (:csi "?2027" #\l))))
+  (test :slug :u0011ff :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
+   ((:expect-width :sample :u0011ff))
+   :restore ((:send (:csi "?2027" #\l))))
+  (test :slug :u00d7b0 :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
+   ((:expect-width :sample :u00d7b0))
+   :restore ((:send (:csi "?2027" #\l))))
+  (test :slug :demo :kind :cursor :geometry (24 80) :setup ((:send (:csi "?2027" #\l))) :steps
+   ((:send (:csi "2" #\J))
+    (:send (:csi "1;1" #\H) (:text "Hangul joining pieces share their base cells"))
+    (:send (:csi "3;1" #\H) (:text "U+1100 U+1161 U+11A8"))
+    (:send (:csi "5;1" #\H) (:text "Expected advance: 2 cells; expected cursor: row 10 col 12"))
+    (:send (:csi "9;10" #\H) (:text "0123456789ABCDEF"))
+    (:expect-width :sample :u001100-001161-0011a8)
+    (:snapshot))
+   :restore ((:send (:csi "?2027" #\l))))))

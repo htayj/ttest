@@ -1,0 +1,22 @@
+ttest scorecard: xterm 412 against osc8-hyperlinks
+run 2026-11-16T143041Z-9e99  backend tty  nixpkgs unknown  catalog uncommitted
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  osc8-hyperlinks              —                  —                    0     0     0     0     0     0     0     0
+  osc8-hyperlinks (own)        —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  osc8-hyperlinks              — (1/1, n<10)      20% (1/5)            5     1     0     0     0     4     0     0
+  osc8-hyperlinks (own)        — (1/1, n<10)      20% (1/5)            5     1     0     0     0     4     0     0
+
+behaviours
+  unobservable     osc8-hyperlinks/cells/close-already-closed         draft
+  unobservable     osc8-hyperlinks/cells/direct-switch-changes-target draft
+  unobservable     osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor draft
+  unobservable     osc8-hyperlinks/cells/overwrite-clears-link        draft
+  pass             osc8-hyperlinks/parser/st-keeps-control-text-invisible draft

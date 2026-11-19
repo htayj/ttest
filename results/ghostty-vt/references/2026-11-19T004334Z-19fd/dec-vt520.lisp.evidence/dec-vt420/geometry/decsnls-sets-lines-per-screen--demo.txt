@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 24, column 16
++--------------------------------------------------------------------------------+
+|Showing more lines on the screen                                                |
+|                                                                                |
+|The page was made 36 lines long and the screen set to show 36 lines; then       |
+|the terminal was asked how much of the page it displays.                        |
+|                                                                                |
+|Correct answer:      ESC [ 3 6 ; 8 0 ; 1 ; 1 ; 1 " w                            |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|this is line 36                                                                 |
++--------------------------------------------------------------------------------+

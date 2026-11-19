@@ -1,0 +1,47 @@
+ttest scorecard: kitty 0.50.0 against kitty
+run 2026-11-17T094737Z-fb7e  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?62;52;c  DA2 >1;4000;50c  XTVERSION kitty(0.50.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;52;c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty                        100% (26/26)       100% (26/26)        26    26     0     0     0     0     0     0
+  kitty (own)                  —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) 100% (19/19)       100% (19/19)        19    19     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (7/7, n<10)      100% (7/7)           7     7     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty                        100% (26/26)       100% (26/26)        26    26     0     0     0     0     0     0
+  kitty (own)                  —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) 100% (19/19)       100% (19/19)        19    19     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (7/7, n<10)      100% (7/7)           7     7     0     0     0     0     0     0
+
+behaviours
+  pass             kitty-keyboard-protocol/keyboard/all-keys-as-escape verified
+  pass             kitty-keyboard-protocol/keyboard/alternate-key-identity verified
+  pass             kitty-keyboard-protocol/keyboard/associated-text   verified
+  pass             kitty-keyboard-protocol/keyboard/clear-selected-flags verified
+  pass             kitty-keyboard-protocol/keyboard/disambiguated-control-i verified
+  pass             kitty-keyboard-protocol/keyboard/disambiguated-escape verified
+  pass             kitty-keyboard-protocol/keyboard/functional-key-table verified
+  pass             kitty-keyboard-protocol/keyboard/independent-screen-stacks verified
+  pass             kitty-keyboard-protocol/keyboard/legacy-enter-exception verified
+  pass             kitty-keyboard-protocol/keyboard/modifier-mask     verified
+  pass             kitty-keyboard-protocol/keyboard/multi-pop         verified
+  pass             kitty-keyboard-protocol/keyboard/nested-stack      verified
+  pass             kitty-keyboard-protocol/keyboard/or-flags          verified
+  pass             kitty-keyboard-protocol/keyboard/pop-default-one   verified
+  pass             kitty-keyboard-protocol/keyboard/push-default-zero verified
+  pass             kitty-keyboard-protocol/keyboard/query-current-flags verified
+  pass             kitty-keyboard-protocol/keyboard/release-event     verified
+  pass             kitty-keyboard-protocol/keyboard/replace-flags     verified
+  pass             kitty-keyboard-protocol/keyboard/stack-underflow   verified
+  pass             kitty-graphics-protocol/graphics/query-rgb-replies verified
+  pass             kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix verified
+  pass             kitty-graphics-protocol/graphics/query-does-not-store verified
+  pass             kitty-graphics-protocol/graphics/transmission-acknowledged verified
+  pass             kitty-graphics-protocol/graphics/placement-acknowledged verified
+  pass             kitty-graphics-protocol/graphics/missing-image-enoent verified
+  pass             kitty-graphics-protocol/graphics/delete-frees-image verified

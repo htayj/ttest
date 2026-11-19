@@ -26,6 +26,8 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT320**
 - [VT330/VT340 Text Programming EK-VT3XX-TP-002](https://bitsavers.org/pdf/dec/terminal/vt340/EK-VT3XX-TP-002_VT330_VT340_Text_Programming_198805.pdf), EK-VT3XX-TP-002, May 1988 — Chapter 12, Cursor Information Report (DECCIR), Satt, p. 213
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, 5.13.2 Terminal State Interrogation, DECCIR, Satt, p. 5-200
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
 <sub>`dec-vt320/reports/deccir-reports-character-protection` · status draft · origin dec-vt320 · home `dec-vt320` · sequences `DECRQPSR: CSI 1$ w`, `DCS 1$uPr;Pc;Pp;Srend;Satt;Sflag;Pgl;Pgr;Scss;Sdesig ST`, `DECSCA: CSI Ps" q`</sub>

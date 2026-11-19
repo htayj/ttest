@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 1
++--------------------------------------------------------------------------------+
+|A soft reset makes new text plain and erasable again                            |
+|                                                                                |
+|Bold, underline, blink, reverse and erase protection were switched on,          |
+|then a soft reset; everything written after it is plain and erasable.           |
+|                                                                                |
+|This line must be plain, not in reverse video.                                  |
+|                                                                                |
+|This text must be erased by the selective erase.                                |
+|                                                                                |
+|Row 8 held text written after the reset; it was selectively erased              |
+|and must be empty.                                                              |
+|                                                                                |
+|                                                                                |
+|BLINKING                                                                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

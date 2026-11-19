@@ -10,6 +10,8 @@ The terminal was asked how many colour slots it has for pictures. The line "Term
 
 ![Asking how many colours are available for pictures as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222042Z-aef4`, 2026-11-15T22:20:42Z, test `xterm/queries/xtsmgraphics-answers-in-same-form#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420), which turns xterm's sixel and ReGIS graphics off, so the reference answers with the failure status. xterm is where XTSMGRAPHICS comes from; the picture is xterm's own window.
@@ -22,11 +24,15 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T011431Z.lisp.card.md#xterm-queries-xtsmgraphics-answers-in-same-form) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-16T011431Z.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.png"><img src="../../../../results/xterm-420/run-2026-11-16T011431Z.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-queries-xtsmgraphics-answers-in-same-form) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm/queries/xtsmgraphics-answers-in-same-form--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pi ; Pa ; Pv S, Set or request graphics attribute (XTSMGRAPHICS); "xterm replies with a control sequence of the same form"
 - [xterm(1) manual page](https://invisible-island.net/xterm/manpage/xterm.html), XTerm Patch #412 source snapshot (2026-10-11) — RESOURCES, VT100 Widget Resources, decGraphicsID
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm/queries/xtsmgraphics-answers-in-same-form` · status verified · origin xterm · home `xterm` · sequences `XTSMGRAPHICS: CSI ?1;1;0 S`</sub>
+<sub>`xterm/queries/xtsmgraphics-answers-in-same-form` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm` · sequences `XTSMGRAPHICS: CSI ?1;1;0 S`</sub>

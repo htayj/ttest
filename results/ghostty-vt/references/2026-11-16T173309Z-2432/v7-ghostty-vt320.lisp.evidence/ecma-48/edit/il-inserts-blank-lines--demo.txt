@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Inserting blank rows                                                            |
+|                                                                                |
+|Five numbered lines were written on rows 8 to 12, then two blank rows were      |
+|inserted at row 10. Lines 3, 4 and 5 should have moved two rows down.           |
+|                                                                                |
+|Correct result: line 1, line 2, two empty rows, then lines 3, 4 and 5.          |
+|                                                                                |
+|line 1 (written on row 8)                                                       |
+|line 2 (written on row 9)                                                       |
+|                                                                                |
+|                                                                                |
+|line 3 (written on row 10)                                                      |
+|line 4 (written on row 11)                                                      |
+|line 5 (written on row 12)                                                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|The empty rows should be rows 10 and 11, right below line 2.                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

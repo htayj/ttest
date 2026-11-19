@@ -10,6 +10,8 @@ Three blocks are painted with colours given as red, green and blue amounts: oran
 
 ![Picking any colour by its red, green and blue amounts as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222116Z-2429`, 2026-11-15T22:21:16Z, test `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. The semicolon spelling comes from KDE Konsole; xterm, which adopted it, is the reference here, and the picture is xterm's own window.
@@ -24,11 +26,15 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222116Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour) | Indexed (88/256) and direct-colour SGR 38/48 | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222116Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222116Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-38-2-semicolon-direct-colour) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI Pm m, Character Attributes (SGR), "This variation on ISO-8613-6 is supported for compatibility with KDE konsole", Ps = 3 8 ; 2 ; Pr ; Pg ; Pb and Ps = 4 8 ; 2 ; Pr ; Pg ; Pb
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), m -&gt; SGR
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour` · status verified · origin konsole · home `xterm-extended-sgr-color` · sequences `SGR: CSI 38;2;Pr;Pg;Pb m`, `SGR: CSI 48;2;Pr;Pg;Pb m`</sub>
+<sub>`xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour` · status Awaiting re-verification (recorded: verified-provisional) · origin konsole · home `xterm-extended-sgr-color` · sequences `SGR: CSI 38;2;Pr;Pg;Pb m`, `SGR: CSI 48;2;Pr;Pg;Pb m`</sub>

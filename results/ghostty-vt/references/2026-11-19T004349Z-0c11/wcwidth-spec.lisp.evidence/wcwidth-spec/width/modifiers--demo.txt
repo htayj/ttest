@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 11, column 1
++--------------------------------------------------------------------------------+
+|Skin-tone modifiers attach only to eligible bases                               |
+|                                                                                |
+|U+1F44D U+1F3FB                                                                 |
+|                                                                                |
+|Expected advance: 2 cells; expected cursor: row 10 col 12                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         0123456789ABCDEF                                                       |
+|         👍🏻                                                                   |
+|                                                                                |
+|                                                                                |
+|Observed advance: 4 cells; mode 2027: 2                                         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 17, column 1
++--------------------------------------------------------------------------------+
+|Scrolling the screen content up                                                 |
+|Lines were written on rows 10, 12, 14 and 24, then everything on the screen     |
+|was moved up 3 rows. Each line should sit next to the marker on its right       |
+|naming the row it is on now, 3 rows above the row it was written on.            |
+|                                                                                |
+|                                                                                |
+|This line was written on row 10        <- row 7                                 |
+|                                                                                |
+|This line was written on row 12        <- row 9                                 |
+|                                                                                |
+|This line was written on row 14        <- row 11                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|This line was written on row 24        <- row 21                                |
+|                                       <- row 22, new and empty                 |
+|                                       <- row 23, new and empty                 |
+|                                       <- row 24, new and empty                 |
++--------------------------------------------------------------------------------+

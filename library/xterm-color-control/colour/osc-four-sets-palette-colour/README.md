@@ -10,6 +10,8 @@ The sentence on row 6 was written in palette colour 1, normally red, and colour 
 
 ![Changing a colour of the terminal's palette as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T222111Z-46fe`, 2026-11-15T22:21:11Z, test `xterm-color-control/colour/osc-four-sets-palette-colour#demo`</sub>
 
 *Caveat:* xterm 412 on a virtual X display, set to identify as a VT420 (decTerminalID 420) with window operations allowed. xterm is where the palette controls come from, so it is the reference itself; the picture is xterm's own window.
@@ -24,11 +26,15 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222110Z.lisp.card.md#xterm-color-control-colour-osc-four-sets-palette-colour) | XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222110Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222110Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-color-control-colour-osc-four-sets-palette-colour) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-color-control/colour/osc-four-sets-palette-colour--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 4 ; c ; spec, Change Color Number c to the color specified by spec
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 1 0 4 ; c, Reset Color Number c
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-color-control/colour/osc-four-sets-palette-colour` · status verified · origin xterm · home `xterm-color-control` · sequences `OSC 4;Pc;spec ST`</sub>
+<sub>`xterm-color-control/colour/osc-four-sets-palette-colour` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-color-control` · sequences `OSC 4;Pc;spec ST`</sub>

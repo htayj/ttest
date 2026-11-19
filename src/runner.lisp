@@ -1,10 +1,11 @@
 (in-package #:ttest)
 
 (defparameter *outcomes*
-  '(:pass :fail :deviant :unsupported :refused-by-policy :unobservable :not-applicable :error))
+  '(:pass :fail :deviant :unsupported :refused-by-policy :unobservable :needs-interaction
+    :not-applicable :error :visual-match :visual-mismatch :visual-unconfirmed))
 
 (defparameter *outcome-severity*
-  '(:pass :unobservable :refused-by-policy :unsupported :deviant :fail :error))
+  '(:pass :needs-interaction :unobservable :refused-by-policy :unsupported :deviant :fail :error))
 
 (defparameter *runnable-statuses* '(:verified :verified-provisional))
 
@@ -22,7 +23,10 @@
   judge
   note
   leaked
-  (evidence '() :type list))
+  (evidence '() :type list)
+  (conformance :legacy)
+  (visual '() :type list)
+  (io '() :type list))
 
 (defstruct run
   id
@@ -36,7 +40,36 @@
   capture-command
   probe
   standard-id
+  environment
+  e2e
   (results '() :type list))
+
+(defun result-conformance-outcome (result)
+  (if (eq :legacy (result-conformance result))
+      (result-outcome result)
+      (getf (result-conformance result) :outcome)))
+
+(defun result-conformance-tier (result)
+  (if (eq :legacy (result-conformance result))
+      (result-tier result)
+      (getf (result-conformance result) :tier)))
+
+(defun combined-conformance-outcome (results)
+  (combined-outcome (remove nil (mapcar #'result-conformance-outcome results))))
+
+(defun combined-visual-outcome (observations)
+  (let ((outcomes (mapcar (lambda (item) (getf item :outcome)) observations)))
+    (cond ((member :visual-mismatch outcomes) :visual-mismatch)
+          ((member :visual-unconfirmed outcomes) :visual-unconfirmed)
+          (outcomes :visual-match))))
+
+(defun project-result (result)
+  (unless (eq :legacy (result-conformance result))
+    (setf (result-outcome result) (or (result-conformance-outcome result)
+                                    (combined-visual-outcome (result-visual result))
+                                    :unobservable)
+          (result-tier result) (or (result-conformance-tier result) 4)))
+  result)
 
 (defun worse-outcome (left right)
   (if (> (position left *outcome-severity*) (position right *outcome-severity*))
@@ -853,14 +886,100 @@
     (step-fail "terminal did not resynchronize after reset")))
 
 (defun send-step-forms (session forms)
-  (dolist (form forms)
-    (if (eq (first form) :repeat)
-        (multiple-value-bind (count repeated) (repeat-form-parts form)
-          (loop repeat count do (send-step-forms session repeated)))
-        (progn
-          (session-send session form)
-          (when (reset-form-p form) (resync-after-reset session)))))
+  (if (notany #'reset-form-p forms)
+      (if (and (equal forms '((:csi "?1004" #\h))) (not (session-input-transaction session))
+               (or (session-controller session) (transport-input-capabilities (session-transport session))))
+          (progn (input-boundary-query session nil)
+                 (input-boundary-query session forms :allow-focus-in t))
+          (apply #'session-send session forms))
+      (progn
+        (when (session-input-transaction session)
+          (step-fail "reset barriers are forbidden during an input transaction"))
+        (dolist (form forms)
+          (if (eq (first form) :repeat)
+              (multiple-value-bind (count repeated) (repeat-form-parts form)
+                (loop repeat count do (send-step-forms session repeated)))
+              (progn
+                (session-send session form)
+                (when (reset-form-p form) (resync-after-reset session)))))))
   :pass)
+
+(defvar *input-cleanup-leaked* nil)
+(defvar *case-input-io* nil)
+
+(defun input-step-action (step)
+  (destructuring-bind (kind &rest arguments) step
+    (ecase kind
+      (:press (destructuring-bind (key &key (mods '()) (event :tap)) arguments
+                (list :kind :press :key key :mods mods :event event)))
+      (:paste (destructuring-bind (text &key (selection :primary)) arguments
+                (list :kind :paste :text text :selection selection)))
+      (:mouse (destructuring-bind (event &key button at (mods '())) arguments
+                (list :kind :mouse :event event :button button :at at :mods mods)))
+      (:focus (list :kind :focus :target (ecase (first arguments) (:in :terminal) (:out :sink))))
+      (:resize (list :kind :resize :rows (first arguments) :cols (second arguments))))))
+
+(defun perform-input-block (session steps env)
+  (declare (ignore env))
+  (unless (or (session-controller session)
+              (transport-input-capabilities (session-transport session)))
+    (return-from perform-input-block
+      (values (if (typep (session-transport session) 'tty-transport) :needs-interaction :unobservable)
+              '(:input :outcome :unobservable :reason "run through ttest e2e")
+              (list :input) "run through ttest e2e" 1)))
+  (dolist (step steps)
+    (unless (member (first step) '(:send :expect-input))
+      (let* ((action (input-step-action step))
+             (unavailable (input-action-unavailable session action)))
+        (when unavailable
+          (return-from perform-input-block
+            (values (if (getf unavailable :needs-interaction) :needs-interaction :unobservable)
+                    (list :input :unavailable (getf unavailable :capability)
+                          :action action :reason (getf unavailable :reason))
+                    (list :input) (getf unavailable :reason) 1))))))
+  (let ((transaction (session-input-begin session))
+        (outcome :pass) observed expected note
+        (offset (elapsed-ms (session-io-start session))))
+    (unwind-protect
+         (block input
+           (dolist (step steps)
+             (case (first step)
+               (:send (send-step-forms session (rest step)))
+               (:expect-input
+                (destructuring-bind (expectation &key (timeout-ms 1000) (quiet-ms 100) (max-bytes 65536))
+                    (rest step)
+                  (let ((observation (session-input-expect transaction expectation timeout-ms quiet-ms max-bytes)))
+                    (setf outcome (getf observation :outcome)
+                          observed (cons :input observation)
+                          expected (list :input expectation)
+                          note (getf observation :reason))
+                    (session-finish-geometry session)
+                    (unless (eq :pass outcome) (return-from input)))))
+               (t
+                (let ((ack (session-input-action transaction (input-step-action step))))
+                  (unless (eq :ok (getf ack :status))
+                    (setf outcome (if (eq :unavailable (getf ack :status)) :unobservable :error)
+                          note (getf ack :reason)
+                          observed (list :input :outcome outcome :reason note)
+                          expected (list :input))
+                    (return-from input)))))))
+      (let ((cleanup (unwind-protect
+                         (progn (setf (session-cleaning-p session) t)
+                                (session-input-end transaction))
+                       (setf (session-cleaning-p session) nil))))
+        (dolist (chunk (input-transaction-io transaction))
+          (when (eq :control (getf chunk :direction))
+            (let ((copy (copy-list chunk)))
+              (incf (getf copy :ms) offset)
+              (push copy *case-input-io*))))
+        (unless (eq :pass (getf cleanup :outcome))
+          (setf outcome :error
+                *input-cleanup-leaked* t
+                note (join-notes (list note (getf cleanup :reason)))))))
+    (when observed
+      (setf (getf (rest observed) :outcome) outcome
+            (getf (rest observed) :reason) note))
+    (values outcome observed expected note 1)))
 
 (defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
@@ -869,6 +988,21 @@
     (let ((geometry (env-geometry env)))
       (case kind
         (:send (send-step-forms session arguments))
+        (:input (perform-input-block session arguments env))
+        (:printer-mark (session-mark-printer session (first arguments)))
+        (:expect-printer
+         (destructuring-bind (expectation &key since (timeout-ms 1000)) arguments
+           (multiple-value-bind (bytes available reason) (session-read-printer session since timeout-ms)
+             (values (if available (if (match-input expectation bytes) :pass :fail) :unobservable)
+                     (list :printer :bytes bytes :available available :reason reason)
+                     (list :printer expectation) reason 1))))
+        (:expect-link
+         (destructuring-bind (row col &key uri) arguments
+           (multiple-value-bind (actual available) (transport-cell-link (session-transport session) row col)
+             (values (if available (if (equal actual uri) :pass :fail) :unobservable)
+                     (list :link row col :uri actual) (list :link row col :uri uri)
+                     (unless available "cell hyperlink metadata is unavailable") 2))))
+        (:expect-width (expect-width session arguments geometry))
         (:expect-cursor (expect-cursor session arguments geometry))
         (:expect-reply (expect-reply session arguments (env-required env)))
         (:expect-no-reply (expect-no-reply session arguments))
@@ -942,6 +1076,9 @@
 (defun report-observation-text (observed)
   (when (consp observed)
     (case (first observed)
+      (:printer (if (getf (rest observed) :available)
+                    (format nil "printer bytes ~A" (escaped-input-octets (getf (rest observed) :bytes)))
+                    (format nil "printer not observed: ~A" (getf (rest observed) :reason))))
       (:mode (destructuring-bind (mode state &optional ps) (rest observed)
                (format nil "DECRQM says ~A is ~A~@[ (~D)~]" (mode-name mode)
                        (if (keywordp state) (mode-state-words state) "unknown") ps)))
@@ -975,10 +1112,23 @@
 (defun perform-snapshot (session arguments case)
   (let ((problem (snapshot-problem (cons :snapshot arguments) arguments)))
     (when problem (step-fail "~A" problem)))
-  (apply #'take-snapshot session (and case (ttest-case-id case)) arguments))
+  (handler-case
+      (apply #'take-snapshot session (and case (ttest-case-id case)) arguments)
+    (ttest-error (condition)
+      (values nil (format nil "capture failed: ~A" (ttest-error-message condition))))))
+
+(defgeneric observe-golden (session case arguments))
+
+(defmethod observe-golden (session case arguments)
+  (declare (ignore session case))
+  (values (list :snapshot (getf arguments :name) :outcome :visual-unconfirmed :tier 4
+                :method (getf arguments :method) :reason "golden observer is unavailable")
+          nil))
 
 (defun snapshot-ahead-p (steps)
-  (find :snapshot steps :key (lambda (test-step) (and (consp test-step) (first test-step)))))
+  (find-if (lambda (test-step)
+             (and (consp test-step) (member (first test-step) '(:snapshot :expect-golden))))
+           steps))
 
 (defun join-notes (notes)
   (let ((present (remove nil notes)))
@@ -990,10 +1140,13 @@
                  :probe probe
                  :routes (session-routes session probe)))
 
+(defvar *case-evidence* nil)
+(defvar *case-visual* nil)
+
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
   (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes
-        decided shown (routes '()))
+        conformance-p visual decided shown (routes '()))
     (loop for (test-step . later) on steps
           for kind = (and (consp test-step) (first test-step))
           do (cond ((eq kind :show-observation)
@@ -1002,11 +1155,26 @@
                     (multiple-value-bind (items capture-note)
                         (perform-snapshot session (rest test-step) case)
                       (setf evidence (append evidence items))
+                      (push (list :snapshot (or (getf (rest test-step) :name) "default")
+                                  :outcome :visual-unconfirmed :tier 4
+                                  :reason (or capture-note "capture has no reviewed regression comparison"))
+                            visual)
                       (when capture-note
                         (push capture-note capture-notes))))
+                   ((eq kind :expect-golden)
+                    (multiple-value-bind (observation items)
+                        (handler-case (observe-golden session case (rest test-step))
+                          (ttest-error (condition)
+                            (values (list :snapshot (getf (rest test-step) :name)
+                                          :outcome :visual-unconfirmed :tier 4
+                                          :reason (ttest-error-message condition)) nil)))
+                      (push observation visual)
+                      (setf evidence (append evidence items))))
                    ((not decided)
                     (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
                         (perform-step session test-step env)
+                      (when (or step-expected (not (eq :pass step-outcome)))
+                        (setf conformance-p t))
                       (when route
                         (pushnew route routes :test #'equal))
                       (cond ((skip-outcome-p step-outcome)
@@ -1026,15 +1194,17 @@
                    ((eq kind :send)
                     (perform-step session test-step env))
                    (t (setf shown :not-checked)))
+             (setf *case-evidence* evidence *case-visual* (reverse visual))
           until (and decided (not (snapshot-ahead-p later))))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
           (values (skipped-step-outcome skipped-outcome) nil nil
-                  (join-notes (list skipped route-notes capture-note)) tier evidence)
+                  (join-notes (list skipped route-notes capture-note)) tier evidence
+                  (list :outcome (skipped-step-outcome skipped-outcome) :tier tier) (nreverse visual))
           (values outcome observed expected
                   (join-notes (list (if decided note skipped) route-notes capture-note))
-                  tier evidence)))))
+                  tier evidence (and conformance-p (list :outcome outcome :tier tier)) (nreverse visual))))))
 
 (defun case-geometry (case probe)
   (let ((declared (ttest-case-geometry case))
@@ -1088,7 +1258,13 @@
 (defun restore-case (session case probe)
   (handler-case
       (progn
+        (when (session-input-modes session)
+          (session-send session (list :csi (format nil "?~{~D~^;~}" (session-input-modes session)) #\l))
+          (setf (session-input-modes session) nil))
         (perform-restore session case)
+        (when (session-finish-case session)
+          (multiple-value-bind (ok detail) (session-reset session probe)
+            (unless ok (step-fail "case cleanup reset verification failed: ~A" detail))))
         (if (case-sends-decscl-p case)
             (let ((reprobed (keep-max-level (session-reprobe session probe) probe)))
               (when (getf reprobed :error)
@@ -1103,14 +1279,20 @@
       (values probe (format nil "restore failed: ~A" (ttest-error-message condition)) t))))
 
 (defun run-case (session case probe &key (required t) context detection)
-  (let ((start (get-internal-real-time)))
+  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*case-input-io* nil)
+        (*case-evidence* nil) (*case-visual* nil))
     (session-clear-transcript session)
-    (multiple-value-bind (outcome observed expected note tier evidence)
+    (clrhash (session-printer-marks session))
+    (multiple-value-bind (outcome observed expected note tier evidence conformance visual)
         (handler-case (perform-case session case probe required context detection)
           (ttest-error (condition)
-            (values :error nil nil (ttest-error-message condition) 1 '())))
-      (multiple-value-bind (probe-after restore-note restore-failed) (restore-case session case probe)
-        (values (make-result :test-id (ttest-case-id case)
+            (values :error nil nil (ttest-error-message condition) 1 *case-evidence*
+                    '(:outcome :error :tier 1) *case-visual*)))
+      (multiple-value-bind (probe-after restore-note restore-failed)
+          (unwind-protect (progn (setf (session-cleaning-p session) t)
+                                 (restore-case session case probe))
+            (setf (session-cleaning-p session) nil))
+        (values (project-result (make-result :test-id (ttest-case-id case)
                              :behaviour-id (case-behaviour-id case)
                              :outcome (if restore-failed :error outcome)
                              :tier tier
@@ -1119,8 +1301,14 @@
                              :transcript (session-transcript-octets session)
                              :ms (elapsed-ms start)
                              :note (join-notes (list note restore-note))
-                             :leaked restore-failed
-                             :evidence evidence)
+                             :leaked (or restore-failed *input-cleanup-leaked*)
+                             :conformance (if (or restore-failed *input-cleanup-leaked*)
+                                              (list :outcome :error :tier tier) conformance)
+                             :visual visual
+                             :io (stable-sort (append (reverse (session-io session))
+                                                      (reverse *case-input-io*))
+                                              #'< :key (lambda (chunk) (getf chunk :ms)))
+                             :evidence evidence))
                 probe-after)))))
 
 (defun skipped-results (tests outcome note)
@@ -1181,6 +1369,7 @@
 
 (defun picture-only-result (result note)
   (setf (result-outcome result) :unobservable
+        (result-conformance result) '(:outcome :unobservable :tier 1)
         (result-tier result) 1
         (result-observed result) nil
         (result-expected result) nil
@@ -1302,7 +1491,8 @@
          (standard (find-standard catalog standard-id))
          (entries (remove-if-not (lambda (entry)
                                    (runnable-p (resolved-behaviour entry) include-draft))
-                                 (effective-behaviours catalog (standard-id standard))))
+                                 (effective-behaviours catalog (standard-id standard)
+                                                       :bindings (subject-claim-bindings subject (standard-id standard)))))
          (version (resolve-subject-version catalog subject))
          (probe (start-probe session (or no-probe (subject-no-probe subject)) max-level))
          (initial-probe probe)
@@ -1313,7 +1503,7 @@
           (run-behaviour session entry probe outcomes version subject)
         (setf probe probe-after
               (gethash (behaviour-id (resolved-behaviour entry)) outcomes)
-              (combined-outcome (mapcar #'result-outcome behaviour-results)))
+              (or (combined-conformance-outcome behaviour-results) :unobservable))
         (dolist (result behaviour-results)
           (setf (result-subject result) (subject-id subject)
                 (result-run-id result) run-id)
@@ -1330,6 +1520,84 @@
               :standard-id (standard-id standard)
               :results (nreverse results))))
 
+(defun selected-case-entry (catalog standard-id case-id &key include-draft bindings)
+  (let ((matches
+          (loop for entry in (effective-behaviours catalog standard-id :bindings bindings)
+                when (runnable-p (resolved-behaviour entry) include-draft)
+                  append (loop for case in (resolved-tests entry)
+                               when (string= case-id (ttest-case-id case))
+                                 collect (let ((selected (copy-resolved entry)))
+                                           (setf (resolved-tests selected) (list case))
+                                           selected)))))
+    (unless (= 1 (length matches))
+      (step-fail "selected case ~S must resolve exactly once, found ~D" case-id (length matches)))
+    (first matches)))
+
+(defun run-selected-case (catalog subject-id standard-id session case-id
+                          &key include-draft no-probe max-level prerequisite-outcomes
+                            (run-id (make-run-id))
+                            (nixpkgs (locked-nixpkgs-revision (catalog-root catalog)))
+                            (catalog-rev (catalog-revision (catalog-root catalog))) environment e2e)
+  (let* ((subject (find-subject catalog subject-id))
+         (entry (selected-case-entry catalog standard-id case-id :include-draft include-draft
+                                     :bindings (subject-claim-bindings subject standard-id)))
+         (behaviour (resolved-behaviour entry))
+         (outcomes (make-hash-table :test 'equal))
+         (probe (start-probe session (or no-probe (subject-no-probe subject)) max-level)))
+    (dolist (pair prerequisite-outcomes)
+      (unless (and (consp pair) (stringp (car pair))
+                   (member (cdr pair) (cons :not-applicable *outcome-severity*))
+                   (not (nth-value 1 (gethash (car pair) outcomes))))
+        (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
+      (setf (gethash (car pair) outcomes) (cdr pair)))
+    (let* ((unmet (find-if (lambda (id) (not (eq :pass (gethash id outcomes))))
+                          (behaviour-assumes behaviour)))
+           (results (if unmet
+                        (skipped-results (resolved-tests entry) :unobservable
+                                         (assumption-note unmet (gethash unmet outcomes)))
+                        (run-behaviour session entry probe outcomes
+                                       (resolve-subject-version catalog subject) subject))))
+      (dolist (result results)
+        (setf (result-subject result) (subject-id subject)
+              (result-run-id result) run-id))
+      (make-run :id run-id :subject (subject-id subject)
+                :version (resolve-subject-version catalog subject)
+                :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level
+                :routes (session-routes session probe) :probe (remove-plist-key probe :da1-control)
+                :standard-id (standard-id (find-standard catalog standard-id))
+                :environment environment :e2e e2e :results results))))
+
+(defun aggregate-case-shards (shards expected-case-ids &key run-id environment e2e)
+  (unless (and shards (= (length expected-case-ids) (length (remove-duplicates expected-case-ids :test #'equal))))
+    (step-fail "aggregation requires shards and unique expected case ids"))
+  (let* ((first (first shards))
+         (aggregate (copy-run first))
+         (by-id (make-hash-table :test 'equal)))
+    (dolist (shard shards)
+      (unless (and (= 1 (length (run-results shard)))
+                   (every (lambda (accessor) (equal (funcall accessor first) (funcall accessor shard)))
+                          (list #'run-subject #'run-standard-id #'run-version #'run-catalog-rev #'run-nixpkgs)))
+        (step-fail "incompatible case shard"))
+      (let* ((result (first (run-results shard))) (id (result-test-id result)))
+        (unless (and (member id expected-case-ids :test #'equal) (not (gethash id by-id)))
+          (step-fail "duplicate or unexpected shard case ~S" id))
+        (setf (gethash id by-id) result)))
+    (unless (= (hash-table-count by-id) (length expected-case-ids))
+      (step-fail "missing case shard"))
+    (setf (run-id aggregate) (or run-id (run-id first))
+          (run-environment aggregate) environment
+          (run-e2e aggregate) (append e2e (list :instances
+                                               (mapcar (lambda (shard)
+                                                         (list :id (run-id shard) :probe (run-probe shard)
+                                                               :case (result-test-id (first (run-results shard)))
+                                                               :environment (run-environment shard)
+                                                               :e2e (run-e2e shard))) shards)))
+          (run-results aggregate)
+          (mapcar (lambda (id)
+                    (let ((result (copy-result (gethash id by-id))))
+                      (setf (result-run-id result) (run-id aggregate)) result)) expected-case-ids))
+    aggregate))
+
 (defun remove-plist-key (plist key)
   (loop for (k v) on plist by #'cddr
         unless (eq k key)
@@ -1340,7 +1608,7 @@
     (dolist (result (run-results run))
       (let ((entry (assoc (result-behaviour-id result) grouped :test #'string=)))
         (if entry
-            (push (result-outcome result) (cdr entry))
-            (push (list (result-behaviour-id result) (result-outcome result)) grouped))))
-    (mapcar (lambda (entry) (cons (car entry) (combined-outcome (cdr entry))))
+            (push (result-conformance-outcome result) (cdr entry))
+            (push (list (result-behaviour-id result) (result-conformance-outcome result)) grouped))))
+    (mapcar (lambda (entry) (cons (car entry) (or (combined-outcome (remove nil (cdr entry))) :unobservable)))
             (nreverse grouped))))

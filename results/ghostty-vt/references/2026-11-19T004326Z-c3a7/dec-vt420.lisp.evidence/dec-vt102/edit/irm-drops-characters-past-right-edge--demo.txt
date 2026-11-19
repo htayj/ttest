@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 1
++--------------------------------------------------------------------------------+
+|Insert mode drops what is pushed off the right edge                             |
+|                                                                                |
+|Row 7 ended in ABCDEFGH at the right edge. In insert mode, 1234 was             |
+|written just before the A: the letters slid right, and the four pushed          |
+|past the edge were dropped instead of moving to the next row.                   |
+|                                                                                |
+|Row 7 ends at the right edge ->                                         1234ABCD|
+|Row 8 must stay exactly like this.                                              |
+|                                                                                |
+|Correct: row 7 ends in 1234ABCD at the right edge, and no E, F, G or H          |
+|is anywhere on the screen.                                                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

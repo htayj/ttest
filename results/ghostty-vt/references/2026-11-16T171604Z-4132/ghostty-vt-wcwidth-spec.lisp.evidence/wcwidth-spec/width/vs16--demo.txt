@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 48
++--------------------------------------------------------------------------------+
+|Emoji-style selectors widen eligible narrow symbols                             |
+|                                                                                |
+|U+2764 U+FE0F                                                                   |
+|                                                                                |
+|Expected advance: 2 cells; expected cursor: row 10 col 12                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         0123456789ABCDEF                                                       |
+|         ❤️                                                                      |
+|                                                                                |
+|                                                                                |
+|Observed cursor (row column): row 10, column 11                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

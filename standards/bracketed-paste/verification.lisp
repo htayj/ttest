@@ -11,3 +11,57 @@
   :reference ((:subject :xterm-420 :run "run-2026-11-15T193257Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T193258Z" :outcome :pass :tier 1))
   :status :verified)
+
+(verification :behaviour bracketed-paste/events/paste-wraps-when-enabled
+  :source-audit (:date "2026-11-16" :agent "V6 (independent adversarial verification)" :result :confirmed
+                 :notes "ctlseqs Bracketed Paste Mode specifies CSI 200~ before and CSI 201~ after the pasted text. The fixture uses actual PRIMARY ownership and paste delivery; its ASCII interior contains exactly two leading and trailing spaces and one interior space. No key-typing substitute or whitespace normalization.")
+  :cross-suite ((:suite :libvterm :where
+                 "t/25state_input.test, Bracketed paste mode on" :agrees t))
+  :reference ((:subject :xterm :run "references/2026-11-16T173224Z-6ff3/xterm-bracketed-paste-serial" :outcome
+               :pass :tier 1)
+              (:subject :foot :run "references/2026-11-16T174040Z-fb7f/foot-paste-serial" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run
+               "references/2026-11-16T171915Z-4153/bracketed-paste-events-paste-wraps-when-enabled-demo" :outcome
+               :pass :tier 1)
+              (:subject :ghostty-vt :run
+               "references/2026-11-16T171915Z-1200/bracketed-paste-events-paste-wraps-when-enabled-scored"
+               :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232426Z-08f7/xterm-lowmem-bracketed-paste" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232426Z-08f7/xterm-lowmem-bracketed-paste.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232723Z-5bc6/xterm-lowmem-declared" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232723Z-5bc6/xterm-lowmem-declared.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-17T003617Z-ac90/xterm-lowmem-ratchet" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-17T003617Z-ac90/xterm-lowmem-ratchet.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T164542Z-8f25/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T164542Z-8f25/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T164606Z-c47d/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T164606Z-c47d/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1))
+  :status :verified
+  :notes "The independent library route checks encoder plus terminal mode integration only, not OS clipboard ownership. GUI input evidence supplies the clipboard transaction. The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes.")
+
+(verification :behaviour bracketed-paste/events/paste-unwrapped-when-disabled
+  :source-audit (:date "2026-11-16" :agent "V6 (independent adversarial verification)" :result :confirmed
+                 :notes "ctlseqs DEC reset 2004 and Bracketed Paste Mode delimit wrapping to enabled mode. The paired disabled fixture delivers the identical actual PRIMARY payload, including all spaces, without either marker.")
+  :cross-suite ((:suite :libvterm :where
+                 "t/25state_input.test, Bracketed paste mode off" :agrees t))
+  :reference ((:subject :xterm :run "references/2026-11-16T173224Z-6ff3/xterm-bracketed-paste-serial" :outcome
+               :pass :tier 1)
+              (:subject :foot :run "references/2026-11-16T174040Z-fb7f/foot-paste-serial" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run
+               "references/2026-11-16T171916Z-d5d0/bracketed-paste-events-paste-unwrapped-when-disabled-demo"
+               :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run
+               "references/2026-11-16T171915Z-13ca/bracketed-paste-events-paste-unwrapped-when-disabled-scored"
+               :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232426Z-08f7/xterm-lowmem-bracketed-paste" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232426Z-08f7/xterm-lowmem-bracketed-paste.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232723Z-5bc6/xterm-lowmem-declared" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-16T232723Z-5bc6/xterm-lowmem-declared.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-17T003617Z-ac90/xterm-lowmem-ratchet" :outcome :pass :tier 1)
+              (:subject :xterm :run "pairs/2026-11-17T003617Z-ac90/xterm-lowmem-ratchet.lisp.repeat" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T164632Z-b299/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T164632Z-b299/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T164657Z-968f/run" :max-level 4 :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "pairs/2026-11-18T164657Z-968f/run.lisp.repeat" :max-level 4 :outcome :pass :tier 1))
+  :status :verified
+  :notes "The independent library route checks encoder plus terminal mode integration only, not OS clipboard ownership. GUI input evidence supplies the clipboard transaction. The reviewed native xterm reference passes the byte assertions. Adoption cross-checks retain their own outcomes.")

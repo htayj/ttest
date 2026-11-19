@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|Switching to the older VT52 command set                                         |
+|                                                                                |
+|The cursor was put on row 10, column 20. The terminal was switched to VT52      |
+|commands, sent two VT52 cursor-up commands, switched back, and wrote A.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                   .  <- A belongs here, two rows up                            |
+|                                                                                |
+|                   A  <- the cursor started here                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

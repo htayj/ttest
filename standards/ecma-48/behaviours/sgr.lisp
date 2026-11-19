@@ -98,7 +98,7 @@
                            (:csi "9;1" #\H) (:text "The bracketed word should flash on and off; watch the animation.")
                            (:csi "10;1" #\H) (:text "If it stays steady and looks like the rest, blinking is not supported.")
                            (:csi "22;1" #\H))
-                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (134 67 48 13)))))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region-cells (6 23 6 30)))))))
 
 (behaviour :id ecma-48/sgr/sgr-seven-selects-negative-image :origin :ecma-48 :level 1
   :title "SGR 7 selects negative (reverse) image"

@@ -229,3 +229,204 @@
   (true (t::evidence-item-p '(:kind :gif :path "legacy.gif")))
   (false (t::verified-animation-p '(:kind :gif :path "unverified.gif")))
   (true (t::evidence-item-p '(:kind :png :path "old.png"))))
+
+(define-test e2e-two-axis-outcomes
+  :parent "results"
+  (dolist (outcome (cons nil (cons :not-applicable t::*outcome-severity*)))
+    (dolist (visual '(nil :visual-match :visual-mismatch :visual-unconfirmed))
+      (let* ((observations (and visual (list (list :snapshot "demo" :outcome visual :tier 4))))
+             (result (t::project-result
+                      (t::make-result :test-id "s/g/b#case" :behaviour-id "s/g/b"
+                                      :conformance (and outcome (list :outcome outcome :tier 1))
+                                      :visual observations))))
+        (is eq outcome (t::result-conformance-outcome result))
+        (is eq (or outcome visual :unobservable) (t::result-outcome result))
+        (is = (if outcome 1 4) (t::result-tier result))
+        (is eq outcome (t::combined-conformance-outcome (list result)))
+        (is eq visual (t::combined-visual-outcome observations))
+        (is eq (if (member outcome '(nil :not-applicable)) :pass outcome)
+            (t::combined-conformance-outcome
+             (list result (t::make-result :outcome :pass))))
+        (when (and outcome (not (member outcome '(:pass :not-applicable))))
+          (is eq outcome (t::combined-conformance-outcome
+                          (list result (t::make-result :outcome :pass)))))
+        (with-results-directory (directory)
+          (let ((path (merge-pathnames "axes.lisp" directory))
+                (run (t::make-run :id "r" :subject "s" :standard-id "s"
+                                  :environment nil
+                                  :e2e '(:schema 1 :instance "i") :results (list result))))
+            (t::write-run run path)
+            (t::e2e-write-completion path "r" (list (t::result-test-id result)) '("axes.lisp"))
+            (let ((copy (t::read-run path)))
+              (is equal (t::run-environment run) (t::run-environment copy))
+              (is equal (t::result-conformance result)
+                  (t::result-conformance (first (t::run-results copy)))))
+            (when (null outcome)
+              (false (t::known-entries (t::known-from-run run)))
+              (false (t::compare-known run (t::make-known :subject "s"))))))))))
+
+(define-test two-axis-rejects-disagreement
+  :parent "results"
+  (with-results-directory (directory)
+    (let* ((run (t::make-run :id "r" :subject "s" :standard-id "s"
+                             :results (list (t::make-result :outcome :fail
+                                                           :conformance '(:outcome :pass :tier 1)))))
+           (path (merge-pathnames "run.lisp" directory)))
+      (fail (t::write-run run path) 't::data-error)
+      (false (probe-file path)))))
+
+(define-test atomic-run-preserves-old-generation
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((path (merge-pathnames "run.lisp" directory)) (run (results-sample-run)))
+      (t::write-run run path)
+      (let ((before (uiop:read-file-string path)))
+        (setf (t::run-probe run) (list :invalid (t::make-control)))
+        (fail (t::write-run run path) 't::ttest-error)
+        (is equal before (uiop:read-file-string path))
+        (is = 1 (length (uiop:directory-files directory)))))))
+
+(define-test atomic-e2e-refuses-overwrite
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((path (merge-pathnames "run.lisp" directory)) (run (results-sample-run)))
+      (setf (t::run-e2e run) '(:schema 1))
+      (t::write-run run path)
+      (let ((before (uiop:read-file-string path)))
+        (fail (t::write-run run path) 'error)
+        (is equal before (uiop:read-file-string path))
+        (is = 1 (length (uiop:directory-files directory)))))))
+
+(define-test atomic-e2e-scorecard-refuses-overwrite
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((path (merge-pathnames "run.card.txt" directory)))
+      (t::write-new-text-file path "complete failing run")
+      (fail (t::write-new-text-file path "replacement") error)
+      (is equal "complete failing run" (uiop:read-file-string path))
+      (is = 1 (length (uiop:directory-files directory))))))
+
+(define-test repeat-needs-primary-generation
+  :parent "results"
+  (with-results-directory (directory)
+    (let* ((primary (merge-pathnames "generation.lisp" directory))
+           (repeat (merge-pathnames "generation.lisp.repeat.lisp" directory))
+           (run (t::make-run :id "repeat" :subject "s" :standard-id "s"
+                            :e2e '(:schema 1 :paired-run "primary")
+                            :results (list (t::make-result :test-id "s/g/b#one" :behaviour-id "s/g/b"
+                                                         :subject "s" :run-id "repeat" :outcome :fail)))))
+      (t::write-run run repeat)
+      (t:e2e-write-completion repeat "repeat" '("s/g/b#one") '("generation.lisp.repeat.lisp"))
+      (fail (t::read-run repeat) t::protocol-error)
+      (setf (t::run-id run) "primary" (t::run-e2e run) '(:schema 1))
+      (t::write-run run primary)
+      (fail (t::read-run repeat) t::protocol-error)
+      (t:e2e-write-completion primary "primary" '("s/g/b#one")
+                              '("generation.lisp" "generation.lisp.repeat.lisp"
+                                "generation.lisp.repeat.lisp.complete.lisp"))
+      (is equal "repeat" (t::run-id (t::read-run repeat)))
+      (delete-file (t::e2e-completion-path primary))
+      (t:e2e-write-completion primary "other" '("s/g/b#one")
+                              '("generation.lisp" "generation.lisp.repeat.lisp"))
+      (fail (t::read-run repeat) t::protocol-error))))
+
+(defun ratchet-fixture ()
+  (let* ((catalog (catalog-of (standard-form :a) '(subject :id :s :declared-claims (:a))
+                              (behaviour-form "a/g/root")
+                              (behaviour-form "a/g/child" :assumes '("a/g/root"))
+                              (behaviour-form "a/g/leaf" :assumes '("a/g/child"))))
+         (cases (t::e2e-resolve-cases catalog "a" :subject (t::find-subject catalog "s") :include-draft t))
+         (run (t::make-run :id "r" :subject "s" :standard-id "a"
+                           :e2e (list :schema 2 :pins '(:subject "s" :standard "a" :include-draft t)
+                                      :instances (loop for case in cases collect
+                                                   (list :case (getf case :id) :e2e (list :aggregate "r" :replay 1
+                                                                                           :source-hash (getf case :source-hash)))))
+                           :results (loop for case in cases for dep = (first (getf case :assumes)) collect
+                                      (t::make-result :test-id (getf case :id) :behaviour-id (getf case :behaviour)
+                                                      :subject "s" :run-id "r" :outcome (if dep :unobservable :fail)
+                                                      :observed (unless dep '(:cursor 2 2))
+                                                      :note (when dep (t::assumption-note (subseq dep 0 (position #\# dep))
+                                                                                         (if (equal dep "a/g/root#one") :fail :unobservable))))))))
+    (values run catalog (t::make-known :subject "s" :entries (list (t::make-known-entry :test-id "a/g/root#one" :outcome :fail))))))
+
+(define-test proven-ratchet-block
+  :parent "results"
+  (multiple-value-bind (run catalog known) (ratchet-fixture)
+    (setf (t::run-results run) (reverse (t::run-results run)))
+    (multiple-value-bind (mismatches blocked) (t::compare-known run known catalog)
+      (false mismatches)
+      (is equal '(("a/g/leaf#one" "a/g/child#one") ("a/g/child#one" "a/g/root#one")) blocked))
+    (let ((score (t::score-with-known run catalog known)))
+      (is = 0 (t::ratchet-exit-code score))
+      (is = 0 (count :pass (t::run-results run) :key #'t::result-conformance-outcome))
+      (true (search "prerequisite-blocked: 2" (t::scorecard-text score)))
+      (true (search "| `a/g/child#one` | `a/g/root#one` |" (t::scorecard-markdown score)))
+      (let* ((unreviewed (t::make-known :subject "s"))
+             (pair (append score (list :repeat-comparison (t::known-comparison run catalog unreviewed)))))
+        (is = 1 (t::ratchet-exit-code pair))
+        (true (search "cold repeat known-gap ratchet: 3 mismatches" (t::scorecard-text pair)))))
+    (push (t::make-known-entry :test-id "a/g/child#one" :outcome :unobservable) (t::known-entries known))
+    (true (member '("a/g/child#one" :unobservable :prerequisite-blocked) (t::compare-known run known catalog) :test #'equal))
+    (is equal '("a/g/root#one") (mapcar #'t::known-entry-test-id (t::known-entries (t::known-from-run run known))))))
+
+(define-test unproven-ratchet-block
+  :parent "results"
+  (dolist (fault '(:executed :observation :transcript :io :elapsed :pin :wrong-edge :other-replay :empty-root :elapsed-only-root :cleanup-only-root :lost-conformance :extra-sibling :unknown-root :passing-root :missing))
+    (multiple-value-bind (run catalog known) (ratchet-fixture)
+      (let ((root (runner-result run "a/g/root#one")) (child (runner-result run "a/g/child#one")))
+        (ecase fault
+          (:executed (setf (t::result-outcome child) :fail (t::result-observed child) '(:cursor 1 2)))
+          (:observation (setf (t::result-observed child) '(:reply #(27 91 65))))
+          (:transcript (setf (t::result-transcript child) #(27)))
+          (:io (setf (t::result-io child) '((:bytes #(27)))))
+          (:elapsed (setf (t::result-ms child) 1))
+          ((:pin :other-replay)
+           (let* ((instance (first (getf (t::run-e2e run) :instances))) (shard (getf instance :e2e)))
+             (if (eq fault :pin) (setf (getf shard :source-hash) "other") (setf (getf shard :replay) 2))))
+          (:wrong-edge (setf (t::result-note child) (t::assumption-note "a/g/leaf" :fail)))
+          (:empty-root (setf (t::result-observed root) nil))
+          (:elapsed-only-root (setf (t::result-observed root) nil (t::result-ms root) 1))
+          (:cleanup-only-root (setf (t::result-observed root) nil (t::result-transcript root) #(27 99)
+                                    (t::result-io root) '((:direction :tx :octets #(27 99) :cleanup t))))
+          (:lost-conformance (setf (t::result-outcome root) :unobservable (t::result-conformance root) nil))
+          (:extra-sibling
+           (let ((extra (t::copy-result root)))
+             (setf (t::result-test-id extra) "a/g/root#old-case")
+             (push extra (t::run-results run))))
+          (:unknown-root (setf (t::known-entries known) nil))
+          ((:passing-root :missing)
+           (setf (t::result-outcome root) :pass (t::known-entries known) nil)
+           (when (eq fault :missing) (setf (t::run-results run) (remove child (t::run-results run))))))
+        (multiple-value-bind (mismatches blocked) (t::compare-known run known catalog)
+          (false blocked "no exemption for ~A" fault)
+          (is equal (case fault (:executed :fail) (:missing :missing) (t :unobservable))
+              (third (assoc "a/g/child#one" mismatches :test #'equal)))
+          (when (eq fault :lost-conformance)
+            (true (member '("a/g/root#one" :fail :no-conformance) mismatches :test #'equal)))
+          (when (eq fault :unknown-root)
+            (true (member '("a/g/root#one" :pass :fail) mismatches :test #'equal)))
+          (is = 1 (t::ratchet-exit-code (t::score-with-known run catalog known))))))))
+
+(define-test replacement-needs-case-execution
+  :parent "results"
+  (with-results-directory (root)
+    (let* ((id "a/g/example") (file (merge-pathnames "behaviours.lisp" root))
+           (digest (make-string 64 :initial-element #\a))
+           (old '(:subject "s" :run "old" :superseded-by "new"))
+           (new '(:subject "s" :run "new" :outcome :unobservable :tier 1))
+           (r (t::make-result :behaviour-id id :test-id "a/g/example#demo" :outcome :unobservable))
+           (run (t::make-run :subject "s" :standard-id "a" :results (list r)
+                             :e2e `(:pins (:catalog (("behaviours.lisp" ,digest)))))))
+      (dolist (name '("old" "new"))
+        (with-open-file (s (ensure-directories-exist (merge-pathnames (format nil "results/s/~A.lisp" name) root))
+                           :direction :output) (prin1 name s)))
+      (flet ((problem () (t::reference-replacement-problem root file id old (list old new)
+                                                          (constantly run) (constantly digest))))
+        (setf (t::result-note r) (t::assumption-note "a/g/prerequisite" :fail))
+        (true (search "lacks case execution evidence for a/g/example#demo" (problem)))
+        (setf (t::result-note r) nil (t::result-ms r) 1)
+        (true (problem))
+        (setf (t::result-io r) '((:direction :tx :octets #(27 99) :cleanup t)))
+        (true (problem))
+        (setf (t::result-io r) '((:direction :tx :octets #(27 99) :cleanup nil)))
+        (false (problem))))))

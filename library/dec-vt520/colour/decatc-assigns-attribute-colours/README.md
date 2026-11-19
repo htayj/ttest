@@ -10,6 +10,8 @@ The terminal was told to show reverse text as colour 1 (red) on colour 6 (cyan) 
 
 ![Colours for bold, underlined or reverse text (VT525) as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a colour VT525 (stand-in)** <sub>`xterm-525 412` · run `2026-11-15T221942Z-ea3b`, 2026-11-15T22:19:42Z, test `dec-vt520/colour/decatc-assigns-attribute-colours#demo`</sub>
 
 *Caveat:* Stand-in: xterm 412 configured as a VT525 (decTerminalID 525), not DEC firmware. Checksum reads are refused; this setting is read through DECRQSS.
@@ -29,6 +31,8 @@ Captured on **xterm acting as a colour VT525 (stand-in)** <sub>`xterm-525 412` �
 - [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECRQSS—Request Selection or Setting, p. 5-112 (Alternate Text Color, ,})
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps ; Pf ; Pb , }, Alternate Text Color (DECATC), VT525 only
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt520/colour/decatc-assigns-attribute-colours` · status verified-provisional · origin dec-vt520 · home `dec-vt520` · sequences `DECATC: CSI Ps1;Pf;Pb, }`</sub>
+<sub>`dec-vt520/colour/decatc-assigns-attribute-colours` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt520 · home `dec-vt520` · sequences `DECATC: CSI Ps1;Pf;Pb, }`</sub>

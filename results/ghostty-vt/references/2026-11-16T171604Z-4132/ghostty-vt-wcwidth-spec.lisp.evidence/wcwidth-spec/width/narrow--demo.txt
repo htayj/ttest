@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 48
++--------------------------------------------------------------------------------+
+|Narrow printable samples take one cell                                          |
+|                                                                                |
+|U+0041                                                                          |
+|                                                                                |
+|Expected advance: 1 cells; expected cursor: row 10 col 11                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         0123456789ABCDEF                                                       |
+|         A                                                                      |
+|                                                                                |
+|                                                                                |
+|Observed cursor (row column): row 10, column 11                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -55,7 +55,7 @@
   :area :colour :observability (:status) :encoding-axis :any :detection :none
   :sources ((:doc :ctlseqs :where "Functions using CSI, CSI Pm m, Character Attributes (SGR), \"This variation on ISO-8613-6 is supported for compatibility with KDE konsole\", Ps = 3 8 ; 2 ; Pr ; Pg ; Pb and Ps = 4 8 ; 2 ; Pr ; Pg ; Pb")
             (:doc :ctlseqs :where "Device-Control functions, DCS $ q Pt ST, Request Status String (DECRQSS), m -> SGR"))
-  :status :verified
+  :status :verified-provisional
   :notes "Origin Konsole per ctlseqs; the Konsole documentation is not among the fetched references. SGR colour groups compare the requested RGB components independently of reply spelling. Mapping to a palette entry instead does not preserve the requested direct colour."
   :tests ((test :slug :direct-foreground :kind :status
             :steps ((:send (:csi "38;2;10;20;30" #\m))

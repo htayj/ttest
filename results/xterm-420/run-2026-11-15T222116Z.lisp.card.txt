@@ -6,15 +6,15 @@ routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowe
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-extended-sgr-color     — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
-  xterm-extended-sgr-color (own) — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-extended-sgr-color     —                  —                    0     0     0     0     0     0     0     0
+  xterm-extended-sgr-color (own) —                  —                    0     0     0     0     0     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-extended-sgr-color     — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
-  xterm-extended-sgr-color (own) — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-extended-sgr-color     —                  —                    0     0     0     0     0     0     0     0
+  xterm-extended-sgr-color (own) —                  —                    0     0     0     0     0     0     0     0
 
 behaviours
-  pass             xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour verified
-  pass             xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour verified
-  pass             xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours verified
+  pass             xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour Awaiting re-verification (recorded: verified)
+  pass             xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours Awaiting re-verification (recorded: verified)

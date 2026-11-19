@@ -6,16 +6,16 @@ routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowe
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-title                  — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
-  xterm-title (own)            — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  xterm-title                  —                  —                    0     0     0     0     0     0     0     0
+  xterm-title (own)            —                  —                    0     0     0     0     0     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-title                  — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
-  xterm-title (own)            — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  xterm-title                  —                  —                    0     0     0     0     0     0     0     0
+  xterm-title (own)            —                  —                    0     0     0     0     0     0     0     0
 
 behaviours
-  pass             xterm-title/title/osc-two-sets-window-title        verified
-  pass             xterm-title/title/osc-zero-sets-title-and-icon-label verified
-  pass             xterm-title/title/title-stack-push-and-pop         verified
-  pass             xterm-title/title/xtsmtitle-reports-title-in-hexadecimal verified
+  pass             xterm-title/title/osc-two-sets-window-title        Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-title/title/osc-zero-sets-title-and-icon-label Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-title/title/title-stack-push-and-pop         Awaiting re-verification (recorded: verified)
+  pass             xterm-title/title/xtsmtitle-reports-title-in-hexadecimal Awaiting re-verification (recorded: verified)

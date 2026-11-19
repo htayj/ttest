@@ -1,0 +1,30 @@
+ttest scorecard: urxvt 9.31 against xterm-mouse
+run 2026-11-17T084805Z-a1a5  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?1;2c  DA2 >85;95;0c  XTVERSION none  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?1;2c (DEC Level 1)
+routes: decrqm :answered  decrqss :unanswered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-mouse                  — (3/4, n<10)      100% (4/4)           4     3     1     0     0     0     0     0
+  xterm-mouse (own)            — (3/4, n<10)      100% (4/4)           4     3     1     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-mouse                  69.2% (9/13)       100% (13/13)        13     9     4     0     0     0     0     0
+  xterm-mouse (own)            69.2% (9/13)       100% (13/13)        13     9     4     0     0     0     0     0
+
+behaviours
+  pass             xterm-mouse/events/normal-reports-press-release    verified-provisional
+  fail             xterm-mouse/events/highlight-handshake-completes   draft
+  pass             xterm-mouse/events/button-motion-requires-button   verified-provisional
+  fail             xterm-mouse/events/any-motion-reports-movement     verified-provisional
+  pass             xterm-mouse/events/utf8-encodes-coordinates        verified-provisional
+  pass             xterm-mouse/events/sgr-encodes-press-release       verified-provisional
+  pass             xterm-mouse/events/urxvt-encodes-coordinates       verified-provisional
+  fail             xterm-mouse/events/sgr-pixel-uses-text-pixels      draft
+  pass             xterm-mouse/events/focus-reports-transitions       verified-provisional
+  pass             xterm-mouse/modes/mouse-tracking-modes-are-stored  verified
+  pass             xterm-mouse/modes/mouse-protocols-are-mutually-exclusive verified
+  fail             xterm-mouse/modes/mouse-encodings-are-mutually-exclusive verified
+  pass             xterm-mouse/modes/focus-event-mode-is-stored       verified

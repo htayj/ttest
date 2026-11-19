@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Moving the cursor right                                                         |
+|                                                                                |
+|Two letters were written after moving right from the bar in column 10.          |
+|                                                                                |
+|Right after the first move the terminal was asked where the cursor is.          |
+|                                                                                |
+|                                                                                |
+|         |                   A <- A, moved 20 columns right                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         |B  <- B, moved right with no number, should cover the dot             |
+|                                                                                |
+|                                                                                |
+|Correct answer:      row 8, column 30                                           |
+|Terminal answered:   row 8, column 30                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

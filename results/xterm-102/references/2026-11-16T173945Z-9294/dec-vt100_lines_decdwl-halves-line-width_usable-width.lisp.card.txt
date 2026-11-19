@@ -1,0 +1,22 @@
+ttest scorecard: xterm-102 412 against dec-vt100
+run 2026-11-16T173945Z-9294  backend tty  nixpkgs unknown  catalog uncommitted
+probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    — (2/3, n<10)      100% (3/3)           3     2     1     0     0     0     0     0
+  dec-vt100 (own)              — (1/2, n<10)      100% (2/2)           2     1     1     0     0     0     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    — (2/3, n<10)      100% (3/3)           3     2     1     0     0     0     0     0
+  dec-vt100 (own)              — (1/2, n<10)      100% (2/2)           2     1     1     0     0     0     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          verified
+  pass             dec-vt100/cursor/cup-clamps-to-screen              verified
+  fail             dec-vt100/lines/decdwl-halves-line-width           verified

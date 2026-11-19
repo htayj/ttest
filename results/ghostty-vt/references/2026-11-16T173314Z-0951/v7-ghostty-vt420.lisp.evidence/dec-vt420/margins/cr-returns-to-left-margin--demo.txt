@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Carriage return goes back to the left margin                                    |
+|                                                                                |
+|The left margin is column 10. On rows 6 to 8 a carriage return was sent         |
+|from column 30 and a star written: it must cover the dot in column 10.          |
+|                                                                                |
+|         *                                                                      |
+|         *                                                                      |
+|         *                                                                      |
+|                                                                                |
+|*          <- from column 5, left of the margin: the star covers column 1       |
+|                                                                                |
+|A dot left uncovered means the carriage return went to the wrong place.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

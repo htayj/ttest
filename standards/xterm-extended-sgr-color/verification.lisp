@@ -10,7 +10,8 @@
                 (:suite :esctest2 :where "tests/sgr.py has no 38;5 readback" :agrees :not-covered)
                 (:suite :vttest :where "color.c shows 256-colour output by eye" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222116Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004402Z-a361/xterm-extended-sgr-color")
+  (:subject :ghostty-vt :run "references/2026-11-19T004402Z-a361/xterm-extended-sgr-color" :outcome :pass :tier 1))
   :status :verified)
 
 (verification :behaviour xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour
@@ -21,8 +22,9 @@
                 (:suite :esctest2 :where "no direct-colour readback" :agrees :not-covered)
                 (:suite :vttest :where "no direct-colour readback" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222116Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1))
-  :status :verified)
+              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004402Z-a361/xterm-extended-sgr-color")
+  (:subject :ghostty-vt :run "references/2026-11-19T004402Z-a361/xterm-extended-sgr-color" :outcome :pass :tier 1))
+  :status :verified-provisional)
 
 (verification :behaviour xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours
   :source-audit (:date "2026-11-15" :agent "V8 (Claude, verification job; independent of E8)" :result :confirmed
@@ -31,5 +33,6 @@
                 (:suite :esctest2 :where "no colon-form test" :agrees :not-covered)
                 (:suite :vttest :where "no colon-form readback" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T222116Z" :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1))
+              (:subject :ghostty-vt :run "run-2026-11-15T222118Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004402Z-a361/xterm-extended-sgr-color")
+  (:subject :ghostty-vt :run "references/2026-11-19T004402Z-a361/xterm-extended-sgr-color" :outcome :pass :tier 1))
   :status :verified)

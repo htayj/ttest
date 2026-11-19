@@ -1,0 +1,18 @@
+ttest scorecard: xterm-102 412 against dec-vt100
+run 2026-11-16T172943Z-e394  backend tty  nixpkgs unknown  catalog uncommitted
+probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    —                  0% (0/1)             1     0     0     0     0     1     0     0
+  dec-vt100 (own)              —                  0% (0/1)             1     0     0     0     0     1     0     0
+
+behaviours
+  unobservable     dec-vt100/rendering/decdhl-draws-two-halves        draft

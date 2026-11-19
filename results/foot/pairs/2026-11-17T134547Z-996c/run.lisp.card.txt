@@ -1,0 +1,25 @@
+ttest scorecard: foot 1.28.0 against kitty-graphics-protocol
+run 2026-11-17T134547Z-996c  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?62;4;22;28;52c  DA2 >1;012800;0c  XTVERSION foot(1.28.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;4;22;28;52c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-graphics-protocol      — (0/7, n<10)      100% (7/7)           7     0     0     0     7     0     0     0
+  kitty-graphics-protocol (own) — (0/7, n<10)      100% (7/7)           7     0     0     0     7     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-graphics-protocol      — (0/7, n<10)      87.5% (7/8)          8     0     0     0     7     1     0     0
+  kitty-graphics-protocol (own) — (0/7, n<10)      87.5% (7/8)          8     0     0     0     7     1     0     0
+
+behaviours
+  unobservable     kitty-graphics-protocol/graphics/opaque-rgb-placement draft
+  unsupported      kitty-graphics-protocol/graphics/query-rgb-replies verified
+  unsupported      kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix verified
+  unsupported      kitty-graphics-protocol/graphics/query-does-not-store verified
+  unsupported      kitty-graphics-protocol/graphics/transmission-acknowledged verified
+  unsupported      kitty-graphics-protocol/graphics/placement-acknowledged verified
+  unsupported      kitty-graphics-protocol/graphics/missing-image-enoent verified
+  unsupported      kitty-graphics-protocol/graphics/delete-frees-image verified

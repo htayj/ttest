@@ -13,7 +13,10 @@
   (or (string= name "known") (uiop:string-prefix-p "known-" name)))
 
 (defun run-pathnames (root)
-  (remove-if #'known-file-name-p (sorted-files root "results/*/*.lisp") :key #'pathname-name))
+  (remove-if (lambda (path)
+               (or (known-file-name-p (pathname-name path))
+                   (uiop:string-suffix-p (pathname-name path) ".complete")))
+             (sorted-files root "results/*/*.lisp")))
 
 (defun newer-run-p (run path than-run than-path)
   (let ((id (or (run-id run) ""))
@@ -55,10 +58,17 @@
 (defun run-prune-plan (catalog root)
   (let ((keep (make-hash-table :test 'equal))
         (groups (make-hash-table :test 'equal))
+        (archived (make-hash-table :test 'equal))
         (runs (mapcar (lambda (path) (cons path (read-run path))) (run-pathnames root))))
     (labels ((retain (path)
                (when path
                  (setf (gethash (root-relative path root) keep) t))))
+      (map-acquisitions root (lambda (path run repeat lane)
+                               (declare (ignore lane))
+                               (let ((relative (root-relative path root)))
+                                 (setf (gethash (run-id run) archived) t (gethash relative archived) t
+                                       (gethash relative keep) t (gethash relative groups) (list path))
+                                 (when repeat (setf (gethash (run-id repeat) archived) t)))))
       (dolist (entry (latest-runs catalog root))
         (retain (getf entry :path)))
       (dolist (record (catalog-verifications catalog))
@@ -79,6 +89,35 @@
                                    (string= name (pathname-name path))
                                    (string= name (run-id run)))))
                   (retain path)))))))
+      (dolist (file (directory (merge-pathnames "goldens/**/baseline.lisp" root)))
+        (let ((baseline (read-golden file)))
+          (dolist (name (getf baseline :source-runs))
+            (unless (or (gethash name archived)
+                        (some (lambda (entry)
+                                (or (equal name (run-id (cdr entry)))
+                                    (equal name (root-relative (car entry) root)))) runs))
+              (error "Baseline provenance references a missing run; pruning refused"))
+            (dolist (entry runs)
+              (when (or (equal name (run-id (cdr entry)))
+                        (equal name (root-relative (car entry) root)))
+                (retain (car entry)))))))
+      (loop with changed = t while changed
+            do (setf changed nil)
+               (dolist (entry runs)
+                 (when (gethash (root-relative (car entry) root) keep)
+                   (dolist (result (run-results (cdr entry)))
+                     (dolist (item (result-evidence result))
+                       (let ((name (getf (getf item :repeat) :run)))
+                         (when name
+                           (unless (some (lambda (candidate)
+                                           (or (equal name (run-id (cdr candidate)))
+                                               (equal name (root-relative (car candidate) root)))) runs)
+                             (error "Replay provenance references a missing run; pruning refused"))
+                           (dolist (candidate runs)
+                             (when (and (or (equal name (run-id (cdr candidate)))
+                                            (equal name (root-relative (car candidate) root)))
+                                        (not (gethash (root-relative (car candidate) root) keep)))
+                               (retain (car candidate)) (setf changed t))))))))))
       (dolist (subject-directory (uiop:subdirectories (merge-pathnames "results/" root)))
         (dolist (path (append (uiop:directory-files subject-directory)
                              (uiop:subdirectories subject-directory)))
@@ -198,6 +237,10 @@
             (append
              (exemplar-media-blocks provenance alt behaviour-id override-in)
              (list (list :paragraph
+                         (inlines (if (getf provenance :environment)
+                                      "Capture environment recorded; paired-acquisition metadata is retained when available."
+                                      "Legacy capture: rendering environment unpinned."))))
+             (list (list :paragraph
                          (inlines "Captured on "
                                   (list :strong (format nil "~A~:[~; (stand-in)~]"
                                                         (subject-plain-name catalog captured)
@@ -257,7 +300,8 @@
                           (if (or (override-plain-title override) (override-explain override)
                                   (override-description override))
                               " replaces this behaviour's tests and description for this standard."
-                              " replaces this behaviour's tests for this standard."))))
+                              " replaces this behaviour's tests for this standard.")
+                          (list* :sub (verbatim " Status: ~A" (behaviour-status-label catalog behaviour in))))))
      (when (override-plain-title override)
        (list (list :paragraph (inlines (list :strong title)))))
      (when explain
@@ -296,7 +340,7 @@
   (let ((rows (behaviour-run-rows behaviour-id runs)))
     (list (list :heading 2 (inlines "How scored terminals did"))
           (if (null rows)
-              (list :paragraph (inlines "No scored run includes this behaviour yet."))
+              (list :paragraph (inlines "No whole-standard score is shown for this behaviour."))
               (list :table (mapcar #'inlines '("terminal" "scored against" "outcome" "evidence"))
                     (loop for (scored . entry) in rows
                           for run = (getf scored :run)
@@ -324,7 +368,11 @@
          (format nil "disputed between ~{~A~^, ~}" (rest origin)))
         (t (princ-to-string origin))))
 
-(defun behaviour-document (catalog behaviour runs library-directory)
+(defun verification-freshness-block ()
+  (list :paragraph
+        (inlines "Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.")))
+
+(defun behaviour-document (catalog behaviour runs library-directory &optional acquisition-groups)
   (let* ((id (behaviour-id behaviour))
          (fields (plain-fields behaviour nil))
          (title (getf fields :plain-title)))
@@ -345,13 +393,20 @@
       (loop for override in (overrides-of catalog id)
             append (override-section-blocks catalog behaviour override library-directory))
       (run-rows-blocks catalog id runs)
+      (when acquisition-groups
+        (list (list :paragraph
+                    (inlines "Selected cold-run evidence: "
+                             (join-inlines (loop for group in (sort (copy-list acquisition-groups) #'string<)
+                                                 collect (inlines (list :link (list :acquisition group) group))) ", ")
+                             ". In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately."))))
       (sources-blocks catalog (behaviour-sources behaviour) 2)
-      (list (list :paragraph (inlines '(:link (:library) "All behaviours") " · "
+      (list (verification-freshness-block)
+            (list :paragraph (inlines '(:link (:library) "All behaviours") " · "
                                       '(:link (:standards) "all standards")))
             (list :paragraph
                   (inlines (list* :sub
                                   (inlines (list :code id)
-                                           (verbatim " · status ~(~A~)" (behaviour-status behaviour))
+                                           (verbatim " · status ~A" (behaviour-status-label catalog behaviour))
                                            " · origin " (origin-text (behaviour-origin behaviour))
                                            " · home " (list :code (behaviour-home behaviour))
                                            (when (behaviour-sequences behaviour)
@@ -382,7 +437,7 @@
          for fields = (plain-fields behaviour nil)
          collect (index-row catalog (getf fields :plain-title)
                             (list :behaviour id)
-                            (inlines (list :code id))
+                            (inlines (list :code id) " · " (behaviour-status-label catalog behaviour))
                             (getf fields :explain)
                             (getf fields :exemplar)
                             (read-exemplar-provenance library-directory id)))
@@ -394,7 +449,7 @@
                             (list :behaviour of (override-anchor standard-id))
                             (inlines "replaces " (quoted-text (getf (plain-fields behaviour nil) :plain-title))
                                      " from " (standard-display-name catalog (behaviour-home behaviour))
-                                     " for this standard · " (list :code of))
+                                     " for this standard · " (list :code of) " · " (behaviour-status-label catalog behaviour standard-id))
                             (getf fields :explain)
                             (getf fields :exemplar)
                             (read-exemplar-provenance library-directory of standard-id)))))
@@ -431,6 +486,13 @@
                         (let ((tier (standard-tier (gethash id (catalog-standards catalog)))))
                           (if (realp tier) tier most-positive-fixnum))))))
 
+(defun status-summary (catalog behaviours)
+  (let ((statuses (mapcar (lambda (behaviour) (effective-status catalog behaviour)) behaviours)))
+    (format nil "~{~A~^; ~}" (loop for status in '(:verified :verified-provisional :awaiting-reverification
+                                                  :draft :disputed :misattributed :stub)
+                                  for n = (count status statuses) when (plusp n)
+                                    collect (format nil "~A: ~D" (status-label status) n)))))
+
 (defun standards-document (catalog)
   (make-document
    :title "Standards"
@@ -450,7 +512,7 @@
     (list :paragraph (inlines "See also: " '(:link (:library) "behaviour library") " · "
                               '(:link (:overview) "overview")))
     (list :table
-          (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "summary"))
+          (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "own behaviours by verification status (excluding overrides)" "summary"))
           (loop for standard-id in (tier-order catalog)
                 for standard = (gethash standard-id (catalog-standards catalog))
                 for overrides = (gethash standard-id (catalog-overrides catalog))
@@ -464,11 +526,12 @@
                                   (inlines (list :link (list :library standard-id) (list :verbatim (format nil "~D" own))))
                                   (inlines "0"))
                               (verbatim "~:[—~;~:*~D~]" (effective-count catalog standard-id))
+                              (inlines (status-summary catalog (own-behaviours catalog standard-id)))
                               (inlines (or (standard-summary standard) ""))))
-          :align '(:left :left :left :right :left :right :right :left)))))
+          :align '(:left :left :left :right :left :right :right :left :left)))))
 
 (defun library-documents (catalog root library-directory)
-  (let ((runs (scored-runs catalog root)))
+  (let ((runs (scored-runs catalog root)) (groups (behaviour-acquisition-groups root)))
     (sort (append (list (list "README.md" "library/index.html" '("library")
                               (library-index-document catalog library-directory) :library)
                         (list "standards.md" "library/standards.html" '("library")
@@ -478,7 +541,7 @@
                         collect (list (format nil "~A/README.md" id)
                                       (format nil "library/~A/index.html" id)
                                       (behaviour-location id)
-                                      (behaviour-document catalog behaviour runs library-directory)
+                                      (behaviour-document catalog behaviour runs library-directory (gethash id groups))
                                       :library)))
           #'string< :key #'first)))
 
@@ -493,7 +556,10 @@
 (defun missing-file-paths (directory items)
   (loop for item in items
         append (loop for path in (evidence-paths item)
-                     unless (probe-file (merge-pathnames (uiop:parse-unix-namestring path) directory))
+                     unless (handler-case
+                                (checked-media-path directory path
+                                                    (and (equal path (getf item :path)) (getf item :sha256)))
+                              (error () nil))
                        collect path)))
 
 (defun missing-run-evidence (root)
@@ -581,6 +647,10 @@
         (list :behaviour behaviour-id :override-in override-in :files nil
               :missing (missing-file-paths run-directory items)
               :problem "missing capture or poster; existing exemplar retained")))
+    (dolist (pair present)
+      (check-media-budget (cdr pair) (getf (car pair) :kind))
+      (when (getf (car pair) :poster)
+        (check-media-budget (checked-media-path run-directory (getf (car pair) :poster)) :png)))
     (when present
       (ensure-directories-exist directory)
       (clear-exemplar-files directory)
@@ -603,6 +673,7 @@
                         :captured-at ,(capture-time (run-id run))
                         :caveat ,(getf exemplar :caveat)
                         :capture-command ,(run-capture-command run)
+                        :environment ,(run-environment run)
                         :evidence ,copied))
        (merge-pathnames "exemplar.lisp" directory)))
     (list :behaviour behaviour-id :override-in override-in :directory directory :files copied
@@ -621,7 +692,7 @@
                         (case-steps test))))
            (or (and override (override-tests override)) (behaviour-tests behaviour))))
 
-(defun import-exemplars (catalog run-path library-directory)
+(defun import-exemplars (catalog run-path library-directory &key storage-admission selection)
   (let* ((run (read-run run-path))
          (run-directory (uiop:pathname-directory-pathname run-path))
          (overridden (overriding-standards catalog (run-standard-id run))))
@@ -634,10 +705,24 @@
                            (find (ttest-case-id animated) (behaviour-results run id)
                                  :key #'result-test-id :test #'equal)
                            (demo-result (behaviour-results run id)))
-          when (and behaviour (equal (exemplar-system-id exemplar) (run-subject run)))
-            collect (cond ((null result)
+          when (and behaviour (equal (exemplar-system-id exemplar) (run-subject run))
+                    (or (not selection) (funcall selection behaviour override-in result)))
+            collect (cond ((getf (standard-reference-impl (find-standard catalog (behaviour-home behaviour)))
+                                  :unavailable-reference)
+                           (refused-import id override-in "origin reference is unavailable; cross-check evidence is not an original exemplar"))
+                          ((and (run-environment run) (not (environment-p (run-environment run))))
+                           (refused-import id override-in "capture environment is incomplete or invalid"))
+                          ((and (run-environment run) (not storage-admission))
+                           (refused-import id override-in "storage admission is required before importing pinned E2E evidence"))
+                          ((and storage-admission
+                                (not (check-storage-admission (getf storage-admission :new-unique-bytes)
+                                                              (getf storage-admission :site-bytes))))
+                           (refused-import id override-in "storage admission failed"))
+                          ((null result)
                            (refused-import id override-in "this run captured nothing for it"))
-                          ((not (eq :pass (result-outcome result)))
+                          ((some (lambda (item) (getf item :nondeterministic)) (result-evidence result))
+                           (refused-import id override-in "nondeterministic capture cannot establish an exemplar"))
+                          ((not (eq :pass (result-conformance-outcome result)))
                            (refused-import id override-in
                                            (format nil "not imported: its capture came from test ~A, which came out ~(~A~), so it would not show the behaviour working"
                                                    (result-test-id result) (result-outcome result))))
@@ -716,6 +801,9 @@
                          '(:link (:library) "behaviour library")
                          ", next to a capture of how it looked on the system it comes from."))
           (list :heading 2 (inlines "Latest scorecards"))
+          (verification-freshness-block)
+          (list :paragraph (inlines "Catalogue behaviours (each counted once): "
+                                    (status-summary catalog (all-behaviours catalog)) "."))
           (overview-matrix-block catalog runs)
           (list :paragraph
                 (inlines "Each cell is the latest run of that terminal against that standard: the marker is its worst behaviour outcome, "
@@ -725,6 +813,9 @@
                          " line appears once verified behaviours exist. "
                          '(:verbatim "A det-score shows as — with the raw count, such as — (6/9, n<10), while fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.")
                          " Click a cell for the full scorecard, with a picture of every demo: a screenshot for terminals with a window, a drawing of the screen contents for libraries without one.")))
+    (when (and (catalog-root catalog) (probe-file (merge-pathnames "results/acquisitions.lisp" (catalog-root catalog))))
+      (list (list :paragraph (inlines '(:link (:acquisition "index") "Cold-run matrix")
+                                      " — selected cases, declared and cross-check families, both cold outcomes, and their captures. These are separate from the latest whole-run scorecards. A ratchet can match its known gaps without covering every case: the matrix lists how many cases were blocked by prerequisites and identifies them by case ID. They are not passes."))))
     (overview-subject-blocks catalog runs)
     (list (list :heading 2 (inlines "Find your way"))
           (list :list (list (inlines '(:link (:library) "Behaviour library")
@@ -738,6 +829,9 @@
                            '(:code "bin/ttest report") " also rewrites every scorecard):"))
             (list :code-block (format nil "bin/ttest library~%bin/ttest report~%"))
             (list :paragraph
+                  (inlines "Use " '(:code "bin/ttest verify --stale")
+                           " to list unresolved references separately from historical runs with valid replacements."))
+            (list :paragraph
                   (inlines "Preview obsolete runs with " '(:code "bin/ttest prune-runs")
                            "; add " '(:code "--delete")
                            " to remove them and their sidecars. Verification references, exemplar provenance and the latest run per terminal and standard are kept."))
@@ -747,3 +841,247 @@
 
 (defun readme-text (catalog root)
   (render-markdown (overview-document catalog (scored-runs catalog root) :repository t) '()))
+
+(defparameter *golden-review-fields* '(:source-citation :reviewer :observation :date :defects))
+
+(defun golden-review-p (review)
+  (and (recognized-plist-p review *golden-review-fields*)
+       (loop for key in '(:source-citation :reviewer :observation :date)
+             always (let ((value (getf review key))) (and (stringp value) (plusp (length value)))))
+       (or (not (member :defects review)) (stringp (getf review :defects)))))
+
+(defun golden-record-p (record)
+  (and (recognized-plist-p record '(:schema :subject :environment-id :behaviour :test :snapshot :method
+                                    :region :file :sha256 :pixels-sha256 :source-hash :source-runs :review :purpose))
+       (eql 1 (getf record :schema)) (eq :regression (getf record :purpose))
+       (every (lambda (key) (let ((value (getf record key))) (and (stringp value) (plusp (length value)))))
+              '(:subject :behaviour :test :snapshot))
+       (portable-media-path-p (getf record :file))
+       (loop for key in '(:environment-id :sha256 :pixels-sha256 :source-hash)
+             always (sha256-string-p (getf record key)))
+       (member (getf record :method) '(:rgba-exact :palette-cells))
+       (let ((runs (getf record :source-runs)))
+         (and (proper-list-p runs) (= 2 (length runs)) (every #'stringp runs)
+              (not (equal (first runs) (second runs)))))
+       (handler-case (progn (cell-region-pixels (getf record :region) '(1 1)) t) (error () nil))
+       (golden-review-p (getf record :review))))
+
+(defun read-golden (path)
+  (let* ((forms (read-data-file path)) (form (first forms)) (record (rest form)))
+    (unless (and (= 1 (length forms)) (symbolp (first form))
+                 (string= "GOLDEN" (symbol-name (first form))) (golden-record-p record))
+      (error "Invalid regression baseline"))
+    (checked-media-path (uiop:pathname-directory-pathname path) (getf record :file) (getf record :sha256))
+    record))
+
+(defun paired-static-evidence (run test-id snapshot)
+  (let ((result (find test-id (run-results run) :key #'result-test-id :test #'equal)))
+    (and result
+         (find-if (lambda (item)
+                    (and (eq :png (getf item :kind)) (eq :static (getf item :comparison))
+                         (not (getf item :nondeterministic))
+                         (equal snapshot (getf (getf item :repeat) :snapshot))
+                         (eq t (getf (getf item :repeat) :cold-start))
+                         (sha256-string-p (getf item :sha256))
+                         (sha256-string-p (getf item :pixels-sha256))
+                         (sha256-string-p (getf (getf item :repeat) :source-hash))))
+                  (result-evidence result)))))
+
+(defun import-regression-baseline (run-path repeat-path review-path directory
+                                   &key test-id snapshot (method :rgba-exact) region storage-admission)
+  (unless (and storage-admission
+               (check-storage-admission (getf storage-admission :new-unique-bytes)
+                                        (getf storage-admission :site-bytes)))
+    (error "Measured storage admission is required before baseline import"))
+  (let* ((run (read-run run-path)) (repeat (read-run repeat-path))
+         (environment-id (environment-fingerprint (run-environment run)))
+         (item (paired-static-evidence run test-id snapshot))
+         (other (paired-static-evidence repeat test-id snapshot))
+         (review-forms (read-data-file review-path))
+         (review (rest (first review-forms))))
+    (unless (and (= 1 (length review-forms)) (consp (first review-forms))
+                 (symbolp (first (first review-forms)))
+                 (string= "REVIEW" (symbol-name (first (first review-forms)))) (golden-review-p review))
+      (error "Baseline approval requires a complete review record"))
+    (unless (and item other (not (equal (run-id run) (run-id repeat)))
+                 (equal (run-subject run) (run-subject repeat))
+                 (equal environment-id (environment-fingerprint (run-environment repeat)))
+                 (equal (getf (getf item :repeat) :run) (run-id repeat))
+                 (equal (getf (getf other :repeat) :run) (run-id run))
+                 (equal (getf (getf item :repeat) :test) test-id)
+                 (equal (getf (getf other :repeat) :test) test-id)
+                 (equal (getf (getf item :repeat) :hash) (getf other :pixels-sha256))
+                 (equal (getf (getf other :repeat) :hash) (getf item :pixels-sha256))
+                 (equal (getf (getf item :repeat) :source-hash) (getf (getf other :repeat) :source-hash))
+                 (member method '(:rgba-exact :palette-cells)))
+      (error "Baseline requires compatible independently replayed static captures"))
+    (let* ((source (checked-media-path (uiop:pathname-directory-pathname run-path)
+                                       (getf item :path) (getf item :sha256)))
+           (second-source (checked-media-path (uiop:pathname-directory-pathname repeat-path)
+                                              (getf other :path) (getf other :sha256)))
+           (image (load-pixel-image source)) (second-image (load-pixel-image second-source))
+           (result (find test-id (run-results run) :key #'result-test-id :test #'equal))
+           (relative (format nil "~A/~A/~A/~A/~A/" (file-name-safe (run-subject run)) environment-id
+                             (result-behaviour-id result) (file-name-safe test-id) (file-name-safe snapshot)))
+           (target (merge-pathnames (uiop:parse-unix-namestring relative) directory))
+           (record (list :schema 1 :subject (run-subject run) :environment-id environment-id
+                         :behaviour (result-behaviour-id result) :test test-id :snapshot snapshot
+                         :method method :region region :file "baseline.png" :sha256 (media-sha256 source)
+                         :pixels-sha256 (pixels-fingerprint image)
+                         :source-hash (getf (getf item :repeat) :source-hash)
+                         :source-runs (list (run-id run) (run-id repeat)) :review review :purpose :regression)))
+      (unless (and (equal (pixels-fingerprint image) (getf item :pixels-sha256))
+                   (equal (pixels-fingerprint second-image) (getf other :pixels-sha256))
+                   (eq :visual-match (compare-pixel-images image second-image :rgba-exact))
+                   (golden-record-p record))
+        (error "Baseline captures differ or metadata is invalid"))
+      (unless (and (portable-media-path-p (result-behaviour-id result))
+                   (equal snapshot (file-name-safe snapshot)) (plusp (length snapshot)))
+        (error "Unsafe baseline identity"))
+      (pixel-region image (cell-region-pixels region (getf (run-environment run) :cell-size)))
+      (check-media-budget source :png)
+      (when (probe-file target) (error "Regression baseline already exists; migration requires explicit review"))
+      (ensure-directories-exist target)
+      (uiop:copy-file source (merge-pathnames "baseline.png" target))
+      (write-data-forms (list (cons 'golden record)) (merge-pathnames "baseline.lisp" target) :if-exists :error)
+      (merge-pathnames "baseline.lisp" target))))
+
+(defvar *golden-observation-context* nil)
+
+(defun golden-observation-baseline (context case name environment-id)
+  (or (getf context :baseline)
+      (let* ((test (ttest-case-id case))
+             (behaviour (subseq test 0 (position #\# test))))
+        (unless (and (portable-media-path-p behaviour) (stringp name)
+                     (equal name (file-name-safe name)))
+          (error "Unsafe baseline identity"))
+        (merge-pathnames
+         (uiop:parse-unix-namestring
+          (format nil "~A/~A/~A/~A/~A/baseline.lisp"
+                  (file-name-safe (getf context :subject)) environment-id behaviour (file-name-safe test) name))
+         (getf context :goldens-directory)))))
+
+(defgeneric acquire-golden-evidence (session case arguments))
+
+(defmethod acquire-golden-evidence ((session session) case arguments)
+  (take-snapshot session (ttest-case-id case) :name (getf arguments :name)))
+
+(defmethod observe-golden ((session session) case arguments)
+  (let* ((name (getf arguments :name))
+         (context *golden-observation-context*)
+         (observation (list :snapshot name :outcome :visual-unconfirmed :tier 4
+                            :method (getf arguments :method))))
+    (handler-case
+        (let* ((environment (getf context :environment))
+               (environment-id (environment-fingerprint environment))
+               (baseline-path (golden-observation-baseline context case name environment-id))
+               (baseline (read-golden baseline-path))
+               (baseline-image (load-pixel-image
+                                (checked-media-path (uiop:pathname-directory-pathname baseline-path)
+                                                    (getf baseline :file) (getf baseline :sha256)))))
+          (unless (equal (pixels-fingerprint baseline-image) (getf baseline :pixels-sha256))
+            (error "Baseline normalized pixels do not match provenance"))
+          (unless (and (equal environment-id (getf baseline :environment-id))
+                       (equal (getf context :subject) (getf baseline :subject))
+                       (equal (ttest-case-id case) (getf baseline :test))
+                       (equal name (getf baseline :snapshot))
+                       (equal (getf context :source-hash) (getf baseline :source-hash))
+                       (equal (getf arguments :region) (getf baseline :region))
+                       (eq (getf arguments :method) (getf baseline :method)))
+            (error "baseline environment, source or observation identity is incompatible"))
+          (multiple-value-bind (evidence note)
+              (acquire-golden-evidence session case arguments)
+            (let* ((item (find :png evidence :key (lambda (item) (getf item :kind))))
+                   (actual (and item (not (getf item :nondeterministic))
+                                (checked-media-path (getf context :run-directory)
+                                                    (getf item :path) (getf item :sha256))))
+                   (region (cell-region-pixels (getf arguments :region) (getf environment :cell-size))))
+              (unless actual (error "capture unavailable or unstable~@[: ~A~]" note))
+              (multiple-value-bind (outcome differences)
+                  (compare-pixel-images
+                   (pixel-region baseline-image region)
+                   (pixel-region (load-pixel-image actual) region)
+                   (getf arguments :method)
+                   :cell-size (getf environment :cell-size)
+                   :palette (mapcar (lambda (color)
+                                      (loop for start from 0 below 6 by 2
+                                            collect (parse-integer color :start start :end (+ start 2) :radix 16)))
+                                    (getf environment :palette)))
+                (setf (getf observation :outcome) outcome
+                      (getf observation :baseline) (list :environment-id environment-id :sha256 (getf baseline :sha256))
+                      (getf observation :actual) (list :path (getf item :path) :differences differences
+                                                       :unit (if (eq :rgba-exact (getf arguments :method)) :pixel :cell))
+                      (getf observation :reason) (format nil "~D differing ~A; regression only"
+                                                          (length differences)
+                                                          (if (eq :rgba-exact (getf arguments :method)) "pixels" "cells")))
+                (values observation evidence)))))
+      (error (condition)
+        (declare (ignore condition))
+        (setf (getf observation :reason) "Baseline or capture unavailable, incompatible or invalid; no visual verdict.")
+        (values observation nil)))))
+
+(defun unicode-width-result-expectation (result catalog samples)
+  (if (eq :width (first (result-expected result)))
+      (result-expected result)
+      (let* ((id (result-test-id result))
+             (behaviour (gethash (subseq id 0 (position #\# id)) (catalog-behaviours catalog)))
+             (case (and behaviour (find id (behaviour-tests behaviour) :key #'ttest-case-id :test #'equal)))
+             (step (and case (find :expect-width (ttest-case-steps case) :key #'first))))
+        (when step
+          (let ((sample (width-profile-sample (unicode-width-sample (getf (rest step) :sample) samples)
+                                              (getf (rest step) :profile :wcwidth-spec))))
+            (list :width :sample (getf sample :id) :advance (getf sample :expected)
+                  :profile (getf sample :profile)))))))
+
+(defun unicode-width-summary (results &optional (catalog (load-catalog)))
+  (multiple-value-bind (samples header)
+      (load-unicode-width-samples (merge-pathnames "standards/wcwidth-spec/samples.lisp" (system-root)))
+    (let ((selected (make-hash-table :test #'equal)) (categories (make-hash-table :test #'equal)))
+      (dolist (result (stable-sort (copy-list results) #'string< :key #'result-test-id))
+        (let ((expected (unicode-width-result-expectation result catalog samples)))
+          (when expected
+            (let* ((standard (subseq (result-test-id result) 0 (position #\/ (result-test-id result))))
+                   (key (list standard (getf (rest expected) :sample)))
+                   (outcome (or (result-conformance-outcome result) :unobservable))
+                   (previous (gethash key selected)))
+              (when (or (null previous)
+                        (not (eq (third previous) (combined-outcome (list (third previous) outcome)))))
+                (setf (gethash key selected) (list result expected outcome)))))))
+      (let ((measurements
+              (loop for (standard id) being the hash-keys of selected using (hash-value entry)
+                    for (result expected outcome) = entry
+                    for sample = (unicode-width-sample id samples)
+                    for observation = (and (eq :width (first (result-observed result))) (rest (result-observed result)))
+                    for observed = (integerp (getf observation :advance))
+                    for advance = (getf (rest expected) :advance)
+                    for agreed = (and observed (= advance (getf observation :advance)))
+                    do (dolist (category (getf sample :categories))
+                         (let* ((key (list standard category))
+                                (counts (or (gethash key categories)
+                                            (setf (gethash key categories) (list 0 0 0)))))
+                           (incf (third counts))
+                           (when observed (incf (second counts)))
+                           (when agreed (incf (first counts)))))
+                    collect (list :standard standard :sample id :expected advance
+                                  :profile (getf (rest expected) :profile :wcwidth-spec)
+                                  :outcome outcome :observation observation))))
+        (list :schema 1 :unicode +unicode-width-version+ :terminal-unicode :unknown
+              :spec +unicode-width-spec-revision+ :ucd-files (getf header :ucd-files)
+              :candidate-budget 512 :candidates (length samples)
+              :eligible (count :cell-advance samples :key (lambda (sample) (getf sample :emission)))
+              :oracle-only (count :oracle-only samples :key (lambda (sample) (getf sample :emission)))
+              :selected (hash-table-count selected)
+              :categories (loop for (standard name) in
+                                  (sort (loop for key being the hash-keys of categories collect key)
+                                        #'string< :key (lambda (key) (format nil "~A/~A" (first key) (second key))))
+                                for (agreed observed total) = (gethash (list standard name) categories)
+                                collect (list :standard standard :category name :agreement agreed
+                                              :observed observed :selected total))
+              :measurements (sort measurements #'string<
+                                  :key (lambda (item) (format nil "~A/~A" (getf item :standard) (getf item :sample)))))))))
+
+(defun write-unicode-width-summary (results path &optional (catalog (load-catalog)))
+  (write-text-file path (with-output-to-string (stream)
+                          (let ((*print-pretty* nil) (*print-readably* t))
+                            (prin1 (unicode-width-summary results catalog) stream)
+                            (terpri stream)))))

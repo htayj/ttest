@@ -10,6 +10,8 @@ On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover 
 
 ![A tab past the last tab stop stops at the right edge as the original showed it](exemplar.png)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221353Z-757c`, 2026-11-15T22:13:53Z, test `dec-vt100/tabs/ht-stops-at-last-column#demo`</sub>
 
 *Caveat:* Stand-in: xterm in VT102 mode, not genuine VT100 firmware. The terminal-simulator VT100 firmware capture passes its cursor checks but the digit 4 appears on row 9 instead of column 80 of row 8; xterm draws this demo correctly. The discrepancy persists after a two-second capture delay.
@@ -46,11 +48,15 @@ Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt100-tabs-ht-stops-at-last-column) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt100-tabs-ht-stops-at-last-column) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.1, Table 3-10 Control Characters, HT (to the right margin if no further tab stops)
 - [VT102 Video Terminal User Guide](https://vt100.net/docs/vt102-ug/), EK-VT102-UG-003 — Chapter 5, 5.5.2.8 Auto Wrap, note (the tab character never moves the cursor to the next line)
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status verified · origin dec-vt100 · home `dec-vt100` · sequences `HT`, `ESC HNAMEHTS`, `TBC: CSI 3 g`</sub>
+<sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · origin dec-vt100 · home `dec-vt100` · sequences `HT`, `ESC HNAMEHTS`, `TBC: CSI 3 g`</sub>

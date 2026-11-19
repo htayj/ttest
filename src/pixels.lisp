@@ -1,0 +1,264 @@
+(in-package #:ttest)
+
+(defun sha256-octets (octets)
+  (ironclad:byte-array-to-hex-string
+   (ironclad:digest-sequence :sha256
+                             (if (typep octets '(vector (unsigned-byte 8))) octets
+                                 (map '(simple-array (unsigned-byte 8) (*)) #'identity octets)))))
+
+(defun media-sha256 (path)
+  (ironclad:byte-array-to-hex-string (ironclad:digest-file :sha256 path)))
+
+(defun sha256-string-p (value)
+  (and (stringp value) (= 64 (length value))
+       (every (lambda (character) (digit-char-p character 16)) value)))
+
+(defun canonical-data (value)
+  (cond ((and (consp value) (proper-list-p value) (evenp (length value))
+              (loop for (key nil) on value by #'cddr always (keywordp key))
+              (not (every #'keywordp value)))
+         (unless (and (proper-list-p value) (evenp (length value))
+                      (loop for (key nil) on value by #'cddr always (keywordp key))
+                      (= (/ (length value) 2)
+                         (length (remove-duplicates (loop for (key nil) on value by #'cddr collect key)))))
+           (error "Invalid canonical property list"))
+         (loop for key in (sort (loop for (key nil) on value by #'cddr collect key)
+                               #'string< :key #'symbol-name)
+               append (list key (canonical-data (getf value key)))))
+        ((consp value) (mapcar #'canonical-data value))
+        ((or (null value) (eq t value) (keywordp value) (stringp value) (rationalp value)) value)
+        (t (error "Nonportable canonical value ~S" value))))
+
+(defun canonical-data-string (value)
+  (with-standard-io-syntax
+    (let ((*package* (find-package :keyword)) (*print-case* :downcase)
+          (*print-pretty* nil) (*print-readably* t))
+      (write-to-string (canonical-data value)))))
+
+(defun canonical-fingerprint (value)
+  (sha256-octets (sb-ext:string-to-octets (canonical-data-string value) :external-format :utf-8)))
+
+(defparameter *semantic-config-fields*
+  '(:schema :terminal :adapter-rev :template-rev :font-files :font-faces :font-size :font-features
+    :palette :foreground :background :geometry :dpi :scale :locale :keyboard-layout :render-profile
+    :terminal-flags :input-policy :render-policy :printer-policy :printer-helper :helper-pins
+    :run-id :window-class :app-id :work-root :home :socket :printer-sink))
+
+(defparameter *semantic-transient-fields*
+  '(:run-id :window-class :app-id :work-root :home :socket :printer-sink))
+
+(defun canonical-semantic-config (config)
+  (unless (recognized-plist-p config *semantic-config-fields*)
+    (error "Unclassified semantic configuration field"))
+  (canonical-data
+   (loop for (key value) on config by #'cddr
+         append (list key (if (member key *semantic-transient-fields*) key value)))))
+
+(defun semantic-config-fingerprint (config)
+  (canonical-fingerprint (canonical-semantic-config config)))
+
+(defparameter *environment-fields*
+  '(:schema :terminal :version :package-store :nixpkgs :adapter-rev :semantic-config-sha256
+    :display :display-version :renderer :driver-store :font-files :font-size :dpi :scale :palette
+    :locale :keyboard-layout :render-profile :cell-size :geometry :crop))
+
+(defun positive-integer-list-p (value count)
+  (and (proper-list-p value) (= count (length value))
+       (every (lambda (number) (typep number '(integer 1 65536))) value)))
+
+(defun environment-p (value)
+  (and (recognized-plist-p value *environment-fields*)
+       (every (lambda (key) (member key value)) *environment-fields*)
+       (eql 1 (getf value :schema)) (keywordp (getf value :terminal))
+       (every (lambda (key) (let ((text (getf value key)))
+                              (and (stringp text) (plusp (length text)))))
+              '(:version :package-store :nixpkgs :adapter-rev :display-version :renderer :driver-store
+                :locale :keyboard-layout))
+       (sha256-string-p (getf value :semantic-config-sha256))
+       (member (getf value :display) '(:xvfb :sway))
+       (member (getf value :render-profile) '(:m3-static :m3-blink))
+       (every (lambda (key) (let ((number (getf value key))) (and (rationalp number) (plusp number))))
+              '(:font-size :dpi :scale))
+       (positive-integer-list-p (getf value :cell-size) 2)
+       (positive-integer-list-p (getf value :geometry) 2)
+       (let ((crop (getf value :crop)))
+         (and (proper-list-p crop) (= 4 (length crop))
+              (every (lambda (number) (typep number '(integer 0 65536))) crop)
+              (plusp (third crop)) (plusp (fourth crop))))
+       (let ((fonts (getf value :font-files)))
+         (and (proper-list-p fonts) fonts
+              (every (lambda (font) (and (proper-list-p font) (= 2 (length font))
+                                        (stringp (first font)) (not (find #\/ (first font)))
+                                        (sha256-string-p (second font)))) fonts)))
+       (let ((palette (getf value :palette)))
+         (and (proper-list-p palette) (= 16 (length palette))
+              (every (lambda (color) (and (stringp color) (= 6 (length color))
+                                         (every (lambda (c) (digit-char-p c 16)) color))) palette)))))
+
+(defun environment-fingerprint (environment)
+  (unless (environment-p environment) (error "Incomplete or invalid capture environment"))
+  (canonical-fingerprint environment))
+
+(defstruct pixel-image width height rgba)
+
+(defun load-pixel-image (path)
+  (let* ((header (pngload:load-file path :decode nil))
+         (width (pngload:width header)) (height (pngload:height header)))
+    (unless (and (<= 1 width 8192) (<= 1 height 8192) (<= (* width height) 16777216)
+                 (<= (pngload:bit-depth header) 8))
+      (error "PNG exceeds pixel limits or is not 8-bit"))
+    (let* ((png (pngload:load-file path :flatten t))
+           (data (pngload:data png))
+           (channels (/ (length data) (* width height)))
+           (rgba (make-array (* width height 4) :element-type '(unsigned-byte 8))))
+      (unless (member channels '(1 2 3 4)) (error "Invalid PNG channels"))
+      (dotimes (pixel (* width height))
+        (let ((source (* pixel channels)) (target (* pixel 4)))
+          (dotimes (channel 3)
+            (setf (aref rgba (+ target channel))
+                  (aref data (+ source (if (<= channels 2) 0 channel)))))
+          (setf (aref rgba (+ target 3))
+                (if (evenp channels) (aref data (+ source (1- channels))) 255))))
+      (make-pixel-image :width width :height height :rgba rgba))))
+
+(defun pixel-region (image region)
+  (destructuring-bind (x y width height) region
+    (unless (and (every #'integerp region) (<= 0 x) (<= 0 y) (plusp width) (plusp height)
+                 (<= (+ x width) (pixel-image-width image))
+                 (<= (+ y height) (pixel-image-height image)))
+      (error "Pixel region is outside the image"))
+    (let ((data (make-array (* width height 4) :element-type '(unsigned-byte 8))))
+      (dotimes (row height)
+        (let ((start (* 4 (+ x (* (+ y row) (pixel-image-width image))))))
+          (replace data (pixel-image-rgba image) :start1 (* row width 4)
+                                                :start2 start :end2 (+ start (* width 4)))))
+      (make-pixel-image :width width :height height :rgba data))))
+
+(defun pixels-fingerprint (image)
+  (sha256-octets (pixel-image-rgba image)))
+
+(defun nearest-palette-index (rgba offset palette)
+  (let ((best 0) (distance most-positive-fixnum))
+    (loop for color in palette for index from 0
+          for candidate = (loop for channel below 3
+                                sum (expt (- (aref rgba (+ offset channel)) (nth channel color)) 2))
+          when (< candidate distance) do (setf best index distance candidate))
+    best))
+
+(defun palette-cell-indices (image cell-size palette)
+  (destructuring-bind (width height) cell-size
+    (unless (and (positive-integer-list-p cell-size 2) (= 16 (length palette))
+                 (zerop (mod (pixel-image-width image) width))
+                 (zerop (mod (pixel-image-height image) height))
+                 (loop for offset from 3 below (length (pixel-image-rgba image)) by 4
+                       always (= 255 (aref (pixel-image-rgba image) offset))))
+      (error "Palette comparison requires integral opaque cells"))
+    (loop for row below (/ (pixel-image-height image) height)
+          append (loop for col below (/ (pixel-image-width image) width)
+                       collect (let ((counts (make-array 16 :initial-element 0)))
+                                 (dotimes (y height)
+                                   (dotimes (x width)
+                                     (incf (aref counts
+                                                 (nearest-palette-index
+                                                  (pixel-image-rgba image)
+                                                  (* 4 (+ (* col width) x
+                                                          (* (+ (* row height) y) (pixel-image-width image))))
+                                                  palette)))))
+                                 (position (reduce #'max counts) counts))))))
+
+(defun compare-pixel-images (baseline actual method &key cell-size palette)
+  (unless (and (= (pixel-image-width baseline) (pixel-image-width actual))
+               (= (pixel-image-height baseline) (pixel-image-height actual)))
+    (return-from compare-pixel-images (values :visual-unconfirmed "image dimensions differ")))
+  (ecase method
+    (:rgba-exact
+     (let ((different (loop for offset from 0 below (length (pixel-image-rgba baseline)) by 4
+                            unless (loop for channel below 4
+                                         always (= (aref (pixel-image-rgba baseline) (+ offset channel))
+                                                   (aref (pixel-image-rgba actual) (+ offset channel))))
+                              collect (/ offset 4))))
+       (values (if different :visual-mismatch :visual-match) different)))
+    (:palette-cells
+     (let ((left (palette-cell-indices baseline cell-size palette))
+           (right (palette-cell-indices actual cell-size palette)))
+       (let ((different (loop for a in left for b in right for index from 0
+                              unless (= a b) collect index)))
+         (values (if different :visual-mismatch :visual-match) different))))))
+
+(defun cell-region-pixels (region cell-size)
+  (destructuring-bind (kind top left bottom right) region
+    (unless (and (eq kind :cells) (every #'integerp (rest region))
+                 (<= 1 top bottom) (<= 1 left right) (positive-integer-list-p cell-size 2))
+      (error "Invalid cell region"))
+    (destructuring-bind (width height) cell-size
+      (list (* (1- left) width) (* (1- top) height)
+            (* (1+ (- right left)) width) (* (1+ (- bottom top)) height)))))
+
+(defun portable-media-path-p (path)
+  (and (stringp path) (plusp (length path))
+       (not (find #\\ path)) (not (find #\: path))
+       (every (lambda (part) (and (plusp (length part)) (not (member part '("." "..") :test #'equal))))
+              (uiop:split-string path :separator "/"))
+       (not (char= #\/ (char path 0)))))
+
+(defun checked-media-path (directory relative &optional hash)
+  (unless (portable-media-path-p relative) (error "Nonportable evidence path"))
+  (let* ((root (truename directory))
+         (path (truename (merge-pathnames (uiop:parse-unix-namestring relative) root))))
+    (unless (and (uiop:subpathp path root) (not (uiop:directory-pathname-p path))
+                 (sb-posix:s-isreg (sb-posix:stat-mode (sb-posix:stat (namestring path)))))
+      (error "Evidence escapes its run directory"))
+    (when (and hash (not (equalp hash (media-sha256 path)))) (error "Evidence hash mismatch"))
+    path))
+
+(defparameter *media-byte-ceilings* '((:png . 262144) (:gif . 524288) (:svg . 524288)))
+
+(defun check-media-budget (path kind)
+  (let ((ceiling (cdr (assoc kind *media-byte-ceilings*))))
+    (when ceiling
+      (with-open-file (stream path :element-type '(unsigned-byte 8))
+        (when (> (file-length stream) ceiling) (error "Media exceeds the ~A byte ceiling" kind)))))
+  t)
+
+(defun check-storage-admission (new-unique-bytes site-bytes)
+  (unless (and (typep new-unique-bytes '(integer 0)) (<= new-unique-bytes (* 100 1024 1024))
+               (typep site-bytes '(integer 0)) (<= site-bytes (* 128 1024 1024)))
+    (error "Evidence storage admission exceeds the 100 MiB new-media or 128 MiB site budget"))
+  t)
+
+(defun pixel-image-nonblank-p (image background &optional region)
+  (let ((data (pixel-image-rgba (if region (pixel-region image region) image))))
+    (loop for offset from 0 below (length data) by 4
+          thereis (loop for channel below 4
+                        thereis (/= (aref data (+ offset channel)) (nth channel background))))))
+
+(defun settle-pixel-capture (acquire &key (settle :stable) (nonblank t) region
+                                         (background '(0 0 0 255))
+                                         (now (lambda () (* 1000 (/ (get-internal-real-time) internal-time-units-per-second))))
+                                         (pause (lambda (ms) (sleep (/ ms 1000)))) diagnose)
+  (unless (member settle '(:stable :immediate)) (error "Unknown capture settle policy"))
+  (let ((start (funcall now)) (attempt 0))
+    (labels ((grab ()
+               (multiple-value-bind (image descriptor) (funcall acquire)
+                 (unless (pixel-image-p image) (error "Capture did not return decoded pixels"))
+                 (when diagnose (funcall diagnose descriptor image))
+                 (values image descriptor)))
+             (stable ()
+               (let ((begin (funcall now)) (previous nil) (consecutive 0))
+                 (loop
+                   (multiple-value-bind (image descriptor) (grab)
+                     (when (eq settle :immediate) (return (values image descriptor)))
+                     (let ((hash (pixels-fingerprint image)))
+                       (setf consecutive (if (equal hash previous) (1+ consecutive) 1) previous hash))
+                     (when (and (>= consecutive 3) (>= (- (funcall now) begin) 200))
+                       (return (values image descriptor)))
+                     (when (>= (- (funcall now) begin) 2000) (error "Capture did not stabilize within two seconds"))
+                     (funcall pause 50))))))
+      (loop
+        (multiple-value-bind (image descriptor) (stable)
+          (when (or (eq settle :immediate) (not nonblank) (pixel-image-nonblank-p image background region))
+            (return (values descriptor image (list :elapsed-ms (ceiling (- (funcall now) start))
+                                                  :retry-count attempt :settle settle))))
+          (when (= attempt 3) (error "Capture remained blank after bounded retries"))
+          (funcall pause (nth attempt '(100 200 400)))
+          (incf attempt))))))

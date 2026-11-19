@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|A full reset removes the scrolling region                                       |
+|                                                                                |
+|Before a full reset, rows 5 to 10 were a scrolling region and origin mode       |
+|was on. After the reset, A was written after a jump to row 99: with the         |
+|region and origin mode gone, it belongs on the dot on the bottom row.           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|A  <- A belongs here                                                            |
++--------------------------------------------------------------------------------+

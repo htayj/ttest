@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 13, column 65
++--------------------------------------------------------------------------------+
+|Picking colours with the standard colon spelling                                |
+|                                                                                |
+|Each block below is painted with a colour given in the colon spelling.          |
+|                                                                                |
+|Palette colour 208, orange:                                                     |
+|Sky blue (0, 160, 255):                                                         |
+|Same, colour space 0 given:                                                     |
+|                                                                                |
+|A missing, grey or wrongly coloured block means the spelling was ignored.       |
+|                                                                                |
+|Then text colour 100 was chosen in this spelling and the style asked for:       |
+|Correct answer:      DECRQSS "m" answered "0;38:5:100m" (flag 1)                |
+|Terminal answered:   DECRQSS "m" answered "0;38:5:100m" (flag 1)                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

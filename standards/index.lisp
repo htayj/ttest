@@ -213,12 +213,14 @@
              :xterm-color-control :xterm-extended-sgr-color :xterm-alt-screen :xterm-title
              :xterm-queries :xterm-winops
              (:ecma-35 :functions (SCS LS0 LS1 LS2 LS3 LS1R LS2R LS3R SS2 SS3))
-             (:itu-t416-sgr-color :functions (SGR)))
+             (:itu-t416-sgr-color :functions (SGR))
+             (:ecma-48 :functions (CUP CPR)))
+  :deviates (:dec-vt220 :dec-vt420)
   :adopts (:aixterm-bright-colors :dec-sixel :dec-regis)
   :emulates (:dec-vt52 :dec-vt100 :dec-vt102 :dec-vt125 :dec-vt131 :dec-vt220 :dec-vt240
              :dec-vt320 :dec-vt330-vt340 :dec-vt382 :dec-vt420 :dec-vt510 :dec-vt520 :tek-4014)
-  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
-  :sources ((:doc :ctlseqs)))
+  :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
+  :sources ((:doc :ctlseqs :where "Secondary DA; Tertiary DA; CUP; Device Status Report, Ps = 6 (CPR)")))
 
 (standard :id :sunview-shelltool :kind :emulator :tier 3 :status :stub
   :name "Sun SunView shelltool / cmdtool (1986)"
@@ -239,19 +241,19 @@
   :name "XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)"
   :detection (:decrqm 1000)
   :notes "1015 behaviours carry :origin :rxvt-unicode."
-  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
+  :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Mouse Tracking")))
 
 (standard :id :xterm-modified-keys :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)"
   :deviates (:dec-vt220)
-  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
+  :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "PC-Style Function Keys")))
 
 (standard :id :bracketed-paste :kind :protocol :tier 4 :status :draft :origin :xterm
   :name "Bracketed paste (DECSET 2004) and xterm readline paste modes"
   :detection (:decrqm 2004)
-  :reference-impl (:subjects (:xterm-420) :cross-check (:ghostty-vt))
+  :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Bracketed Paste Mode")))
 
 (standard :id :osc-52-clipboard :kind :protocol :tier 4 :status :draft :origin :xterm
@@ -332,10 +334,21 @@
 
 (standard :id :st :kind :profile :tier 3 :status :stub
   :name "st (suckless simple terminal)"
-  :includes ((:dec-vt102 :without (:dec-vt52)))
+  :includes ((:dec-vt102 :without (:dec-vt52)
+              :except (dec-vt100/modes/deccolm-selects-column-count
+                       dec-vt100/modes/deccolm-clears-screen-and-homes
+                       dec-vt100/modes/decanm-reset-enters-vt52-mode
+                       dec-vt100/lines/decdwl-halves-line-width
+                       dec-vt100/lines/decdhl-halves-line-width
+                       dec-vt100/lines/erase-restores-single-width
+                       dec-vt102/printer/decpex-selects-print-extent
+                       dec-vt102/printer/decpff-controls-form-feed
+                       dec-vt100/rendering/decdwl-doubles-glyph-width
+                       dec-vt100/rendering/decdhl-draws-two-halves)))
   :adopts (:xterm-mouse :bracketed-paste :osc-52-clipboard :xterm-alt-screen
            :xterm-extended-sgr-color)
-  :sources ((:doc :st-doc)))
+  :notes "The retained DEC edge is a provisional test selection, not a full VT102 claim. st 0.9.3 tsetmode ignores DECANM, DECCOLM, DECPEX and DECPFF; tdectest implements alignment only, not double-width or double-height lines. MC printer operations remain selected independently of printer-sink observability."
+  :sources ((:doc :st-doc :where "st 0.9.3 st.c, tsetmode and tdectest")))
 
 (standard :id :putty :kind :emulator :tier 3 :status :stub
   :name "PuTTY / pterm terminal emulation"
@@ -354,13 +367,14 @@
   :emulates (:dec-vt100 :dec-vt220 :dec-vt320 :sco-ansi-console :linux-console :wyse-50 :tvi-925)
   :sources ((:doc :securecrt-doc)))
 
-(standard :id :kitty :kind :emulator :tier 3 :status :stub
+(standard :id :kitty :kind :emulator :tier 3 :status :draft
   :name "kitty terminal protocol extensions"
   :includes (:kitty-keyboard-protocol :kitty-graphics-protocol :kitty-text-sizing-osc66
              :kitty-desktop-notifications-osc99 :kitty-pointer-shapes-osc22
              :kitty-color-protocol-osc21 :kitty-clipboard-osc5522 :kitty-dnd-osc72
              :kitty-remote-control :styled-underlines)
   :deviates (:xterm :ecma-48)
+  :reference-impl (:subjects (:kitty) :cross-check (:ghostty-vt))
   :sources ((:doc :kitty-doc)))
 
 (standard :id :ghostty :kind :emulator :tier 3 :status :stub
@@ -494,14 +508,16 @@
   :emulates (:hp-2392a)
   :sources ((:doc :hpterm-doc)))
 
-(standard :id :kitty-keyboard-protocol :kind :protocol :tier 4 :status :stub :origin :kitty
+(standard :id :kitty-keyboard-protocol :kind :protocol :tier 4 :status :draft :origin :kitty
   :name "kitty comprehensive keyboard protocol (CSI u progressive enhancement)"
+  :reference-impl (:subjects (kitty) :cross-check (ghostty-vt))
   :detection (:query (:csi "?" #\u) (:csi :private "?" :params (:int) :final #\u))
   :deviates (:fixterms :xterm-modified-keys)
   :sources ((:doc :kitty-keyboard-protocol-doc)))
 
-(standard :id :kitty-graphics-protocol :kind :protocol :tier 4 :status :stub :origin :kitty
+(standard :id :kitty-graphics-protocol :kind :protocol :tier 4 :status :draft :origin :kitty
   :name "kitty terminal graphics protocol (APC G)"
+  :reference-impl (:subjects (kitty))
   :sources ((:doc :kitty-graphics-protocol-doc)))
 
 (standard :id :kitty-text-sizing-osc66 :kind :protocol :tier 4 :status :stub :origin :kitty
@@ -547,11 +563,13 @@
   :name "iTerm2 session status (OSC 21337)"
   :sources ((:doc :iterm2-session-status-osc21337-doc)))
 
-(standard :id :synchronized-output-2026 :kind :protocol :tier 4 :status :stub
+(standard :id :synchronized-output-2026 :kind :protocol :tier 4 :status :draft
   :origin (:disputed :iterm2 :contour)
   :name "Synchronized output (DEC private mode 2026)"
   :detection (:decrqm 2026)
   :notes "foot attributes 2026 to terminal-wg, which has no catalog id."
+  :reference-impl (:subjects () :unavailable-reference "Contour origin adapter is outside this wave; origin remains disputed with iTerm2."
+                   :cross-check (ghostty-vt kitty ghostty))
   :sources ((:doc :synchronized-output-2026-doc)))
 
 (standard :id :color-scheme-updates-2031 :kind :protocol :tier 4 :status :stub :origin :contour
@@ -565,15 +583,19 @@
   :notes "Origin is the rockorager spec (no catalog id). The query is DSR ?998; the reply is CSI ? 999 ; 1|2 n."
   :sources ((:doc :visibility-reports-2033-doc)))
 
-(standard :id :in-band-resize-2048 :kind :protocol :tier 4 :status :stub :origin :unverified
+(standard :id :in-band-resize-2048 :kind :protocol :tier 4 :status :draft :origin :unverified
   :name "In-band window resize notifications (DEC 2048)"
   :detection (:decrqm 2048)
   :notes "Origin is the rockorager spec (no catalog id)."
+  :reference-impl (:subjects () :unavailable-reference "Originating implementation is not established; library observations are cross-checks only."
+                   :cross-check (ghostty-vt ghostty foot))
   :sources ((:doc :in-band-resize-2048-doc)))
 
-(standard :id :osc8-hyperlinks :kind :protocol :tier 4 :status :stub
+(standard :id :osc8-hyperlinks :kind :protocol :tier 4 :status :draft
   :origin (:disputed :vte :iterm2)
   :name "OSC 8 hyperlinks"
+  :reference-impl (:subjects () :unavailable-reference "VTE origin adapter is outside this wave; origin remains disputed with iTerm2."
+                   :cross-check (ghostty-vt))
   :sources ((:doc :osc8-hyperlinks-doc)))
 
 (standard :id :osc133-semantic-prompts :kind :protocol :tier 4 :status :stub :origin :unverified
@@ -673,19 +695,23 @@
   :name "ECMA TR/53 Handling of bidirectional text in ECMA-48"
   :sources ((:doc :ecma-tr-53-doc)))
 
-(standard :id :wcwidth-spec :kind :protocol :tier 5 :status :stub
+(standard :id :wcwidth-spec :kind :protocol :tier 5 :status :draft
   :name "wcwidth specification (python-wcwidth, measured by ucs-detect)"
   :parameters ((:unicode :type :version))
   :includes (:unicode-uts51-emoji-presentation)
   :deviates (:terminal-unicode-core)
+  :reference-impl (:subjects () :unavailable-reference "The numerical reference is a pinned algorithm artifact, not a reference terminal; terminal observations are cross-checks only."
+                   :cross-check (ghostty-vt))
   :sources ((:doc :wcwidth-spec-doc)))
 
-(standard :id :terminal-unicode-core :kind :protocol :tier 5 :status :stub :origin :contour
+(standard :id :terminal-unicode-core :kind :protocol :tier 5 :status :draft :origin :contour
   :name "Terminal Unicode Core (DEC mode 2027 grapheme clustering)"
   :parameters ((:unicode :type :version))
   :includes (:unicode-uts51-emoji-presentation)
   :deviates (:wcwidth-spec)
   :detection (:decrqm 2027)
+  :reference-impl (:subjects () :unavailable-reference "Contour origin adapter is outside this wave; mode-positive library observations are cross-checks only."
+                   :cross-check (ghostty-vt))
   :sources ((:doc :terminal-unicode-core-doc)))
 
 (standard :id :terminal-wg-bidi :kind :protocol :tier 5 :status :stub
@@ -697,14 +723,15 @@
 (standard :id :linux-console :kind :emulator :tier 6 :status :stub
   :name "Linux virtual console (VT / fbcon / vgacon, TERM=linux)"
   :parameters ((:kernel :type :version))
-  :includes ((:dec-vt102 :without (:dec-vt52))
+  :includes ((:dec-vt102 :without (:dec-vt52)
+              :except (dec-vt100/modes/deccolm-selects-column-count))
              (:itu-t416-sgr-color :functions (SGR) :when (>= :kernel "7.1")))
   :adopts (:xterm-mouse
            (:xterm-alt-screen :when (>= :kernel "6.18"))
            (:bracketed-paste :when (>= :kernel "6.16")))
   :deviates (:xterm :dec-vt102)
-  :notes "Kernel gates are from code reading, not git tags; 1049 may be 7.0 per ncurses."
-  :sources ((:doc :console-codes-4)))
+  :notes "Kernel gates are from code reading, not git tags; 1049 may be 7.0 per ncurses. DECCOLM column-count selection requires an external resizecons-style hardware change; clearing and homing remain selected."
+  :sources ((:doc :console-codes-4 :where "DEC Private Mode (DECSET/DECRST), ESC [ ? 3 h; resizecons prerequisite")))
 
 (standard :id :kmscon :kind :emulator :tier 6 :status :stub
   :name "kmscon / libtsm (TERM=kmscon)"
@@ -807,8 +834,14 @@
 
 (standard :id :gnu-screen :kind :emulator :tier 7 :status :stub
   :name "GNU screen virtual terminal (TERM=screen)"
-  :includes ((:dec-vt100 :without (:dec-vt52)))
-  :sources ((:doc :gnu-screen-doc)))
+  :includes ((:dec-vt100 :without (:dec-vt52)
+              :except (dec-vt100/lines/decdwl-halves-line-width
+                       dec-vt100/lines/decdhl-halves-line-width
+                       dec-vt100/lines/erase-restores-single-width
+                       dec-vt100/rendering/decdwl-doubles-glyph-width
+                       dec-vt100/rendering/decdhl-draws-two-halves)))
+  :notes "The retained DEC edge is a provisional test selection. The manual explicitly excludes double-high and double-wide characters, including dependent line-width interactions."
+  :sources ((:doc :gnu-screen-doc :where "Bugs: unsupported double-high and double-wide characters")))
 
 (standard :id :tmux :kind :emulator :tier 7 :status :stub
   :name "tmux virtual terminal and outer-terminal feature model"

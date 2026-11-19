@@ -12,6 +12,8 @@ Row 6 held 0123456789. With the cursor on the 4, a gap of "0" characters was ope
 
 ![Making room for "zero" characters makes room for one as the original showed it](exemplar.svg)
 
+Legacy capture: rendering environment unpinned.
+
 Captured on **libghostty-vt, Ghostty's terminal library (no window) (stand-in)** <sub>`ghostty-vt 0.1.0-unstable-2026-08-06` · run `2026-11-15T221456Z-d481`, 2026-11-15T22:14:56Z, test `dec-vt220/edit/ich-zero-parameter-inserts-one#demo`</sub>
 
 *Caveat:* Stand-in: no VT220 emulator runs here without ROMs, and xterm's checksum report misreads a line after an insertion, so this is ttest's drawing of the screen of libghostty-vt (Ghostty's terminal library), not DEC VT220 firmware and not a screenshot.
@@ -44,6 +46,8 @@ Captured on **libghostty-vt, Ghostty's terminal library (no window) (stand-in)**
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 5, INSERT CHARACTER ICH, p. 5-142
 - [ECMA-48 Control Functions for Coded Character Sets](https://ecma-international.org/wp-content/uploads/ECMA-48_5th_edition_june_1991.pdf), 5th edition, June 1991 — 8.3.64 ICH, p. 46
 
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status verified · origin dec-vt220 · home `dec-vt220` · sequences `ICH: CSI Pn @`</sub>
+<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status Awaiting re-verification (recorded: verified) · origin dec-vt220 · home `dec-vt220` · sequences `ICH: CSI Pn @`</sub>
