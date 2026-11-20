@@ -15,7 +15,7 @@ def publication_matrix(repo, root):
     receipt = root / 'result.json'
     (root / 'command.txt').write_text(' '.join(sys.argv) + '\n')
     translations = f'{repo}//:{root}/test-build//'
-    test_env = dict(os.environ, ASDF_OUTPUT_TRANSLATIONS=translations)
+    test_env = dict(os.environ, ASDF_OUTPUT_TRANSLATIONS=translations, TTEST_CORE='')
     bootstrap = root / 'build.lisp'
     bootstrap.write_text('(require :asdf)\n(pushnew :ttest-publication-fault-tests *features*)\n'
                          '(asdf:load-system :ttest/e2e :force t)\n')
@@ -243,7 +243,8 @@ def controller_pids(work):
             continue
         try:
             args = [s.decode() for s in (entry / 'cmdline').read_bytes().split(b'\0') if s]
-            if args and pathlib.Path(args[0]).name == 'sbcl' and '--job' in args and str(work / 'job.lisp') in args:
+            if (args and pathlib.Path(args[0]).name in ('sbcl', 'ttest-core')
+                    and args[-2:] == ['--job', str(work / 'job.lisp')]):
                 matches.append(int(entry.name))
         except (OSError, UnicodeError):
             pass

@@ -126,25 +126,71 @@
           :discovery (list :pid :owned-process :class (or (e2e-context-value context :x11-class) name))
           :capabilities (e2e-ready-capabilities context))))
 
-(defun e2e-x11-window-geometry (id)
-  (let ((pairs (mapcar (lambda (line) (uiop:split-string line :separator '(#\=)))
-                       (e2e-x11-lines (e2e-x11-command (list "xdotool" "getwindowgeometry" "--shell" id))))))
-    (mapcar (lambda (key) (e2e-x11-number (second (assoc key pairs :test #'equal))))
-            '("X" "Y" "WIDTH" "HEIGHT"))))
+(defun e2e-x11-helper-pin (context)
+  (let ((name "ttest-e2e-xinput"))
+    (if (e2e-context-value context :render-policy)
+        (or (find name (getf (e2e-policy-data context) :helper-pins)
+                  :key (lambda (pin) (getf pin :program)) :test #'equal)
+            (control-fail "X11 helper missing from render policy"))
+        (e2e-program-pin name))))
 
-(defun e2e-x11-window-pid (id)
-  (e2e-x11-number (e2e-x11-command (list "xdotool" "getwindowpid" id))))
+(defun e2e-x11-stop-helper (context)
+  (let ((process (e2e-context-value context :xinput-process)))
+    (when process
+      (with-e2e-cleanup-attempts (attempt)
+        (attempt (e2e-stop-process process))
+        (attempt (close (uiop:process-info-input process) :abort t))
+        (attempt (close (uiop:process-info-output process)))
+        (setf (e2e-context-value context :xinput-process) nil)))))
 
-(defun e2e-x11-class-p (id name)
-  (let ((property (e2e-x11-command (list "xprop" "-id" id "WM_CLASS"))))
-    (search (format nil "~S" name) property :test #'char-equal)))
+(defun e2e-x11-request (context args &optional (deadline (deadline-after 5)))
+  (let ((owner (or (e2e-context-value context :xinput-owner) context)))
+    (when (e2e-context-value owner :xinput-failure)
+      (control-fail "Instance X11 helper failed: ~A" (e2e-context-value owner :xinput-failure)))
+    (let* ((process (or (e2e-context-value owner :xinput-process)
+                        (let ((pin (e2e-x11-helper-pin owner)) (work (e2e-context-value owner :work-directory)))
+                          (setf (e2e-context-value owner :xinput-process)
+                                (e2e-launch-owned-program
+                                 (cons (getf pin :file) (when work (list (namestring (merge-pathnames "captures/.xinput-frame" work)))))
+                                 :input :stream :output :stream :error-output :interactive)))))
+           (input (uiop:process-info-input process)) (remaining (seconds-until deadline)) (completed nil) failure)
+      (unwind-protect
+           (handler-case
+               (sb-ext:with-timeout remaining
+                 (unless (plusp remaining) (control-fail "X11 helper deadline expired"))
+                 (format input "~{~A~^ ~}~%" args)
+                 (finish-output input)
+                 (prog1 (or (read-line (uiop:process-info-output process) nil nil)
+                            (control-fail "X11 helper exited: ~S" args))
+                   (setf completed t)))
+             (sb-ext:timeout ()
+               (setf failure (format nil "X11 helper deadline expired: ~S" args))
+               (control-fail "~A" failure))
+             (error (condition) (setf failure condition) (error condition)))
+        (unless completed
+          (setf (e2e-context-value owner :xinput-failure) (or failure (format nil "Interrupted during ~S" args)))
+          (e2e-x11-stop-helper owner))))))
+
+(defun e2e-x11-mutate (context &rest args)
+  (unless (equal "ok" (e2e-x11-request context args)) (control-fail "Invalid X11 helper acknowledgement: ~S" args)))
+
+(defun e2e-x11-window-geometry (context id)
+  (mapcar #'parse-integer (uiop:split-string (e2e-x11-request context (list "geometry" id)))))
+
+(defun e2e-x11-window-pid (context id)
+  (e2e-x11-number (e2e-x11-request context (list "winpid" id))))
+
+(defun e2e-x11-class-p (context id name)
+  (unless (and (plusp (length name)) (every (lambda (c) (or (alphanumericp c) (find c "._-"))) name))
+    (control-fail "Invalid X11 window class"))
+  (equal "yes" (e2e-x11-request context (list "class" id name))))
 
 (defun e2e-x11-check-window (context)
   (let* ((window (e2e-context-value context :window)) (id (getf window :id)))
     (unless (and window (= (getf window :pid) (e2e-context-value context :pid))
-                 (= (e2e-x11-window-pid id) (getf window :pid))
-                 (e2e-x11-class-p id (getf window :class))
-                 (search "IsViewable" (e2e-x11-command (list "xwininfo" "-id" id))))
+                 (= (e2e-x11-window-pid context id) (getf window :pid))
+                 (e2e-x11-class-p context id (getf window :class))
+                 (equal "yes" (e2e-x11-request context (list "viewable" id))))
       (control-fail "Owned X11 window identity or mapping changed"))
     (if (e2e-context-value context :xgeometry-process)
         (e2e-xgeometry-pump context)
@@ -158,14 +204,14 @@
                   (e2e-x11-safe-name (e2e-context-value context :window-class)))))
     (loop
       (let ((ids (remove-if-not
-                  (lambda (id) (and (ignore-errors (= pid (e2e-x11-window-pid id)))
-                                    (ignore-errors (e2e-x11-class-p id name))))
+                  (lambda (id) (and (ignore-errors (= pid (e2e-x11-window-pid context id)))
+                                    (ignore-errors (e2e-x11-class-p context id name))))
                   (e2e-x11-lines (e2e-x11-command
                                  (list "xdotool" "search" "--onlyvisible" "--pid" (princ-to-string pid))
                                  :ignore-error-status t)))))
         (when (> (length ids) 1) (control-fail "Multiple owned X11 windows match"))
         (when ids
-          (let* ((id (first ids)) (geometry (e2e-x11-window-geometry id))
+          (let* ((id (first ids)) (geometry (e2e-x11-window-geometry context id))
                  (window (list :pid pid :id id :class name :client (list 0 0 (third geometry) (fourth geometry))
                                :global geometry :scale 1 :mapped t :evidence '(:identity :pid-and-class))))
             (setf (e2e-context-value context :window) window
@@ -200,7 +246,7 @@
 
 (defun e2e-x11-measure-geometry (adapter context)
   (declare (ignore adapter))
-  (let* ((id (e2e-x11-check-window context)) (g (e2e-x11-window-geometry id)))
+  (let* ((id (e2e-x11-check-window context)) (g (e2e-x11-window-geometry context id)))
     (e2e-x11-size-observation context (third g) (fourth g))))
 
 (defun e2e-x11-observe-events (context)
@@ -226,7 +272,7 @@
         (setf (e2e-context-value context :x11-event-buffer) text)))))
 
 (defun e2e-x11-text-rectangle (context probe)
-  (let* ((g (e2e-x11-window-geometry (getf (e2e-context-value context :window) :id)))
+  (let* ((g (e2e-x11-window-geometry context (getf (e2e-context-value context :window) :id)))
          (rect (e2e-x11-rectangle context (third g) (fourth g) (getf probe :geometry))))
     (e2e-validate-rectangle rect (list 0 0 (third g) (fourth g))
                             (first (getf probe :geometry)) (second (getf probe :geometry)))))
@@ -261,14 +307,13 @@
     (when down
       (pushnew name held :test #'equal)
       (setf (e2e-context-value context key) held))
-    (e2e-x11-command (list "xdotool" (if (eq kind :key) (if down "keydown" "keyup")
-                                                       (if down "mousedown" "mouseup")) name))
+    (e2e-x11-mutate context (if (eq kind :key) "key" "button") (if down "down" "up") name)
     (unless down
       (setf (e2e-context-value context key) (remove name held :test #'equal)))))
 
 (defun e2e-x11-focused-p (context)
   (equal (getf (e2e-context-value context :window) :id)
-         (string-trim '(#\Space #\Newline) (e2e-x11-command '("xdotool" "getwindowfocus")))))
+         (e2e-x11-request context '("focus-get"))))
 
 (defun e2e-x11-release-clipboard (context)
   (let ((process (e2e-context-value context :x11-clipboard)))
@@ -294,17 +339,13 @@
     (unless (and (integerp x) (integerp y) (<= 0 x) (< x (getf rect :width))
                  (<= 0 y) (< y (getf rect :height))) (control-fail "Mouse coordinate outside text"))
     (let* ((id (getf (e2e-context-value context :window) :id))
-           (global (e2e-x11-window-geometry id))
+           (global (e2e-x11-window-geometry context id))
            (target-x (+ (first global) x (getf rect :x)))
            (target-y (+ (second global) y (getf rect :y))))
-      (e2e-x11-command (list "xdotool" "mousemove" "--window" id
-                            (princ-to-string (+ x (getf rect :x))) (princ-to-string (+ y (getf rect :y)))))
+      (e2e-x11-mutate context "mousemove" id (+ x (getf rect :x)) (+ y (getf rect :y)))
       (e2e-calibration-wait
-       (lambda ()
-         (let ((pairs (mapcar (lambda (line) (uiop:split-string line :separator "="))
-                             (e2e-x11-lines (e2e-x11-command '("xdotool" "getmouselocation" "--shell"))))))
-           (and (= target-x (e2e-x11-number (second (assoc "X" pairs :test #'equal))))
-                (= target-y (e2e-x11-number (second (assoc "Y" pairs :test #'equal))))))) 2))))
+       (lambda () (equal (list target-x target-y)
+                         (mapcar #'parse-integer (uiop:split-string (e2e-x11-request context '("mouseloc")))))) 2))))
 
 (defun e2e-x11-resize (context rows cols)
   (e2e-check-display-fit context rows cols)
@@ -319,8 +360,7 @@
          (deadline (deadline-after 5)))
     (unwind-protect
          (progn
-           (e2e-x11-command (list "xdotool" "windowsize" (e2e-x11-check-window context)
-                                 (princ-to-string width) (princ-to-string height)))
+           (e2e-x11-mutate context "windowsize" (e2e-x11-check-window context) width height)
            (loop for observation = (e2e-x11-measure-geometry nil context)
                  when (equal (getf observation :geometry) (list rows cols)) do
                    (e2e-observe-geometry context (getf observation :geometry)
@@ -336,9 +376,10 @@
           (e2e-xgeometry-boundary context nil))
         (setf (e2e-context-value context :geometry-token) nil)))))
 
-(defun e2e-x11-lock-state ()
+(defun e2e-x11-lock-state (&optional context)
   (let* ((*read-eval* nil)
-         (state (read-from-string (e2e-x11-command '("ttest-e2e-xevent" "--locks")))))
+         (state (read-from-string (if context (e2e-x11-request context '("locks"))
+                                     (e2e-x11-command '("ttest-e2e-xevent" "--locks"))))))
     (unless (and (recognized-plist-p state '(:locked-mods :locked-group))
                  (typep (getf state :locked-mods) '(integer 0 255))
                  (typep (getf state :locked-group) '(integer 0 3)))
@@ -346,14 +387,15 @@
     state))
 
 (defun e2e-x11-call-with-preserved-locks (context function)
-  (let ((before (e2e-x11-lock-state)))
+  (let ((before (e2e-x11-lock-state context))
+        (pending (e2e-context-value context :pending-lock-restore)))
+    (unless pending (setf (e2e-context-value context :pending-lock-restore) before))
     (unwind-protect (funcall function)
-      (e2e-x11-command (list "ttest-e2e-xevent" "--restore-locks"
-                            (princ-to-string (getf before :locked-mods))
-                            (princ-to-string (getf before :locked-group))))
-      (let ((after (e2e-x11-lock-state)))
+      (e2e-x11-mutate context "restore-locks" (getf before :locked-mods) (getf before :locked-group))
+      (let ((after (e2e-x11-lock-state context)))
         (unless (equal before after) (control-fail "XKB locks changed after input: ~S -> ~S" before after))
-        (setf (e2e-context-value context :x11-lock-restoration) (list :before before :after after))))))
+        (setf (e2e-context-value context :pending-lock-restore) pending
+              (e2e-context-value context :x11-lock-restoration) (list :before before :after after))))))
 
 (defun e2e-x11-action (adapter context action)
   (handler-case
@@ -377,14 +419,14 @@
            (e2e-x11-release-all context)
            (unless (equal (e2e-context-value context :geometry) (e2e-context-value context :startup-geometry))
              (apply #'e2e-x11-resize context (e2e-context-value context :startup-geometry)))
-           (e2e-x11-command (list "xdotool" "windowfocus" "--sync" (getf (e2e-context-value context :window) :id))))
+           (e2e-x11-mutate context "focus-set" (getf (e2e-context-value context :window) :id)))
           (:focus
            (let ((id (if (eq (getf action :target) :terminal)
                          (getf (e2e-context-value context :window) :id)
                          (e2e-context-value context :x11-focus-sink))))
              (unless id (return-from e2e-x11-perform-action '(:status :unavailable :observed nil :reason "No admitted owned focus sink")))
-             (e2e-x11-command (list "xdotool" "windowfocus" "--sync" id))
-             (unless (equal id (string-trim '(#\Space #\Newline) (e2e-x11-command '("xdotool" "getwindowfocus"))))
+             (e2e-x11-mutate context "focus-set" id)
+             (unless (equal id (e2e-x11-request context '("focus-get")))
                (control-fail "X11 focus did not change"))))
           (:resize (return-from e2e-x11-perform-action (list :status :ok :observed
                                                    (e2e-x11-resize context (getf action :rows) (getf action :cols)))))
@@ -422,9 +464,11 @@
                          (e2e-x11-acquire-primary context process (getf action :text))
                          (if (eq (e2e-context-value context :x11-paste) :middle)
                              (progn (e2e-x11-mouse-position context '(:cell 2 4))
-                                    (e2e-x11-command '("xdotool" "click" "2")))
+                                    (e2e-x11-device context :button "2" t)
+                                    (e2e-x11-device context :button "2" nil))
                              (progn (e2e-x11-device context :key "Shift_L" t)
-                                    (unwind-protect (e2e-x11-command '("xdotool" "key" "Insert"))
+                                    (unwind-protect (progn (e2e-x11-device context :key "Insert" t)
+                                                           (e2e-x11-device context :key "Insert" nil))
                                       (e2e-x11-device context :key "Shift_L" nil))))))))
                (dolist (mod mods) (e2e-x11-device context :key (e2e-x11-modifier mod) nil)))))
           (otherwise (return-from e2e-x11-perform-action '(:status :unavailable :observed nil :reason "Unknown X11 action"))))
@@ -493,46 +537,71 @@
       (list :path relative :poster poster :crop crop :geometry-epoch epoch
             :sha256 (e2e-sha256-file path) :animation analysis :capture capture))))
 
+(defun e2e-x11-capture-frame (context id crop deadline)
+  (let ((digest (e2e-x11-request context (list* "capture" id crop) deadline)))
+    (unless (sha256-string-p digest) (control-fail "Invalid capture helper reply"))
+    digest))
+
 (defun e2e-x11-capture (context request)
   (when (getf request :animation) (return-from e2e-x11-capture (e2e-x11-animation context request)))
   (let* ((name (e2e-x11-safe-name (getf request :name)))
          (relative (format nil "captures/~A.png" name))
          (path (merge-pathnames relative (e2e-context-value context :work-directory)))
-         (raw (make-pathname :type "rgba" :defaults path))
+         (sample (merge-pathnames ".xinput-frame" (uiop:pathname-directory-pathname path)))
          (rect (e2e-context-value context :text-rectangle))
          (crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height)))
          (deadline (deadline-after 2)) (previous nil) (equal-count 0) (attempts 0) (hash nil)
          (start (get-internal-real-time)))
     (ensure-directories-exist path)
     (when (probe-file path) (control-fail "Capture name already exists"))
-    (unwind-protect
-         (loop
-           (incf attempts)
-           (let ((id (e2e-x11-check-window context)))
-             (e2e-x11-command (list "import" "-silent" "-window" id "-crop"
-                                   (format nil "~Dx~D+~D+~D" (third crop) (fourth crop) (first crop) (second crop))
-                                   "+repage" "-strip" (format nil "PNG32:~A" path))))
-           (e2e-x11-command (list "magick" (namestring path) "-depth" "8" (format nil "RGBA:~A" raw)))
-           (setf hash (e2e-sha256-file raw))
-           (setf equal-count (if (equal hash previous) (1+ equal-count) 1) previous hash)
-           (when (or (eq (getf request :settle) :immediate)
-                     (and (>= equal-count 3)
-                          (>= (/ (- (get-internal-real-time) start) internal-time-units-per-second) 0.2)))
-             (e2e-register-capture-file context relative)
-             (return (list :path relative :crop crop :geometry-epoch (e2e-context-value context :geometry-epoch 0)
-                           :sha256 (e2e-sha256-file path) :rgba-sha256 hash
-                           :capture (list :elapsed-ms (round (* 1000 (/ (- (get-internal-real-time) start)
-                                                                          internal-time-units-per-second)))
-                                          :retry-count (1- attempts) :crop crop))))
-           (when (zerop (seconds-until deadline)) (control-fail "X11 capture did not stabilize"))
-           (sleep 0.05))
-      (when (probe-file raw) (delete-file raw)))))
+    (loop
+      (incf attempts)
+      (setf hash (e2e-x11-capture-frame context (e2e-x11-check-window context) crop deadline)
+            equal-count (if (equal hash previous) (1+ equal-count) 1) previous hash)
+      (when (or (eq (getf request :settle) :immediate)
+                (and (>= equal-count 3)
+                     (>= (/ (- (get-internal-real-time) start) internal-time-units-per-second) 0.2)))
+        (rename-file sample path)
+        (e2e-register-capture-file context relative)
+        (return (list :path relative :crop crop :geometry-epoch (e2e-context-value context :geometry-epoch 0)
+                      :sha256 (e2e-sha256-file path) :rgba-sha256 hash
+                      :capture (list :elapsed-ms (round (* 1000 (/ (- (get-internal-real-time) start)
+                                                                    internal-time-units-per-second)))
+                                     :retry-count (1- attempts) :crop crop))))
+      (delete-file sample)
+      (when (zerop (seconds-until deadline)) (control-fail "X11 capture did not stabilize"))
+      (sleep 0.05))))
+
+(defun e2e-x11-release-at-stop (context)
+  (let ((locks (e2e-context-value context :pending-lock-restore)))
+    (with-e2e-cleanup-attempts (attempt)
+      (when (and (null locks) (e2e-context-value context :x11-held-keys))
+        (attempt (setf locks (e2e-x11-lock-state))))
+      (dolist (entry '((:x11-held-keys "keyup") (:x11-held-buttons "mouseup")))
+        (destructuring-bind (slot operation) entry
+          (dolist (name (e2e-context-value context slot))
+            (attempt
+              (e2e-x11-command (list "xdotool" operation name))
+              (setf (e2e-context-value context slot) (remove name (e2e-context-value context slot) :test #'equal))))))
+      (when locks
+        (attempt
+          (e2e-x11-command (list "ttest-e2e-xevent" "--restore-locks" (princ-to-string (getf locks :locked-mods))
+                                 (princ-to-string (getf locks :locked-group))))
+          (unless (equal locks (e2e-x11-lock-state)) (control-fail "XKB locks survived rollback incorrectly"))
+          (setf (e2e-context-value context :pending-lock-restore) nil)))
+      (attempt (e2e-x11-release-clipboard context)))))
 
 (defun e2e-x11-stop (context)
-  (unwind-protect (e2e-x11-release-all context)
-    (dolist (key '(:xgeometry-process :x11-events :x11-focus-sink-process))
-      (e2e-stop-process (e2e-context-value context key))
-      (setf (e2e-context-value context key) nil))))
+  (let ((process (e2e-context-value context :xinput-process)))
+    (with-e2e-cleanup-attempts (attempt)
+      (attempt
+        (when (or (e2e-context-value context :xinput-failure) (and process (not (uiop:process-alive-p process))))
+          (control-fail "Instance lost its X11 helper~@[: ~A~]" (e2e-context-value context :xinput-failure))))
+      (attempt (e2e-x11-stop-helper context))
+      (attempt (e2e-x11-release-at-stop context))
+      (dolist (key '(:xgeometry-process :x11-events :x11-focus-sink-process))
+        (attempt (e2e-stop-process (e2e-context-value context key))
+                 (setf (e2e-context-value context key) nil))))))
 
 (defun e2e-xterm-printer (context action)
   (let ((path (e2e-context-value context :xterm-printer)))
@@ -666,7 +735,7 @@
   (let* ((work (merge-pathnames "receiver/" (e2e-context-value context :work-directory)))
          (log (merge-pathnames "events.lisp" work))
          (name (concatenate 'string (e2e-context-value context :window-class) "Receiver"))
-         (receiver (make-e2e-context :work-directory work :window-class name
+         (receiver (make-e2e-context :xinput-owner context :work-directory work :window-class name
                                     :x11-paste (e2e-context-value context :x11-paste)
                                     :geometry '(24 80) :startup-geometry '(24 80)))
          (process nil) (proofs nil))
@@ -735,8 +804,8 @@
                  (e2e-context-value context :x11-focus-sink-process) process
                  process nil)
            (e2e-capability-records proofs))
-      (e2e-x11-stop receiver)
-      (when process (e2e-stop-process process)))))
+      (unwind-protect (e2e-x11-stop receiver)
+        (when process (e2e-stop-process process))))))
 
 (defun e2e-program-pin (program)
   (let* ((path (or (loop for directory in (uiop:split-string (uiop:getenv "PATH") :separator ":")
@@ -852,14 +921,14 @@
                                                 (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
                                                 "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
                                                 "scripts/e2e-child.sh" "scripts/e2e-supervisor.c"
-                                                "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c"
+                                                "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
                                                 "scripts/capture-animation.sh") :test #'equal)
                           collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
            (revision (canonical-fingerprint sources))
            (helpers (mapcar #'e2e-program-pin
                             '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
                               "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
-                              "ttest-e2e-xgeometry" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+                              "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
            (data (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
                        :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
                        :font-features (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t))

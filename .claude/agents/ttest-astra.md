@@ -27,7 +27,7 @@ You are the escalation worker on ttest, a terminal conformance suite written in 
 
 - The host is NixOS. Use `rg` and the Grep/Glob tools; never `grep` or `find`.
 - Run every build, test suite, terminal or Xvfb session through `agent-job -- …` inside `nix develop -c …`, with your own `XDG_CACHE_HOME=/tmp/claude-1000/ttest-cache-<task>`.
-- Real terminals (xterm, tmux, terminal-simulator) only under `xvfb-run -a`; use the scripts in `scripts/`.
+- Real terminals (xterm, tmux, terminal-simulator) only on an owned headless display: `xvfb-run -a` or the harness's own supervised display path (`scripts/e2e-display.sh` and the e2e supervisor), never the operator DISPLAY and never a nested window on the desktop (no Xephyr). Use the scripts in `scripts/`.
 - Flake checks: `git add -A` first, then `agent-job -- nix build .#checks.x86_64-linux.<name> --no-link -L`.
 - You can view PNG screenshots with the Read tool.
 

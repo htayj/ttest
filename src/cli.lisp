@@ -7,7 +7,7 @@
                  [--known PATH] [--backend tty|ghostty-vt] [--tty PATH] [--timeout SECONDS]
                  [--max-level 1-5]
        ttest e2e --terminal NAME --standard ID --out PATH [--subject ID] [--include-draft]
-                 [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS] [--case ID]
+                 [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS] [--case ID ...]
        ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
                           --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
        ttest validate
@@ -27,20 +27,27 @@
 (defun option-keyword (name)
   (intern (string-upcase name) '#:keyword))
 
-(defun parse-arguments (arguments &key flags options)
+(defun parse-arguments (arguments &key flags options repeated-options)
   (let ((positionals '())
         (plist '()))
     (loop while arguments
-          do (let ((argument (pop arguments)))
-               (cond ((not (and (> (length argument) 2) (string= "--" argument :end2 2)))
-                      (push argument positionals))
-                     ((member (subseq argument 2) flags :test #'string=)
-                      (setf (getf plist (option-keyword (subseq argument 2))) t))
-                     ((member (subseq argument 2) options :test #'string=)
-                      (unless arguments
-                        (usage-fail "~A needs a value" argument))
-                      (setf (getf plist (option-keyword (subseq argument 2))) (pop arguments)))
-                     (t (usage-fail "unknown option ~A" argument)))))
+          for argument = (pop arguments)
+          for name = (when (and (> (length argument) 2) (string= "--" argument :end2 2))
+                       (subseq argument 2))
+          do (cond ((null name) (push argument positionals))
+                   ((member name flags :test #'string=)
+                    (setf (getf plist (option-keyword name)) t))
+                   ((or (member name options :test #'string=)
+                        (member name repeated-options :test #'string=))
+                    (unless arguments (usage-fail "~A needs a value" argument))
+                    (let ((key (option-keyword name)) (value (pop arguments)))
+                      (if (member name repeated-options :test #'string=)
+                          (push value (getf plist key))
+                          (setf (getf plist key) value))))
+                   (t (usage-fail "unknown option ~A" argument))))
+    (dolist (name repeated-options)
+      (let ((key (option-keyword name)))
+        (when (getf plist key) (setf (getf plist key) (nreverse (getf plist key))))))
     (values (nreverse positionals) plist)))
 
 (defun required-option (plist key)
@@ -107,7 +114,8 @@
 
 (defun load-quietly (system)
   (let ((*standard-output* (make-broadcast-stream)))
-    (asdf:load-system system)))
+    (unless (and *core-helper-store* (equal system "ttest/e2e"))
+      (asdf:load-system system))))
 
 (defun library-geometry-initargs (subject)
   (destructuring-bind (&optional (rows 24) (cols 80)) (getf (subject-config subject) :geometry)
@@ -682,7 +690,8 @@
   (multiple-value-bind (positionals options)
       (parse-arguments arguments :flags '("include-draft")
                        :options '("terminal" "standard" "subject" "out" "known" "work-dir" "display-base"
-                                  "render-profile" "repeat-captures" "max-level" "timeout" "catalog-root" "job" "case"))
+                                  "render-profile" "repeat-captures" "max-level" "timeout" "catalog-root" "job")
+                       :repeated-options '("case"))
     (expect-positionals positionals 0 "e2e")
     (load-quietly "ttest/e2e")
     (when (getf options :job)

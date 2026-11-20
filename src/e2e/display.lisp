@@ -126,6 +126,16 @@
   (remhash process *e2e-supervised-processes*)
   t)
 
+(defmacro with-e2e-cleanup-attempts ((attempt) &body body)
+  (let ((failure (gensym)))
+    `(let ((,failure nil))
+       (macrolet ((,attempt (&body forms)
+                    (list 'handler-case (cons 'progn forms)
+                          '(error (condition) (unless ,failure (setf ,failure condition))))))
+         ,@body)
+       (when ,failure (error ,failure))
+       t)))
+
 (defun e2e-stop-process (process &key (grace 1))
   (when (and process (gethash process *e2e-supervised-processes*))
     (return-from e2e-stop-process

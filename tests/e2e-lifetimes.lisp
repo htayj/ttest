@@ -421,11 +421,42 @@
             :input-state (e2e-x11-assert-input-released) :failure failure
             :no-next-plan (not normal) :no-aggregate (not normal)))))
 
+(defun lifetime-lost-injector (observe-loss)
+  (let* ((context (make-e2e-context :window-class "LostInjector"))
+         (target (e2e-launch-owned-program '("ttest-e2e-xevent" "LostInjector") :context context :output nil))
+         (clip nil))
+    (unwind-protect
+         (progn
+           (e2e-x11-discover context)
+           (setf clip (e2e-launch-owned-program '("xclip" "-quiet" "-selection" "primary" "-in")
+                                               :input :stream :output nil :error-output :stream)
+                 (e2e-context-value context :x11-clipboard) clip)
+           (write-string "rollback" (uiop:process-info-input clip))
+           (close (uiop:process-info-input clip))
+           (e2e-x11-acquire-primary context clip "rollback")
+           (e2e-x11-device context :key "a" t)
+           (e2e-x11-device context :button "1" t)
+           (let ((held (e2e-x11-input-state)) (helper (e2e-context-value context :xinput-process)))
+             (assert (every (lambda (k) (plusp (getf held k))) '(:mask :keys-held :primary)))
+             (e2e-stop-process helper)
+             (when observe-loss
+               (assert (nth-value 1 (ignore-errors (e2e-x11-request context '("locks")))))
+               (assert (nth-value 1 (ignore-errors (e2e-x11-request context '("locks")))))
+               (assert (null (e2e-context-value context :xinput-process))))
+             (assert (nth-value 1 (ignore-errors (e2e-cleanup-instance :xterm context target))))
+             (e2e-x11-assert-input-released)
+             (assert (null (e2e-context-value context :xinput-process)))
+             (assert (not (open-stream-p (uiop:process-info-input helper))))
+             (assert (not (open-stream-p (uiop:process-info-output helper))))
+             (assert (notany #'uiop:process-alive-p (list target clip helper)))))
+      (unwind-protect (e2e-stop-process target) (e2e-stop-process clip)))))
+
 (defun lifetime-server ()
   (let* ((root (uiop:ensure-directory-pathname (uiop:getenv "TTEST_R_OUT")))
          (records nil) (complete nil))
     (unwind-protect
          (progn
+           (dolist (observe-loss '(nil t)) (lifetime-lost-injector observe-loss))
            (dolist (adapter '(:xterm :kitty))
              (dolist (route (lifetime-routes adapter))
                (handler-case

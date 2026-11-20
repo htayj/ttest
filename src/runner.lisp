@@ -905,7 +905,6 @@
   :pass)
 
 (defvar *input-cleanup-leaked* nil)
-(defvar *case-input-io* nil)
 
 (defun input-step-action (step)
   (destructuring-bind (kind &rest arguments) step
@@ -938,8 +937,7 @@
                           :action action :reason (getf unavailable :reason))
                     (list :input) (getf unavailable :reason) 1))))))
   (let ((transaction (session-input-begin session))
-        (outcome :pass) observed expected note
-        (offset (elapsed-ms (session-io-start session))))
+        (outcome :pass) observed expected note)
     (unwind-protect
          (block input
            (dolist (step steps)
@@ -967,11 +965,6 @@
                          (progn (setf (session-cleaning-p session) t)
                                 (session-input-end transaction))
                        (setf (session-cleaning-p session) nil))))
-        (dolist (chunk (input-transaction-io transaction))
-          (when (eq :control (getf chunk :direction))
-            (let ((copy (copy-list chunk)))
-              (incf (getf copy :ms) offset)
-              (push copy *case-input-io*))))
         (unless (eq :pass (getf cleanup :outcome))
           (setf outcome :error
                 *input-cleanup-leaked* t
@@ -1279,7 +1272,7 @@
       (values probe (format nil "restore failed: ~A" (ttest-error-message condition)) t))))
 
 (defun run-case (session case probe &key (required t) context detection)
-  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*case-input-io* nil)
+  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil)
         (*case-evidence* nil) (*case-visual* nil))
     (session-clear-transcript session)
     (clrhash (session-printer-marks session))
@@ -1305,9 +1298,7 @@
                              :conformance (if (or restore-failed *input-cleanup-leaked*)
                                               (list :outcome :error :tier tier) conformance)
                              :visual visual
-                             :io (stable-sort (append (reverse (session-io session))
-                                                      (reverse *case-input-io*))
-                                              #'< :key (lambda (chunk) (getf chunk :ms)))
+                             :io (session-ordered-io session)
                              :evidence evidence))
                 probe-after)))))
 

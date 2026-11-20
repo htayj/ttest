@@ -26,9 +26,37 @@
                  (format t "LOCK-RESTORED ~S fault=~S proof=~S~%" before fault
                          (e2e-context-value context :x11-lock-restoration))
                  (incf checks)))))
+      (e2e-x11-stop context)
       (e2e-x11-command '("ttest-e2e-xevent" "--restore-locks" "0" "0")))
     (e2e-x11-assert-input-released)
     (format t "LOCK REGRESSION: ~D passed, 0 failed~%" checks)))
+
+(defun e2e-adapter-lock-rollback-regression ()
+  (let* ((context (make-e2e-context :window-class "LockRollback"))
+         (target (e2e-launch-owned-program '("ttest-e2e-xevent" "LockRollback") :context context :output nil))
+         (request (symbol-function 'e2e-x11-request))
+         (misrestore t))
+    (unwind-protect
+         (progn
+           (e2e-x11-discover context)
+           (assert (eq :ok (getf (e2e-x11-action nil context '(:kind :focus :target :terminal)) :status)))
+           (e2e-x11-command '("ttest-e2e-xevent" "--restore-locks" "0" "0"))
+           (unwind-protect
+                (progn
+                  (setf (symbol-function 'e2e-x11-request)
+                        (lambda (ctx args &rest options)
+                          (when (and misrestore (equal (first args) "restore-locks"))
+                            (assert (plusp (getf (e2e-x11-input-state) :keys-held)))
+                            (setf misrestore nil args '("restore-locks" 0 1)))
+                          (apply request ctx args options)))
+                  (let ((ack (e2e-x11-action nil context '(:kind :press :key :a :event :down))))
+                    (assert (and (eq :error (getf ack :status))
+                                 (search "XKB locks changed" (getf ack :reason))))))
+             (setf (symbol-function 'e2e-x11-request) request))
+           (assert (not misrestore))
+           (assert (zerop (getf (e2e-x11-input-state) :keys-held))))
+      (unwind-protect (e2e-x11-stop context) (e2e-stop-process target)))
+    (assert (equal '(:locked-mods 0 :locked-group 0) (e2e-x11-lock-state)))))
 
 (defun e2e-adapter-held-lock-regression ()
   (let ((display (parse-integer (uiop:getenv "DISPLAY") :start 1 :junk-allowed t))
@@ -61,6 +89,9 @@
                    (format t "HELD-LOCK-RESTORED ~S key=~S fault=~S~%" before key fault)
                    (incf checks))))))
       (e2e-x11-release-all context)
+      (e2e-x11-stop context)
       (e2e-x11-command '("ttest-e2e-xevent" "--restore-locks" "0" "0")))
+    (e2e-adapter-lock-rollback-regression)
+    (incf checks)
     (e2e-x11-assert-input-released)
     (format t "HELD LOCK REGRESSION: ~D passed, 0 failed~%" checks)))

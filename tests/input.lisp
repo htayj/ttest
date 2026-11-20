@@ -87,6 +87,23 @@
         (is = 2 (length (t::scripted-transport-written transport)))
         (true (t::input-transaction-io transaction))))))
 
+(define-test tied-action-completion-order
+  :parent input
+  (let ((transport (make-input-test-transport :reply #(42))))
+    (t::with-transport (transport transport)
+      (let* ((session (make-instance 't::session :transport transport))
+             (transaction (t::session-input-begin session)))
+        (dolist (event '(:down :up))
+          (t::session-input-action transaction (list :kind :press :event event :key :a)))
+        (dolist (entry (t::session-io session)) (setf (getf (cdr entry) :ms) 1))
+        (let ((chunks (last (t::session-ordered-io session) 4)))
+          (is equal '(:rx :control :rx :control) (mapcar (lambda (chunk) (getf chunk :direction)) chunks))
+          (loop for (rx completion) on chunks by #'cddr for event in '(:down :up)
+                do (is equalp #(42) (getf rx :octets))
+                   (is eq event (getf (getf (getf completion :data) :action) :event))))
+        (is eq :pass (getf (t::session-input-expect transaction '(:bytes 42 42) 100 10 100) :outcome))
+        (is eq :pass (getf (t::session-input-end transaction) :outcome))))))
+
 (define-test focus-enable-notification-boundary
   :parent input-lifetimes
   (dolist (notification '(#() #(27 91 73) #(27 91 79) #(27 91 73 0) #(88 27 91 73) #(27 91 73 27 91 73)))

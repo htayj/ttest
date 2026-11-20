@@ -203,13 +203,20 @@
   (let* ((catalog (t::load-catalog))
          (cases (t::e2e-resolve-cases catalog "dec-vt100"))
          (selected "dec-vt100/cursor/cup-clamps-to-screen#col-overflow")
-         (ordered (t::e2e-selected-cases cases selected)))
+         (ordered (t::e2e-selected-cases cases (list selected selected))))
     (is equal selected (getf (car (last ordered)) :id))
     (true (< (length ordered) (length cases)))
     (is = 1 (count selected ordered :key (lambda (case) (getf case :id)) :test #'equal))
     (is equal (t::e2e-order-cases cases (mapcar (lambda (case) (getf case :id)) cases))
         (t::e2e-selected-cases cases nil))
-    (fail (t::e2e-selected-cases cases "absent") t::protocol-error)))
+    (fail (t::e2e-selected-cases cases (list selected "absent")) t::protocol-error)
+    (fail (t::e2e-resolve-cases catalog "dec-vt100" :selected (list selected "absent")) t::protocol-error))
+  (multiple-value-bind (positionals options)
+      (t::parse-arguments '("--case" "first" "--standard" "test" "--case" "second" "--case" "first")
+                          :options '("standard") :repeated-options '("case"))
+    (false positionals)
+    (is equal "test" (getf options :standard))
+    (is equal '("first" "second" "first") (getf options :case))))
 
 (define-test e2e-cli-publication-boundary
   :parent cli

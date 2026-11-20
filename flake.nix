@@ -33,6 +33,7 @@
             (pkgs.callPackage ./nix/e2e-supervisor.nix { })
             (pkgs.callPackage ./nix/e2e-xevent.nix { })
             (pkgs.callPackage ./nix/e2e-xgeometry.nix { })
+            (pkgs.callPackage ./nix/e2e-xinput.nix { })
             (pkgs.callPackage ./nix/e2e-wayland-receiver.nix { })
             pkgs.xterm
             pkgs.kitty
@@ -82,6 +83,18 @@
       });
 
       packages = forAllSystems (pkgs: {
+        ttest-core = pkgs.runCommand "ttest-core" {
+          nativeBuildInputs = [ (lispFor pkgs) ];
+          src = pkgs.lib.fileset.toSource {
+            root = ./.;
+            fileset = pkgs.lib.fileset.unions [ ./src ./ttest.asd ./flake.lock ./flake.nix ./bin/ttest ./scripts/build-core.lisp ];
+          };
+        } ''
+          export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
+          cd "$src"
+          mkdir -p "$out/bin"
+          sbcl --script scripts/build-core.lisp
+        '';
         nine-front-image = pkgs.callPackage ./nix/9front.nix { };
         e2e-fonts = e2eFonts pkgs;
         wcwidth-oracle = pkgs.callPackage ./nix/wcwidth-oracle.nix { };
