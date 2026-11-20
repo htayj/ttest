@@ -292,17 +292,14 @@
   nil)
 
 (defun e2e-cleanup-instance (adapter context process)
-  (unwind-protect
-       (when (e2e-context-value context :window)
-         (e2e-action adapter context '(:kind :release-all)))
-    (unwind-protect
-         (when (eq :x11 (getf (find-e2e-adapter adapter) :display))
-           (e2e-x11-stop context))
-      (e2e-stop-process process)))
-  (when (uiop:process-alive-p process) (control-fail "Terminal survived cleanup"))
-  (when (eq :x11 (getf (find-e2e-adapter adapter) :display))
-    (e2e-x11-assert-input-released))
-  t)
+  (let ((x11 (eq :x11 (getf (find-e2e-adapter adapter) :display))))
+    (with-e2e-cleanup-attempts (attempt)
+      (attempt
+        (cond (x11 (e2e-x11-stop context))
+              ((e2e-context-value context :window) (e2e-action adapter context '(:kind :release-all)))))
+      (attempt (e2e-stop-process process))
+      (attempt (when (uiop:process-alive-p process) (control-fail "Terminal survived cleanup")))
+      (when x11 (attempt (e2e-x11-assert-input-released))))))
 
 (defun e2e-check-snapshot-obligations (shard case)
   (dolist (result (run-results shard))

@@ -6,12 +6,18 @@ if [[ ${1:-} == --inside ]]; then
     number=$1 work=$2 fonts=$3 directory=$4
     shift 4
     [[ $DISPLAY == ":$number" ]] || exit 70
-    read -r server < "/tmp/.X$number-lock"
-    [[ $server =~ ^[0-9]+$ ]] || exit 70
-    children=$(cat "/proc/$PPID/task/$PPID/children")
-    [[ " $children " == *" $server "* ]] && kill -0 "$server" || exit 70
     export XAUTHORITY="$work/runtime/server.auth"
-    timeout 2 xset q > /dev/null
+    timeout 10 bash -c '
+        lock=$1 wrapper=$2
+        while :; do
+            if [[ -e $lock ]] && read -r server < "$lock"; then
+                [[ $server =~ ^[1-9][0-9]*$ ]] || exit 70
+                children=$(cat "/proc/$wrapper/task/$wrapper/children") || exit 70
+                [[ " $children " == *" $server "* ]] && kill -0 "$server" || exit 70
+                if timeout --foreground 2 xset q >/dev/null 2>&1; then exit 0; fi
+            fi
+            sleep .01
+        done' _ "/tmp/.X$number-lock" "$PPID"
     export HOME="$work/home" XDG_CONFIG_HOME="$work/config" XDG_RUNTIME_DIR="$work/runtime"
     export XENVIRONMENT="$work/config/Xresources" XAPPLRESDIR="$work/config"
     export FONTCONFIG_FILE="$fonts" FONTCONFIG_PATH="$work/config"
@@ -68,6 +74,6 @@ script=$(realpath -- "${BASH_SOURCE[0]}")
 directory=$PWD
 cd -- "$work/runtime"
 # The pinned wrapper evaluates -a immediately; -n keeps allocation inside the leased slot.
-exec ttest-e2e-supervisor -- xvfb-run -a -n "$selected" -f "$work/runtime/Xauthority" -e "$work/logs/xvfb.log" \
+exec ttest-e2e-supervisor --display-range "$minimum" "$maximum" -- xvfb-run -a -n "$selected" -w 0 -f "$work/runtime/Xauthority" -e "$work/logs/xvfb.log" \
     -s "-screen 0 1920x1200x24 -dpi 96 -nolisten tcp -noreset -auth $authority" \
     bash "$script" --inside "$selected" "$work" "$fonts" "$directory" "$@"

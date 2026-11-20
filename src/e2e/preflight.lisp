@@ -3,7 +3,7 @@
 (defun e2e-admission-generation (adapter root)
   (let* ((catalog (load-catalog (system-root)))
          (subject (find-subject catalog (string-downcase (symbol-name adapter))))
-         (options (list :subject (subject-id subject) :standard "ecma-48" :case "ecma-48/reports/cpr-reply#answered"))
+         (options (list :subject (subject-id subject) :standard "ecma-48" :case '("ecma-48/reports/cpr-reply#answered")))
          (job (list :schema 1 :run (make-run-id) :adapter adapter :catalog-root (namestring (system-root))
                     :options options :pins (e2e-catalog-pins catalog subject "ecma-48" options)
                     :work (namestring root) :out (namestring (merge-pathnames "public.lisp" root))

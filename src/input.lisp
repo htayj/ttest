@@ -53,6 +53,12 @@
                                                internal-time-units-per-second)))
                            :direction direction :data data :cleanup (input-transaction-cleaning-p transaction))))))
 
+(defun input-record-action-completion (transaction action ack)
+  (let ((data (list :action action :ack ack)))
+    (session-observe-io (input-transaction-session transaction) :control :data data
+                        (input-transaction-cleaning-p transaction))
+    (input-record transaction :control data)))
+
 (defun input-check-active (transaction)
   (unless (and (not (input-transaction-ended-p transaction))
                (eq transaction (session-input-transaction (input-transaction-session transaction))))
@@ -175,7 +181,7 @@
               (session-reconcile-library-geometry session ack previous-dimensions)))
         (input-pump transaction)
         (setf (input-transaction-last-activity transaction) (get-internal-real-time))
-        (input-record transaction :control (list :action action :ack ack))
+        (input-record-action-completion transaction action ack)
         (push (list :action action :ack ack) (input-transaction-actions transaction))
         (case (getf ack :status)
           (:ok (input-update-holds transaction action))

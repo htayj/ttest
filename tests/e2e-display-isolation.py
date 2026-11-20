@@ -1,6 +1,7 @@
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import time
@@ -90,6 +91,20 @@ def main(root, work):
             assert launch('invalid-' + str(index), low, high,
                           ['touch', str(work / 'foreign-payload')]).wait(timeout=5) == 64
             assert not (work / 'foreign-payload').exists()
+        wrapper = work / 'xvfb-run'
+        wrapper.write_text(f'#!{shutil.which("bash")}\nexit 23\n')
+        wrapper.chmod(0o700)
+        valid = ('ttest-e2e-supervisor', '--display-range', minimum, maximum, '--', str(wrapper),
+                 '-a', '-n', minimum, 'bash', 'display.sh', '--inside', minimum, str(work))
+        for auto, expected in (('', 23), ('1', 64)):
+            env = dict(os.environ, TMPDIR=str(work / 'runtime'), AUTO_DISPLAY=auto)
+            assert command(*valid, env=env).returncode == expected
+        for scope, selected, inside in (([], minimum, minimum), (['139', maximum], minimum, minimum),
+                                        ([minimum, '65536'], minimum, minimum), ([minimum, minimum], str(int(minimum) + 1), str(int(minimum) + 1)),
+                                        ([minimum, maximum], minimum, str(int(minimum) - 1))):
+            options = ['--display-range', *scope] if scope else []
+            assert command('ttest-e2e-supervisor', *options, '--', str(wrapper), '-a', '-n', selected,
+                           'bash', 'display.sh', '--inside', inside, str(work)).returncode == 64
         first = launch('first')
         wait_for(lambda: (work / 'first.json').exists() or first.poll() is not None)
         assert first.poll() is None

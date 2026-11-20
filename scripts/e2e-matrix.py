@@ -106,6 +106,15 @@ WIDTH_RUNNERS = {
     ('xterm', 'xterm-420', 'width'): len(DISPLAY_RANGES),
     ('foot', 'foot', 'width'): 6,
 }
+QUALIFIED_X11_WIDTH = {
+    (adapter, adapter, 'width') for adapter in ('st', 'urxvt', 'alacritty', 'kitty', 'ghostty', 'wezterm')
+}
+QUALIFIED_X11_SAMPLES = {
+    'wcwidth-spec/width/narrow#u000020',
+    'wcwidth-spec/width/wide#u00274e',
+    'wcwidth-spec/width/marks#latin-combining-acute',
+    'wcwidth-spec/width/vs16#u000041-00fe0f',
+}
 VISUAL_JOBS = {
     ('xterm', 'xterm-420', 'wcwidth-spec', 'wcwidth-spec/width/zwj#demo'),
     ('xterm', 'xterm-420', 'osc8-hyperlinks', 'osc8-hyperlinks/cells/overwrite-clears-link#demo'),
@@ -117,8 +126,11 @@ VISUAL_JOBS = {
 
 def workload(terminal, subject, standard, cases):
     width = (terminal, subject, 'width')
-    if width in WIDTH_RUNNERS and standard == 'wcwidth-spec' and all(WIDTH_SAMPLE.fullmatch(case) for case in cases):
-        return width
+    if standard == 'wcwidth-spec':
+        if width in WIDTH_RUNNERS and all(WIDTH_SAMPLE.fullmatch(case) for case in cases):
+            return width
+        if width in QUALIFIED_X11_WIDTH and len(cases) <= 2 and QUALIFIED_X11_SAMPLES.issuperset(cases):
+            return width
     if len(cases) == 1 and (terminal, subject, standard, cases[0]) in VISUAL_JOBS:
         return (terminal, subject, standard, cases[0])
     return None
@@ -133,6 +145,8 @@ def default_runners(jobs):
         width_runners = WIDTH_RUNNERS.get(next(iter(kinds)))
         if width_runners is not None:
             return min(len(jobs), width_runners)
+        if kinds <= QUALIFIED_X11_WIDTH:
+            return min(len(jobs), 3)
     if kinds <= VISUAL_JOBS and len(kinds) == len(jobs):
         return len(jobs)
     return 1

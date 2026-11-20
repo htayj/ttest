@@ -38,6 +38,7 @@
    (printer-marks :initform (make-hash-table) :accessor session-printer-marks)
    (input-transaction :initarg :input-transaction :initform nil :accessor session-input-transaction)
    (input-fault :initform nil :accessor session-input-fault)
+   (observation-count :initform 0 :accessor session-observation-count)
    (io :initform '() :accessor session-io)
    (cleaning-p :initform nil :accessor session-cleaning-p)
    (io-start :initform (get-internal-real-time) :accessor session-io-start)
@@ -96,13 +97,20 @@
                      when (or (null direction) (eq direction entry-direction))
                        collect octets)))
 
+(defun session-observe-io (session direction field value cleanup)
+  (let ((ms (round (* 1000 (- (get-internal-real-time) (session-io-start session)))
+                   internal-time-units-per-second)))
+    (push (cons (incf (session-observation-count session))
+                (list :direction direction :ms ms field value :cleanup cleanup))
+          (session-io session))))
+
+(defun session-ordered-io (session)
+  (mapcar #'cdr (sort (copy-list (session-io session)) #'< :key #'car)))
+
 (defun record-transcript (session direction octets)
   (vector-push-extend (list direction octets) (session-transcript session))
-  (push (list :direction (ecase direction (:out :tx) (:in :rx) (:control :control))
-              :ms (round (* 1000 (- (get-internal-real-time) (session-io-start session)))
-                         internal-time-units-per-second)
-              :octets octets :cleanup (session-cleaning-p session))
-        (session-io session)))
+  (session-observe-io session (ecase direction (:out :tx) (:in :rx) (:control :control))
+                      :octets octets (session-cleaning-p session)))
 
 (defun session-raw-read (session timeout)
   (unless (session-input-transaction session)
