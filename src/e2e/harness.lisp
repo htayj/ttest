@@ -93,9 +93,11 @@
     (nreverse ordered)))
 
 (defun e2e-selected-cases (cases selected)
-  (when (and selected (not (find selected cases :key (lambda (case) (getf case :id)) :test #'equal)))
-    (control-fail "E2E case is not in the selected standard"))
-  (e2e-order-cases cases (if selected (list selected) (mapcar (lambda (case) (getf case :id)) cases))))
+  (let ((ids (mapcar (lambda (case) (getf case :id)) cases)))
+    (dolist (id selected)
+      (unless (member id ids :test #'equal)
+        (control-fail "E2E case ~S is not in the selected standard" id)))
+    (e2e-order-cases cases (or selected ids))))
 
 (defun e2e-case-plan (case run replay ordinal pins prerequisites)
   (list :schema 1 :run run :instance (format nil "~A/~D/~D" run replay ordinal)
@@ -245,8 +247,9 @@
     (unless (e2e-safe-relative-path-p relative) (control-fail "Unsafe semantic policy path"))
     (e2e-ensure-media-directories root relative)
     (write-data-forms (list policy) (merge-pathnames relative root) :if-exists :error)
-    (list :instance instance :path relative :sha256 (semantic-config-fingerprint policy)
-          :raw-config-hashes (copy-tree (getf record :raw-config-hashes)))))
+    (append (list :instance instance :path relative :sha256 (semantic-config-fingerprint policy)
+                  :raw-config-hashes (copy-tree (getf record :raw-config-hashes)))
+            (when *core-helper-store* (list :acquisition-helper-pins (list :ttest-core *core-helper-store*))))))
 
 (defun e2e-run-files (run output)
   (remove-duplicates

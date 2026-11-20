@@ -1742,7 +1742,9 @@
          (progn
            (setf (t::behaviour-assumes other) '("absent/prerequisite/rule"))
            (fail (t::e2e-resolve-cases catalog "xterm" :include-draft t) t::protocol-error)
-           (true (t::e2e-selected-cases (t::e2e-resolve-cases catalog "xterm" :include-draft t :selected id) id)))
+           (let ((selected (list id)))
+             (true (t::e2e-selected-cases (t::e2e-resolve-cases catalog "xterm" :include-draft t :selected selected)
+                                          selected))))
       (setf (t::behaviour-assumes other) saved))))
 
 (defun phase-timeout-message (function)

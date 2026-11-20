@@ -87,8 +87,11 @@
       (catalog-add catalog (parse-data-form form nil)))
     (finish-catalog catalog)))
 
+(defvar *core-source-root* nil)
+(defvar *core-helper-store* nil)
+
 (defun system-root ()
-  (asdf:system-source-directory "ttest"))
+  (or *core-source-root* (asdf:system-source-directory "ttest")))
 
 (defun sorted-files (root pattern)
   (sort (directory (merge-pathnames pattern root)) #'string< :key #'namestring))

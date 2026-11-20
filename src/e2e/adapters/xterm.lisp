@@ -493,46 +493,74 @@
       (list :path relative :poster poster :crop crop :geometry-epoch epoch
             :sha256 (e2e-sha256-file path) :animation analysis :capture capture))))
 
+(defun e2e-x11-capture-pin (context)
+  (let ((name "ttest-e2e-xinput"))
+    (if (e2e-context-value context :render-policy)
+        (or (find name (getf (e2e-policy-data context) :helper-pins)
+                  :key (lambda (pin) (getf pin :program)) :test #'equal)
+            (control-fail "Capture helper missing from render policy"))
+        (e2e-program-pin name))))
+
+(defun e2e-x11-capture-frame (context id crop sample deadline)
+  (let* ((process (or (e2e-context-value context :xinput-process)
+                      (let ((pin (e2e-x11-capture-pin context)))
+                        (setf (e2e-context-value context :xinput-window) id
+                              (e2e-context-value context :xinput-process)
+                              (e2e-launch-owned-program (list (getf pin :file) id (namestring sample))
+                                                        :input :stream :output :stream :error-output :interactive)))))
+         (input (uiop:process-info-input process))
+         (remaining (seconds-until deadline)))
+    (unless (equal id (e2e-context-value context :xinput-window)) (control-fail "Capture window changed"))
+    (unless (plusp remaining) (control-fail "Capture deadline expired"))
+    (handler-case
+        (sb-ext:with-timeout remaining
+          (format input "capture ~{~D~^ ~}~%" crop)
+          (finish-output input)
+          (let ((digest (read-line (uiop:process-info-output process) nil nil)))
+            (unless (sha256-string-p digest) (control-fail "Invalid capture helper reply"))
+            digest))
+      (sb-ext:timeout () (control-fail "Capture helper deadline expired")))))
+
 (defun e2e-x11-capture (context request)
   (when (getf request :animation) (return-from e2e-x11-capture (e2e-x11-animation context request)))
   (let* ((name (e2e-x11-safe-name (getf request :name)))
          (relative (format nil "captures/~A.png" name))
          (path (merge-pathnames relative (e2e-context-value context :work-directory)))
-         (raw (make-pathname :type "rgba" :defaults path))
+         (sample (merge-pathnames ".xinput-frame" (uiop:pathname-directory-pathname path)))
          (rect (e2e-context-value context :text-rectangle))
          (crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height)))
          (deadline (deadline-after 2)) (previous nil) (equal-count 0) (attempts 0) (hash nil)
          (start (get-internal-real-time)))
     (ensure-directories-exist path)
     (when (probe-file path) (control-fail "Capture name already exists"))
-    (unwind-protect
-         (loop
-           (incf attempts)
-           (let ((id (e2e-x11-check-window context)))
-             (e2e-x11-command (list "import" "-silent" "-window" id "-crop"
-                                   (format nil "~Dx~D+~D+~D" (third crop) (fourth crop) (first crop) (second crop))
-                                   "+repage" "-strip" (format nil "PNG32:~A" path))))
-           (e2e-x11-command (list "magick" (namestring path) "-depth" "8" (format nil "RGBA:~A" raw)))
-           (setf hash (e2e-sha256-file raw))
-           (setf equal-count (if (equal hash previous) (1+ equal-count) 1) previous hash)
-           (when (or (eq (getf request :settle) :immediate)
-                     (and (>= equal-count 3)
-                          (>= (/ (- (get-internal-real-time) start) internal-time-units-per-second) 0.2)))
-             (e2e-register-capture-file context relative)
-             (return (list :path relative :crop crop :geometry-epoch (e2e-context-value context :geometry-epoch 0)
-                           :sha256 (e2e-sha256-file path) :rgba-sha256 hash
-                           :capture (list :elapsed-ms (round (* 1000 (/ (- (get-internal-real-time) start)
-                                                                          internal-time-units-per-second)))
-                                          :retry-count (1- attempts) :crop crop))))
-           (when (zerop (seconds-until deadline)) (control-fail "X11 capture did not stabilize"))
-           (sleep 0.05))
-      (when (probe-file raw) (delete-file raw)))))
+    (loop
+      (incf attempts)
+      (setf hash (e2e-x11-capture-frame context (e2e-x11-check-window context) crop sample deadline)
+            equal-count (if (equal hash previous) (1+ equal-count) 1) previous hash)
+      (when (or (eq (getf request :settle) :immediate)
+                (and (>= equal-count 3)
+                     (>= (/ (- (get-internal-real-time) start) internal-time-units-per-second) 0.2)))
+        (rename-file sample path)
+        (e2e-register-capture-file context relative)
+        (return (list :path relative :crop crop :geometry-epoch (e2e-context-value context :geometry-epoch 0)
+                      :sha256 (e2e-sha256-file path) :rgba-sha256 hash
+                      :capture (list :elapsed-ms (round (* 1000 (/ (- (get-internal-real-time) start)
+                                                                    internal-time-units-per-second)))
+                                     :retry-count (1- attempts) :crop crop))))
+      (delete-file sample)
+      (when (zerop (seconds-until deadline)) (control-fail "X11 capture did not stabilize"))
+      (sleep 0.05))))
 
 (defun e2e-x11-stop (context)
   (unwind-protect (e2e-x11-release-all context)
-    (dolist (key '(:xgeometry-process :x11-events :x11-focus-sink-process))
-      (e2e-stop-process (e2e-context-value context key))
-      (setf (e2e-context-value context key) nil))))
+    (unwind-protect
+         (let ((process (e2e-context-value context :xinput-process)))
+           (when process
+             (unwind-protect (e2e-stop-process process) (uiop:close-streams process))
+             (setf (e2e-context-value context :xinput-process) nil)))
+      (dolist (key '(:xgeometry-process :x11-events :x11-focus-sink-process))
+        (e2e-stop-process (e2e-context-value context key))
+        (setf (e2e-context-value context key) nil)))))
 
 (defun e2e-xterm-printer (context action)
   (let ((path (e2e-context-value context :xterm-printer)))
@@ -852,14 +880,14 @@
                                                 (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
                                                 "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
                                                 "scripts/e2e-child.sh" "scripts/e2e-supervisor.c"
-                                                "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c"
+                                                "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
                                                 "scripts/capture-animation.sh") :test #'equal)
                           collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
            (revision (canonical-fingerprint sources))
            (helpers (mapcar #'e2e-program-pin
                             '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
                               "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
-                              "ttest-e2e-xgeometry" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+                              "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
            (data (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
                        :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
                        :font-features (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t))

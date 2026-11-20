@@ -5,6 +5,7 @@ pkgs.runCommand "ttest-e2e-smoke" {
     pkgs.xprop pkgs.xwininfo pkgs.xev pkgs.xclip pkgs.xset pkgs.setxkbmap
     pkgs.imagemagick pkgs.fontconfig pkgs.dbus pkgs.xauth pkgs.util-linux pkgs.python3
     (pkgs.callPackage ./e2e-xgeometry.nix { })
+    (pkgs.callPackage ./e2e-xinput.nix { })
     (pkgs.callPackage ./e2e-xevent.nix { })
   ];
   inherit src;

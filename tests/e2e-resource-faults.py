@@ -251,7 +251,8 @@ for adapter in dict.fromkeys(adapter for adapter, _ in expected):
                                 continue
                             program = pathlib.Path(args[0]).name
                             if effective in ('controller-SIGKILL', 'watchdog-timeout'):
-                                match = program == 'sbcl' and '--job' in args and str(work / 'job.lisp') in args
+                                match = (program in ('sbcl', 'ttest-core')
+                                         and args[-2:] == ['--job', str(work / 'job.lisp')])
                             elif effective == 'terminal-death':
                                 match = program == adapter
                             elif effective == 'Xvfb-death':

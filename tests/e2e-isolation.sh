@@ -12,7 +12,8 @@ while (( $# )); do
 done
 [[ $fixture == case-isolation && $out == /* && ! -e $out ]] || exit 64
 : "${XDG_CACHE_HOME:?task-specific cache required}"
-mkdir -p "$out/catalog/standards/isolation/behaviours" "$out/catalog/subjects"
+mkdir -p "$out/catalog/standards/isolation/behaviours" "$out/catalog/standards/wcwidth-spec" "$out/catalog/subjects"
+cp "$root/standards/wcwidth-spec/samples.lisp" "$out/catalog/standards/wcwidth-spec/"
 printf '%q ' "$0" --fixture "$fixture" --out "$out" > "$out/command.txt"
 printf '\n' >> "$out/command.txt"
 cat > "$out/catalog/standards/index.lisp" <<'LISP'
@@ -51,14 +52,34 @@ cat > "$out/catalog/standards/isolation/behaviours/cases.lisp" <<'LISP'
  :tests ((test :slug :fresh :kind :cursor
           :steps ((:send (:csi "1;1" #\H) (:c0 :ht)) (:expect-cursor 1 9)
                   (:send (:csi "2;1" #\H) (:text "FRESH TAB STOPS") (:csi "1;9" #\H)) (:snapshot)))))
+(behaviour :id isolation/width/samples :origin :isolation :status :draft
+ :title "Measure sample width" :description "Check cursor advance for narrow and wide samples."
+ :plain-title "Single- and double-cell text" :explain "The cursor advances by the width of each sample."
+ :you-should-see "The width ruler and sample label, with matching expected and observed advances."
+ :sequences ((:csi "?2027" #\l :name "?2027")) :sources ((:doc :fixture))
+ :exemplar (:system :xterm :caveat "Synthetic isolation fixture, not a standards exemplar.")
+ :area :rendering :observability (:cursor :mode) :encoding-axis :utf-8 :detection :none
+ :tests ((test :slug :narrow :kind :cursor :geometry (24 80)
+          :steps ((:expect-width :sample :u000021)))
+         (test :slug :wide :kind :cursor :geometry (24 80)
+          :steps ((:expect-width :sample :u00ff05)))
+         (test :slug :demo :kind :cursor :geometry (24 80)
+          :steps ((:expect-width :sample :u00ff05) (:snapshot)))))
 LISP
+fresh=isolation/tabs/fresh#fresh
+mutate=isolation/tabs/mutate#mutate
+mixed=(--case "$fresh" --case isolation/width/samples#wide --case "$mutate"
+       --case isolation/width/samples#narrow --case "$fresh")
 partial=0
 for terminal in xterm urxvt; do
     code=0
+    selection=(--case "$fresh")
+    [[ $terminal != xterm ]] || selection=("${mixed[@]}")
     "$root/bin/ttest" e2e --terminal "$terminal" --standard isolation --include-draft \
-        --catalog-root "$out/catalog" --repeat-captures 2 --work-dir "$out/$terminal-work" \
+        "${selection[@]}" --catalog-root "$out/catalog" --repeat-captures 2 --work-dir "$out/$terminal-work" \
         --out "$out/$terminal.lisp" > "$out/$terminal.log" 2>&1 || code=$?
     [[ $code == 0 || $code == 69 ]] || { cat "$out/$terminal.log"; exit "$code"; }
+    printf '%d\n' "$code" > "$out/$terminal-work/cli-exit"
     [[ $code == 0 ]] || partial=1
 done
 cat > "$out/check.lisp" <<'LISP'
@@ -69,10 +90,22 @@ cat > "$out/check.lisp" <<'LISP'
 (let ((root (uiop:ensure-directory-pathname (uiop:getenv "TTEST_ISOLATION_OUT"))))
   (dolist (terminal '("xterm" "urxvt"))
     (let* ((work (merge-pathnames (format nil "~A-work/" terminal) root))
-           (receipts (e2e-read-object (merge-pathnames "receipts.lisp" work))))
-      (assert (= 4 (length receipts)))
-      (assert (= 4 (length (remove-duplicates receipts :test #'equal :key (lambda (r) (getf r :instance))))))
-      (assert (equal '(1 1 2 2) (mapcar (lambda (r) (getf r :replay)) receipts)))
+           (receipts (e2e-read-object (merge-pathnames "receipts.lisp" work)))
+           (cases (append '("isolation/tabs/mutate#mutate" "isolation/tabs/fresh#fresh")
+                          (when (equal terminal "xterm")
+                            '("isolation/width/samples#wide" "isolation/width/samples#narrow"))))
+           (count (* 2 (length cases))))
+      (assert (equal (append cases cases) (mapcar (lambda (r) (getf r :case)) receipts)))
+      (assert (= count (length (remove-duplicates receipts :test #'equal :key (lambda (r) (getf r :instance))))))
+      (assert (equal (loop for replay from 1 to 2 append (make-list (length cases) :initial-element replay))
+                     (mapcar (lambda (r) (getf r :replay)) receipts)))
+      (let ((admitted (every (lambda (receipt) (getf receipt :admitted)) receipts)))
+        (assert (= (if admitted 0 69) (e2e-read-object (merge-pathnames "cli-exit" work))))
+        (dolist (suffix '(".lisp" ".lisp.repeat.lisp"))
+          (let ((path (merge-pathnames (concatenate 'string terminal suffix) root)))
+            (if admitted
+                (assert (equal cases (mapcar #'result-test-id (run-results (read-run path)))))
+                (assert (not (or (probe-file path) (probe-file (sibling-pathname path ".complete.lisp")))))))))
       (dolist (receipt receipts)
         (assert (eq :verified (getf receipt :cleanup)))
         (assert (eq :pass (getf receipt :outcome)))
@@ -87,7 +120,7 @@ LISP
 export TTEST_ISOLATION_ROOT=$root TTEST_ISOLATION_OUT=$out
 sbcl --non-interactive --load "$out/check.lisp" > "$out/verification.log" 2>&1
 "$root/bin/ttest" e2e --terminal xterm --standard isolation --include-draft \
-    --catalog-root "$out/catalog" --work-dir "$out/killed-work" --out "$out/killed.lisp" \
+    "${mixed[@]}" --catalog-root "$out/catalog" --work-dir "$out/killed-work" --out "$out/killed.lisp" \
     > "$out/killed.log" 2>&1 &
 job=$!
 python3 -I - "$out/killed-work/instances/1/1/terminal.pid" "$job" <<'PY'
