@@ -16,6 +16,7 @@ CGROUP = Path('/sys/fs/cgroup')
 MIB = 1024**2
 FLOOR = 4 * 1024 * MIB
 POLL = 0.2
+DISPLAY_RANGES = tuple((low, low + 9) for low in range(230, 310, 10))
 
 
 def write_json(path, value):
@@ -96,8 +97,41 @@ def load_manifest(path):
             if not isinstance(case, str) or not case or case.startswith('-'):
                 raise ValueError(f'{label}: invalid case id')
             argv.extend(('--case', case))
-        jobs.append((label, argv))
+        jobs.append((label, argv, workload(entry['terminal'], entry['subject'], entry['standard'], cases)))
     return jobs
+
+
+WIDTH_SAMPLE = re.compile(r'wcwidth-spec/width/[a-z0-9-]+#(?:u[0-9a-f]{6}(?:-[0-9a-f]{6})*|latin-combining-acute)')
+VISUAL_JOBS = {
+    ('xterm', 'xterm-420', 'wcwidth-spec', 'wcwidth-spec/width/zwj#demo'),
+    ('xterm', 'xterm-420', 'osc8-hyperlinks', 'osc8-hyperlinks/cells/overwrite-clears-link#demo'),
+    ('xterm', 'xterm-420', 'xterm', 'xterm-mouse/events/normal-reports-press-release#demo'),
+    ('kitty', 'kitty', 'kitty-keyboard-protocol', 'kitty-keyboard-protocol/keyboard/query-current-flags#demo'),
+    ('kitty', 'kitty', 'kitty-graphics-protocol', 'kitty-graphics-protocol/graphics/transmission-acknowledged#demo'),
+}
+
+
+def workload(terminal, subject, standard, cases):
+    if standard == 'wcwidth-spec' and all(WIDTH_SAMPLE.fullmatch(case) for case in cases):
+        if (terminal, subject) in {('xterm', 'xterm-420'), ('foot', 'foot')}:
+            return (terminal, 'width')
+    if len(cases) == 1 and (terminal, subject, standard, cases[0]) in VISUAL_JOBS:
+        return (terminal, subject, standard, cases[0])
+    return None
+
+
+def default_runners(jobs):
+    core = os.environ.get('TTEST_CORE', str(ROOT / 'result/bin/ttest-core'))
+    if not Path(core).is_absolute() or not Path(core).is_file() or not os.access(core, os.X_OK):
+        return 1
+    kinds = {kind for _, _, kind in jobs}
+    if kinds == {('xterm', 'width')}:
+        return min(len(jobs), len(DISPLAY_RANGES))
+    if kinds == {('foot', 'width')}:
+        return min(len(jobs), 3)
+    if kinds <= VISUAL_JOBS and len(kinds) == len(jobs):
+        return len(jobs)
+    return 1
 
 
 def remaining_reservation(directory, budget):
@@ -144,14 +178,13 @@ def run_matrix(args, jobs, lock_fd):
                         break
                     if slot in running:
                         continue
-                    label, argv = pending[0]
+                    label, argv, _ = pending[0]
                     slot_root = args.out / f'runner-{slot + 1}'
                     directory = slot_root / label
                     directory.mkdir(parents=True)
                     cache = args.cache / slot_root.name
                     cache.mkdir(exist_ok=True)
-                    ranges = ((230, 239), (240, 244), (245, 249)) if args.runners == 3 else ((230, 239), (240, 249))
-                    low, high = map(str, ranges[slot])
+                    low, high = map(str, DISPLAY_RANGES[slot])
                     env = dict(worker_env, XDG_CACHE_HOME=str(cache), TTEST_E2E_DISPLAY_MIN=low,
                                TTEST_E2E_DISPLAY_MAX=high)
                     command = ['agent-job', '--memory-high', f'{args.memory_high}M', '--memory-max',
@@ -187,13 +220,16 @@ def main():
     parser.add_argument('--out', type=lambda value: Path(value).resolve(), required=True, help='fresh output directory')
     parser.add_argument('--cache', type=lambda value: Path(value).resolve(), required=True, help='private cache root')
     parser.add_argument('--dev-shell', type=lambda value: Path(value).resolve(), help='previously pinned nix develop profile')
-    parser.add_argument('--runners', type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument('--runners', type=int, choices=range(1, len(DISPLAY_RANGES) + 1),
+                        help='override the compiled workload default (otherwise serial for unqualified workloads)')
     parser.add_argument('--memory-high', type=int, required=True, help='per-scope memory.high in MiB')
     parser.add_argument('--memory-max', type=int, required=True, help='per-scope memory.max in MiB')
     args = parser.parse_args()
     if not 0 < args.memory_high <= args.memory_max:
         parser.error('require 0 < memory-high <= memory-max')
     jobs = load_manifest(args.manifest)
+    if args.runners is None:
+        args.runners = default_runners(jobs)
     with pool_lock().open('a') as handle:
         try:
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)

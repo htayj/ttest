@@ -22,7 +22,7 @@ You are a worker on ttest, a terminal conformance suite written in Common Lisp. 
 - Run every build, test suite, terminal or Xvfb session through `agent-job -- …` inside `nix develop -c …`, for example
   `agent-job -- nix develop -c env XDG_CACHE_HOME=/tmp/claude-1000/ttest-cache-<task> sbcl --non-interactive --eval '(require :asdf)' --eval '(asdf:test-system :ttest)'`.
   Use your own `XDG_CACHE_HOME` suffix so parallel agents don't share fasls.
-- Real terminals (xterm, tmux, terminal-simulator) only under `xvfb-run -a`; use the scripts in `scripts/`.
+- Real terminals (xterm, tmux, terminal-simulator) only on an owned headless display: `xvfb-run -a` or the harness's own supervised display path (`scripts/e2e-display.sh` and the e2e supervisor), never the operator DISPLAY and never a nested window on the desktop (no Xephyr). Use the scripts in `scripts/`.
 - Flake checks: `git add -A` first (the flake sees only tracked files), then `agent-job -- nix build .#checks.x86_64-linux.<name> --no-link -L`.
 - You can view PNG screenshots with the Read tool; look at evidence pictures rather than assuming they are right.
 
