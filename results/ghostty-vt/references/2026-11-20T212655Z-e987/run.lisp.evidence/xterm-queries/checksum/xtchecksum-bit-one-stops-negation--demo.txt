@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 59
++--------------------------------------------------------------------------------+
+|Switching how the screen checksum is worked out                                 |
+|                                                                                |
+|The terminal was asked three times for the checksum of the A on row 15.         |
+|First with the default recipe (a negative total):                               |
+|Correct answer:      ESC P 1 ! ~ F F B F ESC \                                  |
+|Terminal answered:   (no answer)                                                |
+|Then after switching to the plain total (41 is the code of A):                  |
+|Correct answer:      ESC P 2 ! ~ 0 0 4 1 ESC \                                  |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|Then after switching back to the default:                                       |
+|Correct answer:      ESC P 3 ! ~ F F B F ESC \                                  |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|                                                                                |
+|A <- the cell that was added up                                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

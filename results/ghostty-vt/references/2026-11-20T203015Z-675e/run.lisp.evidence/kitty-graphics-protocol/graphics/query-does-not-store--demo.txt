@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 8, column 31
++--------------------------------------------------------------------------------+
+|A trial picture is not saved for later display                                  |
+|                                                                                |
+|Graphics command trial; replies enabled (q=0).                                  |
+|                                                                                |
+|Expected reply: ESC _ Gi=41103,p=43103;ENOENT:... ESC \                         |
+|                                                                                |
+|Observed reply: ESC _ G i = 4 1 1 0 3 , p = 4 3 1 0 3 ; E N O E N T : SP i m a g|
+| e SP n o t SP f o u n d ESC \                                                  |
+|                                                                                |
+|                                                                                |
+|         Expected: no picture should appear.                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -52,7 +52,7 @@ Captured on **Genuine VT100 firmware (emulated) (stand-in)** <sub>`terminal-simu
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt52-scroll-esc-i-at-top-scrolls-down) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+Selected cold-run evidence: [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm-102--dec-vt52](../../../../results/matrix/xterm-102--dec-vt52.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md), [xterm-420--dec-vt52](../../../../results/matrix/xterm-420--dec-vt52.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 

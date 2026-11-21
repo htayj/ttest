@@ -507,10 +507,12 @@
               (:subject :xterm-220 :run "pairs/2026-11-16T200531Z-cbe9/run.lisp.repeat" :max-level 2 :outcome :fail :tier 1)
               (:subject :xterm-220 :run "pairs/2026-11-16T200618Z-9720/run" :max-level 2 :outcome :fail :tier 1)
               (:subject :xterm-220 :run "pairs/2026-11-16T200618Z-9720/run.lisp.repeat" :max-level 2 :outcome :fail :tier 1)
-              (:subject :xterm-220-udk :run "pairs/2026-11-16T195929Z-3572/run" :max-level 2 :outcome :pass :tier 1)
-              (:subject :xterm-220-udk :run "pairs/2026-11-16T195929Z-3572/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
-              (:subject :xterm-220-udk :run "pairs/2026-11-17T144414Z-5a27/run" :max-level 2 :outcome :pass :tier 1)
-              (:subject :xterm-220-udk :run "pairs/2026-11-17T144414Z-5a27/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
+              (:subject :xterm-220-udk :run "pairs/2026-11-16T195929Z-3572/run" :max-level 2 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T012714Z-8be6/run")
+              (:subject :xterm-220-udk :run "pairs/2026-11-16T195929Z-3572/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T012714Z-8be6/run.lisp.repeat")
+              (:subject :xterm-220-udk :run "pairs/2026-11-17T144414Z-5a27/run" :max-level 2 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T012714Z-8be6/run")
+              (:subject :xterm-220-udk :run "pairs/2026-11-17T144414Z-5a27/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T012714Z-8be6/run.lisp.repeat")
+              (:subject :xterm-220-udk :run "pairs/2026-11-21T012714Z-8be6/run" :max-level 2 :outcome :pass :tier 1)
+              (:subject :xterm-220-udk :run "pairs/2026-11-21T012714Z-8be6/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Both dedicated xterm VT220-keyboard captures send UDK. The ordinary keyboard profile and the library do not; this stand-in does not verify hardware behaviour.")
 

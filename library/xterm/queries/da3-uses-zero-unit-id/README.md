@@ -30,4 +30,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm/queries/da3-uses-zero-unit-id` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm` · sequences `DA3: CSI =0 c`</sub>
+<sub>`xterm/queries/da3-uses-zero-unit-id` · status verified · origin xterm · home `xterm` · sequences `DA3: CSI =0 c`</sub>

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 73
++--------------------------------------------------------------------------------+
+|Reporting motion only while a button is held                                    |
+|                                                                                |
+|Gesture: Move to row 2 column 5, no button                                      |
+|Expected escaped bytes: (empty capture)                                         |
+|                                                                                |
+|Observed escaped bytes: (empty capture)                                         |
+|                                                                                |
+|                                                                                |
+|Gesture: Hold at column 5, move to 6, release                                   |
+|Expected escaped bytes: ESC [ M 0x20 % " + ESC [ M @ & " + ESC [ M # & "        |
+|                                                                                |
+|Observed escaped bytes: ESC [ M 0x20 % " + ESC [ M @ & " + ESC [ M # & "        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

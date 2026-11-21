@@ -1,0 +1,22 @@
+ttest scorecard: ghostty-vt 0.1.0-unstable-2026-08-06 against in-band-resize-2048
+run 2026-11-20T202458Z-b8ae  backend ghostty-vt  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f
+probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  in-band-resize-2048          —                  —                    0     0     0     0     0     0     0     0
+  in-band-resize-2048 (own)    —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  in-band-resize-2048          — (3/5, n<10)      100% (5/5)           5     3     2     0     0     0     0     0
+  in-band-resize-2048 (own)    — (3/5, n<10)      100% (5/5)           5     3     2     0     0     0     0     0
+
+behaviours
+  pass             in-band-resize-2048/modes/resize-mode-is-stored    draft
+  fail             in-band-resize-2048/reports/resize-enable-notifies draft
+  fail             in-band-resize-2048/reports/resize-reenable-notifies draft
+  pass             in-band-resize-2048/reports/resize-completion-notifies draft
+  pass             in-band-resize-2048/reports/resize-reset-suppresses draft

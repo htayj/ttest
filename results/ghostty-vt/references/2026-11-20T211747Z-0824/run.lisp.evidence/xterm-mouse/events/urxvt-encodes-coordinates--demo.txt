@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 66
++--------------------------------------------------------------------------------+
+|Writing mouse coordinates as decimal numbers                                    |
+|                                                                                |
+|Gesture: Left click at row 2 column 4                                           |
+|Expected escaped bytes: ESC [ 3 2 ; 4 ; 2 M + ESC [ 3 5 ; 4 ; 2 M               |
+|                                                                                |
+|Observed escaped bytes: ESC [ 3 2 ; 4 ; 2 M + ESC [ 3 5 ; 4 ; 2 M               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

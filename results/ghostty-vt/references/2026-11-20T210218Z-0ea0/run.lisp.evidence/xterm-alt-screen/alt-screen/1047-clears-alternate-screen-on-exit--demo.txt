@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 5, column 48
++--------------------------------------------------------------------------------+
+|Leaving the second screen wipes it behind you                                   |
+|                                                                                |
+|This is the second screen, shown again without wiping it. A line was            |
+|written on row 8 before the terminal left it the last time, and leaving         |
+|should have wiped it, so row 8 should be empty.                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

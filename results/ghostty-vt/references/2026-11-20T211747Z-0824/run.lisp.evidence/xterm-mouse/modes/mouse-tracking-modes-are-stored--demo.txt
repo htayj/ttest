@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 50
++--------------------------------------------------------------------------------+
+|Turning mouse reporting on and off                                              |
+|                                                                                |
+|Reporting of mouse clicks (setting 1000) was switched on, then the              |
+|terminal was asked whether it is on.                                            |
+|                                                                                |
+|Correct answer:      DECRQM says ?1000 is set (1)                               |
+|Terminal answered:   DECRQM says ?1000 is set (1)                               |
+|                                                                                |
+|"reset (2)" means the switch was ignored; "not recognised (0)" means the        |
+|terminal has no such setting.                                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

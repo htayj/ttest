@@ -30,4 +30,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`kitty/sgr/sgr-222-resets-only-faint` · status Awaiting re-verification (recorded: verified) · origin kitty · home `kitty` · sequences `SGR: CSI 222 m`</sub>
+<sub>`kitty/sgr/sgr-222-resets-only-faint` · status verified · origin kitty · home `kitty` · sequences `SGR: CSI 222 m`</sub>

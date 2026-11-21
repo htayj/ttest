@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 15, column 46
++--------------------------------------------------------------------------------+
+|Turning off faint without turning off bold                                      |
+|                                                                                |
+|                                                                                |
+|Directly selected bold:                                                         |
+|BOLD SAMPLE                                                                     |
+|Both styles, then remove only faint:                                            |
+|BOLD SAMPLE                                                                     |
+|                                                                                |
+|PLAIN SAMPLE                                                                    |
+|                                                                                |
+|Rows 5 and 7 should match. Row 9 has neither intensity style.                   |
+|                                                                                |
+|Expected state: only SGR 1 (bold); reply is state, not appearance.              |
+|                                                                                |
+|Observed state: ESC P 1 $ r 0 ; 1 ; 2 m ESC \                                   |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

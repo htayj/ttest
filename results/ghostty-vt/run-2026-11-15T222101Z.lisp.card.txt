@@ -6,17 +6,17 @@ routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  d
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-queries                —                  —                    0     0     0     0     0     0     0     0
-  xterm-queries (own)          —                  —                    0     0     0     0     0     0     0     0
+  xterm-queries                — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
+  xterm-queries (own)          — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-queries                —                  —                    0     0     0     0     0     0     0     0
-  xterm-queries (own)          —                  —                    0     0     0     0     0     0     0     0
+  xterm-queries                — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
+  xterm-queries (own)          — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
 
 behaviours
-  unsupported      xterm-queries/checksum/xtchecksum-bit-one-stops-negation Awaiting re-verification (recorded: verified)
-  pass             xterm-queries/queries/xtversion-reports-name-and-version Awaiting re-verification (recorded: verified)
-  unsupported      xterm-queries/queries/xtgettcap-answers-known-capability Awaiting re-verification (recorded: verified)
-  unsupported      xterm-queries/queries/xtgettcap-rejects-unknown-capability Awaiting re-verification (recorded: verified)
-  unsupported      xterm-queries/queries/xtreportsgr-reports-common-attributes Awaiting re-verification (recorded: verified)
+  unsupported      xterm-queries/checksum/xtchecksum-bit-one-stops-negation verified
+  pass             xterm-queries/queries/xtversion-reports-name-and-version verified
+  unsupported      xterm-queries/queries/xtgettcap-answers-known-capability verified
+  unsupported      xterm-queries/queries/xtgettcap-rejects-unknown-capability verified
+  unsupported      xterm-queries/queries/xtreportsgr-reports-common-attributes verified

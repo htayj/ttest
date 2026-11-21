@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 33
++--------------------------------------------------------------------------------+
+|Asking the terminal for one of its capabilities by name                         |
+|                                                                                |
+|The terminal was asked how many colours it has. The question names the          |
+|capability Co as hexadecimal digits: 4 3 6 f.                                   |
+|                                                                                |
+|Correct answer:      ESC P 1 + r 4 3 6 f = 3 2 3 5 3 6 ESC \                    |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|After the = comes the number of colours, here 3 2 3 5 3 6 for "256". The        |
+|number may differ, but ESC P 1 + r 4 3 6 f = must be there.                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

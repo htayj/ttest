@@ -8,8 +8,12 @@
               (:subject :ghostty :run "references/2026-11-16T144936Z-37c7/ghostty-final-render" :outcome :pass :tier 1)
               (:subject :ghostty :run "references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.repeat" :outcome :pass :tier 1)
               (:subject :xterm :run "references/2026-11-16T143218Z-87cd/xterm-query" :outcome :unsupported :tier 1
-               :notes "Diagnostic negative only: answered DA1 without graphics reply, not a claim of xterm conformance to this protocol.")
-              (:subject :xterm :run "references/2026-11-16T143218Z-87cd/xterm-query.lisp.repeat" :outcome :unsupported :tier 1))
+               :notes "Diagnostic negative only: answered DA1 without graphics reply, not a claim of xterm conformance to this protocol."
+               :superseded-by "pairs/2026-11-20T225004Z-a6a9/run")
+              (:subject :xterm :run "references/2026-11-16T143218Z-87cd/xterm-query.lisp.repeat" :outcome :unsupported :tier 1
+               :superseded-by "pairs/2026-11-20T225004Z-a6a9/run.lisp.repeat")
+              (:subject :xterm :run "pairs/2026-11-20T225004Z-a6a9/run" :outcome :unsupported :tier 1)
+              (:subject :xterm :run "pairs/2026-11-20T225004Z-a6a9/run.lisp.repeat" :outcome :unsupported :tier 1))
   :status :verified
   :notes "Independent cold pairs and reviewed screenshots are under the V2 scratch evidence root named in private-docs/m3-jobs/m3b-V2.org. M3c owns public result/exemplar import; no scratch-only evidence is claimed imported.")
 

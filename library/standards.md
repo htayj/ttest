@@ -6,9 +6,9 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 
 | standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | summary |
 |---|---|---|--:|---|--:|--:|---|---|
-| ECMA-48 Control Functions for Coded Character Sets (5th edition) | `ecma-48` | spec | 0 | draft | [51](README.md#ecma-48) | 51 | verified-provisional: 1; Awaiting re-verification: 50 | The control-function library every ANSI-style terminal selects from; equivalent to ISO/IEC 6429. |
+| ECMA-48 Control Functions for Coded Character Sets (5th edition) | `ecma-48` | spec | 0 | draft | [51](README.md#ecma-48) | 51 | verified-provisional: 30; Awaiting re-verification: 21 | The control-function library every ANSI-style terminal selects from; equivalent to ISO/IEC 6429. |
 | ANSI X3.64-1979 Additional Controls for Use with ASCII (FIPS PUB 86) | `ansi-x3-64` | spec | 0 | stub | 0 | 46 |  | A 1979 time-slice of ECMA-48 (SGR without colour); no behaviours of its own until OCR shows a difference. |
-| ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) | `ecma-35` | spec | 0 | draft | [8](README.md#ecma-35) | 8 | Awaiting re-verification: 4; draft: 4 |  |
+| ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) | `ecma-35` | spec | 0 | draft | [8](README.md#ecma-35) | 8 | verified-provisional: 4; draft: 4 |  |
 | ECMA-6 / ISO/IEC 646 7-bit Coded Character Set (IRV and national variants) | `ecma-6-iso-646` | spec | 0 | stub | 0 | 0 |  |  |
 | ECMA-43 / ISO/IEC 4873 8-bit Coded Character Set Structure and Rules (3rd edition) | `ecma-43` | spec | 0 | stub | 0 | 8 |  |  |
 | ITU-T T.416 / ISO/IEC 8613-6 SGR 38/48 colour sub-parameters | `itu-t416-sgr-color` | spec | 0 | stub | 0 | 6 |  |  |
@@ -19,11 +19,11 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | DEC VT52 DECscope | `dec-vt52` | hardware | 1 | draft | [10](README.md#dec-vt52) | 10 | Awaiting re-verification: 8; draft: 2 | The VT52 escape set, also reachable as the VT52 mode of later DEC terminals. |
 | DEC VT55 DECgraphic Scope | `dec-vt55` | hardware | 1 | stub | 0 | 10 |  |  |
 | DEC VT61/VT62 DECscope (block-mode VT52 derivative) | `dec-vt61` | hardware | 1 | stub | 0 | 10 |  |  |
-| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware | 1 | draft | [57](README.md#dec-vt100) | 107 | Awaiting re-verification: 51; draft: 6 | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
+| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware | 1 | draft | [57](README.md#dec-vt100) | 107 | verified-provisional: 12; Awaiting re-verification: 39; draft: 6 | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
 | DEC VT102 (DEC Level 1) | `dec-vt102` | hardware | 1 | draft | [16](README.md#dec-vt102) | 125 | Awaiting re-verification: 8; draft: 7 | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
 | DEC VT125 (VT102 + first-generation ReGIS) | `dec-vt125` | hardware | 1 | stub | 0 | 125 |  |  |
 | DEC VT131 / VT132 (VT102 with block mode) | `dec-vt131` | hardware | 1 | stub | 0 | 125 |  |  |
-| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware | 1 | draft | [33](README.md#dec-vt220) | 160 | Awaiting re-verification: 24; draft: 8 |  |
+| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware | 1 | draft | [33](README.md#dec-vt220) | 160 | verified-provisional: 1; Awaiting re-verification: 23; draft: 8 |  |
 | DEC VT240 / VT241 (VT220 + ReGIS + sixel + Tektronix) | `dec-vt240` | hardware | 1 | stub | 0 | 160 |  |  |
 | DEC VT320 (DEC Level 3) | `dec-vt320` | hardware | 1 | draft | [22](README.md#dec-vt320) | 181 | Awaiting re-verification: 16; draft: 4; disputed: 1 |  |
 | DEC VT330 / VT340 / VT340+ (Level 3 graphics terminals) | `dec-vt330-vt340` | hardware | 1 | stub | 0 | 181 |  |  |
@@ -38,7 +38,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | Tektronix 4014 / 4015 (with Enhanced Graphics Module) | `tek-4014` | hardware | 2 | stub | 0 | 0 |  |  |
 | Tektronix 4105 colour raster terminal (4100-series command language) | `tek-4105` | hardware | 2 | stub | 0 | 0 |  |  |
 | Tektronix 4107 / 4109 (segments, views, pixel operations) | `tek-4107` | hardware | 2 | stub | 0 | 0 |  |  |
-| XTerm extensions (xterm-originated control functions, modes and protocols) | `xterm` | emulator | 3 | draft | [7](README.md#xterm) | 70 | Awaiting re-verification: 7 |  |
+| XTerm extensions (xterm-originated control functions, modes and protocols) | `xterm` | emulator | 3 | draft | [7](README.md#xterm) | 70 | verified: 7 |  |
 | Sun SunView shelltool / cmdtool (1986) | `sunview-shelltool` | emulator | 3 | stub | 0 | 0 |  | Origin node for XTWINOPS 1-8, 11, 13, 14, 18 and OSC I/l/L; holds no behaviours. |
 | CDE dtterm | `dtterm` | emulator | 3 | stub | 0 | 0 |  | Origin node for CSI 20/21 t and OSC 0/1/2 per the ctlseqs history; holds no behaviours. |
 | IBM AIX aixterm (and the HFT console) | `aixterm` | emulator | 3 | stub | 0 | 0 |  | Origin node for SGR 90-97 / 100-107; holds no behaviours. |
@@ -51,7 +51,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | PuTTY / pterm terminal emulation | `putty` | emulator | 3 | stub | 0 | 0 |  |  |
 | Tera Term control function set | `tera-term` | emulator | 3 | stub | 0 | 0 |  |  |
 | SecureCRT (VanDyke) emulations | `securecrt` | profile | 3 | stub | 0 | 0 |  |  |
-| kitty terminal protocol extensions | `kitty` | emulator | 3 | draft | [2](README.md#kitty) | 30 | Awaiting re-verification: 2 |  |
+| kitty terminal protocol extensions | `kitty` | emulator | 3 | draft | [2](README.md#kitty) | 30 | verified: 2 |  |
 | Ghostty VT behaviour and own clarifications | `ghostty` | emulator | 3 | stub | 0 | 0 |  |  |
 | WezTerm own escape-sequence extensions | `wezterm` | emulator | 3 | stub | 0 | 0 |  |  |
 | iTerm2 proprietary escape codes | `iterm2` | emulator | 3 | stub | 0 | 0 |  |  |
@@ -76,18 +76,18 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | Zutty | `zutty` | emulator | 3 | stub | 0 | 0 |  |  |
 | Kermit 95 (ckwin) terminal emulations | `kermit-95` | emulator | 3 | stub | 0 | 0 |  |  |
 | HP-UX hpterm | `hpterm` | emulator | 3 | stub | 0 | 0 |  |  |
-| XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | `xterm-mouse` | protocol | 4 | draft | [13](README.md#xterm-mouse) | 13 | Awaiting re-verification: 13 |  |
-| XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) | `xterm-modified-keys` | protocol | 4 | draft | [5](README.md#xterm-modified-keys) | 5 | Awaiting re-verification: 5 |  |
-| Bracketed paste (DECSET 2004) and xterm readline paste modes | `bracketed-paste` | protocol | 4 | draft | [3](README.md#bracketed-paste) | 3 | Awaiting re-verification: 3 |  |
-| OSC 52 Manipulate Selection Data | `osc-52-clipboard` | protocol | 4 | draft | [1](README.md#osc-52-clipboard) | 1 | Awaiting re-verification: 1 |  |
-| XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | `xterm-color-control` | protocol | 4 | draft | [3](README.md#xterm-color-control) | 3 | Awaiting re-verification: 3 |  |
-| Indexed (88/256) and direct-colour SGR 38/48 | `xterm-extended-sgr-color` | protocol | 4 | draft | [3](README.md#xterm-extended-sgr-color) | 3 | Awaiting re-verification: 3 |  |
-| XTerm alternate screen buffer (47, 1046-1049, ED 3) | `xterm-alt-screen` | protocol | 4 | draft | [5](README.md#xterm-alt-screen) | 5 | Awaiting re-verification: 5 |  |
-| XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | `xterm-title` | protocol | 4 | draft | [4](README.md#xterm-title) | 4 | Awaiting re-verification: 4 |  |
-| XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | `xterm-queries` | protocol | 4 | draft | [5](README.md#xterm-queries) | 5 | Awaiting re-verification: 5 |  |
-| XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | `xterm-winops` | protocol | 4 | draft | [4](README.md#xterm-winops) | 4 | Awaiting re-verification: 4 |  |
+| XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) | `xterm-mouse` | protocol | 4 | draft | [13](README.md#xterm-mouse) | 13 | verified: 13 |  |
+| XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) | `xterm-modified-keys` | protocol | 4 | draft | [5](README.md#xterm-modified-keys) | 5 | verified: 5 |  |
+| Bracketed paste (DECSET 2004) and xterm readline paste modes | `bracketed-paste` | protocol | 4 | draft | [3](README.md#bracketed-paste) | 3 | verified: 3 |  |
+| OSC 52 Manipulate Selection Data | `osc-52-clipboard` | protocol | 4 | draft | [1](README.md#osc-52-clipboard) | 1 | verified: 1 |  |
+| XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | `xterm-color-control` | protocol | 4 | draft | [3](README.md#xterm-color-control) | 3 | verified: 3 |  |
+| Indexed (88/256) and direct-colour SGR 38/48 | `xterm-extended-sgr-color` | protocol | 4 | draft | [3](README.md#xterm-extended-sgr-color) | 3 | verified: 2; verified-provisional: 1 |  |
+| XTerm alternate screen buffer (47, 1046-1049, ED 3) | `xterm-alt-screen` | protocol | 4 | draft | [5](README.md#xterm-alt-screen) | 5 | verified: 5 |  |
+| XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | `xterm-title` | protocol | 4 | draft | [4](README.md#xterm-title) | 4 | verified: 2; verified-provisional: 2 |  |
+| XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | `xterm-queries` | protocol | 4 | draft | [5](README.md#xterm-queries) | 5 | verified: 5 |  |
+| XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | `xterm-winops` | protocol | 4 | draft | [4](README.md#xterm-winops) | 4 | verified: 1; verified-provisional: 3 |  |
 | aixterm 16-colour SGR (90-97 / 100-107) | `aixterm-bright-colors` | protocol | 4 | stub | 0 | 0 |  |  |
-| kitty comprehensive keyboard protocol (CSI u progressive enhancement) | `kitty-keyboard-protocol` | protocol | 4 | draft | [20](README.md#kitty-keyboard-protocol) | 20 | Awaiting re-verification: 19; draft: 1 |  |
+| kitty comprehensive keyboard protocol (CSI u progressive enhancement) | `kitty-keyboard-protocol` | protocol | 4 | draft | [20](README.md#kitty-keyboard-protocol) | 20 | verified: 19; draft: 1 |  |
 | kitty terminal graphics protocol (APC G) | `kitty-graphics-protocol` | protocol | 4 | draft | [8](README.md#kitty-graphics-protocol) | 8 | verified: 7; draft: 1 |  |
 | kitty text sizing protocol (OSC 66) | `kitty-text-sizing-osc66` | protocol | 4 | stub | 0 | 0 |  |  |
 | kitty desktop notifications (OSC 99) | `kitty-desktop-notifications-osc99` | protocol | 4 | stub | 0 | 0 |  |  |

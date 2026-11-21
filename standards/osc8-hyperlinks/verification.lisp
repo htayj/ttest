@@ -5,7 +5,8 @@
                 (:suite :esctest2 :where "2798f12149a19c3295e9b4853ab2da4b2eff1b2b, esctest/tests: no OSC8 close-when-closed test located" :agrees :not-covered)
                 (:suite :vttest :where "Private manifest snapshot, esc.c and test sources: osc_8 is an 8-bit introducer, not a hyperlink command test" :agrees :not-covered))
   :reference ((:subject :ghostty-vt :run "references/2026-11-16T142725Z-a20d/ghostty-vt-final" :outcome :pass :tier 2
-               :notes "Metadata cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference.")
+               :notes "Metadata cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference." :superseded-by "references/2026-11-20T204346Z-b967/run")
+              (:subject :ghostty-vt :run "references/2026-11-20T204346Z-b967/run" :outcome :pass :tier 2)
               (:subject :ghostty :run "references/2026-11-16T142726Z-39ef/ghostty-final" :outcome :unobservable :tier 1
                :notes "GUI diagnostic, run 2026-11-16T142726Z-39ef; both cold starts agree. The tty has no cell URI observer.")
               (:subject :xterm :run "references/2026-11-16T143041Z-9e99/xterm-final" :outcome :unobservable :tier 1
@@ -20,7 +21,8 @@
                 (:suite :esctest2 :where "2798f12149a19c3295e9b4853ab2da4b2eff1b2b, esctest/tests: no OSC8 direct-switch test located" :agrees :not-covered)
                 (:suite :vttest :where "Private manifest snapshot, test sources: no OSC8 direct-switch test located" :agrees :not-covered))
   :reference ((:subject :ghostty-vt :run "references/2026-11-16T142725Z-a20d/ghostty-vt-final" :outcome :pass :tier 2
-               :notes "Metadata cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference.")
+               :notes "Metadata cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference." :superseded-by "references/2026-11-20T204346Z-b967/run")
+              (:subject :ghostty-vt :run "references/2026-11-20T204346Z-b967/run" :outcome :pass :tier 2)
               (:subject :ghostty :run "references/2026-11-16T142726Z-39ef/ghostty-final" :outcome :unobservable :tier 1
                :notes "GUI diagnostic, run 2026-11-16T142726Z-39ef; both cold starts agree. The tty has no cell URI observer.")
               (:subject :xterm :run "references/2026-11-16T143041Z-9e99/xterm-final" :outcome :unobservable :tier 1
@@ -35,7 +37,8 @@
                 (:suite :esctest2 :where "2798f12149a19c3295e9b4853ab2da4b2eff1b2b, esctest/tests: no OSC8 adjacent-cell URI test located" :agrees :not-covered)
                 (:suite :vttest :where "Private manifest snapshot, test sources: no OSC8 adjacent-cell URI test located" :agrees :not-covered))
   :reference ((:subject :ghostty-vt :run "references/2026-11-16T142725Z-a20d/ghostty-vt-final" :outcome :pass :tier 2
-               :notes "Metadata cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference.")
+               :notes "Metadata cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference." :superseded-by "references/2026-11-20T204346Z-b967/run")
+              (:subject :ghostty-vt :run "references/2026-11-20T204346Z-b967/run" :outcome :pass :tier 2)
               (:subject :ghostty :run "references/2026-11-16T142726Z-39ef/ghostty-final" :outcome :unobservable :tier 1
                :notes "GUI diagnostic, run 2026-11-16T142726Z-39ef; both cold starts agree. The tty has no cell URI observer.")
               (:subject :xterm :run "references/2026-11-16T143041Z-9e99/xterm-final" :outcome :unobservable :tier 1
@@ -50,7 +53,8 @@
                 (:suite :esctest2 :where "2798f12149a19c3295e9b4853ab2da4b2eff1b2b, esctest/tests: no OSC8 overwrite test located" :agrees :not-covered)
                 (:suite :vttest :where "Private manifest snapshot, test sources: no OSC8 overwrite URI test located" :agrees :not-covered))
   :reference ((:subject :ghostty-vt :run "references/2026-11-16T142725Z-a20d/ghostty-vt-final" :outcome :pass :tier 2
-               :notes "Metadata cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference.")
+               :notes "Metadata cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference." :superseded-by "references/2026-11-20T204346Z-b967/run")
+              (:subject :ghostty-vt :run "references/2026-11-20T204346Z-b967/run" :outcome :pass :tier 2)
               (:subject :ghostty :run "references/2026-11-16T142726Z-39ef/ghostty-final" :outcome :unobservable :tier 1
                :notes "GUI diagnostic, run 2026-11-16T142726Z-39ef; both cold starts agree. The tty has no cell URI observer.")
               (:subject :xterm :run "references/2026-11-16T143041Z-9e99/xterm-final" :outcome :unobservable :tier 1
@@ -66,7 +70,8 @@
                 (:suite :esctest2 :where "2798f12149a19c3295e9b4853ab2da4b2eff1b2b, esctest/tests: no OSC8 payload-invisibility test located" :agrees :not-covered)
                 (:suite :vttest :where "Private manifest snapshot, esc.c and test sources: no OSC8 payload-invisibility assertion located" :agrees :not-covered))
   :reference ((:subject :ghostty-vt :run "references/2026-11-16T142725Z-a20d/ghostty-vt-final" :outcome :pass :tier 2
-               :notes "Parser/grid cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference.")
+               :notes "Parser/grid cross-check only; private V3 scratch run 2026-11-16T142725Z-a20d, not an originating reference." :superseded-by "references/2026-11-20T204346Z-b967/run")
+              (:subject :ghostty-vt :run "references/2026-11-20T204346Z-b967/run" :outcome :pass :tier 2)
               (:subject :ghostty :run "references/2026-11-16T142726Z-39ef/ghostty-final" :outcome :pass :tier 2
                :notes "Parser/checksum cross-check, run 2026-11-16T142726Z-39ef; both cold starts agree, not a cell URI or originating-reference observation.")
               (:subject :xterm :run "references/2026-11-16T143041Z-9e99/xterm-final" :outcome :pass :tier 2

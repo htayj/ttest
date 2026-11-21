@@ -7,7 +7,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -20,7 +21,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -33,7 +35,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -46,7 +49,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -59,7 +63,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -72,7 +77,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -85,7 +91,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -98,7 +105,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -111,7 +119,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -124,7 +133,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -137,7 +147,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -150,7 +161,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -163,7 +175,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -176,7 +189,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -189,7 +203,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -202,7 +217,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :fail :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -215,7 +231,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction. Scored content is grid-only because the xterm checksum path does not reliably reflect horizontal shifts; its passing screenshot demo is not counted as a scored content pass.")
 
@@ -228,7 +245,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction. Scored content is grid-only because the xterm checksum path does not reliably reflect horizontal shifts; its passing screenshot demo is not counted as a scored content pass.")
 
@@ -241,7 +259,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -254,7 +273,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -267,7 +287,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction. Scored content is grid-only because the xterm checksum path does not reliably reflect horizontal shifts; its passing screenshot demo is not counted as a scored content pass.")
 
@@ -280,7 +301,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -293,7 +315,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -306,7 +329,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -319,7 +343,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -332,7 +357,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -345,7 +371,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -358,7 +385,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -371,7 +399,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -384,7 +413,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -397,7 +427,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -410,7 +441,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -423,7 +455,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 2)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 2))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -436,7 +469,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified-provisional
   :notes "Viewing instructions match the imported exemplar. No reference-subject pass: retained provisional under the M2 promotion rule, even when both modern implementations pass. A failing VT100 result for a later function is not a source contradiction.")
 
@@ -449,7 +483,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -462,7 +497,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -475,7 +511,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T235152Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235433Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1)
               (:subject :terminal-simulator-vt100 :run "run-2026-11-15T235538Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235939Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100")
   (:subject :ghostty-vt :run "references/2026-11-19T004305Z-f995/dec-vt100" :outcome :pass :tier 1)
@@ -492,7 +529,8 @@
               (:subject :ghostty-vt :run "run-2026-11-16T001548Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :pass :tier 1)
               (:subject :xterm-102 :run "run-2026-11-15T235306Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T091504Z-a134/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T091504Z-a134/run" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T235613Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
@@ -511,7 +549,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T235152Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235433Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1)
               (:subject :terminal-simulator-vt100 :run "run-2026-11-15T235538Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235939Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100")
   (:subject :ghostty-vt :run "references/2026-11-19T004305Z-f995/dec-vt100" :outcome :pass :tier 1)
@@ -528,7 +567,8 @@
               (:subject :ghostty-vt :run "run-2026-11-16T001548Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :pass :tier 1)
               (:subject :xterm-102 :run "run-2026-11-15T235306Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T091504Z-a134/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T091504Z-a134/run" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T235613Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
@@ -547,7 +587,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T235152Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235433Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1)
               (:subject :terminal-simulator-vt100 :run "run-2026-11-15T235538Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235939Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100")
   (:subject :ghostty-vt :run "references/2026-11-19T004305Z-f995/dec-vt100" :outcome :pass :tier 1)
@@ -564,7 +605,8 @@
               (:subject :ghostty-vt :run "run-2026-11-16T001548Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :pass :tier 1)
               (:subject :xterm-102 :run "run-2026-11-15T235306Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T091504Z-a134/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T091504Z-a134/run" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T235613Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
@@ -586,7 +628,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T235152Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235433Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1)
               (:subject :terminal-simulator-vt100 :run "run-2026-11-15T235538Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235939Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100")
   (:subject :ghostty-vt :run "references/2026-11-19T004305Z-f995/dec-vt100" :outcome :pass :tier 1)
@@ -603,7 +646,8 @@
               (:subject :ghostty-vt :run "run-2026-11-16T001548Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :pass :tier 1)
               (:subject :xterm-102 :run "run-2026-11-15T235306Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T091504Z-a134/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T091504Z-a134/run" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T235613Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
@@ -622,7 +666,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T235152Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235433Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1)
               (:subject :terminal-simulator-vt100 :run "run-2026-11-15T235538Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235939Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100")
   (:subject :ghostty-vt :run "references/2026-11-19T004305Z-f995/dec-vt100" :outcome :pass :tier 1)
@@ -639,7 +684,8 @@
               (:subject :ghostty-vt :run "run-2026-11-16T001548Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :pass :tier 1)
               (:subject :xterm-102 :run "run-2026-11-15T235306Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235440Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T091504Z-a134/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T091504Z-a134/run" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T235613Z" :outcome :pass :tier 1)
               (:subject :xterm-420 :run "run-2026-11-16T001237Z" :max-level 4 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T001526Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
@@ -658,7 +704,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T235152Z" :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T235433Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1)
+              (:subject :xterm-420 :run "run-2026-11-15T235437Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1)
               (:subject :xterm-220 :run "run-2026-11-16T000114Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :xterm-220-8bit :run "run-2026-11-16T000324Z" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T000529Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004315Z-36b5/dec-vt220")
@@ -688,7 +735,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -701,7 +749,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -714,7 +763,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar. ghostty-vt fails the omitted-parameter form while explicit TBC 0 works; VT100, xterm, ECMA-48 and the independent suites support the rule.")
 
@@ -727,7 +777,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T220303Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T220430Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T220434Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Viewing instructions match the imported exemplar.")
 
@@ -745,7 +796,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Distinct from dec-vt100/cursor/bs-stops-at-left-margin: this is interior movement, not boundary clamping. Read inspected exemplar: A covers row 8 column 19 and the displayed CPR agrees; a missed move leaves the dot.")
 
@@ -763,7 +815,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "No duplicate among the DEC BS, VT/FF fallback or LNM rules. Read inspected exemplar: A covers row 8 column 1 and the displayed CPR agrees; a missed return leaves the dot.")
 
@@ -781,7 +834,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Distinct from DEC scrolling-at-margin rules, VT/FF fallback, and set-LNM behaviour. Read inspected exemplar: A covers row 9 column 20 and the displayed CPR agrees; a return-left or missed move leaves the dot.")
 
@@ -799,7 +853,8 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Distinct from dec-vt100/cursor/vt-and-ff-act-as-line-feed: that rule requires the next row; this requires only the corresponding column. Set-LNM returning to column 1 is a separate DEC case excluded by setup. Read inspected exemplar: A aligns with both bars on row 9; the visible reply ends in 20 R. Wrong-column output is visibly off-axis. Full destination coverage remains deferred; this pass must not be read as full VT conformance.")
 
@@ -817,6 +872,7 @@
   :reference ((:subject :terminal-simulator-vt100 :run "run-2026-11-15T221315Z" :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221439Z" :outcome :pass :tier 1 :superseded-by "references/2026-11-19T004342Z-8b35/ecma-48")
   (:subject :ghostty-vt :run "references/2026-11-19T004342Z-8b35/ecma-48" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T221443Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T124028Z-8a39/run")
+              (:subject :xterm-420 :run "pairs/2026-11-21T124028Z-8a39/run" :outcome :pass :tier 1))
   :status :verified
   :notes "Distinct from dec-vt100/cursor/vt-and-ff-act-as-line-feed: that rule requires the next row; this requires only the corresponding column. Set-LNM returning to column 1 is a separate DEC case excluded by setup. Read inspected exemplar: A aligns with both bars on row 9; the visible reply ends in 20 R. Wrong-column output is visibly off-axis. Full destination coverage remains deferred; this pass must not be read as full FF conformance.")

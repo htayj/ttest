@@ -11,9 +11,10 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt100                    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
-  dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
-  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  dec-vt100                    100% (23/23)       79.3% (23/29)       29    23     0     0     0     6     0     0
+  dec-vt100 (own)              100% (10/10)       83.3% (10/12)       12    10     0     0     0     2     0     0
+  ecma-48 (own)                100% (11/11)       100% (11/11)        11    11     0     0     0     0     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
   dec-vt52 (own)               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
 
 behaviours
@@ -29,30 +30,30 @@ behaviours
   pass             ecma-48/cursor/cuf-moves-cursor-right              Awaiting re-verification (recorded: verified)
   pass             ecma-48/cursor/cub-moves-cursor-left               Awaiting re-verification (recorded: verified)
   pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column Awaiting re-verification (recorded: verified)
-  pass             ecma-48/erase/ed-zero-erases-to-end-of-screen      Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/erase/ed-one-erases-from-start-of-screen   Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/erase/ed-two-erases-whole-screen           Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/erase/el-zero-erases-to-end-of-line        Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/erase/el-one-erases-from-start-of-line     Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/erase/el-two-erases-whole-line             Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-zero-erases-to-end-of-screen      verified-provisional
+  pass             ecma-48/erase/ed-one-erases-from-start-of-screen   verified-provisional
+  pass             ecma-48/erase/ed-two-erases-whole-screen           verified-provisional
+  pass             ecma-48/erase/el-zero-erases-to-end-of-line        verified-provisional
+  pass             ecma-48/erase/el-one-erases-from-start-of-line     verified-provisional
+  pass             ecma-48/erase/el-two-erases-whole-line             verified-provisional
   pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
   pass             ecma-48/reports/da-request-answered                Awaiting re-verification (recorded: verified)
   pass             ecma-48/reports/dsr-five-answered-with-status      Awaiting re-verification (recorded: verified)
   pass             ecma-48/scroll/nel-moves-to-start-of-next-line     Awaiting re-verification (recorded: verified)
   pass             ecma-48/scroll/ri-moves-cursor-up-one-line         Awaiting re-verification (recorded: verified)
-  pass             ecma-48/sgr/sgr-one-selects-bold                   Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/sgr/sgr-four-selects-underline             Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-one-selects-bold                   verified-provisional
+  pass             ecma-48/sgr/sgr-four-selects-underline             verified-provisional
   pass             ecma-48/sgr/sgr-five-selects-blink                 verified-provisional
-  pass             ecma-48/sgr/sgr-seven-selects-negative-image       Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-seven-selects-negative-image       verified-provisional
+  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        verified-provisional
   pass             ecma-48/tabs/hts-sets-tab-stop                     Awaiting re-verification (recorded: verified)
   pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        Awaiting re-verification (recorded: verified)
   pass             ecma-48/tabs/tbc-no-parameter-means-zero           Awaiting re-verification (recorded: verified)
   pass             ecma-48/tabs/tbc-three-clears-all-stops            Awaiting re-verification (recorded: verified)
-  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once Awaiting re-verification (recorded: verified-provisional)
-  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out Awaiting re-verification (recorded: verified-provisional)
-  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 Awaiting re-verification (recorded: verified-provisional)
-  unobservable     ecma-35/designation/designation-survives-locking-shifts Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once verified-provisional
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out verified-provisional
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 verified-provisional
+  unobservable     ecma-35/designation/designation-survives-locking-shifts verified-provisional
   pass             dec-vt52/cursor/cursor-moves-stop-at-edges         Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/cursor/esc-h-homes-cursor                 Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/cursor/esc-y-addresses-line-and-column    Awaiting re-verification (recorded: verified-provisional)
@@ -63,7 +64,7 @@ behaviours
   pass             dec-vt52/modes/esc-less-than-returns-to-ansi-mode  Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/reports/esc-z-identifies-as-vt52          Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt100/charset/special-graphics-draws-lines     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/charset/special-graphics-draws-lines     verified-provisional
   fail             dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-zero-parameter-means-one      Awaiting re-verification (recorded: verified)
@@ -73,12 +74,12 @@ behaviours
   pass             dec-vt100/cursor/cuf-stops-at-right-margin         Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cub-stops-at-left-margin          Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cursor-moves-treat-zero-as-one    Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/cursor/cursor-moves-never-scroll         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/cursor/cursor-moves-never-scroll         verified-provisional
   pass             dec-vt100/cursor/bs-stops-at-left-margin           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/vt-and-ff-act-as-line-feed        Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/decsc-saves-cursor-position       Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/cursor/decsc-saves-graphic-rendition     Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt100/cursor/decsc-saves-character-set         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/cursor/decsc-saves-graphic-rendition     verified-provisional
+  unobservable     dec-vt100/cursor/decsc-saves-character-set         verified-provisional
   pass             dec-vt100/cursor/decsc-saves-origin-mode           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/erase/ed-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)
   pass             dec-vt100/erase/ed-two-leaves-cursor-in-place      Awaiting re-verification (recorded: verified)
@@ -89,26 +90,26 @@ behaviours
   pass             dec-vt100/modes/deccolm-selects-column-count       Awaiting re-verification (recorded: verified)
   pass             dec-vt100/modes/deccolm-clears-screen-and-homes    Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/modes/lnm-applies-to-vt-and-ff           Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/modes/decscnm-is-a-mode                  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/modes/decscnm-is-a-mode                  verified-provisional
   pass             dec-vt100/modes/decanm-reset-enters-vt52-mode      Awaiting re-verification (recorded: verified)
   pass             dec-vt100/reports/cpr-honours-origin-mode          Awaiting re-verification (recorded: verified)
   fail             dec-vt100/reports/da1-vt100-parameters             Awaiting re-verification (recorded: verified)
   unsupported      dec-vt100/reports/decreqtparm-reply-shape          Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/reset/ris-resets-margins-and-origin-mode Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt100/reset/decaln-fills-screen-with-e         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/reset/ris-resets-margins-and-origin-mode verified-provisional
+  pass             dec-vt100/reset/decaln-fills-screen-with-e         verified-provisional
   pass             dec-vt100/reset/decaln-resets-margins-and-origin-mode Awaiting re-verification (recorded: verified)
   pass             dec-vt100/scroll/decstbm-homes-cursor              Awaiting re-verification (recorded: verified)
   pass             dec-vt100/scroll/decstbm-rejects-single-line-region Awaiting re-verification (recorded: verified)
   pass             dec-vt100/scroll/decstbm-defaults-to-full-screen   Awaiting re-verification (recorded: verified)
   pass             dec-vt100/scroll/ind-moves-down-one-line           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/scroll/ind-stays-on-bottom-margin        Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/scroll/ind-scrolls-only-the-region       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/scroll/ind-scrolls-only-the-region       verified-provisional
   pass             dec-vt100/scroll/ri-stays-on-top-margin            Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/scroll/ri-scrolls-only-the-region        Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/scroll/ri-scrolls-only-the-region        verified-provisional
   pass             dec-vt100/scroll/index-outside-region-never-scrolls Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/sgr/sgr-attributes-combine               Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt100/sgr/sgr-persists-across-cursor-moves     Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt100/sgr/erase-leaves-cells-unattributed      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/sgr/sgr-attributes-combine               verified-provisional
+  pass             dec-vt100/sgr/sgr-persists-across-cursor-moves     verified-provisional
+  pass             dec-vt100/sgr/erase-leaves-cells-unattributed      verified-provisional
   pass             dec-vt100/tabs/ht-stops-at-last-column             Awaiting re-verification (recorded: verified)
   pass             dec-vt100/wrap/decawm-pending-wrap                 Awaiting re-verification (recorded: verified)
   pass             dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion Awaiting re-verification (recorded: verified)

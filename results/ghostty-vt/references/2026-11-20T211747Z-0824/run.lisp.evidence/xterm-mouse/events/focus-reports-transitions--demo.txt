@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 32
++--------------------------------------------------------------------------------+
+|Reporting when the window loses and regains focus                               |
+|                                                                                |
+|Gesture: Move focus away                                                        |
+|Expected escaped bytes: ESC [ O                                                 |
+|                                                                                |
+|Observed escaped bytes: ESC [ O                                                 |
+|                                                                                |
+|                                                                                |
+|Gesture: Bring focus back                                                       |
+|Expected escaped bytes: ESC [ I                                                 |
+|                                                                                |
+|Observed escaped bytes: ESC [ I                                                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
