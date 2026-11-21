@@ -666,6 +666,33 @@
       (t::session-finish-geometry session)
       (is = 6 (length *geometry-events*)))))
 
+(define-test restore-geometry-processing-fence
+  :parent session
+  (dolist (answer '(nil t))
+    (let* ((*geometry-events* nil)
+           (transport (make-instance 'geometry-fixture-transport
+                                      :responder (lambda (bytes)
+                                                   (push (list :write bytes) *geometry-events*)
+                                                   (if (and answer (equalp bytes (t::encode-form t::*da1-request*)))
+                                                       (t::encode-form '(:csi "?6" #\c))
+                                                       (t::empty-octets)))))
+           (session (make-instance 't::session :transport transport :controller :session-fixture :timeout 0.1)))
+      (t::with-transport (open transport)
+        (true (eq transport open))
+        (t::session-finish-restore-geometry session)
+        (false *geometry-events*)
+        (t::session-send session '(:csi "?3" #\l))
+        (if answer
+            (progn
+              (t::session-finish-restore-geometry session)
+              (is equal '(:end :token (24 80)) (first *geometry-events*))
+              (is equalp (list :write (t::encode-form t::*da1-request*)) (second *geometry-events*))
+              (false (t::session-geometry-token session)))
+            (progn
+              (fail (t::session-finish-restore-geometry session) 't::protocol-error)
+              (is equalp (list :write (t::encode-form t::*da1-request*)) (first *geometry-events*))
+              (is eq :token (t::session-geometry-token session))))))))
+
 (define-test external-resize-session-reconciliation
   :parent session
   (let* ((transport (make-instance 'geometry-fixture-transport))

@@ -215,7 +215,7 @@
       (incf (session-geometry-epoch session)))))
 
 (defun session-finish-case (session)
-  (session-finish-geometry session)
+  (session-finish-restore-geometry session)
   (if (session-controller session)
       (let ((ack (control-request (session-controller session) :finish-case nil)))
         (unless (eq :ok (getf ack :status))
@@ -414,14 +414,24 @@
 (defun reply-control-p (control)
   (not (member (control-kind control) '(:text :c0))))
 
+(defun session-collect-sentinel (session sentinel)
+  (ecase (or sentinel (choose-sentinel session))
+    (:da1 (session-collect session *da1-reply-pattern* *da1-request*))
+    (:cpr (session-collect session *cpr-reply-pattern* *cpr-request*))))
+
+(defun session-finish-restore-geometry (session)
+  (when (session-geometry-token session)
+    (unless (and (session-settle session)
+                 (nth-value 1 (session-collect-sentinel session nil)))
+      (protocol-fail "No terminal processing fence for restore geometry"))
+    (session-finish-geometry session)))
+
 (defun session-query (session forms &key sentinel all-controls)
   (when (session-input-transaction session)
     (protocol-fail "queries are forbidden during an input transaction"))
   (apply #'session-send session forms)
   (multiple-value-bind (replies seen)
-      (ecase (or sentinel (choose-sentinel session))
-        (:da1 (session-collect session *da1-reply-pattern* *da1-request*))
-        (:cpr (session-collect session *cpr-reply-pattern* *cpr-request*)))
+      (session-collect-sentinel session sentinel)
     (session-finish-geometry session)
     (values (if all-controls replies (remove-if-not #'reply-control-p replies)) seen)))
 
