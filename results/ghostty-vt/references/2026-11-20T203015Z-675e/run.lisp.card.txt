@@ -1,0 +1,50 @@
+ttest scorecard: ghostty-vt 0.1.0-unstable-2026-08-06 against kitty
+run 2026-11-20T203015Z-675e  backend ghostty-vt  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f
+probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty                        — (6/7, n<10)      100% (7/7)           7     6     0     0     1     0     0     0
+  kitty (own)                  —                  —                    0     0     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (6/7, n<10)      100% (7/7)           7     6     0     0     1     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty                        — (7/8, n<10)      88.9% (8/9)          9     7     0     0     1     1     0     0
+  kitty (own)                  —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (6/7, n<10)      87.5% (7/8)          8     6     0     0     1     1     0     0
+
+behaviours
+  fail             kitty/sgr/sgr-221-resets-only-bold                 Awaiting re-verification (recorded: verified)
+  fail             kitty/sgr/sgr-222-resets-only-faint                Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/all-keys-as-escape Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/alternate-key-identity Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/associated-text   Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/clear-selected-flags Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/disambiguated-control-i Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/disambiguated-escape Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/functional-key-table Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/independent-screen-stacks Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/legacy-enter-exception Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/modifier-mask     Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/multi-pop         Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/nested-stack      Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/or-flags          Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/pop-default-one   Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/push-default-zero Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/query-current-flags Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/release-event     Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/repeat-event      draft
+  pass             kitty-keyboard-protocol/keyboard/replace-flags     Awaiting re-verification (recorded: verified)
+  pass             kitty-keyboard-protocol/keyboard/stack-underflow   Awaiting re-verification (recorded: verified)
+  unobservable     kitty-graphics-protocol/graphics/opaque-rgb-placement draft
+  pass             kitty-graphics-protocol/graphics/query-rgb-replies verified
+  unsupported      kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix verified
+  pass             kitty-graphics-protocol/graphics/query-does-not-store verified
+  pass             kitty-graphics-protocol/graphics/transmission-acknowledged verified
+  pass             kitty-graphics-protocol/graphics/placement-acknowledged verified
+  pass             kitty-graphics-protocol/graphics/missing-image-enoent verified
+  pass             kitty-graphics-protocol/graphics/delete-frees-image verified

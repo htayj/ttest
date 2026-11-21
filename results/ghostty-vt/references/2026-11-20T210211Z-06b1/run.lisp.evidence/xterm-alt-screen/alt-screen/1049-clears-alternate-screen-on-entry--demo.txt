@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 4, column 39
++--------------------------------------------------------------------------------+
+|A full-screen program starts on an empty second screen                          |
+|                                                                                |
+|This is the second screen. It was wiped when the terminal switched to it,       |
+|so rows 6 and 8 below should be empty.                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

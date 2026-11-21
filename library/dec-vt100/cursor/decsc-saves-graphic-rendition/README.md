@@ -50,7 +50,7 @@ Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.gif"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.gif" alt="animation demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt100-cursor-decsc-saves-graphic-rendition) | DEC VT520 / VT525 (DEC Level 5) | 🔒 refused-by-policy | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.gif"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.gif" alt="animation demo" width="240"></a> |
 
-Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
@@ -61,4 +61,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt100 · home `dec-vt100` · sequences `ESC 7NAMEDECSC`, `ESC 8NAMEDECRC`, `SGR: CSI Ps m`</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · origin dec-vt100 · home `dec-vt100` · sequences `ESC 7NAMEDECSC`, `ESC 8NAMEDECRC`, `SGR: CSI Ps m`</sub>

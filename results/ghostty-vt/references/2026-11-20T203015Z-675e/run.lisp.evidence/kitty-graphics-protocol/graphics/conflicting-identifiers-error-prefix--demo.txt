@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 28
++--------------------------------------------------------------------------------+
+|Rejecting two conflicting picture identifiers                                   |
+|                                                                                |
+|Graphics command trial; replies enabled (q=0).                                  |
+|                                                                                |
+|Expected reply: ESC _ Gi=41102,I=42102;EINVAL [optional text] ESC \             |
+|                                                                                |
+|Observed reply: (no answer)                                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         Expected: no picture should appear.                                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 47
++--------------------------------------------------------------------------------+
+|Turning size messages on sends the current size                                 |
+|                                                                                |
+|Gesture: enable size messages                                                   |
+|                                                                                |
+|Expected escaped bytes: \x1b[48;24;80;H;Wt                                      |
+|Observed escaped bytes: (empty capture) (fail)                                  |
+|                                                                                |
+|Observed bytes are captured input, not copied from the expectation.             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

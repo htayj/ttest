@@ -30,4 +30,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/keyboard/decudk-invokes-loaded-string` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt220 · home `dec-vt220` · sequences `DCS Pc;Pl|Ky/St ST`</sub>
+<sub>`dec-vt220/keyboard/decudk-invokes-loaded-string` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DCS Pc;Pl|Ky/St ST`</sub>

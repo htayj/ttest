@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 77
++--------------------------------------------------------------------------------+
+|Asking what colour a palette entry really is                                    |
+|                                                                                |
+|The terminal was asked what colour entry 1 of its palette ("red") is.           |
+|                                                                                |
+|Correct answer:      ESC ] 4 ; 1 ; r g b : red / green / blue ESC \             |
+|Terminal answered:   ESC ] 4 ; 1 ; r g b : c c c c / 6 6 6 6 / 6 6 6 6 ESC \    |
+|                                                                                |
+|Each colour is a group of hexadecimal digits; xterm's red is cdcd/0000/0000.    |
+|Other terminals have other reds. No answer is a failure.                        |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

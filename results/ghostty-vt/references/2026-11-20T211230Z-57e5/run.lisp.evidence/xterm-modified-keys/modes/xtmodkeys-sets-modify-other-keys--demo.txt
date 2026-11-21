@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 59
++--------------------------------------------------------------------------------+
+|Asking the keyboard to report Ctrl and Alt combinations in full                 |
+|                                                                                |
+|The extended keyboard setting (number 4) was set to level 2. Asked for it:      |
+|Correct answer:      ESC [ > 4 ; 2 m                                            |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|Then it was returned to its default (level 0). Asked for it again:              |
+|Correct answer:      ESC [ > 4 ; 0 m                                            |
+|Terminal answered:   (not checked: an earlier step failed)                      |
+|                                                                                |
+|Each pair of lines should match.                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 33
++--------------------------------------------------------------------------------+
+|Asking for the keyboard setting through the general settings report             |
+|                                                                                |
+|The extended keyboard setting (number 4) was set to level 2 and then            |
+|requested through the general settings report.                                  |
+|                                                                                |
+|Correct answer:      DECRQSS ">4m" answered ">4;2m" (flag 1)                    |
+|Terminal answered:   (no answer)                                                |
+|                                                                                |
+|"answered nothing" means the terminal does not know this setting.               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

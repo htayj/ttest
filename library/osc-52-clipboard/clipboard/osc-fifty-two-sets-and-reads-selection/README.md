@@ -26,7 +26,7 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222122Z.lisp.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | OSC 52 Manipulate Selection Data | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222122Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222122Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md), [xterm-420--osc-52-clipboard](../../../../results/matrix/xterm-420--osc-52-clipboard.md), [xterm-420--xterm](../../../../results/matrix/xterm-420--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
@@ -37,4 +37,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status Awaiting re-verification (recorded: verified) · origin xterm · home `osc-52-clipboard` · sequences `OSC 52;Pc;Pd ST`</sub>
+<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status verified · origin xterm · home `osc-52-clipboard` · sequences `OSC 52;Pc;Pd ST`</sub>

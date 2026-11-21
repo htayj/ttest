@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 15, column 72
++--------------------------------------------------------------------------------+
+|Moving back replaces a cluster instead of extending it                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|Expected: B replaces accented a; cursor row 10 col 11                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         0123456789ABCDEF                                                       |
+|         B                                                                      |
+|                                                                                |
+|                                                                                |
+|Observed cursor (row column): row 10, column 11                                 |
+|                                                                                |
+|Cell contents need grid readback; this picture is only an illustration.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

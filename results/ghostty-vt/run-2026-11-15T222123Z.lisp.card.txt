@@ -6,13 +6,13 @@ routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  d
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  osc-52-clipboard             —                  —                    0     0     0     0     0     0     0     0
-  osc-52-clipboard (own)       —                  —                    0     0     0     0     0     0     0     0
+  osc-52-clipboard             — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+  osc-52-clipboard (own)       — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  osc-52-clipboard             —                  —                    0     0     0     0     0     0     0     0
-  osc-52-clipboard (own)       —                  —                    0     0     0     0     0     0     0     0
+  osc-52-clipboard             — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+  osc-52-clipboard (own)       — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
 
 behaviours
-  unsupported      osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection Awaiting re-verification (recorded: verified)
+  unsupported      osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection verified

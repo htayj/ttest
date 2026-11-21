@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 35
++--------------------------------------------------------------------------------+
+|Resizing the window sends its completed new size                                |
+|                                                                                |
+|Gesture: externally resize to 30 rows, 100 columns                              |
+|                                                                                |
+|Expected escaped bytes: \x1b[48;30;100;H;Wt                                     |
+|Observed escaped bytes: \x1b[48;30;100;570;1000t                                |
+|                                                                                |
+|Observed bytes are captured input, not copied from the expectation.             |
+|                                                                                |
+|Completed grid: row 30, column 100                                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

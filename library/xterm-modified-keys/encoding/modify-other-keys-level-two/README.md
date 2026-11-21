@@ -32,4 +32,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-modified-keys/encoding/modify-other-keys-level-two` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-modified-keys` · sequences `XTMODKEYS: CSI >4;2 m`, `XTFMTKEYS: CSI >4;0 f`</sub>
+<sub>`xterm-modified-keys/encoding/modify-other-keys-level-two` · status verified · origin xterm · home `xterm-modified-keys` · sequences `XTMODKEYS: CSI >4;2 m`, `XTFMTKEYS: CSI >4;0 f`</sub>

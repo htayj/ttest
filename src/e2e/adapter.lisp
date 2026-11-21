@@ -385,7 +385,7 @@
       (let ((measured (e2e-x11-measure-geometry nil context)))
         (unless (equal os-geometry (getf measured :geometry))
           (control-fail "Geometry changed across the closing fence"))))
-    (unless (equal tty-geometry os-geometry) (control-fail "OS and tty geometry disagree"))
+    (unless (equal tty-geometry os-geometry) (control-fail "OS geometry ~S and tty geometry ~S disagree" os-geometry tty-geometry))
     (e2e-observe-geometry context os-geometry rectangle client)
     (setf (e2e-context-value context :geometry-token) nil)
     (list :geometry (copy-list os-geometry) :pixels (list (getf rectangle :height) (getf rectangle :width))

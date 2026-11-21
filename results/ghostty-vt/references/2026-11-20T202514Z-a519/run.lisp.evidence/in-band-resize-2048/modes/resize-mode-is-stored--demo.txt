@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 52
++--------------------------------------------------------------------------------+
+|Remembering the resize-report switch                                            |
+|                                                                                |
+|The report switch was enabled and then explicitly disabled.                     |
+|                                                                                |
+|Correct answer:      DECRQM says ?2048 is reset (2)                             |
+|Terminal answered:   DECRQM says ?2048 is reset (2)                             |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

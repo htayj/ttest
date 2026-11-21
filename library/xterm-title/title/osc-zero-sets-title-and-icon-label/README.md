@@ -26,7 +26,7 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.card.md#xterm-title-title-osc-zero-sets-title-and-icon-label) | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/osc-zero-sets-title-and-icon-label--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222105Z.lisp.evidence/xterm-title/title/osc-zero-sets-title-and-icon-label--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-title-title-osc-zero-sets-title-and-icon-label) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/osc-zero-sets-title-and-icon-label--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-title/title/osc-zero-sets-title-and-icon-label--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md), [xterm-420--xterm](../../../../results/matrix/xterm-420--xterm.md), [xterm-420--xterm-title](../../../../results/matrix/xterm-420--xterm-title.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
@@ -37,4 +37,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-title/title/osc-zero-sets-title-and-icon-label` · status Awaiting re-verification (recorded: verified-provisional) · origin dtterm · home `xterm-title` · sequences `OSC 0;Pt ST`, `XTWINOPS: CSI 20 t`, `XTWINOPS: CSI 21 t`</sub>
+<sub>`xterm-title/title/osc-zero-sets-title-and-icon-label` · status verified-provisional · origin dtterm · home `xterm-title` · sequences `OSC 0;Pt ST`, `XTWINOPS: CSI 20 t`, `XTWINOPS: CSI 21 t`</sub>

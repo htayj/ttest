@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 30
++--------------------------------------------------------------------------------+
+|Red, green and blue squares at the labelled positions                           |
+|                                                                                |
+|Expected: opaque 16x16 pixel squares; no scaling or transparency.               |
+|                                                                                |
+|Red: row 12 col 10. Green: row 12 col 20. Blue: row 12 col 30.                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         RED       GREEN     BLUE                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

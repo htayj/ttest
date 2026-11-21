@@ -90,6 +90,11 @@ def load_manifest(path):
             argv.append('--include-draft')
         if 'max_level' in entry:
             argv.extend(('--max-level', str(entry['max_level'])))
+        if 'watchdog' in entry:
+            watchdog = entry['watchdog']
+            if type(watchdog) is not int or watchdog <= 0:
+                raise ValueError(f'{label}: watchdog must be a positive whole number of seconds')
+            argv.extend(('--watchdog', str(watchdog)))
         cases = entry['cases']
         if not isinstance(cases, list) or not cases or len(set(cases)) != len(cases):
             raise ValueError(f'{label}: cases must be a nonempty list of unique ids')
@@ -234,7 +239,7 @@ def main():
     if sys.argv[1:2] == ['_worker']:
         return worker(int(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], sys.argv[5:])
     parser = argparse.ArgumentParser(description='Run explicit cold e2e rosters in isolated agent-job scopes.')
-    parser.add_argument('manifest', type=Path, help='JSON list of {id, terminal, subject, standard, cases, include_draft?, max_level?}')
+    parser.add_argument('manifest', type=Path, help='JSON list of {id, terminal, subject, standard, cases, include_draft?, max_level?, watchdog?}')
     parser.add_argument('--out', type=lambda value: Path(value).resolve(), required=True, help='fresh output directory')
     parser.add_argument('--cache', type=lambda value: Path(value).resolve(), required=True, help='private cache root')
     parser.add_argument('--dev-shell', type=lambda value: Path(value).resolve(), help='previously pinned nix develop profile')

@@ -26,7 +26,7 @@ Captured on **xterm acting as a VT420** <sub>`xterm-420 412` · run `2026-11-15T
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-15T222116Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours) | Indexed (88/256) and direct-colour SGR 38/48 | ✅ pass | <a href="../../../../results/xterm-420/run-2026-11-15T222116Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.png"><img src="../../../../results/xterm-420/run-2026-11-15T222116Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.card.md#xterm-extended-sgr-color-colour-sgr-colon-forms-select-colours) | XTerm extensions (xterm-originated control functions, modes and protocols) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011758Z.lisp.evidence/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md), [xterm-420--xterm](../../../../results/matrix/xterm-420--xterm.md), [xterm-420--xterm-extended-sgr-color](../../../../results/matrix/xterm-420--xterm-extended-sgr-color.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 
@@ -37,4 +37,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours` · status Awaiting re-verification (recorded: verified) · origin itu-t416-sgr-color · home `xterm-extended-sgr-color` · sequences `SGR: CSI 38:5:Ps m`, `SGR: CSI 38:2:Pi:Pr:Pg:Pb m`, `SGR: CSI 48:2:Pi:Pr:Pg:Pb m`</sub>
+<sub>`xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours` · status verified · origin itu-t416-sgr-color · home `xterm-extended-sgr-color` · sequences `SGR: CSI 38:5:Ps m`, `SGR: CSI 38:2:Pi:Pr:Pg:Pb m`, `SGR: CSI 48:2:Pi:Pr:Pg:Pb m`</sub>

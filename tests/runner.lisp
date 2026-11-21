@@ -1047,6 +1047,51 @@
         (true (t::result-leaked result))
         (true (search "restore failed" (t::result-note result)))))))
 
+(defmethod t::controller-finish-case ((controller (eql :session-fixture)))
+  (declare (ignore controller))
+  (push (list :finish-case) *geometry-events*)
+  '(:status :ok))
+
+(define-test restore-closes-an-unqueried-case-geometry-transition
+  :parent runner
+  (dolist (answer '(t nil))
+    (let* ((*geometry-events* nil)
+           (da1 (t::encode-form t::*da1-request*))
+           (set-132 (t::encode-form '(:csi "?3" #\h)))
+           (reset-80 (t::encode-form '(:csi "?3" #\l)))
+           (transport (make-instance 'geometry-fixture-transport
+                                      :responder (lambda (bytes)
+                                                   (push (list :write bytes) *geometry-events*)
+                                                   (if (and answer (equalp bytes da1))
+                                                       (t::encode-form '(:csi "?6" #\c))
+                                                       (t::empty-octets)))))
+           (session (make-instance 't::session :transport transport :controller :session-fixture :timeout 0.1))
+           (case (runner-case "s/g/s#deccolm" '((:send (:csi "?3" #\h)))
+                              :restore '((:send (:csi "?3" #\l))))))
+      (t::with-transport (open transport)
+        (true (eq transport open))
+        (t::session-send session '(:csi "?3" #\h))
+        (multiple-value-bind (probe note failed) (t::restore-case session case nil)
+          (declare (ignore probe))
+          (let ((events (reverse *geometry-events*)))
+            (if answer
+                (progn
+                  (false failed)
+                  (false note)
+                  (false (t::session-geometry-token session))
+                  (is equalp (list '(:begin ((:rows nil :cols 132))) (list :write set-132)
+                                   (list :write da1) '(:end :token (24 80))
+                                   '(:begin ((:rows nil :cols 80))) (list :write reset-80)
+                                   (list :write da1) '(:end :token (24 80))
+                                   '(:finish-case))
+                      (subseq events 0 9)))
+                (progn
+                  (true failed)
+                  (is string= "restore failed: No terminal processing fence for restore geometry" note)
+                  (is eq :token (t::session-geometry-token session))
+                  (is equalp (list '(:begin ((:rows nil :cols 132))) (list :write set-132) (list :write da1))
+                      events)))))))))
+
 (define-test grid-clause-attributes
   :parent runner
   (true (t::runner-grid-clause-p '(:cell 1 1 "A" :attrs (:bold :reverse))))

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 66
++--------------------------------------------------------------------------------+
+|Acknowledging a request to show a saved red square                              |
+|                                                                                |
+|Graphics command trial; replies enabled (q=0).                                  |
+|                                                                                |
+|Expected reply: ESC _ Gi=41105,p=43105;OK ESC \                                 |
+|                                                                                |
+|Observed reply: ESC _ G i = 4 1 1 0 5 , p = 4 3 1 0 5 ; O K ESC \               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|         Expected square: row 12, column 10                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

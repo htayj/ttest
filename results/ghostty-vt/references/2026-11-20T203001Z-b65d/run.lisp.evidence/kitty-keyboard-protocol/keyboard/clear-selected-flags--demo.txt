@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 7, column 38
++--------------------------------------------------------------------------------+
+|Turning off selected keyboard settings                                          |
+|                                                                                |
+|Gesture: Start with 31, then remove bits 1 and 2                                |
+|                                                                                |
+|Expected escaped bytes: ESC [ ? 2 8 u                                           |
+|                                                                                |
+|Observed escaped bytes: ESC [ ? 2 8 u                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,89 @@
+ttest scorecard: xterm-420 412 against xterm
+run 2026-11-21T131619Z-5e6f  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 067eb487f3dc1874a5051c9595c924e69669eb24
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm                        —                  —                    0     0     0     0     0     0     0     0
+  xterm (own)                  —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm                        — (1/1, n<10)      20% (1/5)            5     1     0     0     0     4     0     0
+  xterm (own)                  —                  —                    0     0     0     0     0     0     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cup-default-parameters              Awaiting re-verification (recorded: verified)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-48/sgr/sgr-one-selects-bold                   Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-four-selects-underline             Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-five-selects-blink                 verified-provisional
+  pass             ecma-48/sgr/sgr-seven-selects-negative-image       Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/designation-survives-locking-shifts Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/invocation/ls2-invokes-g2-until-shift-in   draft
+  unobservable     ecma-35/invocation/ss2-invokes-g2-for-one-character draft
+  unobservable     ecma-35/invocation/ls3-invokes-g3-until-shift-in   draft
+  unobservable     ecma-35/invocation/ss3-invokes-g3-for-one-character draft
+  pass             xterm/queries/da2-has-three-parameters             Awaiting re-verification (recorded: verified)
+  pass             xterm/queries/da3-uses-zero-unit-id                Awaiting re-verification (recorded: verified)
+  pass             xterm/modes/xtsave-xtrestore-private-modes         Awaiting re-verification (recorded: verified)
+  pass             xterm/queries/xtsmgraphics-answers-in-same-form    Awaiting re-verification (recorded: verified)
+  pass             xterm/queries/xtqallowed-lists-allowed-features    Awaiting re-verification (recorded: verified)
+  pass             xterm/sgr/xtpushsgr-xtpopsgr-restore-attributes    Awaiting re-verification (recorded: verified)
+  pass             xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/normal-reports-press-release    Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/highlight-handshake-completes   Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/button-motion-requires-button   Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/any-motion-reports-movement     Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/utf8-encodes-coordinates        Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/sgr-encodes-press-release       Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/urxvt-encodes-coordinates       Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/sgr-pixel-uses-text-pixels      Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/events/focus-reports-transitions       Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/modes/mouse-tracking-modes-are-stored  Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/modes/mouse-protocols-are-mutually-exclusive Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/modes/mouse-encodings-are-mutually-exclusive Awaiting re-verification (recorded: verified)
+  pass             xterm-mouse/modes/focus-event-mode-is-stored       Awaiting re-verification (recorded: verified)
+  pass             xterm-modified-keys/encoding/modify-other-keys-level-one Awaiting re-verification (recorded: verified)
+  pass             xterm-modified-keys/encoding/modify-other-keys-level-two Awaiting re-verification (recorded: verified)
+  pass             xterm-modified-keys/encoding/format-other-keys-selects-csi-u Awaiting re-verification (recorded: verified)
+  pass             xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys Awaiting re-verification (recorded: verified)
+  pass             xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss Awaiting re-verification (recorded: verified)
+  pass             bracketed-paste/events/paste-wraps-when-enabled    Awaiting re-verification (recorded: verified)
+  pass             bracketed-paste/events/paste-unwrapped-when-disabled Awaiting re-verification (recorded: verified)
+  pass             bracketed-paste/modes/bracketed-paste-mode-is-stored Awaiting re-verification (recorded: verified)
+  pass             osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection Awaiting re-verification (recorded: verified)
+  pass             xterm-color-control/colour/osc-four-reports-palette-colour Awaiting re-verification (recorded: verified)
+  pass             xterm-color-control/colour/osc-four-sets-palette-colour Awaiting re-verification (recorded: verified)
+  pass             xterm-color-control/colour/osc-ten-eleven-set-default-colours Awaiting re-verification (recorded: verified)
+  pass             xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour Awaiting re-verification (recorded: verified)
+  pass             xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours Awaiting re-verification (recorded: verified)
+  pass             xterm-alt-screen/alt-screen/1049-saves-and-restores-cursor Awaiting re-verification (recorded: verified)
+  pass             xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry Awaiting re-verification (recorded: verified)
+  pass             xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit Awaiting re-verification (recorded: verified)
+  pass             xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit Awaiting re-verification (recorded: verified)
+  pass             xterm-alt-screen/alt-screen/1048-saves-and-restores-cursor Awaiting re-verification (recorded: verified)
+  pass             xterm-title/title/osc-two-sets-window-title        Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-title/title/osc-zero-sets-title-and-icon-label Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-title/title/title-stack-push-and-pop         Awaiting re-verification (recorded: verified)
+  pass             xterm-title/title/xtsmtitle-reports-title-in-hexadecimal Awaiting re-verification (recorded: verified)
+  pass             xterm-queries/checksum/xtchecksum-bit-one-stops-negation Awaiting re-verification (recorded: verified)
+  pass             xterm-queries/queries/xtversion-reports-name-and-version Awaiting re-verification (recorded: verified)
+  pass             xterm-queries/queries/xtgettcap-answers-known-capability Awaiting re-verification (recorded: verified)
+  pass             xterm-queries/queries/xtgettcap-rejects-unknown-capability Awaiting re-verification (recorded: verified)
+  pass             xterm-queries/queries/xtreportsgr-reports-common-attributes Awaiting re-verification (recorded: verified)
+  pass             xterm-winops/winops/xtwinops-18-reports-text-area-in-characters Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-winops/winops/xtwinops-19-reports-screen-in-characters Awaiting re-verification (recorded: verified)
+  pass             xterm-winops/winops/xtwinops-14-16-report-pixel-sizes Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-winops/winops/xtwinops-11-reports-window-state Awaiting re-verification (recorded: verified-provisional)
