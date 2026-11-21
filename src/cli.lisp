@@ -7,7 +7,8 @@
                  [--known PATH] [--backend tty|ghostty-vt] [--tty PATH] [--timeout SECONDS]
                  [--max-level 1-5]
        ttest e2e --terminal NAME --standard ID --out PATH [--subject ID] [--include-draft]
-                 [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS] [--case ID ...]
+                 [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS]
+                 [--watchdog SECONDS] [--case ID ...]
        ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
                           --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
        ttest validate
@@ -97,14 +98,18 @@
 (defun ratchet-exit-code (score)
   (if (or (getf score :known-mismatches) (getf (getf score :repeat-comparison) :known-mismatches)) 1 0))
 
-(defun parse-seconds (text)
+(defun parse-seconds (text &optional (option "--timeout"))
   (let ((value (ignore-errors
                 (with-standard-io-syntax
                   (let ((*read-eval* nil))
                     (read-from-string text))))))
     (unless (and (realp value) (plusp value))
-      (usage-fail "--timeout needs a positive number of seconds, not ~A" text))
+      (usage-fail "~A needs a positive number of seconds, not ~A" option text))
     value))
+
+(defun e2e-time-limits (options)
+  (let ((timeout (if (getf options :timeout) (parse-seconds (getf options :timeout)) 1800)))
+    (list timeout (if (getf options :watchdog) (parse-seconds (getf options :watchdog) "--watchdog") timeout))))
 
 (defun parse-max-level (text)
   (let ((value (and text (every #'digit-char-p text) (plusp (length text)) (parse-integer text))))
@@ -690,7 +695,7 @@
   (multiple-value-bind (positionals options)
       (parse-arguments arguments :flags '("include-draft")
                        :options '("terminal" "standard" "subject" "out" "known" "work-dir" "display-base"
-                                  "render-profile" "repeat-captures" "max-level" "timeout" "catalog-root" "job")
+                                  "render-profile" "repeat-captures" "max-level" "timeout" "watchdog" "catalog-root" "job")
                        :repeated-options '("case"))
     (expect-positionals positionals 0 "e2e")
     (load-quietly "ttest/e2e")
@@ -723,7 +728,9 @@
            (base (first display-range))
            (maximum (second display-range))
            (replays (e2e-option-integer options :repeat-captures 2 1 2))
-           (timeout (if (getf options :timeout) (parse-seconds (getf options :timeout)) 1800))
+           (limits (e2e-time-limits options))
+           (timeout (first limits))
+           (watchdog (second limits))
            (profile (option-keyword (getf options :render-profile "m3-static")))
            (fonts (uiop:getenv "TTEST_E2E_FONT_DIR"))
            (fontconfig (merge-pathnames "fonts.conf" work)))
@@ -758,8 +765,8 @@
            (let ((command (list "env" (format nil "TTEST_E2E_JOB_SHA256=~A" (e2e-sha256-file job-path))
                                 (namestring (merge-pathnames "bin/ttest" (system-root))) "e2e" "--job" (namestring job-path))))
              (if (eq :wayland (getf (find-e2e-adapter adapter) :display))
-                 (call-with-e2e-process command :timeout timeout :cleanup-root work)
-                 (call-with-e2e-display context command :timeout timeout :cleanup-root work)))
+                 (call-with-e2e-process command :timeout watchdog :cleanup-root work)
+                 (call-with-e2e-display context command :timeout watchdog :cleanup-root work)))
            (let ((run (read-unpublished-run (merge-pathnames "aggregate.lisp" work))))
              (unless (getf (run-e2e run) :admitted)
                (write-data-forms '((:status :partial :reason "Adapter environment/capability admission is incomplete; no aggregate published"))

@@ -7,7 +7,19 @@
   (let ((text (with-output-to-string (*standard-output*)
                 (is = 0 (t:main '("e2e" "--help"))))))
     (true (search "ttest e2e --terminal" text))
-    (true (search "--repeat-captures" text))))
+    (true (search "--repeat-captures" text))
+    (true (search "--watchdog" text))))
+
+(define-test e2e-watchdog-leaves-case-timeout-alone
+  :parent cli
+  (is equal '(1800 1800) (t::e2e-time-limits nil))
+  (is equal '(90 90) (t::e2e-time-limits '(:timeout "90")))
+  (is equal '(1800 4500) (t::e2e-time-limits '(:watchdog "4500")))
+  (is equal '(90 4500) (t::e2e-time-limits '(:timeout "90" :watchdog "4500")))
+  (dolist (bad '("0" "-5" "soon"))
+    (fail (t::e2e-time-limits (list :watchdog bad)) t::usage-error))
+  (true (search "--watchdog" (handler-case (progn (t::e2e-time-limits '(:watchdog "0")) "")
+                               (t::usage-error (condition) (princ-to-string condition))))))
 
 (define-test e2e-assigned-display-range
   :parent cli

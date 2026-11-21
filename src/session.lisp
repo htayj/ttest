@@ -214,10 +214,15 @@
     (unless (equal dimensions previous-dimensions)
       (incf (session-geometry-epoch session)))))
 
+(defgeneric controller-finish-case (controller))
+
+(defmethod controller-finish-case (controller)
+  (control-request controller :finish-case nil))
+
 (defun session-finish-case (session)
   (session-finish-restore-geometry session)
   (if (session-controller session)
-      (let ((ack (control-request (session-controller session) :finish-case nil)))
+      (let ((ack (controller-finish-case (session-controller session))))
         (unless (eq :ok (getf ack :status))
           (protocol-fail "External case cleanup failed: ~A" (getf ack :reason)))
         t)

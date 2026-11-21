@@ -754,6 +754,13 @@
                              (namestring root))
                        :output *standard-output* :error-output *error-output* :ignore-error-status t)))))
 
+(define-test e2e-matrix-manifest-contract
+  :parent e2e
+  (is = 0 (nth-value 2
+                    (uiop:run-program
+                     (list "python3" "-I" (namestring (merge-pathnames "tests/e2e-matrix-test.py" (t::system-root))))
+                     :output *standard-output* :error-output *error-output* :ignore-error-status t))))
+
 (define-test e2e-animation-acquisition-contract
   :parent e2e-evidence-finalization
   (let ((check (symbol-function 't::e2e-x11-check-window))

@@ -1251,6 +1251,7 @@
 (defun restore-case (session case probe)
   (handler-case
       (progn
+        (session-finish-restore-geometry session)
         (when (session-input-modes session)
           (session-send session (list :csi (format nil "?~{~D~^;~}" (session-input-modes session)) #\l))
           (setf (session-input-modes session) nil))
