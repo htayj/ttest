@@ -31,6 +31,8 @@ Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt320-reports-decrsps-restores-tab-stops) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt320/reports/decrsps-restores-tab-stops--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt320/reports/decrsps-restores-tab-stops--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt320-reports-decrsps-restores-tab-stops) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt320/reports/decrsps-restores-tab-stops--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt320/reports/decrsps-restores-tab-stops--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT330/VT340 Text Programming EK-VT3XX-TP-002](https://bitsavers.org/pdf/dec/terminal/vt340/EK-VT3XX-TP-002_VT330_VT340_Text_Programming_198805.pdf), EK-VT3XX-TP-002, May 1988 — Chapter 12, VT300 Reports, Restore Presentation State (DECRSPS), pp. 217-218
@@ -42,4 +44,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt320/reports/decrsps-restores-tab-stops` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt320 · home `dec-vt320` · sequences `DCS 2$tC1/C2/... ST`, `TBC: CSI 3 g`</sub>
+<sub>`dec-vt320/reports/decrsps-restores-tab-stops` · status verified-provisional · origin dec-vt320 · home `dec-vt320` · sequences `DCS 2$tC1/C2/... ST`, `TBC: CSI 3 g`</sub>

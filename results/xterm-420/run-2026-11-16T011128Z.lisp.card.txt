@@ -11,8 +11,8 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt100                    — (1/1, n<10)      3.4% (1/29)         29     1     0     0     0    28     0     0
-  dec-vt100 (own)              — (1/1, n<10)      8.3% (1/12)         12     1     0     0     0    11     0     0
+  dec-vt100                    — (1/1, n<10)      3.3% (1/30)         30     1     0     0     0    29     0     0
+  dec-vt100 (own)              — (1/1, n<10)      7.7% (1/13)         13     1     0     0     0    12     0     0
   ecma-48 (own)                —                  0% (0/11)           11     0     0     0     0    11     0     0
   ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
   dec-vt52 (own)               —                  0% (0/2)             2     0     0     0     0     2     0     0
@@ -65,7 +65,7 @@ behaviours
   pass             dec-vt52/reports/esc-z-identifies-as-vt52          Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          Awaiting re-verification (recorded: verified-provisional)
   unobservable     dec-vt100/charset/special-graphics-draws-lines     verified-provisional
-  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           verified-provisional
   pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-zero-parameter-means-one      Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-honours-origin-mode           Awaiting re-verification (recorded: verified)

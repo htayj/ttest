@@ -26,7 +26,7 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 | [xterm acting as a VT102](../../../../results/xterm-102/run-2026-11-15T235306Z.lisp.card.md#dec-vt100-reports-decreqtparm-reply-shape) | DEC VT100 (strict; AVO optional) | ✅ pass | <a href="../../../../results/xterm-102/run-2026-11-15T235306Z.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.png"><img src="../../../../results/xterm-102/run-2026-11-15T235306Z.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.card.md#dec-vt100-reports-decreqtparm-reply-shape) | DEC VT100 (strict; AVO optional) | 🚫 unsupported | <a href="../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.png"><img src="../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+Selected cold-run evidence: [xterm-102--dec-vt100](../../../../results/matrix/xterm-102--dec-vt100.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 

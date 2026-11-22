@@ -37,6 +37,8 @@ Captured on **xterm acting as an eight-bit VT220 (stand-in)** <sub>`xterm-220-8b
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt220-level-c1-csi-byte-starts-control-sequence) | DEC VT520 / VT525 (DEC Level 5) | ➖ not-applicable |  |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt220-level-c1-csi-byte-starts-control-sequence) | DEC VT520 / VT525 (DEC Level 5) | ❌ fail | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt220/level/c1-csi-byte-starts-control-sequence--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt220/level/c1-csi-byte-starts-control-sequence--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm-220--dec-vt220](../../../../results/matrix/xterm-220--dec-vt220.md), [xterm-220-8bit--dec-vt220](../../../../results/matrix/xterm-220-8bit--dec-vt220.md), [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt220](../../../../results/matrix/xterm-420--dec-vt220.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — Chapter 4, 4.2 Control Characters, Table 4-2 C1 Control Characters Recognized, CSI
@@ -47,4 +49,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt220 · home `dec-vt220` · sequences `9B NAME CSI`</sub>
+<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `9B NAME CSI`</sub>
