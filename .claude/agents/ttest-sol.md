@@ -1,7 +1,7 @@
 ---
 name: ttest-sol
-description: "Default ttest worker backed by gpt-6.1-sol: implements, extracts behaviours, verifies, integrates and fixes in the ttest Common Lisp terminal-conformance suite. Can edit files, run SBCL/nix builds and drive real terminals under Xvfb. Escalate to ttest-astra when a task proves too hard."
-model: gpt-6.1-sol
+description: "Default ttest worker backed by gpt-6.2-sol: implements, extracts behaviours, verifies, integrates and fixes in the ttest Common Lisp terminal-conformance suite. Can edit files, run SBCL/nix builds and drive real terminals under Xvfb. Use for straightforward implementation; escalate to ttest-astra only when a task proves difficult."
+model: gpt-6.2-sol
 effort: medium
 color: green
 tools: Read, Grep, Glob, Edit, Write, Bash
