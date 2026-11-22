@@ -333,10 +333,12 @@
   (format nil "in-~A" standard-id))
 
 (defun card-location (card-directory)
-  (let ((relative (and card-directory (uiop:subpathp card-directory (system-root)))))
-    (if relative
-        (rest (pathname-directory relative))
-        '("results" "card"))))
+  (let* ((relative (and card-directory (uiop:subpathp card-directory (system-root))))
+         (directories (and card-directory (rest (pathname-directory card-directory))))
+         (results (position "results" directories :test #'equal :from-end t)))
+    (cond (relative (rest (pathname-directory relative)))
+          (results (nthcdr results directories))
+          (t '("results" "card")))))
 
 (defun pattern-parameter-text (element)
   (cond ((integerp element) (princ-to-string element))
@@ -562,10 +564,10 @@
 (defparameter *drawn-evidence-caption*
   "Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.")
 
-(defun evidence-target (score directory item)
-  (list :evidence (getf score :subject) (getf score :standard) directory (getf item :path)))
+(defun evidence-target (directory item)
+  (list :evidence directory (getf item :path)))
 
-(defun evidence-blocks (score results alt card-directory directory)
+(defun evidence-blocks (results alt card-directory directory)
   (let ((items (evidence-items results)))
     (append
      (loop for result in results
@@ -576,13 +578,13 @@
        (list (list :paragraph (inlines (list :em "No screenshot was captured for this behaviour in this run.")))))
      (loop for (result . item) in items
            for kind = (getf item :kind)
-           for target = (evidence-target score directory item)
+           for target = (evidence-target directory item)
            for slug = (test-slug-text (result-test-id result))
            collect (case kind
                      (:gif (list :image target (format nil "~A (test ~A)" alt slug)
                                  :caption (inlines (animation-caption item))
                                  :poster (and (getf item :poster)
-                                              (evidence-target score directory (list :path (getf item :poster))))))
+                                              (evidence-target directory (list :path (getf item :poster))))))
                      (:png (list :image target (format nil "~A (test ~A)" alt slug)))
                      (:svg (list :image target (format nil "~A (test ~A)" alt slug)
                                  :caption (inlines *drawn-evidence-caption*)))
@@ -709,7 +711,7 @@
        (list (list :paragraph (inlines (getf entry :explain)))))
      (when (getf entry :you-should-see)
        (list (list :paragraph (inlines '(:strong "What you should see:") " " (getf entry :you-should-see)))))
-     (evidence-blocks score results (format nil "~A on ~A" (entry-title entry) subject-title)
+     (evidence-blocks results (format nil "~A on ~A" (entry-title entry) subject-title)
                       card-directory directory)
      (problem-blocks entry)
      (visual-regression-blocks entry)
@@ -718,10 +720,11 @@
      (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
                                        (result-evidence result))) results)
        (list (list :paragraph (inlines "Nondeterministic capture: baseline comparison and import are unavailable."))))
+     (when (getf entry :home)
+       (list (list :paragraph
+                   (inlines (list :link (list :behaviour id (and overridden-in (override-anchor overridden-in)))
+                                  "Compare with the original")))))
      (list (list :paragraph
-                 (inlines (list :link (list :behaviour id (and overridden-in (override-anchor overridden-in)))
-                                "Compare with the original")))
-           (list :paragraph
                  (inlines (list* :sub
                                  (inlines (list :code id)
                                           (list :verbatim

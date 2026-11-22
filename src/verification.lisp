@@ -349,12 +349,14 @@
   (loop for result in (run-results run)
         when (equal behaviour (result-behaviour-id result)) collect (result-test-id result)))
 
+(defun run-level (run)
+  (or (run-max-level run) (getf (run-probe run) :max-level)))
+
 (defun reference-replacement-covers-p (original replacement behaviour)
   (let ((cases (reference-case-ids original behaviour)))
     (and cases (equal (run-subject original) (run-subject replacement))
          (equal (run-standard-id original) (run-standard-id replacement))
-         (equal (or (run-max-level original) (getf (run-probe original) :max-level))
-                (or (run-max-level replacement) (getf (run-probe replacement) :max-level)))
+         (equal (run-level original) (run-level replacement))
          (subsetp cases (reference-case-ids replacement behaviour) :test #'equal))))
 
 (defun reference-replacement-problem (root file id entry entries read-reference hash-file)

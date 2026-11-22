@@ -2357,8 +2357,6 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *sgr-zero*: this could not be checked: no route: needs one of :checksum
 - Test *no-parameter*: this could not be checked: no route: needs one of :checksum
 
-[Compare with the original](../../library/dec-vt100/sgr/sgr-zero-clears-all-attributes/README.md)
-
 <sub>`dec-vt100/sgr/sgr-zero-clears-all-attributes` · status unknown · tests `dec-vt100/sgr/sgr-zero-clears-all-attributes#sgr-zero` ❔, `dec-vt100/sgr/sgr-zero-clears-all-attributes#no-parameter` ❔, `dec-vt100/sgr/sgr-zero-clears-all-attributes#demo` ✅</sub>
 
 <a id="ecma-48-reset-ris-moves-cursor-home"></a>
@@ -2366,8 +2364,6 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 ## ✅ ecma-48/reset/ris-moves-cursor-home
 
 ![ecma-48/reset/ris-moves-cursor-home on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reset/ris-moves-cursor-home--demo.png)
-
-[Compare with the original](../../library/ecma-48/reset/ris-moves-cursor-home/README.md)
 
 <sub>`ecma-48/reset/ris-moves-cursor-home` · status unknown · tests `ecma-48/reset/ris-moves-cursor-home#homes` ✅, `ecma-48/reset/ris-moves-cursor-home#demo` ✅</sub>
 
@@ -2381,8 +2377,6 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 - Test *erases*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
-[Compare with the original](../../library/ecma-48/reset/ris-erases-screen/README.md)
-
 <sub>`ecma-48/reset/ris-erases-screen` · status unknown · tests `ecma-48/reset/ris-erases-screen#erases` ❔, `ecma-48/reset/ris-erases-screen#demo` ✅</sub>
 
 <a id="ecma-48-reset-ris-cancels-graphic-rendition"></a>
@@ -2390,8 +2384,6 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 ## ✅ ecma-48/reset/ris-cancels-graphic-rendition
 
 ![ecma-48/reset/ris-cancels-graphic-rendition on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reset/ris-cancels-graphic-rendition--demo.png)
-
-[Compare with the original](../../library/ecma-48/reset/ris-cancels-graphic-rendition/README.md)
 
 <sub>`ecma-48/reset/ris-cancels-graphic-rendition` · status unknown · tests `ecma-48/reset/ris-cancels-graphic-rendition#plain-after-reset` ✅, `ecma-48/reset/ris-cancels-graphic-rendition#demo` ✅</sub>
 

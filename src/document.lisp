@@ -90,16 +90,6 @@
                        (nthcdr shared parts))
                anchor)))
 
-(defun evidence-site-path (path)
-  (let ((parts (split-path path)))
-    (format nil "~{~A~^/~}"
-            (if (and (rest parts)
-                     (let ((first (first parts)))
-                       (and (> (length first) 9)
-                            (string= ".evidence" first :start2 (- (length first) 9)))))
-                (rest parts)
-                parts))))
-
 (defun card-site-path (subject standard)
   (format nil "cards/~A/~A.html" subject standard))
 
@@ -109,7 +99,12 @@
       (ecase kind
         (:acquisition (format nil (if markdown "results/matrix/~A.md" "cards/matrix/~A.html") (first arguments)))
         (:generation (if markdown (first arguments) (format nil "cards/generations/~A/~A.txt" (second arguments) (third arguments))))
-        (:acquisition-file (if markdown (first arguments) (format nil "cards/media/~A" (second arguments))))
+        (:acquisition-file (if markdown
+                               (first arguments)
+                               (error "Acquisition file ~A is published only through the site resolver" (first arguments))))
+        (:media (if markdown
+                    (error "Site media ~A has no repository path" (first arguments))
+                    (format nil "cards/media/~A" (first arguments))))
         (:overview
          (values (if markdown "README.md" "index.html") (first arguments)))
         (:library
@@ -123,10 +118,10 @@
          (destructuring-bind (subject standard markdown-path &optional anchor) arguments
            (values (if markdown markdown-path (card-site-path subject standard)) anchor)))
         (:evidence
-         (destructuring-bind (subject standard directory path) arguments
+         (destructuring-bind (directory path) arguments
            (if markdown
                (concatenate 'string directory path)
-               (format nil "cards/~A/~A/~A" subject standard (evidence-site-path path)))))
+               (error "Evidence ~A is published only through the site resolver" path))))
         (:exemplar
          (destructuring-bind (id override-in path) arguments
            (format nil "library/~A/~@[~A/~]~A" id (and override-in (override-anchor override-in)) path)))))))

@@ -14,7 +14,10 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT420**
 
 ## How scored terminals did
 
-No whole-standard score is shown for this behaviour.
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.card.md)<br><sub>Earlier runs: [2026-11-16T173314Z-0951](../../../../results/ghostty-vt/references/2026-11-16T173314Z-0951/v7-ghostty-vt420.lisp)</sub> | DEC VT420 (DEC Level 4) | ✅ pass | <a href="../../../../results/ghostty-vt/references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/keyboard/decbkm-selects-backarrow-byte--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/keyboard/decbkm-selects-backarrow-byte--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/keyboard/decbkm-selects-backarrow-byte--demo.txt) |
+| [xterm acting as a VT420](../../../../results/xterm-420/references/2026-11-16T173615Z-4e53/dec-vt420_keyboard_decbkm-selects-backarrow-byte_demo.lisp.card.md)<br><sub>Earlier runs: [2026-11-16T173550Z-7154](../../../../results/xterm-420/references/2026-11-16T173550Z-7154/dec-vt420_keyboard_decbkm-selects-backarrow-byte_scored.lisp.card.md)</sub> | DEC VT420 (DEC Level 4) | ✅ pass | <a href="../../../../results/xterm-420/references/2026-11-16T173615Z-4e53/dec-vt420_keyboard_decbkm-selects-backarrow-byte_demo.lisp.evidence/2026-11-16T173615Z-4e53/1/1/captures/dec-vt420-keyboard-decbkm-selects-backarrow-byte--demo.png"><img src="../../../../results/xterm-420/references/2026-11-16T173615Z-4e53/dec-vt420_keyboard_decbkm-selects-backarrow-byte_demo.lisp.evidence/2026-11-16T173615Z-4e53/1/1/captures/dec-vt420-keyboard-decbkm-selects-backarrow-byte--demo.png" alt="screenshot demo" width="240"></a> |
 
 Selected cold-run evidence: [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 

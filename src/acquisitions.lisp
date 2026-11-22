@@ -43,16 +43,12 @@
           (unless (gethash (split-path relative) seen)
             (error "Unindexed retained acquisition: ~A" relative)))))))
 
-(defun acquisition-file-target (file root files)
-  (let ((key (list :acquisition-file (root-relative file root)
-                   (format nil "~A.~A" (media-sha256 file) (pathname-type file)))))
-    (setf (gethash (target-path key :html) files) file)
-    key))
-
-(defun acquisition-media (result path root files)
-  (let ((directory (uiop:pathname-directory-pathname path)))
+(defun acquisition-media (result path root)
+  (let* ((directory (uiop:pathname-directory-pathname path))
+         (relative (root-relative directory root)))
     (labels ((target (name)
-               (acquisition-file-target (checked-media-path directory name) root files)))
+               (checked-media-path directory name)
+               (list :evidence relative name)))
       (loop for item in (result-evidence result)
             for name = (getf item :path)
             for media = (target name)
@@ -98,7 +94,7 @@
                                               (format nil "~D / ~D" (getf row :agreement) (getf row :observed))
                                               (format nil "~D / ~D" (getf row :observed) (getf row :selected))))))))))
 
-(defun acquisition-golden-blocks (root files)
+(defun acquisition-golden-blocks (root)
   (let ((paths (sort (directory (merge-pathnames "goldens/**/baseline.lisp" root)) #'string< :key #'namestring)))
     (when paths
       (list (list :heading 2 (inlines "Approved image regression baselines"))
@@ -107,7 +103,7 @@
                   (loop for path in paths for baseline = (read-golden path)
                         for file = (checked-media-path (uiop:pathname-directory-pathname path) (getf baseline :file) (getf baseline :sha256))
                         collect (inlines (getf baseline :subject) " · " (getf baseline :test) " · "
-                                         (list :link (acquisition-file-target file root files) (getf baseline :snapshot))
+                                         (list :link (list :acquisition-file (root-relative file root)) (getf baseline :snapshot))
                                          " · environment " (list :code (getf baseline :environment-id)))))))))
 
 (defun behaviour-acquisition-groups (root)
@@ -135,7 +131,7 @@
 
 (defun acquisition-documents (catalog root &key site)
   (let ((cards nil) (overrides (make-id-table)) (groups (make-hash-table :test 'equal)) (widths (make-hash-table :test 'equal))
-        (lost-coverage (make-hash-table :test 'equal)) (files (make-hash-table :test 'equal)))
+        (lost-coverage (make-hash-table :test 'equal)))
     (map-acquisitions
      root (lambda (path run repeat purpose)
             (when purpose
@@ -172,10 +168,10 @@
                                                     (t (result-note r)))
                                               (unless (equalp actual (result-observed rr))
                                                 (inlines " · repeat: " (observation-inlines (result-observed rr)))))
-                                     (inlines (acquisition-media r path root files)
+                                     (inlines (acquisition-media r path root)
                                               (unless (equal (mapcar (lambda (v) (getf v :sha256)) (result-evidence r))
                                                              (mapcar (lambda (v) (getf v :sha256)) (result-evidence rr)))
-                                                (inlines " Repeat: " (acquisition-media rr path root files))))
+                                                (inlines " Repeat: " (acquisition-media rr path root))))
                                      (inlines (list :link card (run-id run))))
                                (gethash group groups)))))))
     (let ((keys (sort (loop for k being the hash-keys of groups collect k) #'string<)))
@@ -185,7 +181,7 @@
                                        (verification-freshness-block)
                                        (list :paragraph (inlines "Each row records a selected case on two cold runs. Selections overlap and may include prerequisites. A declared ratchet selection is not necessarily a whole-standard comparison: a partial run can omit cases from the known file, or there may be no known file for that subject and standard. Proven prerequisite blocks are listed separately for each replay. Missing or blocked cases are not passes."))
                                        (list :list (loop for k in keys collect (inlines (list :link (list :acquisition k) k))))
-                                       (acquisition-golden-blocks root files))))
+                                       (acquisition-golden-blocks root))))
                       (loop for k in keys collect
                         (cons k (make-document :title k :blocks
                                    (list* (list :heading 1 (inlines k))
@@ -194,7 +190,6 @@
                                           (append (loop for sections in (reverse (gethash k lost-coverage)) append sections)
                                                   (acquisition-width-blocks (gethash k widths) catalog)
                                                   (acquisition-tables (gethash k groups)))))))))
-              (loop for k being the hash-keys of files using (hash-value v) collect (cons k v))
               cards))))
 
 (defun write-acquisition-cards (catalog root out)
