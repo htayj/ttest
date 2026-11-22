@@ -6,37 +6,39 @@ routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  d
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt520                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt520                    100% (19/19)       100% (19/19)        19    19     0     0     0     0     0     0
   dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt220 (own)              100% (11/11)       100% (11/11)        11    11     0     0     0     0     0     0
+  dec-vt102 (own)              — (8/8, n<10)      100% (8/8)           8     8     0     0     0     0     0     0
   by DEC level (DA1 claims Level 2)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
-  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L1 dec-vt102                 — (8/8, n<10)      100% (8/8)           8     8     0     0     0     0     0     0
+  L2 dec-vt220                 100% (11/11)       100% (11/11)        11    11     0     0     0     0     0     0
   L3 dec-vt320 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
   L4 dec-vt420 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
   L5 dec-vt520 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
-  cumulative L1–L5             —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             100% (19/19)       100% (19/19)        19    19     0     0     0     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt520                    82.7% (43/52)      83.9% (52/62)       62    43     8     0     1    10     0     0
+  dec-vt520                    70.9% (78/110)     78.6% (110/140)    140    78    25     0     7    30     0     0
   dec-vt520 (own)              —                  0% (0/1)             1     0     0     0     0     1     0     0
-  dec-vt420 (own)              —                  0% (0/2)             2     0     0     0     0     2     0     0
-  dec-vt320 (own)              — (0/1, n<10)      33.3% (1/3)          3     0     0     0     1     2     0     0
-  dec-vt220 (own)              — (0/5, n<10)      83.3% (5/6)          6     0     5     0     0     1     0     0
-  dec-vt102 (own)              — (1/2, n<10)      100% (2/2)           2     1     1     0     0     0     0     0
-  dec-vt100 (own)              — (8/8, n<10)      66.7% (8/12)        12     8     0     0     0     4     0     0
+  dec-vt420 (own)              47.8% (11/23)      69.7% (23/33)       33    11    10     0     2    10     0     0
+  dec-vt320 (own)              — (4/7, n<10)      38.9% (7/18)        18     4     1     0     2    11     0     0
+  dec-vt220 (own)              44% (11/25)        86.2% (25/29)       29    11    11     0     3     4     0     0
+  dec-vt102 (own)              90% (9/10)         100% (10/10)        10     9     1     0     0     0     0     0
+  dec-vt100 (own)              — (9/9, n<10)      69.2% (9/13)        13     9     0     0     0     4     0     0
   ecma-48 (own)                100% (30/30)       100% (30/30)        30    30     0     0     0     0     0     0
   ecma-35 (own)                — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
   dec-vt52 (own)               — (0/2, n<10)      100% (2/2)           2     0     2     0     0     0     0     0
   by DEC level (DA1 claims Level 2)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 90.3% (28/31)      88.6% (31/35)       35    28     3     0     0     4     0     0
-  L2 dec-vt220                 — (3/8, n<10)      88.9% (8/9)          9     3     5     0     0     1     0     0
-  L3 dec-vt320 (not claimed on the wire) — (0/1, n<10)      33.3% (1/3)          3     0     0     0     1     2     0     0
-  L4 dec-vt420 (not claimed on the wire) 100% (12/12)       85.7% (12/14)       14    12     0     0     0     2     0     0
+  L1 dec-vt102                 92.5% (37/40)      90.9% (40/44)       44    37     3     0     0     4     0     0
+  L2 dec-vt220                 50% (14/28)        87.5% (28/32)       32    14    11     0     3     4     0     0
+  L3 dec-vt320 (not claimed on the wire) — (4/7, n<10)      38.9% (7/18)        18     4     1     0     2    11     0     0
+  L4 dec-vt420 (not claimed on the wire) 65.7% (23/35)      77.8% (35/45)       45    23    10     0     2    10     0     0
   L5 dec-vt520 (not claimed on the wire) —                  0% (0/1)             1     0     0     0     0     1     0     0
-  cumulative L1–L5             82.7% (43/52)      83.9% (52/62)       62    43     8     0     1    10     0     0
+  cumulative L1–L5             70.9% (78/110)     78.6% (110/140)    140    78    25     0     7    30     0     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
@@ -105,7 +107,7 @@ behaviours
   unsupported      dec-vt52/reports/esc-z-identifies-as-vt52          Awaiting re-verification (recorded: verified-provisional)
   fail             dec-vt52/scroll/esc-i-at-top-scrolls-down          Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/charset/special-graphics-draws-lines     verified-provisional
-  pass             dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/charset/scs-uk-set-shows-pound           verified-provisional
   pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-zero-parameter-means-one      Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-honours-origin-mode           Awaiting re-verification (recorded: verified)
@@ -155,98 +157,98 @@ behaviours
   pass             dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion Awaiting re-verification (recorded: verified)
   pass             dec-vt100/wrap/pending-wrap-survives-sgr           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/wrap/decawm-reset-overwrites-last-column Awaiting re-verification (recorded: verified)
-  pass             dec-vt102/edit/dch-clamps-at-line-end              Awaiting re-verification (recorded: verified)
-  pass             dec-vt102/edit/dch-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/dch-clamps-at-line-end              verified
+  pass             dec-vt102/edit/dch-leaves-cursor-in-place          verified
   fail             dec-vt102/edit/dch-il-dl-zero-means-one            draft
   pass             dec-vt102/edit/il-dl-move-cursor-to-column-one     draft
-  pass             dec-vt102/edit/il-stays-inside-scrolling-region    Awaiting re-verification (recorded: verified)
-  pass             dec-vt102/edit/dl-stays-inside-scrolling-region    Awaiting re-verification (recorded: verified)
-  pass             dec-vt102/edit/il-dl-ignored-outside-scrolling-region Awaiting re-verification (recorded: verified)
-  pass             dec-vt102/edit/irm-drops-characters-past-right-edge Awaiting re-verification (recorded: verified)
-  pass             dec-vt102/edit/irm-cursor-advances-as-in-replace   Awaiting re-verification (recorded: verified)
-  pass             dec-vt102/reset/ris-resets-insert-mode             Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/edit/ich-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/edit/ich-zero-parameter-inserts-one      Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/erase/decsed-skips-protected-cells       Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/erase/decsel-skips-protected-cells       Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/erase/ed-and-el-ignore-protection        Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/erase/decsc-saves-protection-state       Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/erase/selective-erase-leaves-cursor-in-place Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/erase/ech-leaves-cursor-in-place         Awaiting re-verification (recorded: verified)
-  pass             dec-vt220/erase/ech-zero-parameter-erases-one      Awaiting re-verification (recorded: verified)
-  fail             dec-vt220/level/decscl-performs-soft-reset         Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt220/level/decscl-ignores-unsupported-level   Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt102/edit/il-stays-inside-scrolling-region    verified
+  pass             dec-vt102/edit/dl-stays-inside-scrolling-region    verified
+  pass             dec-vt102/edit/il-dl-ignored-outside-scrolling-region verified
+  pass             dec-vt102/edit/irm-drops-characters-past-right-edge verified
+  pass             dec-vt102/edit/irm-cursor-advances-as-in-replace   verified
+  pass             dec-vt102/reset/ris-resets-insert-mode             verified
+  pass             dec-vt220/edit/ich-leaves-cursor-in-place          verified
+  pass             dec-vt220/edit/ich-zero-parameter-inserts-one      verified
+  pass             dec-vt220/erase/decsed-skips-protected-cells       verified
+  pass             dec-vt220/erase/decsel-skips-protected-cells       verified
+  pass             dec-vt220/erase/ed-and-el-ignore-protection        verified
+  pass             dec-vt220/erase/decsc-saves-protection-state       verified
+  pass             dec-vt220/erase/selective-erase-leaves-cursor-in-place verified
+  pass             dec-vt220/erase/ech-leaves-cursor-in-place         verified
+  pass             dec-vt220/erase/ech-zero-parameter-erases-one      verified
+  fail             dec-vt220/level/decscl-performs-soft-reset         verified-provisional
+  unobservable     dec-vt220/level/decscl-ignores-unsupported-level   verified-provisional
   unobservable     dec-vt220/level/decstr-ignored-at-level-one        draft
-  fail             dec-vt220/level/c1-csi-byte-starts-control-sequence Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt220/level/s7c1t-selects-seven-bit-replies    Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt220/level/s8c1t-selects-eight-bit-replies    Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt220/level/decscl-pc-selects-reply-form       Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt220/modes/dectcem-is-a-mode                  Awaiting re-verification (recorded: verified)
+  fail             dec-vt220/level/c1-csi-byte-starts-control-sequence verified-provisional
+  unobservable     dec-vt220/level/s7c1t-selects-seven-bit-replies    verified-provisional
+  fail             dec-vt220/level/s8c1t-selects-eight-bit-replies    verified-provisional
+  fail             dec-vt220/level/decscl-pc-selects-reply-form       verified-provisional
+  pass             dec-vt220/modes/dectcem-is-a-mode                  verified
   fail             dec-vt220/modes/decnrcm-is-a-mode                  draft
-  pass             dec-vt220/reports/da2-reply-shape                  Awaiting re-verification (recorded: verified)
-  unsupported      dec-vt220/reports/dsr-printer-status-answered      Awaiting re-verification (recorded: verified-provisional)
-  unsupported      dec-vt220/reports/dsr-udk-status-answered          Awaiting re-verification (recorded: verified-provisional)
-  unsupported      dec-vt220/reports/dsr-keyboard-language-answered   Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt220/reset/decstr-keeps-cursor-position       Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt220/reset/decstr-resets-origin-mode-and-margins Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reports/da2-reply-shape                  verified
+  unsupported      dec-vt220/reports/dsr-printer-status-answered      verified-provisional
+  unsupported      dec-vt220/reports/dsr-udk-status-answered          verified-provisional
+  unsupported      dec-vt220/reports/dsr-keyboard-language-answered   verified-provisional
+  unobservable     dec-vt220/reset/decstr-keeps-cursor-position       verified-provisional
+  fail             dec-vt220/reset/decstr-resets-origin-mode-and-margins verified-provisional
   fail             dec-vt220/reset/decstr-turns-autowrap-off          draft
   fail             dec-vt220/reset/decstr-resets-insert-mode          draft
   fail             dec-vt220/reset/decstr-resets-character-attributes draft
-  fail             dec-vt220/reset/decstr-resets-saved-cursor         Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt220/reset/decstr-resets-saved-cursor         verified-provisional
   fail             dec-vt220/reset/decstr-resets-character-sets       draft
   unobservable     dec-vt320/level/da1-keeps-level-three-after-decscl Awaiting re-verification (recorded: verified-provisional), overridden in dec-vt520
   unobservable     dec-vt320/level/decscl-sixty-one-drops-vt300-reports draft
-  unobservable     dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt320/reports/decrqm-unknown-mode-answers-zero Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt320/reports/decrqm-hem-answers-permanently-reset Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt320/reports/decrqss-reports-top-and-bottom-margins Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt320/reports/decrqss-reports-graphic-rendition Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt320/reports/decrqss-reports-conformance-level Awaiting re-verification (recorded: verified-provisional)
-  unsupported      dec-vt320/reports/decrqss-reports-character-protection Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt320/reports/decrqss-unknown-request-has-no-data Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset verified-provisional
+  pass             dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset verified-provisional
+  unobservable     dec-vt320/reports/decrqm-unknown-mode-answers-zero verified-provisional
+  unobservable     dec-vt320/reports/decrqm-hem-answers-permanently-reset verified-provisional
+  pass             dec-vt320/reports/decrqss-reports-top-and-bottom-margins verified-provisional
+  pass             dec-vt320/reports/decrqss-reports-graphic-rendition verified-provisional
+  unobservable     dec-vt320/reports/decrqss-reports-conformance-level verified-provisional
+  unsupported      dec-vt320/reports/decrqss-reports-character-protection verified-provisional
+  pass             dec-vt320/reports/decrqss-unknown-request-has-no-data verified-provisional
   fail             dec-vt320/reports/decrpss-valid-flag-is-zero       disputed
-  unobservable     dec-vt320/reports/deccir-reports-cursor-position   Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt320/reports/deccir-reports-origin-and-wrap-flags Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt320/reports/deccir-reports-graphic-rendition Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt320/reports/deccir-reports-character-sets    Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt320/reports/dectabsr-lists-tab-stops         Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt320/reports/decrsps-restores-tab-stops       Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt320/reports/deccir-reports-cursor-position   verified-provisional
+  unobservable     dec-vt320/reports/deccir-reports-origin-and-wrap-flags verified-provisional
+  unobservable     dec-vt320/reports/deccir-reports-graphic-rendition verified-provisional
+  unobservable     dec-vt320/reports/deccir-reports-character-sets    verified-provisional
+  unobservable     dec-vt320/reports/dectabsr-lists-tab-stops         verified-provisional
+  fail             dec-vt320/reports/decrsps-restores-tab-stops       verified-provisional
   unsupported      dec-vt320/reports/decrqupss-reports-supplemental-set draft
   unobservable     dec-vt320/reports/deccir-reports-character-protection draft
-  unobservable     dec-vt420/checksum/decrqcra-echoes-request-id      Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt420/checksum/decrqcra-same-text-same-sum     Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt420/checksum/decrqcra-one-cell-changes-sum   Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/edit/decic-inserts-columns               Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/edit/decdc-deletes-columns               Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/geometry/decscpp-selects-132-columns     Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/geometry/decslpp-sets-lines-per-page     Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt420/geometry/decsnls-sets-lines-per-screen   Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt420/level/decscl-sixty-four-selects-level-four Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/declrmm-gates-left-right-margins Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/decslrm-sets-left-and-right-margins Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/decslrm-homes-cursor             Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/decslrm-ignores-invalid-margins  Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/cup-honours-left-right-margins   Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/decawm-wraps-at-right-margin     Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/cr-returns-to-left-margin        Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/ind-scrolls-only-margin-box      Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/ich-dch-stay-inside-margins      Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/margins/il-dl-stay-inside-margins        Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt420/checksum/decrqcra-echoes-request-id      verified-provisional
+  unobservable     dec-vt420/checksum/decrqcra-same-text-same-sum     verified-provisional
+  unobservable     dec-vt420/checksum/decrqcra-one-cell-changes-sum   verified-provisional
+  fail             dec-vt420/edit/decic-inserts-columns               verified-provisional
+  fail             dec-vt420/edit/decdc-deletes-columns               verified-provisional
+  fail             dec-vt420/geometry/decscpp-selects-132-columns     verified-provisional
+  fail             dec-vt420/geometry/decslpp-sets-lines-per-page     verified-provisional
+  unobservable     dec-vt420/geometry/decsnls-sets-lines-per-screen   verified-provisional
+  unobservable     dec-vt420/level/decscl-sixty-four-selects-level-four verified-provisional
+  pass             dec-vt420/margins/declrmm-gates-left-right-margins verified-provisional
+  pass             dec-vt420/margins/decslrm-sets-left-and-right-margins verified-provisional
+  pass             dec-vt420/margins/decslrm-homes-cursor             verified-provisional
+  pass             dec-vt420/margins/decslrm-ignores-invalid-margins  verified-provisional
+  pass             dec-vt420/margins/cup-honours-left-right-margins   verified-provisional
+  pass             dec-vt420/margins/decawm-wraps-at-right-margin     verified-provisional
+  pass             dec-vt420/margins/cr-returns-to-left-margin        verified-provisional
+  pass             dec-vt420/margins/ind-scrolls-only-margin-box      verified-provisional
+  pass             dec-vt420/margins/ich-dch-stay-inside-margins      verified-provisional
+  pass             dec-vt420/margins/il-dl-stay-inside-margins        verified-provisional
   unobservable     dec-vt420/pages/np-moves-to-home-of-next-page      draft
   unobservable     dec-vt420/pages/pp-moves-to-home-of-preceding-page draft
-  fail             dec-vt420/rectangles/deccra-copies-rectangle       Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/rectangles/decfra-fills-rectangle        Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/rectangles/decera-erases-rectangle       Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/rectangles/decsera-skips-protected-cells Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt420/rectangles/deccara-changes-attributes    Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt420/rectangles/decrara-reverses-attributes   Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt420/rectangles/decsace-selects-rectangle-or-stream Awaiting re-verification (recorded: verified-provisional)
-  unsupported      dec-vt420/reports/decrqde-reports-displayed-extent Awaiting re-verification (recorded: verified-provisional)
-  unsupported      dec-vt420/reports/decxcpr-reports-page             Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt420/reports/da3-reports-unit-id              Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/scroll/decfi-scrolls-left-at-right-margin Awaiting re-verification (recorded: verified-provisional)
-  fail             dec-vt420/scroll/decbi-scrolls-right-at-left-margin Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt420/rectangles/deccra-copies-rectangle       verified-provisional
+  fail             dec-vt420/rectangles/decfra-fills-rectangle        verified-provisional
+  fail             dec-vt420/rectangles/decera-erases-rectangle       verified-provisional
+  fail             dec-vt420/rectangles/decsera-skips-protected-cells verified-provisional
+  unobservable     dec-vt420/rectangles/deccara-changes-attributes    verified-provisional
+  unobservable     dec-vt420/rectangles/decrara-reverses-attributes   verified-provisional
+  unobservable     dec-vt420/rectangles/decsace-selects-rectangle-or-stream verified-provisional
+  unsupported      dec-vt420/reports/decrqde-reports-displayed-extent verified-provisional
+  unsupported      dec-vt420/reports/decxcpr-reports-page             verified-provisional
+  pass             dec-vt420/reports/da3-reports-unit-id              verified-provisional
+  fail             dec-vt420/scroll/decfi-scrolls-left-at-right-margin verified-provisional
+  fail             dec-vt420/scroll/decbi-scrolls-right-at-left-margin verified-provisional
   unobservable     dec-vt520/colour/decac-assigns-normal-text-colours draft
   unobservable     dec-vt520/colour/decatc-assigns-attribute-colours  Awaiting re-verification (recorded: verified-provisional)
   fail             dec-vt520/cursor/decscusr-zero-selects-blinking-block Awaiting re-verification (recorded: verified-provisional)

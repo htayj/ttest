@@ -153,6 +153,12 @@
           ((equal op "resize") :resize)
           ((member op '("printer-mark" "printer-read") :test #'equal) :printer))))
 
+(defun e2e-control-request-limit (message)
+  (let ((animation (gethash "animation" message)))
+    (+ 5 (if (hash-table-p animation)
+             (animation-capture-budget-seconds (gethash "frames" animation) (gethash "interval_ms" animation))
+             0))))
+
 (defun e2e-serve-control (controller adapter context &key (timeout 1800) finished-validator)
   (let ((deadline (deadline-after timeout)) (finished nil)
         (*control-input-pump* (lambda () (e2e-pump-geometry context))))
@@ -172,10 +178,7 @@
                (e2e-send-ack controller id '(:status :ok :observed nil) start (min deadline (deadline-after 5)))
                (setf finished t)
                (return message))
-             (let* ((animation (gethash "animation" message))
-                    (limit (+ 5 (if (hash-table-p animation)
-                                    (/ (* (gethash "frames" animation) (gethash "interval_ms" animation)) 1000)
-                                    0)))
+             (let* ((limit (e2e-control-request-limit message))
                     (result (handler-case
                                 (sb-ext:with-timeout (min limit (seconds-until deadline))
                                   (let ((capability (e2e-control-operation-capability message)))
