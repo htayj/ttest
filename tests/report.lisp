@@ -75,7 +75,7 @@
       (true (search (format nil "| [xterm acting as a VT102](#terminal-xterm-102) <sub>`~A`</sub> | [✅ det 100% (10/10) · cov 100% (10/10)](results/xterm-102/run-b.lisp.card.md) |"
                             (t::subject-display-name catalog "xterm-102"))
                     readme))
-      (true (search (format nil "| [tmux inside xterm](#terminal-tmux-in-xterm) <sub>`~A`</sub> | ❌ det — (6/9, n<10) · cov 90% (9/10) |"
+      (true (search (format nil "| [tmux inside xterm](#terminal-tmux-in-xterm) <sub>`~A`</sub> | [❌ det — (6/9, n<10) · cov 90% (9/10)](results/tmux-in-xterm/run-c.lisp.card.md) |"
                             (t::subject-display-name catalog "tmux-in-xterm"))
                     readme))
       (true (scorecard-before-p readme "| [tmux inside xterm]" "| [xterm acting as a VT102]"))
@@ -129,8 +129,9 @@
       (true (search "## How scored terminals did" cup))
       (true (search "| [xterm acting as a VT102](../../../../results/xterm-102/run-b.lisp.card.md#ecma-48-cursor-cup) | DEC VT102 (DEC Level 1) | ✅ pass | <a href=\"../../../../results/xterm-102/run-b.lisp.evidence/ecma-48/cursor/cup--positions.png\"><img src=\"../../../../results/xterm-102/run-b.lisp.evidence/ecma-48/cursor/cup--positions.png\" alt=\"screenshot positions\" width=\"240\"></a> |"
                     cup))
-      (true (search "| tmux inside xterm | DEC VT102 (DEC Level 1) | ✅ pass |  |" cup))
-      (true (search "| tmux inside xterm | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail |"
+      (true (search "| [tmux inside xterm](../../../../results/tmux-in-xterm/run-c.lisp.card.md#ecma-48-cursor-cup) | DEC VT102 (DEC Level 1) | ✅ pass |  |" cup))
+      (true (search "| [tmux inside xterm](../../../../results/tmux-in-xterm/run-c.lisp.card.md#" da1))
+      (true (search ") | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail |"
                     da1))
       (true (search (format nil "### Sources~%~%- [VT102 Video Terminal User Guide") da1))
       (true (search "## Sources" cup))
@@ -237,7 +238,8 @@
                (cup (report-page pages "ecma-48/cursor/cup/README.md")))
           (true (search "![Fixture cursor jump as the original showed it](exemplar.png)" cup))
           (true (search "[The screen as text](exemplar.txt)" cup))
-          (true (search (format nil "Captured on **xterm acting as a VT102** <sub>`~A` · run `2026-11-15T120000Z-bbbb`, 2026-11-15T12:00:00Z, test `ecma-48/cursor/cup#positions`</sub>"
+          (true (search "Captured on **xterm acting as a VT102**." cup))
+          (true (search (format nil "<details><summary>About this capture</summary>~%~%- `~A` · run `2026-11-15T120000Z-bbbb`, 2026-11-15T12:00:00Z, test `ecma-48/cursor/cup#positions`"
                                 (t::subject-display-name catalog "xterm-102"))
                         cup))
           (false (search "**Warning:**" cup))
@@ -466,9 +468,9 @@
 
 (define-test evidence-storage-admission
   :parent evidence-retention
-  (true (t::check-storage-admission (* 100 1024 1024) (* 128 1024 1024)))
+  (true (t::check-storage-admission (* 100 1024 1024) t::*site-byte-limit*))
   (fail (t::check-storage-admission (1+ (* 100 1024 1024)) 0))
-  (fail (t::check-storage-admission 0 (1+ (* 128 1024 1024))))
+  (fail (t::check-storage-admission 0 (1+ t::*site-byte-limit*)))
   (fail (t::check-storage-admission nil 0))
   (with-results-directory (root)
     (let ((file (merge-pathnames "too-large.png" root)))

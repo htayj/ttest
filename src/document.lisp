@@ -99,6 +99,9 @@
       (ecase kind
         (:acquisition (format nil (if markdown "results/matrix/~A.md" "cards/matrix/~A.html") (first arguments)))
         (:generation (if markdown (first arguments) (format nil "cards/generations/~A/~A.txt" (second arguments) (third arguments))))
+        (:flavoured
+         (destructuring-bind (markdown-target html-target) arguments
+           (target-path (if markdown markdown-target html-target) flavour)))
         (:acquisition-file (if markdown
                                (first arguments)
                                (error "Acquisition file ~A is published only through the site resolver" (first arguments))))
@@ -209,6 +212,10 @@
                      (text summary) fence (fresh-line-text body) fence))))
         (:list
          (format nil "~{- ~A~%~}" (mapcar #'text (first arguments))))
+        (:about
+         (destructuring-bind (summary items) arguments
+           (format nil "<details><summary>~A</summary>~%~%~{- ~A~%~}~%</details>~%"
+                   (text summary) (mapcar #'text items))))
         (:code-block
          (let* ((body (first arguments))
                 (fence (code-fence body)))
@@ -312,6 +319,10 @@
                    (text summary) (html-escape body))))
         (:list
          (format nil "<ul>~%~{<li>~A</li>~%~}</ul>~%" (mapcar #'text (first arguments))))
+        (:about
+         (destructuring-bind (summary items) arguments
+           (format nil "<details class=\"about\"><summary>~A</summary>~%<ul>~%~{<li>~A</li>~%~}</ul>~%</details>~%"
+                   (text summary) (mapcar #'text items))))
         (:code-block
          (format nil "<pre><code>~A</code></pre>~%" (html-escape (first arguments))))))))
 

@@ -10,9 +10,14 @@ Row 6 reads "Price: £5" followed by "(ABC unchanged)": the line was written wit
 
 ![The British character set shows a pound sign for # as the original showed it](exemplar.png)
 
-Legacy capture: rendering environment unpinned.
+Captured on **Genuine VT100 firmware (emulated)**.
 
-Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt100/charset/scs-uk-set-shows-pound#demo`</sub>
+<details><summary>About this capture</summary>
+
+- `terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt100/charset/scs-uk-set-shows-pound#demo`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.
 
@@ -20,7 +25,7 @@ Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.card.md)<br><sub>Earlier runs: [2026-11-16T011124Z-c652](../../../../results/ghostty-vt/run-2026-11-16T011123Z.lisp.card.md#dec-vt100-charset-scs-uk-set-shows-pound)</sub> | DEC VT100 (strict; AVO optional) | ✅ pass | <a href="../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T011123Z.lisp.card.md#dec-vt100-charset-scs-uk-set-shows-pound)<br><sub>Earlier runs: [2026-11-16T011124Z-c652](../../../../results/ghostty-vt/run-2026-11-16T011123Z.lisp.card.md#dec-vt100-charset-scs-uk-set-shows-pound)</sub> | DEC VT100 (strict; AVO optional) | ✅ pass | <a href="../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.txt) |
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-m2c5-dec-vt102.lisp.card.md#dec-vt100-charset-scs-uk-set-shows-pound) | DEC VT102 (DEC Level 1) | ✅ pass | <a href="../../../../results/ghostty-vt/run-m2c5-dec-vt102.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg"><img src="../../../../results/ghostty-vt/run-m2c5-dec-vt102.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/run-m2c5-dec-vt102.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.txt) |
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T000529Z.lisp.card.md#dec-vt100-charset-scs-uk-set-shows-pound) | DEC VT220 (DEC Level 2) | ✅ pass | <a href="../../../../results/ghostty-vt/run-2026-11-16T000529Z.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg"><img src="../../../../results/ghostty-vt/run-2026-11-16T000529Z.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/run-2026-11-16T000529Z.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.txt) |
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.card.md#dec-vt100-charset-scs-uk-set-shows-pound) | DEC VT320 (DEC Level 3) | ✅ pass | <a href="../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg"><img src="../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.txt) |

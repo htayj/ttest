@@ -1,0 +1,3 @@
+site-bytes 1000000000
+manifest-bytes 3000000
+manifest-entry-overhead 180

@@ -318,7 +318,9 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 (defun site-resolver (location)
   (let ((fallback (make-resolver :html location)))
     (lambda (target)
-      (cond ((and (consp target) (member (first target) '(:evidence :acquisition-file)))
+      (cond ((and (consp target) (eq (first target) :flavoured))
+             (funcall (site-resolver location) (third target)))
+            ((and (consp target) (member (first target) '(:evidence :acquisition-file)))
              (funcall fallback (publish-site-media target)))
             ((and (consp target) (eq (first target) :behaviour)
                   (not (eq *site-behaviour-ids* :unchecked))
@@ -349,16 +351,13 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 (defun site-card-location (subject)
   (list "cards" subject))
 
-(defun site-card-pages (catalog root runs commit)
+(defun site-card-pages (runs commit)
   (loop for scored in runs
         for run = (getf scored :run)
-        for path = (getf scored :path)
-        for known-path = (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))
-        for score = (score-with-known run catalog (and known-path (read-known known-path)))
-        for directory = (uiop:pathname-directory-pathname path)
         collect (cons (card-site-path (run-subject run) (run-standard-id run))
-                      (site-page (scorecard-document score :card-directory directory
-                                                           :directory (getf scored :directory))
+                      (site-page (scorecard-document (getf scored :score)
+                                                     :card-directory (uiop:pathname-directory-pathname (getf scored :path))
+                                                     :directory (getf scored :directory))
                                  (site-card-location (run-subject run))
                                  commit))))
 
@@ -378,42 +377,31 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                        collect (cons (target-path (list :exemplar id override-in (getf item :path)) :html)
                                      source))))
 
-(defun site-library-pages (catalog root library-directory commit generation-cards)
-  (multiple-value-bind (documents generations) (library-documents catalog root library-directory)
-    (append
-     (loop for (nil site-path location document current) in documents
-           collect (cons site-path (site-page document location commit :current current)))
-     (loop for path being the hash-keys of generations using (hash-value scored)
-           unless (assoc path generation-cards :test #'string=)
-             collect (cons path (with-output-to-string (out)
-                                  (format out "Reference run. Scores use current rule verification.~%~%")
-                                  (print-scorecard (getf scored :score) out)))))))
+(defun site-library-pages (catalog root library-directory commit cards)
+  (loop for (nil site-path location document current) in (library-documents catalog root library-directory
+                                                                             :site t :cards cards)
+        collect (cons site-path (site-page document location commit :current current))))
 
 (defun site-contents (catalog root commit)
   (when (missing-media catalog root (merge-pathnames "library/" root))
     (error "Site publication has missing, unsafe or hash-mismatched evidence"))
-  (multiple-value-bind (cohorts cards) (acquisition-documents catalog root :site t)
-    (let* ((library-directory (merge-pathnames "library/" root))
-           (runs (scored-runs catalog root))
-           (*site-behaviour-ids* (mapcar #'behaviour-id (all-behaviours catalog)))
-           (*site-root* root)
-           (*site-files* (make-hash-table :test 'equal))
-           (*site-media-names* (make-hash-table :test 'equal))
-           (pages (append cards
-                          (list (cons "index.html"
-                                      (site-page (overview-document catalog runs) '() commit :current :overview))
-                                (cons "style.css" (string-left-trim '(#\Newline) *site-css*)))
-                          (loop for (name . document) in cohorts
-                                collect (cons (target-path (list :acquisition name) :html)
-                                              (site-page document '("cards" "matrix") commit)))
-                          (site-card-pages catalog root runs commit)
-                          (site-library-pages catalog root library-directory commit cards))))
-      (loop for (path . source) in (site-exemplar-files catalog library-directory)
-            do (register-site-file *site-files* path source))
-      (values (sort pages #'string< :key #'car)
-              (sort (loop for path being the hash-keys of *site-files* using (hash-value source)
-                          collect (cons path source))
-                    #'string< :key #'car)))))
+  (let* ((library-directory (merge-pathnames "library/" root))
+         (runs (current-scorecards catalog root))
+         (*site-behaviour-ids* (mapcar #'behaviour-id (all-behaviours catalog)))
+         (*site-root* root)
+         (*site-files* (make-hash-table :test 'equal))
+         (*site-media-names* (make-hash-table :test 'equal))
+         (pages (append (list (cons "index.html"
+                                    (site-page (overview-document catalog runs) '() commit :current :overview))
+                              (cons "style.css" (string-left-trim '(#\Newline) *site-css*)))
+                        (site-card-pages runs commit)
+                        (site-library-pages catalog root library-directory commit runs))))
+    (loop for (path . source) in (site-exemplar-files catalog library-directory)
+          do (register-site-file *site-files* path source))
+    (values (sort pages #'string< :key #'car)
+            (sort (loop for path being the hash-keys of *site-files* using (hash-value source)
+                        collect (cons path source))
+                  #'string< :key #'car))))
 
 (defparameter *site-top-level-entries* '("index.html" "style.css" "cards/" "library/"))
 
@@ -494,6 +482,26 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
               (delete-file entry))))))
   (ensure-directories-exist directory))
 
+(defparameter *site-manifest-limit* (pages-budget "manifest-bytes"))
+
+(defparameter *site-manifest-entry-overhead* (pages-budget "manifest-entry-overhead"))
+
+(defun site-manifest-estimate (paths)
+  (let ((directories (make-hash-table :test 'equal)))
+    (dolist (path paths)
+      (loop for end = (position #\/ path) then (position #\/ path :start (1+ end))
+            while end
+            do (setf (gethash (subseq path 0 end) directories) t)))
+    (loop for path in (append paths (loop for directory being the hash-keys of directories collect directory))
+          sum (+ (length (sb-ext:string-to-octets path :external-format :utf-8)) *site-manifest-entry-overhead*))))
+
+(defun check-site-manifest (paths)
+  (let ((estimate (site-manifest-estimate paths)))
+    (unless (<= estimate *site-manifest-limit*)
+      (error "The site's ~D files need an estimated ~D-byte Pages manifest, over the budget of ~D bytes (manifest-bytes in src/pages-budget.txt)"
+             (length paths) estimate *site-manifest-limit*))
+    estimate))
+
 (defun write-site (catalog root directory)
   (let ((commit (site-commit root)))
     (multiple-value-bind (pages files) (site-contents catalog root commit)
@@ -502,6 +510,7 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                   sum (length (sb-ext:string-to-octets text :external-format :utf-8)))
             (loop for (nil . source) in files
                   sum (site-file-size source))))
+      (check-site-manifest (append (mapcar #'car pages) (mapcar #'car files)))
       (prepare-site-directory directory)
       (loop for (relative . text) in pages
             do (write-text-file (merge-pathnames (uiop:parse-unix-namestring relative) directory) text))

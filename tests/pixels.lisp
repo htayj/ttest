@@ -87,7 +87,12 @@
       (let ((changed (copy-tree environment)))
         (setf (getf changed (first mutation)) (second mutation))
         (false (t::environment-p changed))))
-    (fail (t::environment-fingerprint nil))))
+    (fail (t::environment-fingerprint nil))
+    (let ((text (t::capture-environment-text environment)))
+      (true (search (format nil "grid ~{~D~^ × ~}; crop ~{~D~^ ~}; environment ~A."
+                            (getf environment :geometry) (getf environment :crop) hash)
+                    text))
+      (false (find #\Newline text)))))
 
 (define-test decoded-rgba
   :parent pixels

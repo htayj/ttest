@@ -129,8 +129,8 @@
 (defun generation-target (path root run)
   (list :generation (root-relative path root) (run-subject run) (run-id run)))
 
-(defun acquisition-documents (catalog root &key site)
-  (let ((cards nil) (overrides (make-id-table)) (groups (make-hash-table :test 'equal)) (widths (make-hash-table :test 'equal))
+(defun acquisition-documents (catalog root)
+  (let ((overrides (make-id-table)) (groups (make-hash-table :test 'equal)) (widths (make-hash-table :test 'equal))
         (lost-coverage (make-hash-table :test 'equal)))
     (map-acquisitions
      root (lambda (path run repeat purpose)
@@ -143,12 +143,6 @@
                                           (:declared-diagnostic "Declared diagnostic")
                                           (:cross-check "Cross-check")))
                      (draft (getf (getf (run-e2e run) :pins) :include-draft)))
-                (when site
-                  (push (cons (target-path card :html)
-                              (with-output-to-string (out)
-                                (format out "~A · primary cold run. Scores use current rule verification.~%~%" role)
-                                (print-scorecard (score-run run catalog) out)))
-                        cards))
                 (when (eq purpose :ratchet)
                   (push (acquisition-lost-coverage root catalog run repeat) (gethash group lost-coverage)))
                 (when (member std '("terminal-unicode-core" "wcwidth-spec") :test #'equal)
@@ -175,22 +169,21 @@
                                      (inlines (list :link card (run-id run))))
                                (gethash group groups)))))))
     (let ((keys (sort (loop for k being the hash-keys of groups collect k) #'string<)))
-      (values (when keys
-                (cons (cons "index" (make-document :title "Cold-run matrix"
-                         :blocks (list* (list :heading 1 (inlines "Cold-run matrix"))
-                                       (verification-freshness-block)
-                                       (list :paragraph (inlines "Each row records a selected case on two cold runs. Selections overlap and may include prerequisites. A declared ratchet selection is not necessarily a whole-standard comparison: a partial run can omit cases from the known file, or there may be no known file for that subject and standard. Proven prerequisite blocks are listed separately for each replay. Missing or blocked cases are not passes."))
-                                       (list :list (loop for k in keys collect (inlines (list :link (list :acquisition k) k))))
-                                       (acquisition-golden-blocks root))))
-                      (loop for k in keys collect
-                        (cons k (make-document :title k :blocks
-                                   (list* (list :heading 1 (inlines k))
-                                          (verification-freshness-block)
-                                          (list :paragraph (inlines "Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links on the site show the primary run scored with current rule statuses. In the repository they open the raw results of that run."))
-                                          (append (loop for sections in (reverse (gethash k lost-coverage)) append sections)
-                                                  (acquisition-width-blocks (gethash k widths) catalog)
-                                                  (acquisition-tables (gethash k groups)))))))))
-              cards))))
+      (when keys
+        (cons (cons "index" (make-document :title "Cold-run matrix"
+                                           :blocks (list* (list :heading 1 (inlines "Cold-run matrix"))
+                                                          (verification-freshness-block)
+                                                          (list :paragraph (inlines "Each row records a selected case on two cold runs. Selections overlap and may include prerequisites. A declared ratchet selection is not necessarily a whole-standard comparison: a partial run can omit cases from the known file, or there may be no known file for that subject and standard. Proven prerequisite blocks are listed separately for each replay. Missing or blocked cases are not passes."))
+                                                          (list :list (loop for k in keys collect (inlines (list :link (list :acquisition k) k))))
+                                                          (acquisition-golden-blocks root))))
+              (loop for k in keys
+                    collect (cons k (make-document :title k
+                                                   :blocks (list* (list :heading 1 (inlines k))
+                                                                  (verification-freshness-block)
+                                                                  (list :paragraph (inlines "Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run."))
+                                                                  (append (loop for sections in (reverse (gethash k lost-coverage)) append sections)
+                                                                          (acquisition-width-blocks (gethash k widths) catalog)
+                                                                          (acquisition-tables (gethash k groups))))))))))))
 
 (defun write-acquisition-cards (catalog root out)
   (loop for (name . document) in (acquisition-documents catalog root)

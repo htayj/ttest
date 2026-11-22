@@ -2,7 +2,7 @@
 
 Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
-Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links on the site show the primary run scored with current rule statuses. In the repository they open the raw results of that run.
+Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run.
 
 2026-11-16T211226Z-b873 (mismatches: 0) · prerequisite-blocked: 24. These cases did not execute; they are neither passes nor measured terminal failures.
 

@@ -220,10 +220,28 @@
         (when (> (file-length stream) ceiling) (error "Media exceeds the ~A byte ceiling" kind)))))
   t)
 
+(defun read-pages-budget ()
+  (with-open-file (stream (asdf:system-relative-pathname "ttest" "src/pages-budget.txt"))
+    (loop for line = (read-line stream nil)
+          while line
+          for fields = (remove "" (uiop:split-string line) :test #'string=)
+          when fields
+            collect (cons (first fields) (parse-integer (second fields))))))
+
+(defparameter *pages-budget* (read-pages-budget))
+
+(defun pages-budget (name)
+  (or (cdr (assoc name *pages-budget* :test #'string=))
+      (error "src/pages-budget.txt has no ~A" name)))
+
+(defparameter *site-byte-limit* (pages-budget "site-bytes"))
+
 (defun check-storage-admission (new-unique-bytes site-bytes)
-  (unless (and (typep new-unique-bytes '(integer 0)) (<= new-unique-bytes (* 100 1024 1024))
-               (typep site-bytes '(integer 0)) (<= site-bytes (* 128 1024 1024)))
-    (error "Evidence storage admission exceeds the 100 MiB new-media or 128 MiB site budget"))
+  (unless (and (typep new-unique-bytes '(integer 0)) (<= new-unique-bytes (* 100 1024 1024)))
+    (error "Evidence storage admission: ~A new unique bytes exceed the 100 MiB new-media budget" new-unique-bytes))
+  (unless (and (typep site-bytes '(integer 0)) (<= site-bytes *site-byte-limit*))
+    (error "Evidence storage admission: the site would be ~A bytes, over the Pages site budget of ~D bytes (site-bytes in src/pages-budget.txt)"
+           site-bytes *site-byte-limit*))
   t)
 
 (defun pixel-image-nonblank-p (image background &optional region)

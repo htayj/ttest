@@ -674,30 +674,56 @@
      (when unscored
        (unscored-blocks entry unscored)))))
 
+(defparameter *visual-plain-text*
+  '((:visual-match . "The picture looks the same as the approved picture for this terminal.")
+    (:visual-mismatch . "The picture looks different from the approved picture for this terminal.")
+    (:visual-unconfirmed . "The picture has not been compared with an approved picture for this terminal.")))
+
+(defun entry-visual-observations (entry)
+  (loop for result in (getf entry :results) append (result-visual result)))
+
 (defun visual-regression-blocks (entry)
-  (let ((observations (loop for result in (getf entry :results) append (result-visual result))))
-    (when observations
-      (list (list :paragraph
-                  (inlines (format nil "Visual regression: ~(~A~). This compares a reviewed baseline, not conformance."
-                                   (getf entry :visual))))
-            (list :table (mapcar #'inlines '("snapshot" "regression" "reason"))
-                  (mapcar (lambda (item)
-                            (list (inlines (princ-to-string (getf item :snapshot)))
-                                  (inlines (string-downcase (symbol-name (getf item :outcome))))
-                                  (inlines (or (getf item :reason) "")))) observations))))))
+  (when (entry-visual-observations entry)
+    (list (list :paragraph
+                (inlines (or (cdr (assoc (getf entry :visual) *visual-plain-text*))
+                             (format nil "Picture check: ~(~A~)." (getf entry :visual))))))))
+
+(defun visual-about-items (entry)
+  (loop for item in (entry-visual-observations entry)
+        collect (inlines (format nil "Picture check for snapshot ~A: ~(~A~)~@[ (~A)~]."
+                                 (getf item :snapshot) (getf item :outcome) (getf item :reason)))))
 
 (defun public-renderer-name (renderer)
   (let ((name (string-trim " " (subseq renderer 0 (position #\; renderer)))))
     (if (or (find #\/ name) (find #\\ name)) "recorded renderer" name)))
 
-(defun capture-environment-blocks (score)
-  (let ((environment (getf score :environment)))
-    (when environment
-      (list (list :paragraph
-                  (inlines (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~S; crop ~S; environment ~A."
-                                   (getf environment :terminal) (getf environment :font-size)
-                                   (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
-                                   (getf environment :crop) (environment-fingerprint environment))))))))
+(defun capture-environment-text (environment)
+  (if environment
+      (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
+              (getf environment :terminal) (getf environment :font-size)
+              (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
+              (getf environment :crop) (environment-fingerprint environment))
+      "Legacy capture: rendering environment unpinned."))
+
+(defun run-kind-text (info directory)
+  (let ((paired (getf (getf info :e2e) :paired-run)))
+    (cond (paired (format nil "cold repeat of run ~A" paired))
+          ((search "/pairs/" directory) "primary cold run of a paired acquisition")
+          ((search "/references/" directory) "reference run")
+          (t "whole run"))))
+
+(defun capture-about-block (info directory &optional extra)
+  (list :about (inlines "About this capture")
+        (append
+         (list (inlines "Run " (list :code (getf info :run-id))
+                        (format nil ", ~A, recorded ~A~@[, level limit ~D~]." (run-kind-text info directory)
+                                (capture-time (getf info :run-id)) (getf (getf info :probe) :max-level)))
+               (inlines "Terminal " (list :code (format nil "~A~@[ ~A~]" (getf info :subject) (getf info :version)))
+                        " · backend " (list :code (and (getf info :backend) (string-downcase (getf info :backend))))
+                        " · nixpkgs " (list :code (getf info :nixpkgs))
+                        " · catalog " (list :code (getf info :catalog-rev)))
+               (inlines (capture-environment-text (getf info :environment))))
+         extra)))
 
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
@@ -716,10 +742,10 @@
      (problem-blocks entry)
      (visual-regression-blocks entry)
      (when (and (eq :pass (getf entry :outcome)) (getf entry :visual))
-       (list (list :paragraph (inlines "The conformance pass covers byte/grid assertions, not visual semantics."))))
+       (list (list :paragraph (inlines "This pass checks what the terminal stored and reported, not how the screen looks."))))
      (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
                                        (result-evidence result))) results)
-       (list (list :paragraph (inlines "Nondeterministic capture: baseline comparison and import are unavailable."))))
+       (list (list :paragraph (inlines "This capture changes from run to run, so it cannot be compared with an approved picture."))))
      (when (getf entry :home)
        (list (list :paragraph
                    (inlines (list :link (list :behaviour id (and overridden-in (override-anchor overridden-in)))
@@ -735,7 +761,9 @@
                                                                            " "
                                                                            (list :marker (result-outcome result))))
                                                                 results)
-                                                        ", ")))))))))
+                                                        ", ")))))
+           (capture-about-block (or (getf (getf entry :source) :score) score) directory
+                                (visual-about-items entry))))))
 
 (defun outcome-count-sentence (behaviours)
   (let ((counts (loop for outcome in (append *tallied-outcomes* '(:not-applicable))
@@ -874,11 +902,7 @@
            (code (text) (inlines (list :code text))))
       (list :table nil
             (append
-             (list (row "run" (code (getf score :run-id)))
-                  (row "backend" (code (and (getf score :backend) (string-downcase (getf score :backend)))))
-                  (row "nixpkgs" (code (getf score :nixpkgs)))
-                  (row "catalog" (code (getf score :catalog-rev)))
-                  (row "device attributes (DA1)" (code (getf probe :da1)))
+             (list (row "device attributes (DA1)" (code (getf probe :da1)))
                   (row "secondary device attributes (DA2)" (code (getf probe :da2)))
                   (row "version (XTVERSION)" (code (getf probe :xtversion)))
                   (row "screen size"
@@ -916,7 +940,7 @@
   (append (comparison-blocks score "Known-gap ratchet")
           (comparison-blocks (getf score :repeat-comparison) "Cold repeat known-gap ratchet")))
 
-(defun numbers-blocks (score)
+(defun numbers-blocks (score &optional (directory ""))
   (append
    (list (list :heading 2 (inlines "The numbers")))
    (mapcar (lambda (explanation) (list :paragraph (inlines explanation))) *measure-explanations*)
@@ -931,7 +955,10 @@
                          (list (list :paragraph (inlines (list :strong (format nil "~@(~A~) set by DEC level" label))))
                                (score-table level-rows)))))
    (list (list :heading 3 (inlines "Probe"))
-         (probe-table score))
+         (probe-table score)
+         (let ((source (getf score :source)))
+           (capture-about-block (if source (getf source :score) score)
+                                (if source (getf source :directory) directory))))
    (route-blocks score)
    (ratchet-blocks score)))
 
@@ -954,19 +981,20 @@
             (list :paragraph
                   (inlines (list* :sub (inlines "ttest scorecard · terminal " (list :code subject)
                                                 (and (getf score :version) (inlines " " (getf score :version)))
-                                                " · standard " (list :code (getf score :standard))
-                                                " · run " (list :code (getf score :run-id)))))))
+                                                " · standard " (list :code (getf score :standard)))))))
       (when (getf score :claim-role)
         (list (list :paragraph
                     (inlines (if (eq :declared (getf score :claim-role))
                                  "Scope: declared claim."
                                  "Scope: cross-check only; this terminal does not declare this claim.")))))
-      (capture-environment-blocks score)
       (summary-blocks behaviours)
       (unicode-width-summary-blocks behaviours)
       (loop for entry in behaviours
-            append (behaviour-section-blocks score entry card-directory directory))
-      (numbers-blocks score)))))
+            for source = (getf entry :source)
+            append (behaviour-section-blocks score entry
+                                             (if source (uiop:pathname-directory-pathname (getf source :path)) card-directory)
+                                             (if source (getf source :directory) directory)))
+      (numbers-blocks score directory)))))
 
 (defun print-markdown-scorecard (score stream &key card-directory)
   (let ((location (card-location card-directory)))

@@ -100,12 +100,39 @@ while IFS= read -r file; do
   problem "file that does not belong on the public site: ${file#"$site"/}"
 done < <(rg --files --no-ignore --hidden -g '*.lisp' -g '*.asd' -g '*.org' -g '*.nix' -g '*.sh' -g '.git*' "$site" || true)
 
-size=$(du -sb "$site" | cut -f1)
-if [ "$size" -gt $((128 * 1024 * 1024)) ]; then
-  problem "the site is $size bytes, over 128 MiB"
+budget="$(dirname "${BASH_SOURCE[0]}")/../src/pages-budget.txt"
+budget_value() {
+  awk -v name="$1" '$1 == name { print $2 }' "$budget"
+}
+site_byte_budget=$(budget_value site-bytes)
+manifest_budget=$(budget_value manifest-bytes)
+manifest_entry_overhead=$(budget_value manifest-entry-overhead)
+if [ -z "$site_byte_budget" ] || [ -z "$manifest_budget" ] || [ -z "$manifest_entry_overhead" ]; then
+  echo "site: $budget must give site-bytes, manifest-bytes and manifest-entry-overhead" >&2
+  exit 2
 fi
 
-echo "site: $pages pages, $references references checked, $size bytes"
+size=$(du -sb "$site" | cut -f1)
+if [ "$size" -gt "$site_byte_budget" ]; then
+  problem "the site is $size bytes, over the Pages site budget of $site_byte_budget bytes (site-bytes in src/pages-budget.txt)"
+fi
+
+files=$(rg --files --no-ignore --hidden "$site" | wc -l)
+manifest=$(cd "$site" && rg --files --no-ignore --hidden | LC_ALL=C awk -v overhead="$manifest_entry_overhead" '
+  { total += length($0) + overhead
+    count = split($0, parts, "/")
+    prefix = ""
+    for (i = 1; i < count; i++) {
+      prefix = prefix (i > 1 ? "/" : "") parts[i]
+      if (!(prefix in seen)) { seen[prefix] = 1; total += length(prefix) + overhead }
+    }
+  }
+  END { print total + 0 }')
+if [ "$manifest" -gt "$manifest_budget" ]; then
+  problem "the site's $files files need an estimated $manifest-byte Pages manifest, over the budget of $manifest_budget bytes (manifest-bytes in src/pages-budget.txt)"
+fi
+
+echo "site: $pages pages, $references references checked, $size bytes, $files files, manifest estimate $manifest bytes"
 if [ "$problems" -gt 0 ]; then
   echo "site: $problems problem(s)" >&2
   exit 1

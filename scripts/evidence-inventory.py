@@ -11,6 +11,14 @@ MEDIA = {".png", ".gif", ".svg", ".mp4", ".txt"}
 LIMITS = {".png": 256 * 1024, ".gif": 512 * 1024, ".svg": 512 * 1024}
 
 
+def pages_budget():
+    path = pathlib.Path(__file__).resolve().parent.parent / "src/pages-budget.txt"
+    return {fields[0]: int(fields[1]) for fields in map(str.split, path.read_text().splitlines()) if fields}
+
+
+SITE_BYTE_LIMIT = pages_budget()["site-bytes"]
+
+
 def git(root, *args, data=None):
     return subprocess.run(["git", "-C", str(root), *args], input=data,
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
@@ -89,7 +97,7 @@ def inventory(root, site=None, baseline_file=None):
             "projection_method": "independent zlib objects plus pack/index framing; no delta compression; estimate, not a git repack measurement",
             "site_bytes": site_bytes, "oversized_files": oversized,
             "new_media_budget_ok": new_unique <= 100 * 1024 * 1024,
-            "site_budget_ok": site_bytes <= 128 * 1024 * 1024 if site_bytes is not None else None}
+            "site_budget_ok": site_bytes <= SITE_BYTE_LIMIT if site_bytes is not None else None}
 
 
 def main():

@@ -10,9 +10,14 @@ Row 6 shows the letters A to I in columns 9, 17, 25 and so on up to 73, each cov
 
 ![Resetting tab stops to every 8 columns in one step as the original showed it](exemplar.png)
 
-Legacy capture: rendering environment unpinned.
+Captured on **xterm acting as a VT520 (stand-in)**.
 
-Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt520/tabs/decst8c-sets-stops-every-eight-columns#demo`</sub>
+<details><summary>About this capture</summary>
+
+- `xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt520/tabs/decst8c-sets-stops-every-eight-columns#demo`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.
 
@@ -20,9 +25,8 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.card.md)<br><sub>Earlier runs: [2026-11-16T002257Z-2db1](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns), [2026-11-15T222038Z-4f40](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md)</sub> | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.txt) |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | DEC VT520 / VT525 (DEC Level 5) · all levels | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png" alt="screenshot demo" width="240"></a> |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md) | DEC VT520 / VT525 (DEC Level 5) · capped at level 5 | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png"><img src="../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png" alt="screenshot demo" width="240"></a> |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns)<br><sub>Earlier runs: [2026-11-16T002257Z-2db1](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns), [2026-11-15T222038Z-4f40](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md)</sub> | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.txt) |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns)<br><sub>Earlier runs: [2026-11-15T221843Z-5be0](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md)</sub> | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns)<br><sub>Earlier runs: [2026-11-15T221942Z-ea3b](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md)</sub> | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png" alt="screenshot demo" width="240"></a> |
 
 ## Sources

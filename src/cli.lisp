@@ -461,17 +461,33 @@
                    root))
 
 (defun rewrite-cards (catalog root out-directory)
-  (loop for path in (run-pathnames root)
+  (loop with current-cards = (current-scorecards catalog root)
+        with current = (mapcar (lambda (card) (getf card :card)) current-cards)
+        for path in (run-pathnames root)
         for run = (read-run path)
         for known-path = (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))
         for score = (score-with-known run catalog (and known-path (read-known known-path)))
         for card = (merge-pathnames (uiop:parse-unix-namestring
                                      (root-relative (sibling-pathname path ".card.md") root))
                                     out-directory)
-        do (write-text-file card (scorecard-markdown score :card-directory
-                                                     (uiop:pathname-directory-pathname path)))
+        for composite = (member (root-relative (sibling-pathname path ".card.md") root) current :test #'string=)
+        unless composite
+          do (write-text-file card (scorecard-markdown score :card-directory
+                                                       (uiop:pathname-directory-pathname path)))
         unless (run-e2e run)
           do (write-text-file (make-pathname :type "txt" :defaults card) (scorecard-text score))
+        unless composite
+          collect card into cards
+        finally (return (append cards (write-current-cards catalog root out-directory current-cards)))))
+
+(defun write-current-cards (catalog root out-directory current-cards)
+  (loop for current in current-cards
+        for card = (merge-pathnames (uiop:parse-unix-namestring (getf current :card)) out-directory)
+        for score = (getf current :score)
+        for run = (getf score :composite-run)
+        for known-path = (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))
+        do (write-text-file card (scorecard-markdown (append score (known-comparison run catalog (and known-path (read-known known-path))))
+                                                     :card-directory (uiop:pathname-directory-pathname card)))
         collect card))
 
 (defun command-report (arguments)

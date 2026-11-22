@@ -1,0 +1,237 @@
+# How Ghostty GUI in an isolated X11 window did against OSC 8 hyperlinks
+
+Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
+
+This run recorded outcomes for 5 behaviours: 1 pass, 4 unobservable.
+
+<sub>ttest scorecard · terminal `ghostty` 1.4.0 · standard `osc8-hyperlinks`</sub>
+
+Scope: cross-check only; this terminal does not declare this claim.
+
+## Summary
+
+| outcome | behaviour | what it means |
+|---|---|---|
+| ❔ unobservable | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X. |
+| ❔ unobservable | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting. |
+| ❔ unobservable | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it. |
+| ❔ unobservable | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. |
+| ✅ pass | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C. |
+
+<a id="osc8-hyperlinks-cells-close-already-closed"></a>
+
+## ❔ Closing a link twice leaves ordinary text
+
+The demo closes the link setting twice, then prints X. X should be ordinary text, with no stored destination.
+
+**What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
+
+![Closing a link twice leaves ordinary text on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T142726Z-39ef/ghostty-final.lisp.evidence/2026-11-16T142726Z-39ef/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: cell hyperlink metadata is unavailable
+- Test *demo*: this could not be checked: cell hyperlink metadata is unavailable
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/osc8-hyperlinks/cells/close-already-closed/README.md)
+
+<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#scored` ❔, `osc8-hyperlinks/cells/close-already-closed#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T142726Z-39ef`, reference run, recorded 2026-11-16T14:27:26Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="osc8-hyperlinks-cells-direct-switch-changes-target"></a>
+
+## ❔ Switching directly to a different link
+
+The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.
+
+**What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
+
+![Switching directly to a different link on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T142726Z-39ef/ghostty-final.lisp.evidence/2026-11-16T142726Z-39ef/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: cell hyperlink metadata is unavailable
+- Test *demo*: this could not be checked: cell hyperlink metadata is unavailable
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/osc8-hyperlinks/cells/direct-switch-changes-target/README.md)
+
+<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#scored` ❔, `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T142726Z-39ef`, reference run, recorded 2026-11-16T14:27:26Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor"></a>
+
+## ❔ A link stops before the next letter
+
+The demo prints a linked A, closes the link setting, and prints B immediately next to it. A points to the reserved example address and B has no link.
+
+**What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
+
+![A link stops before the next letter on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T142726Z-39ef/ghostty-final.lisp.evidence/2026-11-16T142726Z-39ef/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: cell hyperlink metadata is unavailable
+- Test *demo*: this could not be checked: cell hyperlink metadata is unavailable
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor/README.md)
+
+<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` ❔, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T142726Z-39ef`, reference run, recorded 2026-11-16T14:27:26Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="osc8-hyperlinks-cells-overwrite-clears-link"></a>
+
+## ❔ Replacing a letter removes its old link
+
+The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. B is left untouched.
+
+**What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
+
+![Replacing a letter removes its old link on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T142726Z-39ef/ghostty-final.lisp.evidence/2026-11-16T142726Z-39ef/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+
+**Why this could not be scored**
+
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
+- Test *scored*: this could not be checked: cell hyperlink metadata is unavailable
+- Test *demo*: this could not be checked: cell hyperlink metadata is unavailable
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/osc8-hyperlinks/cells/overwrite-clears-link/README.md)
+
+<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#scored` ❔, `osc8-hyperlinks/cells/overwrite-clears-link#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T142726Z-39ef`, reference run, recorded 2026-11-16T14:27:26Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="osc8-hyperlinks-parser-st-keeps-control-text-invisible"></a>
+
+## ✅ Link instructions stay invisible
+
+The demo writes A, asks for a link on B, then closes the link setting and writes C. The address and the invisible instructions must not appear as extra text, even if the terminal ignores the link request.
+
+**What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
+
+![Link instructions stay invisible on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T142726Z-39ef/ghostty-final.lisp.evidence/2026-11-16T142726Z-39ef/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/osc8-hyperlinks/parser/st-keeps-control-text-invisible/README.md)
+
+<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ✅, `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T142726Z-39ef`, reference run, recorded 2026-11-16T14:27:26Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+## The numbers
+
+**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
+
+**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
+
+The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+
+Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
+
+The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+### Headline set
+
+Statuses counted: verified.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| osc8-hyperlinks | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc8-hyperlinks (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Provisional set
+
+Statuses counted: verified, verified-provisional, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| osc8-hyperlinks | — (1/1, n<10) | 20% (1/5) | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 0 |
+| osc8-hyperlinks (own) | — (1/1, n<10) | 20% (1/5) | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 0 |
+
+### Probe
+
+| | |
+|---|---|
+| device attributes (DA1) | `?62;22;52c` |
+| secondary device attributes (DA2) | `>1;10;0c` |
+| version (XTVERSION) | `ghostty 1.4.0` |
+| screen size | 24 rows × 80 columns, found by asking the window size |
+| DEC level claimed on the wire | Level 2 |
+| mode report (DECRQM) | `:answered` |
+| setting report (DECRQSS) | `:answered` |
+| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
+| xterm policy (OSC 60/61) | `nil` |
+| screen checksum (DECRQCRA) | `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)` |
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T142726Z-39ef`, reference run, recorded 2026-11-16T14:27:26Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+
+</details>
+
+**How ttest looked at the terminal**
+
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+
+<sub>Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.</sub>

@@ -10,9 +10,14 @@ The terminal was asked what kind of device it is. The line "Terminal answered:" 
 
 ![Identifying as a VT100 as the original showed it](exemplar.png)
 
-Legacy capture: rendering environment unpinned.
+Captured on **Genuine VT100 firmware (emulated)**.
 
-Captured on **Genuine VT100 firmware (emulated)** <sub>`terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
+<details><summary>About this capture</summary>
+
+- `terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T221032Z-3803`, 2026-11-15T22:10:32Z, test `dec-vt100/reports/da1-vt100-parameters#demo`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.
 
@@ -30,9 +35,14 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 
 ![Identifying as a VT102 as the original showed it](in-dec-vt102/exemplar.png)
 
-Legacy capture: rendering environment unpinned.
+Captured on **xterm acting as a VT102 (stand-in)**.
 
-Captured on **xterm acting as a VT102 (stand-in)** <sub>`xterm-102 412` · run `2026-11-15T221101Z-aaa6`, 2026-11-15T22:11:01Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
+<details><summary>About this capture</summary>
+
+- `xterm-102 412` · run `2026-11-15T221101Z-aaa6`, 2026-11-15T22:11:01Z, test `dec-vt100/reports/da1-vt100-parameters#demo`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 *Caveat:* Stand-in: no VT102 emulator is available, so this is xterm configured to identify as a VT102 (decTerminalID 102), not DEC VT102 firmware.
 
@@ -55,9 +65,14 @@ A VT220 answers a device-identification question with 62, followed by numbers fo
 
 ![Identifying as a VT220 as the original showed it](in-dec-vt220/exemplar.png)
 
-Legacy capture: rendering environment unpinned.
+Captured on **xterm acting as a VT220 (stand-in)**.
 
-Captured on **xterm acting as a VT220 (stand-in)** <sub>`xterm-220 412` · run `2026-11-16T010752Z-22c0`, 2026-11-16T01:07:52Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
+<details><summary>About this capture</summary>
+
+- `xterm-220 412` · run `2026-11-16T010752Z-22c0`, 2026-11-16T01:07:52Z, test `dec-vt100/reports/da1-vt100-parameters#demo`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 *Caveat:* xterm configured as a VT220, not DEC firmware or hardware.
 
@@ -80,9 +95,14 @@ Asked what kind of device it is, a VT320 answers 63, the code for a Level 3 (VT3
 
 ![Identifying as a VT300-series terminal as the original showed it](in-dec-vt320/exemplar.png)
 
-Legacy capture: rendering environment unpinned.
+Captured on **xterm acting as a VT320 (stand-in)**.
 
-Captured on **xterm acting as a VT320 (stand-in)** <sub>`xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
+<details><summary>About this capture</summary>
+
+- `xterm-320 412` · run `2026-11-15T221758Z-21b6`, 2026-11-15T22:17:58Z, test `dec-vt100/reports/da1-vt100-parameters#demo`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.
 
@@ -107,9 +127,14 @@ A VT420 answers a device-identification question with 64, followed by numbers fo
 
 ![Identifying as a VT420 as the original showed it](in-dec-vt420/exemplar.png)
 
-Legacy capture: rendering environment unpinned.
+Captured on **xterm acting as a VT420 (stand-in)**.
 
-Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `2026-11-16T010513Z-efb6`, 2026-11-16T01:05:13Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
+<details><summary>About this capture</summary>
+
+- `xterm-420 412` · run `2026-11-16T010513Z-efb6`, 2026-11-16T01:05:13Z, test `dec-vt100/reports/da1-vt100-parameters#demo`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 *Caveat:* xterm configured as a VT420, not DEC firmware or hardware.
 
@@ -133,9 +158,14 @@ Asked what kind of device it is, a VT520 answers with 65, the code for a level 5
 
 ![Identifying as a VT520 as the original showed it](in-dec-vt520/exemplar.png)
 
-Legacy capture: rendering environment unpinned.
+Captured on **xterm acting as a VT520 (stand-in)**.
 
-Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt100/reports/da1-vt100-parameters#demo`</sub>
+<details><summary>About this capture</summary>
+
+- `xterm-520 412` · run `2026-11-15T221843Z-5be0`, 2026-11-15T22:18:43Z, test `dec-vt100/reports/da1-vt100-parameters#demo`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.
 
@@ -149,24 +179,22 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 
 | terminal | scored against | outcome | evidence |
 |---|---|---|---|
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.card.md)<br><sub>Earlier runs: [2026-11-16T011124Z-c652](../../../../results/ghostty-vt/run-2026-11-16T011123Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT100 (strict; AVO optional) | ❌ fail | <a href="../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/references/2026-11-19T004310Z-7532/dec-vt102.lisp.card.md)<br><sub>Earlier runs: [2026-11-15T225943Z-f4f4](../../../../results/ghostty-vt/run-m2c5-dec-vt102.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T221131Z-2275](../../../../results/ghostty-vt/run-2026-11-15T221131Z.lisp.card.md)</sub> | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail | <a href="../../../../results/ghostty-vt/references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T011123Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-16T011124Z-c652](../../../../results/ghostty-vt/run-2026-11-16T011123Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT100 (strict; AVO optional) | ❌ fail | <a href="../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-m2c5-dec-vt102.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T225943Z-f4f4](../../../../results/ghostty-vt/run-m2c5-dec-vt102.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T221131Z-2275](../../../../results/ghostty-vt/run-2026-11-15T221131Z.lisp.card.md)</sub> | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail | <a href="../../../../results/ghostty-vt/references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T000529Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT220 (DEC Level 2) (scored by [its own version](#in-dec-vt220) above) | ❌ fail | <a href="../../../../results/ghostty-vt/run-2026-11-16T000529Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/run-2026-11-16T000529Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/run-2026-11-16T000529Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/references/2026-11-19T004320Z-ea33/dec-vt320.lisp.card.md)<br><sub>Earlier runs: [2026-11-15T221839Z-690b](../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT320 (DEC Level 3) (scored by [its own version](#in-dec-vt320) above) | ❌ fail | <a href="../../../../results/ghostty-vt/references/2026-11-19T004320Z-ea33/dec-vt320.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004320Z-ea33/dec-vt320.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004320Z-ea33/dec-vt320.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T221839Z-690b](../../../../results/ghostty-vt/run-2026-11-15T221839Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT320 (DEC Level 3) (scored by [its own version](#in-dec-vt320) above) | ❌ fail | <a href="../../../../results/ghostty-vt/references/2026-11-19T004320Z-ea33/dec-vt320.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004320Z-ea33/dec-vt320.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004320Z-ea33/dec-vt320.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
 | [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT420 (DEC Level 4) (scored by [its own version](#in-dec-vt420) above) | ❌ fail | <a href="../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/run-2026-11-16T001526Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
-| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.card.md)<br><sub>Earlier runs: [2026-11-16T002257Z-2db1](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T222038Z-4f40](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md)</sub> | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ❌ fail | <a href="../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
+| [libghostty-vt, Ghostty's terminal library (no window)](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-16T002257Z-2db1](../../../../results/ghostty-vt/run-2026-11-16T002256Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T222038Z-4f40](../../../../results/ghostty-vt/run-2026-11-15T222037Z.lisp.card.md)</sub> | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ❌ fail | <a href="../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg"><img src="../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg" alt="screen render demo" width="240"></a><br>[screen as text demo](../../../../results/ghostty-vt/references/2026-11-19T004334Z-19fd/dec-vt520.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.txt) |
 | [Genuine VT100 firmware (emulated)](../../../../results/terminal-simulator-vt100/run-2026-11-16T010750Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT100 (strict; AVO optional) | ✅ pass | <a href="../../../../results/terminal-simulator-vt100/run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/terminal-simulator-vt100/run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [tmux inside xterm](../../../../results/tmux-in-xterm/run-2026-11-16T010844Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail | <a href="../../../../results/tmux-in-xterm/run-2026-11-16T010844Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/tmux-in-xterm/run-2026-11-16T010844Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT102](../../../../results/xterm-102/run-2026-11-15T235306Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT100 (strict; AVO optional) | ❌ fail | <a href="../../../../results/xterm-102/run-2026-11-15T235306Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-102/run-2026-11-15T235306Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
-| [xterm acting as a VT102](../../../../results/xterm-102/run-2026-11-16T010513Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT102 (DEC Level 1) · all levels (scored by [its own version](#in-dec-vt102) above) | ✅ pass | <a href="../../../../results/xterm-102/run-2026-11-16T010513Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-102/run-2026-11-16T010513Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
-| [xterm acting as a VT102](../../../../results/xterm-102/run-2026-11-15T221101Z.lisp.card.md) | DEC VT102 (DEC Level 1) · capped at level 1 (scored by [its own version](#in-dec-vt102) above) | ✅ pass | <a href="../../../../results/xterm-102/run-2026-11-15T221101Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-102/run-2026-11-15T221101Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
+| [xterm acting as a VT102](../../../../results/xterm-102/run-2026-11-16T010513Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T221101Z-aaa6](../../../../results/xterm-102/run-2026-11-15T221101Z.lisp.card.md)</sub> | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ✅ pass | <a href="../../../../results/xterm-102/run-2026-11-16T010513Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-102/run-2026-11-16T010513Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT220](../../../../results/xterm-220/run-2026-11-16T010951Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ➖ not-applicable |  |
 | [xterm acting as a VT220](../../../../results/xterm-220/run-2026-11-16T010752Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT220 (DEC Level 2) (scored by [its own version](#in-dec-vt220) above) | ✅ pass | <a href="../../../../results/xterm-220/run-2026-11-16T010752Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-220/run-2026-11-16T010752Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as an eight-bit VT220](../../../../results/xterm-220-8bit/run-2026-11-16T011852Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT220 (DEC Level 2) (scored by [its own version](#in-dec-vt220) above) | ✅ pass | <a href="../../../../results/xterm-220-8bit/run-2026-11-16T011852Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-220-8bit/run-2026-11-16T011852Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT320](../../../../results/xterm-320/run-2026-11-16T013236Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ➖ not-applicable |  |
 | [xterm acting as a VT320](../../../../results/xterm-320/run-2026-11-16T013044Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT220 (DEC Level 2) (scored by [its own version](#in-dec-vt220) above) | ➖ not-applicable |  |
-| [xterm acting as a VT320](../../../../results/xterm-320/run-2026-11-16T012843Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT320 (DEC Level 3) · all levels (scored by [its own version](#in-dec-vt320) above) | ✅ pass | <a href="../../../../results/xterm-320/run-2026-11-16T012843Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-320/run-2026-11-16T012843Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
-| [xterm acting as a VT320](../../../../results/xterm-320/run-2026-11-15T221757Z.lisp.card.md) | DEC VT320 (DEC Level 3) · capped at level 3 (scored by [its own version](#in-dec-vt320) above) | ✅ pass | <a href="../../../../results/xterm-320/run-2026-11-15T221757Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-320/run-2026-11-15T221757Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
+| [xterm acting as a VT320](../../../../results/xterm-320/run-2026-11-16T012843Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T221758Z-21b6](../../../../results/xterm-320/run-2026-11-15T221757Z.lisp.card.md)</sub> | DEC VT320 (DEC Level 3) (scored by [its own version](#in-dec-vt320) above) | ✅ pass | <a href="../../../../results/xterm-320/run-2026-11-16T012843Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-320/run-2026-11-16T012843Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T011128Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT100 (strict; AVO optional) | ➖ not-applicable |  |
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T011154Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T221109Z-be32](../../../../results/xterm-420/run-2026-11-15T221107Z.lisp.card.md)</sub> | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ➖ not-applicable |  |
 | [xterm acting as a VT420](../../../../results/xterm-420/run-2026-11-16T010955Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT220 (DEC Level 2) (scored by [its own version](#in-dec-vt220) above) | ➖ not-applicable |  |
@@ -176,8 +204,7 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011330Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT220 (DEC Level 2) (scored by [its own version](#in-dec-vt220) above) | ➖ not-applicable |  |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011131Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT320 (DEC Level 3) (scored by [its own version](#in-dec-vt320) above) | ➖ not-applicable |  |
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T010846Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT420 (DEC Level 4) (scored by [its own version](#in-dec-vt420) above) | ➖ not-applicable |  |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT520 / VT525 (DEC Level 5) · all levels (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
-| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md) | DEC VT520 / VT525 (DEC Level 5) · capped at level 5 (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
+| [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T221843Z-5be0](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md)</sub> | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T221942Z-ea3b](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md)</sub> | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 
 Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm-102--dec-vt102](../../../../results/matrix/xterm-102--dec-vt102.md), [xterm-220--dec-vt220](../../../../results/matrix/xterm-220--dec-vt220.md), [xterm-220-8bit--dec-vt220](../../../../results/matrix/xterm-220-8bit--dec-vt220.md), [xterm-220-udk--dec-vt220](../../../../results/matrix/xterm-220-udk--dec-vt220.md), [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
