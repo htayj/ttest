@@ -1,6 +1,8 @@
 #define _DEFAULT_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #include <X11/Xlib.h>
+#include <X11/Xatom.h>
+#include <X11/Xproto.h>
 #include <X11/Xutil.h>
 #include <X11/XKBlib.h>
 #include <limits.h>
@@ -57,13 +59,43 @@ static unsigned long number(const char *s, unsigned long max) {
     return n;
 }
 
+static Window pid_lookup_window;
+static XErrorHandler previous_handler;
+
+static int pid_lookup_error(Display *display, XErrorEvent *error) {
+    if (error->error_code == BadWindow && error->request_code == X_GetProperty &&
+        error->resourceid == pid_lookup_window) return 0;
+    return previous_handler(display, error);
+}
+
+static int window_pid(Display *display, Window window) {
+    static Atom property;
+    if (!property) property = XInternAtom(display, "_NET_WM_PID", False);
+    Atom type;
+    int format;
+    unsigned long count, remaining;
+    unsigned char *data = NULL;
+    pid_lookup_window = window;
+    previous_handler = XSetErrorHandler(pid_lookup_error);
+    int status = XGetWindowProperty(display, window, property, 0, 1, False, XA_CARDINAL,
+                                    &type, &format, &count, &remaining, &data);
+    XSetErrorHandler(previous_handler);
+    int pid = 0;
+    if (status == Success && type == XA_CARDINAL && format == 32 && count == 1 && !remaining && data) {
+        unsigned long value = *(unsigned long *)data;
+        if (value <= INT_MAX) pid = (int)value;
+    }
+    XFree(data);
+    return pid;
+}
+
 static int command(Display *d, xdo_t *xdo, char **v, int n, const char *path, Window *bound) {
     const char *op = v[0];
     Window id;
     int x, y, screen;
     unsigned w, h;
     if (!strcmp(op, "winpid") && n == 2) {
-        printf("%d\n", xdo_get_pid_window(xdo, number(v[1], UINT_MAX)));
+        printf("%d\n", window_pid(d, number(v[1], UINT_MAX)));
     } else if (!strcmp(op, "class") && n == 3) {
         XClassHint hint = {0};
         int match = XGetClassHint(d, number(v[1], UINT_MAX), &hint) &&
