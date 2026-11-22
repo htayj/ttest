@@ -464,6 +464,20 @@
   (with-control-phase (controller (format nil "request/~D/~(~A~)" (1+ (controller-id controller)) operation))
     (%control-request controller operation plist :timeout timeout)))
 
+(defparameter *e2e-animation-encode-limit-seconds* 30)
+
+(defun animation-capture-budget-seconds (frames interval-ms)
+  (+ (/ (* frames interval-ms) 1000)
+     (* 4 *e2e-animation-encode-limit-seconds*)))
+
+(defun control-request-limit (controller operation plist timeout)
+  (or timeout
+      (+ (controller-request-timeout controller)
+         (let ((animation (and (eq operation :screenshot) (getf plist :animation))))
+           (if animation
+               (animation-capture-budget-seconds (getf animation :frames) (getf animation :interval-ms))
+               0)))))
+
 (defun %control-request (controller operation plist &key timeout)
   (when (or (controller-busy-p controller) (controller-closed-p controller))
     (control-fail "Control connection busy or closed"))
@@ -472,11 +486,7 @@
        (handler-case
            (let* ((id (incf (controller-id controller)))
                   (message (control-plist-json plist))
-                  (animation (and (eq operation :screenshot) (getf plist :animation)))
-                  (deadline (deadline-after (or timeout
-                                               (+ (controller-request-timeout controller) (if animation
-                                                        (/ (* (getf animation :frames) (getf animation :interval-ms)) 1000)
-                                                        0))))))
+                  (deadline (deadline-after (control-request-limit controller operation plist timeout))))
              (when (eq operation :inject) (setf (gethash "action" message) (control-action-json (getf plist :action))))
              (setf (gethash "v" message) 1 (gethash "run" message) (controller-run controller)
                    (gethash "id" message) id (gethash "type" message) "request"

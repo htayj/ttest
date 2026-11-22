@@ -483,12 +483,8 @@
       (prog1 (read stream)
         (unless (eq :eof (read stream nil :eof)) (control-fail "Extra animation metadata"))))))
 
-(defparameter *e2e-animation-encode-limit-seconds* 30)
-
 (defun e2e-animation-helper-timeout (animation)
-  (+ (/ (* (getf animation :frames) (getf animation :interval-ms)) 1000)
-     4
-     (* 4 *e2e-animation-encode-limit-seconds*)))
+  (+ 4 (animation-capture-budget-seconds (getf animation :frames) (getf animation :interval-ms))))
 
 (defun e2e-x11-animation (context request)
   (let* ((start (get-internal-real-time))
