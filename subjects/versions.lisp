@@ -8,4 +8,5 @@
                   ("st" . "0.9.3")
                   ("tmux" . "3.8")
                   ("wezterm" . "0-unstable-2026-11-08")
-                  ("xterm" . "412")))
+                  ("xterm" . "412"))
+          :flake (("common-term" . "0-unstable-2026-11-18-3ffc7b7")))

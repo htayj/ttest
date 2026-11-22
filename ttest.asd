@@ -26,6 +26,7 @@
                              (:file "unicode-width")
                              (:file "runner")
                              (:file "results")
+                             (:file "common-term-engine")
                              (:file "reference-trees")
                              (:file "verification")
                              (:file "document")
@@ -62,7 +63,8 @@
                              (:file "control")
                              (:file "e2e")
                              (:file "site")
-                             (:file "cli"))))
+                             (:file "cli")
+                             (:file "common-term-engine"))))
   :perform (test-op (op c)
              (declare (ignore op c))
              (let ((report (uiop:symbol-call :parachute :test :ttest/tests)))
@@ -88,6 +90,17 @@
                                              (uiop:find-symbol* '#:ghostty-vt '#:ttest/tests))))
                (unless (eq :passed (uiop:symbol-call :parachute :status report))
                  (error "ttest/ghostty-vt/tests failed")))))
+
+(defsystem "ttest/common-term-engine/tests"
+  :description "Tests against the pinned common-term engine child process"
+  :depends-on ("ttest/tests")
+  :components ((:module "tests" :components ((:file "common-term-engine-live"))))
+  :perform (test-op (op c)
+             (declare (ignore op c))
+             (let ((report (uiop:symbol-call :parachute :test
+                                             (uiop:find-symbol* '#:common-term-engine-live '#:ttest/tests))))
+               (unless (eq :passed (uiop:symbol-call :parachute :status report))
+                 (error "ttest/common-term-engine/tests failed")))))
 
 (defsystem "ttest/e2e"
   :description "Isolated real-terminal controller and adapters"

@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "common-term": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795045945,
+        "narHash": "sha256-tcw/tJn/eRx5RVQeJzi/AsL9FOq8smaggJWyjlCn4X0=",
+        "owner": "htayj",
+        "repo": "common-term",
+        "rev": "3ffc7b7beaad7b368cbb525ea849e5ff85f0d283",
+        "type": "github"
+      },
+      "original": {
+        "owner": "htayj",
+        "repo": "common-term",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1794537146,
@@ -18,6 +34,7 @@
     },
     "root": {
       "inputs": {
+        "common-term": "common-term",
         "nixpkgs": "nixpkgs"
       }
     }

@@ -257,6 +257,18 @@
   (declare (ignore transport))
   nil)
 
+(defgeneric transport-grid-label (transport))
+
+(defmethod transport-grid-label (transport)
+  (declare (ignore transport))
+  nil)
+
+(defgeneric transport-provenance (transport))
+
+(defmethod transport-provenance (transport)
+  (declare (ignore transport))
+  nil)
+
 (defun grid-cell (grid row col)
   (let ((rows (grid-rows grid)))
     (when (and (<= 1 row (length rows))

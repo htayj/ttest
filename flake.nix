@@ -2,8 +2,9 @@
   description = "ttest - a terminal emulator conformance test suite in Common Lisp";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.common-term = { url = "github:htayj/common-term"; flake = false; };
 
-  outputs = { self, nixpkgs }:
+  outputs = { self, nixpkgs, common-term }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
@@ -15,6 +16,19 @@
         ps.pngload
         ps.ironclad
       ]);
+      lockFile = ./flake.lock;
+      lock = builtins.fromJSON (builtins.readFile lockFile);
+      commonTerm = pkgs: pkgs.callPackage ./nix/common-term.nix {
+        source = common-term;
+        locked = lock.nodes.${lock.nodes.${lock.root}.inputs.common-term}.locked;
+        inherit lockFile;
+      };
+      commonTermEngine = pkgs: pkgs.callPackage ./nix/common-term-engine.nix {
+        commonTerm = commonTerm pkgs;
+      };
+      commonTermEngineEnv = pkgs: pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        TTEST_COMMON_TERM_ENGINE = "${commonTermEngine pkgs}";
+      };
       e2eFonts = pkgs: pkgs.callPackage ./nix/e2e-fonts.nix { };
       hasGhosttyVt = pkgs: pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.libghostty-vt;
       ghosttyVtLibrary = pkgs:
@@ -79,7 +93,7 @@
           shellHook = ''
             export CL_SOURCE_REGISTRY="$PWD/"
           '';
-        } // ghosttyVtEnv pkgs);
+        } // ghosttyVtEnv pkgs // commonTermEngineEnv pkgs);
       });
 
       packages = forAllSystems (pkgs: {
@@ -101,6 +115,9 @@
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
+      } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        common-term = commonTerm pkgs;
+        common-term-engine = commonTermEngine pkgs;
       });
 
       checks = forAllSystems (pkgs: {
@@ -187,6 +204,8 @@
                   ./subjects
                   ./third_party/unicode
                   ./scripts
+                  ./flake.lock
+                  ./nix/common-term-engine-child.lisp
                   (fileset.maybeMissing ./goldens)
                   (fileset.maybeMissing ./README.md)
                   (fileset.intersection (fileset.maybeMissing ./results) dataPagesAndMedia)
@@ -254,6 +273,8 @@
                   ./subjects
                   ./third_party/unicode
                   ./scripts
+                  ./flake.lock
+                  ./nix/common-term-engine-child.lisp
                   (fileset.maybeMissing ./goldens)
                   ./scripts/check-site.sh
                   (fileset.intersection (fileset.maybeMissing ./results) pagesMedia)
@@ -341,6 +362,43 @@
         }).overrideAttrs (old: {
           nativeBuildInputs = old.nativeBuildInputs ++ [ (pkgs.callPackage ./nix/e2e-supervisor.nix { }) ];
         });
+      } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        common-term = pkgs.runCommand "ttest-common-term" {
+          nativeBuildInputs = [ pkgs.jq pkgs.ripgrep ];
+        } ''
+          bash ${./tests/common-term-package.sh} ${commonTerm pkgs} ${lockFile} ${./scripts/check-common-term-pin.sh}
+          touch "$out"
+        '';
+        common-term-engine = pkgs.runCommand "ttest-common-term-engine"
+          {
+            nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep ];
+            src = pkgs.lib.fileset.toSource {
+              root = ./.;
+              fileset = pkgs.lib.fileset.unions [
+                ./ttest.asd
+                ./flake.lock
+                ./nix/common-term-engine-child.lisp
+                ./src
+                ./tests
+                ./standards
+                ./subjects
+                ./third_party/unicode
+                ./scripts
+              ];
+            };
+            TTEST_LIVE_COMMON_TERM_ENGINE = "${commonTermEngine pkgs}";
+          }
+          ''
+            export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
+            cp -r "$src" source
+            chmod -R u+w source
+            cd source
+            sbcl --noinform --non-interactive \
+              --eval '(require :asdf)' \
+              --eval '(asdf:load-asd (truename "ttest.asd"))' \
+              --eval '(asdf:test-system "ttest/common-term-engine/tests")'
+            touch "$out"
+          '';
       });
 
       apps = forAllSystems (pkgs: {
@@ -373,7 +431,8 @@
                     printf '%s("%s" . "%s")' "$separator" "$attr" "$version"
                     separator=$'\n                  '
                   done
-                  printf '))\n'
+                  version=$(nix eval --raw --no-write-lock-file .#packages.x86_64-linux.common-term.version)
+                  printf ')\n          :flake (("common-term" . "%s")))\n' "$version"
                 } > subjects/versions.lisp.tmp
                 mv subjects/versions.lisp.tmp subjects/versions.lisp
                 cat subjects/versions.lisp

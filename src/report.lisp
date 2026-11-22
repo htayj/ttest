@@ -33,10 +33,12 @@
   (let ((latest (make-hash-table :test 'equal)))
     (dolist (path (run-pathnames root))
       (let* ((run (read-run path))
-             (key (cons (run-subject run) (run-standard-id run)))
+             (key (progn (refuse-dev-run run path) (cons (run-subject run) (run-standard-id run))))
              (current (gethash key latest)))
         (when (or (null current) (newer-run-p run path (car current) (cdr current)))
           (setf (gethash key latest) (cons run path)))))
+    (loop for (run . path) being the hash-values of latest
+          do (refuse-stale-engine-run run path root))
     (sort (loop for (run . path) being the hash-values of latest
                 collect (list :run run :path path))
           (lambda (left right)
@@ -817,8 +819,16 @@
                         (case-steps test))))
            (or (and override (override-tests override)) (behaviour-tests behaviour))))
 
+(defun refuse-engine-exemplars (run run-path)
+  (refuse-dev-run run run-path)
+  (when (eq :common-term-engine (run-backend run))
+    (error 'ttest-error
+           :message (format nil "~A is a common-term engine run; engine captures are never exemplars of a terminal's behaviour"
+                            run-path)))
+  run)
+
 (defun import-exemplars (catalog run-path library-directory &key storage-admission selection)
-  (let* ((run (read-run run-path))
+  (let* ((run (refuse-engine-exemplars (read-run run-path) run-path))
          (run-directory (uiop:pathname-directory-pathname run-path))
          (overridden (overriding-standards catalog (run-standard-id run))))
     (loop for (id) in (behaviour-outcomes run)
@@ -877,18 +887,30 @@
                            :test #'string=)
         #'string<))
 
+(defun overview-subject-paragraph (catalog subject-id)
+  (let ((subject (gethash subject-id (catalog-subjects catalog))))
+    (list :paragraph
+          (inlines (list :strong (subject-plain-name catalog subject-id))
+                   " " (list :sub (list :code (subject-display-name catalog subject-id)))
+                   (and subject (subject-explain subject)
+                        (inlines " — " (subject-explain subject))))
+          :id (subject-anchor subject-id))))
+
 (defun overview-subject-blocks (catalog runs)
-  (let ((subjects (run-subjects runs)))
-    (when subjects
-      (cons (list :heading 2 (inlines "The terminals"))
-            (loop for subject-id in subjects
-                  for subject = (gethash subject-id (catalog-subjects catalog))
-                  collect (list :paragraph
-                                (inlines (list :strong (subject-plain-name catalog subject-id))
-                                         " " (list :sub (list :code (subject-display-name catalog subject-id)))
-                                         (and subject (subject-explain subject)
-                                              (inlines " — " (subject-explain subject))))
-                                :id (subject-anchor subject-id)))))))
+  (let* ((subjects (run-subjects runs))
+         (engines (remove-if-not (lambda (id) (engine-only-subject-p catalog id)) subjects))
+         (terminals (set-difference subjects engines :test #'string=)))
+    (append
+     (when terminals
+       (cons (list :heading 2 (inlines "The terminals"))
+             (mapcar (lambda (id) (overview-subject-paragraph catalog id))
+                     (sort (copy-list terminals) #'string<))))
+     (when engines
+       (list* (list :heading 2 (inlines "Engine-only development subjects"))
+              (list :paragraph
+                    (inlines "These are terminal engines run by ttest without their application's window, keyboard handling, font or renderer. They are development aids, not terminals, and their results never stand in for, upgrade or vote for any terminal's results. "
+                             *common-term-maintainer-disclosure*))
+              (mapcar (lambda (id) (overview-subject-paragraph catalog id)) engines))))))
 
 (defun overview-matrix-block (catalog runs)
   (let ((subjects (run-subjects runs))

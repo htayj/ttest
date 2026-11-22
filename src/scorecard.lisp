@@ -200,7 +200,17 @@
                      (subject-declared-claims subject)))
           :declared :cross-check))))
 
+(defun check-run-backend (run catalog)
+  (let* ((subject (gethash (run-subject run) (catalog-subjects catalog)))
+         (configured (and subject (getf (subject-config subject) :backend))))
+    (when (and (or (eq :common-term-engine (run-backend run)) (eq :common-term-engine configured))
+               (not (eq (run-backend run) configured)))
+      (error 'ttest-error
+             :message (format nil "run ~A of ~A was recorded on the ~(~A~) backend, but that subject runs on ~(~A~); an engine result is never filed under another subject"
+                              (run-id run) (run-subject run) (run-backend run) configured)))))
+
 (defun score-run (run catalog)
+  (check-run-backend run catalog)
   (let* ((standard-id (run-standard-id run))
          (standard (find-standard catalog standard-id))
          (order (linearize catalog standard-id))
@@ -218,6 +228,7 @@
                   :nixpkgs (run-nixpkgs run)
                   :catalog-rev (run-catalog-rev run)
                   :backend (run-backend run)
+                  :engine (run-engine run)
                   :environment (run-environment run)
                   :e2e (run-e2e run)
                   :probe (run-probe run))
@@ -283,11 +294,24 @@
       (format stream "  prerequisite-blocked: ~D (not executed; not passes)~%" (length blocked))
       (loop for (id . causes) in blocked do (format stream "  ~A blocked by ~{~A~^, ~}~%" id causes)))))
 
+(defun print-engine-provenance (score stream)
+  (let ((engine (getf score :engine)))
+    (when (eq :common-term-engine (getf score :backend))
+      (if (eq :pinned (getf engine :source))
+          (format stream "engine pinned ~A (common-term ~A, package ~A)~%"
+                  (getf engine :engine-version) (getf engine :rev) (getf engine :flake-version))
+          (format stream "engine checkout ~A (~A~@[ at ~A~]~:[~;, uncommitted changes~])~%"
+                  (getf engine :engine-version) (getf engine :path) (getf engine :git-rev)
+                  (getf engine :git-dirty)))
+      (format stream "ENGINE ONLY: ~A ~A~%" (or (getf engine :disclosure) *common-term-engine-disclosure*)
+              *common-term-maintainer-disclosure*))))
+
 (defun print-scorecard (score stream)
   (format stream "ttest scorecard: ~A~@[ ~A~] against ~A~%"
           (getf score :subject) (getf score :version) (getf score :standard))
   (format stream "run ~A  backend ~:[unknown~;~:*~(~A~)~]  nixpkgs ~:[unknown~;~:*~A~]  catalog ~A~%"
           (getf score :run-id) (getf score :backend) (getf score :nixpkgs) (getf score :catalog-rev))
+  (print-engine-provenance score stream)
   (print-probe (getf score :probe) stream)
   (loop for (key label statuses) in *score-sets*
         do (format stream "~%~A set (~{~(~A~)~^ + ~})~%" label statuses)
@@ -564,10 +588,18 @@
 (defparameter *drawn-evidence-caption*
   "Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.")
 
+(defparameter *engine-evidence-caption*
+  "Drawn by ttest from common-term's engine screen contents (the engine runs without its window), not a screenshot of the common-term terminal.")
+
+(defun drawn-evidence-caption (score)
+  (if (eq :common-term-engine (getf score :backend))
+      *engine-evidence-caption*
+      *drawn-evidence-caption*))
+
 (defun evidence-target (directory item)
   (list :evidence directory (getf item :path)))
 
-(defun evidence-blocks (results alt card-directory directory)
+(defun evidence-blocks (results alt card-directory directory &optional (caption *drawn-evidence-caption*))
   (let ((items (evidence-items results)))
     (append
      (loop for result in results
@@ -587,7 +619,7 @@
                                               (evidence-target directory (list :path (getf item :poster))))))
                      (:png (list :image target (format nil "~A (test ~A)" alt slug)))
                      (:svg (list :image target (format nil "~A (test ~A)" alt slug)
-                                 :caption (inlines *drawn-evidence-caption*)))
+                                 :caption (inlines caption)))
                      (:mp4 (list :paragraph (inlines (list :link target (format nil "Video of test ~A" slug)))))
                      (:txt (let ((text (read-evidence-text card-directory (getf item :path))))
                              (if text
@@ -712,7 +744,7 @@
      (when (getf entry :you-should-see)
        (list (list :paragraph (inlines '(:strong "What you should see:") " " (getf entry :you-should-see)))))
      (evidence-blocks results (format nil "~A on ~A" (entry-title entry) subject-title)
-                      card-directory directory)
+                      card-directory directory (drawn-evidence-caption score))
      (problem-blocks entry)
      (visual-regression-blocks entry)
      (when (and (eq :pass (getf entry :outcome)) (getf entry :visual))
@@ -827,7 +859,9 @@
                         (eq (getf score :backend) :tty)
                         "The terminal answers cursor position reports (CPR), so cursor checks were read back directly.")
                    (and (eq (getf score :backend) :ghostty-vt)
-                        "ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal."))
+                        "ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.")
+                   (and (eq (getf score :backend) :common-term-engine)
+                        "ttest reads the screen contents from common-term's engine over a byte and grid protocol, so screen-content checks need no report from the terminal; keys, mouse, paste, focus, resizing and pixels are not delivered to the engine, so checks that need them are unobservable."))
              (loop for (key mnemonic checks level) in *report-routes*
                    collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
              (list (checksum-route-sentence (getf probe :decrqcra) max-level)
@@ -868,6 +902,29 @@
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 
+(defun engine-probe-rows (engine row code)
+  (when engine
+    (list* (funcall row "engine source" (funcall code (string-downcase (getf engine :source))))
+           (funcall row "engine version" (funcall code (getf engine :engine-version)))
+           (if (eq :pinned (getf engine :source))
+               (list (funcall row "common-term pin" (funcall code (getf engine :rev)))
+                     (funcall row "pin narHash" (funcall code (getf engine :nar-hash)))
+                     (funcall row "package version" (funcall code (getf engine :flake-version)))
+                     (funcall row "engine package" (funcall code (getf engine :package))))
+               (list (funcall row "checkout" (funcall code (getf engine :path)))
+                     (funcall row "checkout revision" (funcall code (or (getf engine :git-rev) "unknown")))
+                     (funcall row "uncommitted changes" (funcall code (if (getf engine :git-dirty) "yes" "no")))
+                     (funcall row "runtime package" (funcall code (getf engine :runtime-package)))
+                     (funcall row "runtime pin" (funcall code (getf engine :runtime-rev))))))))
+
+(defun engine-disclosure-blocks (score)
+  (let ((engine (getf score :engine)))
+    (when (eq :common-term-engine (getf score :backend))
+      (list (list :paragraph
+                  (inlines (list :strong "Engine only, not the common-term terminal.")
+                           " " (or (getf engine :disclosure) *common-term-engine-disclosure*)
+                           " " *common-term-maintainer-disclosure*))))))
+
 (defun probe-table (score)
   (let ((probe (getf score :probe)))
     (flet ((row (label value) (list (inlines label) value))
@@ -885,6 +942,7 @@
                        (verbatim "~:[unknown~;~:*~{~D rows × ~D columns~}~@[, ~A~]~]"
                                  (getf probe :geometry)
                                  (geometry-source-text (getf probe :geometry-source)))))
+                  (engine-probe-rows (getf score :engine) #'row #'code)
                   (and (wire-level probe)
                        (list (row "DEC level claimed on the wire" (verbatim "Level ~D" (wire-level probe)))))
                   (loop for (key value) on (probe-route-plist probe) by #'cddr
@@ -948,6 +1006,7 @@
      :blocks
      (append
       (list (list :heading 1 (inlines (scorecard-title score))))
+      (engine-disclosure-blocks score)
       (when (getf score :subject-explain)
         (list (list :paragraph (inlines (getf score :subject-explain)))))
       (list (list :paragraph (inlines (outcome-count-sentence behaviours)))

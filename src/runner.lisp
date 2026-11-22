@@ -37,6 +37,7 @@
   max-level
   routes
   (backend :tty)
+  engine
   capture-command
   probe
   standard-id
@@ -1475,16 +1476,31 @@
       (error 'run-aborted :message (format nil "probe error: ~A" (getf probe :error))))
     (setf (session-probe-result session) probe)))
 
+(defun with-assumed-behaviours (entries behaviour-ids)
+  (let ((by-id (make-hash-table :test 'equal))
+        (selected (make-hash-table :test 'equal)))
+    (dolist (entry entries)
+      (setf (gethash (behaviour-id (resolved-behaviour entry)) by-id) entry))
+    (labels ((select (id)
+               (let ((entry (gethash id by-id)))
+                 (when (and entry (not (gethash id selected)))
+                   (setf (gethash id selected) t)
+                   (mapc #'select (behaviour-assumes (resolved-behaviour entry)))))))
+      (mapc #'select behaviour-ids))
+    (remove-if-not (lambda (entry) (gethash (behaviour-id (resolved-behaviour entry)) selected))
+                   entries)))
+
 (defun run-standard (catalog subject-id standard-id session
-                     &key include-draft no-probe max-level (run-id (make-run-id))
+                     &key include-draft no-probe max-level (run-id (make-run-id)) only-behaviours
                        (nixpkgs (locked-nixpkgs-revision (catalog-root catalog)))
                        (catalog-rev (catalog-revision (catalog-root catalog))))
   (let* ((subject (find-subject catalog subject-id))
          (standard (find-standard catalog standard-id))
-         (entries (remove-if-not (lambda (entry)
-                                   (runnable-p (resolved-behaviour entry) include-draft))
-                                 (effective-behaviours catalog (standard-id standard)
-                                                       :bindings (subject-claim-bindings subject (standard-id standard)))))
+         (runnable (remove-if-not (lambda (entry)
+                                    (runnable-p (resolved-behaviour entry) include-draft))
+                                  (effective-behaviours catalog (standard-id standard)
+                                                        :bindings (subject-claim-bindings subject (standard-id standard)))))
+         (entries (if only-behaviours (with-assumed-behaviours runnable only-behaviours) runnable))
          (version (resolve-subject-version catalog subject))
          (probe (start-probe session (or no-probe (subject-no-probe subject)) max-level))
          (initial-probe probe)

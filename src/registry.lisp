@@ -503,8 +503,12 @@
                                          (append (getf plan :subjects)
                                                  (mapcar #'cross-check-subject
                                                          (data-list-or-nil (getf plan :cross-check)))))))
-                 (and unknown
-                      (format nil ":reference-impl names ~{~(~A~)~^, ~}, not in subjects/" unknown))))))))
+                 (cond (unknown
+                        (format nil ":reference-impl names ~{~(~A~)~^, ~}, not in subjects/" unknown))
+                       ((some (lambda (id) (engine-only-subject-p catalog id))
+                              (append (getf plan :subjects)
+                                      (mapcar #'cross-check-subject (data-list-or-nil (getf plan :cross-check)))))
+                        ":reference-impl names an engine-only subject; engine results never verify or cross-check a behaviour"))))))))
 
 (defun data-list-or-nil (x)
   (and (proper-list-p x) x))

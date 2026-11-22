@@ -15,7 +15,9 @@
   (let ((run (apply #'runner-run catalog fake-initargs)))
     (setf (t::run-id run) run-id
           (t::run-subject run) subject)
-    run))
+    (dolist (result (t::run-results run) run)
+      (setf (t::result-subject result) subject
+            (t::result-run-id result) run-id))))
 
 (defun report-run-path (root subject name)
   (merge-pathnames (format nil "results/~A/~A.lisp" subject name) root))

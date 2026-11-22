@@ -110,6 +110,28 @@
   (t::make-known :subject "tmux-in-xterm" :version "3.8"
                  :entries (mapcar (lambda (entry) (apply #'t::make-known-entry entry)) entries)))
 
+(define-test run-file-rejects-foreign-results
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((pathname (merge-pathnames "run.lisp" directory)))
+      (flet ((write-with (subject run-id)
+               (let* ((run (results-sample-run))
+                      (result (first (t::run-results run))))
+                 (setf (t::result-subject result) subject
+                       (t::result-run-id result) run-id)
+                 (t::write-run run pathname))))
+        (write-with "common-term-engine" "2026-11-15T201405Z-7f3a")
+        (true (search "names subject common-term-engine"
+                      (handler-case (progn (t::read-run pathname) nil)
+                        (t::data-error (condition) (t::ttest-error-message condition)))))
+        (write-with "tmux-in-xterm" "2026-11-22T100000Z-eeee")
+        (true (search "run 2026-11-22T100000Z-eeee, but the file is run 2026-11-15T201405Z-7f3a"
+                      (handler-case (progn (t::read-run pathname) nil)
+                        (t::data-error (condition) (t::ttest-error-message condition)))))
+        (write-with nil nil)
+        (is = 3 (length (t::run-results (t::read-run pathname))))
+        (is eq nil (t::result-subject (first (t::run-results (t::read-run pathname)))))))))
+
 (define-test known-file-round-trip
   :parent "results"
   (with-results-directory (directory)
