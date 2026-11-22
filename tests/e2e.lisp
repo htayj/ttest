@@ -971,3 +971,12 @@
                    (t::e2e-context-value context :x11-lock-restoration)))))
       (setf (symbol-function 't::e2e-x11-request) command
             (symbol-function 't::e2e-x11-device) device))))
+
+(define-test e2e-animation-helper-timeout-covers-encoding
+  :parent e2e
+  (let* ((animation '(:frames 41 :interval-ms 100))
+         (capture 4.1)
+         (idle-encoding 3.6))
+    (true (> (t::e2e-animation-helper-timeout animation)
+             (+ capture 4 (* 4 t::*e2e-animation-encode-limit-seconds*) -0.001)))
+    (true (> t::*e2e-animation-encode-limit-seconds* (* 4 idle-encoding)))))

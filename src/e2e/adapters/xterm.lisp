@@ -483,6 +483,13 @@
       (prog1 (read stream)
         (unless (eq :eof (read stream nil :eof)) (control-fail "Extra animation metadata"))))))
 
+(defparameter *e2e-animation-encode-limit-seconds* 30)
+
+(defun e2e-animation-helper-timeout (animation)
+  (+ (/ (* (getf animation :frames) (getf animation :interval-ms)) 1000)
+     4
+     (* 4 *e2e-animation-encode-limit-seconds*)))
+
 (defun e2e-x11-animation (context request)
   (let* ((start (get-internal-real-time))
          (epoch (e2e-context-value context :geometry-epoch 0))
@@ -506,10 +513,11 @@
     (multiple-value-bind (output errors status)
         (uiop:run-program
          (e2e-supervised-command
-          (append (list "timeout" (format nil "~,3F" (+ 4 (/ (* (getf animation :frames) (getf animation :interval-ms)) 1000)))
+          (append (list "timeout" (format nil "~,3F" (e2e-animation-helper-timeout animation))
                         "bash" (namestring (merge-pathnames "scripts/capture-animation.sh" (system-root)))
                         "--admitted" "--window" id "--crop" (format nil "~{~D~^,~}" crop)
-                        "--epoch" (princ-to-string epoch))
+                        "--epoch" (princ-to-string epoch)
+                        "--encode-limit" (princ-to-string *e2e-animation-encode-limit-seconds*))
                   (rest (capture-command-arguments nil stem animation))))
          :output :string :error-output :string :ignore-error-status t)
       (declare (ignore output))
