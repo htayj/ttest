@@ -610,18 +610,80 @@
                                   :name (format nil "known-~A" standard-id) :type "lisp")
                    root))
 
-(defun rewrite-cards (catalog root out-directory)
+(defun completion-covered-records (path)
+  (when (probe-file (e2e-completion-path path))
+    (getf (e2e-read-completion path) :files)))
+
+(defun copy-sealed-file (record directory destination)
+  (let ((source (merge-pathnames (uiop:parse-unix-namestring (getf record :path)) directory)))
+    (unless (equal record (e2e-completion-record directory (getf record :path)))
+      (control-fail "~A no longer matches its completion manifest" (namestring source)))
+    (unless (equal (probe-file destination) (truename source))
+      (ensure-directories-exist destination)
+      (uiop:copy-file source destination))
+    destination))
+
+(defun rewrite-cards (catalog root out-directory &optional (current-cards (current-scorecards catalog root)))
   (loop for path in (run-pathnames root)
         for run = (read-run path)
+        for directory = (uiop:pathname-directory-pathname path)
+        for covered = (completion-covered-records path)
         for known-path = (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))
         for score = (score-with-known run catalog (and known-path (read-known known-path)))
         for card = (merge-pathnames (uiop:parse-unix-namestring
                                      (root-relative (sibling-pathname path ".card.md") root))
                                     out-directory)
-        do (write-text-file card (scorecard-markdown score :card-directory
-                                                     (uiop:pathname-directory-pathname path)))
-        unless (run-e2e run)
-          do (write-text-file (make-pathname :type "txt" :defaults card) (scorecard-text score))
+        for text = (make-pathname :type "txt" :defaults card)
+        for sealed-card = (find (file-namestring card) covered :key (lambda (record) (getf record :path)) :test #'string=)
+        for sealed-text = (find (file-namestring text) covered :key (lambda (record) (getf record :path)) :test #'string=)
+        if sealed-card
+          do (copy-sealed-file sealed-card directory card)
+        else
+          do (write-text-file card (scorecard-markdown score :card-directory directory))
+          and collect card into cards
+        if sealed-text
+          do (copy-sealed-file sealed-text directory text)
+        else unless (run-e2e run)
+          do (write-text-file text (scorecard-text score))
+        finally (return (append cards (write-current-cards catalog root out-directory current-cards)))))
+
+(defun test-behaviour-id (test-id)
+  (subseq test-id 0 (position #\# test-id)))
+
+(defun composite-known-comparison (score catalog known)
+  (when known
+    (let ((present (mapcar #'result-test-id (run-results (getf score :composite-run))))
+          (mismatches '())
+          (blocked '()))
+      (dolist (source (getf score :sources))
+        (let* ((selected (run-results (getf source :run)))
+               (ids (mapcar #'result-test-id selected))
+               (behaviours (mapcar #'result-behaviour-id selected)))
+          (multiple-value-bind (source-mismatches source-blocked)
+              (compare-known (read-run (getf source :path)) known catalog)
+            (dolist (mismatch source-mismatches)
+              (when (if (eq :missing (third mismatch))
+                        (member (test-behaviour-id (first mismatch)) behaviours :test #'equal)
+                        (member (first mismatch) ids :test #'equal))
+                (push mismatch mismatches)))
+            (dolist (entry source-blocked)
+              (when (member (first entry) ids :test #'equal)
+                (push entry blocked))))))
+      (dolist (entry (known-entries known))
+        (let ((id (known-entry-test-id entry)))
+          (unless (or (member id present :test #'equal) (assoc id mismatches :test #'equal))
+            (push (list id (known-entry-outcome entry) :missing) mismatches))))
+      (list :known-mismatches (nreverse mismatches) :prerequisite-blocked (nreverse blocked)))))
+
+(defun write-current-cards (catalog root out-directory current-cards)
+  (loop for current in current-cards
+        for card = (merge-pathnames (uiop:parse-unix-namestring (getf current :card)) out-directory)
+        for score = (getf current :score)
+        for run = (getf score :composite-run)
+        for known-path = (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))
+        do (write-text-file card (scorecard-markdown (append score (composite-known-comparison
+                                                                    score catalog (and known-path (read-known known-path))))
+                                                     :card-directory (uiop:pathname-directory-pathname card)))
         collect card))
 
 (defun command-report (arguments)
@@ -631,12 +693,13 @@
            (out (if (getf options :out)
                     (user-pathname (getf options :out))
                     (merge-pathnames "README.md" root))))
-      (let ((catalog (load-catalog root)))
+      (let* ((catalog (load-catalog root))
+             (cards (current-scorecards catalog root)))
         (write-acquisition-cards catalog root (uiop:pathname-directory-pathname out))
-        (write-text-file out (readme-text catalog root))
+        (write-text-file out (readme-text catalog root cards))
         (format t "~A written~%" (uiop:native-namestring out))
         (format t "~D scorecard~:P rewritten~%"
-                (length (rewrite-cards catalog root (uiop:pathname-directory-pathname out)))))
+                (length (rewrite-cards catalog root (uiop:pathname-directory-pathname out) cards))))
       0)))
 
 (defun command-site (arguments)

@@ -375,6 +375,44 @@
                       (report-run-path root "common-term-engine" "run-old"))
         (true (t::latest-runs catalog root))))))
 
+(defun drop-behaviour-results (run behaviour-id)
+  (setf (t::run-results run)
+        (remove behaviour-id (t::run-results run) :key #'t::result-behaviour-id :test #'string=))
+  run)
+
+(define-test engine-current-scorecards-guard-every-source
+  :parent common-term-engine
+  (let ((catalog (with-engine-subject (report-catalog))))
+    (with-results-directory (root)
+      (site-fixture root catalog)
+      (publication-tree root)
+      (t::write-run (drop-behaviour-results (engine-run catalog) "ecma-48/cursor/cup")
+                    (report-run-path root "common-term-engine" "run-e"))
+      (let* ((card (find "common-term-engine" (t::current-scorecards catalog root)
+                         :key (lambda (card) (t::run-subject (getf card :run))) :test #'string=))
+             (markdown (t::scorecard-markdown (getf card :score))))
+        (true card)
+        (true (search "**Engine only, not the common-term terminal.**" markdown))
+        (true (search "**Engine only, not the common-term terminal:** engine `fake-engine-1`" markdown) markdown))
+      (let ((old (report-run-path root "common-term-engine" "run-old")))
+        (t::write-run (engine-run catalog :run-id "2026-11-22T090000Z-dddd"
+                                          :engine (engine-provenance :rev "3333333333333333333333333333333333333333"))
+                      old)
+        (true (search "does not match this tree's pin"
+                      (transport-error-text (lambda () (t::current-scorecards catalog root)))))
+        (delete-file old))
+      (let ((filed (report-run-path root "xterm-102" "run-engine")))
+        (t::write-run (engine-run catalog :subject "xterm-102" :run-id "2026-11-23T090000Z-cccc") filed)
+        (true (search "never filed under another subject"
+                      (transport-error-text (lambda () (t::current-scorecards catalog root)))))
+        (delete-file filed))
+      (let ((dev (report-run-path root "common-term-engine" "run-dev")))
+        (t::write-run (engine-run catalog :run-id "2026-11-22T080000Z-bbbb" :engine (engine-provenance :dev t)) dev)
+        (true (search "dev runs stay in scratch"
+                      (transport-error-text (lambda () (t::current-scorecards catalog root)))))
+        (delete-file dev))
+      (true (t::current-scorecards catalog root)))))
+
 (define-test engine-captures-are-never-exemplars
   :parent common-term-engine
   (let ((catalog (with-engine-subject (report-catalog))))

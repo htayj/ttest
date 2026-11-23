@@ -4,7 +4,7 @@ The terminal-emulation library from the Ghostty project, driven directly by ttes
 
 This run recorded outcomes for 110 behaviours: 87 pass, 14 fail, 1 unsupported, 8 unobservable.
 
-<sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt102` · run `2026-11-15T225943Z-f4f4`</sub>
+<sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt102`</sub>
 
 ## Summary
 
@@ -171,6 +171,14 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 <sub>`ecma-48/controls/bs-moves-back-one-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/bs-moves-back-one-position#interior` ✅, `ecma-48/controls/bs-moves-back-one-position#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-controls-cr-moves-to-line-home"></a>
 
 ## ✅ Returning to the start of a line
@@ -220,6 +228,14 @@ With the line starting at the left edge, a carriage return sends the cursor back
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
 <sub>`ecma-48/controls/cr-moves-to-line-home` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/cr-moves-to-line-home#interior` ✅, `ecma-48/controls/cr-moves-to-line-home#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-controls-lf-moves-to-following-line"></a>
 
@@ -271,6 +287,14 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 <sub>`ecma-48/controls/lf-moves-to-following-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/lf-moves-to-following-line#interior` ✅, `ecma-48/controls/lf-moves-to-following-line#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-controls-vt-preserves-character-position"></a>
 
 ## ✅ Keeping the column during a vertical tab
@@ -320,6 +344,14 @@ This old printer control asks for the next line tabulation stop. The character p
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
 <sub>`ecma-48/controls/vt-preserves-character-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/vt-preserves-character-position#column` ✅, `ecma-48/controls/vt-preserves-character-position#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-controls-ff-preserves-character-position"></a>
 
@@ -371,6 +403,14 @@ This old printer control asks for the page home line of the next form or page. T
 
 <sub>`ecma-48/controls/ff-preserves-character-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/ff-preserves-character-position#column` ✅, `ecma-48/controls/ff-preserves-character-position#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-cursor-cup"></a>
 
 ## ✅ Jumping the cursor to a row and column
@@ -420,6 +460,14 @@ A program can tell the terminal to move the cursor straight to a given row and c
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
 <sub>`ecma-48/cursor/cup` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup#positions` ✅, `ecma-48/cursor/cup#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-cursor-cup-default-parameters"></a>
 
@@ -471,6 +519,14 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 <sub>`ecma-48/cursor/cup-default-parameters` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup-default-parameters#no-parameters` ✅, `ecma-48/cursor/cup-default-parameters#empty-line` ✅, `ecma-48/cursor/cup-default-parameters#empty-column` ✅, `ecma-48/cursor/cup-default-parameters#trailing-column-omitted` ✅, `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-cursor-cuu-moves-cursor-up"></a>
 
 ## ✅ Moving the cursor up
@@ -520,6 +576,14 @@ A program can move the cursor up a given number of rows while it stays in the sa
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
 <sub>`ecma-48/cursor/cuu-moves-cursor-up` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cuu-moves-cursor-up#by-count` ✅, `ecma-48/cursor/cuu-moves-cursor-up#no-parameter` ✅, `ecma-48/cursor/cuu-moves-cursor-up#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-cursor-cud-moves-cursor-down"></a>
 
@@ -571,6 +635,14 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 <sub>`ecma-48/cursor/cud-moves-cursor-down` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cud-moves-cursor-down#by-count` ✅, `ecma-48/cursor/cud-moves-cursor-down#no-parameter` ✅, `ecma-48/cursor/cud-moves-cursor-down#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-cursor-cuf-moves-cursor-right"></a>
 
 ## ✅ Moving the cursor right
@@ -620,6 +692,14 @@ A program can move the cursor a given number of columns to the right on the same
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
 <sub>`ecma-48/cursor/cuf-moves-cursor-right` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cuf-moves-cursor-right#by-count` ✅, `ecma-48/cursor/cuf-moves-cursor-right#no-parameter` ✅, `ecma-48/cursor/cuf-moves-cursor-right#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-cursor-cub-moves-cursor-left"></a>
 
@@ -671,6 +751,14 @@ A program can move the cursor a given number of columns to the left on the same 
 
 <sub>`ecma-48/cursor/cub-moves-cursor-left` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cub-moves-cursor-left#by-count` ✅, `ecma-48/cursor/cub-moves-cursor-left#no-parameter` ✅, `ecma-48/cursor/cub-moves-cursor-left#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-cursor-hvp-moves-cursor-to-line-and-column"></a>
 
 ## ✅ Jumping the cursor to a row and column (second form)
@@ -720,6 +808,14 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
 <sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#positions` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#no-parameters` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#empty-line` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#column-omitted` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-edit-dch-deletes-characters"></a>
 
@@ -771,6 +867,17 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 <sub>`ecma-48/edit/dch-deletes-characters` · status verified-provisional · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: (:route :grid)
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: (:route :grid)
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: (:route :grid)
+
+</details>
+
 <a id="ecma-48-edit-il-inserts-blank-lines"></a>
 
 ## ✅ Inserting blank rows
@@ -820,6 +927,14 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
 <sub>`ecma-48/edit/il-inserts-blank-lines` · status verified-provisional · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-edit-dl-deletes-lines"></a>
 
@@ -871,6 +986,14 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 <sub>`ecma-48/edit/dl-deletes-lines` · status verified-provisional · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-edit-irm-inserts-written-characters"></a>
 
 ## ✅ Typing in insert mode
@@ -920,6 +1043,17 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
 <sub>`ecma-48/edit/irm-inserts-written-characters` · status verified-provisional · tests `ecma-48/edit/irm-inserts-written-characters#insert` ✅, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: (:route :grid)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: (:route :grid)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: (:route :grid)
+
+</details>
 
 <a id="ecma-48-erase-ed-zero-erases-to-end-of-screen"></a>
 
@@ -971,6 +1105,14 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 <sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status verified-provisional · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-erase-ed-one-erases-from-start-of-screen"></a>
 
 ## ✅ Erasing from the top of the screen to the cursor
@@ -1020,6 +1162,14 @@ A program can wipe everything from the top-left corner of the screen up to the c
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
 <sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status verified-provisional · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-erase-ed-two-erases-whole-screen"></a>
 
@@ -1071,6 +1221,14 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 <sub>`ecma-48/erase/ed-two-erases-whole-screen` · status verified-provisional · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-erase-el-zero-erases-to-end-of-line"></a>
 
 ## ✅ Erasing from the cursor to the end of the row
@@ -1120,6 +1278,14 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
 <sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status verified-provisional · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-erase-el-one-erases-from-start-of-line"></a>
 
@@ -1171,6 +1337,14 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 <sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status verified-provisional · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-erase-el-two-erases-whole-line"></a>
 
 ## ✅ Erasing the whole row
@@ -1220,6 +1394,14 @@ A program can wipe the entire row the cursor is on without touching any other ro
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
 <sub>`ecma-48/erase/el-two-erases-whole-line` · status verified-provisional · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -1271,6 +1453,14 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 <sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-reports-da-request-answered"></a>
 
 ## ✅ Asking the terminal what kind of device it is
@@ -1320,6 +1510,14 @@ A program can ask the terminal to identify itself, and the terminal answers with
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
 <sub>`ecma-48/reports/da-request-answered` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/da-request-answered#no-parameter` ✅, `ecma-48/reports/da-request-answered#zero-parameter` ✅, `ecma-48/reports/da-request-answered#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-reports-dsr-five-answered-with-status"></a>
 
@@ -1371,6 +1569,14 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 <sub>`ecma-48/reports/dsr-five-answered-with-status` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/dsr-five-answered-with-status#answered` ✅, `ecma-48/reports/dsr-five-answered-with-status#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-scroll-nel-moves-to-start-of-next-line"></a>
 
 ## ✅ Going to the start of the next row in one step
@@ -1420,6 +1626,14 @@ A program can move the cursor to the start of the next row with a single code, d
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
 <sub>`ecma-48/scroll/nel-moves-to-start-of-next-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/scroll/nel-moves-to-start-of-next-line#one-step` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#two-steps` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-scroll-ri-moves-cursor-up-one-line"></a>
 
@@ -1471,6 +1685,14 @@ A program can step the cursor up one row in the same column with a single code, 
 
 <sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/scroll/ri-moves-cursor-up-one-line#one-step` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#three-steps` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-sgr-sgr-one-selects-bold"></a>
 
 ## ✅ Bold text
@@ -1520,6 +1742,16 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
 <sub>`ecma-48/sgr/sgr-one-selects-bold` · status verified-provisional · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅, `ecma-48/sgr/sgr-one-selects-bold#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
+
+</details>
 
 <a id="ecma-48-sgr-sgr-four-selects-underline"></a>
 
@@ -1571,6 +1803,16 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 <sub>`ecma-48/sgr/sgr-four-selects-underline` · status verified-provisional · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅, `ecma-48/sgr/sgr-four-selects-underline#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
+
+</details>
+
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
 ## ✅ Blinking text
@@ -1620,6 +1862,16 @@ A program can make whatever it writes next blink, until it switches blinking off
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
 <sub>`ecma-48/sgr/sgr-five-selects-blink` · status verified-provisional · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ✅, `ecma-48/sgr/sgr-five-selects-blink#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss)
+
+</details>
 
 <a id="ecma-48-sgr-sgr-seven-selects-negative-image"></a>
 
@@ -1671,6 +1923,16 @@ A program can swap the text and background colours for whatever it writes next, 
 
 <sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status verified-provisional · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
+
+</details>
+
 <a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
 
 ## ✅ Switching all text styles off at once
@@ -1720,6 +1982,17 @@ A program can switch off bold, underline, blinking and reverse video all at once
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
 <sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status verified-provisional · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss)
+
+</details>
 
 <a id="ecma-48-tabs-hts-sets-tab-stop"></a>
 
@@ -1771,6 +2044,14 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 <sub>`ecma-48/tabs/hts-sets-tab-stop` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/hts-sets-tab-stop#tab-reaches-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#from-between-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-tabs-tbc-zero-clears-stop-at-cursor"></a>
 
 ## ✅ Removing one tab stop
@@ -1820,6 +2101,14 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
 <sub>`ecma-48/tabs/tbc-zero-clears-stop-at-cursor` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#zero-parameter` ✅, `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-tabs-tbc-no-parameter-means-zero"></a>
 
@@ -1876,6 +2165,14 @@ When a program sends the code for removing tab stops without a number, the termi
 
 <sub>`ecma-48/tabs/tbc-no-parameter-means-zero` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-no-parameter-means-zero#no-parameter` ❌, `ecma-48/tabs/tbc-no-parameter-means-zero#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-tabs-tbc-three-clears-all-stops"></a>
 
 ## ✅ Removing all tab stops
@@ -1925,6 +2222,14 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
 <sub>`ecma-48/tabs/tbc-three-clears-all-stops` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-three-clears-all-stops#only-new-stop-remains` ✅, `ecma-48/tabs/tbc-three-clears-all-stops#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-35-designation-scs-into-g0-takes-effect-at-once"></a>
 
@@ -1976,6 +2281,16 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 <sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status verified-provisional · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :grid)
+
+</details>
+
 <a id="ecma-35-designation-scs-into-g1-waits-for-shift-out"></a>
 
 ## ✅ Loading the second character set does not switch to it
@@ -2025,6 +2340,16 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
 <sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status verified-provisional · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :grid)
+
+</details>
 
 <a id="ecma-35-designation-locking-shifts-invoke-g0-and-g1"></a>
 
@@ -2076,6 +2401,16 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 <sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status verified-provisional · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :grid)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :grid)
+
+</details>
+
 <a id="ecma-35-designation-designation-survives-locking-shifts"></a>
 
 ## ✅ Switching sets does not forget what was loaded
@@ -2125,6 +2460,16 @@ Flipping back and forth between the two character-set slots does not empty them:
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
 <sub>`ecma-35/designation/designation-survives-locking-shifts` · status verified-provisional · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :grid)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :grid)
+
+</details>
 
 <a id="dec-vt52-cursor-cursor-moves-stop-at-edges"></a>
 
@@ -2186,6 +2531,21 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 <sub>`dec-vt52/cursor/cursor-moves-stop-at-edges` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/cursor-moves-stop-at-edges#up` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#down` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#right` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#left` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge` ❌, `dec-vt52/cursor/cursor-moves-stop-at-edges#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#up`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#down`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#right`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#left`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-cursor-esc-h-homes-cursor"></a>
 
 ## ❌ The VT52 home command
@@ -2240,6 +2600,16 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 [Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
 
 <sub>`dec-vt52/cursor/esc-h-homes-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-h-homes-cursor#from-middle` ❌, `dec-vt52/cursor/esc-h-homes-cursor#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#from-middle`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-cursor-esc-y-addresses-line-and-column"></a>
 
@@ -2298,6 +2668,18 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 <sub>`dec-vt52/cursor/esc-y-addresses-line-and-column` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-addresses-line-and-column#middle` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-cursor-esc-y-ignores-out-of-range-values"></a>
 
 ## ❔ A VT52 jump past the edge keeps that coordinate
@@ -2350,11 +2732,20 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: reprobed after DECSCL: level 2
+- Test *demo*: this could not be checked
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
 <sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ❔, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ❔, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-cursor-esc-i-moves-cursor-up"></a>
 
@@ -2410,6 +2801,16 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 [Compare with the original](../../library/dec-vt52/cursor/esc-i-moves-cursor-up/README.md)
 
 <sub>`dec-vt52/cursor/esc-i-moves-cursor-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-i-moves-cursor-up#one-line` ❌, `dec-vt52/cursor/esc-i-moves-cursor-up#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#one-line`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-erase-esc-j-erases-to-end-of-screen"></a>
 
@@ -2467,6 +2868,17 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 <sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❌, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-erase-esc-k-erases-to-end-of-line"></a>
 
 ## ❌ The VT52 erase to the end of the line
@@ -2523,6 +2935,17 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 <sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❌, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-modes-esc-less-than-returns-to-ansi-mode"></a>
 
 ## ❔ Leaving VT52 mode
@@ -2575,11 +2998,20 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: reprobed after DECSCL: level 2
+- Test *demo*: this could not be checked
 
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
 
 <sub>`dec-vt52/modes/esc-less-than-returns-to-ansi-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works` ❔, `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-reports-esc-z-identifies-as-vt52"></a>
 
@@ -2636,6 +3068,16 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 <sub>`dec-vt52/reports/esc-z-identifies-as-vt52` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/reports/esc-z-identifies-as-vt52#answered` 🚫, `dec-vt52/reports/esc-z-identifies-as-vt52#demo` 🚫</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#answered`: no reply before the sentinel; reprobed after DECSCL: level 2
+- Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#demo`: no reply before the sentinel; reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-scroll-esc-i-at-top-scrolls-down"></a>
 
 ## ❌ The VT52 reverse line feed scrolls back at the top
@@ -2691,6 +3133,16 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 <sub>`dec-vt52/scroll/esc-i-at-top-scrolls-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls` ❌, `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt100-charset-special-graphics-draws-lines"></a>
 
 ## ✅ Drawing boxes with the line-drawing characters
@@ -2741,6 +3193,16 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 <sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: (:route :grid)
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: (:route :grid)
+
+</details>
+
 <a id="dec-vt100-charset-scs-uk-set-shows-pound"></a>
 
 ## ✅ The British character set shows a pound sign for #
@@ -2789,7 +3251,16 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: (:route :grid)
+
+</details>
 
 <a id="dec-vt100-cursor-cup-clamps-to-screen"></a>
 
@@ -2841,6 +3312,14 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 <sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-cursor-cup-zero-parameter-means-one"></a>
 
 ## ✅ A zero row or column in a cursor jump means 1
@@ -2890,6 +3369,14 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 [Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
 
 <sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-zero-parameter-means-one#both-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#line-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#column-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-cursor-cup-honours-origin-mode"></a>
 
@@ -2941,6 +3428,14 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 <sub>`dec-vt100/cursor/cup-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-honours-origin-mode#relative-line` ✅, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` ✅, `dec-vt100/cursor/cup-honours-origin-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-cursor-cuu-stops-at-top-margin"></a>
 
 ## ✅ Moving the cursor up stops at the top of the scrolling region
@@ -2990,6 +3485,14 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 [Compare with the original](../../library/dec-vt100/cursor/cuu-stops-at-top-margin/README.md)
 
 <sub>`dec-vt100/cursor/cuu-stops-at-top-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cuu-stops-at-top-margin#inside-region` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#screen-top` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#above-region` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-cursor-cud-stops-at-bottom-margin"></a>
 
@@ -3041,6 +3544,14 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 <sub>`dec-vt100/cursor/cud-stops-at-bottom-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#screen-bottom` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#below-region` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-cursor-cuf-stops-at-right-margin"></a>
 
 ## ✅ Moving the cursor right stops at the right edge
@@ -3090,6 +3601,14 @@ When a program moves the cursor right by more columns than are left on the line,
 [Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
 
 <sub>`dec-vt100/cursor/cuf-stops-at-right-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cuf-stops-at-right-margin#from-start-of-line` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#near-the-edge` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-cursor-cub-stops-at-left-margin"></a>
 
@@ -3141,6 +3660,14 @@ When a program moves the cursor left by more columns than there are, the termina
 
 <sub>`dec-vt100/cursor/cub-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cub-stops-at-left-margin#far-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#just-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-cursor-cursor-moves-treat-zero-as-one"></a>
 
 ## ✅ A cursor move of zero steps moves one step
@@ -3190,6 +3717,14 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-treat-zero-as-one/README.md)
 
 <sub>`dec-vt100/cursor/cursor-moves-treat-zero-as-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuu-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cud-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuf-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cub-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-cursor-cursor-moves-never-scroll"></a>
 
@@ -3241,6 +3776,14 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 <sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-cursor-bs-stops-at-left-margin"></a>
 
 ## ✅ Backspace in the first column stays put
@@ -3290,6 +3833,14 @@ Backspace moves the cursor one place to the left. In the first column there is n
 [Compare with the original](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md)
 
 <sub>`dec-vt100/cursor/bs-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/bs-stops-at-left-margin#at-column-one` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#several-past-the-edge` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-cursor-vt-and-ff-act-as-line-feed"></a>
 
@@ -3341,6 +3892,14 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 <sub>`dec-vt100/cursor/vt-and-ff-act-as-line-feed` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/vt-and-ff-act-as-line-feed#vt` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-cursor-decsc-saves-cursor-position"></a>
 
 ## ✅ Saving and restoring the cursor position
@@ -3391,6 +3950,14 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 <sub>`dec-vt100/cursor/decsc-saves-cursor-position` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-cursor-position#restores-position` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#after-writing` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
 
 ## ❔ Saving and restoring the text style
@@ -3439,12 +4006,23 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **Why this could not be scored**
 
-- Test *restores-reverse*: this could not be checked: no route: needs one of :checksum
-- Test *restores-plain*: this could not be checked: no route: needs one of :checksum
+- Test *restores-reverse*: the test could not read the screen to check this
+- Test *restores-plain*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
 <sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: attribute expectations skipped: the grid backend reports no attributes
+
+</details>
 
 <a id="dec-vt100-cursor-decsc-saves-character-set"></a>
 
@@ -3496,6 +4074,16 @@ The terminal also remembers which character set is in use when a program saves t
 
 <sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: (:route :grid)
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: (:route :grid)
+
+</details>
+
 <a id="dec-vt100-cursor-decsc-saves-origin-mode"></a>
 
 ## ✅ Saving and restoring origin mode
@@ -3545,6 +4133,14 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-origin-mode/README.md)
 
 <sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-erase-ed-leaves-cursor-in-place"></a>
 
@@ -3596,6 +4192,14 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 <sub>`dec-vt100/erase/ed-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-leaves-cursor-in-place#ed-default` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-zero` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-one` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-erase-ed-two-leaves-cursor-in-place"></a>
 
 ## ✅ Clearing the whole screen does not move the cursor
@@ -3646,6 +4250,14 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 <sub>`dec-vt100/erase/ed-two-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-two-leaves-cursor-in-place#mid-screen` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#last-line` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-erase-el-leaves-cursor-in-place"></a>
 
 ## ✅ Erasing part of a line leaves the cursor where it is
@@ -3695,6 +4307,14 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 [Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
 
 <sub>`dec-vt100/erase/el-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/el-leaves-cursor-in-place#el-zero` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-one` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-two` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-lines-decdwl-halves-line-width"></a>
 
@@ -3752,6 +4372,14 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 <sub>`dec-vt100/lines/decdwl-halves-line-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/decdwl-halves-line-width#usable-width` ❌, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in` ❌, `dec-vt100/lines/decdwl-halves-line-width#decswl-restores` ✅, `dec-vt100/lines/decdwl-halves-line-width#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-lines-decdhl-halves-line-width"></a>
 
 ## ❌ Double-height lines hold half as many characters
@@ -3807,6 +4435,14 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 [Compare with the original](../../library/dec-vt100/lines/decdhl-halves-line-width/README.md)
 
 <sub>`dec-vt100/lines/decdhl-halves-line-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/decdhl-halves-line-width#top-half` ❌, `dec-vt100/lines/decdhl-halves-line-width#bottom-half` ❌, `dec-vt100/lines/decdhl-halves-line-width#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-lines-erase-restores-single-width"></a>
 
@@ -3864,6 +4500,14 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <sub>`dec-vt100/lines/erase-restores-single-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/erase-restores-single-width#ed-two` ❔, `dec-vt100/lines/erase-restores-single-width#ed-zero-from-above` ❔, `dec-vt100/lines/erase-restores-single-width#demo` ❔</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-modes-deccolm-selects-column-count"></a>
 
 ## ❌ Switching between 80 and 132 columns
@@ -3918,6 +4562,14 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
 
 <sub>`dec-vt100/modes/deccolm-selects-column-count` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/deccolm-selects-column-count#set-gives-132` ❌, `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80` ✅, `dec-vt100/modes/deccolm-selects-column-count#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-modes-deccolm-clears-screen-and-homes"></a>
 
@@ -3975,6 +4627,14 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ❔</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-modes-lnm-applies-to-vt-and-ff"></a>
 
 ## ✅ New-line mode also applies to vertical tab and form feed
@@ -4025,6 +4685,14 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 <sub>`dec-vt100/modes/lnm-applies-to-vt-and-ff` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/lnm-applies-to-vt-and-ff#vt` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#ff` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-modes-decscnm-is-a-mode"></a>
 
 ## ✅ Switching the whole screen to dark-on-light
@@ -4074,6 +4742,14 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 [Compare with the original](../../library/dec-vt100/modes/decscnm-is-a-mode/README.md)
 
 <sub>`dec-vt100/modes/decscnm-is-a-mode` · status verified-provisional · tests `dec-vt100/modes/decscnm-is-a-mode#set` ✅, `dec-vt100/modes/decscnm-is-a-mode#reset` ✅, `dec-vt100/modes/decscnm-is-a-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-modes-decanm-reset-enters-vt52-mode"></a>
 
@@ -4130,6 +4806,16 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 <sub>`dec-vt100/modes/decanm-reset-enters-vt52-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up` ❌, `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up`: reprobed after DECSCL: level 2
+- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt100-reports-cpr-honours-origin-mode"></a>
 
 ## ✅ Cursor reports inside a scrolling region (origin mode)
@@ -4179,6 +4865,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
 <sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-reports-da1-vt100-parameters"></a>
 
@@ -4233,7 +4927,15 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 
 [Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102)
 
-<sub>`dec-vt100/reports/da1-vt100-parameters` · status Awaiting re-verification (recorded: verified-provisional) · overridden in dec-vt102 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified-provisional · overridden in dec-vt102 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-reset-ris-resets-margins-and-origin-mode"></a>
 
@@ -4285,6 +4987,14 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 <sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status verified-provisional · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-reset-decaln-fills-screen-with-e"></a>
 
 ## ✅ The screen-alignment test pattern
@@ -4334,6 +5044,14 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 [Compare with the original](../../library/dec-vt100/reset/decaln-fills-screen-with-e/README.md)
 
 <sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status verified-provisional · tests `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-reset-decaln-resets-margins-and-origin-mode"></a>
 
@@ -4385,6 +5103,14 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 <sub>`dec-vt100/reset/decaln-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reset/decaln-resets-margins-and-origin-mode#origin-mode-reset` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#margins-removed` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-scroll-decstbm-homes-cursor"></a>
 
 ## ✅ Setting a scrolling region sends the cursor home
@@ -4434,6 +5160,14 @@ A program can set aside a band of rows as a scrolling region, so that only those
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
 <sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-scroll-decstbm-rejects-single-line-region"></a>
 
@@ -4485,6 +5219,14 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 <sub>`dec-vt100/scroll/decstbm-rejects-single-line-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-scroll-decstbm-defaults-to-full-screen"></a>
 
 ## ✅ Leaving out the region's limits means the whole screen
@@ -4534,6 +5276,14 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md)
 
 <sub>`dec-vt100/scroll/decstbm-defaults-to-full-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-scroll-ind-moves-down-one-line"></a>
 
@@ -4585,6 +5335,14 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 <sub>`dec-vt100/scroll/ind-moves-down-one-line` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-moves-down-one-line#one-step` ✅, `dec-vt100/scroll/ind-moves-down-one-line#two-steps` ✅, `dec-vt100/scroll/ind-moves-down-one-line#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-scroll-ind-stays-on-bottom-margin"></a>
 
 ## ✅ Moving down at the bottom of the region keeps the cursor there
@@ -4634,6 +5392,14 @@ When the cursor is on the last row of the scrolling region and the program moves
 [Compare with the original](../../library/dec-vt100/scroll/ind-stays-on-bottom-margin/README.md)
 
 <sub>`dec-vt100/scroll/ind-stays-on-bottom-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-stays-on-bottom-margin#ind` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#nel` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#lf` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#screen-bottom` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-scroll-ind-scrolls-only-the-region"></a>
 
@@ -4685,6 +5451,14 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 <sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-scroll-ri-stays-on-top-margin"></a>
 
 ## ✅ Moving up at the top of the region keeps the cursor there
@@ -4734,6 +5508,14 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 [Compare with the original](../../library/dec-vt100/scroll/ri-stays-on-top-margin/README.md)
 
 <sub>`dec-vt100/scroll/ri-stays-on-top-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ri-stays-on-top-margin#at-top-margin` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#screen-top` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-scroll-ri-scrolls-only-the-region"></a>
 
@@ -4785,6 +5567,14 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 <sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-scroll-index-outside-region-never-scrolls"></a>
 
 ## ✅ Outside the scrolling region nothing scrolls
@@ -4835,6 +5625,14 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 <sub>`dec-vt100/scroll/index-outside-region-never-scrolls` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ind-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-sgr-sgr-attributes-combine"></a>
 
 ## ❔ Text styles add up
@@ -4883,12 +5681,23 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **Why this could not be scored**
 
-- Test *one-sgr*: this could not be checked: no route: needs one of :checksum
-- Test *separate-sgrs*: this could not be checked: no route: needs one of :checksum
+- Test *one-sgr*: the test could not read the screen to check this
+- Test *separate-sgrs*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
 <sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: attribute expectations skipped: the grid backend reports no attributes
+
+</details>
 
 <a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
 
@@ -4938,12 +5747,23 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **Why this could not be scored**
 
-- Test *after-cup*: this could not be checked: no route: needs one of :checksum
-- Test *after-cr-lf*: this could not be checked: no route: needs one of :checksum
+- Test *after-cup*: the test could not read the screen to check this
+- Test *after-cr-lf*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
 <sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: attribute expectations skipped: the grid backend reports no attributes
+
+</details>
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
@@ -4993,12 +5813,22 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: this could not be checked: no route: needs one of :checksum
-- Test *ed*: this could not be checked: no route: needs one of :checksum
+- Test *el*: the test could not read the screen to check this
+- Test *ed*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
 <sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum
+
+</details>
 
 <a id="dec-vt100-tabs-ht-stops-at-last-column"></a>
 
@@ -5050,6 +5880,14 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 <sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅, `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ✅, `dec-vt100/tabs/ht-stops-at-last-column#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-wrap-decawm-pending-wrap"></a>
 
 ## ✅ Writing in the last column waits before wrapping
@@ -5099,6 +5937,14 @@ With automatic wrapping on, a character written in the last column of a line sta
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
 
 <sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅, `dec-vt100/wrap/decawm-pending-wrap#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion"></a>
 
@@ -5150,6 +5996,14 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 <sub>`dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-wrap-pending-wrap-survives-sgr"></a>
 
 ## ✅ Changing the text style keeps a waiting wrap
@@ -5199,6 +6053,14 @@ Changing the text style, for example switching reverse video off, does not move 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
 
 <sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-wrap-decawm-reset-overwrites-last-column"></a>
 
@@ -5250,6 +6112,14 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 <sub>`dec-vt100/wrap/decawm-reset-overwrites-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#long-line` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt102-edit-dch-clamps-at-line-end"></a>
 
 ## ✅ Deleting more characters than the line has left
@@ -5298,7 +6168,18 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ✅, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status verified · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ✅, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: (:route :grid)
+
+</details>
 
 <a id="dec-vt102-edit-dch-leaves-cursor-in-place"></a>
 
@@ -5348,7 +6229,16 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 [Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status verified · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: (:route :grid)
+
+</details>
 
 <a id="dec-vt102-edit-dch-il-dl-zero-means-one"></a>
 
@@ -5407,6 +6297,16 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 
 <sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: (:route :grid)
+
+</details>
+
 <a id="dec-vt102-edit-il-dl-move-cursor-to-column-one"></a>
 
 ## ✅ Inserting or deleting a line sends the cursor to the start of the line
@@ -5457,6 +6357,14 @@ When a program inserts a blank line or deletes a line at the cursor, the cursor 
 
 <sub>`dec-vt102/edit/il-dl-move-cursor-to-column-one` · status draft · tests `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#il-inside-region` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl-inside-region` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt102-edit-il-stays-inside-scrolling-region"></a>
 
 ## ✅ Inserting lines inside a scrolling region
@@ -5505,7 +6413,15 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt102-edit-dl-stays-inside-scrolling-region"></a>
 
@@ -5555,7 +6471,15 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt102-edit-il-dl-ignored-outside-scrolling-region"></a>
 
@@ -5605,7 +6529,15 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status verified · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt102-edit-irm-drops-characters-past-right-edge"></a>
 
@@ -5655,7 +6587,18 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 [Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
 
-<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status verified · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: (:route :grid)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: (:route :grid)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: (:route :grid)
+
+</details>
 
 <a id="dec-vt102-edit-irm-cursor-advances-as-in-replace"></a>
 
@@ -5705,7 +6648,17 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
-<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status verified · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: (:route :grid)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: (:route :grid)
+
+</details>
 
 <a id="dec-vt102-reset-ris-resets-insert-mode"></a>
 
@@ -5755,7 +6708,16 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 
-<sub>`dec-vt102/reset/ris-resets-insert-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: (:route :grid)
+
+</details>
 
 ## The numbers
 
@@ -5777,15 +6739,15 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt102 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt102 | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt102 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Headline set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L1 dec-vt102 | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cumulative L1 | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -5793,9 +6755,9 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 90.3% (28/31) | 88.6% (31/35) | 35 | 28 | 3 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt102 (own) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | — (8/8, n<10) | 66.7% (8/12) | 12 | 8 | 0 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt102 | 90.2% (37/41) | 91.1% (41/45) | 45 | 37 | 4 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt102 (own) | 81.8% (9/11) | 100% (11/11) | 11 | 9 | 2 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | — (9/9, n<10) | 69.2% (9/13) | 13 | 9 | 0 | 0 | 0 | 4 | 0 | 0 |
 | ecma-48 (own) | 100% (15/15) | 100% (15/15) | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -5804,17 +6766,13 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 90.3% (28/31) | 88.6% (31/35) | 35 | 28 | 3 | 0 | 0 | 4 | 0 | 0 |
-| cumulative L1 | 90.3% (28/31) | 88.6% (31/35) | 35 | 28 | 3 | 0 | 0 | 4 | 0 | 0 |
+| L1 dec-vt102 | 90.2% (37/41) | 91.1% (41/45) | 45 | 37 | 4 | 0 | 0 | 4 | 0 | 0 |
+| cumulative L1 | 90.2% (37/41) | 91.1% (41/45) | 45 | 37 | 4 | 0 | 0 | 4 | 0 | 0 |
 
 ### Probe
 
 | | |
 |---|---|
-| run | `2026-11-15T225943Z-f4f4` |
-| backend | `ghostty-vt` |
-| nixpkgs | `d5cc6833999746cffdfe0598f7bc801a57b887a9` |
-| catalog | `739002e51c7d18af34dbd8ac1d17d20ea6d653ab` |
 | device attributes (DA1) | `?62;22c` |
 | secondary device attributes (DA2) | `>1;0;0c` |
 | version (XTVERSION) | `libghostty` |
@@ -5825,6 +6783,14 @@ Statuses counted: verified, verified-provisional, draft.
 | cursor and tab-stop report (DECRQPSR) | `:unanswered` |
 | xterm policy (OSC 60/61) | `nil` |
 | screen checksum (DECRQCRA) | `:unanswered` |
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 **How ttest looked at the terminal**
 

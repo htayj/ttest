@@ -971,3 +971,25 @@
                    (t::e2e-context-value context :x11-lock-restoration)))))
       (setf (symbol-function 't::e2e-x11-request) command
             (symbol-function 't::e2e-x11-device) device))))
+
+(define-test e2e-animation-helper-timeout-covers-encoding
+  :parent e2e
+  (let* ((animation '(:frames 41 :interval-ms 100))
+         (capture 4.1)
+         (idle-encoding 3.6))
+    (true (> (t::e2e-animation-helper-timeout animation)
+             (+ capture 4 (* 4 t::*e2e-animation-encode-limit-seconds*) -0.001)))
+    (true (> t::*e2e-animation-encode-limit-seconds* (* 4 idle-encoding)))))
+
+(define-test e2e-animation-control-deadlines-cover-encoding
+  :parent e2e
+  (let* ((animation '(:frames 41 :interval-ms 100))
+         (request (list :animation animation))
+         (message (t::control-plist-json request))
+         (controller (t::%make-controller)))
+    (is = 1291/10 (t::control-request-limit controller :screenshot request nil))
+    (is = 1291/10 (t::e2e-control-request-limit message))
+    (is = 1 (- (t::e2e-control-request-limit message) (t::e2e-animation-helper-timeout animation)))
+    (is = 5 (t::control-request-limit controller :screenshot nil nil))
+    (is = 5 (t::e2e-control-request-limit (t::control-plist-json nil)))
+    (is = 2 (t::control-request-limit controller :screenshot request 2))))

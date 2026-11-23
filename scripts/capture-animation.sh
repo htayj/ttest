@@ -10,6 +10,7 @@ for name in ('frames', 'interval-ms', 'period-ms', 'epoch'):
     parser.add_argument('--' + name, type=int, required=True)
 for name in ('region', 'crop', 'window'):
     parser.add_argument('--' + name, required=True)
+parser.add_argument('--encode-limit', type=int, default=30)
 parser.add_argument('stem')
 a = parser.parse_args()
 frames, interval, period = a.frames, a.interval_ms, a.period_ms
@@ -27,8 +28,8 @@ stem.parent.mkdir(parents=True, exist_ok=True)
 for suffix in ('.gif', '-poster.png', '.animation.lisp', '.timing.json', '.timestamps.lisp'):
     assert not pathlib.Path(str(stem) + suffix).exists(), 'capture name already exists'
 
-def run(argv):
-    result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=4)
+def run(argv, limit=4):
+    result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=limit)
     if result.returncode:
         raise RuntimeError(f'{argv[0]} exited {result.returncode}: {result.stderr.decode(errors="replace")}')
     return result.stdout
@@ -77,14 +78,14 @@ with tempfile.TemporaryDirectory(prefix='animation-', dir=stem.parent) as direct
         paths.append(str(path))
     palette = str(work / 'palette.png')
     palette_paths = list(dict(zip(images, paths)).values())
-    run(['magick', *palette_paths, '-append', '-colors', '256', '-unique-colors', palette])
+    run(['magick', *palette_paths, '-append', '-colors', '256', '-unique-colors', palette], a.encode_limit)
     command = ['magick']
     for index, path in enumerate(paths):
         delay = times[index + 1] - times[index] if index + 1 < frames else interval
         command += ['-delay', str(max(1, round(delay / 10))), path]
     output = str(work / 'output.gif')
-    run(command + ['+dither', '-remap', palette, '-loop', '0', '-strip', '-layers', 'OptimizeFrame', output])
-    encoded = run(['magick', output, '-coalesce', '-alpha', 'off', '-depth', '8', 'RGB:-'])
+    run(command + ['+dither', '-remap', palette, '-loop', '0', '-strip', '-layers', 'OptimizeFrame', output], a.encode_limit)
+    encoded = run(['magick', output, '-coalesce', '-alpha', 'off', '-depth', '8', 'RGB:-'], a.encode_limit)
     size = width * height * 3
     assert len(encoded) == frames * size, 'GIF frame count changed'
     encoded_regions = [target(encoded[i:i+size]) for i in range(0, len(encoded), size)]
@@ -93,7 +94,7 @@ with tempfile.TemporaryDirectory(prefix='animation-', dir=stem.parent) as direct
     data = pathlib.Path(output).read_bytes()
     assert len(data) <= int(os.environ.get('TTEST_ANIMATION_MAX_BYTES', '524288')), 'animation size ceiling'
     best = max(range(frames), key=lambda i: len(set(regions[i])))
-    run(['magick', paths[best], '-strip', 'PNG32:' + str(stem) + '-poster.png'])
+    run(['magick', paths[best], '-strip', 'PNG32:' + str(stem) + '-poster.png'], a.encode_limit)
     pathlib.Path(str(stem) + '.gif').write_bytes(data)
 ended = time.monotonic_ns()
 status = 'change-seen' if distinct > 1 else 'no-change'

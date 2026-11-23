@@ -99,6 +99,9 @@
       (ecase kind
         (:acquisition (format nil (if markdown "results/matrix/~A.md" "cards/matrix/~A.html") (first arguments)))
         (:generation (if markdown (first arguments) (format nil "cards/generations/~A/~A.txt" (second arguments) (third arguments))))
+        (:flavoured
+         (destructuring-bind (markdown-target html-target) arguments
+           (target-path (if markdown markdown-target html-target) flavour)))
         (:acquisition-file (if markdown
                                (first arguments)
                                (error "Acquisition file ~A is published only through the site resolver" (first arguments))))
@@ -152,9 +155,14 @@
                 (:br (write-string "<br>" stream))
                 (:marker (write-string (outcome-marker (first arguments)) stream))
                 (:outcome (write-string (markdown-outcome (first arguments)) stream))
-                (:thumbnail (let ((href (html-escape (funcall resolver (first arguments)))))
-                              (format stream "<a href=\"~A\"><img src=\"~A\" alt=\"~A\" width=\"~D\"></a>"
-                                      href href (html-escape (second arguments)) *thumbnail-width*)))
+                (:thumbnail (destructuring-bind (target alt &optional link) arguments
+                              (let ((image (format nil "<img src=\"~A\" alt=\"~A\" width=\"~D\">"
+                                                   (html-escape (funcall resolver target)) (html-escape alt)
+                                                   *thumbnail-width*))
+                                    (href (and link (funcall resolver link))))
+                                (if href
+                                    (format stream "<a href=\"~A\">~A</a>" (html-escape href) image)
+                                    (write-string image stream)))))
                 (:link (let ((href (funcall resolver (first arguments)))
                              (text (inner (rest arguments))))
                          (if href
@@ -202,6 +210,9 @@
            (format nil "![~A](~A)~%~@[~%*~A*~%~]"
                    (markdown-text alt) (funcall resolver target)
                    (and caption (text caption)))))
+        (:video
+         (destructuring-bind (target label) arguments
+           (format nil "[~A](~A)~%" (markdown-text label) (funcall resolver target))))
         (:details
          (destructuring-bind (summary body) arguments
            (let ((fence (code-fence body)))
@@ -209,6 +220,10 @@
                      (text summary) fence (fresh-line-text body) fence))))
         (:list
          (format nil "~{- ~A~%~}" (mapcar #'text (first arguments))))
+        (:about
+         (destructuring-bind (summary items) arguments
+           (format nil "<details><summary>~A</summary>~%~%~{- ~A~%~}~%</details>~%"
+                   (text summary) (mapcar #'text items))))
         (:code-block
          (let* ((body (first arguments))
                 (fence (code-fence body)))
@@ -255,9 +270,14 @@
                 (:sub (format stream "<small>~A</small>" (inner arguments)))
                 (:br (write-string "<br>" stream))
                 ((:marker :outcome) (write-string (html-outcome-badge (first arguments)) stream))
-                (:thumbnail (let ((href (html-escape (funcall resolver (first arguments)))))
-                              (format stream "<a class=\"thumbnail\" href=\"~A\"><img src=\"~A\" alt=\"~A\" width=\"~D\" loading=\"lazy\"></a>"
-                                      href href (html-escape (second arguments)) *thumbnail-width*)))
+                (:thumbnail (destructuring-bind (target alt &optional link) arguments
+                              (let ((source (html-escape (funcall resolver target)))
+                                    (href (and link (funcall resolver link))))
+                                (if href
+                                    (format stream "<a class=\"thumbnail\" href=\"~A\"><img src=\"~A\" alt=\"~A\" width=\"~D\" loading=\"lazy\"></a>"
+                                            (html-escape href) source (html-escape alt) *thumbnail-width*)
+                                    (format stream "<img class=\"thumbnail\" src=\"~A\" alt=\"~A\" width=\"~D\" loading=\"lazy\">"
+                                            source (html-escape alt) *thumbnail-width*)))))
                 (:link (let ((href (funcall resolver (first arguments)))
                              (text (inner (rest arguments))))
                          (if href
@@ -301,17 +321,25 @@
          (destructuring-bind (target alt &key caption poster) arguments
            (let ((source (html-escape (funcall resolver target))))
              (if poster
-                 (let ((still (html-escape (funcall resolver poster))))
-                   (format nil "<figure><style>@media print,(prefers-reduced-motion:reduce){.motion{display:none}.motion-poster{display:block!important}}</style><a href=\"~A\"><img class=\"motion\" src=\"~A\" alt=\"~A\" loading=\"lazy\"><img class=\"motion-poster\" style=\"display:none\" src=\"~A\" alt=\"Animation poster; open GIF to observe motion\"></a><figcaption>~@[~A · ~]<a href=\"~A\">Animation — open GIF</a></figcaption></figure>~%"
-                           source source (html-escape alt) still (and caption (text caption)) source))
-                 (format nil "<figure><a href=\"~A\"><img src=\"~A\" alt=\"~A\" loading=\"lazy\"></a><figcaption>~@[~A · ~]<a href=\"~A\">Open full size</a></figcaption></figure>~%"
-                         source source (html-escape alt) (and caption (text caption)) source)))))
+                 (format nil "<figure><style>.motion-play{display:none}@media print,(prefers-reduced-motion:reduce){.motion{display:none}.motion-poster{display:block!important}}@media not print and (prefers-reduced-motion:reduce){.motion-play{display:block}}</style><img class=\"motion\" src=\"~A\" alt=\"~A\" loading=\"lazy\"><img class=\"motion-poster\" style=\"display:none\" src=\"~A\" alt=\"Animation poster\"><details class=\"motion-play\"><summary>Play the animation</summary><img src=\"~A\" alt=\"~A\" loading=\"lazy\"></details>~@[<figcaption>~A</figcaption>~]</figure>~%"
+                         source (html-escape alt) (html-escape (funcall resolver poster)) source (html-escape alt)
+                         (and caption (text caption)))
+                 (format nil "<figure><img src=\"~A\" alt=\"~A\" loading=\"lazy\">~@[<figcaption>~A</figcaption>~]</figure>~%"
+                         source (html-escape alt) (and caption (text caption)))))))
+        (:video
+         (destructuring-bind (target label) arguments
+           (format nil "<figure><video controls preload=\"metadata\" src=\"~A\" aria-label=\"~A\"></video><figcaption>~A</figcaption></figure>~%"
+                   (html-escape (funcall resolver target)) (html-escape label) (html-escape label))))
         (:details
          (destructuring-bind (summary body) arguments
            (format nil "<details><summary>~A</summary><pre class=\"screen\">~A</pre></details>~%"
                    (text summary) (html-escape body))))
         (:list
          (format nil "<ul>~%~{<li>~A</li>~%~}</ul>~%" (mapcar #'text (first arguments))))
+        (:about
+         (destructuring-bind (summary items) arguments
+           (format nil "<details class=\"about\"><summary>~A</summary>~%<ul>~%~{<li>~A</li>~%~}</ul>~%</details>~%"
+                   (text summary) (mapcar #'text items))))
         (:code-block
          (format nil "<pre><code>~A</code></pre>~%" (html-escape (first arguments))))))))
 

@@ -1,0 +1,579 @@
+# How Alacritty in an isolated X11 window did against wcwidth specification (python-wcwidth, measured by ucs-detect)
+
+Alacritty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
+
+The newest results recorded outcomes for 12 behaviours: 6 pass, 6 fail.
+
+<sub>ttest scorecard · terminal `alacritty` 0.17.0 · standard `wcwidth-spec`</sub>
+
+Scope: cross-check only; this terminal does not declare this claim.
+
+## Summary
+
+| outcome | behaviour | what it means |
+|---|---|---|
+| ❌ fail | [Soft hyphen keeps a printable cell](#wcwidth-spec-width-exceptions) | The ruler starts at the sample's left edge. |
+| ✅ pass | [Hangul joining pieces share their base cells](#wcwidth-spec-width-hangul) | The ruler starts at the sample's left edge. |
+| ✅ pass | [Indic conjuncts have a two-cell measurement cap](#wcwidth-spec-width-indic) | The ruler starts at the sample's left edge. |
+| ✅ pass | [Combining marks add no cells](#wcwidth-spec-width-marks) | The ruler starts at the sample's left edge. |
+| ❌ fail | [Skin-tone modifiers attach only to eligible bases](#wcwidth-spec-width-modifiers) | The ruler starts at the sample's left edge. |
+| ✅ pass | [Narrow printable samples take one cell](#wcwidth-spec-width-narrow) | The ruler starts at the sample's left edge. |
+| ✅ pass | [Regional indicators pair into two-cell flags](#wcwidth-spec-width-regional) | The ruler starts at the sample's left edge. |
+| ✅ pass | [Isolated spacing marks have zero measured advance](#wcwidth-spec-width-spacing-marks) | The ruler starts at the sample's left edge. |
+| ❌ fail | [Text-style selectors can narrow eligible symbols](#wcwidth-spec-width-vs15) | The ruler starts at the sample's left edge. |
+| ❌ fail | [Emoji-style selectors widen eligible narrow symbols](#wcwidth-spec-width-vs16) | The ruler starts at the sample's left edge. |
+| ❌ fail | [Wide printable samples take two cells](#wcwidth-spec-width-wide) | The ruler starts at the sample's left edge. |
+| ❌ fail | [Joined emoji occupy one two-cell cluster](#wcwidth-spec-width-zwj) | The ruler starts at the sample's left edge. |
+
+## Bounded Unicode width samples
+
+Compared against Unicode 18.0.0; terminal Unicode version unknown. 12 selected standard/sample pairs, 286 eligible manifest samples, 44 oracle-only exclusions; 512 candidate budget. This is not exhaustive Unicode compliance. Agreement is among observed selected samples; observability is among selected samples. Core and wcwidth expectations are counted separately.
+
+| standard | category | sample agreement | observed |
+|---|---|---|---|
+| wcwidth-spec | Age:18.0 | 1/1 | 1/1 |
+| wcwidth-spec | Emoji-18.0 | 0/1 | 1/1 |
+| wcwidth-spec | GC:Cf | 0/1 | 1/1 |
+| wcwidth-spec | GC:Mn | 1/1 | 1/1 |
+| wcwidth-spec | ISC:Virama | 1/1 | 1/1 |
+| wcwidth-spec | boundary | 1/2 | 2/2 |
+| wcwidth-spec | emoji-zwj | 0/1 | 1/1 |
+| wcwidth-spec | indic | 1/1 | 1/1 |
+| wcwidth-spec | modifier | 0/1 | 1/1 |
+| wcwidth-spec | regional-indicator | 1/1 | 1/1 |
+| wcwidth-spec | variation | 0/2 | 2/2 |
+
+<a id="wcwidth-spec-width-exceptions"></a>
+
+## ❌ Soft hyphen keeps a printable cell
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+![Soft hyphen keeps a printable cell on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-17T101732Z-131f/run.lisp.evidence/2026-11-17T101732Z-131f/1/1/captures/wcwidth-spec-width-exceptions--demo.png)
+
+**What went wrong**
+
+- Test *demo*: expected Expected advance: 1 cells; Observed advance: 0 cells; mode 2027: 0
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/wcwidth-spec/width/exceptions/README.md)
+
+<sub>`wcwidth-spec/width/exceptions` · status draft · tests `wcwidth-spec/width/exceptions#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-17T101732Z-131f`, primary cold run of a paired acquisition, recorded 2026-11-17T10:17:32Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="wcwidth-spec-width-hangul"></a>
+
+## ✅ Hangul joining pieces share their base cells
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+[Compare with the original](../../library/wcwidth-spec/width/hangul/README.md)
+
+<sub>`wcwidth-spec/width/hangul` · status draft · tests `wcwidth-spec/width/hangul#u00115f` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-17T101844Z-18e5`, primary cold run of a paired acquisition, recorded 2026-11-17T10:18:44Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+
+</details>
+
+<a id="wcwidth-spec-width-indic"></a>
+
+## ✅ Indic conjuncts have a two-cell measurement cap
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+![Indic conjuncts have a two-cell measurement cap on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-17T101619Z-4152/run.lisp.evidence/2026-11-17T101619Z-4152/1/1/captures/wcwidth-spec-width-indic--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/wcwidth-spec/width/indic/README.md)
+
+<sub>`wcwidth-spec/width/indic` · status draft · tests `wcwidth-spec/width/indic#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-17T101619Z-4152`, primary cold run of a paired acquisition, recorded 2026-11-17T10:16:19Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="wcwidth-spec-width-marks"></a>
+
+## ✅ Combining marks add no cells
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+[Compare with the original](../../library/wcwidth-spec/width/marks/README.md)
+
+<sub>`wcwidth-spec/width/marks` · status draft · tests `wcwidth-spec/width/marks#u01e08f` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-17T101908Z-df34`, primary cold run of a paired acquisition, recorded 2026-11-17T10:19:08Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+
+</details>
+
+<a id="wcwidth-spec-width-modifiers"></a>
+
+## ❌ Skin-tone modifiers attach only to eligible bases
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *u01f44d-01f3fb*: expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 0
+
+[Compare with the original](../../library/wcwidth-spec/width/modifiers/README.md)
+
+<sub>`wcwidth-spec/width/modifiers` · status draft · tests `wcwidth-spec/width/modifiers#u01f44d-01f3fb` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T201823Z-76c4`, primary cold run of a paired acquisition, recorded 2026-11-16T20:18:23Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+
+</details>
+
+<a id="wcwidth-spec-width-narrow"></a>
+
+## ✅ Narrow printable samples take one cell
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+[Compare with the original](../../library/wcwidth-spec/width/narrow/README.md)
+
+<sub>`wcwidth-spec/width/narrow` · status draft · tests `wcwidth-spec/width/narrow#u01f7f1` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T203525Z-95ca`, primary cold run of a paired acquisition, recorded 2026-11-16T20:35:25Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+
+</details>
+
+<a id="wcwidth-spec-width-regional"></a>
+
+## ✅ Regional indicators pair into two-cell flags
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+![Regional indicators pair into two-cell flags on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T203618Z-3320/run.lisp.evidence/2026-11-16T203618Z-3320/1/1/captures/wcwidth-spec-width-regional--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/wcwidth-spec/width/regional/README.md)
+
+<sub>`wcwidth-spec/width/regional` · status draft · tests `wcwidth-spec/width/regional#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T203618Z-3320`, primary cold run of a paired acquisition, recorded 2026-11-16T20:36:18Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="wcwidth-spec-width-spacing-marks"></a>
+
+## ✅ Isolated spacing marks have zero measured advance
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+[Compare with the original](../../library/wcwidth-spec/width/spacing-marks/README.md)
+
+<sub>`wcwidth-spec/width/spacing-marks` · status draft · tests `wcwidth-spec/width/spacing-marks#u0116b6` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T203741Z-470a`, primary cold run of a paired acquisition, recorded 2026-11-16T20:37:41Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+
+</details>
+
+<a id="wcwidth-spec-width-vs15"></a>
+
+## ❌ Text-style selectors can narrow eligible symbols
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+![Text-style selectors can narrow eligible symbols on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-17T102043Z-db82/run.lisp.evidence/2026-11-17T102043Z-db82/1/1/captures/wcwidth-spec-width-vs15--demo.png)
+
+**What went wrong**
+
+- Test *demo*: expected Expected advance: 1 cells; Observed advance: 2 cells; mode 2027: 0
+
+The picture has not been compared with an approved picture for this terminal.
+
+[Compare with the original](../../library/wcwidth-spec/width/vs15/README.md)
+
+<sub>`wcwidth-spec/width/vs15` · status draft · tests `wcwidth-spec/width/vs15#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-17T102043Z-db82`, primary cold run of a paired acquisition, recorded 2026-11-17T10:20:43Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="wcwidth-spec-width-vs16"></a>
+
+## ❌ Emoji-style selectors widen eligible narrow symbols
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *u002764-00fe0f*: expected Expected advance: 2 cells; Observed advance: 1 cells; mode 2027: 0
+
+[Compare with the original](../../library/wcwidth-spec/width/vs16/README.md)
+
+<sub>`wcwidth-spec/width/vs16` · status draft · tests `wcwidth-spec/width/vs16#u002764-00fe0f` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T203904Z-2571`, primary cold run of a paired acquisition, recorded 2026-11-16T20:39:04Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+
+</details>
+
+<a id="wcwidth-spec-width-wide"></a>
+
+## ❌ Wide printable samples take two cells
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *u01faeb*: expected Expected advance: 2 cells; Observed advance: 1 cells; mode 2027: 0
+
+[Compare with the original](../../library/wcwidth-spec/width/wide/README.md)
+
+<sub>`wcwidth-spec/width/wide` · status draft · tests `wcwidth-spec/width/wide#u01faeb` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T204343Z-7d5c`, primary cold run of a paired acquisition, recorded 2026-11-16T20:43:43Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+
+</details>
+
+<a id="wcwidth-spec-width-zwj"></a>
+
+## ❌ Joined emoji occupy one two-cell cluster
+
+The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
+
+**What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
+
+*No screenshot was captured for this behaviour in this run.*
+
+**What went wrong**
+
+- Test *u01f469-00200d-01f4bb*: expected Expected advance: 2 cells; Observed advance: 4 cells; mode 2027: 0
+
+[Compare with the original](../../library/wcwidth-spec/width/zwj/README.md)
+
+<sub>`wcwidth-spec/width/zwj` · status draft · tests `wcwidth-spec/width/zwj#u01f469-00200d-01f4bb` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T204408Z-c11a`, primary cold run of a paired acquisition, recorded 2026-11-16T20:44:08Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+
+</details>
+
+## The numbers
+
+**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
+
+**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
+
+The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+
+Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
+
+The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+### Headline set
+
+Statuses counted: verified.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| wcwidth-spec | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wcwidth-spec (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Provisional set
+
+Statuses counted: verified, verified-provisional, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| wcwidth-spec | 50% (6/12) | 100% (12/12) | 12 | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| wcwidth-spec (own) | 50% (6/12) | 100% (12/12) | 12 | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+
+### Where these results come from
+
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+
+<details><summary>About these captures</summary>
+
+- Run `2026-11-17T102043Z-db82`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T101908Z-df34`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T101844Z-18e5`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T101732Z-131f`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-17T101619Z-4152`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T204408Z-c11a`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T204343Z-7d5c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T203904Z-2571`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T203741Z-470a`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T203618Z-3320`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T203525Z-95ca`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-16T201823Z-76c4`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;2600;1c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+
+</details>

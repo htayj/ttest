@@ -483,7 +483,8 @@
     (let ((score (t::score-run run catalog)))
       (is eq :ghostty-vt (getf score :backend))
       (true (search "backend ghostty-vt" (scorecard-text-of score)))
-      (true (search "| backend | `ghostty-vt` |" (scorecard-markdown-of score))))))
+      (true (search "<details><summary>About this capture</summary>" (scorecard-markdown-of score)))
+      (true (search " · backend `ghostty-vt` · " (scorecard-markdown-of score))))))
 
 (defun level-entry (level outcome &optional (status :draft))
   (list :level level :outcome outcome :required t :status status))

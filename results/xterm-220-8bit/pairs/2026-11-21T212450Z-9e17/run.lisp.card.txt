@@ -1,0 +1,192 @@
+ttest scorecard: xterm-220-8bit 412 against dec-vt220
+run 2026-11-21T212450Z-9e17  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 01756c8bd0a437ff90401d564934259a2fe750b6
+probe: DA1 ?62;1;2;6;9;15;16;22;28;29c  DA2 >1;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;1;2;6;9;15;16;22;28;29c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered  max-level 2
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt220                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt220 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L2             —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt220                    60% (6/10)         35.7% (10/28)       28     6     4     0     0    18     0     0
+  dec-vt220 (own)              — (0/2, n<10)      25% (2/8)            8     0     2     0     0     6     0     0
+  dec-vt102 (own)              — (5/5, n<10)      71.4% (5/7)          7     5     0     0     0     2     0     0
+  dec-vt100 (own)              — (1/3, n<10)      50% (3/6)            6     1     2     0     0     3     0     0
+  ecma-48 (own)                —                  0% (0/1)             1     0     0     0     0     1     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               —                  0% (0/2)             2     0     0     0     0     2     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (6/8, n<10)      40% (8/20)          20     6     2     0     0    12     0     0
+  L2 dec-vt220                 — (0/2, n<10)      25% (2/8)            8     0     2     0     0     6     0     0
+  cumulative L1–L2             60% (6/10)         35.7% (10/28)       28     6     4     0     0    18     0     0
+
+behaviours
+  pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/cr-moves-to-line-home             Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/lf-moves-to-following-line        Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/vt-preserves-character-position   Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/ff-preserves-character-position   Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cup-default-parameters              Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cuu-moves-cursor-up                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cud-moves-cursor-down               Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cuf-moves-cursor-right              Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/cub-moves-cursor-left               Awaiting re-verification (recorded: verified)
+  pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column Awaiting re-verification (recorded: verified)
+  unobservable     ecma-48/edit/ich-inserts-blank-characters          Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/dch-deletes-characters                Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/il-inserts-blank-lines                Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/dl-deletes-lines                      Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/edit/irm-inserts-written-characters        Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/ed-zero-erases-to-end-of-screen      Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/ed-one-erases-from-start-of-screen   Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/ed-two-erases-whole-screen           Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/el-zero-erases-to-end-of-line        Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/el-one-erases-from-start-of-line     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/el-two-erases-whole-line             Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/erase/ech-erases-characters-at-cursor      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-48/reports/da-request-answered                Awaiting re-verification (recorded: verified)
+  pass             ecma-48/reports/dsr-five-answered-with-status      Awaiting re-verification (recorded: verified)
+  pass             ecma-48/scroll/nel-moves-to-start-of-next-line     Awaiting re-verification (recorded: verified)
+  pass             ecma-48/scroll/ri-moves-cursor-up-one-line         Awaiting re-verification (recorded: verified)
+  unobservable     ecma-48/sgr/sgr-one-selects-bold                   Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/sgr/sgr-four-selects-underline             Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/sgr/sgr-five-selects-blink                 verified-provisional
+  unobservable     ecma-48/sgr/sgr-seven-selects-negative-image       Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/sgr/sgr-zero-cancels-all-renditions        Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/tabs/hts-sets-tab-stop                     Awaiting re-verification (recorded: verified)
+  pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        Awaiting re-verification (recorded: verified)
+  pass             ecma-48/tabs/tbc-no-parameter-means-zero           Awaiting re-verification (recorded: verified)
+  pass             ecma-48/tabs/tbc-three-clears-all-stops            Awaiting re-verification (recorded: verified)
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/designation-survives-locking-shifts Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/invocation/ls2-invokes-g2-until-shift-in   draft
+  unobservable     ecma-35/invocation/ss2-invokes-g2-for-one-character draft
+  unobservable     ecma-35/invocation/ls3-invokes-g3-until-shift-in   draft
+  unobservable     ecma-35/invocation/ss3-invokes-g3-for-one-character draft
+  pass             dec-vt52/cursor/cursor-moves-stop-at-edges         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-h-homes-cursor                 Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-y-addresses-line-and-column    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-y-ignores-out-of-range-values  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-i-moves-cursor-up              Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt52/erase/esc-j-erases-to-end-of-screen       draft
+  unobservable     dec-vt52/erase/esc-k-erases-to-end-of-line         draft
+  pass             dec-vt52/modes/esc-less-than-returns-to-ansi-mode  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/reports/esc-z-identifies-as-vt52          Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/charset/special-graphics-draws-lines     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cup-zero-parameter-means-one      Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cup-honours-origin-mode           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cuu-stops-at-top-margin           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cud-stops-at-bottom-margin        Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cuf-stops-at-right-margin         Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cub-stops-at-left-margin          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cursor-moves-treat-zero-as-one    Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/cursor/cursor-moves-never-scroll         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/cursor/bs-stops-at-left-margin           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/vt-and-ff-act-as-line-feed        Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/decsc-saves-cursor-position       Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/cursor/decsc-saves-graphic-rendition     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/cursor/decsc-saves-character-set         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/cursor/decsc-saves-origin-mode           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/erase/ed-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/erase/ed-two-leaves-cursor-in-place      Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/erase/el-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/keyboard/decckm-selects-cursor-encoding  draft
+  fail             dec-vt100/keyboard/deckpam-selects-application-keypad draft
+  fail             dec-vt100/keyboard/deckpnm-restores-numeric-keypad draft
+  fail             dec-vt100/lines/decdwl-halves-line-width           Awaiting re-verification (recorded: verified)
+  fail             dec-vt100/lines/decdhl-halves-line-width           Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/lines/erase-restores-single-width        Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/modes/deccolm-selects-column-count       Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/modes/deccolm-clears-screen-and-homes    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/modes/lnm-applies-to-vt-and-ff           Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/modes/decscnm-is-a-mode                  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/modes/decanm-reset-enters-vt52-mode      Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/rendering/decscnm-reverses-screen        draft
+  unobservable     dec-vt100/rendering/decdwl-doubles-glyph-width     draft
+  unobservable     dec-vt100/rendering/decdhl-draws-two-halves        draft
+  pass             dec-vt100/reports/cpr-honours-origin-mode          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/reports/da1-vt100-parameters             Awaiting re-verification (recorded: verified-provisional), overridden in dec-vt220
+  pass             dec-vt100/reset/ris-resets-margins-and-origin-mode Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/reset/decaln-fills-screen-with-e         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/reset/decaln-resets-margins-and-origin-mode Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-homes-cursor              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-rejects-single-line-region Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-defaults-to-full-screen   Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/ind-moves-down-one-line           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/ind-stays-on-bottom-margin        Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/scroll/ind-scrolls-only-the-region       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/scroll/ri-stays-on-top-margin            Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/scroll/ri-scrolls-only-the-region        Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/scroll/index-outside-region-never-scrolls Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/sgr/sgr-attributes-combine               Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/sgr/sgr-persists-across-cursor-moves     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/sgr/erase-leaves-cells-unattributed      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/tabs/ht-stops-at-last-column             Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/wrap/decawm-pending-wrap                 Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/wrap/pending-wrap-survives-sgr           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/wrap/decawm-reset-overwrites-last-column Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt102/edit/dch-clamps-at-line-end              Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/dch-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt102/edit/dch-il-dl-zero-means-one            draft
+  pass             dec-vt102/edit/il-dl-move-cursor-to-column-one     draft
+  unobservable     dec-vt102/edit/il-stays-inside-scrolling-region    Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt102/edit/dl-stays-inside-scrolling-region    Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/il-dl-ignored-outside-scrolling-region Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt102/edit/irm-drops-characters-past-right-edge Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/irm-cursor-advances-as-in-replace   Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/printer/mc-zero-prints-screen            draft
+  pass             dec-vt102/printer/mc-five-routes-to-printer        draft
+  unobservable     dec-vt102/printer/mc-four-resumes-display          draft
+  pass             dec-vt102/printer/decpex-selects-print-extent      draft
+  pass             dec-vt102/printer/decpff-controls-form-feed        draft
+  unobservable     dec-vt102/reset/ris-resets-insert-mode             Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/edit/ich-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt220/edit/ich-zero-parameter-inserts-one      Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt220/erase/decsed-skips-protected-cells       Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt220/erase/decsel-skips-protected-cells       Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt220/erase/ed-and-el-ignore-protection        Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt220/erase/decsc-saves-protection-state       Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/erase/selective-erase-leaves-cursor-in-place Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/erase/ech-leaves-cursor-in-place         Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt220/erase/ech-zero-parameter-erases-one      Awaiting re-verification (recorded: verified)
+  fail             dec-vt220/keyboard/decudk-invokes-loaded-string    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/level/decscl-performs-soft-reset         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/level/decscl-ignores-unsupported-level   Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt220/level/decstr-ignored-at-level-one        draft
+  pass             dec-vt220/level/c1-csi-byte-starts-control-sequence Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/level/s7c1t-selects-seven-bit-replies    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/level/s8c1t-selects-eight-bit-replies    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/level/decscl-pc-selects-reply-form       Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt220/modes/dectcem-is-a-mode                  Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt220/modes/decnrcm-is-a-mode                  draft
+  unobservable     dec-vt220/rendering/dectcem-hides-cursor           draft
+  unobservable     dec-vt220/rendering/decdld-loads-custom-glyph      draft
+  pass             dec-vt220/reports/da2-reply-shape                  Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/reports/dsr-printer-status-answered      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reports/dsr-udk-status-answered          Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reports/dsr-keyboard-language-answered   Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reset/decstr-keeps-cursor-position       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reset/decstr-resets-origin-mode-and-margins Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt220/reset/decstr-turns-autowrap-off          draft
+  unobservable     dec-vt220/reset/decstr-resets-insert-mode          draft
+  unobservable     dec-vt220/reset/decstr-resets-character-attributes draft
+  pass             dec-vt220/reset/decstr-resets-saved-cursor         Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt220/reset/decstr-resets-character-sets       draft

@@ -74,6 +74,39 @@
                         :outcome (cdr scored)
                         :scored (and scored t))))
 
+(defun note-parts (note)
+  (and note
+       (loop for start = 0 then (+ end 2)
+             for end = (search "; " note :start2 start)
+             collect (subseq note start end)
+             while end)))
+
+(defun note-assumptions (note)
+  (loop for part in (note-parts note)
+        for detail = (and (assumption-note-p part) (subseq part (length *assumption-note-prefix*)))
+        for comma = (and detail (search ", which " detail))
+        for outcome = (and comma (subseq detail (+ comma (length ", which "))))
+        when comma
+          collect (cons (subseq detail 0 comma)
+                        (and (uiop:string-prefix-p "came out " outcome)
+                             (let ((name (subseq outcome (length "came out "))))
+                               (or (find name (cons :not-applicable *outcome-severity*) :test #'string-equal)
+                                   name))))))
+
+(defun recorded-unmet-assumptions (catalog behaviour results outcomes overridden)
+  (let ((recorded (remove-duplicates (loop for result in results append (note-assumptions (result-note result)))
+                                     :test #'equal :from-end t)))
+    (if recorded
+        (loop for (id . outcome) in recorded
+              for current = (assoc id outcomes :test #'string=)
+              collect (list :id id
+                            :plain-title (or (assumed-plain-title catalog id overridden) id)
+                            :outcome outcome
+                            :current (cdr current)
+                            :scored (and current t)))
+        (loop for assumption in (unmet-assumptions catalog behaviour outcomes overridden)
+              collect (list* :current (getf assumption :outcome) assumption)))))
+
 (defun catalog-reading-rank (catalog id)
   (let* ((behaviour (gethash id (catalog-behaviours catalog)))
          (home (and behaviour (behaviour-home behaviour)))
@@ -142,7 +175,8 @@
                                          (loop for result in (behaviour-results run id)
                                                append (result-visual result)))
                                 :results (behaviour-results run id)
-                                :unmet-assumptions (unmet-assumptions catalog behaviour outcomes overridden)
+                                :unmet-assumptions (recorded-unmet-assumptions catalog behaviour (behaviour-results run id)
+                                                                      outcomes overridden)
                                 (plain-fields behaviour (find-override catalog id overridden-in))))))
     (stable-sort entries #'reading-order<
                  :key (lambda (entry) (catalog-reading-rank catalog (getf entry :id))))))
@@ -209,6 +243,22 @@
              :message (format nil "run ~A of ~A was recorded on the ~(~A~) backend, but that subject runs on ~(~A~); an engine result is never filed under another subject"
                               (run-id run) (run-subject run) (run-backend run) configured)))))
 
+(defun run-capture-info (run)
+  (list :run-id (run-id run)
+        :subject (run-subject run)
+        :version (run-version run)
+        :nixpkgs (run-nixpkgs run)
+        :catalog-rev (run-catalog-rev run)
+        :backend (run-backend run)
+        :engine (run-engine run)
+        :environment (run-environment run)
+        :e2e (run-e2e run)
+        :probe (let ((probe (run-probe run))
+                     (level (run-level run)))
+                 (if (and level (not (eql level (getf probe :max-level))))
+                     (append (remove-plist-key probe :max-level) (list :max-level level))
+                     probe))))
+
 (defun score-run (run catalog)
   (check-run-backend run catalog)
   (let* ((standard-id (run-standard-id run))
@@ -218,20 +268,11 @@
          (behaviours (scored-behaviours run catalog (and spine (delta-levels catalog))))
          (top (spine-level-top standard behaviours))
          (wire (wire-level (run-probe run))))
-    (append (list :run-id (run-id run)
-                  :subject (run-subject run)
-                  :version (run-version run))
+    (append (run-capture-info run)
             (subject-plain-fields catalog (run-subject run))
             (list :standard standard-id
                   :claim-role (run-claim-role run catalog)
-                  :standard-name (standard-name standard)
-                  :nixpkgs (run-nixpkgs run)
-                  :catalog-rev (run-catalog-rev run)
-                  :backend (run-backend run)
-                  :engine (run-engine run)
-                  :environment (run-environment run)
-                  :e2e (run-e2e run)
-                  :probe (run-probe run))
+                  :standard-name (standard-name standard))
             (loop for (key nil statuses) in *score-sets*
                   append (list key (set-rows standard-id order behaviours statuses)))
             (list :wire-level wire
@@ -337,12 +378,15 @@
     ("Each table has one row for the whole standard and one row per standard its behaviours come from; " (:em "(own)") " marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: " (:em "n") " in the set, then " (:em "pass") ", " (:em "fail") ", " (:em "dev") " (deviates in a documented way), " (:em "unsup") " (a required feature is missing), " (:em "unobs") " (could not be observed), " (:em "n/a") " (does not apply to this terminal) and " (:em "err") " (the test could not run).")
     ("The " (:strong "probe") " records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.")))
 
-(defun level-explanation (wire-level)
+(defun level-explanation (wire-level &optional mixed)
   (inlines "The " (list :strong "by DEC level")
            " tables count the same behaviours again, split by the DEC conformance level at which each first appears: Level 1 is the VT102, Level 2 the VT220, Level 3 the VT320, Level 4 the VT420 and Level 5 the VT520. The cumulative row adds the levels up. "
-           (if wire-level
-               (format nil "This terminal's device attributes claim Level ~D; a row above that is marked " wire-level)
-               "This terminal's device attributes claim no DEC level, so no row is marked ")
+           (cond (mixed
+                  (format nil "The test runs behind this scorecard disagree about the DEC level this terminal's device attributes claim, so rows above the newest run's claim (~:[no level~;~:*Level ~D~]) are marked "
+                          wire-level))
+                 (wire-level
+                  (format nil "This terminal's device attributes claim Level ~D; a row above that is marked " wire-level))
+                 (t "This terminal's device attributes claim no DEC level, so no row is marked "))
            (list :em "not claimed on the wire")
            ". Passes on such a row show a terminal doing more than it claims; ttest reports that and draws no verdict from it."))
 
@@ -511,15 +555,123 @@
                                       (list (format nil "~A terminator" (symbol-name terminator)))))))
         (format nil "~A~@[ (~{~A~^; ~})~]" (human-control-pattern pattern) qualifiers))))
 
+(defun input-expectation-inlines (expectation)
+  (case (first expectation)
+    (:bytes (if (rest expectation)
+                (inlines (list :code (escaped-input-octets (coerce (rest expectation) '(vector (unsigned-byte 8))))))
+                (inlines "nothing")))
+    (:utf8 (inlines "the text " (list :code (second expectation))))
+    (:one-of (join-inlines (mapcar #'input-expectation-inlines (rest expectation)) " or "))
+    (:reports (join-inlines (mapcar (lambda (pattern) (inlines (list :code (human-pattern pattern))))
+                                    (rest expectation))
+                            ", then "))
+    (:resize-report (inlines (format nil "a size report of ~D rows by ~D columns~:[ with zero pixel sizes~; with the window's pixel size~]"
+                                     (second expectation) (third expectation) (eq :measured (fifth expectation)))))
+    (t (inlines "the input this test needs"))))
+
+(defun input-received-inlines (observed)
+  (let ((properties (rest observed)))
+    (if (and (well-formed-list-p properties) (evenp (length properties)))
+        (let ((actual (getf properties :actual))
+              (expected (getf properties :expected)))
+          (cond ((or (getf properties :unavailable)
+                     (member (getf properties :outcome) '(:unobservable :needs-interaction :unavailable))
+                     (not (input-octets-p actual)))
+                 (inlines "the test could not capture what it sent"))
+                ((zerop (length actual)) (inlines "it sent nothing"))
+                (t (inlines "it sent "
+                            (list :code (escaped-input-octets
+                                         actual :compact (and (consp expected) (eq :resize-report (first expected)))))))))
+        (inlines "the test could not capture what it sent"))))
+
+(defun mode-expectation-inlines (expected)
+  (destructuring-bind (mode state) (rest expected)
+    (inlines "the terminal to report mode " (list :code (mode-name mode)) " as "
+             (format nil "~{~A~^ or ~}" (mapcar #'mode-state-words (accepted-mode-states state))))))
+
+(defun mode-observation-inlines (observed)
+  (let ((state (third observed)))
+    (case state
+      (:not-recognised (inlines "it said it does not recognise that mode"))
+      ((:set :reset :permanently-set :permanently-reset)
+       (inlines (format nil "it said the mode is ~A" (mode-state-words state))))
+      (t (inlines "it gave an answer the test could not interpret")))))
+
+(defun status-setting-text (selector options)
+  (let ((params (getf options :params)))
+    (if (sgr-set-params-p params)
+        (format nil "~A, in any order"
+                (human-control-pattern (append (status-pattern selector options) (list :params (rest params)))))
+        (human-control-pattern (status-pattern selector options)))))
+
+(defun status-expectation-inlines (expected)
+  (destructuring-bind (selector &rest options) (rest expected)
+    (if (equal options '(:empty))
+        (inlines "the terminal to say it cannot report its " (list :code (spaced-characters selector)) " setting")
+        (inlines "the terminal to report its " (list :code (spaced-characters selector)) " setting as "
+                 (list :code (status-setting-text selector options))))))
+
+(defun status-observation-inlines (observed)
+  (let ((payload (third observed)))
+    (cond ((not (stringp payload)) (inlines "it gave no answer the test could read"))
+          ((string= payload "") (inlines "it said it cannot report that setting"))
+          (t (inlines "it reported " (list :code (format nil "ESC [ ~A" (spaced-characters payload))))))))
+
+(defun on-off-text (value)
+  (if value "on" "off"))
+
+(defun cursor-report-clause-inlines (key value)
+  (case key
+    (:row (inlines (format nil "row ~A" value)))
+    (:col (inlines (format nil "column ~A" value)))
+    (:page (inlines (format nil "page ~A" value)))
+    (:origin (inlines (format nil "origin mode ~A" (on-off-text value))))
+    (:protected (inlines (format nil "protected characters ~A" (on-off-text value))))
+    (:pending-wrap (inlines (if value "a pending line wrap" "no pending line wrap")))
+    (:ss2 (inlines (if value "a pending single shift 2" "no pending single shift 2")))
+    (:ss3 (inlines (if value "a pending single shift 3" "no pending single shift 3")))
+    (:attrs (inlines (if value
+                         (format nil "renditions ~{~(~A~)~^, ~}" value)
+                         "no renditions")))
+    ((:gl :gr) (inlines (format nil "G~A in ~A" value (symbol-name key))))
+    ((:g0 :g1 :g2 :g3) (inlines (format nil "~A designated as " (symbol-name key))
+                                (list :code (if (stringp value) (spaced-characters value) "nothing"))))
+    (:charset-sizes (inlines (format nil "character set sizes ~{~A~^, ~}" value)))
+    (t (inlines (format nil "~(~A~) ~A" key value)))))
+
+(defun cursor-report-inlines (fields)
+  (join-inlines (loop for (key value) on fields by #'cddr
+                      collect (cursor-report-clause-inlines key value))
+                ", "))
+
+(defun cursor-report-parsed-p (observed)
+  (and (consp observed) (eq (first observed) :cursor-report) (not (eq (second observed) :unparsed))))
+
+(defun cursor-report-differences (expected observed)
+  (loop for (key value) on (rest expected) by #'cddr
+        for found = (getf (rest observed) key)
+        unless (equal value found)
+          append (list key value) into wanted
+          and append (list key found) into seen
+        finally (return (if wanted
+                            (values (cons :cursor-report wanted) (cons :cursor-report seen))
+                            (values expected observed)))))
+
 (defun expectation-inlines (expected)
-  (case (first expected)
-    (:width (inlines (format nil "Expected advance: ~D cells" (getf (rest expected) :advance))))
-    (:cursor (inlines (format nil "the terminal to report the cursor at ~A"
-                              (position-text (second expected) (third expected)))))
-    (:reply (inlines "an answer like " (list :code (human-pattern (second expected)))))
-    (:no-reply (inlines "no answer"))
-    (:grid (join-inlines (mapcar #'expected-grid-clause-inlines (rest expected)) ", and "))
-    (t (inlines (list :code (prin1-to-string expected))))))
+  (handler-case
+      (case (first expected)
+        (:input (inlines "the terminal to send " (input-expectation-inlines (second expected))))
+        (:width (inlines (format nil "Expected advance: ~D cells" (getf (rest expected) :advance))))
+        (:cursor (inlines (format nil "the terminal to report the cursor at ~A"
+                                  (position-text (second expected) (third expected)))))
+        (:reply (inlines "an answer like " (list :code (human-pattern (second expected)))))
+        (:no-reply (inlines "no answer"))
+        (:grid (join-inlines (mapcar #'expected-grid-clause-inlines (rest expected)) ", and "))
+        (:mode (mode-expectation-inlines expected))
+        (:status (status-expectation-inlines expected))
+        (:cursor-report (inlines "the cursor report to show " (cursor-report-inlines (rest expected))))
+        (t (inlines "the result this test checks for")))
+    (error () (inlines "the result this test checks for"))))
 
 (defun input-octets-text (octets)
   (format nil "~{~2,'0X~^ ~} |~A|" (coerce octets 'list)
@@ -541,6 +693,18 @@
     ((nil) (inlines "nothing was observed"))
     (t (inlines (list :code (prin1-to-string observed))))))
 
+(defun plain-observation-inlines (observed)
+  (handler-case
+      (case (first observed)
+        (:mode (mode-observation-inlines observed))
+        (:status (status-observation-inlines observed))
+        (:cursor-report (if (cursor-report-parsed-p observed)
+                            (inlines "it showed " (cursor-report-inlines (rest observed)))
+                            (inlines "it gave a reply the test could not read")))
+        ((:width :input :cursor :reply :no-reply :grid nil) (observation-inlines observed))
+        (t (inlines "it gave a different result")))
+    (error () (inlines "it gave a different result"))))
+
 (defun failure-inlines (expected observed)
   (cond ((null expected) (inlines "the test failed"))
         ((and (eq (first expected) :grid) (eq (first observed) :grid))
@@ -550,20 +714,67 @@
                                collect (inlines "expected " (expected-grid-clause-inlines wanted)
                                                 "; " (observed-grid-clause-inlines found)))
                        "; "))
-        (t (inlines "expected " (expectation-inlines expected) "; " (observation-inlines observed)))))
+        ((and (eq (first expected) :input) (eq (first observed) :input))
+         (inlines "expected " (expectation-inlines expected) "; " (input-received-inlines observed)))
+        ((and (eq (first expected) :cursor-report) (cursor-report-parsed-p observed))
+         (multiple-value-bind (wanted found) (cursor-report-differences expected observed)
+           (inlines "expected " (expectation-inlines wanted) "; " (plain-observation-inlines found))))
+        (t (inlines "expected " (expectation-inlines expected) "; " (plain-observation-inlines observed)))))
+
+(defun route-diagnostic-p (part)
+  (or (search "no route" part) (search "(:route " part)))
+
+(defun unobservable-reason (note)
+  (let ((note (or note "")))
+    (cond ((route-diagnostic-p note)
+           (if (or (search ":grid" note) (search ":checksum" note))
+               "the test could not read the screen to check this"
+               "the terminal could not report the setting this test checks"))
+          ((or (search "not answered" note) (search "no CPR reply" note) (search "CPR missing" note))
+           "the terminal did not answer a question the test needed to check this")
+          ((search "capability" note)
+           "the test could not send this terminal the input this check needs")
+          ((search "unavailable" note)
+           "the test could not observe what this check needs")
+          (t "this could not be checked"))))
+
+(defparameter *visual-plain-text*
+  '((:visual-match . "The picture looks the same as the approved picture for this terminal.")
+    (:visual-mismatch . "The picture looks different from the approved picture for this terminal.")
+    (:visual-unconfirmed . "The picture has not been compared with an approved picture for this terminal.")))
 
 (defun result-problem-inlines (result)
-  (let ((note (result-note result)))
-    (flet ((with-note (text)
-             (inlines text (and note (inlines ": " note)))))
-      (case (result-outcome result)
-        (:fail (failure-inlines (result-expected result) (result-observed result)))
-        (:unsupported (inlines "the terminal did not answer at all, so it does not support this"))
-        (:unobservable (with-note "this could not be checked"))
-        (:error (with-note "the test could not run"))
-        (:deviant (with-note "the terminal deviates in a documented way"))
-        (:refused-by-policy (with-note "the terminal refused this by policy"))
-        (t (with-note (list :verbatim (format nil "~(~A~)" (result-outcome result)))))))))
+  (case (result-outcome result)
+    ((:visual-match :visual-mismatch :visual-unconfirmed)
+     (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))
+    (:needs-interaction (inlines "the check needs a person to work the terminal"))
+    (:fail (failure-inlines (result-expected result) (result-observed result)))
+    (:unsupported (inlines "the terminal did not answer at all, so it does not support this"))
+    (:unobservable (inlines (unobservable-reason (result-note result))))
+    (:error (inlines "the test could not run"))
+    (:deviant (inlines "the terminal deviates in a documented way"))
+    (:refused-by-policy (inlines "the terminal refused this by policy"))
+    (t (inlines (list :verbatim (format nil "~(~A~)" (result-outcome result)))))))
+
+(defun note-about-items (entry)
+  (loop for result in (getf entry :results)
+        for note = (note-without-assumption (result-note result))
+        when note
+          collect (inlines "Note from test " (list :code (result-test-id result)) ": " note)))
+
+(defparameter *fully-described-checks* '(:grid :cursor :reply :no-reply :width))
+
+(defun exact-check-about-items (entry)
+  (loop for result in (getf entry :results)
+        for expected = (result-expected result)
+        for observed = (result-observed result)
+        when (and (consp expected) (eq :fail (result-outcome result))
+                  (not (member (first expected) *fully-described-checks*)))
+          collect (inlines "Exact check for test " (list :code (result-test-id result))
+                           ": expected " (list :code (prin1-to-string expected))
+                           "; " (if (eq :input (first expected))
+                                    (observation-inlines observed)
+                                    (inlines "observed " (list :code (prin1-to-string observed)))))))
 
 (defun test-slug-text (test-id)
   (let ((hash (position #\# test-id)))
@@ -580,10 +791,12 @@
                                   collect (cons result item))
                             #'< :key #'evidence-kind-rank)))
 
-(defun read-evidence-text (card-directory path)
-  (let ((file (and card-directory
-                   (probe-file (merge-pathnames (uiop:parse-unix-namestring path) card-directory)))))
-    (and file (uiop:read-file-string file :external-format :utf-8))))
+(defun read-evidence-text (card-directory item)
+  (let ((path (getf item :path)))
+    (when (and card-directory
+               (probe-file (merge-pathnames (uiop:parse-unix-namestring path) card-directory)))
+      (uiop:read-file-string (checked-media-path card-directory path (getf item :sha256))
+                             :external-format :utf-8))))
 
 (defparameter *drawn-evidence-caption*
   "Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.")
@@ -591,8 +804,8 @@
 (defparameter *engine-evidence-caption*
   "Drawn by ttest from common-term's engine screen contents (the engine runs without its window), not a screenshot of the common-term terminal.")
 
-(defun drawn-evidence-caption (score)
-  (if (eq :common-term-engine (getf score :backend))
+(defun drawn-evidence-caption (info)
+  (if (eq :common-term-engine (getf info :backend))
       *engine-evidence-caption*
       *drawn-evidence-caption*))
 
@@ -605,7 +818,7 @@
      (loop for result in results
            for note = (result-note result)
            when (and note (search "Animation unobservable" note))
-             collect (list :paragraph (inlines (note-without-assumption note))))
+             collect (list :paragraph (inlines (public-note note))))
      (unless items
        (list (list :paragraph (inlines (list :em "No screenshot was captured for this behaviour in this run.")))))
      (loop for (result . item) in items
@@ -620,8 +833,8 @@
                      (:png (list :image target (format nil "~A (test ~A)" alt slug)))
                      (:svg (list :image target (format nil "~A (test ~A)" alt slug)
                                  :caption (inlines caption)))
-                     (:mp4 (list :paragraph (inlines (list :link target (format nil "Video of test ~A" slug)))))
-                     (:txt (let ((text (read-evidence-text card-directory (getf item :path))))
+                     (:mp4 (list :video target (format nil "Video of test ~A" slug)))
+                     (:txt (let ((text (read-evidence-text card-directory item)))
                              (if text
                                  (list :details (inlines (format nil "The screen as text (test ~A)" slug)) text)
                                  (list :paragraph
@@ -643,13 +856,12 @@
                     collect (inlines "Test " (list :em (test-slug-text (result-test-id result))) ": " text))))
 
 (defun note-without-assumption (note)
-  (let ((parts (loop for start = 0 then (+ end 2)
-                     for end = (search "; " note :start2 start)
-                     collect (subseq note start end)
-                     while end)))
-    (join-notes (remove-if (lambda (part)
-                             (or (assumption-note-p part) (string= part *picture-only-note*)))
-                           parts))))
+  (join-notes (remove-if (lambda (part)
+                           (or (assumption-note-p part) (string= part *picture-only-note*)))
+                         (note-parts note))))
+
+(defun public-note (note)
+  (join-notes (remove-if #'route-diagnostic-p (note-parts (note-without-assumption note)))))
 
 (defun assumption-link (assumption)
   (let ((title (quoted-text (getf assumption :plain-title))))
@@ -657,21 +869,38 @@
         (inlines (list :link (format nil "#~A" (behaviour-anchor (getf assumption :id))) title))
         (inlines title))))
 
+(defun assumption-outcome-text (assumption)
+  (let* ((outcome (getf assumption :outcome))
+         (current (getf assumption :current))
+         (changed (and current (not (equal current outcome)))))
+    (format nil "~:[, which was not run~;~:*, which came out ~(~A~)~] on this terminal~:[~; when this check ran (its newest result is ~(~A~))~]"
+            outcome changed current)))
+
 (defun assumption-sentence (assumptions)
   (inlines "It depends on "
            (join-inlines (mapcar (lambda (assumption)
                                    (inlines (assumption-link assumption)
-                                            (if (getf assumption :outcome)
-                                                (list :verbatim
-                                                      (format nil ", which came out ~(~A~) on this terminal"
-                                                              (getf assumption :outcome)))
-                                                ", which was not run on this terminal")))
+                                            (list :verbatim (assumption-outcome-text assumption))))
                                  assumptions)
                          " and ")
            ", so its own checks could not be trusted and were not scored."))
 
+(defun blocked-result-p (result)
+  (assumption-note-p (result-note result)))
+
+(defun wrong-results (entry)
+  (remove-if-not (lambda (result) (member (result-outcome result) *wrong-outcomes*)) (getf entry :results)))
+
+(defun unscored-results (entry)
+  (remove-if (lambda (result)
+               (member (result-outcome result) (list* :pass :not-applicable *wrong-outcomes*)))
+             (getf entry :results)))
+
+(defun own-problem-line-results (entry)
+  (append (wrong-results entry) (remove-if #'blocked-result-p (unscored-results entry))))
+
 (defun unscored-blocks (entry unscored)
-  (let* ((blocked (remove-if-not (lambda (result) (assumption-note-p (result-note result))) unscored))
+  (let* ((blocked (remove-if-not #'blocked-result-p unscored))
          (lines (loop for result in unscored
                       for remainder = (if (member result blocked)
                                           (note-without-assumption (result-note result))
@@ -679,7 +908,7 @@
                       when (eq remainder :whole)
                         collect (list result (result-problem-inlines result))
                       else when remainder
-                             collect (list result (inlines remainder)))))
+                             collect (list result (inlines (unobservable-reason remainder))))))
     (append
      (list (list :paragraph (inlines (list :strong "Why this could not be scored"))))
      (when (and blocked (getf entry :unmet-assumptions))
@@ -692,12 +921,8 @@
        (list (test-lines-block lines))))))
 
 (defun problem-blocks (entry)
-  (let* ((results (getf entry :results))
-         (wrong (remove-if-not (lambda (result) (member (result-outcome result) *wrong-outcomes*)) results))
-         (unscored (remove-if (lambda (result)
-                                (member (result-outcome result)
-                                        (list* :pass :not-applicable *wrong-outcomes*)))
-                              results)))
+  (let ((wrong (wrong-results entry))
+        (unscored (unscored-results entry)))
     (append
      (when wrong
        (list (list :paragraph (inlines (list :strong "What went wrong")))
@@ -706,33 +931,84 @@
      (when unscored
        (unscored-blocks entry unscored)))))
 
+(defun entry-visual-observations (entry)
+  (loop for result in (getf entry :results) append (result-visual result)))
+
+(defun visual-verdict-inlines (verdict)
+  (inlines (or (cdr (assoc verdict *visual-plain-text*))
+               (format nil "Picture check: ~(~A~)." verdict))))
+
+(defun result-visual-outcome (result)
+  (combined-visual-outcome (result-visual result)))
+
 (defun visual-regression-blocks (entry)
-  (let ((observations (loop for result in (getf entry :results) append (result-visual result))))
-    (when observations
-      (list (list :paragraph
-                  (inlines (format nil "Visual regression: ~(~A~). This compares a reviewed baseline, not conformance."
-                                   (getf entry :visual))))
-            (list :table (mapcar #'inlines '("snapshot" "regression" "reason"))
-                  (mapcar (lambda (item)
-                            (list (inlines (princ-to-string (getf item :snapshot)))
-                                  (inlines (string-downcase (symbol-name (getf item :outcome))))
-                                  (inlines (or (getf item :reason) "")))) observations))))))
+  (let* ((stated (remove-if-not (lambda (result) (assoc (result-outcome result) *visual-plain-text*))
+                                (own-problem-line-results entry)))
+         (stated-verdicts (mapcar #'result-outcome stated))
+         (pending (remove-if (lambda (result)
+                               (or (null (result-visual result))
+                                   (member (result-visual-outcome result) stated-verdicts)))
+                             (getf entry :results))))
+    (cond ((null pending) nil)
+          ((and (null stated)
+                (every (lambda (result) (eq (result-visual-outcome result) (getf entry :visual))) pending))
+           (list (list :paragraph (visual-verdict-inlines (getf entry :visual)))))
+          (t (list (test-lines-block (mapcar (lambda (result)
+                                               (list result (visual-verdict-inlines (result-visual-outcome result))))
+                                             pending)))))))
+
+(defun visual-about-items (entry)
+  (loop for item in (entry-visual-observations entry)
+        collect (inlines (format nil "Picture check for snapshot ~A: ~(~A~)~@[ (~A)~]."
+                                 (getf item :snapshot) (getf item :outcome) (getf item :reason)))))
 
 (defun public-renderer-name (renderer)
   (let ((name (string-trim " " (subseq renderer 0 (position #\; renderer)))))
     (if (or (find #\/ name) (find #\\ name)) "recorded renderer" name)))
 
-(defun capture-environment-blocks (score)
-  (let ((environment (getf score :environment)))
-    (when environment
-      (list (list :paragraph
-                  (inlines (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~S; crop ~S; environment ~A."
-                                   (getf environment :terminal) (getf environment :font-size)
-                                   (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
-                                   (getf environment :crop) (environment-fingerprint environment))))))))
+(defun capture-environment-text (environment)
+  (if environment
+      (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
+              (getf environment :terminal) (getf environment :font-size)
+              (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
+              (getf environment :crop) (environment-fingerprint environment))
+      "Legacy capture: rendering environment unpinned."))
+
+(defun run-kind-text (info directory)
+  (let ((paired (getf (getf info :e2e) :paired-run)))
+    (cond (paired (format nil "cold repeat of run ~A" paired))
+          ((search "/pairs/" directory) "primary cold run of a paired acquisition")
+          ((search "/references/" directory) "reference run")
+          (t "whole run"))))
+
+(defun engine-about-items (info)
+  (let ((engine (getf info :engine)))
+    (when (eq :common-term-engine (getf info :backend))
+      (list (inlines (list :strong "Engine only, not the common-term terminal:") " "
+                     (if (eq :pinned (getf engine :source))
+                         (inlines "engine " (list :code (getf engine :engine-version))
+                                  " · common-term pin " (list :code (getf engine :rev)))
+                         (inlines "engine checkout " (list :code (getf engine :path))
+                                  " · revision " (list :code (or (getf engine :git-rev) "unknown")))))))))
+
+(defun capture-about-block (info directory &optional extra)
+  (list :about (inlines "About this capture")
+        (append
+         (list (inlines "Run " (list :code (getf info :run-id))
+                        (format nil ", ~A, recorded ~A~@[, level limit ~D~]." (run-kind-text info directory)
+                                (capture-time (getf info :run-id)) (getf (getf info :probe) :max-level)))
+               (inlines "Terminal " (list :code (format nil "~A~@[ ~A~]" (getf info :subject) (getf info :version)))
+                        " · backend " (list :code (and (getf info :backend) (string-downcase (getf info :backend))))
+                        " · nixpkgs " (list :code (getf info :nixpkgs))
+                        " · catalog " (list :code (getf info :catalog-rev)))
+               (inlines (capture-environment-text (getf info :environment))))
+         (engine-about-items info)
+         extra)))
 
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
+        (info (let ((source (getf entry :source)))
+                (if source (run-capture-info (getf source :run)) score)))
         (results (getf entry :results))
         (overridden-in (getf entry :overridden-in))
         (subject-title (or (getf score :subject-title) (getf score :subject))))
@@ -744,14 +1020,14 @@
      (when (getf entry :you-should-see)
        (list (list :paragraph (inlines '(:strong "What you should see:") " " (getf entry :you-should-see)))))
      (evidence-blocks results (format nil "~A on ~A" (entry-title entry) subject-title)
-                      card-directory directory (drawn-evidence-caption score))
+                      card-directory directory (drawn-evidence-caption info))
      (problem-blocks entry)
      (visual-regression-blocks entry)
      (when (and (eq :pass (getf entry :outcome)) (getf entry :visual))
-       (list (list :paragraph (inlines "The conformance pass covers byte/grid assertions, not visual semantics."))))
+       (list (list :paragraph (inlines "This pass checks what the terminal stored and reported, not how the screen looks."))))
      (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
                                        (result-evidence result))) results)
-       (list (list :paragraph (inlines "Nondeterministic capture: baseline comparison and import are unavailable."))))
+       (list (list :paragraph (inlines "This capture changes from run to run, so it cannot be compared with an approved picture."))))
      (when (getf entry :home)
        (list (list :paragraph
                    (inlines (list :link (list :behaviour id (and overridden-in (override-anchor overridden-in)))
@@ -767,15 +1043,18 @@
                                                                            " "
                                                                            (list :marker (result-outcome result))))
                                                                 results)
-                                                        ", ")))))))))
+                                                        ", ")))))
+           (capture-about-block info directory
+                                (append (note-about-items entry) (exact-check-about-items entry)
+                                        (visual-about-items entry)))))))
 
-(defun outcome-count-sentence (behaviours)
+(defun outcome-count-sentence (behaviours &optional composite)
   (let ((counts (loop for outcome in (append *tallied-outcomes* '(:not-applicable))
                       for count = (count outcome behaviours :key (lambda (entry) (getf entry :outcome)))
                       when (plusp count)
                         collect (format nil "~D ~(~A~)" count outcome))))
-    (format nil "This run recorded outcomes for ~D behaviour~:P~:[.~;: ~:*~{~A~^, ~}.~]"
-            (length behaviours) counts)))
+    (format nil "~:[This run recorded~;The newest results recorded~] outcomes for ~D behaviour~:P~:[.~;: ~:*~{~A~^, ~}.~]"
+            composite (length behaviours) counts)))
 
 (defun summary-blocks (behaviours)
   (list (list :heading 2 (inlines "Summary"))
@@ -902,20 +1181,21 @@
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 
-(defun engine-probe-rows (engine row code)
-  (when engine
-    (list* (funcall row "engine source" (funcall code (string-downcase (getf engine :source))))
-           (funcall row "engine version" (funcall code (getf engine :engine-version)))
-           (if (eq :pinned (getf engine :source))
-               (list (funcall row "common-term pin" (funcall code (getf engine :rev)))
-                     (funcall row "pin narHash" (funcall code (getf engine :nar-hash)))
-                     (funcall row "package version" (funcall code (getf engine :flake-version)))
-                     (funcall row "engine package" (funcall code (getf engine :package))))
-               (list (funcall row "checkout" (funcall code (getf engine :path)))
-                     (funcall row "checkout revision" (funcall code (or (getf engine :git-rev) "unknown")))
-                     (funcall row "uncommitted changes" (funcall code (if (getf engine :git-dirty) "yes" "no")))
-                     (funcall row "runtime package" (funcall code (getf engine :runtime-package)))
-                     (funcall row "runtime pin" (funcall code (getf engine :runtime-rev))))))))
+(defun engine-probe-rows (engine)
+  (flet ((row (label value) (list (inlines label) (inlines (list :code value)))))
+    (when engine
+      (list* (row "engine source" (string-downcase (getf engine :source)))
+             (row "engine version" (getf engine :engine-version))
+             (if (eq :pinned (getf engine :source))
+                 (list (row "common-term pin" (getf engine :rev))
+                       (row "pin narHash" (getf engine :nar-hash))
+                       (row "package version" (getf engine :flake-version))
+                       (row "engine package" (getf engine :package)))
+                 (list (row "checkout" (getf engine :path))
+                       (row "checkout revision" (or (getf engine :git-rev) "unknown"))
+                       (row "uncommitted changes" (if (getf engine :git-dirty) "yes" "no"))
+                       (row "runtime package" (getf engine :runtime-package))
+                       (row "runtime pin" (getf engine :runtime-rev))))))))
 
 (defun engine-disclosure-blocks (score)
   (let ((engine (getf score :engine)))
@@ -925,28 +1205,53 @@
                            " " (or (getf engine :disclosure) *common-term-engine-disclosure*)
                            " " *common-term-maintainer-disclosure*))))))
 
+(defun probe-rows (probe)
+  (flet ((row (label value) (list (inlines label) value))
+         (code (text) (inlines (list :code text))))
+    (append
+     (list (row "device attributes (DA1)" (code (getf probe :da1)))
+           (row "secondary device attributes (DA2)" (code (getf probe :da2)))
+           (row "version (XTVERSION)" (code (getf probe :xtversion)))
+           (row "screen size"
+                (verbatim "~:[unknown~;~:*~{~D rows × ~D columns~}~@[, ~A~]~]"
+                          (getf probe :geometry)
+                          (geometry-source-text (getf probe :geometry-source)))))
+     (and (wire-level probe)
+          (list (row "DEC level claimed on the wire" (verbatim "Level ~D" (wire-level probe)))))
+     (loop for (key value) on (probe-route-plist probe) by #'cddr
+           collect (row (cdr (assoc key *probe-route-labels*)) (probe-route-value value))))))
+
+(defun capture-probe-rows (info)
+  (append (engine-probe-rows (getf info :engine)) (probe-rows (getf info :probe))))
+
 (defun probe-table (score)
-  (let ((probe (getf score :probe)))
-    (flet ((row (label value) (list (inlines label) value))
-           (code (text) (inlines (list :code text))))
-      (list :table nil
-            (append
-             (list (row "run" (code (getf score :run-id)))
-                  (row "backend" (code (and (getf score :backend) (string-downcase (getf score :backend)))))
-                  (row "nixpkgs" (code (getf score :nixpkgs)))
-                  (row "catalog" (code (getf score :catalog-rev)))
-                  (row "device attributes (DA1)" (code (getf probe :da1)))
-                  (row "secondary device attributes (DA2)" (code (getf probe :da2)))
-                  (row "version (XTVERSION)" (code (getf probe :xtversion)))
-                  (row "screen size"
-                       (verbatim "~:[unknown~;~:*~{~D rows × ~D columns~}~@[, ~A~]~]"
-                                 (getf probe :geometry)
-                                 (geometry-source-text (getf probe :geometry-source)))))
-                  (engine-probe-rows (getf score :engine) #'row #'code)
-                  (and (wire-level probe)
-                       (list (row "DEC level claimed on the wire" (verbatim "Level ~D" (wire-level probe)))))
-                  (loop for (key value) on (probe-route-plist probe) by #'cddr
-                        collect (row (cdr (assoc key *probe-route-labels*)) (probe-route-value value))))))))
+  (list :table nil (capture-probe-rows score)))
+
+(defun composite-run-about-items (info directory count)
+  (let* ((probe (getf info :probe))
+         (max-level (getf probe :max-level)))
+    (append
+     (list (inlines "Run " (list :code (getf info :run-id))
+                    (format nil ": ~A · ~:[no level limit~;~:*level limit ~D~] · ~D behaviour~:P"
+                            (run-kind-text info directory) max-level count)))
+     (loop for (label value) in (capture-probe-rows info)
+           collect (inlines label ": " value))
+     (mapcar #'inlines (route-sentences info))
+     (when (and (calibrated-p (getf probe :decrqcra))
+                (level-allows-p max-level 4))
+       (list (inlines *checksum-limits*))))))
+
+(defun composite-runs-blocks (score)
+  (let ((sources (getf score :sources))
+        (behaviours (getf score :behaviours)))
+    (flet ((supplied (source) (count source behaviours :key (lambda (entry) (getf entry :source)))))
+      (list (list :heading 3 (inlines "Where these results come from"))
+            (list :paragraph
+                  (inlines "This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture."))
+            (list :about (inlines "About these captures")
+                  (loop for source in sources
+                        append (composite-run-about-items (run-capture-info (getf source :run))
+                                                          (getf source :directory) (supplied source))))))))
 
 (defun prerequisite-blocks (blocked &optional (label "Prerequisite-blocked"))
   (cons (list :paragraph (inlines (format nil "~A: ~D. These cases did not execute; they are neither passes nor measured terminal failures." label (length blocked))))
@@ -974,12 +1279,15 @@
   (append (comparison-blocks score "Known-gap ratchet")
           (comparison-blocks (getf score :repeat-comparison) "Cold repeat known-gap ratchet")))
 
-(defun numbers-blocks (score)
+(defun numbers-blocks (score &optional (directory ""))
   (append
    (list (list :heading 2 (inlines "The numbers")))
    (mapcar (lambda (explanation) (list :paragraph (inlines explanation))) *measure-explanations*)
    (when (getf score :levels)
-     (list (list :paragraph (level-explanation (getf score :wire-level)))))
+     (list (list :paragraph (level-explanation (getf score :wire-level)
+                                               (< 1 (length (remove-duplicates
+                                                             (loop for source in (getf score :sources)
+                                                                   collect (wire-level (run-probe (getf source :run)))))))))))
    (loop for (key label statuses) in *score-sets*
          for level-rows = (getf (getf score :levels) key)
          append (list* (list :heading 3 (verbatim "~@(~A~) set" label))
@@ -988,9 +1296,12 @@
                        (when level-rows
                          (list (list :paragraph (inlines (list :strong (format nil "~@(~A~) set by DEC level" label))))
                                (score-table level-rows)))))
-   (list (list :heading 3 (inlines "Probe"))
-         (probe-table score))
-   (route-blocks score)
+   (if (getf score :sources)
+       (composite-runs-blocks score)
+       (append (list (list :heading 3 (inlines "Probe"))
+                     (probe-table score)
+                     (capture-about-block score directory))
+               (route-blocks score)))
    (ratchet-blocks score)))
 
 (defun scorecard-title (score)
@@ -1009,23 +1320,24 @@
       (engine-disclosure-blocks score)
       (when (getf score :subject-explain)
         (list (list :paragraph (inlines (getf score :subject-explain)))))
-      (list (list :paragraph (inlines (outcome-count-sentence behaviours)))
+      (list (list :paragraph (inlines (outcome-count-sentence behaviours (getf score :sources))))
             (list :paragraph
                   (inlines (list* :sub (inlines "ttest scorecard · terminal " (list :code subject)
                                                 (and (getf score :version) (inlines " " (getf score :version)))
-                                                " · standard " (list :code (getf score :standard))
-                                                " · run " (list :code (getf score :run-id)))))))
+                                                " · standard " (list :code (getf score :standard)))))))
       (when (getf score :claim-role)
         (list (list :paragraph
                     (inlines (if (eq :declared (getf score :claim-role))
                                  "Scope: declared claim."
                                  "Scope: cross-check only; this terminal does not declare this claim.")))))
-      (capture-environment-blocks score)
       (summary-blocks behaviours)
       (unicode-width-summary-blocks behaviours)
       (loop for entry in behaviours
-            append (behaviour-section-blocks score entry card-directory directory))
-      (numbers-blocks score)))))
+            for source = (getf entry :source)
+            append (behaviour-section-blocks score entry
+                                             (if source (uiop:pathname-directory-pathname (getf source :path)) card-directory)
+                                             (if source (getf source :directory) directory)))
+      (numbers-blocks score directory)))))
 
 (defun print-markdown-scorecard (score stream &key card-directory)
   (let ((location (card-location card-directory)))

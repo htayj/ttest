@@ -76,3 +76,34 @@ echo 'PASS out-of-window region refused'
 if capture; then echo 'short capture incorrectly accepted' >&2; exit 1; fi
 rg -q 'short animation capture' "$work/log"
 echo 'PASS short stream refused'
+export work
+cat > "$work/bin/import" <<'EOF2'
+#!/usr/bin/env bash
+count=$(cat "$work/frame-count" 2>/dev/null || echo 0)
+echo $((count + 1)) > "$work/frame-count"
+if [ $((count % 2)) = 0 ]; then
+  head -c $((32 * 16 * 3)) /dev/zero
+else
+  head -c $((32 * 16 * 3)) /dev/zero | tr '\0' '\377'
+fi
+EOF2
+cat > "$work/bin/magick" <<'EOF2'
+#!/usr/bin/env bash
+sleep 5
+exec "$TTEST_TEST_MAGICK" "$@"
+EOF2
+chmod +x "$work/bin/import" "$work/bin/magick"
+export TTEST_TEST_MAGICK
+TTEST_TEST_MAGICK=$(PATH=${PATH#"$work/bin:"} command -v magick)
+rm -f "$work/frame-count" "$work"/slow*
+admitted() {
+  "$root/scripts/capture-animation.sh" --admitted --window 1 --crop 0,0,32,16 --epoch 0 \
+    --frames 5 --interval-ms 100 --period-ms 200 --region 0,0,8,8 "$@" "$work/slow" > "$work/log" 2>&1
+}
+admitted
+rg -q ':distinct-frames 2 .*:status :change-seen' "$work/slow.animation.lisp"
+echo 'PASS encoding slower than the frame limit still completes'
+rm -f "$work/frame-count" "$work"/slow*
+if admitted --encode-limit 2; then echo 'encode limit incorrectly ignored' >&2; exit 1; fi
+rg -q 'magick exited|TimeoutExpired' "$work/log"
+echo 'PASS encode limit bounds a stalled encoder'

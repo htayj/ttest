@@ -74,10 +74,10 @@
       (true (search "# ttest" readme))
       (true (search "ttest is a terminal conformance suite" readme))
       (true (search "| terminal | DEC VT102 (DEC Level 1) `dec-vt102` |" readme))
-      (true (search (format nil "| [xterm acting as a VT102](#terminal-xterm-102) <sub>`~A`</sub> | [✅ det 100% (10/10) · cov 100% (10/10)](results/xterm-102/run-b.lisp.card.md) |"
+      (true (search (format nil "| [xterm acting as a VT102](#terminal-xterm-102) <sub>`~A`</sub> | [✅ det 100% (10/10) · cov 100% (10/10)](results/xterm-102/dec-vt102.card.md) |"
                             (t::subject-display-name catalog "xterm-102"))
                     readme))
-      (true (search (format nil "| [tmux inside xterm](#terminal-tmux-in-xterm) <sub>`~A`</sub> | ❌ det — (6/9, n<10) · cov 90% (9/10) |"
+      (true (search (format nil "| [tmux inside xterm](#terminal-tmux-in-xterm) <sub>`~A`</sub> | [❌ det — (6/9, n<10) · cov 90% (9/10)](results/tmux-in-xterm/dec-vt102.card.md) |"
                             (t::subject-display-name catalog "tmux-in-xterm"))
                     readme))
       (true (scorecard-before-p readme "| [tmux inside xterm]" "| [xterm acting as a VT102]"))
@@ -129,10 +129,11 @@
       (true (search "No exemplar has been captured yet; it will come from **xterm acting as a VT102**." cup))
       (true (search "*Caveat:* Fixture caveat." cup))
       (true (search "## How scored terminals did" cup))
-      (true (search "| [xterm acting as a VT102](../../../../results/xterm-102/run-b.lisp.card.md#ecma-48-cursor-cup) | DEC VT102 (DEC Level 1) | ✅ pass | <a href=\"../../../../results/xterm-102/run-b.lisp.evidence/ecma-48/cursor/cup--positions.png\"><img src=\"../../../../results/xterm-102/run-b.lisp.evidence/ecma-48/cursor/cup--positions.png\" alt=\"screenshot positions\" width=\"240\"></a> |"
+      (true (search "| [xterm acting as a VT102](../../../../results/xterm-102/dec-vt102.card.md#ecma-48-cursor-cup)<br><sub>Earlier runs: [2026-11-15T100000Z-aaaa](../../../../results/xterm-102/run-z.lisp.card.md#ecma-48-cursor-cup)</sub> | DEC VT102 (DEC Level 1) | ✅ pass | <a href=\"../../../../results/xterm-102/dec-vt102.card.md#ecma-48-cursor-cup\"><img src=\"../../../../results/xterm-102/run-b.lisp.evidence/ecma-48/cursor/cup--positions.png\" alt=\"screenshot positions\" width=\"240\"></a> |"
                     cup))
-      (true (search "| tmux inside xterm | DEC VT102 (DEC Level 1) | ✅ pass |  |" cup))
-      (true (search "| tmux inside xterm | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail |"
+      (true (search "| [tmux inside xterm](../../../../results/tmux-in-xterm/dec-vt102.card.md#ecma-48-cursor-cup) | DEC VT102 (DEC Level 1) | ✅ pass |  |" cup))
+      (true (search "| [tmux inside xterm](../../../../results/tmux-in-xterm/dec-vt102.card.md#" da1))
+      (true (search ") | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail |"
                     da1))
       (true (search (format nil "### Sources~%~%- [VT102 Video Terminal User Guide") da1))
       (true (search "## Sources" cup))
@@ -238,8 +239,10 @@
         (let* ((pages (t::library-pages catalog root library))
                (cup (report-page pages "ecma-48/cursor/cup/README.md")))
           (true (search "![Fixture cursor jump as the original showed it](exemplar.png)" cup))
-          (true (search "[The screen as text](exemplar.txt)" cup))
-          (true (search (format nil "Captured on **xterm acting as a VT102** <sub>`~A` · run `2026-11-15T120000Z-bbbb`, 2026-11-15T12:00:00Z, test `ecma-48/cursor/cup#positions`</sub>"
+          (true (search (format nil "<details><summary>The screen as text</summary>~%~%```~%grid~%```~%~%</details>") cup))
+          (false (search "(exemplar.txt)" cup))
+          (true (search "Captured on **xterm acting as a VT102**." cup))
+          (true (search (format nil "<details><summary>About this capture</summary>~%~%- `~A` · run `2026-11-15T120000Z-bbbb`, 2026-11-15T12:00:00Z, test `ecma-48/cursor/cup#positions`"
                                 (t::subject-display-name catalog "xterm-102"))
                         cup))
           (false (search "**Warning:**" cup))
@@ -270,6 +273,51 @@
                     '("library" "ecma-48" "cursor" "cup"))))
           (true (search "Captured on **xterm acting as a VT102 (stand-in)**" page))
           (true (search "**Warning:** this capture's test came out fail on the original" page)))))))
+
+(define-test write-library-rejects-mismatched-text-exemplar
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (library (merge-pathnames "library/" root))
+           (directory (merge-pathnames "ecma-48/cursor/cup/" library))
+           (page (merge-pathnames "README.md" directory))
+           (text (merge-pathnames "exemplar.txt" directory)))
+      (t::write-text-file text "recorded grid")
+      (t::write-data-forms `((t::exemplar :behaviour "ecma-48/cursor/cup" :system :xterm-102 :run "r"
+                              :test "ecma-48/cursor/cup#positions" :outcome :pass
+                              :evidence ((:kind :txt :path "exemplar.txt" :sha256 ,(t::media-sha256 text)))))
+                           (merge-pathnames "exemplar.lisp" directory))
+      (t::write-library catalog root library)
+      (true (search "recorded grid" (uiop:read-file-string page)))
+      (t::write-text-file text "tampered grid")
+      (let ((before (uiop:read-file-string page)))
+        (fail (t::write-library catalog root library))
+        (is string= before (uiop:read-file-string page)))
+      (delete-file text)
+      (t::write-library catalog root library)
+      (true (search "[The screen as text](exemplar.txt)" (uiop:read-file-string page)))
+      (is equal '("library/ecma-48/cursor/cup/exemplar.txt") (t::missing-exemplar-evidence catalog library)))))
+
+(define-test current-card-rejects-changed-text-evidence
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (run (report-run catalog "xterm-102" "2026-11-15T120000Z-bbbb"))
+           (relative "run-b.lisp.evidence/ecma-48/cursor/cup--positions.txt")
+           (text (merge-pathnames relative (uiop:pathname-directory-pathname (report-run-path root "xterm-102" "run-b")))))
+      (t::write-text-file text "recorded grid")
+      (setf (t::result-evidence (report-find-result run "ecma-48/cursor/cup#positions"))
+            (list (list :kind :txt :path relative :sha256 (t::media-sha256 text))))
+      (report-save-run root run "run-b")
+      (let ((card (merge-pathnames "results/xterm-102/dec-vt102.card.md" root)))
+        (t::write-current-cards catalog root root (t::current-scorecards catalog root))
+        (true (search "recorded grid" (uiop:read-file-string card)))
+        (t::write-text-file text "changed grid")
+        (is equal (list (concatenate 'string "results/xterm-102/" relative)) (t::missing-run-evidence root))
+        (let ((before (uiop:read-file-string card)))
+          (fail (t::write-current-cards catalog root root (t::current-scorecards catalog root)))
+          (is string= before (uiop:read-file-string card))
+          (false (search "changed grid" (uiop:read-file-string card))))))))
 
 (define-test missing-media
   :parent "report"
@@ -468,9 +516,9 @@
 
 (define-test evidence-storage-admission
   :parent evidence-retention
-  (true (t::check-storage-admission (* 100 1024 1024) (* 128 1024 1024)))
+  (true (t::check-storage-admission (* 100 1024 1024) t::*site-byte-limit*))
   (fail (t::check-storage-admission (1+ (* 100 1024 1024)) 0))
-  (fail (t::check-storage-admission 0 (1+ (* 128 1024 1024))))
+  (fail (t::check-storage-admission 0 (1+ t::*site-byte-limit*)))
   (fail (t::check-storage-admission nil 0))
   (with-results-directory (root)
     (let ((file (merge-pathnames "too-large.png" root)))

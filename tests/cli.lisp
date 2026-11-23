@@ -157,7 +157,7 @@
         (setf (gethash "new_unique_bytes" inventory) (* 100 1024 1024))
         (fail (t::prospective-storage-admission inventory (list path)))
         (setf (gethash "new_unique_bytes" inventory) 0
-              (gethash "site_bytes" inventory) (* 128 1024 1024))
+              (gethash "site_bytes" inventory) t::*site-byte-limit*)
         (fail (t::prospective-storage-admission inventory (list path)))
         (setf (gethash "site_bytes" inventory) 0
               (gethash "oversized_files" inventory) #("existing.png"))

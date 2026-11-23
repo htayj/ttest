@@ -4,7 +4,7 @@ xterm, the long-standing terminal for the X Window System, set to identify itsel
 
 This run recorded outcomes for 139 behaviours: 83 pass, 7 fail, 1 unsupported, 48 unobservable.
 
-<sub>ttest scorecard · terminal `xterm-220` 412 · standard `dec-vt220` · run `2026-11-15T195225Z-cc07`</sub>
+<sub>ttest scorecard · terminal `xterm-220` 412 · standard `dec-vt220`</sub>
 
 ## Summary
 
@@ -164,6 +164,14 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 <sub>`ecma-48/cursor/cup` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup#positions` ✅, `ecma-48/cursor/cup#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-cursor-cup-default-parameters"></a>
 
 ## ✅ Leaving out the row or column of a cursor jump
@@ -177,6 +185,14 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
 <sub>`ecma-48/cursor/cup-default-parameters` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup-default-parameters#no-parameters` ✅, `ecma-48/cursor/cup-default-parameters#empty-line` ✅, `ecma-48/cursor/cup-default-parameters#empty-column` ✅, `ecma-48/cursor/cup-default-parameters#trailing-column-omitted` ✅, `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-cursor-cuu-moves-cursor-up"></a>
 
@@ -192,6 +208,14 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 <sub>`ecma-48/cursor/cuu-moves-cursor-up` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cuu-moves-cursor-up#by-count` ✅, `ecma-48/cursor/cuu-moves-cursor-up#no-parameter` ✅, `ecma-48/cursor/cuu-moves-cursor-up#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-cursor-cud-moves-cursor-down"></a>
 
 ## ✅ Moving the cursor down
@@ -205,6 +229,14 @@ A program can move the cursor down a given number of rows while it stays in the 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
 <sub>`ecma-48/cursor/cud-moves-cursor-down` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cud-moves-cursor-down#by-count` ✅, `ecma-48/cursor/cud-moves-cursor-down#no-parameter` ✅, `ecma-48/cursor/cud-moves-cursor-down#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-cursor-cuf-moves-cursor-right"></a>
 
@@ -220,6 +252,14 @@ A program can move the cursor a given number of columns to the right on the same
 
 <sub>`ecma-48/cursor/cuf-moves-cursor-right` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cuf-moves-cursor-right#by-count` ✅, `ecma-48/cursor/cuf-moves-cursor-right#no-parameter` ✅, `ecma-48/cursor/cuf-moves-cursor-right#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-cursor-cub-moves-cursor-left"></a>
 
 ## ✅ Moving the cursor left
@@ -233,6 +273,14 @@ A program can move the cursor a given number of columns to the left on the same 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
 <sub>`ecma-48/cursor/cub-moves-cursor-left` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cub-moves-cursor-left#by-count` ✅, `ecma-48/cursor/cub-moves-cursor-left#no-parameter` ✅, `ecma-48/cursor/cub-moves-cursor-left#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-cursor-hvp-moves-cursor-to-line-and-column"></a>
 
@@ -248,6 +296,14 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 <sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#positions` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#no-parameters` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#empty-line` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#column-omitted` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-edit-ich-inserts-blank-characters"></a>
 
 ## ❔ Opening a gap in a row
@@ -260,12 +316,23 @@ A program can open a gap of blank characters at the cursor, pushing the rest of 
 
 **Why this could not be scored**
 
-- Test *by-count*: this could not be checked: no route: needs one of :grid
-- Test *no-parameter*: this could not be checked: no route: needs one of :grid
+- Test *by-count*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/ich-inserts-blank-characters/README.md)
 
 <sub>`ecma-48/edit/ich-inserts-blank-characters` · status verified-provisional · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ❔, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ❔, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: no route: needs one of :grid
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: no route: needs one of :grid
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: (:route :cpr)
+
+</details>
 
 <a id="ecma-48-edit-dch-deletes-characters"></a>
 
@@ -279,12 +346,23 @@ A program can delete a given number of characters at the cursor, pulling the res
 
 **Why this could not be scored**
 
-- Test *by-count*: this could not be checked: no route: needs one of :grid
-- Test *no-parameter*: this could not be checked: no route: needs one of :grid
+- Test *by-count*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
 <sub>`ecma-48/edit/dch-deletes-characters` · status verified-provisional · tests `ecma-48/edit/dch-deletes-characters#by-count` ❔, `ecma-48/edit/dch-deletes-characters#no-parameter` ❔, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: no route: needs one of :grid
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: no route: needs one of :grid
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: (:route :cpr)
+
+</details>
 
 <a id="ecma-48-edit-il-inserts-blank-lines"></a>
 
@@ -300,13 +378,24 @@ A program can open up a given number of empty rows at the cursor's row, pushing 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *by-count*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *no-parameter*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *demo*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *by-count*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
 <sub>`ecma-48/edit/il-inserts-blank-lines` · status verified-provisional · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ❔, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ❔, `ecma-48/edit/il-inserts-blank-lines#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-edit-dl-deletes-lines"></a>
 
@@ -322,13 +411,24 @@ A program can delete a given number of rows starting at the cursor's row, pullin
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *by-count*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *no-parameter*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *demo*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *by-count*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
 <sub>`ecma-48/edit/dl-deletes-lines` · status verified-provisional · tests `ecma-48/edit/dl-deletes-lines#by-count` ❔, `ecma-48/edit/dl-deletes-lines#no-parameter` ❔, `ecma-48/edit/dl-deletes-lines#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/edit/dl-deletes-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-edit-irm-inserts-written-characters"></a>
 
@@ -342,12 +442,23 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 
 **Why this could not be scored**
 
-- Test *insert*: this could not be checked: no route: needs one of :grid
-- Test *reset-replaces*: this could not be checked: no route: needs one of :grid
+- Test *insert*: the test could not read the screen to check this
+- Test *reset-replaces*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
 <sub>`ecma-48/edit/irm-inserts-written-characters` · status verified-provisional · tests `ecma-48/edit/irm-inserts-written-characters#insert` ❔, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ❔, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: no route: needs one of :grid
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: no route: needs one of :grid
+- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: (:route :cpr)
+
+</details>
 
 <a id="ecma-48-erase-ed-zero-erases-to-end-of-screen"></a>
 
@@ -361,12 +472,23 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **Why this could not be scored**
 
-- Test *no-parameter*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *zero-parameter*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *no-parameter*: the test could not read the screen to check this
+- Test *zero-parameter*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
 <sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status verified-provisional · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-erase-ed-one-erases-from-start-of-screen"></a>
 
@@ -380,11 +502,21 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **Why this could not be scored**
 
-- Test *erases-before*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *erases-before*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
 <sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status verified-provisional · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ❔, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-erase-ed-two-erases-whole-screen"></a>
 
@@ -398,11 +530,21 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **Why this could not be scored**
 
-- Test *erases-all*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *erases-all*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
 <sub>`ecma-48/erase/ed-two-erases-whole-screen` · status verified-provisional · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ❔, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-erase-el-zero-erases-to-end-of-line"></a>
 
@@ -416,12 +558,23 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **Why this could not be scored**
 
-- Test *no-parameter*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *zero-parameter*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *no-parameter*: the test could not read the screen to check this
+- Test *zero-parameter*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
 <sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status verified-provisional · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-erase-el-one-erases-from-start-of-line"></a>
 
@@ -435,11 +588,21 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **Why this could not be scored**
 
-- Test *erases-before*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *erases-before*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
 <sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status verified-provisional · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ❔, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-erase-el-two-erases-whole-line"></a>
 
@@ -453,11 +616,21 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **Why this could not be scored**
 
-- Test *erases-line*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *erases-line*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
 <sub>`ecma-48/erase/el-two-erases-whole-line` · status verified-provisional · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ❔, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-erase-ech-erases-characters-at-cursor"></a>
 
@@ -471,12 +644,23 @@ A program can blank out a given number of characters from the cursor onwards, wi
 
 **Why this could not be scored**
 
-- Test *by-count*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *no-parameter*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *by-count*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-48/erase/ech-erases-characters-at-cursor/README.md)
 
 <sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status verified-provisional · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ❔, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ❔, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-reports-cpr-reply"></a>
 
@@ -492,6 +676,14 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 <sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-reports-da-request-answered"></a>
 
 ## ✅ Asking the terminal what kind of device it is
@@ -505,6 +697,14 @@ A program can ask the terminal to identify itself, and the terminal answers with
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
 <sub>`ecma-48/reports/da-request-answered` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/da-request-answered#no-parameter` ✅, `ecma-48/reports/da-request-answered#zero-parameter` ✅, `ecma-48/reports/da-request-answered#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-reports-dsr-five-answered-with-status"></a>
 
@@ -520,6 +720,14 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 <sub>`ecma-48/reports/dsr-five-answered-with-status` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/dsr-five-answered-with-status#answered` ✅, `ecma-48/reports/dsr-five-answered-with-status#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-scroll-nel-moves-to-start-of-next-line"></a>
 
 ## ✅ Going to the start of the next row in one step
@@ -533,6 +741,14 @@ A program can move the cursor to the start of the next row with a single code, d
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
 <sub>`ecma-48/scroll/nel-moves-to-start-of-next-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/scroll/nel-moves-to-start-of-next-line#one-step` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#two-steps` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-scroll-ri-moves-cursor-up-one-line"></a>
 
@@ -548,6 +764,14 @@ A program can step the cursor up one row in the same column with a single code, 
 
 <sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/scroll/ri-moves-cursor-up-one-line#one-step` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#three-steps` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-sgr-sgr-one-selects-bold"></a>
 
 ## ✅ Bold text
@@ -561,6 +785,16 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
 <sub>`ecma-48/sgr/sgr-one-selects-bold` · status verified-provisional · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅, `ecma-48/sgr/sgr-one-selects-bold#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
+
+</details>
 
 <a id="ecma-48-sgr-sgr-four-selects-underline"></a>
 
@@ -576,6 +810,16 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 <sub>`ecma-48/sgr/sgr-four-selects-underline` · status verified-provisional · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅, `ecma-48/sgr/sgr-four-selects-underline#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
+
+</details>
+
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
 ## ✅ Blinking text
@@ -589,6 +833,16 @@ A program can make whatever it writes next blink, until it switches blinking off
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
 <sub>`ecma-48/sgr/sgr-five-selects-blink` · status verified-provisional · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ✅, `ecma-48/sgr/sgr-five-selects-blink#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss)
+
+</details>
 
 <a id="ecma-48-sgr-sgr-seven-selects-negative-image"></a>
 
@@ -604,6 +858,16 @@ A program can swap the text and background colours for whatever it writes next, 
 
 <sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status verified-provisional · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
+
+</details>
+
 <a id="ecma-48-sgr-sgr-zero-cancels-all-renditions"></a>
 
 ## ✅ Switching all text styles off at once
@@ -617,6 +881,17 @@ A program can switch off bold, underline, blinking and reverse video all at once
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
 <sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status verified-provisional · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss)
+
+</details>
 
 <a id="ecma-48-sgr-sgr-cancel-codes-clear-one-rendition"></a>
 
@@ -632,6 +907,19 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 <sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status verified-provisional · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: (:route :decrqss)
+
+</details>
+
 <a id="ecma-48-tabs-hts-sets-tab-stop"></a>
 
 ## ✅ Setting a tab stop
@@ -645,6 +933,14 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
 <sub>`ecma-48/tabs/hts-sets-tab-stop` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/hts-sets-tab-stop#tab-reaches-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#from-between-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-tabs-tbc-zero-clears-stop-at-cursor"></a>
 
@@ -660,6 +956,14 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 <sub>`ecma-48/tabs/tbc-zero-clears-stop-at-cursor` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#zero-parameter` ✅, `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-tabs-tbc-no-parameter-means-zero"></a>
 
 ## ✅ Removing one tab stop with the short form
@@ -673,6 +977,14 @@ When a program sends the code for removing tab stops without a number, the termi
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
 <sub>`ecma-48/tabs/tbc-no-parameter-means-zero` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-no-parameter-means-zero#no-parameter` ✅, `ecma-48/tabs/tbc-no-parameter-means-zero#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="ecma-48-tabs-tbc-three-clears-all-stops"></a>
 
@@ -688,6 +1000,14 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 <sub>`ecma-48/tabs/tbc-three-clears-all-stops` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-three-clears-all-stops#only-new-stop-remains` ✅, `ecma-48/tabs/tbc-three-clears-all-stops#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-35-designation-scs-into-g0-takes-effect-at-once"></a>
 
 ## ❔ Switching the main character set
@@ -700,12 +1020,23 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **Why this could not be scored**
 
-- Test *designate-special-graphics*: this could not be checked: no route: needs one of :grid
-- Test *designate-ascii-again*: this could not be checked: no route: needs one of :grid
+- Test *designate-special-graphics*: the test could not read the screen to check this
+- Test *designate-ascii-again*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
 <sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status verified-provisional · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: no route: needs one of :grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: no route: needs one of :grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-35-designation-scs-into-g1-waits-for-shift-out"></a>
 
@@ -719,12 +1050,23 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **Why this could not be scored**
 
-- Test *no-effect-before-so*: this could not be checked: no route: needs one of :grid
-- Test *effect-after-so*: this could not be checked: no route: needs one of :grid
+- Test *no-effect-before-so*: the test could not read the screen to check this
+- Test *effect-after-so*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
 <sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status verified-provisional · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: no route: needs one of :grid
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: no route: needs one of :grid
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-35-designation-locking-shifts-invoke-g0-and-g1"></a>
 
@@ -738,12 +1080,23 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **Why this could not be scored**
 
-- Test *so-then-si*: this could not be checked: no route: needs one of :grid
-- Test *shift-lasts*: this could not be checked: no route: needs one of :grid
+- Test *so-then-si*: the test could not read the screen to check this
+- Test *shift-lasts*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
 <sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status verified-provisional · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: no route: needs one of :grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: no route: needs one of :grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-35-designation-designation-survives-locking-shifts"></a>
 
@@ -757,12 +1110,23 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **Why this could not be scored**
 
-- Test *after-several-shifts*: this could not be checked: no route: needs one of :grid
-- Test *until-redesignated*: this could not be checked: no route: needs one of :grid
+- Test *after-several-shifts*: the test could not read the screen to check this
+- Test *until-redesignated*: the test could not read the screen to check this
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
 <sub>`ecma-35/designation/designation-survives-locking-shifts` · status verified-provisional · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ❔, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ❔, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: no route: needs one of :grid
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: no route: needs one of :grid
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt52-cursor-cursor-moves-stop-at-edges"></a>
 
@@ -778,6 +1142,21 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 <sub>`dec-vt52/cursor/cursor-moves-stop-at-edges` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/cursor-moves-stop-at-edges#up` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#down` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#right` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#left` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge` ✅, `dec-vt52/cursor/cursor-moves-stop-at-edges#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#up`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#down`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#right`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#left`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-cursor-esc-h-homes-cursor"></a>
 
 ## ✅ The VT52 home command
@@ -791,6 +1170,16 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 [Compare with the original](../../library/dec-vt52/cursor/esc-h-homes-cursor/README.md)
 
 <sub>`dec-vt52/cursor/esc-h-homes-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-h-homes-cursor#from-middle` ✅, `dec-vt52/cursor/esc-h-homes-cursor#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#from-middle`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-cursor-esc-y-addresses-line-and-column"></a>
 
@@ -806,6 +1195,18 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 <sub>`dec-vt52/cursor/esc-y-addresses-line-and-column` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-addresses-line-and-column#middle` ✅, `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces` ✅, `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right` ✅, `dec-vt52/cursor/esc-y-addresses-line-and-column#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-cursor-esc-y-ignores-out-of-range-values"></a>
 
 ## ✅ A VT52 jump past the edge keeps that coordinate
@@ -819,6 +1220,17 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
 <sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ✅, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ✅, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-cursor-esc-i-moves-cursor-up"></a>
 
@@ -834,6 +1246,16 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 <sub>`dec-vt52/cursor/esc-i-moves-cursor-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-i-moves-cursor-up#one-line` ✅, `dec-vt52/cursor/esc-i-moves-cursor-up#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#one-line`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-erase-esc-j-erases-to-end-of-screen"></a>
 
 ## ❔ The VT52 erase to the end of the screen
@@ -846,11 +1268,22 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **Why this could not be scored**
 
-- Test *erases*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+- Test *erases*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt52/erase/esc-j-erases-to-end-of-screen/README.md)
 
 <sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · status draft · tests `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays` ✅, `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases` ❔, `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-erase-esc-k-erases-to-end-of-line"></a>
 
@@ -864,11 +1297,22 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **Why this could not be scored**
 
-- Test *erases*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+- Test *erases*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt52/erase/esc-k-erases-to-end-of-line/README.md)
 
 <sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · status draft · tests `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays` ✅, `dec-vt52/erase/esc-k-erases-to-end-of-line#erases` ❔, `dec-vt52/erase/esc-k-erases-to-end-of-line#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-modes-esc-less-than-returns-to-ansi-mode"></a>
 
@@ -884,6 +1328,16 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 <sub>`dec-vt52/modes/esc-less-than-returns-to-ansi-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works` ✅, `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt52-reports-esc-z-identifies-as-vt52"></a>
 
 ## ✅ Identifying VT52 compatibility mode
@@ -897,6 +1351,16 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 [Compare with the original](../../library/dec-vt52/reports/esc-z-identifies-as-vt52/README.md)
 
 <sub>`dec-vt52/reports/esc-z-identifies-as-vt52` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/reports/esc-z-identifies-as-vt52#answered` ✅, `dec-vt52/reports/esc-z-identifies-as-vt52#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#answered`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#demo`: reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt52-scroll-esc-i-at-top-scrolls-down"></a>
 
@@ -912,6 +1376,16 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 <sub>`dec-vt52/scroll/esc-i-at-top-scrolls-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls` ✅, `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt100-charset-special-graphics-draws-lines"></a>
 
 ## ❔ Drawing boxes with the line-drawing characters
@@ -924,12 +1398,23 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **Why this could not be scored**
 
-- Test *line-pieces*: this could not be checked: no route: needs one of :grid
-- Test *ascii-unaffected*: this could not be checked: no route: needs one of :grid
+- Test *line-pieces*: the test could not read the screen to check this
+- Test *ascii-unaffected*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
 <sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: no route: needs one of :grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: no route: needs one of :grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-charset-scs-uk-set-shows-pound"></a>
 
@@ -943,11 +1428,21 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **Why this could not be scored**
 
-- Test *pound*: this could not be checked: no route: needs one of :grid
+- Test *pound*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: no route: needs one of :grid
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-cursor-cup-clamps-to-screen"></a>
 
@@ -963,6 +1458,17 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 <sub>`dec-vt100/cursor/cup-clamps-to-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-clamps-to-screen#row-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#col-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#both-overflow` ✅, `dec-vt100/cursor/cup-clamps-to-screen#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-cursor-cup-zero-parameter-means-one"></a>
 
 ## ✅ A zero row or column in a cursor jump means 1
@@ -976,6 +1482,14 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 [Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
 
 <sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-zero-parameter-means-one#both-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#line-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#column-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-cursor-cup-honours-origin-mode"></a>
 
@@ -991,6 +1505,17 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 <sub>`dec-vt100/cursor/cup-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-honours-origin-mode#relative-line` ✅, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` ✅, `dec-vt100/cursor/cup-honours-origin-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-cursor-cuu-stops-at-top-margin"></a>
 
 ## ✅ Moving the cursor up stops at the top of the scrolling region
@@ -1004,6 +1529,15 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 [Compare with the original](../../library/dec-vt100/cursor/cuu-stops-at-top-margin/README.md)
 
 <sub>`dec-vt100/cursor/cuu-stops-at-top-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cuu-stops-at-top-margin#inside-region` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#screen-top` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#above-region` ✅, `dec-vt100/cursor/cuu-stops-at-top-margin#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cuu-stops-at-top-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-cursor-cud-stops-at-bottom-margin"></a>
 
@@ -1019,6 +1553,15 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 <sub>`dec-vt100/cursor/cud-stops-at-bottom-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#screen-bottom` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#below-region` ✅, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cud-stops-at-bottom-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-cursor-cuf-stops-at-right-margin"></a>
 
 ## ✅ Moving the cursor right stops at the right edge
@@ -1032,6 +1575,15 @@ When a program moves the cursor right by more columns than are left on the line,
 [Compare with the original](../../library/dec-vt100/cursor/cuf-stops-at-right-margin/README.md)
 
 <sub>`dec-vt100/cursor/cuf-stops-at-right-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cuf-stops-at-right-margin#from-start-of-line` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#near-the-edge` ✅, `dec-vt100/cursor/cuf-stops-at-right-margin#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cuf-stops-at-right-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-cursor-cub-stops-at-left-margin"></a>
 
@@ -1047,6 +1599,15 @@ When a program moves the cursor left by more columns than there are, the termina
 
 <sub>`dec-vt100/cursor/cub-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cub-stops-at-left-margin#far-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#just-past-the-edge` ✅, `dec-vt100/cursor/cub-stops-at-left-margin#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cub-stops-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-cursor-cursor-moves-treat-zero-as-one"></a>
 
 ## ✅ A cursor move of zero steps moves one step
@@ -1061,6 +1622,15 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 <sub>`dec-vt100/cursor/cursor-moves-treat-zero-as-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuu-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cud-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cuf-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#cub-zero` ✅, `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-cursor-cursor-moves-never-scroll"></a>
 
 ## ❔ Moving the cursor never scrolls the screen
@@ -1073,12 +1643,23 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **Why this could not be scored**
 
-- Test *cud-at-bottom*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *cuu-at-top*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *cud-at-bottom*: the test could not read the screen to check this
+- Test *cuu-at-top*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
 <sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-cursor-bs-stops-at-left-margin"></a>
 
@@ -1094,6 +1675,15 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 <sub>`dec-vt100/cursor/bs-stops-at-left-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/bs-stops-at-left-margin#at-column-one` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#several-past-the-edge` ✅, `dec-vt100/cursor/bs-stops-at-left-margin#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/bs-stops-at-left-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-cursor-vt-and-ff-act-as-line-feed"></a>
 
 ## ✅ Vertical tab and form feed act as a line feed
@@ -1107,6 +1697,16 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 [Compare with the original](../../library/dec-vt100/cursor/vt-and-ff-act-as-line-feed/README.md)
 
 <sub>`dec-vt100/cursor/vt-and-ff-act-as-line-feed` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/vt-and-ff-act-as-line-feed#vt` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff` ✅, `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-cursor-decsc-saves-cursor-position"></a>
 
@@ -1122,6 +1722,15 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 <sub>`dec-vt100/cursor/decsc-saves-cursor-position` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-cursor-position#restores-position` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#after-writing` ✅, `dec-vt100/cursor/decsc-saves-cursor-position#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-cursor-position#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
 
 ## ❔ Saving and restoring the text style
@@ -1134,12 +1743,23 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **Why this could not be scored**
 
-- Test *restores-reverse*: this could not be checked: no route: needs one of :checksum
-- Test *restores-plain*: this could not be checked: no route: needs one of :checksum
+- Test *restores-reverse*: the test could not read the screen to check this
+- Test *restores-plain*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
 <sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-cursor-decsc-saves-character-set"></a>
 
@@ -1153,12 +1773,23 @@ The terminal also remembers which character set is in use when a program saves t
 
 **Why this could not be scored**
 
-- Test *restores-line-drawing*: this could not be checked: no route: needs one of :grid
-- Test *restores-ascii*: this could not be checked: no route: needs one of :grid
+- Test *restores-line-drawing*: the test could not read the screen to check this
+- Test *restores-ascii*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
 <sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ❔, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ❔, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: no route: needs one of :grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: no route: needs one of :grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-cursor-decsc-saves-origin-mode"></a>
 
@@ -1174,6 +1805,16 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 <sub>`dec-vt100/cursor/decsc-saves-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` ✅, `dec-vt100/cursor/decsc-saves-origin-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-erase-ed-leaves-cursor-in-place"></a>
 
 ## ✅ Erasing part of the screen leaves the cursor where it is
@@ -1187,6 +1828,15 @@ A program can erase everything after the cursor, or everything before it, to cle
 [Compare with the original](../../library/dec-vt100/erase/ed-leaves-cursor-in-place/README.md)
 
 <sub>`dec-vt100/erase/ed-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-leaves-cursor-in-place#ed-default` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-zero` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#ed-one` ✅, `dec-vt100/erase/ed-leaves-cursor-in-place#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/erase/ed-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-erase-ed-two-leaves-cursor-in-place"></a>
 
@@ -1202,6 +1852,15 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 <sub>`dec-vt100/erase/ed-two-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/ed-two-leaves-cursor-in-place#mid-screen` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#last-line` ✅, `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-erase-el-leaves-cursor-in-place"></a>
 
 ## ✅ Erasing part of a line leaves the cursor where it is
@@ -1215,6 +1874,15 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 [Compare with the original](../../library/dec-vt100/erase/el-leaves-cursor-in-place/README.md)
 
 <sub>`dec-vt100/erase/el-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/erase/el-leaves-cursor-in-place#el-zero` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-one` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#el-two` ✅, `dec-vt100/erase/el-leaves-cursor-in-place#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/erase/el-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-lines-decdwl-halves-line-width"></a>
 
@@ -1236,6 +1904,14 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 <sub>`dec-vt100/lines/decdwl-halves-line-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/decdwl-halves-line-width#usable-width` ❌, `dec-vt100/lines/decdwl-halves-line-width#cursor-pulled-in` ❌, `dec-vt100/lines/decdwl-halves-line-width#decswl-restores` ✅, `dec-vt100/lines/decdwl-halves-line-width#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-lines-decdhl-halves-line-width"></a>
 
 ## ❌ Double-height lines hold half as many characters
@@ -1255,6 +1931,14 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 [Compare with the original](../../library/dec-vt100/lines/decdhl-halves-line-width/README.md)
 
 <sub>`dec-vt100/lines/decdhl-halves-line-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/decdhl-halves-line-width#top-half` ❌, `dec-vt100/lines/decdhl-halves-line-width#bottom-half` ❌, `dec-vt100/lines/decdhl-halves-line-width#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-lines-erase-restores-single-width"></a>
 
@@ -1276,6 +1960,14 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <sub>`dec-vt100/lines/erase-restores-single-width` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/lines/erase-restores-single-width#ed-two` ❔, `dec-vt100/lines/erase-restores-single-width#ed-zero-from-above` ❔, `dec-vt100/lines/erase-restores-single-width#demo` ❔</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-modes-deccolm-selects-column-count"></a>
 
 ## ❌ Switching between 80 and 132 columns
@@ -1294,6 +1986,14 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 [Compare with the original](../../library/dec-vt100/modes/deccolm-selects-column-count/README.md)
 
 <sub>`dec-vt100/modes/deccolm-selects-column-count` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/deccolm-selects-column-count#set-gives-132` ❌, `dec-vt100/modes/deccolm-selects-column-count#reset-gives-80` ✅, `dec-vt100/modes/deccolm-selects-column-count#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-modes-deccolm-clears-screen-and-homes"></a>
 
@@ -1315,6 +2015,14 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <sub>`dec-vt100/modes/deccolm-clears-screen-and-homes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#removes-margins` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen` ❔, `dec-vt100/modes/deccolm-clears-screen-and-homes#demo` ❔</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-modes-lnm-applies-to-vt-and-ff"></a>
 
 ## ✅ New-line mode also applies to vertical tab and form feed
@@ -1328,6 +2036,15 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 [Compare with the original](../../library/dec-vt100/modes/lnm-applies-to-vt-and-ff/README.md)
 
 <sub>`dec-vt100/modes/lnm-applies-to-vt-and-ff` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/lnm-applies-to-vt-and-ff#vt` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#ff` ✅, `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-modes-decscnm-is-a-mode"></a>
 
@@ -1343,6 +2060,14 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 <sub>`dec-vt100/modes/decscnm-is-a-mode` · status verified-provisional · tests `dec-vt100/modes/decscnm-is-a-mode#set` ✅, `dec-vt100/modes/decscnm-is-a-mode#reset` ✅, `dec-vt100/modes/decscnm-is-a-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt100-modes-decanm-reset-enters-vt52-mode"></a>
 
 ## ✅ Switching to the older VT52 command set
@@ -1357,6 +2082,16 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 <sub>`dec-vt100/modes/decanm-reset-enters-vt52-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up` ✅, `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up`: reprobed after DECSCL: level 2
+- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt100-reports-cpr-honours-origin-mode"></a>
 
 ## ✅ Cursor reports inside a scrolling region (origin mode)
@@ -1370,6 +2105,18 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
 <sub>`dec-vt100/reports/cpr-honours-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/cpr-honours-origin-mode#home-of-region` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion` ✅, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp` ✅, `dec-vt100/reports/cpr-honours-origin-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-reports-da1-vt100-parameters"></a>
 
@@ -1388,7 +2135,15 @@ A VT220 answers a device-identification question with 62, followed by numbers fo
 
 [Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt220)
 
-<sub>`dec-vt100/reports/da1-vt100-parameters` · status Awaiting re-verification (recorded: verified-provisional) · overridden in dec-vt220 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified-provisional · overridden in dec-vt220 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt100-reports-decreqtparm-reply-shape"></a>
 
@@ -1411,6 +2166,18 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 <sub>`dec-vt100/reports/decreqtparm-reply-shape` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/decreqtparm-reply-shape#unsolicited-allowed` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#no-parameter` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#on-request-only` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#demo` 🚫</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/reports/decreqtparm-reply-shape#unsolicited-allowed`: no reply before the sentinel
+- Note from test `dec-vt100/reports/decreqtparm-reply-shape#no-parameter`: no reply before the sentinel
+- Note from test `dec-vt100/reports/decreqtparm-reply-shape#on-request-only`: no reply before the sentinel
+- Note from test `dec-vt100/reports/decreqtparm-reply-shape#demo`: no reply before the sentinel
+
+</details>
+
 <a id="dec-vt100-reset-ris-resets-margins-and-origin-mode"></a>
 
 ## ✅ A full reset removes the scrolling region
@@ -1425,6 +2192,16 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 <sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status verified-provisional · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-reset-decaln-fills-screen-with-e"></a>
 
 ## ❔ The screen-alignment test pattern
@@ -1437,11 +2214,21 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **Why this could not be scored**
 
-- Test *fills*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *fills*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-fills-screen-with-e/README.md)
 
 <sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status verified-provisional · tests `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ❔, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#fills`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-reset-decaln-resets-margins-and-origin-mode"></a>
 
@@ -1457,6 +2244,15 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 <sub>`dec-vt100/reset/decaln-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reset/decaln-resets-margins-and-origin-mode#origin-mode-reset` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#margins-removed` ✅, `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-scroll-decstbm-homes-cursor"></a>
 
 ## ✅ Setting a scrolling region sends the cursor home
@@ -1470,6 +2266,17 @@ A program can set aside a band of rows as a scrolling region, so that only those
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
 <sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-scroll-decstbm-rejects-single-line-region"></a>
 
@@ -1485,6 +2292,15 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 <sub>`dec-vt100/scroll/decstbm-rejects-single-line-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` ✅, `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/decstbm-rejects-single-line-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-scroll-decstbm-defaults-to-full-screen"></a>
 
 ## ✅ Leaving out the region's limits means the whole screen
@@ -1498,6 +2314,15 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md)
 
 <sub>`dec-vt100/scroll/decstbm-defaults-to-full-screen` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` ✅, `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-scroll-ind-moves-down-one-line"></a>
 
@@ -1513,6 +2338,15 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 <sub>`dec-vt100/scroll/ind-moves-down-one-line` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-moves-down-one-line#one-step` ✅, `dec-vt100/scroll/ind-moves-down-one-line#two-steps` ✅, `dec-vt100/scroll/ind-moves-down-one-line#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/ind-moves-down-one-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-scroll-ind-stays-on-bottom-margin"></a>
 
 ## ✅ Moving down at the bottom of the region keeps the cursor there
@@ -1527,6 +2361,15 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 <sub>`dec-vt100/scroll/ind-stays-on-bottom-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ind-stays-on-bottom-margin#ind` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#nel` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#lf` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#screen-bottom` ✅, `dec-vt100/scroll/ind-stays-on-bottom-margin#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/ind-stays-on-bottom-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-scroll-ind-scrolls-only-the-region"></a>
 
 ## ❔ Scrolling up moves only the rows of the scrolling region
@@ -1539,14 +2382,27 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **Why this could not be scored**
 
-- Test *ind*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *nel*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *lf*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *whole-screen*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *ind*: the test could not read the screen to check this
+- Test *nel*: the test could not read the screen to check this
+- Test *lf*: the test could not read the screen to check this
+- Test *whole-screen*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
 <sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ❔, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#ind`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#nel`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#lf`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-scroll-ri-stays-on-top-margin"></a>
 
@@ -1562,6 +2418,15 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 <sub>`dec-vt100/scroll/ri-stays-on-top-margin` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/ri-stays-on-top-margin#at-top-margin` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#screen-top` ✅, `dec-vt100/scroll/ri-stays-on-top-margin#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/ri-stays-on-top-margin#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-scroll-ri-scrolls-only-the-region"></a>
 
 ## ❔ Scrolling down moves only the rows of the scrolling region
@@ -1574,12 +2439,23 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **Why this could not be scored**
 
-- Test *inside-region*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *whole-screen*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *inside-region*: the test could not read the screen to check this
+- Test *whole-screen*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
 
 <sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ❔, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ❔, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-scroll-index-outside-region-never-scrolls"></a>
 
@@ -1595,6 +2471,17 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 <sub>`dec-vt100/scroll/index-outside-region-never-scrolls` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ind-below-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region` ✅, `dec-vt100/scroll/index-outside-region-never-scrolls#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-sgr-sgr-attributes-combine"></a>
 
 ## ❔ Text styles add up
@@ -1607,12 +2494,23 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **Why this could not be scored**
 
-- Test *one-sgr*: this could not be checked: no route: needs one of :checksum
-- Test *separate-sgrs*: this could not be checked: no route: needs one of :checksum
+- Test *one-sgr*: the test could not read the screen to check this
+- Test *separate-sgrs*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
 <sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
 
@@ -1626,12 +2524,23 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **Why this could not be scored**
 
-- Test *after-cup*: this could not be checked: no route: needs one of :checksum
-- Test *after-cr-lf*: this could not be checked: no route: needs one of :checksum
+- Test *after-cup*: the test could not read the screen to check this
+- Test *after-cr-lf*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
 <sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
@@ -1645,12 +2554,23 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: this could not be checked: no route: needs one of :checksum
-- Test *ed*: this could not be checked: no route: needs one of :checksum
+- Test *el*: the test could not read the screen to check this
+- Test *ed*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
 <sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-tabs-ht-stops-at-last-column"></a>
 
@@ -1666,6 +2586,16 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 <sub>`dec-vt100/tabs/ht-stops-at-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/tabs/ht-stops-at-last-column#no-stops` ✅, `dec-vt100/tabs/ht-stops-at-last-column#past-last-stop` ✅, `dec-vt100/tabs/ht-stops-at-last-column#never-wraps` ✅, `dec-vt100/tabs/ht-stops-at-last-column#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/tabs/ht-stops-at-last-column#never-wraps`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/tabs/ht-stops-at-last-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-wrap-decawm-pending-wrap"></a>
 
 ## ✅ Writing in the last column waits before wrapping
@@ -1679,6 +2609,17 @@ With automatic wrapping on, a character written in the last column of a line sta
 [Compare with the original](../../library/dec-vt100/wrap/decawm-pending-wrap/README.md)
 
 <sub>`dec-vt100/wrap/decawm-pending-wrap` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-pending-wrap#advance` ✅, `dec-vt100/wrap/decawm-pending-wrap#mid-screen` ✅, `dec-vt100/wrap/decawm-pending-wrap#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#advance`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#mid-screen`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion"></a>
 
@@ -1694,6 +2635,18 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 <sub>`dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere` ✅, `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt100-wrap-pending-wrap-survives-sgr"></a>
 
 ## ✅ Changing the text style keeps a waiting wrap
@@ -1707,6 +2660,16 @@ Changing the text style, for example switching reverse video off, does not move 
 [Compare with the original](../../library/dec-vt100/wrap/pending-wrap-survives-sgr/README.md)
 
 <sub>`dec-vt100/wrap/pending-wrap-survives-sgr` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-on-and-off` ✅, `dec-vt100/wrap/pending-wrap-survives-sgr#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt100-wrap-decawm-reset-overwrites-last-column"></a>
 
@@ -1722,6 +2685,16 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 <sub>`dec-vt100/wrap/decawm-reset-overwrites-last-column` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#long-line` ✅, `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt102-edit-dch-clamps-at-line-end"></a>
 
 ## ❔ Deleting more characters than the line has left
@@ -1734,12 +2707,23 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 **Why this could not be scored**
 
-- Test *past-line-end*: this could not be checked: no route: needs one of :grid
-- Test *near-right-edge*: this could not be checked: no route: needs one of :grid
+- Test *past-line-end*: the test could not read the screen to check this
+- Test *near-right-edge*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❔, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status verified · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❔, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: no route: needs one of :grid
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: no route: needs one of :grid
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: (:route :cpr)
+
+</details>
 
 <a id="dec-vt102-edit-dch-leaves-cursor-in-place"></a>
 
@@ -1753,7 +2737,16 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 [Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status verified · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: (:route :cpr)
+
+</details>
 
 <a id="dec-vt102-edit-dch-il-dl-zero-means-one"></a>
 
@@ -1767,13 +2760,25 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 
 **Why this could not be scored**
 
-- Test *dch*: this could not be checked: no route: needs one of :grid
-- Test *il*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *dl*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *dch*: the test could not read the screen to check this
+- Test *il*: the test could not read the screen to check this
+- Test *dl*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt102/edit/dch-il-dl-zero-means-one/README.md)
 
 <sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ❔, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ❔, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ❔, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: no route: needs one of :grid
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#il`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dl`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: (:route :cpr)
+
+</details>
 
 <a id="dec-vt102-edit-il-dl-move-cursor-to-column-one"></a>
 
@@ -1789,6 +2794,15 @@ When a program inserts a blank line or deletes a line at the cursor, the cursor 
 
 <sub>`dec-vt102/edit/il-dl-move-cursor-to-column-one` · status draft · tests `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#il-inside-region` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl-inside-region` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
+
 <a id="dec-vt102-edit-il-stays-inside-scrolling-region"></a>
 
 ## ❔ Inserting lines inside a scrolling region
@@ -1801,12 +2815,23 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **Why this could not be scored**
 
-- Test *two-lines*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *count-past-bottom-margin*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *two-lines*: the test could not read the screen to check this
+- Test *count-past-bottom-margin*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt102-edit-dl-stays-inside-scrolling-region"></a>
 
@@ -1820,12 +2845,23 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **Why this could not be scored**
 
-- Test *two-lines*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *count-past-bottom-margin*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *two-lines*: the test could not read the screen to check this
+- Test *count-past-bottom-margin*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt102-edit-il-dl-ignored-outside-scrolling-region"></a>
 
@@ -1839,7 +2875,20 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status verified · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt102-edit-irm-drops-characters-past-right-edge"></a>
 
@@ -1853,12 +2902,23 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 **Why this could not be scored**
 
-- Test *at-right-edge*: this could not be checked: no route: needs one of :grid
-- Test *full-line*: this could not be checked: no route: needs one of :grid
+- Test *at-right-edge*: the test could not read the screen to check this
+- Test *full-line*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
 
-<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status verified · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: no route: needs one of :grid
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: no route: needs one of :grid
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: (:route :cpr)
+
+</details>
 
 <a id="dec-vt102-edit-irm-cursor-advances-as-in-replace"></a>
 
@@ -1872,7 +2932,17 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
-<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status verified · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: (:route :cpr)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: (:route :cpr)
+
+</details>
 
 <a id="dec-vt102-reset-ris-resets-insert-mode"></a>
 
@@ -1886,11 +2956,21 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **Why this could not be scored**
 
-- Test *replace-after-reset*: this could not be checked: DECRQM not answered; (:route :decrqm)
+- Test *replace-after-reset*: the terminal could not report the setting this test checks
 
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 
-<sub>`dec-vt102/reset/ris-resets-insert-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ❔, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ❔, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: DECRQM not answered; (:route :decrqm)
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-edit-ich-leaves-cursor-in-place"></a>
 
@@ -1904,7 +2984,15 @@ A program can open a gap of blank spaces at the cursor, pushing the rest of the 
 
 [Compare with the original](../../library/dec-vt220/edit/ich-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/edit/ich-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/edit/ich-leaves-cursor-in-place#cursor` ✅, `dec-vt220/edit/ich-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/edit/ich-leaves-cursor-in-place` · status verified · tests `dec-vt220/edit/ich-leaves-cursor-in-place#cursor` ✅, `dec-vt220/edit/ich-leaves-cursor-in-place#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-edit-ich-zero-parameter-inserts-one"></a>
 
@@ -1922,11 +3010,20 @@ It depends on [“Opening a gap in a row”](#ecma-48-edit-ich-inserts-blank-cha
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: no route: needs one of :grid
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/edit/ich-zero-parameter-inserts-one/README.md)
 
-<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/edit/ich-zero-parameter-inserts-one#zero` ❔, `dec-vt220/edit/ich-zero-parameter-inserts-one#demo` ❔</sub>
+<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status verified · tests `dec-vt220/edit/ich-zero-parameter-inserts-one#zero` ❔, `dec-vt220/edit/ich-zero-parameter-inserts-one#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/edit/ich-zero-parameter-inserts-one#demo`: no route: needs one of :grid
+
+</details>
 
 <a id="dec-vt220-erase-decsed-skips-protected-cells"></a>
 
@@ -1942,14 +3039,26 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *below*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *above*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *all*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *demo*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *below*: the test could not read the screen to check this
+- Test *above*: the test could not read the screen to check this
+- Test *all*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/erase/decsed-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsed-skips-protected-cells#below` ❔, `dec-vt220/erase/decsed-skips-protected-cells#above` ❔, `dec-vt220/erase/decsed-skips-protected-cells#all` ❔, `dec-vt220/erase/decsed-skips-protected-cells#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status verified · tests `dec-vt220/erase/decsed-skips-protected-cells#below` ❔, `dec-vt220/erase/decsed-skips-protected-cells#above` ❔, `dec-vt220/erase/decsed-skips-protected-cells#all` ❔, `dec-vt220/erase/decsed-skips-protected-cells#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-erase-decsel-skips-protected-cells"></a>
 
@@ -1965,14 +3074,26 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *to-end*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *from-start*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *whole-line*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *demo*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *to-end*: the test could not read the screen to check this
+- Test *from-start*: the test could not read the screen to check this
+- Test *whole-line*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/erase/decsel-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❔, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❔, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❔, `dec-vt220/erase/decsel-skips-protected-cells#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status verified · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❔, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❔, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❔, `dec-vt220/erase/decsel-skips-protected-cells#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-erase-ed-and-el-ignore-protection"></a>
 
@@ -1988,13 +3109,24 @@ Protecting text only shields it from the special "selective" erase. The ordinary
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *el*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *ed*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Test *demo*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *el*: the test could not read the screen to check this
+- Test *ed*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/erase/ed-and-el-ignore-protection/README.md)
 
-<sub>`dec-vt220/erase/ed-and-el-ignore-protection` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ed-and-el-ignore-protection#el` ❔, `dec-vt220/erase/ed-and-el-ignore-protection#ed` ❔, `dec-vt220/erase/ed-and-el-ignore-protection#demo` ❔</sub>
+<sub>`dec-vt220/erase/ed-and-el-ignore-protection` · status verified · tests `dec-vt220/erase/ed-and-el-ignore-protection#el` ❔, `dec-vt220/erase/ed-and-el-ignore-protection#ed` ❔, `dec-vt220/erase/ed-and-el-ignore-protection#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#el`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#ed`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-erase-decsc-saves-protection-state"></a>
 
@@ -2012,11 +3144,20 @@ It depends on [“Selective erase of a line spares protected text”](#dec-vt220
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/erase/decsc-saves-protection-state/README.md)
 
-<sub>`dec-vt220/erase/decsc-saves-protection-state` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsc-saves-protection-state` · status verified · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-erase-selective-erase-leaves-cursor-in-place"></a>
 
@@ -2030,7 +3171,15 @@ Erasing parts of the screen must not move the cursor: a program that clears the 
 
 [Compare with the original](../../library/dec-vt220/erase/selective-erase-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/erase/selective-erase-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsed` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsel` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/erase/selective-erase-leaves-cursor-in-place` · status verified · tests `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsed` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsel` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-erase-ech-leaves-cursor-in-place"></a>
 
@@ -2044,7 +3193,16 @@ A program can blank out a few characters starting at the cursor, for example to 
 
 [Compare with the original](../../library/dec-vt220/erase/ech-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/erase/ech-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-leaves-cursor-in-place#cursor` ✅, `dec-vt220/erase/ech-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/erase/ech-leaves-cursor-in-place` · status verified · tests `dec-vt220/erase/ech-leaves-cursor-in-place#cursor` ✅, `dec-vt220/erase/ech-leaves-cursor-in-place#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/erase/ech-leaves-cursor-in-place#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-erase-ech-zero-parameter-erases-one"></a>
 
@@ -2062,11 +3220,20 @@ It depends on [“Blanking out a few characters”](#ecma-48-erase-ech-erases-ch
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/erase/ech-zero-parameter-erases-one/README.md)
 
-<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-zero-parameter-erases-one#zero` ❔, `dec-vt220/erase/ech-zero-parameter-erases-one#demo` ❔</sub>
+<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status verified · tests `dec-vt220/erase/ech-zero-parameter-erases-one#zero` ❔, `dec-vt220/erase/ech-zero-parameter-erases-one#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/erase/ech-zero-parameter-erases-one#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-level-decscl-performs-soft-reset"></a>
 
@@ -2080,7 +3247,18 @@ A DEC terminal can be told to behave like an older model, or like its full self,
 
 [Compare with the original](../../library/dec-vt220/level/decscl-performs-soft-reset/README.md)
 
-<sub>`dec-vt220/level/decscl-performs-soft-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ✅, `dec-vt220/level/decscl-performs-soft-reset#margins` ✅, `dec-vt220/level/decscl-performs-soft-reset#demo` ✅</sub>
+<sub>`dec-vt220/level/decscl-performs-soft-reset` · status verified-provisional · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ✅, `dec-vt220/level/decscl-performs-soft-reset#margins` ✅, `dec-vt220/level/decscl-performs-soft-reset#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 2
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 2
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback); reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt220-level-decscl-ignores-unsupported-level"></a>
 
@@ -2094,7 +3272,17 @@ If a program asks a terminal for a compatibility level it does not have, the req
 
 [Compare with the original](../../library/dec-vt220/level/decscl-ignores-unsupported-level/README.md)
 
-<sub>`dec-vt220/level/decscl-ignores-unsupported-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-ignores-unsupported-level#keeps-origin-mode` ✅, `dec-vt220/level/decscl-ignores-unsupported-level#demo` ✅</sub>
+<sub>`dec-vt220/level/decscl-ignores-unsupported-level` · status verified-provisional · tests `dec-vt220/level/decscl-ignores-unsupported-level#keeps-origin-mode` ✅, `dec-vt220/level/decscl-ignores-unsupported-level#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/level/decscl-ignores-unsupported-level#keeps-origin-mode`: reprobed after DECSCL: level 2
+- Note from test `dec-vt220/level/decscl-ignores-unsupported-level#demo`: reprobed after DECSCL: level 2
+
+</details>
 
 <a id="dec-vt220-level-decstr-ignored-at-level-one"></a>
 
@@ -2115,6 +3303,16 @@ When a VT220 is told to behave like a VT100, it must also ignore the VT220's own
 
 <sub>`dec-vt220/level/decstr-ignored-at-level-one` · status draft · tests `dec-vt220/level/decstr-ignored-at-level-one#keeps-origin-mode` ❌, `dec-vt220/level/decstr-ignored-at-level-one#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/level/decstr-ignored-at-level-one#keeps-origin-mode`: reprobed after DECSCL: level 2
+- Note from test `dec-vt220/level/decstr-ignored-at-level-one#demo`: reprobed after DECSCL: level 2
+
+</details>
+
 <a id="dec-vt220-level-c1-csi-byte-starts-control-sequence"></a>
 
 ## ❌ The one-byte form of the command prefix works
@@ -2133,7 +3331,15 @@ Most terminal commands start with the two characters ESC and \[. VT220-class ter
 
 [Compare with the original](../../library/dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md)
 
-<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/c1-csi-byte-starts-control-sequence#cup` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#cuf` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo` ❌</sub>
+<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status verified-provisional · tests `dec-vt220/level/c1-csi-byte-starts-control-sequence#cup` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#cuf` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo` ❌</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-modes-dectcem-is-a-mode"></a>
 
@@ -2147,7 +3353,15 @@ Programs that draw animations, progress bars or full-screen pictures often hide 
 
 [Compare with the original](../../library/dec-vt220/modes/dectcem-is-a-mode/README.md)
 
-<sub>`dec-vt220/modes/dectcem-is-a-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/modes/dectcem-is-a-mode#round-trip` ✅, `dec-vt220/modes/dectcem-is-a-mode#demo` ✅</sub>
+<sub>`dec-vt220/modes/dectcem-is-a-mode` · status verified · tests `dec-vt220/modes/dectcem-is-a-mode#round-trip` ✅, `dec-vt220/modes/dectcem-is-a-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-modes-decnrcm-is-a-mode"></a>
 
@@ -2163,6 +3377,14 @@ VT220s can work with one of several national 7-bit alphabets, in which a few sym
 
 <sub>`dec-vt220/modes/decnrcm-is-a-mode` · status draft · tests `dec-vt220/modes/decnrcm-is-a-mode#round-trip` ✅, `dec-vt220/modes/decnrcm-is-a-mode#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt220-reports-da2-reply-shape"></a>
 
 ## ✅ Asking the terminal for its model number and version
@@ -2175,7 +3397,15 @@ Besides asking what kind of device the terminal is, a program can ask a second q
 
 [Compare with the original](../../library/dec-vt220/reports/da2-reply-shape/README.md)
 
-<sub>`dec-vt220/reports/da2-reply-shape` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/reports/da2-reply-shape#no-parameter` ✅, `dec-vt220/reports/da2-reply-shape#zero-parameter` ✅, `dec-vt220/reports/da2-reply-shape#demo` ✅</sub>
+<sub>`dec-vt220/reports/da2-reply-shape` · status verified · tests `dec-vt220/reports/da2-reply-shape#no-parameter` ✅, `dec-vt220/reports/da2-reply-shape#zero-parameter` ✅, `dec-vt220/reports/da2-reply-shape#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-reports-dsr-printer-status-answered"></a>
 
@@ -2189,7 +3419,15 @@ A VT220 has a socket for a local printer, and a program can ask the terminal whe
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-printer-status-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-printer-status-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-printer-status-answered#answered` ✅, `dec-vt220/reports/dsr-printer-status-answered#demo` ✅</sub>
+<sub>`dec-vt220/reports/dsr-printer-status-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-printer-status-answered#answered` ✅, `dec-vt220/reports/dsr-printer-status-answered#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-reports-dsr-udk-status-answered"></a>
 
@@ -2203,7 +3441,15 @@ On a VT220 a program can load its own text into the function keys, unless the us
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-udk-status-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-udk-status-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-udk-status-answered#answered` ✅, `dec-vt220/reports/dsr-udk-status-answered#demo` ✅</sub>
+<sub>`dec-vt220/reports/dsr-udk-status-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-udk-status-answered#answered` ✅, `dec-vt220/reports/dsr-udk-status-answered#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-reports-dsr-keyboard-language-answered"></a>
 
@@ -2217,7 +3463,15 @@ DEC keyboards came in many national layouts, and a program can ask the terminal 
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-keyboard-language-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-keyboard-language-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-keyboard-language-answered#answered` ✅, `dec-vt220/reports/dsr-keyboard-language-answered#demo` ✅</sub>
+<sub>`dec-vt220/reports/dsr-keyboard-language-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-keyboard-language-answered#answered` ✅, `dec-vt220/reports/dsr-keyboard-language-answered#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-reset-decstr-keeps-cursor-position"></a>
 
@@ -2231,7 +3485,16 @@ A program can ask the terminal for a "soft reset", which puts its settings back 
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-keeps-cursor-position/README.md)
 
-<sub>`dec-vt220/reset/decstr-keeps-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-keeps-cursor-position#mid-screen` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#bottom-right` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-keeps-cursor-position` · status verified-provisional · tests `dec-vt220/reset/decstr-keeps-cursor-position#mid-screen` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#bottom-right` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/reset/decstr-keeps-cursor-position#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-reset-decstr-resets-origin-mode-and-margins"></a>
 
@@ -2245,7 +3508,16 @@ Programs can fence off a band of rows as a scrolling region and tell the termina
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-resets-origin-mode-and-margins#origin-mode` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#margins` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status verified-provisional · tests `dec-vt220/reset/decstr-resets-origin-mode-and-margins#origin-mode` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#margins` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-reset-decstr-turns-autowrap-off"></a>
 
@@ -2266,6 +3538,14 @@ With automatic wrapping off, text that reaches the right edge of the screen does
 
 <sub>`dec-vt220/reset/decstr-turns-autowrap-off` · status draft · tests `dec-vt220/reset/decstr-turns-autowrap-off#last-column-overwrites` ❌, `dec-vt220/reset/decstr-turns-autowrap-off#demo` ❌</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="dec-vt220-reset-decstr-resets-insert-mode"></a>
 
 ## ❔ A soft reset switches typing over back on
@@ -2282,11 +3562,20 @@ It depends on [“Typing in insert mode”](#ecma-48-edit-irm-inserts-written-ch
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-insert-mode/README.md)
 
 <sub>`dec-vt220/reset/decstr-resets-insert-mode` · status draft · tests `dec-vt220/reset/decstr-resets-insert-mode#overwrites` ❔, `dec-vt220/reset/decstr-resets-insert-mode#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/reset/decstr-resets-insert-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-reset-decstr-resets-character-attributes"></a>
 
@@ -2304,11 +3593,20 @@ It depends on [“Selective erase of a line spares protected text”](#dec-vt220
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-attributes/README.md)
 
 <sub>`dec-vt220/reset/decstr-resets-character-attributes` · status draft · tests `dec-vt220/reset/decstr-resets-character-attributes#protection` ❔, `dec-vt220/reset/decstr-resets-character-attributes#rendition` ❔, `dec-vt220/reset/decstr-resets-character-attributes#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="dec-vt220-reset-decstr-resets-saved-cursor"></a>
 
@@ -2322,7 +3620,15 @@ A program can save the cursor position and later jump back to it. A soft reset m
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-saved-cursor/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-saved-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-resets-saved-cursor#restore-goes-home` ✅, `dec-vt220/reset/decstr-resets-saved-cursor#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-resets-saved-cursor` · status verified-provisional · tests `dec-vt220/reset/decstr-resets-saved-cursor#restore-goes-home` ✅, `dec-vt220/reset/decstr-resets-saved-cursor#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 <a id="dec-vt220-reset-decstr-resets-character-sets"></a>
 
@@ -2336,15 +3642,24 @@ Terminals can switch to a line-drawing alphabet, in which letters such as q and 
 
 **Why this could not be scored**
 
-It depends on [“Switching the main character set”](#ecma-35-designation-scs-into-g0-takes-effect-at-once), which came out unobservable on this terminal and [“Flipping between the two character sets”](#ecma-35-designation-locking-shifts-invoke-g0-and-g1), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
+It depends on [“Switching the main character set”](#ecma-35-designation-scs-into-g0-takes-effect-at-once), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: no route: needs one of :grid
+- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-sets/README.md)
 
 <sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ❔, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#demo` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#demo`: no route: needs one of :grid
+
+</details>
 
 <a id="dec-vt100-sgr-sgr-zero-clears-all-attributes"></a>
 
@@ -2354,10 +3669,21 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 **Why this could not be scored**
 
-- Test *sgr-zero*: this could not be checked: no route: needs one of :checksum
-- Test *no-parameter*: this could not be checked: no route: needs one of :checksum
+- Test *sgr-zero*: the test could not read the screen to check this
+- Test *no-parameter*: the test could not read the screen to check this
 
 <sub>`dec-vt100/sgr/sgr-zero-clears-all-attributes` · status unknown · tests `dec-vt100/sgr/sgr-zero-clears-all-attributes#sgr-zero` ❔, `dec-vt100/sgr/sgr-zero-clears-all-attributes#no-parameter` ❔, `dec-vt100/sgr/sgr-zero-clears-all-attributes#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-zero-clears-all-attributes#sgr-zero`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-zero-clears-all-attributes#no-parameter`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-zero-clears-all-attributes#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-reset-ris-moves-cursor-home"></a>
 
@@ -2367,6 +3693,14 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <sub>`ecma-48/reset/ris-moves-cursor-home` · status unknown · tests `ecma-48/reset/ris-moves-cursor-home#homes` ✅, `ecma-48/reset/ris-moves-cursor-home#demo` ✅</sub>
 
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
+
 <a id="ecma-48-reset-ris-erases-screen"></a>
 
 ## ❔ ecma-48/reset/ris-erases-screen
@@ -2375,9 +3709,19 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 **Why this could not be scored**
 
-- Test *erases*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Test *erases*: the test could not read the screen to check this
 
 <sub>`ecma-48/reset/ris-erases-screen` · status unknown · tests `ecma-48/reset/ris-erases-screen#erases` ❔, `ecma-48/reset/ris-erases-screen#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/reset/ris-erases-screen#erases`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `ecma-48/reset/ris-erases-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+
+</details>
 
 <a id="ecma-48-reset-ris-cancels-graphic-rendition"></a>
 
@@ -2386,6 +3730,16 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 ![ecma-48/reset/ris-cancels-graphic-rendition on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reset/ris-cancels-graphic-rendition--demo.png)
 
 <sub>`ecma-48/reset/ris-cancels-graphic-rendition` · status unknown · tests `ecma-48/reset/ris-cancels-graphic-rendition#plain-after-reset` ✅, `ecma-48/reset/ris-cancels-graphic-rendition#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/reset/ris-cancels-graphic-rendition#plain-after-reset`: (:route :decrqss)
+- Note from test `ecma-48/reset/ris-cancels-graphic-rendition#demo`: (:route :decrqss)
+
+</details>
 
 ## The numbers
 
@@ -2407,16 +3761,17 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt220 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt220 | — (8/8, n<10) | 42.1% (8/19) | 19 | 8 | 0 | 0 | 0 | 11 | 0 | 0 |
+| dec-vt220 (own) | — (5/5, n<10) | 45.5% (5/11) | 11 | 5 | 0 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt102 (own) | — (3/3, n<10) | 37.5% (3/8) | 8 | 3 | 0 | 0 | 0 | 5 | 0 | 0 |
 
 **Headline set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| L2 dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L2 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L1 dec-vt102 | — (3/3, n<10) | 37.5% (3/8) | 8 | 3 | 0 | 0 | 0 | 5 | 0 | 0 |
+| L2 dec-vt220 | — (5/5, n<10) | 45.5% (5/11) | 11 | 5 | 0 | 0 | 0 | 6 | 0 | 0 |
+| cumulative L1–L2 | — (8/8, n<10) | 42.1% (8/19) | 19 | 8 | 0 | 0 | 0 | 11 | 0 | 0 |
 
 ### Provisional set
 
@@ -2424,10 +3779,10 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 83.3% (10/12) | 27.3% (12/44) | 44 | 10 | 2 | 0 | 0 | 32 | 0 | 0 |
-| dec-vt220 (own) | — (1/3, n<10) | 50% (3/6) | 6 | 1 | 2 | 0 | 0 | 3 | 0 | 0 |
-| dec-vt102 (own) | — (1/1, n<10) | 50% (1/2) | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt100 (own) | — (2/2, n<10) | 16.7% (2/12) | 12 | 2 | 0 | 0 | 0 | 10 | 0 | 0 |
+| dec-vt220 | 86.7% (26/30) | 40.5% (30/74) | 74 | 26 | 4 | 0 | 0 | 44 | 0 | 0 |
+| dec-vt220 (own) | 77.8% (14/18) | 66.7% (18/27) | 27 | 14 | 4 | 0 | 0 | 9 | 0 | 0 |
+| dec-vt102 (own) | — (4/4, n<10) | 40% (4/10) | 10 | 4 | 0 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt100 (own) | — (2/2, n<10) | 15.4% (2/13) | 13 | 2 | 0 | 0 | 0 | 11 | 0 | 0 |
 | ecma-48 (own) | — (6/6, n<10) | 33.3% (6/18) | 18 | 6 | 0 | 0 | 0 | 12 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt52 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -2436,18 +3791,14 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (8/8, n<10) | 22.9% (8/35) | 35 | 8 | 0 | 0 | 0 | 27 | 0 | 0 |
-| L2 dec-vt220 | — (2/4, n<10) | 44.4% (4/9) | 9 | 2 | 2 | 0 | 0 | 5 | 0 | 0 |
-| cumulative L1–L2 | 83.3% (10/12) | 27.3% (12/44) | 44 | 10 | 2 | 0 | 0 | 32 | 0 | 0 |
+| L1 dec-vt102 | 91.7% (11/12) | 26.7% (12/45) | 45 | 11 | 1 | 0 | 0 | 33 | 0 | 0 |
+| L2 dec-vt220 | 83.3% (15/18) | 62.1% (18/29) | 29 | 15 | 3 | 0 | 0 | 11 | 0 | 0 |
+| cumulative L1–L2 | 86.7% (26/30) | 40.5% (30/74) | 74 | 26 | 4 | 0 | 0 | 44 | 0 | 0 |
 
 ### Probe
 
 | | |
 |---|---|
-| run | `2026-11-15T195225Z-cc07` |
-| backend | `tty` |
-| nixpkgs | `d5cc6833999746cffdfe0598f7bc801a57b887a9` |
-| catalog | `uncommitted` |
 | device attributes (DA1) | `?62;1;2;6;9;15;16;22;28;29c` |
 | secondary device attributes (DA2) | `>1;412;0c` |
 | version (XTVERSION) | `XTerm(412)` |
@@ -2458,6 +3809,14 @@ Statuses counted: verified, verified-provisional, draft.
 | cursor and tab-stop report (DECRQPSR) | `:unanswered` |
 | xterm policy (OSC 60/61) | `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))` |
 | screen checksum (DECRQCRA) | `:unanswered` |
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-15T195225Z-cc07`, whole run, recorded 2026-11-15T19:52:25Z.
+- Terminal `xterm-220 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Legacy capture: rendering environment unpinned.
+
+</details>
 
 **How ttest looked at the terminal**
 

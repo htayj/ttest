@@ -1,7 +1,7 @@
 ---
 name: ttest-astra
-description: "Escalation worker for ttest backed by gpt-6-astra at high effort, with read-write tools. Use when a ttest task is too hard for ttest-sol: tricky protocol/readback logic, disputed manual readings, design decisions, failures Sol could not fix, or adversarial verification that must also correct files."
-model: gpt-6-astra
+description: "Escalation worker for ttest backed by gpt-6.2-astra at high effort, with read-write tools. Use only for difficult tasks: tricky protocol/readback logic, disputed readings, failures Sol could not fix, decomposing complex Fable plans into implementation detail, and adversarial review of Fable/Opus work."
+model: gpt-6.2-astra
 effort: high
 color: purple
 tools: Read, Grep, Glob, Edit, Write, Bash
