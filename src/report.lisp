@@ -324,7 +324,7 @@
 
 (defun evidence-links (scored entry)
   (loop for (result . item) in (evidence-items (getf entry :results))
-        for target = (evidence-target (getf scored :score) (getf scored :directory) item)
+        for target = (evidence-target (getf scored :directory) item)
         for label = (format nil "~A ~A"
                             (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
                             (test-slug-text (result-test-id result)))
@@ -334,7 +334,19 @@
 
 (defun card-target (scored &optional anchor)
   (let ((run (getf scored :run)))
-    (list :card (run-subject run) (run-standard-id run) (getf scored :card) anchor)))
+    (or (getf scored :generation)
+        (list :card (run-subject run) (run-standard-id run) (getf scored :card) anchor))))
+
+(defun earlier-runs-inlines (scored behaviour-id)
+  (let ((earlier (getf scored :earlier)))
+    (when earlier
+      (inlines (list :br)
+               (list* :sub (inlines "Earlier runs: "
+                                    (join-inlines
+                                     (loop for old in earlier
+                                           collect (inlines (list :link (card-target old (behaviour-anchor behaviour-id))
+                                                                  (run-id (getf old :run)))))
+                                     ", ")))))))
 
 (defun run-rows-blocks (catalog behaviour-id runs)
   (let ((rows (behaviour-run-rows behaviour-id runs)))
@@ -345,10 +357,18 @@
                     (loop for (scored . entry) in rows
                           for run = (getf scored :run)
                           for overridden-in = (getf entry :overridden-in)
+                          for levelled = (< 1 (count (butlast (library-row-key scored)) rows
+                                                     :key (lambda (row) (butlast (library-row-key (car row))))
+                                                     :test #'equal))
                           collect (list
                                    (inlines (list :link (card-target scored (behaviour-anchor behaviour-id))
-                                                  (subject-plain-name catalog (run-subject run))))
+                                                  (subject-plain-name catalog (run-subject run)))
+                                            (earlier-runs-inlines scored behaviour-id))
                                    (inlines (standard-display-name catalog (run-standard-id run))
+                                            (when levelled
+                                              (if (run-level run)
+                                                  (format nil " · capped at level ~D" (run-level run))
+                                                  " · all levels"))
                                             (when overridden-in
                                               (let ((anchor (format nil "#~A" (override-anchor overridden-in))))
                                                 (if (string= overridden-in (run-standard-id run))
@@ -530,20 +550,116 @@
                               (inlines (or (standard-summary standard) ""))))
           :align '(:left :left :left :right :left :right :right :left :left)))))
 
+(defun scored-run-key (path)
+  (namestring (truename path)))
+
+(defun scored-paired-run (scored)
+  (getf (run-e2e (getf scored :run)) :paired-run))
+
+(defun scored-acquisition-id (scored)
+  (or (scored-paired-run scored) (run-id (getf scored :run)) ""))
+
+(defun newer-scored-p (left right)
+  (let ((left-id (scored-acquisition-id left))
+        (right-id (scored-acquisition-id right)))
+    (cond ((string/= left-id right-id) (string> left-id right-id))
+          ((and (scored-paired-run right) (not (scored-paired-run left))) t)
+          ((and (scored-paired-run left) (not (scored-paired-run right))) nil)
+          (t (newer-run-p (getf left :run) (getf left :path) (getf right :run) (getf right :path))))))
+
+(defun replay-of-shown-run-p (scored runs)
+  (let ((paired (scored-paired-run scored)))
+    (and paired
+         (find-if (lambda (other)
+                    (and (not (scored-paired-run other))
+                         (equal paired (run-id (getf other :run)))))
+                  runs))))
+
+(defun library-row-key (scored)
+  (let ((run (getf scored :run)))
+    (list (run-subject run) (run-standard-id run) (run-level run))))
+
+(defun library-row< (catalog left right)
+  (destructuring-bind (left-subject left-standard left-level) (library-row-key left)
+    (destructuring-bind (right-subject right-standard right-level) (library-row-key right)
+      (let ((left-rank (standard-rank catalog left-standard))
+            (right-rank (standard-rank catalog right-standard)))
+        (cond ((string/= left-subject right-subject) (string< left-subject right-subject))
+              ((/= left-rank right-rank) (< left-rank right-rank))
+              ((string/= left-standard right-standard) (string< left-standard right-standard))
+              (t (< (or left-level 0) (or right-level 0))))))))
+
+(defun library-reference-candidates (catalog root latest)
+  (let ((loaded (make-hash-table :test 'equal))
+        (candidates (make-hash-table :test 'equal)))
+    (dolist (scored latest)
+      (setf (gethash (scored-run-key (getf scored :path)) loaded) scored))
+    (dolist (record (catalog-verifications catalog))
+      (dolist (entry (verification-record-reference record))
+        (let ((path (run-file-for root entry)))
+          (when path
+            (let ((scored (or (gethash (scored-run-key path) loaded)
+                              (setf (gethash (scored-run-key path) loaded)
+                                    (let* ((run (read-run path))
+                                           (scored (scored-run catalog root (list :run run :path path))))
+                                      (list* :generation (list :generation
+                                                               (or (getf scored :card) (root-relative path root))
+                                                               (run-subject run) (run-id run))
+                                             scored))))))
+              (push (list scored (getf entry :superseded-by))
+                    (gethash (verification-record-behaviour record) candidates)))))))
+    candidates))
+
+(defun library-behaviour-runs (catalog behaviour-id latest references)
+  (let ((groups (make-hash-table :test 'equal))
+        (superseded (loop for (scored replacement) in references when replacement collect scored)))
+    (dolist (scored (append latest (mapcar #'first references)))
+      (when (behaviour-run-rows behaviour-id (list scored))
+        (pushnew scored (gethash (library-row-key scored) groups))))
+    (sort (loop for runs being the hash-values of groups
+                for ordered = (sort (remove-if (lambda (scored) (replay-of-shown-run-p scored runs)) runs)
+                                    #'newer-scored-p)
+                for current = (or (find-if-not (lambda (scored) (member scored superseded)) ordered)
+                                  (first ordered))
+                collect (list* :earlier (remove current ordered) current))
+          (lambda (left right) (library-row< catalog left right)))))
+
+(defun library-generation-runs (rows)
+  (let ((runs (make-hash-table :test 'equal)))
+    (dolist (row rows)
+      (dolist (scored (cons row (getf row :earlier)))
+        (let ((target (getf scored :generation)))
+          (when target
+            (let* ((path (target-path target :html))
+                   (other (gethash path runs)))
+              (when (and other (not (eq (getf other :run) (getf scored :run))))
+                (error "Runs ~A and ~A would both publish to ~A"
+                       (getf other :path) (getf scored :path) path))
+              (setf (gethash path runs) scored))))))
+    runs))
+
 (defun library-documents (catalog root library-directory)
-  (let ((runs (scored-runs catalog root)) (groups (behaviour-acquisition-groups root)))
-    (sort (append (list (list "README.md" "library/index.html" '("library")
-                              (library-index-document catalog library-directory) :library)
-                        (list "standards.md" "library/standards.html" '("library")
-                              (standards-document catalog) :standards))
-                  (loop for behaviour in (all-behaviours catalog)
-                        for id = (behaviour-id behaviour)
-                        collect (list (format nil "~A/README.md" id)
-                                      (format nil "library/~A/index.html" id)
-                                      (behaviour-location id)
-                                      (behaviour-document catalog behaviour runs library-directory (gethash id groups))
-                                      :library)))
-          #'string< :key #'first)))
+  (let* ((latest (scored-runs catalog root))
+         (references (library-reference-candidates catalog root latest))
+         (groups (behaviour-acquisition-groups root))
+         (shown '())
+         (documents
+           (loop for behaviour in (all-behaviours catalog)
+                 for id = (behaviour-id behaviour)
+                 for runs = (library-behaviour-runs catalog id latest (gethash id references))
+                 do (setf shown (append runs shown))
+                 collect (list (format nil "~A/README.md" id)
+                               (format nil "library/~A/index.html" id)
+                               (behaviour-location id)
+                               (behaviour-document catalog behaviour runs library-directory (gethash id groups))
+                               :library))))
+    (values (sort (append (list (list "README.md" "library/index.html" '("library")
+                                      (library-index-document catalog library-directory) :library)
+                                (list "standards.md" "library/standards.html" '("library")
+                                      (standards-document catalog) :standards))
+                          documents)
+                  #'string< :key #'first)
+            (library-generation-runs shown))))
 
 (defun library-pages (catalog root library-directory)
   (loop for (relative nil location document) in (library-documents catalog root library-directory)
@@ -562,8 +678,17 @@
                               (error () nil))
                        collect path)))
 
-(defun missing-run-evidence (root)
-  (loop for path in (run-pathnames root)
+(defun reference-run-pathnames (catalog root)
+  (remove-duplicates (loop for record in (catalog-verifications catalog)
+                           append (loop for entry in (verification-record-reference record)
+                                        for path = (run-file-for root entry)
+                                        when path collect path))
+                     :test #'equal :key #'scored-run-key))
+
+(defun missing-run-evidence (root &optional catalog)
+  (loop for path in (remove-duplicates (append (run-pathnames root)
+                                               (and catalog (reference-run-pathnames catalog root)))
+                                       :test #'equal :key #'scored-run-key)
         for directory = (uiop:pathname-directory-pathname path)
         append (loop for result in (run-results (read-run path))
                      append (mapcar (lambda (missing) (root-relative (merge-pathnames missing directory) root))
@@ -582,7 +707,7 @@
                        (missing-file-paths directory (getf provenance :evidence)))))
 
 (defun missing-media (catalog root library-directory)
-  (append (missing-run-evidence root) (missing-exemplar-evidence catalog library-directory)))
+  (append (missing-run-evidence root catalog) (missing-exemplar-evidence catalog library-directory)))
 
 (defun write-library (catalog root library-directory)
   (let ((pages (library-pages catalog root library-directory)))

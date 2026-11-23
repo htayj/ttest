@@ -290,6 +290,9 @@
   (is equal '("results" "card") (t::card-location nil))
   (is equal '("results" "xterm-102") (t::card-location (merge-pathnames "results/xterm-102/" (t::system-root))))
   (is equal '("results" "a" "b") (t::card-location (merge-pathnames "results/a/b/" (t::system-root))))
+  (is equal '("results" "alacritty" "pairs" "p1")
+      (t::card-location #p"/elsewhere/checkout/results/alacritty/pairs/p1/"))
+  (is equal '("results" "card") (t::card-location #p"/elsewhere/scratch/out/"))
   (is string= "One." (t::first-sentence "One. Two."))
   (is string= "This run recorded outcomes for 1 behaviour: 1 pass."
       (t::outcome-count-sentence '((:outcome :pass))))
@@ -619,7 +622,9 @@
           (t::result-note result) warning
           (t::result-evidence result) '((:kind :svg :path "grid.svg")))
     (true (search warning (scorecard-markdown-of score)))
-    (true (search warning (t::render-html-body (t::scorecard-document score) nil)))
+    (true (search warning (format nil "~{~A~}"
+                                  (mapcar (lambda (block) (t::render-html-block block (constantly "grid.svg")))
+                                          (t::document-blocks (t::scorecard-document score))))))
     (is eq :pass (t::result-outcome result))))
 
 (define-test e2e-two-axis-outcomes)
@@ -665,3 +670,13 @@
     (true (search "| standard | category | sample agreement | observed |" markdown))
     (true (search "terminal-unicode-core" markdown))
     (true (search "| 0/0 | 0/1 |" markdown))))
+
+(define-test uncatalogued-behaviour-has-no-library-link
+  :parent scorecard
+  (flet ((section (entry)
+           (t::render-markdown (t::make-document :blocks (t::behaviour-section-blocks '(:subject "xterm") entry nil ""))
+                               '("results" "xterm"))))
+    (let ((entry (list :id "ecma-48/cursor/cup" :outcome :pass :status :verified :results nil)))
+      (true (search "[Compare with the original](../../library/ecma-48/cursor/cup/README.md)"
+                    (section (list* :home "ecma-48" entry))))
+      (false (search "Compare with the original" (section (list* :home nil entry)))))))

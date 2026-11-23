@@ -947,7 +947,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
 
 <a id="dec-vt100-cursor-cup-clamps-to-screen"></a>
 
@@ -1388,7 +1388,7 @@ A VT220 answers a device-identification question with 62, followed by numbers fo
 
 [Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt220)
 
-<sub>`dec-vt100/reports/da1-vt100-parameters` · status Awaiting re-verification (recorded: verified-provisional) · overridden in dec-vt220 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified-provisional · overridden in dec-vt220 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
 
 <a id="dec-vt100-reports-decreqtparm-reply-shape"></a>
 
@@ -1739,7 +1739,7 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❔, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status verified · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ❔, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ❔, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
 
 <a id="dec-vt102-edit-dch-leaves-cursor-in-place"></a>
 
@@ -1753,7 +1753,7 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 [Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status verified · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
 
 <a id="dec-vt102-edit-dch-il-dl-zero-means-one"></a>
 
@@ -1806,7 +1806,7 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
 
 <a id="dec-vt102-edit-dl-stays-inside-scrolling-region"></a>
 
@@ -1825,7 +1825,7 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ❔, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
 
 <a id="dec-vt102-edit-il-dl-ignored-outside-scrolling-region"></a>
 
@@ -1839,7 +1839,7 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status verified · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
 
 <a id="dec-vt102-edit-irm-drops-characters-past-right-edge"></a>
 
@@ -1858,7 +1858,7 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 [Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
 
-<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status verified · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ❔, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
 
 <a id="dec-vt102-edit-irm-cursor-advances-as-in-replace"></a>
 
@@ -1872,7 +1872,7 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
-<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status verified · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
 
 <a id="dec-vt102-reset-ris-resets-insert-mode"></a>
 
@@ -1890,7 +1890,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 
-<sub>`dec-vt102/reset/ris-resets-insert-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ❔, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ❔, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
 
 <a id="dec-vt220-edit-ich-leaves-cursor-in-place"></a>
 
@@ -1904,7 +1904,7 @@ A program can open a gap of blank spaces at the cursor, pushing the rest of the 
 
 [Compare with the original](../../library/dec-vt220/edit/ich-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/edit/ich-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/edit/ich-leaves-cursor-in-place#cursor` ✅, `dec-vt220/edit/ich-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/edit/ich-leaves-cursor-in-place` · status verified · tests `dec-vt220/edit/ich-leaves-cursor-in-place#cursor` ✅, `dec-vt220/edit/ich-leaves-cursor-in-place#demo` ✅</sub>
 
 <a id="dec-vt220-edit-ich-zero-parameter-inserts-one"></a>
 
@@ -1926,7 +1926,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 [Compare with the original](../../library/dec-vt220/edit/ich-zero-parameter-inserts-one/README.md)
 
-<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/edit/ich-zero-parameter-inserts-one#zero` ❔, `dec-vt220/edit/ich-zero-parameter-inserts-one#demo` ❔</sub>
+<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status verified · tests `dec-vt220/edit/ich-zero-parameter-inserts-one#zero` ❔, `dec-vt220/edit/ich-zero-parameter-inserts-one#demo` ❔</sub>
 
 <a id="dec-vt220-erase-decsed-skips-protected-cells"></a>
 
@@ -1949,7 +1949,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 [Compare with the original](../../library/dec-vt220/erase/decsed-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsed-skips-protected-cells#below` ❔, `dec-vt220/erase/decsed-skips-protected-cells#above` ❔, `dec-vt220/erase/decsed-skips-protected-cells#all` ❔, `dec-vt220/erase/decsed-skips-protected-cells#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status verified · tests `dec-vt220/erase/decsed-skips-protected-cells#below` ❔, `dec-vt220/erase/decsed-skips-protected-cells#above` ❔, `dec-vt220/erase/decsed-skips-protected-cells#all` ❔, `dec-vt220/erase/decsed-skips-protected-cells#demo` ❔</sub>
 
 <a id="dec-vt220-erase-decsel-skips-protected-cells"></a>
 
@@ -1972,7 +1972,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 [Compare with the original](../../library/dec-vt220/erase/decsel-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❔, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❔, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❔, `dec-vt220/erase/decsel-skips-protected-cells#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status verified · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ❔, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ❔, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ❔, `dec-vt220/erase/decsel-skips-protected-cells#demo` ❔</sub>
 
 <a id="dec-vt220-erase-ed-and-el-ignore-protection"></a>
 
@@ -1994,7 +1994,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 [Compare with the original](../../library/dec-vt220/erase/ed-and-el-ignore-protection/README.md)
 
-<sub>`dec-vt220/erase/ed-and-el-ignore-protection` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ed-and-el-ignore-protection#el` ❔, `dec-vt220/erase/ed-and-el-ignore-protection#ed` ❔, `dec-vt220/erase/ed-and-el-ignore-protection#demo` ❔</sub>
+<sub>`dec-vt220/erase/ed-and-el-ignore-protection` · status verified · tests `dec-vt220/erase/ed-and-el-ignore-protection#el` ❔, `dec-vt220/erase/ed-and-el-ignore-protection#ed` ❔, `dec-vt220/erase/ed-and-el-ignore-protection#demo` ❔</sub>
 
 <a id="dec-vt220-erase-decsc-saves-protection-state"></a>
 
@@ -2016,7 +2016,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 [Compare with the original](../../library/dec-vt220/erase/decsc-saves-protection-state/README.md)
 
-<sub>`dec-vt220/erase/decsc-saves-protection-state` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#demo` ❔</sub>
+<sub>`dec-vt220/erase/decsc-saves-protection-state` · status verified · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#demo` ❔</sub>
 
 <a id="dec-vt220-erase-selective-erase-leaves-cursor-in-place"></a>
 
@@ -2030,7 +2030,7 @@ Erasing parts of the screen must not move the cursor: a program that clears the 
 
 [Compare with the original](../../library/dec-vt220/erase/selective-erase-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/erase/selective-erase-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsed` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsel` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/erase/selective-erase-leaves-cursor-in-place` · status verified · tests `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsed` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsel` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#demo` ✅</sub>
 
 <a id="dec-vt220-erase-ech-leaves-cursor-in-place"></a>
 
@@ -2044,7 +2044,7 @@ A program can blank out a few characters starting at the cursor, for example to 
 
 [Compare with the original](../../library/dec-vt220/erase/ech-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/erase/ech-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-leaves-cursor-in-place#cursor` ✅, `dec-vt220/erase/ech-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/erase/ech-leaves-cursor-in-place` · status verified · tests `dec-vt220/erase/ech-leaves-cursor-in-place#cursor` ✅, `dec-vt220/erase/ech-leaves-cursor-in-place#demo` ✅</sub>
 
 <a id="dec-vt220-erase-ech-zero-parameter-erases-one"></a>
 
@@ -2066,7 +2066,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 [Compare with the original](../../library/dec-vt220/erase/ech-zero-parameter-erases-one/README.md)
 
-<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-zero-parameter-erases-one#zero` ❔, `dec-vt220/erase/ech-zero-parameter-erases-one#demo` ❔</sub>
+<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status verified · tests `dec-vt220/erase/ech-zero-parameter-erases-one#zero` ❔, `dec-vt220/erase/ech-zero-parameter-erases-one#demo` ❔</sub>
 
 <a id="dec-vt220-level-decscl-performs-soft-reset"></a>
 
@@ -2080,7 +2080,7 @@ A DEC terminal can be told to behave like an older model, or like its full self,
 
 [Compare with the original](../../library/dec-vt220/level/decscl-performs-soft-reset/README.md)
 
-<sub>`dec-vt220/level/decscl-performs-soft-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ✅, `dec-vt220/level/decscl-performs-soft-reset#margins` ✅, `dec-vt220/level/decscl-performs-soft-reset#demo` ✅</sub>
+<sub>`dec-vt220/level/decscl-performs-soft-reset` · status verified-provisional · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ✅, `dec-vt220/level/decscl-performs-soft-reset#margins` ✅, `dec-vt220/level/decscl-performs-soft-reset#demo` ✅</sub>
 
 <a id="dec-vt220-level-decscl-ignores-unsupported-level"></a>
 
@@ -2094,7 +2094,7 @@ If a program asks a terminal for a compatibility level it does not have, the req
 
 [Compare with the original](../../library/dec-vt220/level/decscl-ignores-unsupported-level/README.md)
 
-<sub>`dec-vt220/level/decscl-ignores-unsupported-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-ignores-unsupported-level#keeps-origin-mode` ✅, `dec-vt220/level/decscl-ignores-unsupported-level#demo` ✅</sub>
+<sub>`dec-vt220/level/decscl-ignores-unsupported-level` · status verified-provisional · tests `dec-vt220/level/decscl-ignores-unsupported-level#keeps-origin-mode` ✅, `dec-vt220/level/decscl-ignores-unsupported-level#demo` ✅</sub>
 
 <a id="dec-vt220-level-decstr-ignored-at-level-one"></a>
 
@@ -2133,7 +2133,7 @@ Most terminal commands start with the two characters ESC and \[. VT220-class ter
 
 [Compare with the original](../../library/dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md)
 
-<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/c1-csi-byte-starts-control-sequence#cup` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#cuf` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo` ❌</sub>
+<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status verified-provisional · tests `dec-vt220/level/c1-csi-byte-starts-control-sequence#cup` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#cuf` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo` ❌</sub>
 
 <a id="dec-vt220-modes-dectcem-is-a-mode"></a>
 
@@ -2147,7 +2147,7 @@ Programs that draw animations, progress bars or full-screen pictures often hide 
 
 [Compare with the original](../../library/dec-vt220/modes/dectcem-is-a-mode/README.md)
 
-<sub>`dec-vt220/modes/dectcem-is-a-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/modes/dectcem-is-a-mode#round-trip` ✅, `dec-vt220/modes/dectcem-is-a-mode#demo` ✅</sub>
+<sub>`dec-vt220/modes/dectcem-is-a-mode` · status verified · tests `dec-vt220/modes/dectcem-is-a-mode#round-trip` ✅, `dec-vt220/modes/dectcem-is-a-mode#demo` ✅</sub>
 
 <a id="dec-vt220-modes-decnrcm-is-a-mode"></a>
 
@@ -2175,7 +2175,7 @@ Besides asking what kind of device the terminal is, a program can ask a second q
 
 [Compare with the original](../../library/dec-vt220/reports/da2-reply-shape/README.md)
 
-<sub>`dec-vt220/reports/da2-reply-shape` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/reports/da2-reply-shape#no-parameter` ✅, `dec-vt220/reports/da2-reply-shape#zero-parameter` ✅, `dec-vt220/reports/da2-reply-shape#demo` ✅</sub>
+<sub>`dec-vt220/reports/da2-reply-shape` · status verified · tests `dec-vt220/reports/da2-reply-shape#no-parameter` ✅, `dec-vt220/reports/da2-reply-shape#zero-parameter` ✅, `dec-vt220/reports/da2-reply-shape#demo` ✅</sub>
 
 <a id="dec-vt220-reports-dsr-printer-status-answered"></a>
 
@@ -2189,7 +2189,7 @@ A VT220 has a socket for a local printer, and a program can ask the terminal whe
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-printer-status-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-printer-status-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-printer-status-answered#answered` ✅, `dec-vt220/reports/dsr-printer-status-answered#demo` ✅</sub>
+<sub>`dec-vt220/reports/dsr-printer-status-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-printer-status-answered#answered` ✅, `dec-vt220/reports/dsr-printer-status-answered#demo` ✅</sub>
 
 <a id="dec-vt220-reports-dsr-udk-status-answered"></a>
 
@@ -2203,7 +2203,7 @@ On a VT220 a program can load its own text into the function keys, unless the us
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-udk-status-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-udk-status-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-udk-status-answered#answered` ✅, `dec-vt220/reports/dsr-udk-status-answered#demo` ✅</sub>
+<sub>`dec-vt220/reports/dsr-udk-status-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-udk-status-answered#answered` ✅, `dec-vt220/reports/dsr-udk-status-answered#demo` ✅</sub>
 
 <a id="dec-vt220-reports-dsr-keyboard-language-answered"></a>
 
@@ -2217,7 +2217,7 @@ DEC keyboards came in many national layouts, and a program can ask the terminal 
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-keyboard-language-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-keyboard-language-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-keyboard-language-answered#answered` ✅, `dec-vt220/reports/dsr-keyboard-language-answered#demo` ✅</sub>
+<sub>`dec-vt220/reports/dsr-keyboard-language-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-keyboard-language-answered#answered` ✅, `dec-vt220/reports/dsr-keyboard-language-answered#demo` ✅</sub>
 
 <a id="dec-vt220-reset-decstr-keeps-cursor-position"></a>
 
@@ -2231,7 +2231,7 @@ A program can ask the terminal for a "soft reset", which puts its settings back 
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-keeps-cursor-position/README.md)
 
-<sub>`dec-vt220/reset/decstr-keeps-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-keeps-cursor-position#mid-screen` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#bottom-right` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-keeps-cursor-position` · status verified-provisional · tests `dec-vt220/reset/decstr-keeps-cursor-position#mid-screen` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#bottom-right` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#demo` ✅</sub>
 
 <a id="dec-vt220-reset-decstr-resets-origin-mode-and-margins"></a>
 
@@ -2245,7 +2245,7 @@ Programs can fence off a band of rows as a scrolling region and tell the termina
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-resets-origin-mode-and-margins#origin-mode` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#margins` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status verified-provisional · tests `dec-vt220/reset/decstr-resets-origin-mode-and-margins#origin-mode` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#margins` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo` ✅</sub>
 
 <a id="dec-vt220-reset-decstr-turns-autowrap-off"></a>
 
@@ -2322,7 +2322,7 @@ A program can save the cursor position and later jump back to it. A soft reset m
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-saved-cursor/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-saved-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-resets-saved-cursor#restore-goes-home` ✅, `dec-vt220/reset/decstr-resets-saved-cursor#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-resets-saved-cursor` · status verified-provisional · tests `dec-vt220/reset/decstr-resets-saved-cursor#restore-goes-home` ✅, `dec-vt220/reset/decstr-resets-saved-cursor#demo` ✅</sub>
 
 <a id="dec-vt220-reset-decstr-resets-character-sets"></a>
 
@@ -2357,8 +2357,6 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Test *sgr-zero*: this could not be checked: no route: needs one of :checksum
 - Test *no-parameter*: this could not be checked: no route: needs one of :checksum
 
-[Compare with the original](../../library/dec-vt100/sgr/sgr-zero-clears-all-attributes/README.md)
-
 <sub>`dec-vt100/sgr/sgr-zero-clears-all-attributes` · status unknown · tests `dec-vt100/sgr/sgr-zero-clears-all-attributes#sgr-zero` ❔, `dec-vt100/sgr/sgr-zero-clears-all-attributes#no-parameter` ❔, `dec-vt100/sgr/sgr-zero-clears-all-attributes#demo` ✅</sub>
 
 <a id="ecma-48-reset-ris-moves-cursor-home"></a>
@@ -2366,8 +2364,6 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 ## ✅ ecma-48/reset/ris-moves-cursor-home
 
 ![ecma-48/reset/ris-moves-cursor-home on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reset/ris-moves-cursor-home--demo.png)
-
-[Compare with the original](../../library/ecma-48/reset/ris-moves-cursor-home/README.md)
 
 <sub>`ecma-48/reset/ris-moves-cursor-home` · status unknown · tests `ecma-48/reset/ris-moves-cursor-home#homes` ✅, `ecma-48/reset/ris-moves-cursor-home#demo` ✅</sub>
 
@@ -2381,8 +2377,6 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 - Test *erases*: this could not be checked: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 
-[Compare with the original](../../library/ecma-48/reset/ris-erases-screen/README.md)
-
 <sub>`ecma-48/reset/ris-erases-screen` · status unknown · tests `ecma-48/reset/ris-erases-screen#erases` ❔, `ecma-48/reset/ris-erases-screen#demo` ✅</sub>
 
 <a id="ecma-48-reset-ris-cancels-graphic-rendition"></a>
@@ -2390,8 +2384,6 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 ## ✅ ecma-48/reset/ris-cancels-graphic-rendition
 
 ![ecma-48/reset/ris-cancels-graphic-rendition on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/ecma-48/reset/ris-cancels-graphic-rendition--demo.png)
-
-[Compare with the original](../../library/ecma-48/reset/ris-cancels-graphic-rendition/README.md)
 
 <sub>`ecma-48/reset/ris-cancels-graphic-rendition` · status unknown · tests `ecma-48/reset/ris-cancels-graphic-rendition#plain-after-reset` ✅, `ecma-48/reset/ris-cancels-graphic-rendition#demo` ✅</sub>
 
@@ -2415,16 +2407,17 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt220 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt220 | — (8/8, n<10) | 42.1% (8/19) | 19 | 8 | 0 | 0 | 0 | 11 | 0 | 0 |
+| dec-vt220 (own) | — (5/5, n<10) | 45.5% (5/11) | 11 | 5 | 0 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt102 (own) | — (3/3, n<10) | 37.5% (3/8) | 8 | 3 | 0 | 0 | 0 | 5 | 0 | 0 |
 
 **Headline set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| L2 dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L2 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L1 dec-vt102 | — (3/3, n<10) | 37.5% (3/8) | 8 | 3 | 0 | 0 | 0 | 5 | 0 | 0 |
+| L2 dec-vt220 | — (5/5, n<10) | 45.5% (5/11) | 11 | 5 | 0 | 0 | 0 | 6 | 0 | 0 |
+| cumulative L1–L2 | — (8/8, n<10) | 42.1% (8/19) | 19 | 8 | 0 | 0 | 0 | 11 | 0 | 0 |
 
 ### Provisional set
 
@@ -2432,10 +2425,10 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 83.3% (10/12) | 27.3% (12/44) | 44 | 10 | 2 | 0 | 0 | 32 | 0 | 0 |
-| dec-vt220 (own) | — (1/3, n<10) | 50% (3/6) | 6 | 1 | 2 | 0 | 0 | 3 | 0 | 0 |
-| dec-vt102 (own) | — (1/1, n<10) | 50% (1/2) | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt100 (own) | — (2/2, n<10) | 16.7% (2/12) | 12 | 2 | 0 | 0 | 0 | 10 | 0 | 0 |
+| dec-vt220 | 86.7% (26/30) | 40.5% (30/74) | 74 | 26 | 4 | 0 | 0 | 44 | 0 | 0 |
+| dec-vt220 (own) | 77.8% (14/18) | 66.7% (18/27) | 27 | 14 | 4 | 0 | 0 | 9 | 0 | 0 |
+| dec-vt102 (own) | — (4/4, n<10) | 40% (4/10) | 10 | 4 | 0 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt100 (own) | — (2/2, n<10) | 15.4% (2/13) | 13 | 2 | 0 | 0 | 0 | 11 | 0 | 0 |
 | ecma-48 (own) | — (6/6, n<10) | 33.3% (6/18) | 18 | 6 | 0 | 0 | 0 | 12 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt52 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -2444,9 +2437,9 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (8/8, n<10) | 22.9% (8/35) | 35 | 8 | 0 | 0 | 0 | 27 | 0 | 0 |
-| L2 dec-vt220 | — (2/4, n<10) | 44.4% (4/9) | 9 | 2 | 2 | 0 | 0 | 5 | 0 | 0 |
-| cumulative L1–L2 | 83.3% (10/12) | 27.3% (12/44) | 44 | 10 | 2 | 0 | 0 | 32 | 0 | 0 |
+| L1 dec-vt102 | 91.7% (11/12) | 26.7% (12/45) | 45 | 11 | 1 | 0 | 0 | 33 | 0 | 0 |
+| L2 dec-vt220 | 83.3% (15/18) | 62.1% (18/29) | 29 | 15 | 3 | 0 | 0 | 11 | 0 | 0 |
+| cumulative L1–L2 | 86.7% (26/30) | 40.5% (30/74) | 74 | 26 | 4 | 0 | 0 | 44 | 0 | 0 |
 
 ### Probe
 

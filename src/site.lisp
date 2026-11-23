@@ -277,21 +277,54 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                   collect (format nil "<li><a href=\"~A\"~:[~; aria-current=\"page\"~]>~A</a></li>"
                                   (html-escape (funcall resolver target)) (eq key current) label)))))
 
-(defvar *site-file-aliases* nil)
-
 (defvar *site-behaviour-ids* :unchecked)
+
+(defvar *site-files* nil)
+
+(defvar *site-root* nil)
+
+(defvar *site-media-names* nil)
+
+(defun register-site-file (files path source)
+  (let ((other (gethash path files)))
+    (cond ((null other) (setf (gethash path files) source))
+          ((or (equal (namestring other) (namestring source))
+               (equal (media-sha256 other) (media-sha256 source))))
+          (t (error "~A and ~A have different contents but would both publish to ~A" other source path)))))
+
+(defun site-media-source (target)
+  (ecase (first target)
+    (:evidence
+     (destructuring-bind (directory path) (rest target)
+       (unless directory
+         (error "Evidence ~A has no run directory to publish from" path))
+       (checked-media-path (merge-pathnames directory *site-root*) path)))
+    (:acquisition-file (checked-media-path *site-root* (second target)))))
+
+(defun site-media-name (source)
+  (let ((type (pathname-type source)))
+    (unless type
+      (error "Evidence ~A has no file type to publish with" source))
+    (format nil "~A.~(~A~)" (media-sha256 source) type)))
+
+(defun publish-site-media (target)
+  (let* ((source (site-media-source target))
+         (key (namestring source))
+         (media (list :media (or (gethash key *site-media-names*)
+                                 (setf (gethash key *site-media-names*) (site-media-name source))))))
+    (register-site-file *site-files* (target-path media :html) source)
+    media))
 
 (defun site-resolver (location)
   (let ((fallback (make-resolver :html location)))
     (lambda (target)
-      (let* ((path (and (listp target) (target-path target :html)))
-             (canonical (cdr (assoc path *site-file-aliases* :test #'equal))))
-        (cond ((and (listp target) (eq (first target) :behaviour)
-                    (not (eq *site-behaviour-ids* :unchecked))
-                    (not (member (second target) *site-behaviour-ids* :test #'string=)))
-               nil)
-              (canonical (relative-href location canonical))
-              (t (funcall fallback target)))))))
+      (cond ((and (consp target) (member (first target) '(:evidence :acquisition-file)))
+             (funcall fallback (publish-site-media target)))
+            ((and (consp target) (eq (first target) :behaviour)
+                  (not (eq *site-behaviour-ids* :unchecked))
+                  (not (member (second target) *site-behaviour-ids* :test #'string=)))
+             nil)
+            (t (funcall fallback target))))))
 
 (defun site-page (document location commit &key current)
   (let ((resolver (site-resolver location)))
@@ -329,23 +362,6 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                                  (site-card-location (run-subject run))
                                  commit))))
 
-(defun site-card-files (runs)
-  (loop for scored in runs
-        for run = (getf scored :run)
-        for directory = (uiop:pathname-directory-pathname (getf scored :path))
-        append (loop for result in (run-results run)
-                     append (loop for item in (loop for record in (result-evidence result)
-                                                   append (loop for path in (evidence-paths record) collect (list :path path)))
-                                  for source = (probe-file (merge-pathnames
-                                                            (uiop:parse-unix-namestring (getf item :path))
-                                                            directory))
-                                  when source
-                                    collect (cons (target-path (list :evidence (run-subject run)
-                                                                     (run-standard-id run) nil
-                                                                     (getf item :path))
-                                                               :html)
-                                                  source)))))
-
 (defun site-exemplar-files (catalog library-directory)
   (loop for (id override-in) in (append (mapcar (lambda (behaviour) (list (behaviour-id behaviour) nil))
                                                 (all-behaviours catalog))
@@ -362,44 +378,42 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                        collect (cons (target-path (list :exemplar id override-in (getf item :path)) :html)
                                      source))))
 
-(defun site-library-pages (catalog root library-directory commit)
-  (loop for (nil site-path location document current) in (library-documents catalog root library-directory)
-        collect (cons site-path (site-page document location commit :current current))))
-
-(defun unique-site-files (files)
-  (let ((contents (make-hash-table :test 'equalp))
-        (aliases '())
-        (unique '()))
-    (dolist (file (sort (copy-list files) #'string< :key #'car))
-      (let* ((octets (read-octets (cdr file)))
-             (canonical (gethash octets contents)))
-        (if canonical
-            (push (cons (car file) canonical) aliases)
-            (progn
-              (setf (gethash octets contents) (car file))
-              (push file unique)))))
-    (values (nreverse unique) aliases)))
+(defun site-library-pages (catalog root library-directory commit generation-cards)
+  (multiple-value-bind (documents generations) (library-documents catalog root library-directory)
+    (append
+     (loop for (nil site-path location document current) in documents
+           collect (cons site-path (site-page document location commit :current current)))
+     (loop for path being the hash-keys of generations using (hash-value scored)
+           unless (assoc path generation-cards :test #'string=)
+             collect (cons path (with-output-to-string (out)
+                                  (format out "Reference run. Scores use current rule verification.~%~%")
+                                  (print-scorecard (getf scored :score) out)))))))
 
 (defun site-contents (catalog root commit)
   (when (missing-media catalog root (merge-pathnames "library/" root))
     (error "Site publication has missing, unsafe or hash-mismatched evidence"))
-  (multiple-value-bind (cohorts media cards) (acquisition-documents catalog root :site t)
+  (multiple-value-bind (cohorts cards) (acquisition-documents catalog root :site t)
     (let* ((library-directory (merge-pathnames "library/" root))
-         (runs (scored-runs catalog root))
-         (*site-behaviour-ids* (mapcar #'behaviour-id (all-behaviours catalog)))
-         (files (remove-duplicates (append media (site-card-files runs)
-                                           (site-exemplar-files catalog library-directory))
-                                   :key #'car :test #'string= :from-end t)))
-    (multiple-value-bind (unique *site-file-aliases*) (unique-site-files files)
-      (let ((pages (append cards (list (cons "index.html"
+           (runs (scored-runs catalog root))
+           (*site-behaviour-ids* (mapcar #'behaviour-id (all-behaviours catalog)))
+           (*site-root* root)
+           (*site-files* (make-hash-table :test 'equal))
+           (*site-media-names* (make-hash-table :test 'equal))
+           (pages (append cards
+                          (list (cons "index.html"
                                       (site-page (overview-document catalog runs) '() commit :current :overview))
                                 (cons "style.css" (string-left-trim '(#\Newline) *site-css*)))
                           (loop for (name . document) in cohorts
                                 collect (cons (target-path (list :acquisition name) :html)
                                               (site-page document '("cards" "matrix") commit)))
                           (site-card-pages catalog root runs commit)
-                          (site-library-pages catalog root library-directory commit))))
-        (values (sort pages #'string< :key #'car) unique))))))
+                          (site-library-pages catalog root library-directory commit cards))))
+      (loop for (path . source) in (site-exemplar-files catalog library-directory)
+            do (register-site-file *site-files* path source))
+      (values (sort pages #'string< :key #'car)
+              (sort (loop for path being the hash-keys of *site-files* using (hash-value source)
+                          collect (cons path source))
+                    #'string< :key #'car)))))
 
 (defparameter *site-top-level-entries* '("index.html" "style.css" "cards/" "library/"))
 
@@ -412,10 +426,6 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
     (let ((octets (make-array (file-length stream) :element-type '(unsigned-byte 8))))
       (read-sequence octets stream)
       octets)))
-
-(defun write-octets (path octets)
-  (with-open-file (stream path :direction :output :element-type '(unsigned-byte 8) :if-exists :supersede)
-    (write-sequence octets stream)))
 
 (defun big-endian-u32 (octets start)
   (loop for index from start below (+ start 4)
@@ -439,12 +449,14 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                (setf position end))
           finally (return (apply #'concatenate '(vector (unsigned-byte 8)) (nreverse kept))))))
 
-(defun copy-site-file (source target)
-  (let ((stripped (and (string-equal (pathname-type source) "png")
-                       (png-without-metadata (read-octets source)))))
-    (if stripped
-        (write-octets target stripped)
-        (uiop:copy-file source target))))
+(defun site-file-size (source)
+  (let ((octets (read-octets source)))
+    (when (string-equal (pathname-type source) "png")
+      (let ((stripped (png-without-metadata octets)))
+        (when (and stripped (not (equalp stripped octets)))
+          (error "~A carries PNG metadata chunks; the site publishes evidence bytes unchanged, so strip them before recording the evidence"
+                 source))))
+    (length octets)))
 
 (defun previous-site-p (directory)
   (let ((index (probe-file (merge-pathnames "index.html" directory))))
@@ -489,12 +501,12 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
        0 (+ (loop for (nil . text) in pages
                   sum (length (sb-ext:string-to-octets text :external-format :utf-8)))
             (loop for (nil . source) in files
-                  sum (with-open-file (stream source :element-type '(unsigned-byte 8)) (file-length stream)))))
+                  sum (site-file-size source))))
       (prepare-site-directory directory)
       (loop for (relative . text) in pages
             do (write-text-file (merge-pathnames (uiop:parse-unix-namestring relative) directory) text))
       (loop for (relative . source) in files
             for target = (merge-pathnames (uiop:parse-unix-namestring relative) directory)
             do (ensure-directories-exist target)
-               (copy-site-file source target))
+               (uiop:copy-file source target))
       (values (mapcar #'car pages) (mapcar #'car files) commit))))

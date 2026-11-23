@@ -156,6 +156,8 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [xterm-320--xterm-mouse](xterm-320--xterm-mouse.md)
 - [xterm-420--bracketed-paste](xterm-420--bracketed-paste.md)
 - [xterm-420--dec-vt100](xterm-420--dec-vt100.md)
+- [xterm-420--dec-vt102](xterm-420--dec-vt102.md)
+- [xterm-420--dec-vt220](xterm-420--dec-vt220.md)
 - [xterm-420--dec-vt420](xterm-420--dec-vt420.md)
 - [xterm-420--dec-vt52](xterm-420--dec-vt52.md)
 - [xterm-420--ecma-35](xterm-420--ecma-35.md)
