@@ -161,3 +161,32 @@ print('evidence inventory checks passed: 17')
 PY
 
 python3 -IB "$root/tests/ci-compare.py" "$work"
+
+mkdir -p "$work/sim/bin" "$work/sim-flat/bin"
+cat >"$work/mocks/nix" <<'SH'
+#!/usr/bin/env bash
+set -eu
+case "$2" in
+  *'#terminal-simulator') printf '%s\n' "$VT100_TEST_ROOT/sim" ;;
+  *'#terminal-simulator-flat') printf '%s\n' "$VT100_TEST_ROOT/sim-flat" ;;
+  *) exit 2 ;;
+esac
+SH
+cat >"$work/sim-flat/bin/vt100" <<'SH'
+#!/usr/bin/env bash
+printf '%s\n' "$0" "$@"
+SH
+chmod +x "$work/mocks/nix" "$work/sim-flat/bin/vt100"
+if [ ! -x /usr/bin/env ]; then
+  for script in "$work/mocks/nix" "$work/sim-flat/bin/vt100"; do
+    sed -i "1s|^#!/usr/bin/env bash|#!$(command -v bash)|" "$script"
+  done
+fi
+export VT100_TEST_ROOT="$work"
+unset TTEST_TERMINAL_SIMULATOR
+[ "$(bash "$root/scripts/run-vt100" --print-path)" = "$work/sim/bin/vt100" ]
+[ "$(bash "$root/scripts/run-vt100" --render-profile m3-static --print-path)" = "$work/sim/bin/vt100" ]
+export TTEST_TERMINAL_SIMULATOR="$work/custom-crt"
+[ "$(bash "$root/scripts/run-vt100" --print-path)" = "$work/custom-crt" ]
+[ "$(bash "$root/scripts/run-vt100" --render-profile m4-glyph -- probe 'one argument')" = \
+  "$(printf '%s\n' "$work/sim-flat/bin/vt100" -- probe 'one argument')" ]

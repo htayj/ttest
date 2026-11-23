@@ -1,6 +1,7 @@
 (subject :id :terminal-simulator-vt100 :program "vt100" :version "0-unstable-2024-03-03"
   :declared-claims (:dec-vt100)
   :config (:flake-package "terminal-simulator"
+           :render-profile-packages ((:m4-glyph . "terminal-simulator-flat"))
            :source-rev "0fe6abf2656ea052ef68a9e17e46891f31a526f7"
            :firmware (("23-061E2-00" . "3dae97ff") ("23-032E2-00" . "3d86db99")
                       ("23-033E2-00" . "384dac0a") ("23-034E2-00" . "4643184d"))

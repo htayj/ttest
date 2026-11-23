@@ -925,6 +925,11 @@
   (copy-list (rest (find (catalog-id standard-id) (getf (subject-config subject) :claim-bindings)
                          :key (lambda (entry) (catalog-id (first entry))) :test #'string=))))
 
+(defun subject-flake-package (subject &optional render-profile)
+  (let ((config (subject-config subject)))
+    (or (cdr (assoc render-profile (getf config :render-profile-packages)))
+        (getf config :flake-package))))
+
 (defun subject-bindings-problem (catalog subject)
   (let ((entries (getf (subject-config subject) :claim-bindings)) (seen nil))
     (unless (proper-list-p entries)
