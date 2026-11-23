@@ -159,3 +159,5 @@ else:
     raise AssertionError('symlink accepted')
 print('evidence inventory checks passed: 17')
 PY
+
+python3 -IB "$root/tests/ci-compare.py" "$work"
