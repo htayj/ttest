@@ -161,3 +161,4 @@ print('evidence inventory checks passed: 17')
 PY
 
 python3 -IB "$root/tests/ci-compare.py" "$work"
+python3 -IB "$root/tests/ci-acquire.py"
