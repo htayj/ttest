@@ -915,7 +915,7 @@
 (defun e2e-x11-render-profile-p (adapter profile)
   (or (eq profile :m3-static) (and (eq adapter :xterm) (eq profile :m3-blink))))
 
-(defun e2e-build-x11-policy (adapter subject context)
+(defmethod e2e-build-x11-policy (adapter subject context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
     (control-fail "Render policy must be built exactly once before configuration"))
   (unless (e2e-x11-render-profile-p adapter (e2e-context-value context :render-profile :m3-static))
@@ -974,7 +974,7 @@
        (uiop:string-prefix-p "/nix/store/" (getf pin :store))
        (uiop:string-prefix-p (concatenate 'string (getf pin :store) "/") (getf pin :file))))
 
-(defun e2e-validate-x11-policy (adapter subject context)
+(defmethod e2e-validate-x11-policy (adapter subject context)
   (let* ((data (e2e-policy-data context))
          (render (getf data :render-policy))
          (printer (getf data :printer-policy)))
@@ -1033,7 +1033,7 @@
   (destructuring-bind (rows cols) (e2e-policy-value context :geometry '(24 80))
     (format nil "~Dx~D" cols rows)))
 
-(defun e2e-observed-environment (adapter context)
+(defmethod e2e-observed-environment (adapter context)
   (multiple-value-bind (fonts font-paths) (e2e-observed-fonts adapter context)
     (let* ((work (e2e-context-value context :work-directory))
            (rect (e2e-context-value context :text-rectangle))

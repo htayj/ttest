@@ -78,6 +78,14 @@
                 (list :method :terminal-routed-private-sink :start offset :end (getf observed :offset)
                       :bytes (getf observed :bytes)))))))
 
+(defmethod e2e-preflight-palette (adapter session)
+  (control-json-object "palette" (coerce (e2e-calibration-palette session) 'vector)))
+
+(defmethod e2e-preflight-observe-palette (adapter context data)
+  (control-json-keys data '("palette") nil)
+  (setf (e2e-context-value context :observed-palette) (coerce (gethash "palette" data) 'list))
+  nil)
+
 (defun e2e-preflight-child (controller adapter transport)
   (let ((session (make-instance 'session :transport transport))
         (sequence 0) (deadline (deadline-after 90)))
@@ -124,7 +132,7 @@
          (lambda () (let ((size (transport-dimensions transport)))
                       (equal (cddr item) (list (getf size :rows) (getf size :cols))))))
         (exchange (second item) (e2e-preflight-measure adapter session)))
-      (exchange "palette" (control-json-object "palette" (coerce (e2e-calibration-palette session) 'vector)))
+      (exchange "palette" (e2e-preflight-palette adapter session))
       (session-send session '(:csi "0" #\m) '(:csi "?25" #\l) '(:csi "2" #\J) '(:csi "" #\H))
       (unless (session-cpr session) (control-fail "Preflight blank write did not settle"))
       (exchange "blank")
@@ -192,7 +200,9 @@
                      ((equal stage "resize-home") (action '(:kind :resize :rows 24 :cols 80)))
                      ((equal stage "wide-result") (e2e-preflight-geometry adapter context data '(30 100)))
                      ((equal stage "home-result") (e2e-preflight-geometry adapter context data '(24 80)))
-                     ((equal stage "palette") (setf (e2e-context-value context :observed-palette) (coerce (gethash "palette" data) 'list)))
+                     ((equal stage "palette")
+                      (let ((capture (e2e-preflight-observe-palette adapter context data)))
+                        (when capture (push capture captures))))
                      ((member stage '("blank" "ruler") :test #'equal)
                       (push (e2e-capture adapter context (list :name stage :settle :stable
                                                               :geometry-epoch (e2e-context-value context :geometry-epoch))) captures))

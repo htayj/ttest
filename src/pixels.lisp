@@ -66,8 +66,21 @@
   (and (proper-list-p value) (= count (length value))
        (every (lambda (number) (typep number '(integer 1 65536))) value)))
 
+(defun rgb24-string-p (color)
+  (and (stringp color) (= 6 (length color)) (every (lambda (c) (digit-char-p c 16)) color)))
+
+(defun palette16-p (palette)
+  (and (proper-list-p palette) (= 16 (length palette)) (every #'rgb24-string-p palette)))
+
+(defun wire-palette-p (record)
+  (and (recognized-plist-p record '(:palette :foreground :background))
+       (palette16-p (getf record :palette))
+       (every (lambda (k) (rgb24-string-p (getf record k))) '(:foreground :background))))
+
 (defun environment-p (value)
-  (and (recognized-plist-p value *environment-fields*)
+  (and (recognized-plist-p value (cons :wire-palette *environment-fields*))
+       (if (eq :common-term (getf value :terminal)) (wire-palette-p (getf value :wire-palette))
+           (not (loop for (field nil) on value by #'cddr thereis (eq field :wire-palette))))
        (every (lambda (key) (member key value)) *environment-fields*)
        (eql 1 (getf value :schema)) (keywordp (getf value :terminal))
        (every (lambda (key) (let ((text (getf value key)))
@@ -90,10 +103,7 @@
               (every (lambda (font) (and (proper-list-p font) (= 2 (length font))
                                         (stringp (first font)) (not (find #\/ (first font)))
                                         (sha256-string-p (second font)))) fonts)))
-       (let ((palette (getf value :palette)))
-         (and (proper-list-p palette) (= 16 (length palette))
-              (every (lambda (color) (and (stringp color) (= 6 (length color))
-                                         (every (lambda (c) (digit-char-p c 16)) color))) palette)))))
+       (palette16-p (getf value :palette))))
 
 (defun environment-fingerprint (environment)
   (unless (environment-p environment) (error "Incomplete or invalid capture environment"))
