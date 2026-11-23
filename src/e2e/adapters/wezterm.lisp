@@ -18,7 +18,10 @@
                   (write-string "},brights={" out)
                   (loop for color in (subseq (e2e-policy-value context :palette *e2e-x11-palette*) 8) for n from 0 do
                     (format out "~A'#~A'" (if (zerop n) "" ",") color))
-                  (format out "}}}~%")))))
+                  (write-string "}}" out)
+                  (when (e2e-glyph-profile-p context)
+                    (write-string ",freetype_load_target='Mono'" out))
+                  (format out "}~%")))))
     (e2e-x11-spec adapter context
                   (append (list "wezterm" "--config-file" (namestring file) "start" "--always-new-process"
                                 "--class" (e2e-x11-safe-name (e2e-context-value context :window-class))) runner-argv)

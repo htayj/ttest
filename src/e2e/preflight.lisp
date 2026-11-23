@@ -156,6 +156,17 @@
                           (getf measurement :rectangle) (getf measurement :client)))
     (list :geometry geometry :geometry-source source :winsize winsize :measurement measurement)))
 
+(defun e2e-glyph-ruler-color-class (image)
+  (loop with bytes = (pixel-image-rgba image)
+        for offset from 0 below (length bytes) by 4
+        for red = (aref bytes offset)
+        unless (and (member red '(0 255)) (= red (aref bytes (+ offset 1)) (aref bytes (+ offset 2)))
+                    (= 255 (aref bytes (+ offset 3)))) return :multilevel
+        count (zerop red) into black
+        count (= 255 red) into white
+        finally (return (if (and (plusp black) (plusp white)) :two-level
+                            (control-fail "Empty or single-colour glyph ruler")))))
+
 (defun e2e-preflight-host (controller adapter context plan)
   (let* ((deadline (deadline-after 90))
          (independent (or (e2e-context-value context :independent-input)
@@ -194,6 +205,8 @@
                      ((equal stage "home-result") (e2e-preflight-geometry adapter context data '(24 80)))
                      ((equal stage "palette") (setf (e2e-context-value context :observed-palette) (coerce (gethash "palette" data) 'list)))
                      ((member stage '("blank" "ruler") :test #'equal)
+                      (when (and (equal stage "blank") (e2e-glyph-profile-p context) (not (eq adapter :foot)))
+                        (e2e-x11-assert-input-released))
                       (push (e2e-capture adapter context (list :name stage :settle :stable
                                                               :geometry-epoch (e2e-context-value context :geometry-epoch))) captures))
                      ((equal stage "finished")

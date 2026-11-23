@@ -47,8 +47,17 @@
 (defparameter *semantic-transient-fields*
   '(:run-id :window-class :app-id :work-root :home :socket :printer-sink))
 
+(defun glyph-profile-metrics-p (value)
+  (and (eql 12 (getf value :font-size)) (eql 96 (getf value :dpi)) (eql 1 (getf value :scale))))
+
 (defun canonical-semantic-config (config)
-  (unless (recognized-plist-p config *semantic-config-fields*)
+  (unless (and (recognized-plist-p config (cons :glyph-profile-sha256 *semantic-config-fields*))
+               (if (eq :m4-glyph (getf config :render-profile))
+                   (and (sha256-string-p (getf config :glyph-profile-sha256))
+                        (glyph-profile-metrics-p config)
+                        (equal (getf config :foreground) (if (eq :st (getf config :terminal)) "e5e5e5" "ffffff"))
+                        (equal (getf config :background) "000000"))
+                   (not (member :glyph-profile-sha256 config))))
     (error "Unclassified semantic configuration field"))
   (canonical-data
    (loop for (key value) on config by #'cddr
@@ -62,13 +71,29 @@
     :display :display-version :renderer :driver-store :font-files :font-size :dpi :scale :palette
     :locale :keyboard-layout :render-profile :cell-size :geometry :crop))
 
+(defparameter *glyph-environment-fields*
+  '(:antialias :hintstyle :freetype-version :box-drawing :reference-encoding :buffer-scale :color-class))
+
+(defun glyph-environment-p (value)
+  (and (glyph-profile-metrics-p value) (null (getf value :antialias)) (eq :hintfull (getf value :hintstyle))
+       (let ((version (getf value :freetype-version))) (and (stringp version) (plusp (length version))))
+       (member (getf value :box-drawing) '(:font :builtin :unknown))
+       (member (getf value :reference-encoding) '(:utf-8 :8-bit))
+       (let ((scale (getf value :buffer-scale)))
+         (or (null scale) (and (eq :sway (getf value :display)) (typep scale '(integer 1)))))
+       (member (getf value :color-class) '(:two-level :multilevel))))
+
 (defun positive-integer-list-p (value count)
   (and (proper-list-p value) (= count (length value))
        (every (lambda (number) (typep number '(integer 1 65536))) value)))
 
 (defun environment-p (value)
-  (and (recognized-plist-p value *environment-fields*)
-       (every (lambda (key) (member key value)) *environment-fields*)
+  (and (recognized-plist-p value (append *environment-fields* *glyph-environment-fields*))
+       (let* ((glyph (eq :m4-glyph (getf value :render-profile)))
+              (fields (if glyph (append *environment-fields* *glyph-environment-fields*) *environment-fields*)))
+         (and (= (length value) (* 2 (length fields)))
+              (loop for (key nil) on value by #'cddr always (member key fields))
+              (or (not glyph) (glyph-environment-p value))))
        (eql 1 (getf value :schema)) (keywordp (getf value :terminal))
        (every (lambda (key) (let ((text (getf value key)))
                               (and (stringp text) (plusp (length text)))))
@@ -76,7 +101,7 @@
                 :locale :keyboard-layout))
        (sha256-string-p (getf value :semantic-config-sha256))
        (member (getf value :display) '(:xvfb :sway))
-       (member (getf value :render-profile) '(:m3-static :m3-blink))
+       (member (getf value :render-profile) '(:m3-static :m3-blink :m4-glyph))
        (every (lambda (key) (let ((number (getf value key))) (and (rationalp number) (plusp number))))
               '(:font-size :dpi :scale))
        (positive-integer-list-p (getf value :cell-size) 2)

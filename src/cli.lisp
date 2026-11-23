@@ -8,7 +8,8 @@
                  [--max-level 1-5]
        ttest e2e --terminal NAME --standard ID --out PATH [--subject ID] [--include-draft]
                  [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS]
-                 [--watchdog SECONDS] [--case ID ...]
+                 [--watchdog SECONDS] [--case ID ...] [--render-profile m3-static|m3-blink|m4-glyph]
+       ttest glyph-atlas build|check [--out DIR]
        ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
                           --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
        ttest validate
@@ -637,6 +638,22 @@
       (prune-runs (load-catalog root) root :delete (getf options :delete)))
     0))
 
+(defun command-glyph-atlas (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("out"))
+    (expect-positionals positionals 1 "glyph-atlas")
+    (let* ((operation (first positionals))
+           (fonts (uiop:getenv "TTEST_E2E_FONT_DIR"))
+           (root (if (getf options :out)
+                     (uiop:ensure-directory-pathname (user-pathname (getf options :out)))
+                     (merge-pathnames "goldens/glyph-atlas/" (system-root)))))
+      (unless (member operation '("build" "check") :test #'equal)
+        (usage-fail "glyph-atlas expects build or check"))
+      (unless (and fonts (uiop:directory-exists-p fonts))
+        (usage-fail "TTEST_E2E_FONT_DIR is required"))
+      (format t "~A~%" (funcall (if (string= operation "build") #'glyph-atlas-build #'glyph-atlas-check)
+                                 root (uiop:ensure-directory-pathname fonts)))
+      0)))
+
 (defun dispatch-command (argv)
   (let ((command (first argv))
         (arguments (rest argv)))
@@ -650,6 +667,7 @@
           ((string= command "score") (command-score arguments))
           ((string= command "known") (command-known arguments))
           ((string= command "library") (command-library arguments))
+          ((string= command "glyph-atlas") (command-glyph-atlas arguments))
           ((string= command "e2e-baseline") (command-e2e-baseline arguments))
           ((string= command "report") (command-report arguments))
           ((string= command "prune-runs") (command-prune-runs arguments))
@@ -796,8 +814,13 @@
            (watchdog (second limits))
            (profile (option-keyword (getf options :render-profile "m3-static")))
            (fonts (uiop:getenv "TTEST_E2E_FONT_DIR"))
-           (fontconfig (merge-pathnames "fonts.conf" work)))
-      (unless (member profile '(:m3-static :m3-blink)) (usage-fail "unknown render profile"))
+           (fontconfig (if (eq profile :m4-glyph)
+                           (let ((pinned (uiop:getenv "TTEST_E2E_GLYPH_FONTCONFIG")))
+                             (unless (and pinned (probe-file pinned))
+                               (usage-fail "TTEST_E2E_GLYPH_FONTCONFIG is required"))
+                             (truename pinned))
+                           (merge-pathnames "fonts.conf" work))))
+      (unless (member profile '(:m3-static :m3-blink :m4-glyph)) (usage-fail "unknown render profile"))
       (unless (and fonts (probe-file fonts)) (usage-fail "TTEST_E2E_FONT_DIR is required"))
       (e2e-check-subject adapter subject)
       (find-standard catalog standard)
@@ -818,9 +841,10 @@
                         :fontconfig (namestring fontconfig) :render-profile profile))
              (context (make-e2e-context :work-directory (merge-pathnames "display/" work)
                                        :display-base base :display-maximum maximum :fontconfig fontconfig)))
-        (write-text-file fontconfig
-                         (format nil "<?xml version=\"1.0\"?><!DOCTYPE fontconfig SYSTEM \"urn:fontconfig:fonts.dtd\"><fontconfig><dir>~A</dir><cachedir>~A</cachedir></fontconfig>"
-                                 (xml-escape fonts) (xml-escape (namestring (merge-pathnames "font-cache/" work)))))
+        (unless (eq profile :m4-glyph)
+          (write-text-file fontconfig
+                           (format nil "<?xml version=\"1.0\"?><!DOCTYPE fontconfig SYSTEM \"urn:fontconfig:fonts.dtd\"><fontconfig><dir>~A</dir><cachedir>~A</cachedir></fontconfig>"
+                                   (xml-escape fonts) (xml-escape (namestring (merge-pathnames "font-cache/" work))))))
         (write-data-forms (list job) job-path :if-exists :error)
         (call-with-error-file
          out

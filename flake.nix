@@ -21,6 +21,7 @@
           ${./tests/supervisor-stop-barrier.c} -Wl,--wrap=kill -o "$out/bin/ttest-test-gated-supervisor"
       '';
       e2eFonts = pkgs: pkgs.callPackage ./nix/e2e-fonts.nix { };
+      e2eGlyphFonts = pkgs: pkgs.callPackage ./nix/e2e-fonts.nix { glyph = true; };
       hasGhosttyVt = pkgs: pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.libghostty-vt;
       ghosttyVtLibrary = pkgs:
         "${pkgs.libghostty-vt}/lib/libghostty-vt${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
@@ -58,6 +59,7 @@
         default = pkgs.mkShell ({
           packages = [
             (lispFor pkgs)
+            (pkgs.callPackage ./nix/e2e-glyph-raster.nix { })
             pkgs.rlwrap
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.callPackage ./nix/e2e-supervisor.nix { })
@@ -105,6 +107,7 @@
           ];
 
           TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
+          TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
           TTEST_E2E_FONTCONFIG = "${e2eFonts pkgs}/fonts.conf";
           LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.libffi ];
           shellHook = ''
@@ -128,6 +131,8 @@
         '';
         nine-front-image = pkgs.callPackage ./nix/9front.nix { };
         e2e-fonts = e2eFonts pkgs;
+        e2e-glyph-fontconfig = e2eGlyphFonts pkgs;
+        e2e-glyph-raster = pkgs.callPackage ./nix/e2e-glyph-raster.nix { };
         wcwidth-oracle = pkgs.callPackage ./nix/wcwidth-oracle.nix { };
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
@@ -138,7 +143,10 @@
         unit =
           pkgs.runCommand "ttest-unit"
             {
-              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ]
+              TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
+              TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 pkgs.fontconfig
+                (pkgs.callPackage ./nix/e2e-glyph-raster.nix { }) ]
                 ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
                   (pkgs.callPackage ./nix/e2e-supervisor.nix { })
                   (gatedSupervisor pkgs)
@@ -146,6 +154,7 @@
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
+                  ./goldens/glyph-atlas
                   ./ttest.asd
                   ./flake.lock
                   ./src

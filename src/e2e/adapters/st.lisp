@@ -7,8 +7,8 @@
   (let ((spec (e2e-x11-spec adapter context
                            (append (list "st" "-c" (e2e-x11-safe-name (e2e-context-value context :window-class))
                                          "-T" (e2e-context-value context :window-class) "-g" (e2e-x11-policy-geometry context)
-                                         "-f" (format nil "DejaVu Sans Mono:size=~D:dpi=~D"
-                                                      (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96)) "-e") runner-argv)
+                                         "-f" (format nil "DejaVu Sans Mono:size=~D:dpi=~D~A"
+                                                      (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96) (e2e-glyph-xft-suffix context)) "-e") runner-argv)
                            :inset 2)))
     (setf (getf (e2e-context-value context :x11-render-settings) :palette) :package-default
           (getf (e2e-context-value context :x11-render-settings) :foreground) :package-default

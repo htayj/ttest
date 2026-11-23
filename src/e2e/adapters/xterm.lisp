@@ -684,7 +684,7 @@
                           (format nil "*foreground: #~A" (e2e-policy-value context :foreground "ffffff"))
                           (format nil "*background: #~A" (e2e-policy-value context :background "000000"))
                           "*showBlinkAsBold: false" "*alwaysHighlight: true"
-                          (format nil "*cursorBlink: ~A" (ecase profile (:m3-static "false") (:m3-blink "true")))
+                          (format nil "*cursorBlink: ~A" (ecase profile ((:m3-static :m4-glyph) "false") (:m3-blink "true")))
                           (format nil "*decTerminalID: ~D" (or id 420)))))
     (loop for color in (e2e-policy-value context :palette *e2e-x11-palette*) for n from 0 do
       (push (format nil "*color~D: #~A" n color) resources))
@@ -697,7 +697,7 @@
                     (uiop:escape-sh-token (namestring sink))) resources)
       (push "*printAttributes: 0" resources)
       (push "*printerFormFeed: false" resources))
-    (append resources subject-resources)))
+    (append resources (when (eq profile :m4-glyph) (list "*forceBoxChars: false")) subject-resources)))
 
 (register-e2e-adapter :xterm)
 
@@ -916,7 +916,53 @@
                 :always-new-process t :padding (0 0 0 0) :cursor :steady))))
 
 (defun e2e-x11-render-profile-p (adapter profile)
-  (or (eq profile :m3-static) (and (eq adapter :xterm) (eq profile :m3-blink))))
+  (or (member profile '(:m3-static :m4-glyph)) (and (eq adapter :xterm) (eq profile :m3-blink))))
+
+(defun e2e-glyph-profile-p (context)
+  (eq :m4-glyph (e2e-context-value context :render-profile)))
+
+(defun e2e-glyph-xft-suffix (context)
+  (if (e2e-glyph-profile-p context) ":antialias=false:hintstyle=hintfull" ""))
+
+(defun e2e-glyph-fontconfig-hash (path)
+  (unless (and path (probe-file path)) (control-fail "Missing glyph fontconfig"))
+  (let ((settings (uiop:run-program
+                   (list "env" (format nil "FONTCONFIG_FILE=~A" path) "fc-match" "-f"
+                         "%{family}|%{style}|%{dpi}|%{antialias}|%{hinting}|%{hintstyle}|%{rgba}|%{lcdfilter}|%{embeddedbitmap}"
+                         "DejaVu Sans Mono:style=Book:size=12")
+                   :output :string)))
+    (unless (equal settings "DejaVu Sans Mono|Book|96|False|True|3|5|0|False")
+      (control-fail "Glyph fontconfig did not deliver the mono profile: ~S" settings)))
+  (media-sha256 path))
+
+(defun e2e-pin-glyph-profile (data context)
+  (when (e2e-glyph-profile-p context)
+    (let* ((profile (glyph-atlas-profile (getf data :font-files)))
+           (atlas (canonical-fingerprint profile))
+           (path (or (e2e-context-value context :fontconfig) (uiop:getenv "FONTCONFIG_FILE")))
+           (config (e2e-glyph-fontconfig-hash path)))
+      (setf (e2e-context-value context :glyph-raster-profile) profile
+            (getf data :glyph-profile-sha256) (canonical-fingerprint
+                                               (list :atlas atlas :fontconfig config
+                                                     :raster-helper (e2e-program-pin "ttest-e2e-glyph-raster"))))))
+  data)
+
+(defun e2e-glyph-environment (adapter context policy)
+  (let* ((profile (e2e-context-value context :glyph-raster-profile))
+         (resources (getf (getf policy :terminal-flags) :resources))
+         (eight-bit (some (lambda (resource)
+                            (and (uiop:string-prefix-p "*utf8:" resource)
+                                 (string= "0" (string-trim " " (subseq resource 6)))))
+                          resources)))
+    (list :antialias (getf profile :antialias) :hintstyle (getf profile :hintstyle)
+          :freetype-version (getf profile :freetype-version)
+          :reference-encoding (if eight-bit :8-bit :utf-8)
+          :box-drawing (case adapter
+                         (:xterm (if eight-bit :builtin :font))
+                         ((:kitty :ghostty :alacritty :foot :wezterm) :builtin)
+                         (otherwise :unknown))
+          :buffer-scale (e2e-context-value context :observed-buffer-scale)
+          :color-class (e2e-context-value context :glyph-calibration-color-class))))
 
 (defun e2e-build-x11-policy (adapter subject context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
@@ -962,7 +1008,7 @@
                        :printer-helper (when (eq adapter :xterm)
                                          (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
                        :helper-pins helpers)))
-      (setf data (e2e-portable-policy-data data)
+      (setf data (e2e-portable-policy-data (e2e-pin-glyph-profile data context))
             (e2e-context-value context :render-policy)
             (%make-e2e-render-policy (copy-tree data) (semantic-config-fingerprint data)))
       (write-data-forms (list (canonical-semantic-config data))
@@ -1091,6 +1137,8 @@
                               :cell-size (list (getf rect :cell-width) (getf rect :cell-height)) :geometry '(24 80)
                               :crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height))))
            (raw-launch (merge-pathnames "raw-launch.lisp" work)))
+      (when (e2e-glyph-profile-p context)
+        (setf environment (append environment (e2e-glyph-environment adapter context policy))))
       (when policy
         (setf environment (e2e-portable-policy-data environment))
         (unless (and (equal fonts (getf policy :font-files)) (equal palette (getf policy :palette)))
@@ -1124,6 +1172,9 @@
       (loop for row from 2 below 24 do (dolist (col '(1 80)) (cell row col (oddp row)))))
     (unless (pixel-image-nonblank-p ruler '(0 0 0 255) (list (* 2 cw) (* 2 ch) (* 20 cw) ch))
       (control-fail "Calibration text token is blank"))
+    (when (e2e-glyph-profile-p context)
+      (setf (e2e-context-value context :glyph-calibration-color-class)
+            (e2e-glyph-ruler-color-class ruler)))
     (list :blank (pixels-fingerprint blank) :ruler (pixels-fingerprint ruler)
           :cell-size (list cw ch) :crop (list (getf rect :x) (getf rect :y) (* 80 cw) (* 24 ch)))))
 

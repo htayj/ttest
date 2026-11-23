@@ -25,7 +25,7 @@
 (defun foot-e2e-build-policy (context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
     (control-fail "Foot policy must precede rendering and be built once"))
-  (unless (eq :m3-static (e2e-context-value context :render-profile :m3-static))
+  (unless (member (e2e-context-value context :render-profile :m3-static) '(:m3-static :m4-glyph))
     (control-fail "Foot production policy supports only static rendering"))
   (multiple-value-bind (fonts paths) (e2e-observed-fonts :foot context)
     (declare (ignore paths))
@@ -40,7 +40,8 @@
                        :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
                        :font-features '("liga=0" "clig=0") :font-size 12 :dpi 96 :scale 1
                        :foreground "ffffff" :background "000000" :palette (copy-list *foot-e2e-palette*)
-                       :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                       :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us"
+                       :render-profile (e2e-context-value context :render-profile :m3-static)
                        :terminal-flags '(:standalone t :pad (0 0) :resize-by-cells t :decorations nil :cursor-blink nil :dpi-aware nil)
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources :renderer :pixman
                                             :terminal-package (e2e-program-pin "foot")
@@ -51,7 +52,7 @@
                        :helper-pins (mapcar #'e2e-program-pin
                                            '("sway" "swaymsg" "wtype" "wl-copy" "wl-paste" "grim" "fc-list" "bash"
                                              "ttest-e2e-supervisor" "ttest-e2e-wayland-receiver")))))
-      (setf data (e2e-portable-policy-data data)
+      (setf data (e2e-portable-policy-data (e2e-pin-glyph-profile data context))
             (e2e-context-value context :render-policy)
             (%make-e2e-render-policy (copy-tree data) (semantic-config-fingerprint data)))
       (write-data-forms (list (canonical-semantic-config data))

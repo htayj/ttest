@@ -11,14 +11,14 @@
   (e2e-x11-spec adapter context
                 (append (list "urxvt" "-name" (e2e-x11-safe-name (e2e-context-value context :window-class))
                               "-title" (e2e-context-value context :window-class) "-pe" "" "-geometry" (e2e-x11-policy-geometry context)
-                              "-fn" (format nil "xft:DejaVu Sans Mono:style=Book:size=~D:dpi=~D"
-                                            (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96))
-                              "-fb" (format nil "xft:DejaVu Sans Mono:style=Bold:size=~D:dpi=~D"
-                                            (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96))
-                              "-fi" (format nil "xft:DejaVu Sans Mono:style=Oblique:size=~D:dpi=~D"
-                                            (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96))
-                              "-fbi" (format nil "xft:DejaVu Sans Mono:style=Bold Oblique:size=~D:dpi=~D"
-                                            (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96))
+                              "-fn" (format nil "xft:DejaVu Sans Mono:style=Book:size=~D:dpi=~D~A"
+                                            (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96) (e2e-glyph-xft-suffix context))
+                              "-fb" (format nil "xft:DejaVu Sans Mono:style=Bold:size=~D:dpi=~D~A"
+                                            (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96) (e2e-glyph-xft-suffix context))
+                              "-fi" (format nil "xft:DejaVu Sans Mono:style=Oblique:size=~D:dpi=~D~A"
+                                            (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96) (e2e-glyph-xft-suffix context))
+                              "-fbi" (format nil "xft:DejaVu Sans Mono:style=Bold Oblique:size=~D:dpi=~D~A"
+                                            (e2e-policy-value context :font-size 12) (e2e-policy-value context :dpi 96) (e2e-glyph-xft-suffix context))
                               "-internalBorder" "0" "-externalBorder" "0" "-perl-ext-common" "" "-perl-ext" ""
                               "-background" (e2e-urxvt-color (e2e-policy-value context :background "000000"))
                               "-foreground" (e2e-urxvt-color (e2e-policy-value context :foreground "ffffff")) "+sb" "+bc")
