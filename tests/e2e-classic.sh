@@ -33,7 +33,7 @@ case $fixture in
         python3 -I - "$out" <<'PY'
 import pathlib, sys
 root = pathlib.Path(sys.argv[1])
-for route in ('deccolm', 'decscpp', 'decsnls', 'unsolicited', 'destroyed', 'restore'):
+for route in ('deccolm', 'decscpp', 'decsnls', 'unsolicited', 'destroyed', 'restore', 'receiver-failure'):
     catalog = root / route / 'catalog'
     (catalog / 'standards/geometry/behaviours').mkdir(parents=True)
     (catalog / 'subjects').mkdir()
@@ -126,6 +126,13 @@ PY
                         (return-from e2e-action (call-next-method)))
                    (setf (symbol-function 'e2e-x11-resize) original)))))))))
     (call-next-method)))
+(when (equal "receiver-failure" (uiop:getenv "TTEST_G_ROUTE"))
+  (let ((resize (symbol-function 'e2e-x11-resize)))
+    (setf (symbol-function 'e2e-x11-resize)
+          (lambda (context rows cols)
+            (when (and (e2e-context-value context :xinput-owner) (= cols 80))
+              (control-fail "Injected receiver calibration failure after first resize"))
+            (funcall resize context rows cols)))))
 (let ((original (symbol-function 'call-with-e2e-display)))
   (setf (symbol-function 'call-with-e2e-display)
         (lambda (context command &rest options)
@@ -139,7 +146,7 @@ PY
 (uiop:quit (script-main (rest sb-ext:*posix-argv*)))
 LISP
         partial=0
-        for route in deccolm decscpp decsnls unsolicited destroyed restore; do
+        for route in deccolm decscpp decsnls unsolicited destroyed restore receiver-failure; do
             code=0
             TTEST_G_ROUTE=$route sbcl --script "$out/cli.lisp" e2e --terminal xterm --standard geometry --include-draft \
                 --catalog-root "$out/$route/catalog" --repeat-captures 2 --work-dir "$out/$route/work" \
@@ -155,7 +162,22 @@ LISP
 (asdf:load-asd (merge-pathnames "ttest.asd" (uiop:ensure-directory-pathname (uiop:getenv "TTEST_G_ROOT"))))
 (asdf:load-system :ttest/e2e)
 (in-package :ttest)
+(defun receiver-trace (work)
+  (loop for record in (e2e-read-object (merge-pathnames "receiver/geometry-events.lisp" work))
+        for type = (getf record :type)
+        collect (append (list type (getf record :boundary) (getf record :sequence))
+                        (when (eq type :configure)
+                          (assert (not (getf record :synthetic)))
+                          (list (getf record :width) (getf record :height))))))
 (let ((root (uiop:ensure-directory-pathname (uiop:getenv "TTEST_G_OUT"))))
+  (let* ((base (merge-pathnames "receiver-failure/" root))
+         (work (merge-pathnames "work/instances/1/1/" base)))
+    (assert (search "Injected receiver calibration failure after first resize"
+                    (uiop:read-file-string (merge-pathnames "work/failure.lisp" base))))
+    (assert (not (probe-file (merge-pathnames "public.lisp" base))))
+    (assert (eq :verified (getf (e2e-read-object (merge-pathnames "cleanup.lisp" work)) :cleanup)))
+    (assert (equal '((:fence 0 0) (:fence 1 0) (:configure 1 1 810 456) (:fence 0 1) (:fence 0 1))
+                   (receiver-trace work))))
   (dolist (route '("deccolm" "decscpp" "decsnls"))
     (let* ((base (merge-pathnames (format nil "~A/" route) root))
            (receipts (e2e-read-object (merge-pathnames "work/receipts.lisp" base))))
@@ -172,15 +194,9 @@ LISP
                (events (nthcdr 2 all-events))
                (heights (string= route "decsnls"))
                (sizes (mapcar (lambda (r) (getf r (if heights :height :width))) events)))
-          (let ((receiver (e2e-read-object (merge-pathnames "receiver/geometry-events.lisp" work))))
-            (assert (equal '((:fence 0 0) (:fence 1 0) (:configure 1 1 810 456)
-                             (:fence 0 1) (:fence 2 1) (:configure 2 2 800 456) (:fence 0 2))
-                           (loop for record in receiver
-                                 for type = (getf record :type)
-                                 collect (append (list type (getf record :boundary) (getf record :sequence))
-                                                 (when (eq type :configure)
-                                                   (assert (not (getf record :synthetic)))
-                                                   (list (getf record :width) (getf record :height))))))))
+          (assert (equal '((:fence 0 0) (:fence 1 0) (:configure 1 1 810 456)
+                           (:fence 0 1) (:fence 2 1) (:configure 2 2 800 456) (:fence 0 2) (:fence 0 2))
+                         (receiver-trace work)))
           (assert (getf (e2e-read-object (merge-pathnames "fit-rejection.lisp" work)) :rejected))
           (let* ((shard (read-unpublished-run (merge-pathnames "shard.lisp" work)))
                  (captures (mapcar (lambda (item) (getf item :capture))
@@ -235,7 +251,7 @@ LISP
         python3 -I "$root/tests/e2e-fixture-receipts.py" geometry-write "$out" >> "$out/verification.log" 2>&1 || partial=1
         python3 -I "$root/tests/e2e-fixture-receipts.py" geometry-verify "$out" >> "$out/verification.log" 2>&1 || partial=1
         (( partial == 0 )) || exit 69
-        printf '(:fixture :geometry-transitions :status :done :routes (:deccolm :decscpp :decsnls) :replays 2 :native :xsync-fenced :fit-1280 :rejected :unsolicited :aborted :destroyed-window :aborted :failed-restoration :aborted)\n' > "$out/result.lisp.tmp"
+        printf '(:fixture :geometry-transitions :status :done :routes (:deccolm :decscpp :decsnls) :replays 2 :native :xsync-fenced :fit-1280 :rejected :unsolicited :aborted :destroyed-window :aborted :failed-restoration :aborted :receiver-calibration :aborted)\n' > "$out/result.lisp.tmp"
         mv "$out/result.lisp.tmp" "$out/result.lisp"
         exit 0 ;;
     adapter-admission)
@@ -676,6 +692,19 @@ cat > "$out/server.lisp" <<'LISP'
                                                           (let ((*read-eval* nil))
                                                             (with-open-file (in (merge-pathnames file work))
                                                               (push (read in) records)))))
+                 (when (and (eq adapter :xterm) (zerop replay))
+                   (let ((id (getf (e2e-context-value sink-context :window) :id))
+                         (locks (e2e-x11-command '("ttest-e2e-xevent" "--locks"))))
+                     (assert (= (uiop:process-info-pid sink) (e2e-x11-window-pid sink-context id)))
+                     (e2e-x11-command (list "xdotool" "windowkill" id))
+                     (with-input-from-string (input (format nil "winpid ~A~%locks~%class ~A Sink~%" id id))
+                       (multiple-value-bind (output errors status)
+                           (uiop:run-program '("timeout" "5" "ttest-e2e-xinput") :input input
+                                             :output :string :error-output :string :ignore-error-status t)
+                         (assert (equal (format nil "0~%~A" locks) output))
+                         (assert (= 1 status))
+                         (assert (search "BadWindow" errors))
+                         (assert (search "X_GetProperty" errors))))))
                  (push (e2e-sha256-file (merge-pathnames "captures/fixture.png" work)) hashes)
                  (format t "~&ADAPTER ~A replay ~D PASSED~%" adapter replay))
             (ignore-errors (e2e-x11-stop context))

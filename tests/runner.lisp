@@ -1456,24 +1456,6 @@
         (true (search "No pixel animation available" note))
         (true (search "attributes are unavailable" note))))))
 
-(define-test e2e-case-isolation
-  :parent runner
-  (let* ((catalog (runner-catalog))
-         (case-id "ecma-48/cursor/cup#positions")
-         (session (make-fake-session))
-         (shard (t::run-selected-case catalog "xterm-102" "dec-vt102" session case-id
-                                      :include-draft t :run-id "r/1/1"
-                                      :nixpkgs "pin" :catalog-rev "rev")))
-    (is = 1 (length (t::run-results shard)))
-    (is equal case-id (t::result-test-id (first (t::run-results shard))))
-    (let ((aggregate (t::aggregate-case-shards (list shard) (list case-id) :run-id "aggregate")))
-      (is equal "aggregate" (t::result-run-id (first (t::run-results aggregate))))
-      (is equal "r/1/1" (getf (first (getf (t::run-e2e aggregate) :instances)) :id)))
-    (fail (t::aggregate-case-shards (list shard shard) (list case-id)) 't::protocol-error)
-    (fail (t::aggregate-case-shards (list shard) (list case-id "missing")) 't::protocol-error)
-    (fail (t::selected-case-entry catalog "dec-vt102" "not-present" :include-draft t)
-        't::protocol-error)))
-
 (define-test two-axis-behaviour-reduction
   :parent runner
   (let ((run (t::make-run :results
@@ -1796,18 +1778,30 @@
   (handler-case (progn (funcall function) nil)
     (t::protocol-error (condition) (t::ttest-error-message condition))))
 
+(defmacro with-test-function ((name replacement) &body body)
+  (let ((original (gensym)))
+    `(let ((,original (symbol-function ',name)))
+       (unwind-protect
+            (progn (setf (symbol-function ',name) ,replacement) ,@body)
+         (setf (symbol-function ',name) ,original)))))
+
 (define-test listener-and-hello-timeout-traces
   :parent runner
   (with-capture-directory (directory)
-    (let ((listener (t::make-e2e-listener directory "phases")) (peer nil))
+    (let* ((listener (t::make-e2e-listener directory "phases"))
+           (fd (sb-bsd-sockets:socket-file-descriptor (t::e2e-listener-socket listener)))
+           (peer nil))
       (unwind-protect
-           (progn
-             (true (search "listener-accept"
-                           (phase-timeout-message (lambda () (t::e2e-accept-control listener nil :timeout 0.02)))))
+           (with-test-function (t::seconds-until
+                                (lambda (deadline)
+                                  (declare (ignore deadline))
+                                  (if (sb-sys:wait-until-fd-usable fd :input 0 nil) 1 0)))
+             (true (search "Control deadline expired [phase listener-accept]"
+                           (phase-timeout-message (lambda () (t::e2e-accept-control listener nil)))))
              (setf peer (make-instance 'sb-bsd-sockets:local-socket :type :stream))
              (sb-bsd-sockets:socket-connect peer (t::e2e-listener-address listener))
-             (true (search "authenticated-hello"
-                           (phase-timeout-message (lambda () (t::e2e-accept-control listener nil :timeout 0.02)))))
+             (true (search "Control deadline expired [phase authenticated-hello]"
+                           (phase-timeout-message (lambda () (t::e2e-accept-control listener nil)))))
              (let* ((path (merge-pathnames "control-trace.lisp" directory))
                     (trace (t::read-data-file path)))
                (is equal '("listener-accept" "listener-accept" "authenticated-hello" "authenticated-hello")

@@ -30,6 +30,11 @@
       commonTermEngineEnv = pkgs: pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
         TTEST_COMMON_TERM_ENGINE = "${commonTermEngine pkgs}";
       };
+      gatedSupervisor = pkgs: pkgs.runCommandCC "ttest-test-gated-supervisor" { } ''
+        mkdir -p "$out/bin"
+        $CC -std=c11 -O2 -Wall -Wextra -Werror ${./scripts/e2e-supervisor.c} \
+          ${./tests/supervisor-stop-barrier.c} -Wl,--wrap=kill -o "$out/bin/ttest-test-gated-supervisor"
+      '';
       e2eFonts = pkgs: pkgs.callPackage ./nix/e2e-fonts.nix { };
       hasGhosttyVt = pkgs: pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.libghostty-vt;
       ghosttyVtLibrary = pkgs:
@@ -39,6 +44,31 @@
       };
     in
     {
+      ciImage = commit:
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          fileset = pkgs.lib.fileset;
+        in
+        if builtins.match "[0-9a-f]{40}" commit == null then throw "Expected a full commit SHA"
+        else import ./nix/ci-image.nix {
+          inherit pkgs commit;
+          core = self.packages.x86_64-linux.ttest-core;
+          lisp = lispFor pkgs;
+          fonts = e2eFonts pkgs;
+          src = fileset.toSource {
+            root = ./.;
+            fileset = fileset.unions [
+              ./bin/ttest ./flake.lock ./flake.nix ./scripts/build-core.lisp ./goldens ./src ./standards ./subjects ./third_party/unicode ./ttest.asd
+              ./scripts/e2e-matrix.py ./scripts/e2e-display.sh ./scripts/e2e-bus.sh
+              ./scripts/e2e-child.sh ./scripts/e2e-printer.sh ./scripts/e2e-supervisor.c
+              ./scripts/e2e-xevent.c ./scripts/e2e-xgeometry.c ./scripts/e2e-xinput.c
+              ./scripts/capture-animation.sh
+              ./scripts/ci/acquire.py ./scripts/ci/compare.py ./scripts/ci/entrypoint.sh
+              ./scripts/ci/fixture.json ./scripts/ci/pair-records.lisp
+            ];
+          };
+        };
+
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell ({
           packages = [
@@ -46,6 +76,7 @@
             pkgs.rlwrap
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+            (gatedSupervisor pkgs)
             (pkgs.callPackage ./nix/e2e-xevent.nix { })
             (pkgs.callPackage ./nix/e2e-xgeometry.nix { })
             (pkgs.callPackage ./nix/e2e-xinput.nix { })
@@ -132,6 +163,7 @@
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ]
                 ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
                   (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+                  (gatedSupervisor pkgs)
                 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
