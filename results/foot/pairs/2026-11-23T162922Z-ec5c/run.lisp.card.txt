@@ -1,0 +1,38 @@
+ttest scorecard: foot 1.28.0 against dec-vt102
+run 2026-11-23T162922Z-ec5c  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 370d640182dd50dfd052307f05c95febaf87c83e
+probe: DA1 ?62;4;22;28;52c  DA2 >1;012800;0c  XTVERSION foot(1.28.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;4;22;28;52c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt102                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1                —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt102                    —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  0% (0/4)             4     0     0     0     0     4     0     0
+  cumulative L1                —                  0% (0/4)             4     0     0     0     0     4     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/scs-into-g1-waits-for-shift-out Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/locking-shifts-invoke-g0-and-g1 Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/designation/designation-survives-locking-shifts Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/invocation/ls2-invokes-g2-until-shift-in   draft
+  unobservable     ecma-35/invocation/ss2-invokes-g2-for-one-character draft
+  unobservable     ecma-35/invocation/ls3-invokes-g3-until-shift-in   draft
+  unobservable     ecma-35/invocation/ss3-invokes-g3-for-one-character draft
+  unobservable     dec-vt100/charset/special-graphics-draws-lines     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/cursor/decsc-saves-character-set         Awaiting re-verification (recorded: verified-provisional)
