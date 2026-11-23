@@ -15,6 +15,11 @@
         ps.pngload
         ps.ironclad
       ]);
+      gatedSupervisor = pkgs: pkgs.runCommandCC "ttest-test-gated-supervisor" { } ''
+        mkdir -p "$out/bin"
+        $CC -std=c11 -O2 -Wall -Wextra -Werror ${./scripts/e2e-supervisor.c} \
+          ${./tests/supervisor-stop-barrier.c} -Wl,--wrap=kill -o "$out/bin/ttest-test-gated-supervisor"
+      '';
       e2eFonts = pkgs: pkgs.callPackage ./nix/e2e-fonts.nix { };
       hasGhosttyVt = pkgs: pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.libghostty-vt;
       ghosttyVtLibrary = pkgs:
@@ -56,6 +61,7 @@
             pkgs.rlwrap
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+            (gatedSupervisor pkgs)
             (pkgs.callPackage ./nix/e2e-xevent.nix { })
             (pkgs.callPackage ./nix/e2e-xgeometry.nix { })
             (pkgs.callPackage ./nix/e2e-xinput.nix { })
@@ -135,6 +141,7 @@
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ]
                 ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
                   (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+                  (gatedSupervisor pkgs)
                 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;

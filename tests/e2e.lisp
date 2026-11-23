@@ -1,8 +1,25 @@
 (in-package #:ttest/tests)
 
 (define-test e2e)
-(define-test e2e-case-isolation :parent e2e)
 (define-test e2e-evidence-finalization :parent e2e)
+
+(define-test e2e-case-isolation
+  :parent e2e
+  (let* ((catalog (runner-catalog))
+         (case-id "ecma-48/cursor/cup#positions")
+         (session (make-fake-session))
+         (shard (t::run-selected-case catalog "xterm-102" "dec-vt102" session case-id
+                                      :include-draft t :run-id "r/1/1"
+                                      :nixpkgs "pin" :catalog-rev "rev")))
+    (is = 1 (length (t::run-results shard)))
+    (is equal case-id (t::result-test-id (first (t::run-results shard))))
+    (let ((aggregate (t::aggregate-case-shards (list shard) (list case-id) :run-id "aggregate")))
+      (is equal "aggregate" (t::result-run-id (first (t::run-results aggregate))))
+      (is equal "r/1/1" (getf (first (getf (t::run-e2e aggregate) :instances)) :id)))
+    (fail (t::aggregate-case-shards (list shard shard) (list case-id)) 't::protocol-error)
+    (fail (t::aggregate-case-shards (list shard) (list case-id "missing")) 't::protocol-error)
+    (fail (t::selected-case-entry catalog "dec-vt102" "not-present" :include-draft t)
+        't::protocol-error)))
 
 (define-test e2e-scheduler-replay
   :parent e2e-case-isolation
@@ -84,50 +101,84 @@
            (fail (t::e2e-x11-assert-input-released) t::protocol-error))
       (setf (symbol-function 't::e2e-x11-command) command))))
 
+(defun release-fixture-process (process)
+  (write-line "go" (uiop:process-info-input process))
+  (finish-output (uiop:process-info-input process)))
+
+(defun acquire-with-fixture-deadline (context owner text scenario reader)
+  (let ((remaining (symbol-function 't::seconds-until))
+        (drain (symbol-function 't::e2e-primary-drain))
+        (command (symbol-function 't::e2e-primary-command))
+        (expired nil) (released nil) (completed 0) (full-streams nil))
+    (labels ((time-left (deadline)
+               (if (eq deadline :fixture) (if expired 0 1) (funcall remaining deadline)))
+             (observe-drain (stream buffer &optional (limit 1024))
+               (funcall drain stream buffer limit)
+               (case scenario
+                 (:stalled (when (find #\Newline buffer) (setf expired t)))
+                 (:dies-during (when (and (not released) (find #\Newline buffer))
+                                 (release-fixture-process owner) (setf released t)))
+                 (:late-exact (when (string= buffer text) (setf expired t)))
+                 (:flood (when (= 1024 (length buffer))
+                           (pushnew stream full-streams)
+                           (when (= 2 (length full-streams)) (setf expired t))))))
+             (observe-command (argv deadline &rest arguments)
+               (is eq :fixture deadline)
+               (false expired)
+               (prog1 (apply command argv deadline arguments)
+                 (when (and (equal argv reader) (member scenario '(:wrong :nonzero))
+                            (= 9 (incf completed)))
+                   (setf expired t)))))
+      (with-test-function (t::seconds-until #'time-left)
+        (with-test-function (t::e2e-primary-drain #'observe-drain)
+          (with-test-function (t::e2e-primary-command #'observe-command)
+            (sb-ext:with-timeout 10
+              (t::e2e-x11-acquire-primary context owner text :deadline :fixture
+                                          :reader reader :state-reader '("printf" "(:primary 42)")))))))))
+
 (define-test e2e-primary-acquisition-deadline
   :parent e2e
   (dolist (scenario '(:stalled :exited :dies-during :late-exact :flood :wrong :nonzero :exact :large))
     (let* ((context (t::make-e2e-context))
            (text (if (eq scenario :large) (make-string 5000 :initial-element #\x) "exact"))
+           (reader (case scenario
+                     ((:stalled :dies-during) '("sh" "-c" "echo stalled >&2; exec sleep 60"))
+                     (:flood '("sh" "-c" "while :; do printf 1234567890; printf 1234567890 >&2; done"))
+                     (:wrong '("sh" "-c" "printf wrong; printf reader-error >&2"))
+                     (:nonzero '("sh" "-c" "printf exact; exit 9"))
+                     (otherwise (list "printf" "%s" text))))
            (owner (t::e2e-launch-owned-program
                    (case scenario
                      (:exited '("sh" "-c" "echo owner-exited >&2; exit 7"))
-                     (:dies-during '("sh" "-c" "sleep 0.08; echo owner-exited >&2; exit 7"))
+                     (:dies-during '("sh" "-c" "read -r go; echo owner-exited >&2; exit 7"))
                      (otherwise '("sleep" "60")))
-                   :output nil :error-output :stream)))
+                   :input :stream :output nil :error-output :stream)))
       (unwind-protect
-           (progn
+           (flet ((acquire () (acquire-with-fixture-deadline context owner text scenario reader)))
              (when (eq scenario :exited) (uiop:wait-process owner))
-             (let* ((start (get-internal-real-time))
-                    (reader (case scenario
-                              ((:stalled :dies-during) '("sh" "-c" "echo stalled >&2; exec sleep 60"))
-                              (:late-exact '("sh" "-c" "sleep 0.3; printf exact"))
-                              (:flood '("sh" "-c" "while :; do printf 1234567890; printf 1234567890 >&2; done"))
-                              (:wrong '("sh" "-c" "printf wrong; printf reader-error >&2"))
-                              (:nonzero '("sh" "-c" "printf exact; exit 9"))
-                              (otherwise (list "printf" "%s" text))))
-                    (action (lambda () (t::e2e-x11-acquire-primary
-                                        context owner text :deadline (t::deadline-after 0.2)
-                                        :reader reader :state-reader '("printf" "(:primary 42)")))))
-               (if (member scenario '(:exact :large)) (true (funcall action))
-                   (fail (funcall action) t::protocol-error))
-               (true (< (/ (- (get-internal-real-time) start) internal-time-units-per-second) 1.5))
-               (let* ((diagnostic (t::e2e-context-value context :primary-diagnostic))
-                      (readers (getf diagnostic :readers)))
-                 (is eq (not (null (member scenario '(:exact :large)))) (getf diagnostic :success))
-                 (true (<= (length readers) 8))
-                 (true (every (lambda (reader) (and (<= (length (getf reader :stdout)) 1024)
-                                                   (<= (length (getf reader :stderr)) 1024))) readers))
-                 (case scenario
-                   (:stalled (is eq :deadline (getf (car (last readers)) :status))
-                             (is equal (format nil "stalled~%") (getf (first readers) :stderr)))
-                   ((:exited :dies-during) (false (getf diagnostic :owner-live))
-                                          (is = 7 (getf diagnostic :owner-status))
-                                          (true (search "owner-exited" (getf diagnostic :owner-stderr))))
-                   ((:late-exact :flood) (is eq :deadline (getf (car (last readers)) :status)))
-                   (:wrong (is equal "wrong" (getf (first readers) :stdout)))
-                   (:nonzero (is = 9 (getf (first readers) :status)))
-                   (otherwise (is equal "(:primary 42)" (getf (getf diagnostic :selection-state) :stdout)))))))
+             (if (member scenario '(:exact :large)) (true (acquire)) (fail (acquire) t::protocol-error))
+             (let* ((diagnostic (t::e2e-context-value context :primary-diagnostic))
+                    (readers (getf diagnostic :readers))
+                    (first (first readers)))
+               (is eq (not (null (member scenario '(:exact :large)))) (getf diagnostic :success))
+               (true (<= (length readers) 8))
+               (true (every (lambda (reader) (and (<= (length (getf reader :stdout)) 1024)
+                                                  (<= (length (getf reader :stderr)) 1024))) readers))
+               (case scenario
+                 (:stalled (is eq :deadline (getf first :status))
+                           (is equal (format nil "stalled~%") (getf first :stderr)))
+                 ((:exited :dies-during) (false (getf diagnostic :owner-live))
+                                        (is = 7 (getf diagnostic :owner-status))
+                                        (true (search "owner-exited" (getf diagnostic :owner-stderr)))
+                                        (if (eq scenario :exited) (false readers)
+                                            (is eq :owner-exited (getf first :status))))
+                 (:late-exact (is eq :deadline (getf first :status)) (is equal text (getf first :stdout)))
+                 (:flood (is eq :deadline (getf first :status))
+                         (is = 1024 (length (getf first :stdout))) (is = 1024 (length (getf first :stderr))))
+                 (:wrong (is = 8 (length readers)) (is equal "wrong" (getf first :stdout)))
+                 (:nonzero (is = 8 (length readers)) (is = 9 (getf first :status)))
+                 (otherwise (is equal "(:primary 42)" (getf (getf diagnostic :selection-state) :stdout))))))
+        (close (uiop:process-info-input owner))
         (t::e2e-stop-process owner)))))
 
 (define-test e2e-owned-mount-boundary
@@ -299,64 +350,56 @@
     (fail (t::e2e-admit-geometry :st context '(:geometry (24 80) :geometry-source :cpr)
                                 '(:rows 25 :cols 80) rectangle '(0 0 804 460)) t::protocol-error)))
 
+(defun launch-containment-fixture (scenario)
+  (let* ((resistant "(trap '' HUP TERM; echo $BASHPID; exec sleep 60) &")
+         (script (ecase scenario
+                   (:resistant (uiop:strcat resistant " wait"))
+                   (:orphan (uiop:strcat resistant " read -r release; exit 0"))
+                   (:parent-death "ttest-e2e-supervisor -- bash -c 'trap \"\" HUP TERM; echo $BASHPID; exec sleep 60' & wait")
+                   (:signal-fork (format nil "set -m; spawn() { trap '' TERM; ~A wait; }; trap spawn TERM; echo ready; sleep 60 & wait" resistant))))
+         (argv (list "bash" "-c" script)))
+    (flet ((launch () (t::e2e-launch-owned-program argv :input :stream :output :stream :error-output nil)))
+      (case scenario
+        (:parent-death (uiop:launch-program argv :input :stream :output :stream :error-output nil))
+        (:signal-fork (with-test-function (t::e2e-supervised-command
+                                           (lambda (command &optional root)
+                                             (declare (ignore root))
+                                             (list* "ttest-test-gated-supervisor" "--" command)))
+                        (launch)))
+        (otherwise (launch))))))
+
 (define-test e2e-owned-containment
   :parent e2e-case-isolation
   (if (zerop (nth-value 2 (uiop:run-program '("bash" "-c" "command -v ttest-e2e-supervisor")
                                            :output nil :error-output nil :ignore-error-status t)))
-      (with-results-directory (root)
-        (ensure-directories-exist root)
-        (labels ((read-pid (file)
-                   (loop with deadline = (t::deadline-after 5)
-                         for text = (and (probe-file file) (uiop:read-file-string file))
-                         when (and text (position #\Newline text))
-                           return (t::e2e-process-identity (parse-integer text :junk-allowed t))
-                         do (unless (plusp (t::seconds-until deadline)) (error "Missing PID receipt ~A" file))
-                            (sleep 0.01))))
-          (let ((sibling (uiop:launch-program '("sleep" "60") :output nil :error-output nil)))
-            (unwind-protect
-                 (dolist (scenario '(:resistant :orphan :signal-fork :parent-death))
-                   (let* ((file (merge-pathnames (format nil "~(~A~).pid" scenario) root))
-                          (script (case scenario
-                                    (:resistant "bash -c 'trap \"\" HUP TERM; echo $BASHPID > \"$1\"; exec sleep 60' child \"$1\" & wait")
-                                    (:orphan "bash -c 'trap \"\" HUP TERM; echo $BASHPID > \"$1\"; exec sleep 60' child \"$1\" & sleep 0.1; exit 0")
-                                    (:signal-fork "spawn() { bash -c 'trap \"\" HUP TERM; echo $BASHPID > \"$1\"; exec sleep 60' child \"$1\" & wait; exit; }; trap 'spawn \"$1\"' TERM; echo ready > \"$2\"; while :; do sleep 0.01; done")
-                                    (:parent-death "ttest-e2e-supervisor -- bash -c 'trap \"\" HUP TERM; echo $BASHPID > \"$1\"; exec sleep 60' child \"$1\" & wait")))
-                          (ready (merge-pathnames "signal.ready" root))
-                          (process (if (eq scenario :parent-death)
-                                       (uiop:launch-program (list "bash" "-c" script "parent" (namestring file))
-                                                            :output nil :error-output nil)
-                                       (t::e2e-launch-owned-program
-                                        (list "bash" "-c" script "parent" (namestring file) (namestring ready))
-                                        :output nil :error-output nil)))
-                          (child nil))
-                     (unwind-protect
-                          (progn
-                            (if (eq scenario :signal-fork)
-                                (progn
-                                  (loop with deadline = (t::deadline-after 5) until (probe-file ready)
-                                        do (unless (plusp (t::seconds-until deadline)) (error "Signal handler not ready"))
-                                           (sleep 0.01))
-                                  (t::e2e-stop-process process)
-                                  (setf child (read-pid file)))
-                                (progn
-                                  (setf child (read-pid file))
-                                  (true (t::e2e-process-live-p child))
-                                  (when (eq scenario :parent-death)
-                                    (t::e2e-signal-process (t::e2e-process-identity (uiop:process-info-pid process)) sb-posix:sigkill))
-                                  (when (eq scenario :orphan)
-                                    (loop with deadline = (t::deadline-after 5) while (uiop:process-alive-p process)
-                                          do (unless (plusp (t::seconds-until deadline)) (error "Orphan cleanup timed out"))
-                                             (sleep 0.01)))
-                                  (unless (eq scenario :parent-death) (t::e2e-stop-process process))))
-                            (loop with deadline = (t::deadline-after 5) while (t::e2e-process-live-p child)
-                                  do (unless (plusp (t::seconds-until deadline)) (error "Owned descendant survived ~A" scenario))
-                                     (sleep 0.01))
-                            (false (t::e2e-process-live-p child))
-                            (true (uiop:process-alive-p sibling))
-                            (format t "~&CONTAINMENT ~A PASSED~%" scenario))
-                       (when child (t::e2e-signal-process child sb-posix:sigkill))
-                       (t::e2e-stop-process process))))
-              (t::e2e-stop-process sibling)))))
+      (let ((sibling (uiop:launch-program '("sleep" "60") :output nil :error-output nil)))
+        (unwind-protect
+             (dolist (scenario '(:resistant :orphan :signal-fork :parent-death))
+               (let* ((process (launch-containment-fixture scenario))
+                      (output (uiop:process-info-output process))
+                      (parent (t::e2e-process-identity (uiop:process-info-pid process)))
+                      (child nil))
+                 (unwind-protect
+                      (sb-ext:with-timeout 10
+                        (when (eq scenario :signal-fork)
+                          (let ((receipt (read-line output))) (is equal "ready" receipt))
+                          (t::e2e-signal-process parent sb-posix:sigterm))
+                        (setf child (t::e2e-process-identity (parse-integer (read-line output))))
+                        (true (t::e2e-process-live-p child))
+                        (ecase scenario
+                          (:parent-death (t::e2e-signal-process parent sb-posix:sigkill))
+                          (:orphan (release-fixture-process process)
+                                   (is = 0 (uiop:wait-process process)))
+                          (:signal-fork (release-fixture-process process) (t::e2e-stop-process process))
+                          (:resistant (t::e2e-stop-process process)))
+                        (loop while (t::e2e-process-live-p child) do (sleep 0.01))
+                        (false (t::e2e-process-live-p child))
+                        (true (uiop:process-alive-p sibling))
+                        (format t "~&CONTAINMENT ~A PASSED~%" scenario))
+                   (close (uiop:process-info-input process))
+                   (when child (t::e2e-signal-process child sb-posix:sigkill))
+                   (t::e2e-stop-process process))))
+          (t::e2e-stop-process sibling)))
       (skip "Supervisor package is not present in the pure unit environment" (true nil))))
 
 (define-test e2e-selected-plan-pins
