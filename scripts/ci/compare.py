@@ -2,6 +2,7 @@
 import argparse
 import collections
 import hashlib
+import itertools
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -194,7 +195,7 @@ def coalesce_reads(io, removed):
     return ('L', tuple(plist(fields.items()) for fields in merged))
 
 
-def check_gif_bindings(body, bindings):
+def check_gif_bindings(body, bindings, timestamps):
     result = dict(plist_pairs(body, 'result'))
     for item in elements(result.get(':evidence', ('A', 'nil')), ':evidence'):
         fields = dict(plist_pairs(item, ':evidence'))
@@ -203,9 +204,16 @@ def check_gif_bindings(body, bindings):
             repeat = dict(plist_pairs(fields[':repeat'], ':repeat'))
             if fields.get(':sha256') != own or repeat.get(':hash') != peer:
                 raise ValueError('GIF digest does not identify its sealed replay capture')
+            if timestamps is None:
+                continue
+            capture = dict(plist_pairs(fields[':capture'], ':capture'))
+            samples = elements(capture[':timestamps-ms'], ':timestamps-ms')
+            if any(kind != 'A' or not re.fullmatch(r'[0-9]+', value) for kind, value in samples):
+                raise ValueError('Invalid GIF acquisition timestamps')
+            timestamps[json.loads(fields[':path'][1])] = tuple(int(value) for _, value in samples)
 
 
-def project_record(data, removed, bindings=None):
+def project_record(data, removed, bindings=None, timestamps=None):
     rules = [(rule, rule.split(' ')) for rule in RECORD_EXCLUSIONS]
     projected = []
     for form in read_forms(data.decode()):
@@ -213,7 +221,7 @@ def project_record(data, removed, bindings=None):
             raise ValueError('Run record form has no head symbol')
         head, body = form[1][0], ('L', form[1][1:])
         if head == ('A', 'result') and bindings is not None:
-            check_gif_bindings(body, bindings)
+            check_gif_bindings(body, bindings, timestamps)
         for rule, segments in rules:
             if segments[0] == head[1]:
                 body = exclude(body, segments[1:], rule, removed)
@@ -385,13 +393,79 @@ def gif_frames(data, expected_frames=None):
     return width, height, digests, loops
 
 
-def animation_projection(data, frames):
+def animation_projection(data, frames, timestamps):
     width, height, digests, loops = gif_frames(data, frames)
     if len(digests) != frames:
         raise ValueError(f'GIF has {len(digests)} frames; its run record declares {frames}')
+    if len(timestamps) != frames or any(t >= u for t, u in itertools.pairwise(timestamps)):
+        raise ValueError('GIF requires one increasing acquisition timestamp per frame')
     return {'width': width, 'height': height, 'frames': len(digests), 'loop-count': loops,
-            'distinct-frames': dict(collections.Counter(digests)),
-            'cycle': min(tuple(digests[i:] + digests[:i]) for i in range(len(digests)))}
+            'timestamps-ms': tuple(timestamps),
+            'distinct-frames': set(digests),
+            'runs': [(state, sum(1 for _ in run)) for state, run in itertools.groupby(digests)]}
+
+
+def shared_state_order(a, b):
+    first, second = ([state for state, _ in runs] for runs in (a, b))
+    if first == second:
+        return True
+    if len(first) < len(second):
+        first, second = second, first
+    for size in range(len(set(first)), len(first) + 1):
+        cycle = first[:size]
+        if cycle[-1] == cycle[0] or any(state != cycle[i % size] for i, state in enumerate(first)):
+            continue
+        if any(all(state == cycle[(i + offset) % size] for i, state in enumerate(second)) for offset in range(size)):
+            return len(first) - len(second) <= size
+    return False
+
+
+TIMESTAMP_RESOLUTION_MS = 1
+
+
+def dwell_intersections(first, second):
+    bounds = {state: (0, None) for state in first['distinct-frames']}
+    for window in (first, second):
+        times = window['timestamps-ms']
+        start = 0
+        for state, length in window['runs']:
+            end = start + length
+            lo, hi = bounds[state]
+            lo = max(lo, times[end - 1] - times[start] - TIMESTAMP_RESOLUTION_MS)
+            if start and end < len(times):
+                ceiling = times[end] - times[start - 1] + TIMESTAMP_RESOLUTION_MS
+                hi = ceiling if hi is None else min(hi, ceiling)
+            bounds[state] = lo, hi
+            start = end
+    return bounds
+
+
+def animation_match_rule(first, second):
+    if any(first[key] != second[key] for key in ('width', 'height', 'frames', 'loop-count', 'distinct-frames')):
+        return None
+    if len(first['distinct-frames']) == 1:
+        return 'single decoded state'
+    if first['runs'] == second['runs'] and first['timestamps-ms'] == second['timestamps-ms']:
+        return 'exact decoded sequence and acquisition timestamps'
+    if shared_state_order(first['runs'], second['runs']) and all(
+            hi is None or lo <= hi for lo, hi in dwell_intersections(first, second).values()):
+        return 'compatible acquisition-clock dwells'
+    return None
+
+
+def animations_match(first, second):
+    return animation_match_rule(first, second) is not None
+
+
+def animation_report(name, first, second):
+    intervals = []
+    if len(first['distinct-frames']) > 1:
+        for state, (lo, hi) in sorted(dwell_intersections(first, second).items()):
+            span = (f'[{lo}, {hi if hi is not None else "∞"}] ms' if hi is None or lo <= hi else 'empty')
+            intervals.append(f'{state[:12]} {span}')
+    return (f'  {name}: {first["frames"]} frames, {len(first["distinct-frames"])} distinct, '
+            f'runs {len(first["runs"])} / {len(second["runs"])}; {animation_match_rule(first, second)}; '
+            f'dwell intersections: {", ".join(intervals) if intervals else "not applicable"}')
 
 
 def normalized_content(path, run_id):
@@ -452,7 +526,7 @@ def load_artifact(path, work):
         raise ValueError(f'{path}: invalid manifest schema or file list')
     canonical = {}
     covered = set()
-    summary = {'exact': 0, 'records': [], 'animations': [], 'removed': collections.Counter()}
+    summary = {'exact': 0, 'records': [], 'animations': {}, 'removed': collections.Counter()}
     for job, pair in manifest['pairs'].items():
         job_dir = work / 'pairs' / job
         if pair != validate_pair(job_dir, FIXTURE[job]):
@@ -469,6 +543,7 @@ def load_artifact(path, work):
         animations = {capture['path']: capture['frames'] for replay in pair['captures']
                       for captures in replay.values() for capture in captures if capture['path'].endswith('.gif')}
         gif_bindings = [{}, {}]
+        timestamps = {}
         for case, captures in pair['captures'][0].items():
             if captures and captures[0]['path'] in animations:
                 paths = [replay[case][0]['path'] for replay in pair['captures']]
@@ -476,7 +551,7 @@ def load_artifact(path, work):
                 for i, p in enumerate(paths):
                     key = ('S', json.dumps(p.replace(run_id, 'PILOT-RUN')))
                     gif_bindings[i][key] = (digests[i], digests[1-i])
-        for local in entries | SEALS:
+        for local in sorted(entries | SEALS, key=lambda name: (name not in RUN_FILES, name)):
             name = f'pairs/{job}/{local}'
             if name not in hashes or name in covered:
                 raise ValueError(f'{path}: invalid declared file {name!r}')
@@ -491,7 +566,7 @@ def load_artifact(path, work):
             elif local in RUN_FILES:
                 removed = collections.Counter()
                 content = normalized_content(job_dir / local, run_id)
-                canonical[stable_name] = project_record(content, removed, gif_bindings[local != 'run.lisp'])
+                canonical[stable_name] = project_record(content, removed, gif_bindings[local != 'run.lisp'], timestamps)
                 for rule in RECORD_EXCLUSIONS:
                     if not rule.startswith(f'{COALESCED} '):
                         canonical[f'{stable_name} excluded {rule}'] = removed[rule]
@@ -500,8 +575,9 @@ def load_artifact(path, work):
             elif local.endswith('.gif'):
                 if local not in animations:
                     raise ValueError(f'{path}: undeclared animation {name!r}')
-                canonical[stable_name] = animation_projection((job_dir / local).read_bytes(), animations.pop(local))
-                summary['animations'].append((stable_name, canonical[stable_name]))
+                canonical[stable_name] = animation_projection(
+                    (job_dir / local).read_bytes(), animations.pop(local), timestamps[local.replace(run_id, 'PILOT-RUN')])
+                summary['animations'][stable_name] = canonical[stable_name]
             elif local in CARDS:
                 content = normalized_content(job_dir / local, run_id)
                 canonical[stable_name] = hashlib.sha256(content).hexdigest()
@@ -530,10 +606,15 @@ def report(first, second):
         f'Normalised: {COALESCED}: adjacent :rx reads with equal :cleanup concatenated '
         f'(run 1: {first["removed"][COALESCED]} joins, run 2: {second["removed"][COALESCED]} joins); '
         ':tx records and the tx/rx order exact',
-        'Animations: canvas size, frame count, loop count and the ordered sequence of decoded RGBA frames exact '
-        'up to cyclic rotation (starting phase); frame delays, colour tables and LZW bytes not compared:',
-        *(f'  {name}: {value["frames"]} frames, {len(value["distinct-frames"])} distinct'
-          for name, value in sorted(first['animations'])),
+        'Animations (shared clock): canvas size, frame count, loop count and decoded RGBA frame sets exact; '
+        'single states and identical sequences with identical acquisition timestamps pass. Otherwise cyclic state '
+        'order must agree up to rotation and clipped edges, not extra laps. For each state, complete dwells span '
+        'at least their first to last acquisition sample and '
+        'at most the surrounding samples. Both bounds widen by 1 ms (recorded timestamp resolution); partial edge '
+        'dwells constrain only the lower bound. The two windows must share a non-empty interval for each state. '
+        'GIF frame delays, colour tables and LZW bytes not compared:',
+        *(animation_report(name, value, second['animations'][name])
+          for name, value in sorted(first['animations'].items())),
         'Not compared:',
         *(f'  {line}' for line in NOT_COMPARED),
     ]
@@ -541,7 +622,8 @@ def report(first, second):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Compare two offline paired fixture artifacts.')
+    parser = argparse.ArgumentParser(description='Compare two sealed fixture artifacts, using acquisition-time '
+                                                 'dwell intersections for animated evidence.')
     parser.add_argument('first')
     parser.add_argument('second')
     args = parser.parse_args()
@@ -559,15 +641,20 @@ def main():
             if first[field] != second[field]:
                 differences.append(f'manifest.json: {field}')
         for name in sorted(a.keys() | b.keys()):
-            if a.get(name) != b.get(name):
-                detail = 'missing from first' if name not in a else 'missing from second' if name not in b else 'differs'
-                differences.append(f'{name}: {detail}')
+            if name not in a or name not in b:
+                side = 'first' if name not in a else 'second'
+                differences.append(f'{name}: missing from {side}')
+            elif name in first_summary['animations'] and name in second_summary['animations']:
+                if not animations_match(a[name], b[name]):
+                    differences.append(f'{name}: differs')
+            elif a[name] != b[name]:
+                differences.append(f'{name}: differs')
         if differences:
             print('FAIL: paired fixture artifacts differ')
             for line in differences:
                 print(f'  {line}')
             return 1
-        print('PASS: paired fixture verdicts, evidence and captures are identical')
+        print('PASS: paired fixture verdicts, evidence and captures match under the rules below')
         for line in report(first_summary, second_summary):
             print(line)
         return 0

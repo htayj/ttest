@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -214,6 +215,16 @@ def test_record_projection():
         raise AssertionError(f'Unsupported record accepted: {broken[-60:]!r}')
 
 
+def blink_samples(*lengths):
+    return ''.join('ab'[i % 2] * length for i, length in enumerate(lengths))
+
+
+def sampled_clock(epoch, shifts):
+    times = [6 * t + shifts.get(t, 0) for t in range(41)]
+    samples = ''.join('ab'[(t - epoch) % 87 >= 48] for t in times)
+    return samples, [20 * t for t in times]
+
+
 def test_animation_projection():
     colours = bytes([0, 0, 0, 205, 0, 0, 0, 205, 0, 229, 229, 229])
     off = bytes(12)
@@ -223,23 +234,128 @@ def test_animation_projection():
     rgba = [b''.join(colours[3 * index:3 * index + 3] + b'\xff' for index in frame) for frame in (off, on)]
     assert (width, height, digests) == (4, 3, [sha(frame) for frame in rgba])
 
-    def projection(frames, delay=10):
+    def projection(frames, delay=10, times=None):
         return compare.animation_projection(synthetic_gif(4, 3, colours, [(frame, delay) for frame in frames]),
-                                            len(frames))
+                                            len(frames), range(0, len(frames) * 100, 100) if times is None else times)
 
     sequence = [off, off, on, on, on, off, off, off, on, on]
     expected = projection(sequence)
-    assert len(expected['distinct-frames']) == 2
-    assert projection(sequence[3:] + sequence[:3], delay=7) == expected
+    assert expected['distinct-frames'] == set(digests)
+    assert compare.animations_match(expected, projection(sequence[3:] + sequence[:3], delay=7))
+    assert compare.animations_match(expected, projection(sequence, delay=7))
+    constant = projection([off] * len(sequence))
+    assert compare.animations_match(constant, projection([off] * len(sequence), delay=7))
+    assert not compare.animations_match(constant, projection([on] * len(sequence)))
+    for key, value in {'width': 5, 'height': 4, 'frames': 11, 'loop-count': 0}.items():
+        assert not compare.animations_match(expected, {**expected, key: value}), key
+
     changed = on[:1] + b'\x01' + on[2:]
     for frames in ([changed if frame == on else frame for frame in sequence],
                    [changed if index == 2 else frame for index, frame in enumerate(sequence)],
-                   [off if index == 2 else frame for index, frame in enumerate(sequence)],
-                   [off] * len(sequence),
-                   sorted(sequence)):
-        assert projection(frames) != expected
+                   [off] * len(sequence)):
+        assert not compare.animations_match(expected, projection(frames))
+
+    assert compare.animations_match(expected, projection(sorted(sequence)))
+    assert not compare.animations_match(expected, projection(sorted(sequence), times=range(0, 2000, 200)))
+
+    states = {'a': off, 'b': on, 'c': changed}
+
+    def blink(samples, times=None):
+        return projection([states[state] for state in samples], times=times)
+
+    alternating = blink(('ab' * 21)[:41])
+    half_speed = blink(('aabb' * 11)[:41])
+    assert all(lo <= hi for lo, hi in compare.dwell_intersections(alternating, half_speed).values())
+    assert not compare.animations_match(alternating, half_speed)
+
+    fast = blink('abba', [0, 10, 20, 100])
+    touching = blink('abba', [0, 10, 112, 150])
+    assert compare.animations_match(fast, touching)
+    assert set(compare.dwell_intersections(fast, touching).values()) == {(101, 101), (0, None)}
+    assert not compare.animations_match(fast, blink('abba', [0, 10, 113, 150]))
+
+    release = (
+        ('aabbbbbbaaaaaabbbbbbaaaaaaabbbbbaaaaaaabb', 'aaabbbbbbaaaaaabbbbbbaaaaaabbbbbbaaaaaabb'),
+        ('aaabbbbbbaaaaaabbbbbbaaaaaabbbbbbaaaaaabb', 'aabbbbbbaaaaaaabbbbbbaaaaaabbbbbbaaaaaabb'),
+    )
+    for a, b in release:
+        assert compare.animations_match(blink(a), blink(b)), (a, b)
+        assert compare.animations_match(blink(b), blink(a)), (b, a)
+
+    for cycle in ('aaaaaabbbbbb', 'aaaabbbbbbbb'):
+        for frames, counts in ((41, {7, 8}), (11, {2, 3})):
+            windows = [blink((cycle * 5)[phase:phase + frames]) for phase in range(len(cycle))]
+            assert {len(window['runs']) for window in windows} == counts
+            for i, first in enumerate(windows):
+                for j, second in enumerate(windows):
+                    assert compare.animations_match(first, second), (cycle, frames, i, j)
+
+    for a_ticks, b_ticks, interval in ((10, 2, 1), (21, 4, 2), (40, 41, 2), (64, 65, 2)):
+        period = a_ticks + b_ticks
+        samples = {''.join('ab'[(t * interval + phase) % period >= a_ticks] for t in range(41))
+                   for phase in range(period)}
+        windows = [blink(sample) for sample in sorted(samples)]
+        for first in windows:
+            for second in windows:
+                assert compare.animations_match(first, second), (a_ticks, b_ticks, first, second)
+
+    def at_jittered_intervals(early):
+        times = [100 * t - 25 * int(t in early) for t in range(41)]
+        return blink(''.join('ab'[(t // 600) % 2] for t in times), times)
+
+    jittered = [at_jittered_intervals(early)
+                for early in ({6, 18, 30}, {12, 24, 36}, {6, 18, 36}, {12}, {6, 12})]
+    for first in jittered:
+        for second in jittered:
+            assert compare.animations_match(first, second)
+
+    regular = blink_samples(7, 7, 7, 7, 7, 6)
+    irregular = blink_samples(7, 5, 7, 5, 6, 7, 4)
+    for before, after, expected_match in (
+            (irregular, irregular, True),
+            (blink_samples(5, 5, 3, 5, 4, 5, 3, 5, 4, 2), blink_samples(4, 5, 3, 5, 4, 5, 3, 5, 4, 3), True),
+            (regular, blink_samples(6, 6, 6, 6, 6, 6, 5), True),
+            (regular, blink_samples(12, 7, 7, 7, 7, 1), False),
+            (regular, blink_samples(1, 7, 7, 7, 7, 12), False),
+            (regular, blink_samples(8, 7, 7, 7, 7, 5), True),
+            (regular, blink_samples(9, 7, 7, 7, 7, 4), True),
+            (blink_samples(6, 5), blink_samples(3, 6, 2), True),
+            (blink_samples(2, 9), blink_samples(3, 6, 2), False)):
+        assert len(before) == len(after)
+        assert compare.animations_match(blink(before), blink(after)) == expected_match, (before, after)
+        assert compare.animations_match(blink(after), blink(before)) == expected_match, (after, before)
+
+    edge = blink_samples(9, 7, 7, 7, 7, 4)
+    a, ta = sampled_clock(-10, {13: -2, 35: 2})
+    b, tb = sampled_clock(2, {0: 2, 15: -2, 37: 2})
+    assert (a, b) == (regular, edge)
+    assert compare.animations_match(blink(a, ta), blink(b, tb))
+    stalled = [100 * t + 30 * (t == 8) for t in range(41)]
+    assert not compare.animations_match(blink(regular), blink(edge, stalled))
+    assert not compare.animations_match(blink(regular), blink(regular, [t*200 for t in range(41)]))
+    assert compare.animations_match(constant, {**constant, 'timestamps-ms': tuple(range(len(sequence)))})
+    assert not compare.animations_match(blink(irregular), blink(irregular, range(0, 8200, 200)))
+
+    baseline = release[0][1]
+    gross_changes = {
+        'period-halved': ('aaabbb' * 7)[:41],
+        'period-doubled': (('a' * 12 + 'b' * 12) * 2)[:41],
+        'regrouped': ''.join(sorted(baseline)),
+        'long-run': 'a' + 'b' * 6 + 'a' * 6 + 'b' * 6 + 'a' * 9 + 'b' * 6 + 'a' * 6 + 'b',
+        'phase-swap-extra-state': 'c' + baseline[1:].translate(str.maketrans('ab', 'ba')),
+    }
+    for label, samples in gross_changes.items():
+        assert len(samples) == len(baseline)
+        assert set(samples) == (set('abc') if label == 'phase-swap-extra-state' else set(baseline))
+        assert not compare.animations_match(blink(baseline), blink(samples)), label
+        assert not compare.animations_match(blink(samples), blink(baseline)), label
+
+    assert not compare.animations_match(blink('abcabcabc'), blink('acbacbacb'))
+    assert compare.animations_match(blink('aaaabbaabbaaaa'), blink('abbaabbaabbaaa'))
+    assert compare.animations_match(blink('aaaabbbcccaa'), blink('bbbcccaaaaaa'))
+    assert not compare.animations_match(blink('abcba'), blink('cbcba'))
     try:
-        compare.animation_projection(synthetic_gif(4, 3, colours, [(frame, 10) for frame in sequence]), 41)
+        compare.animation_projection(synthetic_gif(4, 3, colours, [(frame, 10) for frame in sequence]), 41, range(41))
     except ValueError:
         pass
     else:
@@ -295,24 +411,78 @@ def blink_variants(data):
     assert struct.unpack('<HH', segments[images[1]][5:9]) == (1, 1) and set(compare.gif_frames(still)[2]) == {off}
     retimed = rebuild({index: segment[:4] + b'\x07\x00' + segment[6:] for index, segment in enumerate(segments)
                        if segment[:2] == b'\x21\xf9'})
-    shorter_blink = rebuild({switches[0]: segments[images[1]]})
-    assert set(compare.gif_frames(shorter_blink)[2]) == set(digests)
     finite = data.replace(b'NETSCAPE2.0\x03\x01\x00\x00', b'NETSCAPE2.0\x03\x01\x01\x00')
     assert finite != data
-    return {'finite': finite, 'shorter-blink': shorter_blink, 'retimed': retimed, 'changed-pixel': everywhere, 'extra-frame': once, 'missing-frame': still}
+    transitions = {(digests[i-1], digests[i]): segments[index-1] + segments[index]
+                   for i, index in enumerate(images) if i}
+
+    def resample(*lengths):
+        samples = [off if state == 'a' else on for state in blink_samples(*lengths)]
+        assert len(samples) == len(digests)
+        result = (b''.join(segments[:images[0]+1])
+                  + b''.join(transitions[pair] for pair in zip(samples, samples[1:])) + b';')
+        assert compare.gif_frames(result)[2] == samples
+        return result
+
+    return {'finite': finite, 'retimed': retimed, 'changed-pixel': everywhere, 'extra-frame': once,
+            'missing-frame': still, 'regular': resample(7, 7, 7, 7, 7, 6), 'stall': resample(12, 7, 7, 7, 7, 1),
+            'irregular': resample(7, 5, 7, 5, 6, 7, 4), 'edge': resample(9, 7, 7, 7, 7, 4),
+            'faster': resample(6, 6, 6, 6, 6, 6, 5),
+            'asymmetric': resample(10, 2, 10, 2, 10, 2, 5), 'shifted': resample(2, 2, 10, 2, 10, 2, 10, 2, 1)}
 
 
 def test_artifact_controls(work, first, second):
-    output = assert_comparison(first, second, 0, 'PASS:', *compare.RECORD_EXCLUSIONS, compare.COALESCED,
-                               *compare.NOT_COMPARED)
-    assert output.count(f'{BLINK}: 41 frames, 2 distinct') == 2, output
+    output = assert_comparison(first, second, 0, 'match under the rules below', 'Animations (shared clock):',
+                               *compare.RECORD_EXCLUSIONS, compare.COALESCED, *compare.NOT_COMPARED)
+    animations = [line for line in output.splitlines() if f'{BLINK}: 41 frames, 2 distinct' in line]
+    assert len(animations) == 2 and all('runs ' in line and 'dwell intersections:' in line and '] ms' in line
+                                        for line in animations), output
+    print('\n'.join(animations), flush=True)
     files, manifest = unpack(second)
     blink = next(name for name in files if name.endswith(f'/1/8/captures/{BLINK}'))
     variants = blink_variants(files[blink])
-    assert_comparison(first, tampered(work, 'retimed', second, lambda _: {blink: variants['retimed']}), 0, 'PASS:')
-    for label in ('finite', 'shorter-blink', 'changed-pixel', 'extra-frame', 'missing-frame'):
-        assert_comparison(first, tampered(work, label, second, lambda _: {blink: variants[label]}), 1,
-                          f'{BLINK}: differs')
+
+    def retime_record(record, times):
+        pattern = rb':timestamps-ms \([0-9]+(?: [0-9]+)*\)'
+        previous, = re.findall(pattern, record)
+        old_times = [int(t) for t in re.findall(rb'[0-9]+', previous)]
+        duration = old_times[-1] - old_times[0]
+        stamp = (':timestamps-ms (' + ' '.join(map(str, times)) + ')').encode()
+        old_duration = f':duration-ms {duration} '.encode()
+        assert record.count(old_duration) == 1
+        return record.replace(previous, stamp).replace(
+            old_duration, f':duration-ms {times[-1] - times[0]} '.encode())
+
+    def variant(label, times=None, save_as=None):
+        changes = {blink: variants[label]}
+        if times is not None:
+            record = 'pairs/xterm-420/run.lisp'
+            changes[record] = retime_record(files[record], times)
+        return tampered(work, save_as or label, second, lambda _: changes)
+
+    assert_comparison(first, variant('retimed'), 0, 'PASS:')
+    irregular = variant('irregular')
+    assert_comparison(irregular, irregular, 0, 'PASS:', 'exact decoded sequence')
+    regular = variant('regular')
+    assert_comparison(regular, variant('stall'), 1, f'{BLINK}: differs')
+    assert_comparison(variant('regular', list(range(0, 4100, 100)), 'uniform-regular'),
+                      variant('faster', list(range(0, 4100, 100)), 'uniform-faster'), 0, 'PASS:')
+    _, ta = sampled_clock(-10, {13: -2, 35: 2})
+    _, tb = sampled_clock(2, {0: 2, 15: -2, 37: 2})
+    timed = variant('regular', ta, 'clock-regular')
+    assert_comparison(timed, variant('edge', tb, 'clock-edge'), 0, 'PASS:')
+    assert_comparison(timed, variant('edge', [t + (500 if i >= 8 else 0) for i, t in enumerate(tb)], 'clock-stall'),
+                      1, f'/1/8/captures/{BLINK}: differs')
+    assert_comparison(timed, variant('regular', [2 * t for t in ta], 'clock-slow'),
+                      1, f'/1/8/captures/{BLINK}: differs')
+    assert_comparison(variant('asymmetric'), variant('shifted'), 0, 'PASS:')
+    for label in ('finite', 'changed-pixel', 'extra-frame', 'missing-frame'):
+        assert_comparison(first, variant(label), 1, f'{BLINK}: differs')
+
+    repeat = 'pairs/xterm-420/run.lisp.repeat.lisp'
+    slow_repeat = tampered(work, 'slow-repeat-clock', second, lambda current: {
+        repeat: retime_record(current[repeat], list(range(0, 8200, 200)))})
+    assert_comparison(second, slow_repeat, 1, f'/2/8/captures/{BLINK}: differs')
 
     name = 'pairs/xterm-420/run.lisp'
     peer = next(n for n in files if n.endswith(f'/2/8/captures/{BLINK}'))
