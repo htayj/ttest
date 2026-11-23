@@ -14,6 +14,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [alacritty--wcwidth-spec](alacritty--wcwidth-spec.md)
 - [alacritty--xterm-modified-keys](alacritty--xterm-modified-keys.md)
 - [alacritty--xterm-mouse](alacritty--xterm-mouse.md)
+- [common-term--ecma-48](common-term--ecma-48.md)
 - [foot--bracketed-paste](foot--bracketed-paste.md)
 - [foot--in-band-resize-2048](foot--in-band-resize-2048.md)
 - [foot--kitty-graphics-protocol](foot--kitty-graphics-protocol.md)

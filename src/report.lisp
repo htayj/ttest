@@ -38,7 +38,8 @@
         (when (or (null current) (newer-run-p run path (car current) (cdr current)))
           (setf (gethash key latest) (cons run path)))))
     (loop for (run . path) being the hash-values of latest
-          do (refuse-stale-engine-run run path root))
+          do (refuse-stale-engine-run run path root)
+             (refuse-unpublishable-common-term-run run nil path root))
     (sort (loop for (run . path) being the hash-values of latest
                 collect (list :run run :path path))
           (lambda (left right)
@@ -683,7 +684,8 @@
   (loop for (nil current) in selected
         for run = (getf current :run)
         do (check-run-backend run catalog)
-           (refuse-stale-engine-run run (getf current :path) root))
+           (refuse-stale-engine-run run (getf current :path) root)
+           (refuse-unpublishable-common-term-run run nil (getf current :path) root))
   selected)
 
 (defun current-card-path (key)

@@ -215,3 +215,169 @@ common-term, a Common Lisp terminal, running on a private display with its built
         (true (search "| device attributes (DA1) |" markdown))
         (false (search "Engine only" markdown))
         (is = 1 (common-term-occurrences disclosure markdown))))))
+
+(defparameter *gate-rev* "e824670a5c6e2aa15b7fd26a186675f9db3cb2b5")
+(defparameter *gate-version* "0-unstable-2026-11-23-e824670")
+(defparameter *gate-store* "/nix/store/81jv4amwy83vfyqncyzjvfm9231v6s4h-common-term-0-unstable-2026-11-23-e824670")
+(defparameter *gate-old-store* "/nix/store/bzwdl09rnzkviwgcad9zlfrxdsy1aqm4-common-term-0-unstable-2026-11-22-8ae021d")
+(defparameter *gate-run-id* "2026-11-23T175953Z-3565")
+
+(defun gate-lock (root &key (rev *gate-rev*) (last-modified 1795452624))
+  (t::write-text-file
+   (merge-pathnames "flake.lock" root)
+   (format nil "{\"nodes\": {\"common-term\": {\"locked\": {\"rev\": ~S, \"narHash\": \"sha256-fixture\", \"lastModified\": ~D, \"type\": \"github\"}}, \"root\": {\"inputs\": {\"common-term\": \"common-term\"}}}, \"root\": \"root\", \"version\": 7}"
+           rev last-modified)))
+
+(defun gate-environment (store)
+  (let ((package (subseq store 44)))
+    (list :schema 1 :terminal :common-term :version package :package-store store
+          :nixpkgs "d5cc6833999746cffdfe0598f7bc801a57b887a9" :adapter-rev (make-string 64 :initial-element #\a)
+          :semantic-config-sha256 (make-string 64 :initial-element #\c)
+          :display :xvfb :display-version "xvfb-21.1.24" :renderer "X11 CPU PutImage" :driver-store store
+          :font-files (list (list "ter-u16n.otb" t::*bitmap-cpu-font-sha256*)) :font-size 16 :dpi 96 :scale 1
+          :palette (copy-list t::*bitmap-cpu-palette*)
+          :wire-palette (list :palette (make-list 16 :initial-element "000000") :foreground "ffffff" :background "000000")
+          :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static :cell-size '(8 16)
+          :geometry '(24 80) :crop '(0 0 640 384))))
+
+(defun gate-run (catalog id &key (version *gate-version*) (store *gate-store*) e2e)
+  (let ((run (report-run catalog "common-term" id)))
+    (dolist (result (t::run-results run)) (setf (t::result-evidence result) nil))
+    (setf (t::run-version run) version
+          (t::run-environment run) (gate-environment store)
+          (t::run-e2e run) e2e)
+    run))
+
+(defun gate-policy (directory relative store)
+  (t::write-data-forms
+   (list (list :render-policy
+               (list :class :bitmap-cpu
+                     :terminal-package (list :file (format nil "~A/bin/common-term" store) :package (subseq store 44)
+                                             :program "common-term" :sha256 (make-string 64 :initial-element #\d)
+                                             :store store))))
+   (merge-pathnames relative directory)))
+
+(defun gate-pair (root catalog &key (version *gate-version*) (store *gate-store*) (policy-store store)
+                                    (repeat-store store) (admitted t) (cleanup :verified))
+  (let* ((id *gate-run-id*)
+         (directory (merge-pathnames (format nil "results/common-term/pairs/~A/" id) root))
+         (path (merge-pathnames "run.lisp" directory))
+         (repeat-path (merge-pathnames "run.lisp.repeat.lisp" directory))
+         (policy (format nil "run.lisp.evidence/~A/1/1/semantic-config.lisp" id))
+         (repeat-policy (format nil "run.lisp.evidence/~A/2/1/semantic-config.lisp" id))
+         (record (lambda (instance relative)
+                   (list (list :instance instance :path relative :sha256 (make-string 64 :initial-element #\c)))))
+         (run (gate-run catalog id :version version :store store
+                                   :e2e (list :schema 1 :admitted admitted :cleanup cleanup
+                                              :semantic-configs (funcall record (format nil "~A/1/1" id) policy))))
+         (repeat (gate-run catalog (format nil "~A-repeat" id) :version version :store repeat-store
+                                   :e2e (list :schema 1 :cleanup :verified :paired-run id
+                                              :semantic-configs (funcall record (format nil "~A/2/1" id) repeat-policy))))
+         (ids (mapcar #'t::result-test-id (t::run-results run))))
+    (gate-lock root)
+    (gate-policy directory policy policy-store)
+    (gate-policy directory repeat-policy repeat-store)
+    (t::write-run repeat repeat-path)
+    (t::e2e-write-completion repeat-path (t::run-id repeat) ids (list "run.lisp.repeat.lisp" repeat-policy))
+    (t::write-run run path)
+    (t::e2e-write-completion path id ids (list "run.lisp" policy "run.lisp.repeat.lisp" repeat-policy
+                                               "run.lisp.repeat.lisp.complete.lisp"))
+    (t::write-data-forms (list (list (format nil "common-term/pairs/~A/run.lisp" id) :pair :cross-check))
+                         (merge-pathnames "results/acquisitions.lisp" root))
+    path))
+
+(defun gate-catalog ()
+  (let ((catalog (report-catalog)))
+    (setf (gethash "common-term" (t::catalog-subjects catalog)) (common-term-subject))
+    catalog))
+
+(defun gate-refusal (function)
+  (handler-case (progn (funcall function) nil)
+    (t::ttest-error (condition) (t::ttest-error-message condition))))
+
+(defun gate-refused-everywhere (root catalog &rest phrases)
+  (dolist (attempt (list (lambda () (t::map-acquisitions root #'list))
+                         (lambda () (t::current-scorecards catalog root))
+                         (lambda () (t::acquisition-documents catalog root))))
+    (let ((text (gate-refusal attempt)))
+      (true (and text (search "cannot be published from this tree" text)) text)
+      (dolist (phrase phrases)
+        (true (and text (search phrase text)) (format nil "~S not in ~S" phrase text))))))
+
+(define-test common-term-publication-gate-admits-the-pinned-pair
+  :parent common-term-adapter
+  (let ((catalog (gate-catalog)))
+    (with-results-directory (root)
+      (gate-pair root catalog)
+      (let ((indexed 0))
+        (t::map-acquisitions root (lambda (&rest arguments) (declare (ignore arguments)) (incf indexed)))
+        (is = 1 indexed))
+      (let* ((card (find "common-term" (t::current-scorecards catalog root)
+                         :key (lambda (card) (t::run-subject (getf card :run))) :test #'string=))
+             (markdown (t::scorecard-markdown (getf card :score))))
+        (true card)
+        (true (search "Scope: cross-check only; this terminal does not declare this claim." markdown))
+        (is = 1 (common-term-occurrences t::*common-term-maintainer-disclosure* markdown))
+        (true (search "(own) | —" markdown) markdown))
+      (true (t::acquisition-documents catalog root)))))
+
+(define-test common-term-publication-gate-refuses-a-stale-pin
+  :parent common-term-adapter
+  (let ((catalog (gate-catalog)))
+    (with-results-directory (root)
+      (gate-pair root catalog)
+      (gate-lock root :rev "02d325834fcfdcabe3ebc83bae9a09f5a45de36a" :last-modified 1795400000)
+      (gate-refused-everywhere root catalog
+                               (format nil "it records common-term ~A, but flake.lock pins 0-unstable-2026-11-23-02d3258"
+                                       *gate-version*))
+      (gate-lock root)
+      (finish (t::map-acquisitions root #'list)))
+    (with-results-directory (root)
+      (gate-pair root catalog :version "0-unstable-2026-11-22-8ae021d" :store *gate-old-store*)
+      (gate-refused-everywhere root catalog "flake.lock pins 0-unstable-2026-11-23-e824670"))
+    (with-results-directory (root)
+      (gate-lock root :rev "02d325834fcfdcabe3ebc83bae9a09f5a45de36a")
+      (let ((loose (report-run-path root "common-term" "loose")))
+        (t::write-run (gate-run catalog "2026-11-23T190000Z-eeee"
+                                :e2e '(:schema 1 :admitted t :cleanup :verified)) loose)
+        (t::e2e-write-completion loose "2026-11-23T190000Z-eeee"
+                                 (mapcar #'t::result-test-id (t::run-results (t::read-unpublished-run loose)))
+                                 (list "loose.lisp"))
+        (let ((text (gate-refusal (lambda () (t::latest-runs catalog root)))))
+          (true (and text (search "loose.lisp is a common-term run that cannot be published" text)) text)
+          (true (search "flake.lock pins 0-unstable-2026-11-23-02d3258" text)))
+        (true (gate-refusal (lambda () (t::current-scorecards catalog root))))))))
+
+(define-test common-term-publication-gate-refuses-forged-provenance
+  :parent common-term-adapter
+  (let ((catalog (gate-catalog)))
+    (with-results-directory (root)
+      (gate-pair root catalog :store *gate-old-store*)
+      (gate-refused-everywhere root catalog "its environment names package common-term-0-unstable-2026-11-22-8ae021d"
+                               "is not a common-term-0-unstable-2026-11-23-e824670 store path"))
+    (with-results-directory (root)
+      (gate-pair root catalog :policy-store *gate-old-store*)
+      (gate-refused-everywhere root catalog
+                               (format nil "the admission policy of ~A/1/1 does not name the recorded package" *gate-run-id*)))
+    (with-results-directory (root)
+      (gate-pair root catalog :repeat-store *gate-old-store*)
+      (gate-refused-everywhere root catalog "its cold repeat is not a verified replay of the same package"))
+    (with-results-directory (root)
+      (gate-pair root catalog :store "/nix/store/short-common-term-0-unstable-2026-11-23-e824670")
+      (gate-refused-everywhere root catalog "is not a common-term-0-unstable-2026-11-23-e824670 store path"))))
+
+(define-test common-term-publication-gate-refuses-failed-admission
+  :parent common-term-adapter
+  (let ((catalog (gate-catalog)))
+    (with-results-directory (root)
+      (gate-pair root catalog :admitted nil)
+      (gate-refused-everywhere root catalog "it was not admitted with verified cleanup"))
+    (with-results-directory (root)
+      (gate-pair root catalog :cleanup :failed)
+      (gate-refused-everywhere root catalog "it was not admitted with verified cleanup"))
+    (let ((run (gate-run catalog "2026-11-23T191000Z-ffff" :e2e '(:schema 1 :admitted nil :cleanup :verified))))
+      (with-results-directory (root)
+        (let ((path (merge-pathnames "run.lisp" root)))
+          (fail (t::publish-e2e-generation run nil path catalog nil) t::protocol-error)
+          (false (probe-file path))
+          (false (probe-file (t::e2e-completion-path path))))))))
