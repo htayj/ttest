@@ -2204,7 +2204,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2325,7 +2325,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -4826,7 +4826,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-keeps-cursor-position/README.md)
 
-<sub>`dec-vt220/reset/decstr-keeps-cursor-position` · status verified-provisional · tests `dec-vt220/reset/decstr-keeps-cursor-position#mid-screen` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#bottom-right` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-keeps-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-keeps-cursor-position#mid-screen` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#bottom-right` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -4854,7 +4854,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status verified-provisional · tests `dec-vt220/reset/decstr-resets-origin-mode-and-margins#origin-mode` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#margins` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-resets-origin-mode-and-margins#origin-mode` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#margins` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -4964,7 +4964,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-saved-cursor/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-saved-cursor` · status verified-provisional · tests `dec-vt220/reset/decstr-resets-saved-cursor#restore-goes-home` ✅, `dec-vt220/reset/decstr-resets-saved-cursor#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-resets-saved-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-resets-saved-cursor#restore-goes-home` ✅, `dec-vt220/reset/decstr-resets-saved-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -5039,10 +5039,10 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 87.8% (36/41) | 43.2% (41/95) | 95 | 36 | 5 | 0 | 0 | 54 | 0 | 0 |
-| dec-vt220 (own) | 86.4% (19/22) | 66.7% (22/33) | 33 | 19 | 3 | 0 | 0 | 11 | 0 | 0 |
+| dec-vt220 | 86.8% (33/38) | 42.2% (38/90) | 90 | 33 | 5 | 0 | 0 | 52 | 0 | 0 |
+| dec-vt220 (own) | 84.2% (16/19) | 63.3% (19/30) | 30 | 16 | 3 | 0 | 0 | 11 | 0 | 0 |
 | dec-vt102 (own) | — (8/8, n<10) | 53.3% (8/15) | 15 | 8 | 0 | 0 | 0 | 7 | 0 | 0 |
-| dec-vt100 (own) | — (3/5, n<10) | 26.3% (5/19) | 19 | 3 | 2 | 0 | 0 | 14 | 0 | 0 |
+| dec-vt100 (own) | — (3/5, n<10) | 29.4% (5/17) | 17 | 3 | 2 | 0 | 0 | 12 | 0 | 0 |
 | ecma-48 (own) | — (6/6, n<10) | 33.3% (6/18) | 18 | 6 | 0 | 0 | 0 | 12 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/8) | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
 | dec-vt52 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -5051,9 +5051,9 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 89.5% (17/19) | 31.7% (19/60) | 60 | 17 | 2 | 0 | 0 | 41 | 0 | 0 |
-| L2 dec-vt220 | 86.4% (19/22) | 62.9% (22/35) | 35 | 19 | 3 | 0 | 0 | 13 | 0 | 0 |
-| cumulative L1–L2 | 87.8% (36/41) | 43.2% (41/95) | 95 | 36 | 5 | 0 | 0 | 54 | 0 | 0 |
+| L1 dec-vt102 | 89.5% (17/19) | 32.8% (19/58) | 58 | 17 | 2 | 0 | 0 | 39 | 0 | 0 |
+| L2 dec-vt220 | 84.2% (16/19) | 59.4% (19/32) | 32 | 16 | 3 | 0 | 0 | 13 | 0 | 0 |
+| cumulative L1–L2 | 86.8% (33/38) | 42.2% (38/90) | 90 | 33 | 5 | 0 | 0 | 52 | 0 | 0 |
 
 ### Where these results come from
 

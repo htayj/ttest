@@ -345,6 +345,7 @@
         for label = (format nil "~A ~A"
                             (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
                             (test-slug-text (result-test-id result)))
+        unless (glyph-frame-item-p (glyph-result-observation result) item)
         collect (cond ((member (getf item :kind) *picture-evidence-kinds*)
                        (inlines (list :thumbnail target label (card-target scored (behaviour-anchor (getf entry :id))))))
                       ((member (getf item :kind) '(:txt :mp4))
@@ -1433,23 +1434,37 @@
                             :strip strip (if (getf evaluation :oracles) evaluation (list* :oracles oracles evaluation)))))
         (values record (reverse items) failure-note)))))
 
+(defun glyph-result-counts (results &optional scored)
+  (let ((observations (remove nil (mapcar #'glyph-result-observation results))))
+    (append (list :admitted (length observations)
+                  :decided (count-if (lambda (o) (member (getf o :decision) '(:pass :fail))) observations)
+                  :no-match (count-if (lambda (o)
+                                        (find :no-match (getf o :blocks) :key (lambda (b) (getf b :finding)))) observations)
+                  :unavailable (count-if (lambda (r)
+                                           (and (not (glyph-result-observation r))
+                                                (search "needs one of" (or (result-note r) ""))
+                                                (search ":glyph" (or (result-note r) "")))) results))
+            (when scored
+              (list :scored-pass (count-if (lambda (r) (and (glyph-result-observation r) (eq :pass (result-conformance-outcome r)))) results)
+                    :scored-fail (count-if (lambda (r) (and (glyph-result-observation r) (eq :fail (result-conformance-outcome r)))) results))))))
+
+(defun add-counts (totals counts)
+  (loop for (key n) on counts by #'cddr do (incf (getf totals key 0) n))
+  totals)
+
+(defun glyph-routed-behaviour-p (behaviour)
+  (some (lambda (test) (glyph-case-group (case-steps test))) (behaviour-tests behaviour)))
+
 (defun glyph-counts (catalog &optional (root (catalog-root catalog)))
-  (let ((totals (list :admitted 0 :decided 0 :no-match 0 :unavailable 0)))
+  (let ((totals (list :admitted 0 :decided 0 :no-match 0 :unavailable 0))
+        (current-totals (list :admitted 0 :decided 0 :no-match 0 :unavailable 0 :scored-pass 0 :scored-fail 0)))
     (list :runs
           (loop for entry in (scored-runs catalog root)
                 for run = (getf entry :run) for score = (getf entry :score)
                 collect
                 (let* ((results (run-results run))
-                       (observations (remove nil (mapcar #'glyph-result-observation results)))
-                       (counts (list :admitted (length observations)
-                                     :decided (count-if (lambda (o) (member (getf o :decision) '(:pass :fail))) observations)
-                                     :no-match (count-if (lambda (o)
-                                                           (find :no-match (getf o :blocks) :key (lambda (b) (getf b :finding)))) observations)
-                                     :unavailable (count-if (lambda (r)
-                                                              (and (not (glyph-result-observation r))
-                                                                   (search "needs one of" (or (result-note r) ""))
-                                                                   (search ":glyph" (or (result-note r) "")))) results))))
-                  (loop for (key n) on counts by #'cddr do (incf (getf totals key) n))
+                       (counts (glyph-result-counts results)))
+                  (add-counts totals counts)
                   (list :subject (run-subject run) :standard (run-standard-id run)
                         :headline (getf score :headline) :provisional (getf score :provisional)
                         :outcomes (loop for outcome in (cons :not-applicable *outcome-severity*)
@@ -1461,4 +1476,27 @@
           (loop for status in '(:draft :disputed :verified-provisional :verified)
                 collect (list status (count status (catalog-verifications catalog)
                                             :key (lambda (record) (record-supported-status catalog record)))))
-          :glyph totals)))
+          :glyph totals
+          :current
+          (loop for card in (current-scorecards catalog root)
+                for score = (getf card :score) for run = (getf score :composite-run)
+                for results = (run-results run)
+                for counts = (glyph-result-counts results t)
+                do (add-counts current-totals counts)
+                collect (list :subject (run-subject run) :standard (run-standard-id run)
+                              :headline (getf score :headline) :provisional (getf score :provisional)
+                              :outcomes (loop for outcome in (cons :not-applicable *outcome-severity*)
+                                              collect (list outcome (count outcome results :key #'result-conformance-outcome)))
+                              :tiers (loop for tier from 1 to 4 collect (count tier results :key #'result-conformance-tier))
+                              :glyph counts))
+          :current-glyph current-totals
+          :effective
+          (loop for status in '(:draft :disputed :verified-provisional :awaiting-reverification :verified)
+                collect (list status (count status (all-behaviours catalog)
+                                            :key (lambda (behaviour) (effective-status catalog behaviour)))))
+          :glyph-behaviours
+          (loop for behaviour in (all-behaviours catalog)
+                when (glyph-routed-behaviour-p behaviour)
+                  collect (multiple-value-bind (effective recorded) (effective-status catalog behaviour)
+                            (list (behaviour-id behaviour) :recorded recorded :effective effective
+                                  :supported (current-ceiling catalog (behaviour-id behaviour) (behaviour-home behaviour))))))))

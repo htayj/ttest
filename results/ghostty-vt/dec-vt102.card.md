@@ -4401,7 +4401,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -4659,7 +4659,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8545,9 +8545,9 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 89.8% (44/49) | 80.3% (49/61) | 61 | 44 | 5 | 0 | 0 | 12 | 0 | 0 |
+| dec-vt102 | 89.6% (43/48) | 81.4% (48/59) | 59 | 43 | 5 | 0 | 0 | 11 | 0 | 0 |
 | dec-vt102 (own) | 81.8% (9/11) | 68.8% (11/16) | 16 | 9 | 2 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | 91.7% (11/12) | 63.2% (12/19) | 19 | 11 | 1 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 (own) | 90.9% (10/11) | 64.7% (11/17) | 17 | 10 | 1 | 0 | 0 | 6 | 0 | 0 |
 | ecma-48 (own) | 100% (16/16) | 100% (16/16) | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -8556,9 +8556,9 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 89.6% (43/48) | 80% (48/60) | 60 | 43 | 5 | 0 | 0 | 12 | 0 | 0 |
+| L1 dec-vt102 | 89.4% (42/47) | 81.0% (47/58) | 58 | 42 | 5 | 0 | 0 | 11 | 0 | 0 |
 | L2 dec-vt220 | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L2 | 89.8% (44/49) | 80.3% (49/61) | 61 | 44 | 5 | 0 | 0 | 12 | 0 | 0 |
+| cumulative L1–L2 | 89.6% (43/48) | 81.4% (48/59) | 59 | 43 | 5 | 0 | 0 | 11 | 0 | 0 |
 
 ### Where these results come from
 

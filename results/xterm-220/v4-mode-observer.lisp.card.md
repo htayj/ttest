@@ -1648,7 +1648,7 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1748,7 +1748,7 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3485,7 +3485,7 @@ A program can ask the terminal for a "soft reset", which puts its settings back 
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-keeps-cursor-position/README.md)
 
-<sub>`dec-vt220/reset/decstr-keeps-cursor-position` · status verified-provisional · tests `dec-vt220/reset/decstr-keeps-cursor-position#mid-screen` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#bottom-right` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-keeps-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-keeps-cursor-position#mid-screen` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#bottom-right` ✅, `dec-vt220/reset/decstr-keeps-cursor-position#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3508,7 +3508,7 @@ Programs can fence off a band of rows as a scrolling region and tell the termina
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-origin-mode-and-margins/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status verified-provisional · tests `dec-vt220/reset/decstr-resets-origin-mode-and-margins#origin-mode` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#margins` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-resets-origin-mode-and-margins#origin-mode` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#margins` ✅, `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3620,7 +3620,7 @@ A program can save the cursor position and later jump back to it. A soft reset m
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-saved-cursor/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-saved-cursor` · status verified-provisional · tests `dec-vt220/reset/decstr-resets-saved-cursor#restore-goes-home` ✅, `dec-vt220/reset/decstr-resets-saved-cursor#demo` ✅</sub>
+<sub>`dec-vt220/reset/decstr-resets-saved-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reset/decstr-resets-saved-cursor#restore-goes-home` ✅, `dec-vt220/reset/decstr-resets-saved-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3779,10 +3779,10 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 86.7% (26/30) | 40.5% (30/74) | 74 | 26 | 4 | 0 | 0 | 44 | 0 | 0 |
-| dec-vt220 (own) | 77.8% (14/18) | 66.7% (18/27) | 27 | 14 | 4 | 0 | 0 | 9 | 0 | 0 |
+| dec-vt220 | 85.2% (23/27) | 39.1% (27/69) | 69 | 23 | 4 | 0 | 0 | 42 | 0 | 0 |
+| dec-vt220 (own) | 73.3% (11/15) | 62.5% (15/24) | 24 | 11 | 4 | 0 | 0 | 9 | 0 | 0 |
 | dec-vt102 (own) | — (4/4, n<10) | 40% (4/10) | 10 | 4 | 0 | 0 | 0 | 6 | 0 | 0 |
-| dec-vt100 (own) | — (2/2, n<10) | 15.4% (2/13) | 13 | 2 | 0 | 0 | 0 | 11 | 0 | 0 |
+| dec-vt100 (own) | — (2/2, n<10) | 18.2% (2/11) | 11 | 2 | 0 | 0 | 0 | 9 | 0 | 0 |
 | ecma-48 (own) | — (6/6, n<10) | 33.3% (6/18) | 18 | 6 | 0 | 0 | 0 | 12 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt52 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -3791,9 +3791,9 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 91.7% (11/12) | 26.7% (12/45) | 45 | 11 | 1 | 0 | 0 | 33 | 0 | 0 |
-| L2 dec-vt220 | 83.3% (15/18) | 62.1% (18/29) | 29 | 15 | 3 | 0 | 0 | 11 | 0 | 0 |
-| cumulative L1–L2 | 86.7% (26/30) | 40.5% (30/74) | 74 | 26 | 4 | 0 | 0 | 44 | 0 | 0 |
+| L1 dec-vt102 | 91.7% (11/12) | 27.9% (12/43) | 43 | 11 | 1 | 0 | 0 | 31 | 0 | 0 |
+| L2 dec-vt220 | 80% (12/15) | 57.7% (15/26) | 26 | 12 | 3 | 0 | 0 | 11 | 0 | 0 |
+| cumulative L1–L2 | 85.2% (23/27) | 39.1% (27/69) | 69 | 23 | 4 | 0 | 0 | 42 | 0 | 0 |
 
 ### Probe
 

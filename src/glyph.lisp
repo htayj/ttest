@@ -322,7 +322,7 @@
 
 (defun glyph-scoring-subject-p (subject-id)
   (member subject-id '("xterm" "xterm-102" "xterm-220" "xterm-320" "xterm-420" "xterm-520"
-                       "xterm-525" "xterm-220-udk" "tmux-in-xterm") :test #'equal))
+                       "xterm-525" "xterm-220-udk") :test #'equal))
 
 (defun glyph-conformance-outcome (observation policy &key subject-id)
   (ecase policy

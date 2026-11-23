@@ -11,8 +11,8 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt100                    — (0/1, n<10)      3.3% (1/30)         30     0     1     0     0    29     0     0
-  dec-vt100 (own)              — (0/1, n<10)      7.7% (1/13)         13     0     1     0     0    12     0     0
+  dec-vt100                    — (0/1, n<10)      3.6% (1/28)         28     0     1     0     0    27     0     0
+  dec-vt100 (own)              — (0/1, n<10)      9.1% (1/11)         11     0     1     0     0    10     0     0
   ecma-48 (own)                —                  0% (0/11)           11     0     0     0     0    11     0     0
   ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
   dec-vt52 (own)               —                  0% (0/2)             2     0     0     0     0     2     0     0
@@ -74,11 +74,11 @@ behaviours
   pass             dec-vt100/cursor/cuf-stops-at-right-margin         Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cub-stops-at-left-margin          Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cursor-moves-treat-zero-as-one    Awaiting re-verification (recorded: verified)
-  unobservable     dec-vt100/cursor/cursor-moves-never-scroll         verified-provisional
+  unobservable     dec-vt100/cursor/cursor-moves-never-scroll         Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/cursor/bs-stops-at-left-margin           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/vt-and-ff-act-as-line-feed        Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/decsc-saves-cursor-position       Awaiting re-verification (recorded: verified)
-  unobservable     dec-vt100/cursor/decsc-saves-graphic-rendition     verified-provisional
+  unobservable     dec-vt100/cursor/decsc-saves-graphic-rendition     Awaiting re-verification (recorded: verified-provisional)
   unobservable     dec-vt100/cursor/decsc-saves-character-set         verified-provisional
   pass             dec-vt100/cursor/decsc-saves-origin-mode           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/erase/ed-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)

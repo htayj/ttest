@@ -720,6 +720,8 @@
     (:visual-unconfirmed . "The picture has not been compared with an approved picture for this terminal.")))
 
 (defun result-problem-inlines (result)
+  (when (glyph-result-observation result)
+    (return-from result-problem-inlines (inlines (glyph-result-text result))))
   (case (result-outcome result)
     ((:visual-match :visual-mismatch :visual-unconfirmed)
      (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))
@@ -793,24 +795,58 @@
            for kind = (getf item :kind)
            for target = (evidence-target directory item)
            for slug = (test-slug-text (result-test-id result))
-           collect (case kind
-                     (:gif (list :image target (format nil "~A (test ~A)" alt slug)
-                                 :caption (inlines (animation-caption item))
-                                 :poster (and (getf item :poster)
-                                              (evidence-target directory (list :path (getf item :poster))))))
-                     (:png (list :image target (format nil "~A (test ~A)" alt slug)))
-                     (:svg (list :image target (format nil "~A (test ~A)" alt slug)
-                                 :caption (inlines *drawn-evidence-caption*)))
-                     (:mp4 (list :video target (format nil "Video of test ~A" slug)))
-                     (:txt (let ((text (read-evidence-text card-directory item)))
-                             (if text
-                                 (list :details (inlines (format nil "The screen as text (test ~A)" slug)) text)
-                                 (list :paragraph
-                                       (inlines (list :link target
-                                                      (format nil "The screen as text (test ~A)" slug)))))))
-                     (t (list :paragraph
-                              (inlines (list :link target
-                                             (format nil "Evidence ~(~A~) (test ~A)" kind slug))))))))))
+           for observation = (glyph-result-observation result)
+           unless (glyph-frame-item-p observation item)
+           collect (cond
+                     ((and observation (equal (getf item :path) (getf observation :strip)))
+                      (list :image target (format nil "~A, enlarged (test ~A)" alt slug)
+                            :caption (inlines (glyph-strip-caption observation))))
+                     (t (case kind
+                          (:gif (list :image target (format nil "~A (test ~A)" alt slug)
+                                      :caption (inlines (animation-caption item))
+                                      :poster (and (getf item :poster)
+                                                   (evidence-target directory (list :path (getf item :poster))))))
+                          (:png (list :image target (format nil "~A (test ~A)" alt slug)))
+                          (:svg (list :image target (format nil "~A (test ~A)" alt slug)
+                                      :caption (inlines *drawn-evidence-caption*)))
+                          (:mp4 (list :video target (format nil "Video of test ~A" slug)))
+                          (:txt (let ((text (read-evidence-text card-directory item)))
+                                  (if text
+                                      (list :details (inlines (format nil "The screen as text (test ~A)" slug)) text)
+                                      (list :paragraph
+                                            (inlines (list :link target
+                                                           (format nil "The screen as text (test ~A)" slug)))))))
+                          (t (list :paragraph
+                                   (inlines (list :link target
+                                                  (format nil "Evidence ~(~A~) (test ~A)" kind slug)))))))))
+     (glyph-frame-blocks results directory))))
+
+(defparameter *glyph-frame-labels*
+  '((:s0 . "before the test") (:s1 . "as the test left it") (:s2 . "with the reference characters added")))
+
+(defun glyph-frame-item-p (observation item)
+  (and observation (find (getf item :path) (getf observation :captures)
+                         :key (lambda (capture) (getf capture :path)) :test #'equal)))
+
+(defun glyph-strip-caption (observation)
+  (format nil "Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot~:[~;, and the pinned font's drawing of the expected characters~]~:[~;. Red outlines mark pixels that differ from the cells the test wrote~]."
+          (getf observation :anchored)
+          (find-if-not (lambda (block) (eq :pass (getf block :decision))) (getf observation :blocks))))
+
+(defun glyph-frame-blocks (results directory)
+  (loop for result in results
+        for observation = (glyph-result-observation result)
+        for frames = (loop for capture in (getf observation :captures)
+                           for item = (find (getf capture :path) (result-evidence result)
+                                            :key (lambda (item) (getf item :path)) :test #'equal)
+                           for label = (cdr (assoc (getf capture :frame) *glyph-frame-labels*))
+                           when item
+                             collect (inlines label " " (list :thumbnail (evidence-target directory item)
+                                                              (format nil "Whole screen ~A" label))))
+        when frames
+          collect (list :paragraph
+                        (inlines (format nil "Whole-screen captures for test ~A: " (test-slug-text (result-test-id result)))
+                                 (join-inlines frames "; ") "."))))
 
 (defun entry-title (entry)
   (or (getf entry :plain-title) (getf entry :id)))
@@ -881,7 +917,7 @@
      (list (list :paragraph (inlines (list :strong "Why this could not be scored"))))
      (when (and blocked (getf entry :unmet-assumptions))
        (list (list :paragraph (assumption-sentence (getf entry :unmet-assumptions)))))
-     (when (some #'result-evidence unscored)
+     (when (some (lambda (result) (and (result-evidence result) (not (glyph-result-observation result)))) unscored)
        (list (list :paragraph
                    (inlines "The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against "
                             (list :em "What you should see") "."))))
@@ -965,33 +1001,114 @@
 (defun glyph-candidate-name (label)
   (if (stringp label) label (format nil "~{~A~^ / ~}" label)))
 
-(defun glyph-observation-text (observation)
-  (let* ((block (find-if (lambda (block) (not (eq :pass (getf block :decision)))) (getf observation :blocks)))
-         (finding (or (getf observation :gate) (getf block :gate)
-                      (getf observation :finding) (getf block :finding))))
-    (case (getf observation :decision)
-      (:pass (if (getf observation :anchored)
-                 "The test drew the same picture as this terminal's expected character, pixel for pixel. The expected picture was checked against the pinned font."
-                 "The test drew the same picture as this terminal's expected character. Whether that picture has the intended shape has not been reviewed."))
-      (:fail (format nil "The test drew the same picture as this terminal draws for ~A, not the expected character."
-                     (glyph-candidate-name (getf block :candidate))))
-      (otherwise
-       (case finding
-         (:indistinguishable "This terminal draws the candidates the same way, so the picture cannot tell them apart.")
-         (:no-match "The test's picture matches none of this terminal's candidate pictures; it needs a look.")
-         (:control-reference
-          (format nil "The check could not run: the terminal did not draw ~A the way it did in a clean state."
-                  (glyph-candidate-name (getf (first (getf block :control-mismatches)) :label))))
-         (otherwise (format nil "The picture could not decide the check~@[ (~(~A~))~]." finding)))))))
+(defparameter *glyph-scope-sentence*
+  "This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.")
+
+(defparameter *glyph-gate-text*
+  '((:s0 . "the screen could not be captured before the check")
+    (:no-room . "there was no free room on the screen to draw the reference characters")
+    (:parked . "the cursor was not where the check parked it")
+    (:geometry-epoch . "the window changed size during the check")
+    (:geometry . "the window changed size during the check")
+    (:fiducial . "the position marker did not appear where it was drawn")
+    (:two-level . "the picture had more than two colours, so it is not a black-and-white comparison")
+    (:capture . "a screenshot could not be taken")
+    (:strip . "the enlarged picture could not be made")
+    (:route-absent . "this terminal could not be set up for picture checks")
+    (:blank-before . "the cells were not blank before the test wrote them")
+    (:unperturbed . "the cells changed while the reference characters were being drawn")
+    (:context . "something else was drawn right next to the cells")
+    (:control-destination . "the rows for the reference characters were not blank")
+    (:ink . "a reference character came out as a missing-character box")
+    (:width . "a reference character did not take exactly one cell")))
+
+(defparameter *glyph-finding-text*
+  '((:oracles-disagree . "this terminal's own pictures and the pinned font gave different answers")
+    (:raster-abstained . "the comparison with the pinned font gave no answer")
+    (:in-frame-abstained . "the comparison with this terminal's own pictures gave no answer")
+    (:raster-reference-mismatch . "this terminal's reference pictures differ from the pinned font")))
+
+(defun glyph-clause-labels (result)
+  (let ((expected (result-expected result)))
+    (when (and (consp expected) (eq :glyph (first expected)))
+      (ignore-errors
+       (loop for clause in (second expected)
+             collect (ecase (first clause)
+                       (:cell (cons (fourth clause) (getf (nthcdr 4 clause) :versus)))
+                       (:row (cons (third clause) (getf (nthcdr 3 clause) :versus)))
+                       (:block (cons (mapcar #'third (second clause))
+                                     (loop for alternative in (getf (nthcdr 2 clause) :versus)
+                                           collect (mapcar #'first alternative))))))))))
+
+(defun glyph-block-labels (result observation)
+  (or (nth 6 (getf observation :layout)) (glyph-clause-labels result)))
+
+(defun glyph-names (labels joiner)
+  (format nil (concatenate 'string "~{~A~^" joiner "~}") (mapcar #'glyph-candidate-name labels)))
+
+(defun glyph-block-text (block labels observation scored)
+  (let* ((expected (first labels)) (alternatives (rest labels))
+         (name (glyph-candidate-name expected))
+         (one (and (stringp expected) (= 1 (length expected))))
+         (noun (cond ((consp expected) "rows") (one "cell") (t "cells")))
+         (anchored (getf observation :anchored))
+         (gate (getf block :gate)) (finding (getf block :finding))
+         (unscored (if anchored "" " It is not scored because this terminal's pictures have not been reviewed.")))
+    (cond ((eq :pass (getf block :decision))
+           (if anchored
+               (format nil "The ~A the test wrote ~:[look~;looks~] exactly like this terminal's own ~A, pixel for pixel~@[, and not like its ~A~]. The ~A was also checked against the pinned font."
+                       noun one name (and alternatives (glyph-names alternatives " or its ")) name)
+               (format nil "The ~A the test wrote ~:[are~;is~] the same picture this terminal draws for ~A~@[, and not the one it draws for ~A~]. Whether that picture has the intended shape has not been reviewed.~:[~; It is not scored.~]"
+                       noun one name (and alternatives (glyph-names alternatives " or ")) (not scored))))
+          ((eq :fail (getf block :decision))
+           (format nil "The ~A ~:[show~;shows~] the same picture this terminal draws for ~A, where ~A was expected.~A"
+                   noun one (glyph-candidate-name (getf block :candidate)) name
+                   (if anchored " The pinned font agrees." unscored)))
+          ((eq gate :distinguishable)
+           (format nil "This terminal draws ~A and ~A the same way, so the picture cannot tell them apart."
+                   name (glyph-names alternatives " or ")))
+          ((or (eq gate :control-reference) (and (null gate) (eq finding :control-reference)))
+           (format nil "The check could not run: the terminal did not draw the reference ~A the way it did in a clean state (see the enlarged picture)."
+                   (glyph-candidate-name (getf (first (getf block :control-mismatches)) :label))))
+          (gate
+           (format nil "The check could not run: ~A." (or (cdr (assoc gate *glyph-gate-text*)) (string-downcase gate))))
+          ((eq finding :no-match)
+           (if alternatives
+               (format nil "The ~A ~:[match~;matches~] neither this terminal's ~A nor its ~A; this needs a look (see the enlarged picture)."
+                       noun one name (glyph-names alternatives " nor its "))
+               (format nil "The ~A ~:[do~;does~] not match this terminal's own ~A; this needs a look (see the enlarged picture)."
+                       noun one name)))
+          (finding
+           (format nil "The check was not decided: ~A."
+                   (or (cdr (assoc finding *glyph-finding-text*)) (string-downcase finding))))
+          (t "The picture did not decide the check."))))
+
+(defun glyph-result-text (result)
+  (let* ((observation (glyph-result-observation result))
+         (gate (getf observation :gate))
+         (scored (member (result-conformance-outcome result) '(:pass :fail))))
+    (cond ((null observation) nil)
+          (gate (format nil "The check could not run: ~A."
+                        (or (cdr (assoc gate *glyph-gate-text*)) (string-downcase gate))))
+          ((getf observation :finding)
+           (format nil "The check was not decided: ~A."
+                   (or (cdr (assoc (getf observation :finding) *glyph-finding-text*))
+                       (string-downcase (getf observation :finding)))))
+          (t (format nil "~{~A~^ ~}"
+                     (loop for block in (getf observation :blocks)
+                           for labels in (glyph-block-labels result observation)
+                           collect (glyph-block-text block labels observation scored)))))))
 
 (defun glyph-card-blocks (results)
-  (let ((observations (remove nil (mapcar #'glyph-result-observation results))))
-    (when (or observations
+  (let ((passes (remove-if-not (lambda (result)
+                                 (and (glyph-result-observation result) (eq :pass (result-outcome result))))
+                               results)))
+    (when (or (some #'glyph-result-observation results)
               (some (lambda (result) (search "needs one of :grid, :glyph" (or (result-note result) ""))) results))
-      (append (loop for observation in observations
-                    collect (list :paragraph (inlines (glyph-observation-text observation))))
-              (list (list :paragraph
-                          (inlines "This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.")))))))
+      (append (when passes
+                (list (test-lines-block (mapcar (lambda (result) (list result (inlines (glyph-result-text result))))
+                                                passes))))
+              (list (list :paragraph (inlines *glyph-scope-sentence*)))))))
 
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
@@ -1010,7 +1127,7 @@
      (problem-blocks entry)
      (glyph-card-blocks results)
      (visual-regression-blocks entry)
-     (when (and (eq :pass (getf entry :outcome)) (getf entry :visual))
+     (when (and (eq :pass (getf entry :outcome)) (getf entry :visual) (notany #'glyph-result-observation results))
        (list (list :paragraph (inlines "This pass checks what the terminal stored and reported, not how the screen looks."))))
      (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
                                        (result-evidence result))) results)
@@ -1117,6 +1234,17 @@
         ((eq decrqcra :unanswered)
          "The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.")))
 
+(defun glyph-route-sentence (score)
+  (let ((results (loop for entry in (getf score :behaviours)
+                       append (remove-if-not #'glyph-result-observation (getf entry :results)))))
+    (when results
+      (format nil "For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. ~A"
+              (cond ((some (lambda (r) (member (result-conformance-outcome r) '(:pass :fail))) results)
+                     "Only decisive comparisons that agree with the pinned font are scored.")
+                    ((some (lambda (r) (getf (glyph-result-observation r) :anchored)) results)
+                     "The comparisons did not yield a scored result.")
+                    (t "These pictures have not been independently verified, so the comparisons are not scored."))))))
+
 (defun route-sentences (score)
   (let* ((probe (getf score :probe))
          (max-level (getf probe :max-level)))
@@ -1130,6 +1258,7 @@
              (loop for (key mnemonic checks level) in *report-routes*
                    collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
              (list (checksum-route-sentence (getf probe :decrqcra) max-level)
+                   (glyph-route-sentence score)
                    (and max-level
                         (format nil "This run was limited to what a genuine DEC Level ~D terminal can answer (--max-level ~D), whatever this terminal answers beyond that."
                                 max-level max-level)))))))
@@ -1203,14 +1332,15 @@
 (defun composite-runs-blocks (score)
   (let ((sources (getf score :sources))
         (behaviours (getf score :behaviours)))
-    (flet ((supplied (source) (count source behaviours :key (lambda (entry) (getf entry :source)))))
+    (flet ((supplied (source) (remove-if-not (lambda (entry) (eq source (getf entry :source))) behaviours)))
       (list (list :heading 3 (inlines "Where these results come from"))
             (list :paragraph
                   (inlines "This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture."))
             (list :about (inlines "About these captures")
                   (loop for source in sources
-                        append (composite-run-about-items (run-capture-info (getf source :run))
-                                                          (getf source :directory) (supplied source))))))))
+                        for entries = (supplied source)
+                        append (composite-run-about-items (list* :behaviours entries (run-capture-info (getf source :run)))
+                                                          (getf source :directory) (length entries))))))))
 
 (defun prerequisite-blocks (blocked &optional (label "Prerequisite-blocked"))
   (cons (list :paragraph (inlines (format nil "~A: ~D. These cases did not execute; they are neither passes nor measured terminal failures." label (length blocked))))

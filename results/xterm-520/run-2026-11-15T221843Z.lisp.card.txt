@@ -21,24 +21,24 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt520                    95% (133/140)      95.2% (140/147)    151   133     7     0     2     7     4     0
+  dec-vt520                    94.8% (128/135)    95.1% (135/142)    146   128     7     0     2     7     4     0
   dec-vt520 (own)              100% (10/10)       100% (10/10)        12    10     0     0     2     0     2     0
   dec-vt420 (own)              100% (31/31)       100% (31/31)        33    31     0     0     0     0     2     0
   dec-vt320 (own)              83.3% (15/18)      100% (18/18)        18    15     3     0     0     0     0     0
-  dec-vt220 (own)              89.3% (25/28)      96.6% (28/29)       29    25     3     0     0     1     0     0
+  dec-vt220 (own)              88% (22/25)        96.2% (25/26)       26    22     3     0     0     1     0     0
   dec-vt102 (own)              100% (10/10)       100% (10/10)        10    10     0     0     0     0     0     0
-  dec-vt100 (own)              90.9% (10/11)      84.6% (11/13)       13    10     1     0     0     2     0     0
+  dec-vt100 (own)              — (8/9, n<10)      81.8% (9/11)        11     8     1     0     0     2     0     0
   ecma-48 (own)                100% (30/30)       100% (30/30)        30    30     0     0     0     0     0     0
   ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
   dec-vt52 (own)               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
   by DEC level (DA1 claims Level 5)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 97.4% (38/39)      86.7% (39/45)       45    38     1     0     0     6     0     0
-  L2 dec-vt220                 90.3% (28/31)      96.9% (31/32)       32    28     3     0     0     1     0     0
+  L1 dec-vt102                 97.3% (36/37)      86.0% (37/43)       43    36     1     0     0     6     0     0
+  L2 dec-vt220                 89.3% (25/28)      96.6% (28/29)       29    25     3     0     0     1     0     0
   L3 dec-vt320                 84.2% (16/19)      100% (19/19)        19    16     3     0     0     0     0     0
   L4 dec-vt420                 100% (49/49)       100% (49/49)        51    49     0     0     0     0     2     0
   L5 dec-vt520                 — (2/2, n<10)      100% (2/2)           4     2     0     0     2     0     2     0
-  cumulative L1–L5             95% (133/140)      95.2% (140/147)    151   133     7     0     2     7     4     0
+  cumulative L1–L5             94.8% (128/135)    95.1% (135/142)    146   128     7     0     2     7     4     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
@@ -116,11 +116,11 @@ behaviours
   pass             dec-vt100/cursor/cuf-stops-at-right-margin         Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cub-stops-at-left-margin          Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cursor-moves-treat-zero-as-one    Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/cursor/cursor-moves-never-scroll         verified-provisional
+  pass             dec-vt100/cursor/cursor-moves-never-scroll         Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/cursor/bs-stops-at-left-margin           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/vt-and-ff-act-as-line-feed        Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/decsc-saves-cursor-position       Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/cursor/decsc-saves-graphic-rendition     verified-provisional
+  pass             dec-vt100/cursor/decsc-saves-graphic-rendition     Awaiting re-verification (recorded: verified-provisional)
   unobservable     dec-vt100/cursor/decsc-saves-character-set         verified-provisional
   pass             dec-vt100/cursor/decsc-saves-origin-mode           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/erase/ed-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)
@@ -189,12 +189,12 @@ behaviours
   pass             dec-vt220/reports/dsr-printer-status-answered      verified-provisional
   pass             dec-vt220/reports/dsr-udk-status-answered          verified-provisional
   pass             dec-vt220/reports/dsr-keyboard-language-answered   verified-provisional
-  pass             dec-vt220/reset/decstr-keeps-cursor-position       verified-provisional
-  pass             dec-vt220/reset/decstr-resets-origin-mode-and-margins verified-provisional
+  pass             dec-vt220/reset/decstr-keeps-cursor-position       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reset/decstr-resets-origin-mode-and-margins Awaiting re-verification (recorded: verified-provisional)
   fail             dec-vt220/reset/decstr-turns-autowrap-off          draft
   pass             dec-vt220/reset/decstr-resets-insert-mode          draft
   pass             dec-vt220/reset/decstr-resets-character-attributes draft
-  pass             dec-vt220/reset/decstr-resets-saved-cursor         verified-provisional
+  pass             dec-vt220/reset/decstr-resets-saved-cursor         Awaiting re-verification (recorded: verified-provisional)
   unobservable     dec-vt220/reset/decstr-resets-character-sets       draft
   pass             dec-vt320/level/da1-keeps-level-three-after-decscl verified-provisional, overridden in dec-vt520
   fail             dec-vt320/level/decscl-sixty-one-drops-vt300-reports draft

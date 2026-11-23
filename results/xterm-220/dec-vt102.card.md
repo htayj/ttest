@@ -1587,7 +1587,7 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1690,7 +1690,7 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2856,9 +2856,9 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 100% (10/10) | 25% (10/40) | 41 | 10 | 0 | 0 | 0 | 30 | 1 | 0 |
+| dec-vt102 | 100% (10/10) | 26.3% (10/38) | 39 | 10 | 0 | 0 | 0 | 28 | 1 | 0 |
 | dec-vt102 (own) | — (3/3, n<10) | 37.5% (3/8) | 9 | 3 | 0 | 0 | 0 | 5 | 1 | 0 |
-| dec-vt100 (own) | — (2/2, n<10) | 15.4% (2/13) | 13 | 2 | 0 | 0 | 0 | 11 | 0 | 0 |
+| dec-vt100 (own) | — (2/2, n<10) | 18.2% (2/11) | 11 | 2 | 0 | 0 | 0 | 9 | 0 | 0 |
 | ecma-48 (own) | — (5/5, n<10) | 33.3% (5/15) | 15 | 5 | 0 | 0 | 0 | 10 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 
@@ -2866,8 +2866,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 100% (10/10) | 25% (10/40) | 41 | 10 | 0 | 0 | 0 | 30 | 1 | 0 |
-| cumulative L1 | 100% (10/10) | 25% (10/40) | 41 | 10 | 0 | 0 | 0 | 30 | 1 | 0 |
+| L1 dec-vt102 | 100% (10/10) | 26.3% (10/38) | 39 | 10 | 0 | 0 | 0 | 28 | 1 | 0 |
+| cumulative L1 | 100% (10/10) | 26.3% (10/38) | 39 | 10 | 0 | 0 | 0 | 28 | 1 | 0 |
 
 ### Where these results come from
 

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 14, column 1
++--------------------------------------------------------------------------------+
+|Drawing boxes with the line-drawing characters                                  |
+|                                                                                |
+|The frame below was drawn with letters while the line-drawing set was on.       |
+|                                                                                |
+|         ┌───────────────────┬───────────────────┐                              |
+|         │                   │                   │                              |
+|         ├───────────────────┼───────────────────┤                              |
+|         │                   │                   │                              |
+|         └───────────────────┴───────────────────┘                              |
+|                                                                                |
+|Each letter followed by the piece it stands for in the line-drawing set:        |
+|j ┘  k ┐  l ┌  m └  n ┼  q ─  t ├  u ┤  v ┴  w ┬  x │                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
