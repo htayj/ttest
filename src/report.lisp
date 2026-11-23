@@ -1311,13 +1311,29 @@
 
 (defun glyph-strip-panel (stream image label x y &optional compare)
   (let ((width (pixel-image-width image)) (height (pixel-image-height image)) (rgba (pixel-image-rgba image)))
-    (format stream "<text x='~D' y='~D' font-size='13'>~A</text>~%" x (+ y 15) (html-escape label))
+    (format stream "<text x='~D' y='~D' font-family='monospace' font-size='13'>~A</text>~%" x (+ y 15) (html-escape label))
     (loop for row below height do
       (loop for col below width for offset = (* 4 (+ col (* row width))) do
         (format stream "<rect x='~D' y='~D' width='6' height='6' fill='~A'~A/>~%"
                 (+ x (* 6 col)) (+ y 23 (* 6 row)) (glyph-strip-color rgba offset)
                 (if (and compare (not (rgba-at-equal-p rgba (pixel-image-rgba compare) offset)))
                     " stroke='#ff4545' stroke-width='1'" ""))))))
+
+(defun glyph-strip-layout (groups)
+  (let ((y 0) (width 0) (panels nil))
+    (loop for (outline group) in groups do
+      (let ((x 8) (line-height 0))
+        (loop for (image label) in group for i from 0
+              for panel-width = (+ 10 (max (* 10 (length label)) (* 6 (pixel-image-width image))))
+              for panel-height = (+ 32 (* 6 (pixel-image-height image)))
+              do (when (and (> x 8) (> (+ x panel-width) 8192))
+                   (incf y line-height)
+                   (setf x 8 line-height 0))
+                 (push (list image label x y (and outline (plusp i) (caar group))) panels)
+                 (incf x panel-width)
+                 (setf width (max width x) line-height (max line-height panel-height)))
+        (incf y line-height)))
+    (values (nreverse panels) width y)))
 
 (defun glyph-write-strip (session case plan image rasters blocks)
   (let* ((file (capture-run-file (session-capture session)))
@@ -1332,22 +1348,16 @@
                                                          collect (list (cell-window-pixels image window size)
                                                                        (format nil "This terminal's ~A" (glyph-candidate-name (glyph-candidate-label candidate)))))
                                                    (when (first raster-group)
-                                                     (list (list (first raster-group) "Pinned font: expected"))))))))
-         (width (loop for (nil panels) in groups maximize
-                      (+ 8 (loop for (panel) in panels sum (+ 10 (max 145 (* 6 (pixel-image-width panel))))))))
-         (height (loop for (nil panels) in groups sum (+ 32 (* 6 (pixel-image-height (caar panels)))))))
+                                                     (list (list (first raster-group) "Pinned font: expected")))))))))
     (ensure-directories-exist path)
     (when (probe-file path) (error "Glyph strip already exists"))
-    (let ((svg (with-output-to-string (out)
-      (format out "<svg xmlns='http://www.w3.org/2000/svg' width='~D' height='~D' shape-rendering='crispEdges'>~%" width height)
-      (loop with y = 0 for (outline panels) in groups do
-        (loop for (panel label) in panels for i from 0 with x = 8 do
-          (glyph-strip-panel out panel label x y (and outline (plusp i) (caar panels)))
-          (incf x (+ 10 (max 145 (* 6 (pixel-image-width panel))))))
-        (incf y (+ 32 (* 6 (pixel-image-height (caar panels))))))
-      (write-line "</svg>" out))))
-      (with-input-from-string (input svg)
-        (uiop:run-program (list "magick" "svg:-" (namestring path)) :input input :output nil :error-output nil)))
+    (multiple-value-bind (panels width height) (glyph-strip-layout groups)
+      (let ((svg (with-output-to-string (out)
+                   (format out "<svg xmlns='http://www.w3.org/2000/svg' width='~D' height='~D' shape-rendering='crispEdges'>~%" width height)
+                   (dolist (panel panels) (apply #'glyph-strip-panel out panel))
+                   (write-line "</svg>" out))))
+        (with-input-from-string (input svg)
+          (uiop:run-program (list "magick" "svg:-" (namestring path)) :input input :output nil :error-output nil))))
     relative))
 
 (defun observe-glyph (session case clauses s0 epoch0 item0)
@@ -1413,6 +1423,7 @@
                                  (setf failure-note (format nil "glyph strip unavailable: ~A" condition) strip nil
                                        (getf value :decision) :unobservable (getf value :tier) nil (getf value :gate) :strip))))
                            value))))
+                 (glyph-evidence-error (condition) (error condition))
                  (error (condition)
                    (setf failure-note (format nil "glyph observation failed: ~A" condition))
                    (failure :capture))))

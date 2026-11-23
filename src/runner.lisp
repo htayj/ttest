@@ -1258,6 +1258,7 @@
                    (multiple-value-bind (s0 epoch item) (glyph-capture-frame session (ttest-case-id case) "glyph-s0")
                      (setf *glyph-case-state* (list geometry case s0 epoch item))))
               (session-send session '(:csi "?25" #\h)))
+          (glyph-evidence-error (condition) (error condition))
           (error (condition) (setf *glyph-calibration-note* (format nil "glyph S0 failed: ~A" condition))))))
     (let ((env (probe-geometry-env session probe required :geometry geometry :detection detection)))
       (when enter (session-send session enter))

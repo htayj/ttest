@@ -557,6 +557,17 @@
          (equal (cddr crop) (mapcar #'* cell-size (reverse geometry)))
          (or (null buffer-scale) (eql buffer-scale 1)))))
 
+(define-condition glyph-evidence-error (ttest-error) ())
+
+(defun glyph-read-frame (path expected-hash name)
+  (handler-case
+      (let ((image (load-pixel-image path)))
+        (unless (equal (pixels-fingerprint image) expected-hash)
+          (error "screenshot hash disagrees"))
+        image)
+    (error (condition)
+      (error 'glyph-evidence-error :message (format nil "~A: ~A" name condition)))))
+
 (defun glyph-capture-frame (session test-id name)
   (multiple-value-bind (items note) (take-snapshot session test-id :name name :settle :stable)
     (let* ((item (first items)) (file (capture-run-file (session-capture session)))
@@ -565,10 +576,8 @@
                    (equal (getf metadata :crop) (getf *glyph-environment* :crop))
                    (eql (getf metadata :geometry-epoch) (session-geometry-epoch session)))
         (error "~A: ~A" name (or note "capture crop or epoch disagrees")))
-      (let ((image (load-pixel-image (evidence-absolute-path file relative))))
-        (unless (equal (pixels-fingerprint image) (getf item :pixels-sha256))
-          (error "~A: screenshot hash disagrees" name))
-        (values image (getf metadata :geometry-epoch) item)))))
+      (values (glyph-read-frame (evidence-absolute-path file relative) (getf item :pixels-sha256) name)
+              (getf metadata :geometry-epoch) item))))
 
 (defun glyph-park (session cell)
   (session-send session (glyph-cup-form cell))
@@ -722,4 +731,5 @@
                                          :blank blank :tofu tofu :park park-picture :fiducial marker-picture
                                          :references references :lookup lookup :epoch epoch :oracles oracles))))
               (apply #'session-send session (append *reset-forms* '((:csi "?25" #\h)))))))
+      (glyph-evidence-error (condition) (error condition))
       (error (condition) (values nil (format nil "glyph calibration failed: ~A" condition))))))

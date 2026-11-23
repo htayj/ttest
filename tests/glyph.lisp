@@ -533,6 +533,78 @@
         (is equal (rest observed) (t::validate-glyph-observation (rest observed) nil nil))
         (fail (t::validate-glyph-observation (list* :unknown t (rest observed)) nil nil) 't::data-error)))))
 
+(define-test glyph-evidence-strip-layout :parent glyph
+  (let ((panel (t::make-pixel-image :width 20 :height 57))
+        (row (t::make-pixel-image :width 800 :height 57)))
+    (multiple-value-bind (panels width height)
+        (t::glyph-strip-layout (list (list t (list (list panel "Target") (list panel "Pinned font: expected")))))
+      (is = 374 height)
+      (true (>= (- width (third (second panels))) (* 10 (length "Pinned font: expected"))))
+      (is eq panel (fifth (second panels))))
+    (multiple-value-bind (panels width height)
+        (t::glyph-strip-layout (list (list nil (list (list row "Target") (list row "Expected")))))
+      (true (<= width 8192))
+      (is = 748 height)
+      (is = 374 (fourth (second panels))))))
+
+(define-test glyph-diagnostic-pair :parent glyph
+  (load (merge-pathnames "tests/fixtures/m4-glyph/pair.lisp" (t::system-root)))
+  (let* ((result (t::make-result :test-id "fixture#case"))
+         (primary (t::make-run :id "initial" :subject "xterm" :results (list result)
+                               :e2e '(:cleanup :verified :instances ((:id "initial/1/1")))))
+         (replay (t::make-run :id "repeat" :subject "xterm" :results (list result)
+                              :e2e (list :paired-run "initial" :cleanup :verified :instances '((:id "initial/2/1"))))))
+    (true (t::diagnostic-cold-pair-p primary replay))
+    (false (t::diagnostic-cold-pair-p primary primary))
+    (setf (getf (t::run-e2e replay) :instances) (getf (t::run-e2e primary) :instances))
+    (false (t::diagnostic-cold-pair-p primary replay)))
+  (is = 8 (length (t::diagnostic-required-slugs "slice" "xterm-102")))
+  (is = 6 (length (t::diagnostic-required-slugs "native-slice" "foot"))))
+
+(define-test glyph-calibration-evidence-integrity :parent glyph
+  (let ((session (make-fake-session))
+        (t::*glyph-environment* '(:cell-size (10 19) :foreground "ffffff" :background "000000")))
+    (with-test-function (t::glyph-ready-environment-p (constantly t))
+      (with-test-function (t::glyph-window-report-p (constantly t))
+        (with-test-function (t::glyph-capture-frame
+                             (lambda (session test-id name)
+                               (declare (ignore session test-id))
+                               (error 't::glyph-evidence-error :message name)))
+          (fail (t::calibrate-glyph session "fixture#case" '(24 80) nil) 't::glyph-evidence-error))))))
+
+(define-test glyph-capture-integrity :parent glyph
+  (let ((path (merge-pathnames (format nil "glyph-frame-~A.png" (t::make-run-id)) (uiop:temporary-directory))))
+    (fail (t::glyph-read-frame path nil "glyph-s2") 't::glyph-evidence-error)
+    (unwind-protect
+         (progn
+           (write-pixel-fixture path)
+           (let* ((image (t::load-pixel-image path)) (hash (t::pixels-fingerprint image)))
+             (true (t::pixel-images-equal-p image (t::glyph-read-frame path hash "glyph-s2")))
+             (fail (t::glyph-read-frame path (make-string 64 :initial-element #\0) "glyph-s2")
+                   't::glyph-evidence-error)))
+      (when (probe-file path) (delete-file path)))))
+
+(define-test glyph-xterm-box-resource :parent glyph
+  (flet ((box-drawing (resources)
+           (let ((context (t::make-e2e-context)))
+             (setf (t::e2e-context-value context :launch-prefix)
+                   (loop for resource in resources append (list "-xrm" resource)))
+             (getf (t::e2e-glyph-environment :xterm context (list :terminal-flags (list :resources resources)))
+                   :box-drawing))))
+    (is eq :font (box-drawing '("*utf8: 2" "*forceBoxChars: false")))
+    (is eq :builtin (box-drawing '("*utf8: 2" "*forceBoxChars: false" "*forceBoxChars: true")))
+    (is eq :builtin (box-drawing '("*utf8: 0" "*forceBoxChars: false")))
+    (is eq :unknown (box-drawing '("*utf8: 2")))))
+
+(define-test glyph-foot-capture-coordinates :parent glyph
+  (let ((context (t::make-e2e-context :render-profile :m4-glyph))
+        (window '(:global (560 372 800 456) :client (0 0 800 456))))
+    (is equal '(0 0 800 456) (t::foot-e2e-capture-metadata-crop context window))
+    (fail (t::foot-e2e-capture-metadata-crop context '(:global (560 372 799 456) :client (0 0 800 456)))
+          't::protocol-error)
+    (setf (t::e2e-context-value context :render-profile) :m3-static)
+    (is equal '(560 372 800 456) (t::foot-e2e-capture-metadata-crop context window))))
+
 (define-test glyph-runtime-admission :parent glyph
   (let* ((policy (list :render-profile :m4-glyph :glyph-profile-sha256 (make-string 64 :initial-element #\a)
                        :terminal :xterm :foreground "ffffff" :background "000000" :font-size 12 :dpi 96 :scale 1))
