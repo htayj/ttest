@@ -738,7 +738,7 @@
         when note
           collect (inlines "Note from test " (list :code (result-test-id result)) ": " note)))
 
-(defparameter *fully-described-checks* '(:grid :cursor :reply :no-reply :width))
+(defparameter *fully-described-checks* '(:grid :cursor :reply :no-reply :width :glyph))
 
 (defun exact-check-about-items (entry)
   (loop for result in (getf entry :results)
@@ -962,6 +962,37 @@
                (inlines (capture-environment-text (getf info :environment))))
          extra)))
 
+(defun glyph-candidate-name (label)
+  (if (stringp label) label (format nil "~{~A~^ / ~}" label)))
+
+(defun glyph-observation-text (observation)
+  (let* ((block (find-if (lambda (block) (not (eq :pass (getf block :decision)))) (getf observation :blocks)))
+         (finding (or (getf observation :gate) (getf block :gate)
+                      (getf observation :finding) (getf block :finding))))
+    (case (getf observation :decision)
+      (:pass (if (getf observation :anchored)
+                 "The test drew the same picture as this terminal's expected character, pixel for pixel. The expected picture was checked against the pinned font."
+                 "The test drew the same picture as this terminal's expected character. Whether that picture has the intended shape has not been reviewed."))
+      (:fail (format nil "The test drew the same picture as this terminal draws for ~A, not the expected character."
+                     (glyph-candidate-name (getf block :candidate))))
+      (otherwise
+       (case finding
+         (:indistinguishable "This terminal draws the candidates the same way, so the picture cannot tell them apart.")
+         (:no-match "The test's picture matches none of this terminal's candidate pictures; it needs a look.")
+         (:control-reference
+          (format nil "The check could not run: the terminal did not draw ~A the way it did in a clean state."
+                  (glyph-candidate-name (getf (first (getf block :control-mismatches)) :label))))
+         (otherwise (format nil "The picture could not decide the check~@[ (~(~A~))~]." finding)))))))
+
+(defun glyph-card-blocks (results)
+  (let ((observations (remove nil (mapcar #'glyph-result-observation results))))
+    (when (or observations
+              (some (lambda (result) (search "needs one of :grid, :glyph" (or (result-note result) ""))) results))
+      (append (loop for observation in observations
+                    collect (list :paragraph (inlines (glyph-observation-text observation))))
+              (list (list :paragraph
+                          (inlines "This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.")))))))
+
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
         (results (getf entry :results))
@@ -977,6 +1008,7 @@
      (evidence-blocks results (format nil "~A on ~A" (entry-title entry) subject-title)
                       card-directory directory)
      (problem-blocks entry)
+     (glyph-card-blocks results)
      (visual-regression-blocks entry)
      (when (and (eq :pass (getf entry :outcome)) (getf entry :visual))
        (list (list :paragraph (inlines "This pass checks what the terminal stored and reported, not how the screen looks."))))

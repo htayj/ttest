@@ -114,7 +114,7 @@
   forced-routes
   detection)
 
-(defparameter *runner-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply))
+(defparameter *runner-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply :glyph))
 
 (defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
 
@@ -132,7 +132,8 @@
           (loop for route in *report-route-keys*
                 when (and (eq :answered (getf probe route)) (probe-level-allows-p probe 3))
                   collect route)
-          '(:reply)))
+          '(:reply)
+          (when (glyph-calibration) '(:glyph))))
 
 (defun route-spec-routes (spec)
   (if (listp spec) spec (list spec)))
@@ -794,12 +795,13 @@
           (setf (env-forced-routes inner) (route-spec-routes (first group)))
           (let* ((result (perform-step-list session (rest group) inner))
                  (outcome (step-result-outcome result))
-                 (read-only (every (lambda (step)
+                 (read-only (and (not (eq :glyph (first group)))
+                                 (every (lambda (step)
                                      (member (first step)
                                              '(:expect-mode :expect-status :expect-invalid-status
                                                :expect-cursor-report :expect-tab-stops
                                                :expect-checksum :expect-grid :expect-cursor)))
-                                   (rest group))))
+                                   (rest group)))))
             (if (and read-only (member outcome '(:unobservable :unsupported)))
                 (push (format nil "~A unavailable: ~A" (route-note (first group))
                               (step-result-note result)) unavailable)
@@ -815,7 +817,8 @@
                                                (step-result-routes result))
                                        :test #'equal :from-end t)))))))))
     (values (if unavailable :unobservable (missing-route-outcome specs env)) nil nil
-            (join-notes (append (reverse unavailable) (list (no-route-note specs)))))))
+            (join-notes (append (reverse unavailable) (list (no-route-note specs)
+                                                                  (and (member :glyph specs) *glyph-calibration-note*)))))))
 
 (defun da1-parameters (probe)
   (let ((da1 (getf probe :da1)))
@@ -974,6 +977,19 @@
             (getf (rest observed) :reason) note))
     (values outcome observed expected note 1)))
 
+(defvar *glyph-case-state* nil)
+(defvar *glyph-case-evidence* nil)
+(declaim (ftype function observe-glyph))
+
+(defun expect-glyph (session clauses)
+  (destructuring-bind (geometry case s0 epoch item) *glyph-case-state*
+    (declare (ignore geometry))
+    (multiple-value-bind (observation evidence note) (observe-glyph session case clauses s0 epoch item)
+      (setf *glyph-case-evidence* evidence)
+      (values (glyph-conformance-outcome observation :u1-c :subject-id (getf *glyph-context* :subject))
+              (cons :glyph observation) (list :glyph clauses)
+              (join-notes (list *glyph-calibration-note* note)) 4))))
+
 (defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
@@ -1000,6 +1016,10 @@
         (:expect-reply (expect-reply session arguments (env-required env)))
         (:expect-no-reply (expect-no-reply session arguments))
         (:expect-grid (expect-grid session arguments env))
+        (:expect-glyph
+         (unless (and (glyph-calibration) (equal '(:glyph) (env-forced-routes env)))
+           (step-fail ":expect-glyph requires a calibrated :glyph branch"))
+         (expect-glyph session arguments))
         (:expect-mode (expect-mode session arguments env))
         (:expect-status (expect-status session arguments env))
         (:expect-invalid-status (expect-invalid-status session arguments env))
@@ -1189,6 +1209,7 @@
                    (t (setf shown :not-checked)))
              (setf *case-evidence* evidence *case-visual* (reverse visual))
           until (and decided (not (snapshot-ahead-p later))))
+    (setf evidence (append evidence *glyph-case-evidence*))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
@@ -1216,20 +1237,33 @@
 
 (defun perform-case (session case probe required context detection)
   (let* ((geometry (case-geometry case probe))
-         (env (probe-geometry-env session probe required :geometry geometry :detection detection))
+         (steps (case-steps case))
+         (group (glyph-case-group steps))
+         (clauses (and group (glyph-group-clauses group)))
+         (*glyph-calibration* nil) (*glyph-calibration-note* nil)
+         (*glyph-case-state* (list geometry case nil nil nil))
+         (*glyph-case-evidence* nil)
          (enter (and context (edge-enter context)))
          (exit (and context (edge-exit context))))
-    (when enter
-      (session-send session enter))
-    (multiple-value-prog1
-        (perform-steps session
-                       (append (ttest-case-setup case) (ttest-case-steps case))
-                       geometry
-                       required
-                       case
-                       env)
-      (when exit
-        (session-send session exit)))))
+    (when (and group (not (transport-grid (session-transport session))))
+      (multiple-value-setq (*glyph-calibration* *glyph-calibration-note*)
+        (if (or (glyph-clauses-problem clauses geometry) (glyph-forbidden-send-p (remove nil (list enter exit))))
+            (values nil "glyph calibration failed: invalid glyph footprint or context")
+            (calibrate-glyph session (ttest-case-id case) geometry clauses)))
+      (when *glyph-calibration*
+        (handler-case
+            (unwind-protect
+                 (progn
+                   (session-send session '(:csi "?25" #\l))
+                   (multiple-value-bind (s0 epoch item) (glyph-capture-frame session (ttest-case-id case) "glyph-s0")
+                     (setf *glyph-case-state* (list geometry case s0 epoch item))))
+              (session-send session '(:csi "?25" #\h)))
+          (error (condition) (setf *glyph-calibration-note* (format nil "glyph S0 failed: ~A" condition))))))
+    (let ((env (probe-geometry-env session probe required :geometry geometry :detection detection)))
+      (when enter (session-send session enter))
+      (multiple-value-prog1
+          (perform-steps session steps geometry required case env)
+        (when exit (session-send session exit))))))
 
 (defun case-sends-decscl-p (case)
   (some #'decscl-request-p
@@ -1529,7 +1563,7 @@
                           &key include-draft no-probe max-level prerequisite-outcomes
                             (run-id (make-run-id))
                             (nixpkgs (locked-nixpkgs-revision (catalog-root catalog)))
-                            (catalog-rev (catalog-revision (catalog-root catalog))) environment e2e)
+                            (catalog-rev (catalog-revision (catalog-root catalog))) environment semantic-config e2e)
   (let* ((subject (find-subject catalog subject-id))
          (entry (selected-case-entry catalog standard-id case-id :include-draft include-draft
                                      :bindings (subject-claim-bindings subject standard-id)))
@@ -1542,7 +1576,10 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((unmet (find-if (lambda (id) (not (eq :pass (gethash id outcomes))))
+    (let* ((*glyph-environment* (glyph-capture-environment environment semantic-config))
+           (*glyph-context* (list :subject (subject-id subject)
+                                  :goldens-directory (merge-pathnames "goldens/" (catalog-root catalog))))
+           (unmet (find-if (lambda (id) (not (eq :pass (gethash id outcomes))))
                           (behaviour-assumes behaviour)))
            (results (if unmet
                         (skipped-results (resolved-tests entry) :unobservable
@@ -1555,7 +1592,10 @@
       (make-run :id run-id :subject (subject-id subject)
                 :version (resolve-subject-version catalog subject)
                 :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level
-                :routes (session-routes session probe) :probe (remove-plist-key probe :da1-control)
+                :routes (append (session-routes session probe)
+                                (when (some (lambda (result) (and (consp (result-observed result)) (eq :glyph (first (result-observed result))))) results)
+                                  '(:glyph)))
+                :probe (remove-plist-key probe :da1-control)
                 :standard-id (standard-id (find-standard catalog standard-id))
                 :environment environment :e2e e2e :results results))))
 

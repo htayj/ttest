@@ -10,6 +10,7 @@
                  [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS]
                  [--watchdog SECONDS] [--case ID ...] [--render-profile m3-static|m3-blink|m4-glyph]
        ttest glyph-atlas build|check [--out DIR]
+       ttest glyph-counts [--root DIR]
        ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
                           --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
        ttest validate
@@ -654,6 +655,15 @@
                                  root (uiop:ensure-directory-pathname fonts)))
       0)))
 
+(defun command-glyph-counts (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("root"))
+    (expect-positionals positionals 0 "glyph-counts")
+    (let* ((directory (getf options :root))
+           (catalog (if directory (load-catalog (uiop:ensure-directory-pathname (user-pathname directory)))
+                        (load-catalog))))
+      (call-with-data-printing (lambda () (write (glyph-counts catalog)) (terpri)))))
+  0)
+
 (defun dispatch-command (argv)
   (let ((command (first argv))
         (arguments (rest argv)))
@@ -667,6 +677,7 @@
           ((string= command "score") (command-score arguments))
           ((string= command "known") (command-known arguments))
           ((string= command "library") (command-library arguments))
+          ((string= command "glyph-counts") (command-glyph-counts arguments))
           ((string= command "glyph-atlas") (command-glyph-atlas arguments))
           ((string= command "e2e-baseline") (command-e2e-baseline arguments))
           ((string= command "report") (command-report arguments))
@@ -738,6 +749,7 @@
                                :include-draft (getf options :include-draft) :max-level (getf options :max-level)
                                :prerequisite-outcomes prerequisites :run-id (getf plan :instance)
                                :environment (getf admission :environment)
+                               :semantic-config (getf (getf admission :admission) :semantic-config)
                                :e2e (list :schema 1 :plan-hash (e2e-data-hash plan) :aggregate (getf plan :run)
                                           :launch-sha256 (getf plan :launch-sha256)
                                           :raw-config-hashes (mapcar (lambda (item) (list (file-namestring (first item)) (second item)))

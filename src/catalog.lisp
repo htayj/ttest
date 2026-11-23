@@ -437,15 +437,15 @@
 (defparameter *step-kinds*
   '(:send :expect-cursor :expect-reply :expect-no-reply :expect-grid :snapshot :show-observation
     :via :expect-mode :expect-status :expect-invalid-status :expect-cursor-report :expect-tab-stops
-    :expect-checksum :detect :input :expect-link :printer-mark :expect-printer :expect-width :expect-golden))
+    :expect-checksum :detect :input :expect-link :printer-mark :expect-printer :expect-width :expect-golden :expect-glyph))
 
 (defparameter *assertion-step-kinds*
   '(:expect-cursor :expect-reply :expect-no-reply :expect-grid :expect-mode :expect-status
     :expect-invalid-status :expect-cursor-report :expect-tab-stops :expect-checksum
-    :input :expect-link :expect-printer :expect-width :expect-golden))
+    :input :expect-link :expect-printer :expect-width :expect-golden :expect-glyph))
 
 (defparameter *step-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply
-    :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels))
+    :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels :glyph))
 
 (defparameter *step-mode-states*
   '(:set :reset :permanently-set :permanently-reset :not-recognised))
@@ -952,6 +952,113 @@
                       (t (typep value '(or string integer))))
               (return-from subject-bindings-problem "invalid :claim-bindings parameter value"))))))))
 
+(defun glyph-clause-options (clause)
+  (and (consp clause) (proper-list-p clause)
+       (case (first clause)
+         (:cell (nthcdr 4 clause))
+         (:row (nthcdr 3 clause))
+         (:block (cddr clause)))))
+
+(defun glyph-space-p (character)
+  (let ((code (char-code character)))
+    (or (member code '(32 #xa0 #x1680 #x2028 #x2029 #x202f #x205f #x3000))
+        (<= #x2000 code #x200a))))
+
+(defun glyph-clauses-problem (clauses geometry)
+  (handler-case
+      (let ((windows nil))
+        (unless clauses (error "No glyph predicates"))
+        (dolist (clause clauses)
+          (let ((options (glyph-clause-options clause)))
+            (unless (and (recognized-plist-p options '(:versus :about :written-once))
+                         (member :versus options) (proper-list-p (getf options :versus))
+                         (eq :visible (getf options :about)) (eq t (getf options :written-once)))
+              (error "Glyph clauses require :versus, :about :visible and :written-once t, without attributes")))
+          (when (and (eq :block (first clause)) (not (and (consp (second clause)) (rest (second clause)))))
+            (error "A joint glyph block needs at least two rows"))
+          (let* ((block (glyph-compile-block clause geometry)) (window (glyph-block-window block)))
+            (when (loop for candidate in (glyph-block-candidates block) thereis
+                        (some (lambda (write) (some #'glyph-space-p (glyph-write-text write)))
+                              (glyph-candidate-writes candidate)))
+              (error "Glyph candidates cannot contain spaces"))
+            (when (some (lambda (prior) (glyph-windows-overlap-p prior window)) windows)
+              (error "Overlapping glyph predicates must form a joint block"))
+            (push window windows)))
+        nil)
+    (error (condition) (format nil "~A" condition))))
+
+(defun glyph-group-clauses (group)
+  (rest (find :expect-glyph (rest group) :key #'first)))
+
+(defun glyph-text-predicates (clauses)
+  (loop for clause in clauses append
+        (case (first clause)
+          (:block (copy-list (second clause)))
+          (:row (list (subseq clause 0 3)))
+          (:cell (list (subseq clause 0 4))))))
+
+(defun glyph-group-problem (group grid geometry)
+  (let* ((steps (rest group))
+         (cursor (and (eq :expect-cursor (caar steps)) (cdar steps)))
+         (clauses (glyph-group-clauses group))
+         (grid-steps (rest grid))
+         (predicates (loop for step in grid-steps append (copy-list (rest step))))
+         (text (remove :cursor predicates :key #'first)))
+    (cond ((not (equal (mapcar #'first steps)
+                      (if cursor '(:expect-cursor :expect-glyph) '(:expect-glyph))))
+           "Glyph needs one :expect-glyph, optionally preceded by :expect-cursor")
+          ((or (not grid-steps) (not (every (lambda (step) (eq :expect-grid (first step))) grid-steps)))
+           "Glyph must be paired with a preceding :grid group of grid predicates")
+          ((glyph-clauses-problem clauses geometry))
+          ((not (and (equal (remove-if-not (lambda (clause) (eq :cursor (first clause))) predicates)
+                            (when cursor (list (cons :cursor cursor))))
+                     (equal text (glyph-text-predicates clauses))))
+           "Glyph group must cover every paired grid predicate in order, including the cursor, without attributes"))))
+
+(defun glyph-forbidden-send-p (forms)
+  (handler-case
+      (some (lambda (control)
+              (let ((final (control-final control)) (params (control-params control)))
+                (case (control-kind control)
+                  (:esc (string= "#" (control-intermediate control)))
+                  (:csi (or (eql final #\r)
+                            (and (equal "?" (control-private control))
+                                 (or (and (eql final #\h) (intersection params '(3 5 6)))
+                                     (and (eql final #\l) (member 3 params)))))))))
+            (feed-parser (make-reply-parser) (encode-forms forms)))
+    (ttest-error () t)))
+
+(defun glyph-case-group (steps)
+  (loop for step in steps thereis
+        (when (and (consp step) (eq :via (first step)))
+          (find-if (lambda (group)
+                     (let ((route (and (consp group) (first group))))
+                       (or (eq route :glyph) (and (listp route) (member :glyph route))))) (rest step)))))
+
+(defun glyph-case-problem (test)
+  (let* ((steps (case-steps test))
+         (group (glyph-case-group steps))
+         (geometry (ttest-case-geometry test)))
+    (when (or group (find :expect-glyph (observer-steps steps) :key #'first))
+      (or (loop for (step . later) on steps thereis
+                (cond ((eq :expect-glyph (first step)) ":expect-glyph is only allowed inside :glyph")
+                      ((eq :via (first step))
+                       (loop for (route . inner) in (rest step)
+                             for prefix = nil then (cons previous prefix)
+                             for previous in (rest step)
+                             thereis
+                             (cond ((eq route :glyph)
+                                    (or (unless (and (eq previous (car (last (rest step))))
+                                                     (every (lambda (after) (eq :send (first after))) later))
+                                          "Glyph must be the last branch and the last observing step")
+                                        (glyph-group-problem previous (assoc :grid prefix)
+                                                             (if (equal geometry '(:probe)) '(24 80) geometry))))
+                                   ((or (and (listp route) (member :glyph route))
+                                        (find :expect-glyph inner :key #'first))
+                                    ":expect-glyph is only allowed inside a standalone :glyph route"))))))
+          (when (glyph-forbidden-send-p (step-send-forms (append steps (ttest-case-restore test))))
+            "Glyph case contains a forbidden send")))))
+
 (defun step-problem (step-form)
   (if (not (and (consp step-form) (proper-list-p step-form)
                 (member (first step-form) *step-kinds*)))
@@ -974,6 +1081,8 @@
           (:expect-no-reply
            (when arguments
              (format nil "~S takes no arguments" step-form)))
+          (:expect-glyph
+           (unless arguments (format nil "~S needs one or more glyph clauses" step-form)))
           (:expect-grid
            (unless (and arguments (every #'grid-clause-p arguments))
              (format nil "~S needs one or more (:row R TEXT), (:cell R C TEXT) or (:cursor R C) clauses"
@@ -1076,7 +1185,9 @@
                                           (third step-form)))))))
                    (dolist (problem (list (observation-order-problem test)
                                           (duplicate-snapshot-problem test)
-                                          (printer-marks-problem test)))
+                                          (printer-marks-problem test)
+                                          (unless (some #'step-problem (case-steps test))
+                                            (glyph-case-problem test))))
                      (when problem (error-at (ttest-case-id test) "~A" problem)))
                    (dolist (step-form (append (ttest-case-setup test) (ttest-case-steps test)
                                               (ttest-case-restore test)))
@@ -1180,6 +1291,10 @@
                      (not (member :grid (behaviour-observability behaviour))))
             (error-at id "tests use :expect-grid but :observability ~S does not list :grid"
                       (behaviour-observability behaviour)))
+          (when (and (some (lambda (test) (glyph-case-group (case-steps test))) (behaviour-tests behaviour))
+                     (not (and (member :glyph (behaviour-observability behaviour))
+                               (member :grid (behaviour-observability behaviour)))))
+            (error-at id "glyph tests require :grid and :glyph in :observability"))
           (check-sources id (behaviour-sources behaviour))))
       (dolist (override (all-overrides catalog))
         (let* ((in (override-in override))
@@ -1201,6 +1316,11 @@
                                    :test #'string=)
                        (error-at where "~A is not in eff(~A)" of in)))))
           (check-tests where (override-tests override))
+          (when (some (lambda (test) (glyph-case-group (case-steps test))) (override-tests override))
+            (let ((behaviour (gethash of (catalog-behaviours catalog))))
+              (unless (and behaviour (member :grid (behaviour-observability behaviour))
+                           (member :glyph (behaviour-observability behaviour)))
+                (error-at where "glyph overrides require :grid and :glyph in the behaviour's :observability"))))
           (check-sources where (override-sources override))
           (check-exemplar where (override-exemplar override) in)
           (when (override-tests override)

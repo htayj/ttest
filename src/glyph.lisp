@@ -320,11 +320,14 @@
         (values (getf a :decision) nil)
         (values :unobservable :cold-disagreement))))
 
+(defun glyph-scoring-subject-p (subject-id)
+  (member subject-id '("xterm" "xterm-102" "xterm-220" "xterm-320" "xterm-420" "xterm-520"
+                       "xterm-525" "xterm-220-udk" "tmux-in-xterm") :test #'equal))
+
 (defun glyph-conformance-outcome (observation policy &key subject-id)
   (ecase policy
     (:u1-d :unobservable)
-    (:u1-c (if (and (member subject-id '("xterm" "xterm-102" "xterm-220" "xterm-320" "xterm-420" "xterm-520"
-                                         "xterm-525" "xterm-220-udk" "tmux-in-xterm") :test #'equal)
+    (:u1-c (if (and (glyph-scoring-subject-p subject-id)
                     (eq :two-level (getf observation :class)) (getf observation :anchored)
                     (equal '(:in-frame :raster) (getf observation :oracles)))
                (getf observation :decision) :unobservable))))
