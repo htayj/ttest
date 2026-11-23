@@ -40,4 +40,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt520/cursor/decscusr-zero-selects-blinking-block` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt510 · home `dec-vt520` · sequences `DECSCUSR: CSI 0  q`</sub>
+<sub>`dec-vt520/cursor/decscusr-zero-selects-blinking-block` · status verified-provisional · origin dec-vt510 · home `dec-vt520` · sequences `DECSCUSR: CSI 0  q`</sub>

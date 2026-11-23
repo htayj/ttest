@@ -24,6 +24,8 @@ Captured on **xterm acting as a colour VT525 (stand-in)** <sub>`xterm-525 412` �
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt520-colour-decatc-assigns-attribute-colours) | DEC VT520 / VT525 (DEC Level 5) | ➖ not-applicable | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt520-colour-decatc-assigns-attribute-colours) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/colour/decatc-assigns-attribute-colours--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5, DECATC—Alternate Text Color, p. 5-22
@@ -35,4 +37,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt520/colour/decatc-assigns-attribute-colours` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt520 · home `dec-vt520` · sequences `DECATC: CSI Ps1;Pf;Pb, }`</sub>
+<sub>`dec-vt520/colour/decatc-assigns-attribute-colours` · status verified-provisional · origin dec-vt520 · home `dec-vt520` · sequences `DECATC: CSI Ps1;Pf;Pb, }`</sub>

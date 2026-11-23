@@ -32,7 +32,7 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#ecma-48-cursor-cnl-moves-to-start-of-later-line) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/ecma-48/cursor/cnl-moves-to-start-of-later-line--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/ecma-48/cursor/cnl-moves-to-start-of-later-line--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#ecma-48-cursor-cnl-moves-to-start-of-later-line) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-48/cursor/cnl-moves-to-start-of-later-line--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/ecma-48/cursor/cnl-moves-to-start-of-later-line--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [xterm-420--ecma-48](../../../../results/matrix/xterm-420--ecma-48.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+Selected cold-run evidence: [xterm-420--ecma-48](../../../../results/matrix/xterm-420--ecma-48.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## Sources
 

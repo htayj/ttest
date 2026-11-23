@@ -21,8 +21,8 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt520                    100% (116/116)     94.3% (116/123)    124   116     0     0     0     7     1     0
-  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt520                    100% (126/126)     94.7% (126/133)    135   126     0     0     0     7     2     0
+  dec-vt520 (own)              100% (10/10)       100% (10/10)        11    10     0     0     0     0     1     0
   dec-vt420 (own)              100% (31/31)       100% (31/31)        31    31     0     0     0     0     0     0
   dec-vt320 (own)              100% (15/15)       100% (15/15)        15    15     0     0     0     0     0     0
   dec-vt220 (own)              100% (22/22)       100% (22/22)        23    22     0     0     0     0     1     0
@@ -32,12 +32,12 @@ provisional set (verified + verified-provisional + draft)
   ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
   by DEC level (DA1 claims Level 5)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 100% (33/33)       82.5% (33/40)       40    33     0     0     0     7     0     0
+  L1 dec-vt102                 100% (34/34)       82.9% (34/41)       41    34     0     0     0     7     0     0
   L2 dec-vt220                 100% (25/25)       100% (25/25)        26    25     0     0     0     0     1     0
-  L3 dec-vt320                 100% (15/15)       100% (15/15)        15    15     0     0     0     0     0     0
-  L4 dec-vt420                 100% (43/43)       100% (43/43)        43    43     0     0     0     0     0     0
-  L5 dec-vt520                 —                  —                    0     0     0     0     0     0     0     0
-  cumulative L1–L5             100% (116/116)     94.3% (116/123)    124   116     0     0     0     7     1     0
+  L3 dec-vt320                 100% (16/16)       100% (16/16)        16    16     0     0     0     0     0     0
+  L4 dec-vt420                 100% (49/49)       100% (49/49)        49    49     0     0     0     0     0     0
+  L5 dec-vt520                 — (2/2, n<10)      100% (2/2)           3     2     0     0     0     0     1     0
+  cumulative L1–L5             100% (126/126)     94.7% (126/133)    135   126     0     0     0     7     2     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
@@ -132,7 +132,7 @@ behaviours
   pass             dec-vt100/modes/decscnm-is-a-mode                  verified-provisional
   pass             dec-vt100/modes/decanm-reset-enters-vt52-mode      Awaiting re-verification (recorded: verified)
   pass             dec-vt100/reports/cpr-honours-origin-mode          Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/reports/da1-vt100-parameters             Awaiting re-verification (recorded: verified-provisional), overridden in dec-vt520
+  pass             dec-vt100/reports/da1-vt100-parameters             verified-provisional, overridden in dec-vt520
   pass             dec-vt100/reset/ris-resets-margins-and-origin-mode verified-provisional
   pass             dec-vt100/reset/decaln-fills-screen-with-e         verified-provisional
   pass             dec-vt100/reset/decaln-resets-margins-and-origin-mode Awaiting re-verification (recorded: verified)
@@ -184,7 +184,7 @@ behaviours
   pass             dec-vt220/reset/decstr-keeps-cursor-position       verified-provisional
   pass             dec-vt220/reset/decstr-resets-origin-mode-and-margins verified-provisional
   pass             dec-vt220/reset/decstr-resets-saved-cursor         verified-provisional
-  pass             dec-vt320/level/da1-keeps-level-three-after-decscl Awaiting re-verification (recorded: verified-provisional), overridden in dec-vt520
+  pass             dec-vt320/level/da1-keeps-level-three-after-decscl verified-provisional, overridden in dec-vt520
   pass             dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset verified-provisional
   pass             dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset verified-provisional
   pass             dec-vt320/reports/decrqm-unknown-mode-answers-zero verified-provisional
@@ -231,15 +231,15 @@ behaviours
   pass             dec-vt420/reports/da3-reports-unit-id              verified-provisional
   pass             dec-vt420/scroll/decfi-scrolls-left-at-right-margin verified-provisional
   pass             dec-vt420/scroll/decbi-scrolls-right-at-left-margin verified-provisional
-  not-applicable   dec-vt520/colour/decatc-assigns-attribute-colours  Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt520/cursor/decscusr-zero-selects-blinking-block Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt520/cursor/decscusr-selects-block-styles     Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt520/cursor/decscusr-selects-underline-styles Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt520/level/decscl-sixty-five-selects-level-five Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt520/modes/decncsm-keeps-screen-on-column-change Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt520/reports/dectid-selects-primary-da-answer Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt520/reports/da2-identifies-vt520             Awaiting re-verification (recorded: verified-provisional)
-  pass             dec-vt520/tabs/decst8c-sets-stops-every-eight-columns Awaiting re-verification (recorded: verified-provisional)
+  not-applicable   dec-vt520/colour/decatc-assigns-attribute-colours  verified-provisional
+  pass             dec-vt520/cursor/decscusr-zero-selects-blinking-block verified-provisional
+  pass             dec-vt520/cursor/decscusr-selects-block-styles     verified-provisional
+  pass             dec-vt520/cursor/decscusr-selects-underline-styles verified-provisional
+  pass             dec-vt520/level/decscl-sixty-five-selects-level-five verified-provisional
+  pass             dec-vt520/modes/decncsm-keeps-screen-on-column-change verified-provisional
+  pass             dec-vt520/reports/dectid-selects-primary-da-answer verified-provisional
+  pass             dec-vt520/reports/da2-identifies-vt520             verified-provisional
+  pass             dec-vt520/tabs/decst8c-sets-stops-every-eight-columns verified-provisional
 
 known-gap ratchet: no mismatches
   prerequisite-blocked: 0 (not executed; not passes)

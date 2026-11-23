@@ -46,7 +46,7 @@ Captured on **xterm acting as a VT420 (stand-in)** <sub>`xterm-420 412` · run `
 
 ## In DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
 
-`dec-vt520` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
+`dec-vt520` replaces this behaviour's tests and description for this standard.<sub> Status: verified-provisional</sub>
 
 **Still identifying as a VT520 after switching to an older mode**
 

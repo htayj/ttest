@@ -197,7 +197,7 @@
         (e2e-x11-observe-events context))
     id))
 
-(defun e2e-x11-discover (context)
+(defun e2e-x11-discover (context &key (observe-events t))
   (let ((deadline (deadline-after 15))
         (pid (e2e-context-value context :pid))
         (name (or (e2e-context-value context :x11-class)
@@ -214,11 +214,12 @@
           (let* ((id (first ids)) (geometry (e2e-x11-window-geometry context id))
                  (window (list :pid pid :id id :class name :client (list 0 0 (third geometry) (fourth geometry))
                                :global geometry :scale 1 :mapped t :evidence '(:identity :pid-and-class))))
-            (setf (e2e-context-value context :window) window
-                  (e2e-context-value context :x11-event-buffer) ""
-                  (e2e-context-value context :x11-events)
-                  (e2e-launch-owned-program (list "stdbuf" "-oL" "xev" "-id" id "-event" "structure")
-                                       :output :stream :error-output :stream))
+            (setf (e2e-context-value context :window) window)
+            (when observe-events
+              (setf (e2e-context-value context :x11-event-buffer) ""
+                    (e2e-context-value context :x11-events)
+                    (e2e-launch-owned-program (list "stdbuf" "-oL" "xev" "-id" id "-event" "structure")
+                                             :output :stream :error-output :stream)))
             (return window))))
       (unless (plusp (seconds-until deadline)) (control-fail "Owned X11 window discovery timed out"))
       (sleep 0.02))))
@@ -748,11 +749,12 @@
          (progn
            (setf process (e2e-launch-owned-program (list "ttest-e2e-xevent" name) :context receiver
                                                    :output log :error-output (merge-pathnames "stderr.log" work)))
-           (e2e-x11-discover receiver)
+           (e2e-x11-discover receiver :observe-events nil)
            (setf (e2e-context-value receiver :text-rectangle)
                  (e2e-x11-text-rectangle receiver '(:geometry (24 80)))
                  (e2e-context-value receiver :x11-focus-sink)
                  (getf (e2e-context-value context :window) :id))
+           (e2e-xgeometry-start receiver)
            (flet ((action (value)
                     (let ((ack (e2e-x11-action nil receiver value)))
                       (unless (eq :ok (getf ack :status)) (control-fail "Receiver action failed: ~S" ack))))
@@ -804,6 +806,8 @@
                (setf (getf proofs :resize)
                      (list changed (observed :configure (lambda (event) (= 800 (getf event :width)))))))
              (action '(:kind :focus :target :sink)))
+           (write-data-forms (list (reverse (e2e-context-value receiver :xgeometry-records)))
+                             (merge-pathnames "geometry-events.lisp" work) :if-exists :error)
            (setf (e2e-context-value context :x11-focus-sink) (getf (e2e-context-value receiver :window) :id)
                  (e2e-context-value context :x11-focus-sink-process) process
                  process nil)
