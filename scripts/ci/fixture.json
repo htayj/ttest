@@ -1,0 +1,32 @@
+[
+  {
+    "id": "xterm-420",
+    "terminal": "xterm",
+    "watchdog": 140,
+    "subject": "xterm-420",
+    "standard": "ecma-48",
+    "cases": [
+      "ecma-48/reports/cpr-reply#reports-position",
+      "ecma-48/sgr/sgr-four-selects-underline#demo",
+      "ecma-48/sgr/sgr-five-selects-blink#demo"
+    ],
+    "captures": {
+      "ecma-48/sgr/sgr-four-selects-underline#demo": "png",
+      "ecma-48/sgr/sgr-five-selects-blink#demo": "gif-41"
+    }
+  },
+  {
+    "id": "kitty",
+    "terminal": "kitty",
+    "watchdog": 140,
+    "subject": "kitty",
+    "standard": "kitty-graphics-protocol",
+    "cases": [
+      "kitty-graphics-protocol/graphics/transmission-acknowledged#demo",
+      "kitty-graphics-protocol/graphics/query-rgb-replies#scored"
+    ],
+    "captures": {
+      "kitty-graphics-protocol/graphics/transmission-acknowledged#demo": "png"
+    }
+  }
+]
