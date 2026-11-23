@@ -9,7 +9,7 @@
        ttest e2e --terminal NAME --standard ID --out PATH [--subject ID] [--include-draft]
                  [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS]
                  [--watchdog SECONDS] [--case ID ...] [--render-profile m3-static|m3-blink|m4-glyph]
-       ttest glyph-atlas build|check [--out DIR]
+       ttest glyph-atlas build|check [--scaled] [--out DIR]
        ttest glyph-counts [--root DIR]
        ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
                           --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
@@ -640,7 +640,7 @@
     0))
 
 (defun command-glyph-atlas (arguments)
-  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("out"))
+  (multiple-value-bind (positionals options) (parse-arguments arguments :flags '("scaled") :options '("out"))
     (expect-positionals positionals 1 "glyph-atlas")
     (let* ((operation (first positionals))
            (fonts (uiop:getenv "TTEST_E2E_FONT_DIR"))
@@ -652,7 +652,7 @@
       (unless (and fonts (uiop:directory-exists-p fonts))
         (usage-fail "TTEST_E2E_FONT_DIR is required"))
       (format t "~A~%" (funcall (if (string= operation "build") #'glyph-atlas-build #'glyph-atlas-check)
-                                 root (uiop:ensure-directory-pathname fonts)))
+                                 root (uiop:ensure-directory-pathname fonts) :scaled (getf options :scaled)))
       0)))
 
 (defun command-glyph-counts (arguments)
