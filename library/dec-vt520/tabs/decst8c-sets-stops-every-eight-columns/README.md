@@ -24,6 +24,8 @@ Captured on **xterm acting as a VT520 (stand-in)** <sub>`xterm-520 412` · run `
 | [xterm acting as a VT520](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png"><img src="../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt520-tabs-decst8c-sets-stops-every-eight-columns) | DEC VT520 / VT525 (DEC Level 5) | ✅ pass | <a href="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png"><img src="../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.evidence/dec-vt520/tabs/decst8c-sets-stops-every-eight-columns--demo.png" alt="screenshot demo" width="240"></a> |
 
+Selected cold-run evidence: [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
 ## Sources
 
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECST8C—Set Tab at Every 8 Columns
@@ -34,4 +36,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt520/tabs/decst8c-sets-stops-every-eight-columns` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt510 · home `dec-vt520` · sequences `DECST8C: CSI ?5 W`</sub>
+<sub>`dec-vt520/tabs/decst8c-sets-stops-every-eight-columns` · status verified-provisional · origin dec-vt510 · home `dec-vt520` · sequences `DECST8C: CSI ?5 W`</sub>

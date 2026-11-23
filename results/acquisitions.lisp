@@ -5593,3 +5593,6 @@
 ("xterm-420/pairs/2026-11-22T023608Z-b465/run.lisp" :pair :declared-diagnostic)
 ("xterm-420/pairs/2026-11-22T032414Z-44f2/run.lisp" :pair :declared-diagnostic)
 ("xterm-420/pairs/2026-11-22T042740Z-865a/run.lisp" :pair :declared-diagnostic)
+("xterm-520/pairs/2026-11-22T211236Z-b63d/run.lisp" :pair :declared-diagnostic)
+("xterm-520/pairs/2026-11-22T222500Z-479a/run.lisp" :pair :declared-diagnostic)
+("xterm-525/pairs/2026-11-22T233538Z-edf7/run.lisp" :pair :declared-diagnostic)

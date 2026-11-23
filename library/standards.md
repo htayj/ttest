@@ -30,7 +30,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | DEC VT382 (Kanji / Hangul / Thai Level 3 terminals) | `dec-vt382` | hardware | 1 | stub | 0 | 181 |  |  |
 | DEC VT420 (DEC Level 4) | `dec-vt420` | hardware | 1 | draft | [36](README.md#dec-vt420) | 218 | verified-provisional: 31; draft: 3 |  |
 | DEC VT510 (Level 4 text terminal with PC/ANSI emulations) | `dec-vt510` | hardware | 1 | stub | 0 | 227 |  |  |
-| DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware | 1 | draft | [13](README.md#dec-vt520) | 238 | Awaiting re-verification: 9; draft: 2 |  |
+| DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware | 1 | draft | [13](README.md#dec-vt520) | 238 | verified-provisional: 9; draft: 2 |  |
 | DEC Sixel Graphics | `dec-sixel` | protocol | 2 | stub | 0 | 0 |  |  |
 | DEC ReGIS (Remote Graphic Instruction Set) | `dec-regis` | protocol | 2 | stub | 0 | 0 |  |  |
 | Sixel as implemented by modern emulators (DEC sixel plus the xterm deltas) | `sixel-modern` | protocol | 2 | stub | 0 | 1 |  |  |
