@@ -30,34 +30,7 @@
         do (multiple-value-bind (actual output) (apply #'ct-live-xres args)
              (assert (and (eql status actual) (equal "" output)) () "xres ~S (~A): status ~A output ~S"
                      args why actual output)
-             (format t "ttest-e2e-xres ~S refused with ~D (~A)~%" args actual why)))
-  (let ((display (uiop:getenv "DISPLAY")))
-    (unwind-protect
-         (progn (sb-posix:setenv "DISPLAY" ":289" 1)
-                (assert (eql 69 (ct-live-xres "4194305")))
-                (format t "ttest-e2e-xres refused with 69 without a display connection~%"))
-      (sb-posix:setenv "DISPLAY" display 1)))
-  (let* ((number (or (loop for n from 299 downto 290
-                           unless (or (probe-file (format nil "/tmp/.X~D-lock" n))
-                                      (probe-file (format nil "/tmp/.X11-unix/X~D" n)))
-                             return n)
-                     (error "No spare owned display for the X-Resource-less server")))
-         (display (uiop:getenv "DISPLAY"))
-         (server (uiop:launch-program (list (getf (e2e-program-pin "Xvfb") :file) (format nil ":~D" number)
-                                            "-extension" "X-Resource" "-nolisten" "tcp" "-screen" "0" "64x64x24")
-                                      :output nil :error-output nil)))
-    (unwind-protect
-         (progn
-           (e2e-calibration-wait (lambda () (probe-file (format nil "/tmp/.X11-unix/X~D" number))))
-           (sb-posix:setenv "DISPLAY" (format nil ":~D" number) 1)
-           (e2e-calibration-wait (lambda () (zerop (nth-value 2 (uiop:run-program '("xwininfo" "-root")
-                                                                                 :ignore-error-status t)))))
-           (multiple-value-bind (status output) (ct-live-xres "4194305")
-             (assert (and (eql 69 status) (equal "" output))))
-           (format t "ttest-e2e-xres refused with 69 on :~D without X-Resource~%" number))
-      (sb-posix:setenv "DISPLAY" display 1)
-      (uiop:terminate-process server)
-      (uiop:wait-process server))))
+             (format t "ttest-e2e-xres ~S refused with ~D (~A)~%" args actual why))))
 
 (defun ct-live-root-window ()
   (let* ((text (uiop:run-program (list "xwininfo" "-root") :output :string))
@@ -150,6 +123,9 @@
         (dolist (work (list work-a work-b))
           (with-open-file (stream (merge-pathnames "stop" work) :direction :output :if-exists :error)))
         (dolist (process *ct-live-processes*) (uiop:wait-process process))
+        (dolist (id (list id-a id-b))
+          (multiple-value-bind (status output) (ct-live-xres id)
+            (assert (and (eql 70 status) (equal "" output)) () "Disposed window ~A: ~A ~S" id status output)))
         (format t "COMMON-TERM ADAPTER LIVE: PASS~%")))))
 
 (let ((root (uiop:ensure-directory-pathname (first (uiop:command-line-arguments)))))

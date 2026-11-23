@@ -197,7 +197,7 @@
         (e2e-x11-observe-events context))
     id))
 
-(defun e2e-x11-discover (context &key (observe-events t))
+(defun e2e-x11-discover (context &key (observe-events t) verify-owner)
   (let ((deadline (deadline-after 15))
         (pid (e2e-context-value context :pid))
         (name (or (e2e-context-value context :x11-class)
@@ -213,7 +213,8 @@
         (when ids
           (let* ((id (first ids)) (geometry (e2e-x11-window-geometry context id))
                  (window (list :pid pid :id id :class name :client (list 0 0 (third geometry) (fourth geometry))
-                               :global geometry :scale 1 :mapped t :evidence '(:identity :pid-and-class))))
+                               :global geometry :scale 1 :mapped t :evidence
+                               (if verify-owner (funcall verify-owner context id pid) '(:identity :pid-and-class)))))
             (setf (e2e-context-value context :window) window)
             (when observe-events
               (setf (e2e-context-value context :x11-event-buffer) ""

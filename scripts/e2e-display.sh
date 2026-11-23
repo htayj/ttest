@@ -34,10 +34,15 @@ if [[ ${1:-} == --inside ]]; then
     exec bash "$(dirname -- "${BASH_SOURCE[0]}")/e2e-bus.sh" "$work" -- "$@"
 fi
 
-[[ $# -ge 6 ]] || { echo 'usage: e2e-display.sh WORK MIN MAX FONTCONFIG -- COMMAND [ARG...]' >&2; exit 64; }
+[[ $# -ge 6 ]] || { echo 'usage: e2e-display.sh WORK MIN MAX FONTCONFIG [--without-x-resource] -- COMMAND [ARG...]' >&2; exit 64; }
 work=$1 minimum=$2 maximum=$3 fonts=$4
 shift 4
-[[ $1 == -- ]] || exit 64
+extension_flags=
+if [[ $1 == --without-x-resource ]]; then
+    extension_flags=' -extension X-Resource'
+    shift
+fi
+[[ ${1:-} == -- ]] || exit 64
 shift
 [[ $work == /* && $fonts == /* && -f $fonts ]] || exit 64
 [[ $minimum =~ ^[0-9]{1,5}$ && $maximum =~ ^[0-9]{1,5}$ ]] || exit 64
@@ -75,5 +80,5 @@ directory=$PWD
 cd -- "$work/runtime"
 # The pinned wrapper evaluates -a immediately; -n keeps allocation inside the leased slot.
 exec ttest-e2e-supervisor --display-range "$minimum" "$maximum" -- xvfb-run -a -n "$selected" -w 0 -f "$work/runtime/Xauthority" -e "$work/logs/xvfb.log" \
-    -s "-screen 0 1920x1200x24 -dpi 96 -nolisten tcp -noreset -auth $authority" \
+    -s "-screen 0 1920x1200x24 -dpi 96 -nolisten tcp -noreset -auth $authority$extension_flags" \
     bash "$script" --inside "$selected" "$work" "$fonts" "$directory" "$@"
