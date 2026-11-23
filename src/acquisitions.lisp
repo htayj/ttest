@@ -46,7 +46,7 @@
          (problems '()))
     (flet ((problem (control &rest arguments)
              (push (apply #'format nil control arguments) problems)))
-      (unless (and e2e (eq t (getf e2e :admitted)) (eq :verified (getf e2e :cleanup)))
+      (unless (and (eql 2 (getf e2e :schema)) (eq t (getf e2e :admitted)) (eq :verified (getf e2e :cleanup)))
         (problem "it was not admitted with verified cleanup"))
       (unless (and (equal "common-term" (run-subject run)) (eq :tty (run-backend run))
                    (environment-p environment) (eq :common-term (getf environment :terminal)))
@@ -65,7 +65,10 @@
       (when e2e
         (dolist (text (common-term-policy-problems run directory)) (problem "~A" text)))
       (when repeat
-        (unless (and (eq :verified (getf (run-e2e repeat) :cleanup))
+        (unless (and (eql 2 (getf (run-e2e repeat) :schema))
+                     (eq :tty (run-backend repeat)) (equal "common-term" (run-subject repeat))
+                     (equal (run-standard-id run) (run-standard-id repeat))
+                     (eq :verified (getf (run-e2e repeat) :cleanup))
                      (equal (run-id run) (getf (run-e2e repeat) :paired-run))
                      (equal (run-version run) (run-version repeat))
                      (equal environment (run-environment repeat)))
@@ -73,9 +76,20 @@
         (dolist (text (common-term-policy-problems repeat directory)) (problem "~A" text))))
     (nreverse problems)))
 
+(defun reviewed-common-term-pair-p (path root)
+  (let ((reviews (probe-file (merge-pathnames "subjects/common-term/reviewed-pairs.lisp" root))))
+    (and reviews
+         (member (list (root-relative path root)
+                       :lock-sha256 (media-sha256 (merge-pathnames "flake.lock" root))
+                       :completion-sha256 (media-sha256 (e2e-completion-path path)))
+                 (read-data-file reviews) :test #'equal))))
+
 (defun refuse-unpublishable-common-term-run (run repeat path root)
-  (when (common-term-gui-run-p run)
+  (when (or (common-term-gui-run-p run) (and repeat (common-term-gui-run-p repeat))
+            (uiop:string-prefix-p "results/common-term/" (root-relative path root)))
     (let ((problems (common-term-publication-problems run repeat (uiop:pathname-directory-pathname path) root)))
+      (unless (and repeat (reviewed-common-term-pair-p path root))
+        (push "it is not the reviewed sealed pair at this lock" problems))
       (when problems
         (error 'ttest-error
                :message (format nil "~A is a common-term run that cannot be published from this tree: ~{~A~^; ~}"
@@ -94,6 +108,7 @@
           do (unless (and (= 4 (length parts))
                           (cond ((equal (second parts) "pairs")
                                  (and (= (length entry) 3) (eq kind :pair)
+                                      (or (not (common-term-gui-run-p run)) (eq purpose :cross-check))
                                       (member purpose '(:ratchet :declared-diagnostic :cross-check))))
                                 ((equal (second parts) "references") (= (length entry) 2)))
                           (equal (first parts) (run-subject run))

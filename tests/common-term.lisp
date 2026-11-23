@@ -21,7 +21,8 @@ common-term, a Common Lisp terminal, running on a private display with its built
 
 (defun common-term-policy-template ()
   (let ((hash (make-string 64 :initial-element #\a)))
-    (t::bitmap-cpu-policy-template '(:program "common-term") hash (list (list "src/fixture" hash))
+    (t::bitmap-cpu-policy-template '(:program "common-term" :file "/nix/store/fixture/bin/common-term")
+                                   hash (list (list "src/fixture" hash))
                                    '((:program "helper")
                                      (:program "ttest-e2e-xres" :file "/nix/store/fixture-xres/bin/ttest-e2e-xres")))))
 
@@ -59,7 +60,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
                    (loop for name in names for value in saved
                          do (if value (sb-posix:setenv name value 1) (sb-posix:unsetenv name)))))
            (evidence (namestring (merge-pathnames "font-evidence/" work))))
-      (is equal '("common-term" "--backend" "x11" "--renderer" "cpu" "--display" ":293" "--rows" "24" "--columns" "80"
+      (is equal '("/nix/store/fixture/bin/common-term" "--backend" "x11" "--renderer" "cpu" "--display" ":293" "--rows" "24" "--columns" "80"
                   "--title" "PolicyTest" "--class" "PolicyTest" "--"
                   "env" "-u" "ASDF_OUTPUT_TRANSLATIONS" "ASDF=/fixture/asdf.fasl"
                   "CL_SOURCE_REGISTRY=/fixture/registry//:" "PATH=/fixture/bin" "runner" "arg")
@@ -248,42 +249,54 @@ common-term, a Common Lisp terminal, running on a private display with its built
           (t::run-e2e run) e2e)
     run))
 
-(defun gate-policy (directory relative store)
-  (t::write-data-forms
-   (list (list :render-policy
-               (list :class :bitmap-cpu
-                     :terminal-package (list :file (format nil "~A/bin/common-term" store) :package (subseq store 44)
-                                             :program "common-term" :sha256 (make-string 64 :initial-element #\d)
-                                             :store store))))
-   (merge-pathnames relative directory)))
+(defun gate-role-policies (run role directory store)
+  (let* ((policy (t::canonical-semantic-config
+                  (list :render-policy
+                        (list :class :bitmap-cpu :terminal-package
+                              (list :file (format nil "~A/bin/common-term" store) :package (subseq store 44)
+                                    :program "common-term" :sha256 (make-string 64 :initial-element #\d) :store store)))))
+         (environment (t::run-environment run))
+         (instances (loop for result in (t::run-results run) for ordinal from 1
+                          for id = (format nil "~A/~D/~D" *gate-run-id* role ordinal)
+                          for path = (format nil "run.lisp.evidence/~A/semantic-config.lisp" id)
+                          for file = (merge-pathnames path directory)
+                          for record = (progn (t::write-data-forms (list policy) file)
+                                              (list :instance id :path path :sha256
+                                                    (t::semantic-config-fingerprint (first (t::read-data-file file)))))
+                          collect (list :id id :case (t::result-test-id result) :environment environment
+                                        :e2e (list :semantic-config record))))
+         (records (mapcar (lambda (i) (getf (getf i :e2e) :semantic-config)) instances)))
+    (setf (getf environment :semantic-config-sha256) (getf (first records) :sha256)
+          (getf (t::run-e2e run) :instances) instances
+          (getf (t::run-e2e run) :semantic-configs) records)
+    (mapcar (lambda (r) (getf r :path)) records)))
 
 (defun gate-pair (root catalog &key (version *gate-version*) (store *gate-store*) (policy-store store)
-                                    (repeat-store store) (admitted t) (cleanup :verified))
+                                    (repeat-store store) (admitted t) (cleanup :verified) (schema 2) (review t))
   (let* ((id *gate-run-id*)
          (directory (merge-pathnames (format nil "results/common-term/pairs/~A/" id) root))
          (path (merge-pathnames "run.lisp" directory))
          (repeat-path (merge-pathnames "run.lisp.repeat.lisp" directory))
-         (policy (format nil "run.lisp.evidence/~A/1/1/semantic-config.lisp" id))
-         (repeat-policy (format nil "run.lisp.evidence/~A/2/1/semantic-config.lisp" id))
-         (record (lambda (instance relative)
-                   (list (list :instance instance :path relative :sha256 (make-string 64 :initial-element #\c)))))
          (run (gate-run catalog id :version version :store store
-                                   :e2e (list :schema 1 :admitted admitted :cleanup cleanup
-                                              :semantic-configs (funcall record (format nil "~A/1/1" id) policy))))
+                                   :e2e (list :schema schema :admitted admitted :cleanup cleanup)))
          (repeat (gate-run catalog (format nil "~A-repeat" id) :version version :store repeat-store
-                                   :e2e (list :schema 1 :cleanup :verified :paired-run id
-                                              :semantic-configs (funcall record (format nil "~A/2/1" id) repeat-policy))))
-         (ids (mapcar #'t::result-test-id (t::run-results run))))
+                                   :e2e (list :schema schema :cleanup :verified :paired-run id)))
+         (ids (mapcar #'t::result-test-id (t::run-results run)))
+         (files (gate-role-policies run 1 directory policy-store))
+         (repeat-files (cons "run.lisp.repeat.lisp" (gate-role-policies repeat 2 directory repeat-store))))
     (gate-lock root)
-    (gate-policy directory policy policy-store)
-    (gate-policy directory repeat-policy repeat-store)
     (t::write-run repeat repeat-path)
-    (t::e2e-write-completion repeat-path (t::run-id repeat) ids (list "run.lisp.repeat.lisp" repeat-policy))
+    (t::e2e-write-completion repeat-path (t::run-id repeat) ids repeat-files)
     (t::write-run run path)
-    (t::e2e-write-completion path id ids (list "run.lisp" policy "run.lisp.repeat.lisp" repeat-policy
-                                               "run.lisp.repeat.lisp.complete.lisp"))
+    (t::e2e-write-completion path id ids (append (list "run.lisp" "run.lisp.repeat.lisp.complete.lisp") files repeat-files))
     (t::write-data-forms (list (list (format nil "common-term/pairs/~A/run.lisp" id) :pair :cross-check))
                          (merge-pathnames "results/acquisitions.lisp" root))
+    (when review
+      (t::write-data-forms
+       (list (list (t::root-relative path root)
+                   :lock-sha256 (t::media-sha256 (merge-pathnames "flake.lock" root))
+                   :completion-sha256 (t::media-sha256 (t::e2e-completion-path path))))
+       (merge-pathnames "subjects/common-term/reviewed-pairs.lisp" root)))
     path))
 
 (defun gate-catalog ()
@@ -381,3 +394,30 @@ common-term, a Common Lisp terminal, running on a private display with its built
           (fail (t::publish-e2e-generation run nil path catalog nil) t::protocol-error)
           (false (probe-file path))
           (false (probe-file (t::e2e-completion-path path))))))))
+
+(define-test common-term-publication-requires-the-reviewed-generation
+  :parent common-term-adapter
+  (let ((catalog (gate-catalog)))
+    (with-results-directory (root)
+      (gate-pair root catalog)
+      (gate-lock root :rev (concatenate 'string (subseq *gate-rev* 0 7) (make-string 33 :initial-element #\0)))
+      (gate-refused-everywhere root catalog "not the reviewed sealed pair"))
+    (with-results-directory (root)
+      (gate-pair root catalog)
+      (with-results-directory (other)
+        (gate-pair other catalog :review nil :store (substitute #\0 #\8 *gate-store* :count 1))
+        (gate-refused-everywhere other catalog "not the reviewed sealed pair")
+        (let ((relative "subjects/common-term/reviewed-pairs.lisp"))
+          (uiop:copy-file (merge-pathnames relative root) (ensure-directories-exist (merge-pathnames relative other))))
+        (gate-refused-everywhere other catalog "not the reviewed sealed pair")))
+    (with-results-directory (root)
+      (gate-pair root catalog :schema 1)
+      (gate-refused-everywhere root catalog "not admitted with verified cleanup"))
+    (with-results-directory (root)
+      (publication-tree root)
+      (let ((path (report-run-path root "common-term" "misfiled")))
+        (t::write-run (engine-run catalog) path)
+        (dolist (attempt (list (lambda () (t::latest-runs catalog root))
+                               (lambda () (t::current-scorecards catalog root))))
+          (let ((text (gate-refusal attempt)))
+            (true (and text (search "not a complete common-term window capture" text)) text)))))))

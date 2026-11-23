@@ -40,6 +40,25 @@
     (setf (getf wire :foreground) "bad")
     (false (t::environment-p (list* :wire-palette wire environment)))))
 
+(define-test bitmap-cpu-requires-locked-program :parent bitmap-cpu-policy
+  (let* ((store "/nix/store/00000000000000000000000000000000-common-term-fixture")
+         (other "/nix/store/11111111111111111111111111111111-common-term-fixture")
+         (pin (list :program "common-term" :store store :file (concatenate 'string store "/bin/common-term")
+                    :package "common-term-fixture" :sha256 (make-string 64 :initial-element #\a)))
+         (program-pin (symbol-function 't::e2e-program-pin))
+         (evaluator (symbol-function 't::bitmap-cpu-locked-output)))
+    (unwind-protect
+         (progn
+           (setf (symbol-function 't::bitmap-cpu-locked-output) (lambda () store)
+                 (symbol-function 't::e2e-program-pin) (lambda (program) (is equal "common-term" program) pin))
+           (is equal pin (t::bitmap-cpu-locked-program-pin))
+           (setf (getf pin :store) other (getf pin :file) (concatenate 'string other "/bin/common-term"))
+           (fail (t::bitmap-cpu-package) t::protocol-error)
+           (setf (getf pin :store) store (getf pin :file) (concatenate 'string store "/other/common-term"))
+           (fail (t::bitmap-cpu-package) t::protocol-error))
+      (setf (symbol-function 't::bitmap-cpu-locked-output) evaluator
+            (symbol-function 't::e2e-program-pin) program-pin))))
+
 (define-test bitmap-cpu-runtime-arguments :parent bitmap-cpu-policy
   (let* ((context (t::make-e2e-context :window-class "Fixture")) (exe "/nix/store/fixture/bin/sbcl")
          (core "/nix/store/fixture/launcher.core")

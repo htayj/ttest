@@ -29,17 +29,21 @@
   (or (position standard-id (catalog-standard-order catalog) :test #'string=)
       (length (catalog-standard-order catalog))))
 
+(defun read-loose-report-run (path root)
+  (let ((run (read-run path)))
+    (refuse-unpublishable-common-term-run run nil path root)
+    run))
+
 (defun latest-runs (catalog root)
   (let ((latest (make-hash-table :test 'equal)))
     (dolist (path (run-pathnames root))
-      (let* ((run (read-run path))
+      (let* ((run (read-loose-report-run path root))
              (key (progn (refuse-dev-run run path) (cons (run-subject run) (run-standard-id run))))
              (current (gethash key latest)))
         (when (or (null current) (newer-run-p run path (car current) (cdr current)))
           (setf (gethash key latest) (cons run path)))))
     (loop for (run . path) being the hash-values of latest
-          do (refuse-stale-engine-run run path root)
-             (refuse-unpublishable-common-term-run run nil path root))
+          do (refuse-stale-engine-run run path root))
     (sort (loop for (run . path) being the hash-values of latest
                 collect (list :run run :path path))
           (lambda (left right)
@@ -630,7 +634,7 @@
 (defun result-candidates (root)
   (let ((candidates '()))
     (dolist (path (run-pathnames root))
-      (let ((run (read-run path)))
+      (let ((run (read-loose-report-run path root)))
         (unless (getf (run-e2e run) :paired-run)
           (push (result-candidate root run path) candidates))))
     (map-acquisitions root (lambda (path run repeat purpose)
@@ -684,8 +688,7 @@
   (loop for (nil current) in selected
         for run = (getf current :run)
         do (check-run-backend run catalog)
-           (refuse-stale-engine-run run (getf current :path) root)
-           (refuse-unpublishable-common-term-run run nil (getf current :path) root))
+           (refuse-stale-engine-run run (getf current :path) root))
   selected)
 
 (defun current-card-path (key)

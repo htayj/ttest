@@ -6,8 +6,26 @@
 
 (defparameter *bitmap-cpu-font-sha256* "0d11d8ed0889a412fb6903710804643ad85858cc56905286cedae392a57255ca")
 
+(defvar *bitmap-cpu-locked-outputs* (make-hash-table :test #'equal))
+
+(defun bitmap-cpu-locked-output ()
+  (let* ((root (system-root))
+         (key (cons (namestring root)
+                    (loop for file in '("flake.lock" "flake.nix" "nix/common-term.nix" "nix/common-term-launch.sh"
+                                        "scripts/check-common-term-pin.sh") collect (media-sha256 (merge-pathnames file root))))))
+    (or (gethash key *bitmap-cpu-locked-outputs*)
+        (setf (gethash key *bitmap-cpu-locked-outputs*)
+              (nix-locked-output-path root "packages.x86_64-linux.common-term.outPath")))))
+
+(defun bitmap-cpu-locked-program-pin ()
+  (let* ((store (bitmap-cpu-locked-output))
+         (pin (e2e-program-pin "common-term")))
+    (unless (and (equal store (getf pin :store)) (equal (format nil "~A/bin/common-term" store) (getf pin :file)))
+      (control-fail "PATH does not resolve common-term to the locked flake output ~A" store))
+    pin))
+
 (defun bitmap-cpu-package ()
-  (let* ((pin (e2e-program-pin "common-term"))
+  (let* ((pin (bitmap-cpu-locked-program-pin))
          (root (uiop:ensure-directory-pathname (getf pin :store)))
          (info (com.inuoe.jzon:parse (merge-pathnames "share/common-term/provenance.json" root)))
          (deps (engine-json-field info "runtime" "deps"))

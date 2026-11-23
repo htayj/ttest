@@ -43,22 +43,25 @@
     (sb-int:character-decoding-error ()
       (error 'protocol-error :message (format nil "the engine sent invalid UTF-8 ~S" text)))))
 
-(defun nix-engine-out-path (root)
+(defun nix-locked-output-path (root attribute)
   (multiple-value-bind (output error-output status)
       (handler-case
           (uiop:run-program (list "nix" "--extra-experimental-features" "nix-command flakes"
                                   "eval" "--offline" "--raw" "--no-write-lock-file"
                                   (format nil "~A#~A" (uiop:native-namestring (uiop:ensure-directory-pathname root))
-                                          *common-term-engine-attribute*))
+                                          attribute))
                             :output :string :error-output :string :ignore-error-status t)
         (error (condition)
-          (transport-failure "Cannot evaluate the locked common-term engine package: ~A" condition)))
+          (transport-failure "Cannot evaluate locked output ~A: ~A" attribute condition)))
     (let ((path (string-trim '(#\Newline #\Space) (or output ""))))
       (unless (and (eql 0 status) (uiop:string-prefix-p "/nix/store/" path)
                    (notany (lambda (char) (member char '(#\Newline #\Space))) path))
-        (transport-failure "Cannot evaluate .#common-term-engine from ~A's locked inputs: ~A"
+        (transport-failure "Cannot evaluate ~A from ~A's locked inputs: ~A" attribute
                            (uiop:native-namestring root) (string-trim '(#\Newline #\Space) (or error-output ""))))
       path)))
+
+(defun nix-engine-out-path (root)
+  (nix-locked-output-path root *common-term-engine-attribute*))
 
 (defun locked-engine-package (root)
   (let* ((key (namestring (uiop:ensure-directory-pathname root)))
