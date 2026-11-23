@@ -49,6 +49,7 @@
             (pkgs.callPackage ./nix/e2e-xevent.nix { })
             (pkgs.callPackage ./nix/e2e-xgeometry.nix { })
             (pkgs.callPackage ./nix/e2e-xinput.nix { })
+            (pkgs.callPackage ./nix/e2e-xres.nix { })
             (pkgs.callPackage ./nix/e2e-wayland-receiver.nix { })
             pkgs.xterm
             pkgs.kitty
@@ -86,6 +87,8 @@
             pkgs.tesseract
           ] ++ pkgs.lib.optionals (hasGhosttyVt pkgs) [
             pkgs.libghostty-vt
+          ] ++ pkgs.lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
+            (commonTerm pkgs)
           ];
 
           TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";

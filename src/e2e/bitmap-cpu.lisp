@@ -40,16 +40,17 @@
 (defun bitmap-cpu-expected-policy ()
   (multiple-value-bind (terminal font hash) (bitmap-cpu-package)
     (let* ((sources (loop for path in '("src/e2e/bitmap-cpu.lisp" "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
+                                        "src/e2e/adapters/common-term.lisp"
                                         "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                                         "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/pixels.lisp"
                                         "src/common-term-engine.lisp"
                                         "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh"
                                         "scripts/e2e-supervisor.c" "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c"
-                                        "scripts/e2e-xinput.c" "scripts/capture-animation.sh")
+                                        "scripts/e2e-xinput.c" "scripts/e2e-xres.c" "scripts/capture-animation.sh")
                           collect (list path (media-sha256 (merge-pathnames path (system-root))))))
            (helpers (mapcar #'e2e-program-pin '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
                                                 "xdotool" "xclip" "import" "magick" "ttest-e2e-xevent"
-                                                "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo"
+                                                "ttest-e2e-xgeometry" "ttest-e2e-xinput" "ttest-e2e-xres" "xev" "xprop" "xwininfo"
                                                 "bash" "python3"))))
       (values (e2e-portable-policy-data (bitmap-cpu-policy-template terminal hash sources helpers)) font))))
 
