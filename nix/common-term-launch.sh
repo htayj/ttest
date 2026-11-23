@@ -23,8 +23,9 @@ export LISPTERM_GPU_RUNTIME='@deps@'
 export __EGL_VENDOR_LIBRARY_FILENAMES='@deps@/share/glvnd/egl_vendor.d/50_mesa.json'
 export LIBGL_DRIVERS_PATH='@deps@/lib/dri' GBM_BACKENDS_PATH='@deps@/lib/gbm'
 cd '@sourceRoot@'
-exec '@deps@/bin/sbcl' --no-userinit --no-sysinit --non-interactive \
-  --load scripts/bootstrap.lisp \
-  --eval '(asdf:load-system "common-term/launcher")' \
-  --eval '(common-term:main (uiop:command-line-arguments))' \
-  --end-toplevel-options "$@"
+if [[ '@launchArtefact@' == fasl ]]; then
+  export XDG_CACHE_HOME='@artefactRoot@/cache' LISPTERM_SBCL='@artefactRoot@/sbcl'
+  exec '@bash@' -p bin/common-term "$@"
+fi
+exec '@deps@/bin/sbcl' --core '@artefactRoot@/launcher.core' --no-userinit --no-sysinit --non-interactive \
+  --eval '(common-term:main (uiop:command-line-arguments))' --end-toplevel-options "$@"

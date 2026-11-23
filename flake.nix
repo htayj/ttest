@@ -23,6 +23,7 @@
         locked = lock.nodes.${lock.nodes.${lock.root}.inputs.common-term}.locked;
         inherit lockFile;
       };
+      commonTermFasl = pkgs: (commonTerm pkgs).override { launchArtefact = "fasl"; };
       commonTermEngine = pkgs: pkgs.callPackage ./nix/common-term-engine.nix {
         commonTerm = commonTerm pkgs;
       };
@@ -117,6 +118,7 @@
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
       } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
         common-term = commonTerm pkgs;
+        common-term-fasl = commonTermFasl pkgs;
         common-term-engine = commonTermEngine pkgs;
       });
 
@@ -364,9 +366,25 @@
         });
       } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
         common-term = pkgs.runCommand "ttest-common-term" {
-          nativeBuildInputs = [ pkgs.jq pkgs.ripgrep ];
+          nativeBuildInputs = [
+            pkgs.jq pkgs.ripgrep pkgs.python3 pkgs.strace pkgs.xvfb-run pkgs.xdotool
+            pkgs.xset pkgs.setxkbmap pkgs.imagemagick pkgs.dbus pkgs.xauth pkgs.util-linux
+            (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+          ];
         } ''
-          bash ${./tests/common-term-package.sh} ${commonTerm pkgs} ${lockFile} ${./scripts/check-common-term-pin.sh}
+          bash ${./tests/common-term-package.sh} ${commonTerm pkgs} ${lockFile} ${./scripts/check-common-term-pin.sh} core
+          bash ${./tests/common-term-package.sh} ${commonTermFasl pkgs} ${lockFile} ${./scripts/check-common-term-pin.sh} fasl
+          cp ${./scripts/e2e-display.sh} e2e-display.sh
+          cp ${./scripts/e2e-bus.sh} e2e-bus.sh
+          export XDG_CACHE_HOME="$TMPDIR/slot-cache"
+          live=${./tests/common-term-launch-live.py}
+          for package in ${commonTerm pkgs} ${commonTermFasl pkgs}; do
+            role=$(jq -er .runtime.launchArtefact "$package/share/common-term/provenance.json")
+            mkdir "$TMPDIR/$role"
+            bash e2e-display.sh "$TMPDIR/display-$role" 290 299 ${e2eFonts pkgs}/fonts.conf -- \
+              python3 -I "$live" "$package/bin/common-term" "$TMPDIR/$role" 20 --trace-first > "$role.jsonl"
+          done
+          python3 -I "$live" --compare 20 core.jsonl fasl.jsonl
           touch "$out"
         '';
         common-term-engine = pkgs.runCommand "ttest-common-term-engine"
