@@ -9,6 +9,17 @@
       (control-fail "common-term needs a local numbered X display"))
     display))
 
+(defparameter *common-term-runtime-variables* '("ASDF" "ASDF_OUTPUT_TRANSLATIONS" "CL_SOURCE_REGISTRY" "PATH"))
+
+(defun common-term-child-environment ()
+  (let ((unset nil) (set nil))
+    (dolist (name *common-term-runtime-variables*)
+      (let ((value (uiop:getenv name)))
+        (if value
+            (push (format nil "~A=~A" name value) set)
+            (setf unset (append unset (list "-u" name))))))
+    (append (list "env") unset (nreverse set))))
+
 (defmethod e2e-launch-spec ((adapter (eql :common-term)) subject context runner-argv)
   (declare (ignore subject))
   (unless (e2e-context-value context :render-policy)
@@ -18,7 +29,8 @@
                  (equal (e2e-context-value context :font-evidence-id) (bitmap-cpu-directory-id evidence)))
       (control-fail "common-term font evidence directory is missing or replaced"))
     (common-term-e2e-display)
-    (let ((spec (e2e-x11-spec adapter context (append (cons "common-term" (bitmap-cpu-flags context)) runner-argv)
+    (let ((spec (e2e-x11-spec adapter context (append (cons "common-term" (bitmap-cpu-flags context))
+                                                      (common-term-child-environment) runner-argv)
                               :paste :shift-insert)))
       (setf (getf spec :env)
             (append (getf spec :env) (list (cons "LISPTERM_FONT_EVIDENCE" (namestring evidence)))))

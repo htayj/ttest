@@ -47,10 +47,22 @@ common-term, a Common Lisp terminal, running on a private display with its built
   (with-common-term-context (context work)
     (fail (t::e2e-launch-spec :common-term nil context '("runner")) t::protocol-error)
     (t::e2e-build-x11-policy :common-term nil context)
-    (let* ((spec (t::e2e-launch-spec :common-term nil context '("runner" "arg")))
+    (let* ((names '("ASDF" "ASDF_OUTPUT_TRANSLATIONS" "CL_SOURCE_REGISTRY" "PATH"))
+           (saved (mapcar #'uiop:getenv names))
+           (spec (unwind-protect
+                      (progn
+                        (sb-posix:setenv "ASDF" "/fixture/asdf.fasl" 1)
+                        (sb-posix:unsetenv "ASDF_OUTPUT_TRANSLATIONS")
+                        (sb-posix:setenv "CL_SOURCE_REGISTRY" "/fixture/registry//:" 1)
+                        (sb-posix:setenv "PATH" "/fixture/bin" 1)
+                        (t::e2e-launch-spec :common-term nil context '("runner" "arg")))
+                   (loop for name in names for value in saved
+                         do (if value (sb-posix:setenv name value 1) (sb-posix:unsetenv name)))))
            (evidence (namestring (merge-pathnames "font-evidence/" work))))
       (is equal '("common-term" "--backend" "x11" "--renderer" "cpu" "--display" ":293" "--rows" "24" "--columns" "80"
-                  "--title" "PolicyTest" "--class" "PolicyTest" "--" "runner" "arg")
+                  "--title" "PolicyTest" "--class" "PolicyTest" "--"
+                  "env" "-u" "ASDF_OUTPUT_TRANSLATIONS" "ASDF=/fixture/asdf.fasl"
+                  "CL_SOURCE_REGISTRY=/fixture/registry//:" "PATH=/fixture/bin" "runner" "arg")
           (getf spec :argv))
       (is equal (append (t::e2e-owned-environment context) (list (cons "LISPTERM_FONT_EVIDENCE" evidence)))
           (getf spec :env))
