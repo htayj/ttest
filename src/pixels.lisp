@@ -166,6 +166,10 @@
                                                   palette)))))
                                  (position (reduce #'max counts) counts))))))
 
+(defun rgba-at-equal-p (left right offset &optional (right-offset offset))
+  (loop for channel below 4
+        always (= (aref left (+ offset channel)) (aref right (+ right-offset channel)))))
+
 (defun compare-pixel-images (baseline actual method &key cell-size palette)
   (unless (and (= (pixel-image-width baseline) (pixel-image-width actual))
                (= (pixel-image-height baseline) (pixel-image-height actual)))
@@ -173,9 +177,7 @@
   (ecase method
     (:rgba-exact
      (let ((different (loop for offset from 0 below (length (pixel-image-rgba baseline)) by 4
-                            unless (loop for channel below 4
-                                         always (= (aref (pixel-image-rgba baseline) (+ offset channel))
-                                                   (aref (pixel-image-rgba actual) (+ offset channel))))
+                            unless (rgba-at-equal-p (pixel-image-rgba baseline) (pixel-image-rgba actual) offset)
                               collect (/ offset 4))))
        (values (if different :visual-mismatch :visual-match) different)))
     (:palette-cells
@@ -280,3 +282,69 @@
           (when (= attempt 3) (error "Capture remained blank after bounded retries"))
           (funcall pause (nth attempt '(100 200 400)))
           (incf attempt))))))
+
+(defun pixel-image-size-equal-p (left right)
+  (and (= (pixel-image-width left) (pixel-image-width right))
+       (= (pixel-image-height left) (pixel-image-height right))))
+
+(defun pixel-images-equal-p (left right)
+  (and (pixel-image-size-equal-p left right)
+       (equalp (pixel-image-rgba left) (pixel-image-rgba right))))
+
+(defun differing-pixel-count (left right &optional region)
+  (when region
+    (setf left (pixel-region left region) right (pixel-region right region)))
+  (unless (pixel-image-size-equal-p left right) (error "Image dimensions differ"))
+  (let ((a (pixel-image-rgba left)) (b (pixel-image-rgba right)))
+    (loop for offset from 0 below (length a) by 4 count (not (rgba-at-equal-p a b offset)))))
+
+(defun cell-window-pixels (image window cell-size)
+  (pixel-region image (cell-region-pixels window cell-size)))
+
+(defun background-only-p (image background &optional region)
+  (not (pixel-image-nonblank-p image background region)))
+
+(defun two-level-p (image foreground background)
+  (let ((rgba (pixel-image-rgba image))
+        (fg (coerce foreground 'vector)) (bg (coerce background 'vector)))
+    (loop for offset from 0 below (length rgba) by 4
+          always (or (rgba-at-equal-p rgba fg offset 0) (rgba-at-equal-p rgba bg offset 0)))))
+
+(defun solid-pixel-image (width height color)
+  (let ((rgba (make-array (* 4 width height) :element-type 'octet))
+        (pixel (coerce color 'vector)))
+    (loop for offset from 0 below (length rgba) by 4 do (replace rgba pixel :start1 offset))
+    (make-pixel-image :width width :height height :rgba rgba)))
+
+(defun read-pbm-mask (stream)
+  (labels ((white-p (byte) (member byte '(9 10 11 12 13 32)))
+           (content-byte ()
+             (loop for byte = (read-byte stream nil) do
+               (cond ((null byte) (return nil))
+                     ((= byte 35)
+                      (loop for next = (read-byte stream nil) until (or (null next) (= next 10))))
+                     ((not (white-p byte)) (return byte)))))
+           (token ()
+             (let ((first (or (content-byte) (error "Incomplete PBM header"))))
+               (coerce (loop for byte = first then (read-byte stream nil)
+                             until (or (null byte) (white-p byte)) collect (code-char byte)) 'string))))
+    (let* ((magic (token))
+           (width (parse-integer (token))) (height (parse-integer (token))))
+      (unless (and (member magic '("P1" "P4") :test #'string=)
+                   (<= 1 width 8192) (<= 1 height 8192) (<= (* width height) 16777216))
+        (error "Invalid PBM format or dimensions"))
+      (let ((mask (make-array (list height width) :element-type 'bit))
+            (plain (string= magic "P1")))
+        (dotimes (y height)
+          (if plain
+              (dotimes (x width)
+                (setf (aref mask y x) (case (content-byte) (48 0) (49 1) (otherwise (error "Invalid PBM bit")))))
+              (loop for start from 0 below width by 8 for byte = (read-byte stream)
+                    do (loop for x from start below (min width (+ start 8))
+                             do (setf (aref mask y x) (ldb (byte 1 (- 7 (- x start))) byte))))))
+        (when (if plain (content-byte) (read-byte stream nil)) (error "Trailing PBM raster data"))
+        mask))))
+
+(defun load-pbm (path)
+  (with-open-file (stream path :element-type 'octet)
+    (read-pbm-mask stream)))

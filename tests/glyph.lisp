@@ -1,0 +1,470 @@
+(in-package #:ttest/tests)
+
+(define-test glyph)
+
+(defparameter *glyph-test-background* '(0 0 0 255))
+(defparameter *glyph-test-foreground* '(255 255 255 255))
+(defparameter *glyph-test-cell-size* '(4 4))
+
+(defun glyph-test-frame (&optional (geometry '(24 40)))
+  (pixel-fixture (* 4 (second geometry)) (* 4 (first geometry))))
+
+(defun glyph-test-dot (image cell x y &optional (color *glyph-test-foreground*))
+  (destructuring-bind (row col) cell
+    (replace (t::pixel-image-rgba image) (coerce color 'vector)
+             :start1 (* 4 (+ (* 4 (1- col)) x (* (+ (* 4 (1- row)) y) (t::pixel-image-width image)))))))
+
+(defun glyph-test-paint (image cell shape)
+  (dolist (point (ecase shape
+                   (:p '((0 1) (1 1) (2 1) (3 1))) (:n '((1 2) (2 2) (2 3)))
+                   (:j '((1 0) (1 1) (1 2))) (:x '((0 0) (1 1) (2 2) (3 3)))
+                   (:park '((0 0) (0 1) (0 2) (0 3))) (:fiducial '((0 0) (0 1) (0 2) (0 3)))
+                   (:tofu '((0 0) (0 3) (3 0) (3 3))) (:pua '((0 0) (0 3) (3 0)))
+                   (:blank nil)))
+    (apply #'glyph-test-dot image cell point)))
+
+(defun glyph-test-picture (shape)
+  (let ((image (glyph-test-frame '(1 1)))) (glyph-test-paint image '(1 1) shape) image))
+
+(defun glyph-test-writes (image candidate shapes)
+  (loop for write in (t::glyph-candidate-writes candidate) for row-shapes in shapes
+        do (loop for cell in (t::glyph-write-cells write) for shape in row-shapes
+                 do (glyph-test-paint image cell shape))))
+
+(defun glyph-test-observation (&key (clause '(:cell 3 1 "─" :versus ("q")))
+                                    (shapes '(((:p)) ((:n)))) (target (first shapes)) mutate
+                                    (oracles '(:in-frame)) raster-maker (epochs '(0 0 0))
+                                    bad-park-cpr bad-fiducial-cpr bad-width allow-multilevel-p
+                                    (park-picture (glyph-test-picture :park)) (fiducial-picture (glyph-test-picture :fiducial))
+                                    (tofu (mapcar #'glyph-test-picture '(:tofu :pua))))
+  (let* ((s0 (glyph-test-frame)) (s1 (glyph-test-frame)) (s2 (glyph-test-frame)) (clean (glyph-test-frame))
+         (bg *glyph-test-background*) (fg *glyph-test-foreground*) (size *glyph-test-cell-size*)
+         (plan (t::plan-glyph (list clause) '(24 40) size s0 bg))
+         (block (first (t::glyph-plan-blocks plan))) (controls (t::glyph-block-controls block))
+         (park (t::glyph-plan-park plan)) (fiducial (t::glyph-plan-fiducial plan))
+         (references (make-hash-table :test #'equal))
+         (cprs (loop for (nil . candidate) in controls
+                     collect (mapcar #'t::glyph-write-cpr (t::glyph-candidate-writes candidate)))))
+    (loop for (region . candidate) in controls for candidate-shapes in shapes for cpr in cprs
+          do (glyph-test-writes clean candidate candidate-shapes)
+             (glyph-test-writes s2 candidate candidate-shapes)
+             (setf (gethash (t::glyph-reference-key region candidate) references)
+                   (t::record-glyph-reference clean s0 region candidate cpr size bg tofu)))
+    (dolist (image (list s1 s2))
+      (glyph-test-writes image (first (t::glyph-block-candidates block)) target)
+      (glyph-test-paint image park :park))
+    (glyph-test-paint s2 fiducial :fiducial)
+    (when mutate (funcall mutate s0 s1 s2 plan))
+    (when bad-width (incf (second (caar cprs))))
+    (t::evaluate-glyph plan s0 s1 s2 :foreground fg :background bg :tofu tofu
+                      :references references :cprs (list cprs) :oracles oracles :epochs epochs
+                      :rasters (when raster-maker (list (funcall raster-maker clean controls)))
+                      :allow-multilevel-p allow-multilevel-p
+                      :park-picture park-picture :fiducial-picture fiducial-picture
+                      :fiducial-cpr (list (first fiducial) (+ (second fiducial) (if bad-fiducial-cpr 2 1)))
+                      :park-cprs (list park (if bad-park-cpr (list (1- (first park)) (second park)) park)))))
+
+(defun glyph-test-block (observation) (first (getf observation :blocks)))
+
+(defun glyph-test-control-cell (plan index)
+  (first (t::glyph-write-cells
+          (first (t::glyph-candidate-writes (cdr (nth index (t::glyph-block-controls (first (t::glyph-plan-blocks plan))))))))))
+
+(defun glyph-test-replace-cell (image cell shape)
+  (dotimes (x 4) (dotimes (y 4) (glyph-test-dot image cell x y *glyph-test-background*)))
+  (glyph-test-paint image cell shape))
+
+(define-test glyph-planner
+  :parent glyph
+  (let* ((s0 (glyph-test-frame '(36 40))) (s1 (glyph-test-frame '(36 40)))
+         (geometry '(36 40)) (size *glyph-test-cell-size*) (bg *glyph-test-background*)
+         (clauses '((:cell 1 1 "q" :versus ("─")) (:row 5 "─│" :versus ("qx"))
+                    (:block ((:row 9 "───") (:row 10 "│")) :versus ((("qqq") ("x"))))))
+         (initial (t::plan-glyph clauses geometry size s0 bg)))
+    (is equal '((:cells 1 1 2 2) (:cells 4 1 6 40) (:cells 8 1 11 40))
+        (mapcar #'t::glyph-block-window (t::glyph-plan-blocks initial)))
+    (glyph-test-paint s0 (glyph-test-control-cell initial 0) :x)
+    (glyph-test-paint s1 (glyph-test-control-cell initial 1) :x)
+    (let* ((plan (t::plan-glyph clauses geometry size s0 bg :s1 s1))
+           (blocks (t::glyph-plan-blocks plan))
+           (control-regions (loop for block in blocks append (mapcar #'car (t::glyph-block-controls block))))
+           (windows (append control-regions (mapcar #'t::glyph-block-window blocks)
+                            (loop for marker in (list (t::glyph-plan-park plan) (t::glyph-plan-fiducial plan))
+                                  collect (t::glyph-ring (t::glyph-cell-window marker) geometry))))
+           (footprint (t::glyph-control-footprint plan)))
+      (is equal (t::glyph-plan-park initial) (t::glyph-plan-park plan))
+      (true (every (lambda (region) (and (t::glyph-window-blank-p s0 region size bg)
+                                        (t::glyph-window-blank-p s1 region size bg))) control-regions))
+      (true (loop for (region . others) on windows never
+                  (some (lambda (other) (t::glyph-windows-overlap-p region other)) others)))
+      (is = 15 (length footprint))
+      (is = (length footprint) (length (remove-duplicates footprint :test #'equal)))
+      (true (every (lambda (cell) (<= (first cell) 34)) (rest footprint)))
+      (true (< (second (first footprint)) 40)))
+    (is eq :no-room (nth-value 1 (t::plan-glyph '((:row 2 "q" :versus ("─"))) '(5 40) size
+                                               (glyph-test-frame '(5 40)) bg)))
+    (fail (t::plan-glyph '((:row 3 "───") (:row 4 "│")) geometry size s0 bg))
+    (true (t::plan-glyph '((:cell 3 1 "q") (:cell 3 10 "q")) geometry size (glyph-test-frame geometry) bg))))
+
+(define-test glyph-control-encoding
+  :parent glyph
+  (let ((prefix '(27 91 48 109 15 27 40 66 27 41 66)) (cpr '(27 91 54 110)))
+    (dolist (sample '(("q" (113)) ("─" (226 148 128)) ("─q£" (226 148 128 113 194 163))))
+      (is equal (append prefix '(27 91 49 50 59 52 72) (second sample) cpr)
+          (coerce (t::glyph-control-bytes (t::make-glyph-write :row 12 :column 4 :text (first sample))) 'list)))
+    (let* ((block (t::glyph-compile-block '(:block ((:row 3 "───") (:row 4 "│")) :versus ((("qqq") ("x")))) '(24 40)))
+           (joint (second (t::glyph-block-candidates block))))
+      (is equal (list (append prefix '(27 91 51 59 49 72 113 113 113) cpr)
+                      (append prefix '(27 91 52 59 49 72 120) cpr))
+          (mapcar (lambda (write) (coerce (t::glyph-control-bytes write) 'list)) (t::glyph-candidate-writes joint))))
+    (is equal (append '(27 91 50 52 59 51 57 72 27 91 55 109 32 27 91 48 109) cpr)
+        (coerce (t::glyph-fiducial-bytes '(24 39)) 'list))
+    (is equal (append '(27 91 50 52 59 49 72) cpr) (coerce (t::glyph-park-bytes '(24 1)) 'list))))
+
+(define-test glyph-verdict-table
+  :parent glyph
+  (let ((pass (glyph-test-observation)) (wrong (glyph-test-observation :target '((:n)))))
+    (is eq :pass (getf pass :decision))
+    (is = 4 (getf pass :tier))
+    (false (getf pass :anchored))
+    (is eq :fail (getf wrong :decision))
+    (is equal "q" (getf (glyph-test-block wrong) :candidate))
+    (is eq :unobservable (t::glyph-conformance-outcome pass :u1-d))
+    (is eq :unobservable (t::glyph-conformance-outcome pass :u1-c))
+    (is eq :pass (t::glyph-cold-agreement pass (copy-tree pass)))
+    (let ((different (copy-tree pass)))
+      (setf (getf (getf (first (getf different :blocks)) :hashes) :target) "different")
+      (is eq :cold-disagreement (nth-value 1 (t::glyph-cold-agreement pass different))))
+    (is eq :unobservable (t::glyph-cold-agreement pass wrong)))
+  (let ((out (t::evaluate-glyph nil nil nil nil)))
+    (is eq :route-absent (getf out :gate))
+    (false (getf out :executed)))
+  (dolist (target '(((:p)) ((:n))))
+    (let ((obs (glyph-test-observation :clause '(:cell 3 1 "─") :shapes '(((:p))) :target target)))
+      (is eq (if (equal target '((:p))) :pass :unobservable) (getf obs :decision))))
+  (let* ((clause '(:block ((:row 3 "───") (:row 4 "│")) :versus ((("qqq") ("x")) (("xxx") ("q")))))
+         (shapes '(((:p :p :p) (:j)) ((:n :n :n) (:x)) ((:x :x :x) (:n)))))
+    (is = 2 (getf (glyph-test-block (glyph-test-observation :clause clause :shapes shapes :target (third shapes))) :index))
+    (is eq :no-match (getf (glyph-test-block (glyph-test-observation :clause clause :shapes shapes
+                                                                    :target '((:p :p :p) (:x)))) :finding)))
+  (is eq :distinguishable (getf (glyph-test-block (glyph-test-observation :shapes '(((:p)) ((:p))))) :gate)))
+
+(define-test glyph-pixel-and-isolation-negatives
+  :parent glyph
+  (flet ((observed (mutate &rest opts) (apply #'glyph-test-observation :mutate mutate opts))
+         (local-gate (observation) (getf (glyph-test-block observation) :gate)))
+    (let* ((obs (observed (lambda (s0 s1 s2 plan)
+                            (declare (ignore s0 plan))
+                            (dolist (image (list s1 s2)) (glyph-test-dot image '(3 1) 0 1 '(254 255 255 255))))
+                          :allow-multilevel-p t))
+           (block (glyph-test-block obs)))
+      (is eq :no-match (getf block :finding))
+      (is = 1 (getf (getf block :diff-pixels) :tp))
+      (is eq :multilevel (getf obs :class)))
+    (is eq :context (local-gate (observed (lambda (s0 s1 s2 plan)
+                                          (declare (ignore s0 plan))
+                                          (dolist (image (list s1 s2)) (glyph-test-dot image '(3 2) 0 0))))))
+    (is eq :unperturbed (local-gate (observed (lambda (s0 s1 s2 plan)
+                                              (declare (ignore s0 s1 plan)) (glyph-test-dot s2 '(3 1) 0 0)))))
+    (is eq :blank-before (local-gate (observed (lambda (s0 s1 s2 plan)
+                                               (declare (ignore s1 s2 plan)) (glyph-test-dot s0 '(3 1) 0 0)))))
+    (dolist (shape '(:blank :p :j :x))
+      (let* ((obs (observed (lambda (s0 s1 s2 plan)
+                             (declare (ignore s0 s1)) (glyph-test-replace-cell s2 (glyph-test-control-cell plan 1) shape))))
+             (block (glyph-test-block obs)))
+        (is eq :control-reference (getf block :gate))
+        (true (plusp (getf (first (getf block :control-mismatches)) :different-pixels)))))
+    (dolist (shape '(:tofu :pua))
+      (is eq :ink (local-gate (observed (lambda (s0 s1 s2 plan)
+                                        (declare (ignore s0 s1)) (glyph-test-replace-cell s2 (glyph-test-control-cell plan 0) shape))))))
+    (is eq :parked (getf (observed (lambda (s0 s1 s2 plan)
+                                    (declare (ignore s0 s1 plan)) (glyph-test-replace-cell s2 '(3 1) :park))) :gate))
+    (is eq :parked (getf (glyph-test-observation :bad-park-cpr t) :gate))
+    (is eq :fiducial (getf (observed (lambda (s0 s1 s2 plan)
+                                      (declare (ignore s0 s1))
+                                      (let ((cell (t::glyph-plan-fiducial plan)))
+                                        (glyph-test-replace-cell s2 cell :blank)
+                                        (dotimes (y 4) (glyph-test-dot s2 cell 1 y))))) :gate))
+    (is eq :two-level (getf (observed (lambda (s0 s1 s2 plan)
+                                       (declare (ignore s0 s1 plan)) (glyph-test-dot s2 '(3 2) 2 2 '(12 12 12 255)))) :gate))
+    (is eq :width (local-gate (glyph-test-observation :bad-width t)))
+    (is eq :geometry-epoch (getf (glyph-test-observation :epochs '(0 0 1)) :gate))))
+
+(define-test glyph-remote-x-and-presentation
+  :parent glyph
+  (dolist (row '(1 3 8))
+    (let* ((obs (glyph-test-observation :clause `(:row ,row "─│" :versus ("qx"))
+                                       :shapes '(((:p :j)) ((:n :x)))
+                                       :mutate (lambda (s0 s1 s2 plan)
+                                                 (declare (ignore s0 plan))
+                                                 (dolist (image (list s1 s2)) (glyph-test-paint image (list row 40) :x)))))
+           (block (glyph-test-block obs)))
+      (is eq :unobservable (getf obs :decision))
+      (is eq :no-match (getf block :finding))
+      (is = 4 (getf (getf block :diff-pixels) :tp))))
+  (dolist (target '(((:blank :blank)) ((:p :blank))))
+    (is eq :no-match (getf (glyph-test-block (glyph-test-observation :clause '(:row 3 "─│" :versus ("qx"))
+                                                                    :shapes '(((:p :j)) ((:n :x))) :target target)) :finding)))
+  (dolist (missing '(:blank :pua :tofu))
+    (let ((obs (glyph-test-observation :clause '(:row 3 "£1£" :versus ("#1#"))
+                                       :shapes `(((,missing :n ,missing)) ((:x :n :x))))))
+      (is eq :unobservable (getf obs :decision))
+      (false (getf (getf (glyph-test-block obs) :gates) :ink)))))
+
+(defun glyph-test-clean-rasters (clean controls)
+  (mapcar (lambda (control) (t::cell-window-pixels clean (car control) *glyph-test-cell-size*)) controls))
+
+(define-test glyph-anchor-and-oracle-agreement
+  :parent glyph
+  (let ((both '(:in-frame :raster)))
+    (is equal both (t::glyph-admission-oracles :utf-8 t :two-level :font))
+    (is equal '(:in-frame) (t::glyph-admission-oracles :utf-8 t :two-level :builtin))
+    (false (t::glyph-admission-oracles :utf-8 nil :two-level :font :require-raster-p t))
+    (false (t::glyph-admission-oracles :8-bit t :two-level :font))
+    (false (t::glyph-admission-oracles nil nil nil nil))
+    (let ((obs (glyph-test-observation :oracles both :raster-maker #'glyph-test-clean-rasters)))
+      (true (getf obs :anchored))
+      (is eq :pass (getf obs :decision))
+      (is eq :pass (t::glyph-conformance-outcome obs :u1-c :subject-id "xterm-102"))
+      (dolist (subject '(nil "kitty" "xterm-220-8bit"))
+        (is eq :unobservable (t::glyph-conformance-outcome obs :u1-c :subject-id subject))))
+    (let* ((opts '(:clause (:cell 3 1 "┘" :versus ("j")) :shapes (((:j)) ((:n)))))
+           (unanchored (apply #'glyph-test-observation opts))
+           (cross-checked (apply #'glyph-test-observation :oracles both
+                                 :raster-maker (lambda (clean controls)
+                                                 (let ((windows (glyph-test-clean-rasters clean controls)))
+                                                   (glyph-test-dot (first windows) '(1 1) 0 0) windows)) opts)))
+      (is eq :pass (getf unanchored :decision))
+      (false (getf unanchored :anchored))
+      (is eq :raster-abstained (getf (glyph-test-block cross-checked) :finding)))
+    (let* ((obs (glyph-test-observation :clause '(:cell 3 1 "─" :versus ("q" "┘")) :shapes '(((:p)) ((:n)) ((:j)))
+                                        :target '((:n)) :oracles both :raster-maker
+                                        (lambda (clean controls) (destructuring-bind (p n j) (glyph-test-clean-rasters clean controls)
+                                                                   (list p j n)))))
+           (block (glyph-test-block obs)))
+      (is = 1 (getf block :decision-a))
+      (is = 2 (getf block :decision-b))
+      (is eq :oracles-disagree (getf block :finding)))
+    (is eq :in-frame-abstained (nth-value 1 (t::glyph-agreement nil 0 both)))
+    (is eq :raster-abstained (getf (glyph-test-block (glyph-test-observation :oracles both)) :finding))
+    (let ((obs (glyph-test-observation :oracles both :raster-maker #'glyph-test-clean-rasters
+                                       :mutate (lambda (s0 s1 s2 plan)
+                                                 (declare (ignore s0 s1))
+                                                 (glyph-test-dot s2 (t::glyph-plan-fiducial plan) 1 0 '(1 1 1 255))))))
+      (is eq :multilevel (getf obs :class))
+      (is eq :unobservable (getf obs :decision)))))
+
+(define-test glyph-calibration-addresses
+  :parent glyph
+  (let* ((geometry '(4 7)) (size *glyph-test-cell-size*)
+         (bg *glyph-test-background*) (fg *glyph-test-foreground*)
+         (phase (glyph-test-frame geometry)) (fid (glyph-test-frame geometry))
+         (expected '((1 1) (1 2) (1 4) (1 7) (2 7) (4 1) (4 5) (4 7))))
+    (labels ((fill-cell (image cell)
+               (dotimes (y 4) (dotimes (x 4) (glyph-test-dot image cell x y)))))
+      (loop for (r c) in (t::glyph-window-cells '(:cells 1 1 4 7))
+            when (evenp (+ r c)) do (fill-cell phase (list r c)))
+      (dolist (cell expected) (fill-cell fid cell))
+      (true (t::glyph-ruler-p phase geometry size fg bg))
+      (true (t::glyph-addressed-fiducials-p fid geometry size expected expected fg bg))
+      (false (t::glyph-addressed-fiducials-p fid geometry size expected (reverse expected) fg bg))
+      (fill-cell fid '(2 1))
+      (false (t::glyph-addressed-fiducials-p fid geometry size expected expected fg bg))
+      (glyph-test-dot phase '(1 1) 0 0 bg)
+      (false (t::glyph-ruler-p phase geometry size fg bg))
+      (false (t::plan-glyph '((:cell 2 1 "q")) geometry nil fid bg)))))
+
+(define-test glyph-atlas-pixel-placement
+  :parent glyph
+  (let* ((block (t::glyph-compile-block '(:cell 3 3 "─") '(24 40)))
+         (window (t::glyph-block-window block)) (candidate (first (t::glyph-block-candidates block)))
+         (bg *glyph-test-background*) (fg *glyph-test-foreground*) (size '(10 10))
+         (line (make-array '(1 10) :element-type 'bit :initial-element 1)))
+    (labels ((place (mask left top)
+               (t::glyph-atlas-window window candidate size
+                                     (lambda (cluster) (declare (ignore cluster))
+                                       (t::make-glyph-raster :mask mask :bitmap-left left :bitmap-top top :ascender 8)) fg bg)))
+      (let* ((actual (place line -1 7)) (expected (t::solid-pixel-image 30 30 bg)))
+        (loop for x from 9 to 18 do (replace (t::pixel-image-rgba expected) fg :start1 (* 4 (+ x (* 11 30)))))
+        (true (t::pixel-images-equal-p expected actual))
+        (is = 2 (t::differing-pixel-count actual (place line 0 7)))
+        (is = 20 (t::differing-pixel-count actual (place line -1 8)))
+        (false (place line -11 7))
+        (false (t::glyph-atlas-window window candidate size (constantly nil) fg bg))
+        (is = 5 (t::differing-pixel-count actual (place #2A((1 1 1 1 1)) -1 7)))
+        (is = 4 (t::differing-pixel-count (place #2A((0 0 1 1 1) (0 0 1 0 0)) 0 7)
+                                            (place #2A((1 1 1 1 1) (0 0 1 0 0) (0 0 1 0 0) (0 0 1 0 0)) 0 7)))
+        (is = 4 (t::differing-pixel-count (place #2A((1 1 1 1 1 1 1 1)) 0 7)
+                                            (place #2A((1 1 1 1)) 2 7)))))))
+
+(define-test glyph-local-shape-rejections
+  :parent glyph
+  (dolist (clause '((:row 3 "──" :versus ("q")) (:cell 3 1 "界") (:row 3 "q x")
+                    (:cell 3 40 "q") (:cell 3 1 "q" :versus ("q"))
+                    (:cell 3 1 "q" :versus ("─" "─"))
+                    (:block ((:row 3 "─") (:row 5 "│")) :versus ((("q") ("x"))))))
+    (fail (t::glyph-compile-block clause '(24 40)))))
+
+(define-test glyph-grid-only-overwrite
+  :parent glyph
+  (destructuring-bind (behaviour)
+      (t::read-data-file (merge-pathnames "standards/terminal-unicode-core/behaviours/overwrite.lisp" (t::system-root)))
+    (let ((scored (find :scored (getf (rest behaviour) :tests) :key (lambda (test) (getf (rest test) :slug)))))
+      (is equal '(:via (:grid (:expect-grid (:cell 10 10 "B") (:cursor 10 11))))
+          (first (last (getf (rest scored) :steps)))))))
+
+(define-test glyph-pbm-and-atlas-lookup
+  :parent glyph
+  (let* ((directory (merge-pathnames (format nil "glyph-test-~A/" (t::make-run-id)) (uiop:temporary-directory)))
+         (name "U+2500.pbm") (path (merge-pathnames name directory))
+         (expected #2A((1 0 1) (0 1 0))))
+    (unwind-protect
+         (progn
+           (ensure-directories-exist path)
+           (with-open-file (stream path :direction :output :if-exists :error)
+             (format stream "P1~%# compact rows from the raster helper~%3 2~%101~%010~%"))
+           (is equalp expected (t::load-pbm path))
+           (let* ((entry (list :codepoint #x2500 :file name :sha256 (t::media-sha256 path) :size '(3 2)
+                               :bitmap-left -1 :bitmap-top 7 :ascender 8))
+                  (lookup (t::glyph-atlas-lookup directory (list entry))))
+             (is equalp expected (t::glyph-raster-mask (funcall lookup "─")))
+             (false (funcall lookup "q"))
+             (false (funcall lookup "á"))
+             (setf (getf entry :size) '(2 3))
+             (fail (t::glyph-atlas-lookup directory (list entry)))
+             (setf (getf entry :size) '(3 2) (getf entry :sha256) (make-string 64 :initial-element #\0))
+             (fail (t::glyph-atlas-lookup directory (list entry))))
+           (with-open-file (stream path :direction :output :if-exists :supersede :element-type '(unsigned-byte 8))
+             (write-sequence (t::utf8-octets (format nil "P4~%3 2~%")) stream)
+             (write-byte #xa0 stream)
+             (write-byte #x40 stream))
+           (is equalp expected (t::load-pbm path)))
+      (when (uiop:directory-exists-p directory) (uiop:delete-directory-tree directory :validate t)))))
+
+(define-test glyph-review-row-window
+  :parent glyph
+  (let ((image (pixel-fixture 800 456)) (size '(10 19)))
+    (dolist (sample
+             '((((3 1) (10 1)) 8
+                 "2c2c2c2c2c2c2c2c2c23"
+                 "ffffffffffffffffffcc"
+                 "2c2c2c2c2c2c2c2c2c23")
+               (((3 2) (10 2)) 0
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000"
+                 "00000000d07000000000")
+               (((3 40)) 3
+                 "17f0a700000000bde10b"
+                 "006eff39000051ff4e00"
+                 "0003d1c80107ddb00000"
+                 "00003dff5a78f41d0000"
+                 "000000a3e3f274000000"
+                 "0000001effe504000000"
+                 "0000007bfbff41000000"
+                 "000021f688b1d3030000"
+                 "0000b5e40b28fb6d0000"
+                 "0053ff56000096ef1400"
+                 "0ce3bd00000016f29a00"
+                 "8dfa29000000007bfd33")
+               (((17 1)) 6
+                 "00004ed6f9d273ff4000"
+                 "0029fb871242edff4000"
+                 "009be402000083ff4000"
+                 "00cdae0000004bff4000"
+                 "00e49d0000003aff4000"
+                 "00ceae0000004bff4000"
+                 "009ee302000083ff4000"
+                 "002bfc851141edff4000"
+                 "000050d7f9d272ff4000"
+                 "00000000000034ff4000"
+                 "00000000000034ff4000"
+                 "00000000000034ff4000")
+               (((17 2)) 6
+                 "01bad20800003efd5e00"
+                 "0018e9910010e1a50000"
+                 "000049fd48a7dd0e0000"
+                 "0000008ff4fb37000000"
+                 "0000002effce02000000"
+                 "000007cfc7f57a000000"
+                 "000093ed1a67fb3a0000"
+                 "004fff530000b0e01100"
+                 "1ced9e00000014e6ad00")))
+      (destructuring-bind (cells start &rest rows) sample
+        (dolist (cell cells)
+          (destructuring-bind (row col) cell
+            (loop for bits in rows for dy from start
+                  do (dotimes (dx 10)
+                       (let* ((offset (* dx 2))
+                              (gray (parse-integer bits :start offset :end (+ offset 2) :radix 16)))
+                         (replace (t::pixel-image-rgba image) (vector gray gray gray 255)
+                                  :start1 (* 4 (+ (* (+ (* (1- row) 19) dy) 800) (* (1- col) 10) dx))))))))))
+    (let ((prefix-crops (loop for row in '(3 10 17)
+                              collect (t::cell-window-pixels image (list :cells (1- row) 1 (1+ row) 3) size)))
+          (full-crops (loop for row in '(3 10 17)
+                            collect (t::cell-window-pixels image (list :cells row 1 row 80) size))))
+      (is equal '("fcc724205459" "fcc724205459" "6e3e6c514917")
+          (mapcar (lambda (crop) (subseq (t::pixels-fingerprint crop) 0 12)) prefix-crops))
+      (is equal '("4a273705217b" "c40bf6aa0863")
+          (mapcar (lambda (crop) (subseq (t::pixels-fingerprint crop) 0 12)) (subseq full-crops 0 2)))
+      (is = 0 (t::glyph-reference-index (first prefix-crops) (rest prefix-crops)))
+      (false (t::glyph-reference-index (first full-crops) (rest full-crops))))))
+
+(define-test glyph-calibration-counterexamples
+  :parent glyph
+  (is eq :fiducial (getf (glyph-test-observation :bad-fiducial-cpr t) :gate))
+  (false (t::glyph-reference-set-distinct-p nil))
+  (let ((obs (glyph-test-observation :oracles '(:in-frame :raster)
+                                     :raster-maker (lambda (clean controls)
+                                                     (let ((windows (glyph-test-clean-rasters clean controls)))
+                                                       (glyph-test-dot (second windows) '(1 1) 0 0) windows)))))
+    (is eq :unobservable (getf obs :decision))
+    (is eq :raster-reference-mismatch (getf (glyph-test-block obs) :finding)))
+  (is eq :unobservable (t::glyph-cold-agreement '(:decision :pass) '(:decision :pass)))
+  (let* ((blank (glyph-test-picture :blank))
+         (obs (glyph-test-observation :fiducial-picture blank
+                                      :mutate (lambda (s0 s1 s2 plan)
+                                                (declare (ignore s0 s1))
+                                                (glyph-test-replace-cell s2 (t::glyph-plan-fiducial plan) :blank)))))
+    (is eq :fiducial (getf obs :gate))
+    (is eq :unobservable (getf obs :decision)))
+  (let* ((cursor (glyph-test-picture :park)) (grey '(127 127 127 255)))
+    (glyph-test-dot cursor '(1 1) 0 0 grey)
+    (let ((obs (glyph-test-observation :park-picture cursor :oracles '(:in-frame :raster)
+                                       :raster-maker #'glyph-test-clean-rasters
+                                       :mutate (lambda (s0 s1 s2 plan) (declare (ignore s0))
+                                                 (dolist (frame (list s1 s2))
+                                                   (glyph-test-dot frame (t::glyph-plan-park plan) 0 0 grey))))))
+      (is eq :multilevel (getf obs :class))
+      (is eq :unobservable (getf obs :decision))))
+  (let ((obs (glyph-test-observation :shapes '(((:tofu)) ((:n)))
+                                     :tofu (list (glyph-test-frame '(1 2)) (glyph-test-picture :pua)))))
+    (is eq :unobservable (getf obs :decision)))
+  (let* ((obs (glyph-test-observation :clause '(:cell 1 1 "─" :versus ("q"))
+                                      :mutate (lambda (s0 s1 s2 plan)
+                                                (declare (ignore s0 s1))
+                                                (destructuring-bind (row col) (glyph-test-control-cell plan 1)
+                                                  (glyph-test-dot s2 (list (1- row) col) 0 0))))))
+    (is eq :context (getf (glyph-test-block obs) :gate))
+    (is eq :unobservable (getf obs :decision)))
+  (let ((one (glyph-test-observation :target '((:n))))
+        (other (glyph-test-observation :target '((:n)) :clause '(:cell 3 1 "─" :versus ("j")))))
+    (is eq :cold-disagreement (nth-value 1 (t::glyph-cold-agreement one other))))
+  (let ((frame (glyph-test-frame '(4 7))) (outside '((5 8))))
+    (false (t::glyph-addressed-fiducials-p frame '(4 7) *glyph-test-cell-size* outside outside
+                                           *glyph-test-foreground* *glyph-test-background*))))
