@@ -537,18 +537,20 @@
   :you-should-see "Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line."
   :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
   :sequences ((:esc "7" :name "DECSC") (:esc "8" :name "DECRC") (:esc "(F" :name "SCS"))
-  :area :cursor :observability (:cursor :grid) :encoding-axis :any :detection :none :level 1
+  :area :cursor :observability (:cursor :grid :glyph) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECSC and DECRC (character set saved and restored)")
             (:doc :dec-std-070 :where "Chapter 5, SAVE CURSOR (DECSC) and RESTORE CURSOR (DECRC), designated G0-G3 sets"))
-  :notes "A checksum reports the character code, not the glyph (q either way), so only the grid route can observe this; xterm via DECRQCRA cannot."
+  :notes "A checksum reports the character code, not the glyph (q either way), so only the grid route can observe this; xterm via DECRQCRA cannot. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :status :verified-provisional
   :tests ((test :slug :restores-line-drawing :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:esc "(0") (:esc "7") (:esc "(B") (:csi "10;10" #\H) (:esc "8") (:text "q") (:esc "(B"))
-                    (:via (:grid (:expect-grid (:cell 3 1 "─"))))))
+                    (:via (:grid (:expect-grid (:cell 3 1 "─")))
+                          (:glyph (:expect-glyph (:cell 3 1 "─" :versus ("q") :about :visible :written-once t))))))
           (test :slug :restores-ascii :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:esc "(B") (:esc "7") (:esc "(0") (:csi "10;10" #\H) (:esc "8") (:text "q") (:esc "(B"))
-                    (:via (:grid (:expect-grid (:cell 3 1 "q"))))))
+                    (:via (:grid (:expect-grid (:cell 3 1 "q")))
+                          (:glyph (:expect-glyph (:cell 3 1 "q" :versus ("─") :about :visible :written-once t))))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Saving and restoring the character set")

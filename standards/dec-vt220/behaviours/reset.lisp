@@ -247,20 +247,22 @@
   :exemplar (:system :xterm-220 :stand-in t
              :caveat "Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware.")
   :sequences ((:csi "!" #\p :name "DECSTR") (:esc "(0" :name "SCS") (:c0 :so))
-  :area :reset :level 2 :observability (:grid :pixels) :encoding-axis :any :detection :none
+  :area :reset :level 2 :observability (:grid :pixels :glyph) :encoding-axis :any :detection :none
   :assumes (ecma-35/designation/scs-into-g0-takes-effect-at-once
             ecma-35/designation/locking-shifts-invoke-g0-and-g1)
   :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.18.1 Soft Terminal Reset (DECSTR), Table 4-10, Character Sets")
             (:doc :dec-std-070 :where "Chapter 4, SOFT TERMINAL RESET DECSTR, In Use Table; Designated Sets")
             (:doc :dec-vt510-doc :where "DECSTR—Soft Terminal Reset, Table 5–9, All character sets"))
   :status :draft
-  :notes "Grid route only for numerical conformance: DECRQCRA reports the character code, not the glyph, so a checksum cannot tell a line-drawing q from a letter q. The pinned libghostty-vt ignores DECSTR; that failing route and both designation assumptions remain unchanged. Before-reset and after-reset pixel targets are diagnostic regression observations, not substitutes for the grid assertion or independent description review. Missing baselines and unmet glyph prerequisites remain explicit blockers; no promotion is implied."
+  :notes "Grid route only for numerical conformance: DECRQCRA reports the character code, not the glyph, so a checksum cannot tell a line-drawing q from a letter q. The pinned libghostty-vt ignores DECSTR; that failing route and both designation assumptions remain unchanged. Before-reset and after-reset pixel targets are diagnostic regression observations, not substitutes for the grid assertion or independent description review. Missing baselines and unmet glyph prerequisites remain explicit blockers; no promotion is implied. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :tests ((test :slug :g0-designation :kind :grid
             :steps ((:send (:esc "(0") (:csi "!" #\p) (:csi "3;1" #\H) (:text "qx"))
-                    (:via (:grid (:expect-grid (:row 3 "qx"))))))
+                    (:via (:grid (:expect-grid (:row 3 "qx")))
+                          (:glyph (:expect-glyph (:row 3 "qx" :versus ("─│") :about :visible :written-once t))))))
           (test :slug :locking-shift :kind :grid
             :steps ((:send (:esc ")0") (:c0 :so) (:csi "!" #\p) (:csi "3;1" #\H) (:text "qx"))
-                    (:via (:grid (:expect-grid (:row 3 "qx"))))))
+                    (:via (:grid (:expect-grid (:row 3 "qx")))
+                          (:glyph (:expect-glyph (:row 3 "qx" :versus ("─│") :about :visible :written-once t))))))
           (test :slug :demo :kind :grid
             :steps ((:send (:c0 :si) (:esc "(B") (:esc ")B") (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "A soft reset brings back ordinary letters")

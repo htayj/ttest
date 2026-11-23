@@ -7,19 +7,21 @@
   :exemplar (:system :terminal-simulator-vt100
              :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. The VT100 is an implementer of ECMA-35 designation, not the standard itself, and the DEC special graphics set (a private set, final byte 0) is the test vehicle.")
   :sequences ((:esc "(0" :name "SCS") (:esc "(B" :name "SCS"))
-  :area :charset :observability (:grid) :encoding-axis :any :detection :none
+  :area :charset :observability (:grid :glyph) :encoding-axis :any :detection :none
   :sources ((:doc :ecma-35-6 :where "14.3.2 Specifications (a set designated to a code element that has shift status is invoked immediately), p. 35")
             (:doc :ecma-35-6 :where "9.3.1 SHIFT-IN, SHIFT-OUT, LOCKING-SHIFT TWO, and LOCKING-SHIFT THREE (the invoked set is the one last designated), p. 23")
             (:doc :vt100-ug :where "Chapter 3, 3.3.3, SCS"))
-  :notes "Glyph-level: only the grid route can read it (a checksum reports the character code q, not ─). The VT100 starts with G0 invoked, which the per-test reset leaves in place."
+  :notes "Glyph-level: only the grid route can read it (a checksum reports the character code q, not ─). The VT100 starts with G0 invoked, which the per-test reset leaves in place. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :status :verified-provisional
   :tests ((test :slug :designate-special-graphics :kind :screen
             :steps ((:send (:c0 :si) (:csi "3;1" #\H) (:esc "(0") (:text "qx") (:esc "(B"))
-                    (:via (:grid (:expect-grid (:row 3 "─│")))))
+                    (:via (:grid (:expect-grid (:row 3 "─│")))
+                          (:glyph (:expect-glyph (:row 3 "─│" :versus ("qx") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B") (:esc ")B") (:c0 :si))))
           (test :slug :designate-ascii-again :kind :screen
             :steps ((:send (:c0 :si) (:csi "3;1" #\H) (:esc "(0") (:esc "(B") (:text "qx"))
-                    (:via (:grid (:expect-grid (:row 3 "qx")))))
+                    (:via (:grid (:expect-grid (:row 3 "qx")))
+                          (:glyph (:expect-glyph (:row 3 "qx" :versus ("─│") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B") (:esc ")B") (:c0 :si))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
@@ -42,19 +44,21 @@
   :exemplar (:system :terminal-simulator-vt100
              :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. The VT100 is an implementer of ECMA-35 designation, not the standard itself, and the DEC special graphics set (a private set, final byte 0) is the test vehicle.")
   :sequences ((:esc ")0" :name "SCS") (:c0 :so) (:c0 :si))
-  :area :charset :observability (:grid) :encoding-axis :any :detection :none
+  :area :charset :observability (:grid :glyph) :encoding-axis :any :detection :none
   :sources ((:doc :ecma-35-6 :where "14.3.2 Specifications (a set designated to a code element without shift status is invoked at the next corresponding locking shift), p. 35")
             (:doc :ecma-35-6 :where "9.3.3 Shift status, p. 23")
             (:doc :vt100-ug :where "Chapter 3, 3.3.3, SCS (G0 and G1 are invoked by SI and SO)"))
-  :notes "SO and SI are LS1 and LS0; (:c0 …) forms cannot carry the registry names yet (M2a fixer deferral b), so the behaviour is admitted to dec-vt100 through SCS."
+  :notes "SO and SI are LS1 and LS0; (:c0 …) forms cannot carry the registry names yet (M2a fixer deferral b), so the behaviour is admitted to dec-vt100 through SCS. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :status :verified-provisional
   :tests ((test :slug :no-effect-before-so :kind :screen
             :steps ((:send (:c0 :si) (:csi "3;1" #\H) (:esc ")0") (:text "qx"))
-                    (:via (:grid (:expect-grid (:row 3 "qx")))))
+                    (:via (:grid (:expect-grid (:row 3 "qx")))
+                          (:glyph (:expect-glyph (:row 3 "qx" :versus ("─│") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B") (:esc ")B") (:c0 :si))))
           (test :slug :effect-after-so :kind :screen
             :steps ((:send (:c0 :si) (:csi "3;1" #\H) (:esc ")0") (:c0 :so) (:text "qx") (:c0 :si))
-                    (:via (:grid (:expect-grid (:row 3 "─│")))))
+                    (:via (:grid (:expect-grid (:row 3 "─│")))
+                          (:glyph (:expect-glyph (:row 3 "─│" :versus ("qx") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B") (:esc ")B") (:c0 :si))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
@@ -80,18 +84,20 @@
   :exemplar (:system :terminal-simulator-vt100
              :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. The VT100 is an implementer of ECMA-35 designation, not the standard itself, and the DEC special graphics set (a private set, final byte 0) is the test vehicle.")
   :sequences ((:esc ")0" :name "SCS") (:esc "(B" :name "SCS") (:c0 :so) (:c0 :si))
-  :area :charset :observability (:grid) :encoding-axis :any :detection :none
+  :area :charset :observability (:grid :glyph) :encoding-axis :any :detection :none
   :sources ((:doc :ecma-35-6 :where "9.3.1 SHIFT-IN, SHIFT-OUT, LOCKING-SHIFT TWO, and LOCKING-SHIFT THREE (each locking shift invokes the set last designated as the element into GL), p. 23")
             (:doc :vt100-ug :where "Chapter 3, 3.3.1, Table 3-10 Control Characters, SO and SI"))
-  :notes "SO and SI are LS1 and LS0; (:c0 …) forms cannot carry the registry names yet (M2a fixer deferral b)."
+  :notes "SO and SI are LS1 and LS0; (:c0 …) forms cannot carry the registry names yet (M2a fixer deferral b). For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :status :verified-provisional
   :tests ((test :slug :so-then-si :kind :screen
             :steps ((:send (:c0 :si) (:esc "(B") (:esc ")0") (:csi "3;1" #\H) (:c0 :so) (:text "q") (:c0 :si) (:text "q"))
-                    (:via (:grid (:expect-grid (:row 3 "─q")))))
+                    (:via (:grid (:expect-grid (:row 3 "─q")))
+                          (:glyph (:expect-glyph (:row 3 "─q" :versus ("qq" "──") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B") (:esc ")B") (:c0 :si))))
           (test :slug :shift-lasts :kind :screen
             :steps ((:send (:c0 :si) (:esc "(B") (:esc ")0") (:csi "3;1" #\H) (:c0 :so) (:text "qqq") (:csi "4;1" #\H) (:text "x") (:c0 :si))
-                    (:via (:grid (:expect-grid (:row 3 "───") (:row 4 "│")))))
+                    (:via (:grid (:expect-grid (:row 3 "───") (:row 4 "│")))
+                          (:glyph (:expect-glyph (:block ((:row 3 "───") (:row 4 "│")) :versus ((("qqq") ("x"))) :about :visible :written-once t)))))
             :restore ((:send (:esc "(B") (:esc ")B") (:c0 :si))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
@@ -115,17 +121,20 @@
   :exemplar (:system :terminal-simulator-vt100
              :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. The VT100 is an implementer of ECMA-35 designation, not the standard itself, and the DEC special graphics set (a private set, final byte 0) is the test vehicle.")
   :sequences ((:esc ")0" :name "SCS") (:esc ")B" :name "SCS") (:c0 :so) (:c0 :si))
-  :area :charset :observability (:grid) :encoding-axis :any :detection :none
+  :area :charset :observability (:grid :glyph) :encoding-axis :any :detection :none
   :sources ((:doc :ecma-35-6 :where "9.3.4 Interactions of locking-shift functions (a designated set may be invoked repeatedly until a different set is designated), p. 23")
             (:doc :ecma-35-6 :where "14.3.2 Specifications (a designation supersedes the set previously designated as that element), p. 35"))
   :status :verified-provisional
+  :notes "For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :tests ((test :slug :after-several-shifts :kind :screen
             :steps ((:send (:c0 :si) (:esc ")0") (:c0 :so :si :so :si :so :si) (:csi "3;1" #\H) (:c0 :so) (:text "q") (:c0 :si))
-                    (:via (:grid (:expect-grid (:row 3 "─")))))
+                    (:via (:grid (:expect-grid (:row 3 "─")))
+                          (:glyph (:expect-glyph (:row 3 "─" :versus ("q") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B") (:esc ")B") (:c0 :si))))
           (test :slug :until-redesignated :kind :screen
             :steps ((:send (:c0 :si) (:esc ")0") (:c0 :so :si) (:esc ")B") (:csi "3;1" #\H) (:c0 :so) (:text "q") (:c0 :si))
-                    (:via (:grid (:expect-grid (:row 3 "q")))))
+                    (:via (:grid (:expect-grid (:row 3 "q")))
+                          (:glyph (:expect-glyph (:row 3 "q" :versus ("─") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B") (:esc ")B") (:c0 :si))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
