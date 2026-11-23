@@ -2,7 +2,7 @@
 
 Native xterm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-This run recorded outcomes for 1 behaviour: 1 pass.
+The newest results recorded outcomes for 3 behaviours: 3 pass.
 
 <sub>ttest scorecard · terminal `xterm` 412 · standard `ecma-48`</sub>
 
@@ -12,7 +12,63 @@ Scope: declared claim.
 
 | outcome | behaviour | what it means |
 |---|---|---|
+| ✅ pass | [Jumping the cursor to a row and column](#ecma-48-cursor-cup) | A program can tell the terminal to move the cursor straight to a given row and column, counted from 1 at the top-left corner. |
+| ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+
+<a id="ecma-48-cursor-cup"></a>
+
+## ✅ Jumping the cursor to a row and column
+
+A program can tell the terminal to move the cursor straight to a given row and column, counted from 1 at the top-left corner. Full-screen programs such as text editors, file managers and status bars depend on it to put each piece of text exactly where it belongs.
+
+**What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
+
+![Jumping the cursor to a row and column on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T173508Z-6fcf/blink-after-native.lisp.evidence/2026-11-16T173508Z-6fcf/1/6/captures/ecma-48-cursor-cup--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/ecma-48/cursor/cup/README.md)
+
+<sub>`ecma-48/cursor/cup` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup#positions` ✅, `ecma-48/cursor/cup#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T173508Z-6fcf`, reference run, recorded 2026-11-16T17:35:08Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 69c0b8d903d3450d8e5677c92b6de148c752cc3d240a630849fa34579e122a91.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="ecma-48-reports-cpr-reply"></a>
+
+## ✅ Asking the terminal where the cursor is
+
+A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. Shells and line editors use it to find where a prompt ended, and full-screen programs use it to learn the size of the screen.
+
+**What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
+
+![Asking the terminal where the cursor is on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T173508Z-6fcf/blink-after-native.lisp.evidence/2026-11-16T173508Z-6fcf/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
+
+<sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-16T173508Z-6fcf`, reference run, recorded 2026-11-16T17:35:08Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 69c0b8d903d3450d8e5677c92b6de148c752cc3d240a630849fa34579e122a91.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
 
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
@@ -39,6 +95,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-16T173508Z-6fcf`, reference run, recorded 2026-11-16T17:35:08Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 69c0b8d903d3450d8e5677c92b6de148c752cc3d240a630849fa34579e122a91.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -73,35 +130,28 @@ Statuses counted: verified, verified-provisional, draft.
 | ecma-48 | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-48 (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?64;1;2;6;9;15;16;17;18;21;22;28;29c` |
-| secondary device attributes (DA2) | `>41;412;0c` |
-| version (XTVERSION) | `XTerm(412)` |
-| screen size | 24 rows × 80 columns, found by asking the window size |
-| DEC level claimed on the wire | Level 4 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:answered` |
-| xterm policy (OSC 60/61) | `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))` |
-| screen checksum (DECRQCRA) | `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-16T173508Z-6fcf`, reference run, recorded 2026-11-16T17:35:08Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 69c0b8d903d3450d8e5677c92b6de148c752cc3d240a630849fa34579e122a91.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-16T173508Z-6fcf`: reference run · no level limit · 3 behaviours
+- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>41;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 4
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 
-<sub>Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.</sub>
+</details>

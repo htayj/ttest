@@ -2,7 +2,7 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-This run recorded outcomes for 5 behaviours: 5 pass.
+The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `osc8-hyperlinks`</sub>
 
@@ -24,7 +24,7 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204346Z-b967/run.lisp.evidence/osc8-hyperlinks/cells/close-already-closed--demo.svg)
+![Closing a link twice leaves ordinary text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204351Z-6de2/run.lisp.evidence/osc8-hyperlinks/cells/close-already-closed--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -72,7 +72,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204346Z-b967`, reference run, recorded 2026-11-20T20:43:46Z.
+- Run `2026-11-20T204351Z-6de2`, reference run, recorded 2026-11-20T20:43:51Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -87,7 +87,7 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204346Z-b967/run.lisp.evidence/osc8-hyperlinks/cells/direct-switch-changes-target--demo.svg)
+![Switching directly to a different link on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204351Z-6de2/run.lisp.evidence/osc8-hyperlinks/cells/direct-switch-changes-target--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -135,7 +135,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204346Z-b967`, reference run, recorded 2026-11-20T20:43:46Z.
+- Run `2026-11-20T204351Z-6de2`, reference run, recorded 2026-11-20T20:43:51Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -150,7 +150,7 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204346Z-b967/run.lisp.evidence/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor--demo.svg)
+![A link stops before the next letter on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204351Z-6de2/run.lisp.evidence/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -198,7 +198,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204346Z-b967`, reference run, recorded 2026-11-20T20:43:46Z.
+- Run `2026-11-20T204351Z-6de2`, reference run, recorded 2026-11-20T20:43:51Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -213,7 +213,7 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204346Z-b967/run.lisp.evidence/osc8-hyperlinks/cells/overwrite-clears-link--demo.svg)
+![Replacing a letter removes its old link on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204351Z-6de2/run.lisp.evidence/osc8-hyperlinks/cells/overwrite-clears-link--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -261,7 +261,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204346Z-b967`, reference run, recorded 2026-11-20T20:43:46Z.
+- Run `2026-11-20T204351Z-6de2`, reference run, recorded 2026-11-20T20:43:51Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -276,7 +276,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204346Z-b967/run.lisp.evidence/osc8-hyperlinks/parser/st-keeps-control-text-invisible--demo.svg)
+![Link instructions stay invisible on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204351Z-6de2/run.lisp.evidence/osc8-hyperlinks/parser/st-keeps-control-text-invisible--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -324,7 +324,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204346Z-b967`, reference run, recorded 2026-11-20T20:43:46Z.
+- Run `2026-11-20T204351Z-6de2`, reference run, recorded 2026-11-20T20:43:51Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -361,33 +361,27 @@ Statuses counted: verified, verified-provisional, draft.
 | osc8-hyperlinks | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | osc8-hyperlinks (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?62;22c` |
-| secondary device attributes (DA2) | `>1;0;0c` |
-| version (XTVERSION) | `libghostty` |
-| screen size | 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is |
-| DEC level claimed on the wire | Level 2 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
-| xterm policy (OSC 60/61) | `nil` |
-| screen checksum (DECRQCRA) | `:unanswered` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-20T204346Z-b967`, reference run, recorded 2026-11-20T20:43:46Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Legacy capture: rendering environment unpinned.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-20T204351Z-6de2`: reference run · no level limit · 5 behaviours
+- device attributes (DA1): `?62;22c`
+- secondary device attributes (DA2): `>1;0;0c`
+- version (XTVERSION): `libghostty`
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
 - ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+
+</details>

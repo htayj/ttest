@@ -2,7 +2,7 @@
 
 Native xterm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-This run recorded outcomes for 5 behaviours: 1 pass, 4 unobservable.
+The newest results recorded outcomes for 5 behaviours: 1 pass, 4 unobservable.
 
 <sub>ttest scorecard · terminal `xterm` 412 · standard `osc8-hyperlinks`</sub>
 
@@ -26,14 +26,14 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T143041Z-9e99/xterm-final.lisp.evidence/2026-11-16T143041Z-9e99/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
+![Closing a link twice leaves ordinary text on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034119Z-a023/xterm-lowmem-osc8-hyperlinks.lisp.evidence/2026-11-17T034119Z-a023/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: this could not be checked: cell hyperlink metadata is unavailable
-- Test *demo*: this could not be checked: cell hyperlink metadata is unavailable
+- Test *scored*: the test could not observe what this check needs
+- Test *demo*: the test could not observe what this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -43,9 +43,11 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T143041Z-9e99`, reference run, recorded 2026-11-16T14:30:41Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment baa3c7f4b41652a2d54b6dcb249df07791688031fa34db93b75b4720361e5a00.
+- Run `2026-11-17T034119Z-a023`, primary cold run of a paired acquisition, recorded 2026-11-17T03:41:19Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: cell hyperlink metadata is unavailable
+- Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -58,14 +60,14 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T143041Z-9e99/xterm-final.lisp.evidence/2026-11-16T143041Z-9e99/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+![Switching directly to a different link on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034119Z-a023/xterm-lowmem-osc8-hyperlinks.lisp.evidence/2026-11-17T034119Z-a023/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: this could not be checked: cell hyperlink metadata is unavailable
-- Test *demo*: this could not be checked: cell hyperlink metadata is unavailable
+- Test *scored*: the test could not observe what this check needs
+- Test *demo*: the test could not observe what this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -75,9 +77,11 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T143041Z-9e99`, reference run, recorded 2026-11-16T14:30:41Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment baa3c7f4b41652a2d54b6dcb249df07791688031fa34db93b75b4720361e5a00.
+- Run `2026-11-17T034119Z-a023`, primary cold run of a paired acquisition, recorded 2026-11-17T03:41:19Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: cell hyperlink metadata is unavailable
+- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -90,14 +94,14 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T143041Z-9e99/xterm-final.lisp.evidence/2026-11-16T143041Z-9e99/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+![A link stops before the next letter on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034119Z-a023/xterm-lowmem-osc8-hyperlinks.lisp.evidence/2026-11-17T034119Z-a023/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: this could not be checked: cell hyperlink metadata is unavailable
-- Test *demo*: this could not be checked: cell hyperlink metadata is unavailable
+- Test *scored*: the test could not observe what this check needs
+- Test *demo*: the test could not observe what this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -107,9 +111,11 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T143041Z-9e99`, reference run, recorded 2026-11-16T14:30:41Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment baa3c7f4b41652a2d54b6dcb249df07791688031fa34db93b75b4720361e5a00.
+- Run `2026-11-17T034119Z-a023`, primary cold run of a paired acquisition, recorded 2026-11-17T03:41:19Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: cell hyperlink metadata is unavailable
+- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -122,14 +128,14 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T143041Z-9e99/xterm-final.lisp.evidence/2026-11-16T143041Z-9e99/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+![Replacing a letter removes its old link on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034119Z-a023/xterm-lowmem-osc8-hyperlinks.lisp.evidence/2026-11-17T034119Z-a023/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: this could not be checked: cell hyperlink metadata is unavailable
-- Test *demo*: this could not be checked: cell hyperlink metadata is unavailable
+- Test *scored*: the test could not observe what this check needs
+- Test *demo*: the test could not observe what this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -139,9 +145,11 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T143041Z-9e99`, reference run, recorded 2026-11-16T14:30:41Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment baa3c7f4b41652a2d54b6dcb249df07791688031fa34db93b75b4720361e5a00.
+- Run `2026-11-17T034119Z-a023`, primary cold run of a paired acquisition, recorded 2026-11-17T03:41:19Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: cell hyperlink metadata is unavailable
+- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -154,7 +162,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on Native xterm in an isolated X11 window (test demo)](references/2026-11-16T143041Z-9e99/xterm-final.lisp.evidence/2026-11-16T143041Z-9e99/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
+![Link instructions stay invisible on Native xterm in an isolated X11 window (test demo)](pairs/2026-11-17T034119Z-a023/xterm-lowmem-osc8-hyperlinks.lisp.evidence/2026-11-17T034119Z-a023/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -166,9 +174,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T143041Z-9e99`, reference run, recorded 2026-11-16T14:30:41Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment baa3c7f4b41652a2d54b6dcb249df07791688031fa34db93b75b4720361e5a00.
+- Run `2026-11-17T034119Z-a023`, primary cold run of a paired acquisition, recorded 2026-11-17T03:41:19Z.
+- Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4603faae0ff431bc07ec3822c645b6ed0fe06aee2ad8866bc37acf9d35394346.
+- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: (:route :checksum)
+- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: (:route :checksum)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -203,35 +213,28 @@ Statuses counted: verified, verified-provisional, draft.
 | osc8-hyperlinks | — (1/1, n<10) | 20% (1/5) | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 0 |
 | osc8-hyperlinks (own) | — (1/1, n<10) | 20% (1/5) | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?64;1;2;6;9;15;16;17;18;21;22;28;29c` |
-| secondary device attributes (DA2) | `>41;412;0c` |
-| version (XTVERSION) | `XTerm(412)` |
-| screen size | 24 rows × 80 columns, found by asking the window size |
-| DEC level claimed on the wire | Level 4 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:answered` |
-| xterm policy (OSC 60/61) | `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))` |
-| screen checksum (DECRQCRA) | `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-16T143041Z-9e99`, reference run, recorded 2026-11-16T14:30:41Z.
-- Terminal `xterm 412` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment baa3c7f4b41652a2d54b6dcb249df07791688031fa34db93b75b4720361e5a00.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-17T034119Z-a023`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>41;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 4
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 
-<sub>Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.</sub>
+</details>

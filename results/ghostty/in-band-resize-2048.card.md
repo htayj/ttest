@@ -2,7 +2,7 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-This run recorded outcomes for 5 behaviours: 5 pass.
+The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 <sub>ttest scorecard · terminal `ghostty` 1.4.0 · standard `in-band-resize-2048`</sub>
 
@@ -26,7 +26,7 @@ Programs can ask for automatic messages whenever the window size changes. This e
 
 **What you should see:** Terminal answered should say reset (2), matching Correct answer. The initial size message is collected separately before the switch is queried.
 
-![Remembering the resize-report switch on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T155500Z-acb9/ghostty-2048-final.lisp.evidence/2026-11-16T155500Z-acb9/1/2/captures/in-band-resize-2048-modes-resize-mode-is-stored--demo.png)
+![Remembering the resize-report switch on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/2/captures/in-band-resize-2048-modes-resize-mode-is-stored--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -38,9 +38,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T155500Z-acb9`, reference run, recorded 2026-11-16T15:55:00Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment afd747cb6a902f0b199131d88af6fe0332ab6e854e961ce907dd6431f75de7b9.
+- Run `2026-11-17T115557Z-54f1`, primary cold run of a paired acquisition, recorded 2026-11-17T11:55:57Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -53,7 +53,7 @@ A program should learn the current window size as soon as it requests automatic 
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on sends the current size on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T155500Z-acb9/ghostty-2048-final.lisp.evidence/2026-11-16T155500Z-acb9/1/4/captures/in-band-resize-2048-reports-resize-enable-notifies--demo.png)
+![Turning size messages on sends the current size on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/4/captures/in-band-resize-2048-reports-resize-enable-notifies--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -65,9 +65,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T155500Z-acb9`, reference run, recorded 2026-11-16T15:55:00Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment afd747cb6a902f0b199131d88af6fe0332ab6e854e961ce907dd6431f75de7b9.
+- Run `2026-11-17T115557Z-54f1`, primary cold run of a paired acquisition, recorded 2026-11-17T11:55:57Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -80,7 +80,7 @@ Asking again for size messages should send the current size again, even though t
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Turning size messages on again sends another message on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T155500Z-acb9/ghostty-2048-final.lisp.evidence/2026-11-16T155500Z-acb9/1/6/captures/in-band-resize-2048-reports-resize-reenable-notifies--demo.png)
+![Turning size messages on again sends another message on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/6/captures/in-band-resize-2048-reports-resize-reenable-notifies--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -92,9 +92,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T155500Z-acb9`, reference run, recorded 2026-11-16T15:55:00Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment afd747cb6a902f0b199131d88af6fe0332ab6e854e961ce907dd6431f75de7b9.
+- Run `2026-11-17T115557Z-54f1`, primary cold run of a paired acquisition, recorded 2026-11-17T11:55:57Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -107,9 +107,9 @@ When a window is resized from outside, the program should receive its new usable
 
 **What you should see:** The fixed Gesture label names the action. Expected escaped bytes describes the size message; H and W mean independently measured text height and width in pixels, not the window padding. Observed escaped bytes should show the actual message, with escape written visibly.
 
-![Resizing the window sends its completed new size on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T155500Z-acb9/ghostty-2048-final.lisp.evidence/2026-11-16T155500Z-acb9/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-resized.png)
+![Resizing the window sends its completed new size on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-resized.png)
 
-![Resizing the window sends its completed new size on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T155500Z-acb9/ghostty-2048-final.lisp.evidence/2026-11-16T155500Z-acb9/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-restored.png)
+![Resizing the window sends its completed new size on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/8/captures/in-band-resize-2048-reports-resize-completion-notifies--demo-restored.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -121,9 +121,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T155500Z-acb9`, reference run, recorded 2026-11-16T15:55:00Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment afd747cb6a902f0b199131d88af6fe0332ab6e854e961ce907dd6431f75de7b9.
+- Run `2026-11-17T115557Z-54f1`, primary cold run of a paired acquisition, recorded 2026-11-17T11:55:57Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot resized: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot restored: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -137,9 +137,9 @@ Turning automatic messages off should stop size-change messages, not stop the te
 
 **What you should see:** Expected escaped bytes says empty; Observed escaped bytes should show an empty capture, not a size message. The separately labelled channel-health answer should report row 12, column 7.
 
-![Turning size messages off stops automatic updates on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T155500Z-acb9/ghostty-2048-final.lisp.evidence/2026-11-16T155500Z-acb9/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-resized.png)
+![Turning size messages off stops automatic updates on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-resized.png)
 
-![Turning size messages off stops automatic updates on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T155500Z-acb9/ghostty-2048-final.lisp.evidence/2026-11-16T155500Z-acb9/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-restored.png)
+![Turning size messages off stops automatic updates on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115557Z-54f1/run.lisp.evidence/2026-11-17T115557Z-54f1/1/10/captures/in-band-resize-2048-reports-resize-reset-suppresses--demo-restored.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -151,9 +151,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T155500Z-acb9`, reference run, recorded 2026-11-16T15:55:00Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment afd747cb6a902f0b199131d88af6fe0332ab6e854e961ce907dd6431f75de7b9.
+- Run `2026-11-17T115557Z-54f1`, primary cold run of a paired acquisition, recorded 2026-11-17T11:55:57Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot resized: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot restored: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -189,35 +189,28 @@ Statuses counted: verified, verified-provisional, draft.
 | in-band-resize-2048 | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | in-band-resize-2048 (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?62;22;52c` |
-| secondary device attributes (DA2) | `>1;10;0c` |
-| version (XTVERSION) | `ghostty 1.4.0` |
-| screen size | 24 rows × 80 columns, found by asking the window size |
-| DEC level claimed on the wire | Level 2 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
-| xterm policy (OSC 60/61) | `nil` |
-| screen checksum (DECRQCRA) | `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-16T155500Z-acb9`, reference run, recorded 2026-11-16T15:55:00Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment afd747cb6a902f0b199131d88af6fe0332ab6e854e961ce907dd6431f75de7b9.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-17T115557Z-54f1`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 
-<sub>Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.</sub>
+</details>

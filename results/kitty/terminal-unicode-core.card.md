@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-This run recorded outcomes for 7 behaviours: 2 fail, 5 unsupported.
+The newest results recorded outcomes for 7 behaviours: 2 fail, 5 unsupported.
 
 <sub>ttest scorecard · terminal `kitty` 0.50.0 · standard `terminal-unicode-core`</sub>
 
@@ -51,9 +51,11 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172615Z-6ce9`, reference run, recorded 2026-11-16T17:26:15Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 5c2bd25d6160b46df3ad01cdb64d82da621be7ec176710513d8785181f2adc91.
+- Run `2026-11-20T221214Z-3a7b`, primary cold run of a paired acquisition, recorded 2026-11-20T22:12:14Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Note from test `terminal-unicode-core/width/clusters#scored`: detection: DECRQM says ?2027 is not recognised (0)
+- Note from test `terminal-unicode-core/width/clusters#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
 </details>
 
@@ -65,12 +67,12 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on kitty in an isolated X11 window (test demo)](references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.evidence/2026-11-16T172615Z-6ce9/1/4/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T221214Z-3a7b/run.lisp.evidence/2026-11-20T221214Z-3a7b/1/4/captures/terminal-unicode-core-width-disable--demo.png)
 
 **What went wrong**
 
-- Test *scored*: expected `(:MODE (:DEC 2027) :SET)`; `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
-- Test *demo*: expected `(:MODE (:DEC 2027) :SET)`; `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
+- Test *scored*: expected the terminal to report mode `?2027` as set; it said it does not recognise that mode
+- Test *demo*: expected the terminal to report mode `?2027` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -80,9 +82,11 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172615Z-6ce9`, reference run, recorded 2026-11-16T17:26:15Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 5c2bd25d6160b46df3ad01cdb64d82da621be7ec176710513d8785181f2adc91.
+- Run `2026-11-20T221214Z-3a7b`, primary cold run of a paired acquisition, recorded 2026-11-20T22:12:14Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Exact check for test `terminal-unicode-core/width/disable#scored`: expected `(:MODE (:DEC 2027) :SET)`; observed `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
+- Exact check for test `terminal-unicode-core/width/disable#demo`: expected `(:MODE (:DEC 2027) :SET)`; observed `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -95,12 +99,12 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on kitty in an isolated X11 window (test demo)](references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.evidence/2026-11-16T172615Z-6ce9/1/6/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on kitty in an isolated X11 window (test demo)](pairs/2026-11-20T221214Z-3a7b/run.lisp.evidence/2026-11-20T221214Z-3a7b/1/6/captures/terminal-unicode-core-width-enable--demo.png)
 
 **What went wrong**
 
-- Test *scored*: expected `(:MODE (:DEC 2027) :SET)`; `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
-- Test *demo*: expected `(:MODE (:DEC 2027) :SET)`; `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
+- Test *scored*: expected the terminal to report mode `?2027` as set; it said it does not recognise that mode
+- Test *demo*: expected the terminal to report mode `?2027` as set; it said it does not recognise that mode
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -110,9 +114,11 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172615Z-6ce9`, reference run, recorded 2026-11-16T17:26:15Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 5c2bd25d6160b46df3ad01cdb64d82da621be7ec176710513d8785181f2adc91.
+- Run `2026-11-20T221214Z-3a7b`, primary cold run of a paired acquisition, recorded 2026-11-20T22:12:14Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Exact check for test `terminal-unicode-core/width/enable#scored`: expected `(:MODE (:DEC 2027) :SET)`; observed `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
+- Exact check for test `terminal-unicode-core/width/enable#demo`: expected `(:MODE (:DEC 2027) :SET)`; observed `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -138,9 +144,11 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172615Z-6ce9`, reference run, recorded 2026-11-16T17:26:15Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 5c2bd25d6160b46df3ad01cdb64d82da621be7ec176710513d8785181f2adc91.
+- Run `2026-11-20T221214Z-3a7b`, primary cold run of a paired acquisition, recorded 2026-11-20T22:12:14Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Note from test `terminal-unicode-core/width/overwrite#scored`: detection: DECRQM says ?2027 is not recognised (0)
+- Note from test `terminal-unicode-core/width/overwrite#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
 </details>
 
@@ -165,9 +173,11 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172615Z-6ce9`, reference run, recorded 2026-11-16T17:26:15Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 5c2bd25d6160b46df3ad01cdb64d82da621be7ec176710513d8785181f2adc91.
+- Run `2026-11-20T221214Z-3a7b`, primary cold run of a paired acquisition, recorded 2026-11-20T22:12:14Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Note from test `terminal-unicode-core/width/vs15#scored`: detection: DECRQM says ?2027 is not recognised (0)
+- Note from test `terminal-unicode-core/width/vs15#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
 </details>
 
@@ -192,9 +202,11 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172615Z-6ce9`, reference run, recorded 2026-11-16T17:26:15Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 5c2bd25d6160b46df3ad01cdb64d82da621be7ec176710513d8785181f2adc91.
+- Run `2026-11-20T221214Z-3a7b`, primary cold run of a paired acquisition, recorded 2026-11-20T22:12:14Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Note from test `terminal-unicode-core/width/vs16#scored`: detection: DECRQM says ?2027 is not recognised (0)
+- Note from test `terminal-unicode-core/width/vs16#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
 </details>
 
@@ -219,9 +231,11 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172615Z-6ce9`, reference run, recorded 2026-11-16T17:26:15Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 5c2bd25d6160b46df3ad01cdb64d82da621be7ec176710513d8785181f2adc91.
+- Run `2026-11-20T221214Z-3a7b`, primary cold run of a paired acquisition, recorded 2026-11-20T22:12:14Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 8f2d25777e1af09fce3fd594eeea17f43527c5a3ca7b781e9aaae3436c2f0c98.
+- Note from test `terminal-unicode-core/width/zwj#scored`: detection: DECRQM says ?2027 is not recognised (0)
+- Note from test `terminal-unicode-core/width/zwj#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
 </details>
 
@@ -255,33 +269,27 @@ Statuses counted: verified, verified-provisional, draft.
 | terminal-unicode-core | — (0/7, n<10) | 100% (7/7) | 7 | 0 | 2 | 0 | 5 | 0 | 0 | 0 |
 | terminal-unicode-core (own) | — (0/7, n<10) | 100% (7/7) | 7 | 0 | 2 | 0 | 5 | 0 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?62;52;c` |
-| secondary device attributes (DA2) | `>1;4000;50c` |
-| version (XTVERSION) | `kitty(0.50.0)` |
-| screen size | 24 rows × 80 columns, found by asking the window size |
-| DEC level claimed on the wire | Level 2 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
-| xterm policy (OSC 60/61) | `nil` |
-| screen checksum (DECRQCRA) | `:unanswered` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-16T172615Z-6ce9`, reference run, recorded 2026-11-16T17:26:15Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 5c2bd25d6160b46df3ad01cdb64d82da621be7ec176710513d8785181f2adc91.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-20T221214Z-3a7b`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- device attributes (DA1): `?62;52;c`
+- secondary device attributes (DA2): `>1;4000;50c`
+- version (XTVERSION): `kitty(0.50.0)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+
+</details>

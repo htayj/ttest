@@ -2,7 +2,7 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-This run recorded outcomes for 20 behaviours: 20 pass.
+The newest results recorded outcomes for 20 behaviours: 20 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `kitty-keyboard-protocol`</sub>
 
@@ -1321,33 +1321,27 @@ Statuses counted: verified, verified-provisional, draft.
 | kitty-keyboard-protocol | 100% (20/20) | 100% (20/20) | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
 | kitty-keyboard-protocol (own) | 100% (20/20) | 100% (20/20) | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?62;22c` |
-| secondary device attributes (DA2) | `>1;0;0c` |
-| version (XTVERSION) | `libghostty` |
-| screen size | 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is |
-| DEC level claimed on the wire | Level 2 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
-| xterm policy (OSC 60/61) | `nil` |
-| screen checksum (DECRQCRA) | `:unanswered` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-19T004344Z-16bc`, reference run, recorded 2026-11-19T00:43:44Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
-- Legacy capture: rendering environment unpinned.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-19T004344Z-16bc`: reference run · no level limit · 20 behaviours
+- device attributes (DA1): `?62;22c`
+- secondary device attributes (DA2): `>1;0;0c`
+- version (XTVERSION): `libghostty`
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
 - ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+
+</details>

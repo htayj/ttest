@@ -2,7 +2,7 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-This run recorded outcomes for 7 behaviours: 6 pass, 1 fail.
+The newest results recorded outcomes for 7 behaviours: 6 pass, 1 fail.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `terminal-unicode-core`</sub>
 
@@ -36,7 +36,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Adding accents does not advance the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204953Z-ca65/run.lisp.evidence/terminal-unicode-core/width/clusters--demo.svg)
+![Adding accents does not advance the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/clusters--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -84,7 +84,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204953Z-ca65`, reference run, recorded 2026-11-20T20:49:53Z.
+- Run `2026-11-20T205002Z-9e5a`, reference run, recorded 2026-11-20T20:50:02Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -99,7 +99,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204953Z-ca65/run.lisp.evidence/terminal-unicode-core/width/disable--demo.svg)
+![The cluster switch reports off after disabling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/disable--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -147,7 +147,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204953Z-ca65`, reference run, recorded 2026-11-20T20:49:53Z.
+- Run `2026-11-20T205002Z-9e5a`, reference run, recorded 2026-11-20T20:50:02Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -162,7 +162,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204953Z-ca65/run.lisp.evidence/terminal-unicode-core/width/enable--demo.svg)
+![The cluster switch reports on after enabling on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/enable--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -210,7 +210,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204953Z-ca65`, reference run, recorded 2026-11-20T20:49:53Z.
+- Run `2026-11-20T205002Z-9e5a`, reference run, recorded 2026-11-20T20:50:02Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -225,7 +225,7 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204953Z-ca65/run.lisp.evidence/terminal-unicode-core/width/overwrite--demo.svg)
+![Moving back replaces a cluster instead of extending it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/overwrite--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -273,9 +273,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204953Z-ca65`, reference run, recorded 2026-11-20T20:49:53Z.
+- Run `2026-11-20T205002Z-9e5a`, reference run, recorded 2026-11-20T20:50:02Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
+- Note from test `terminal-unicode-core/width/overwrite#scored`: (:route :grid)
+- Note from test `terminal-unicode-core/width/overwrite#demo`: (:route :grid)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -288,7 +290,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The watch starts under 0 on the ruler. Expected and observed advance should both be 2 cells, and mode 2027 should be on (1 or 3). Missing emoji artwork is not an advance failure.
 
-![Text presentation does not narrow a wide watch on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204953Z-ca65/run.lisp.evidence/terminal-unicode-core/width/vs15--demo.svg)
+![Text presentation does not narrow a wide watch on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/vs15--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -339,7 +341,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204953Z-ca65`, reference run, recorded 2026-11-20T20:49:53Z.
+- Run `2026-11-20T205002Z-9e5a`, reference run, recorded 2026-11-20T20:50:02Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -354,7 +356,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![Emoji presentation expands a heart to two cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204953Z-ca65/run.lisp.evidence/terminal-unicode-core/width/vs16--demo.svg)
+![Emoji presentation expands a heart to two cells on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/vs16--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -402,7 +404,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204953Z-ca65`, reference run, recorded 2026-11-20T20:49:53Z.
+- Run `2026-11-20T205002Z-9e5a`, reference run, recorded 2026-11-20T20:50:02Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -417,7 +419,7 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 **What you should see:** The sample begins under 0 on the ruler. Observed advance should equal Expected advance. Missing emoji artwork is not an advance failure.
 
-![A joined emoji stays two cells wide on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T204953Z-ca65/run.lisp.evidence/terminal-unicode-core/width/zwj--demo.svg)
+![A joined emoji stays two cells wide on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T205002Z-9e5a/run.lisp.evidence/terminal-unicode-core/width/zwj--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -465,7 +467,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T204953Z-ca65`, reference run, recorded 2026-11-20T20:49:53Z.
+- Run `2026-11-20T205002Z-9e5a`, reference run, recorded 2026-11-20T20:50:02Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -502,33 +504,27 @@ Statuses counted: verified, verified-provisional, draft.
 | terminal-unicode-core | — (6/7, n<10) | 100% (7/7) | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
 | terminal-unicode-core (own) | — (6/7, n<10) | 100% (7/7) | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?62;22c` |
-| secondary device attributes (DA2) | `>1;0;0c` |
-| version (XTVERSION) | `libghostty` |
-| screen size | 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is |
-| DEC level claimed on the wire | Level 2 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
-| xterm policy (OSC 60/61) | `nil` |
-| screen checksum (DECRQCRA) | `:unanswered` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-20T204953Z-ca65`, reference run, recorded 2026-11-20T20:49:53Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Legacy capture: rendering environment unpinned.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-20T205002Z-9e5a`: reference run · no level limit · 7 behaviours
+- device attributes (DA1): `?62;22c`
+- secondary device attributes (DA2): `>1;0;0c`
+- version (XTVERSION): `libghostty`
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
 - ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+
+</details>

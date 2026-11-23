@@ -6,16 +6,16 @@ routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowe
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-winops                 — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
-  xterm-winops (own)           — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  xterm-winops                 —                  —                    0     0     0     0     0     0     0     0
+  xterm-winops (own)           —                  —                    0     0     0     0     0     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-winops                 — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
-  xterm-winops (own)           — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  xterm-winops                 —                  —                    0     0     0     0     0     0     0     0
+  xterm-winops (own)           —                  —                    0     0     0     0     0     0     0     0
 
 behaviours
-  pass             xterm-winops/winops/xtwinops-18-reports-text-area-in-characters verified-provisional
-  pass             xterm-winops/winops/xtwinops-19-reports-screen-in-characters verified
-  pass             xterm-winops/winops/xtwinops-14-16-report-pixel-sizes verified-provisional
-  pass             xterm-winops/winops/xtwinops-11-reports-window-state verified-provisional
+  pass             xterm-winops/winops/xtwinops-18-reports-text-area-in-characters Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-winops/winops/xtwinops-19-reports-screen-in-characters Awaiting re-verification (recorded: verified)
+  pass             xterm-winops/winops/xtwinops-14-16-report-pixel-sizes Awaiting re-verification (recorded: verified-provisional)
+  pass             xterm-winops/winops/xtwinops-11-reports-window-state Awaiting re-verification (recorded: verified-provisional)

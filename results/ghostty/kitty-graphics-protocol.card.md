@@ -2,7 +2,7 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-This run recorded outcomes for 8 behaviours: 7 pass, 1 unobservable.
+The newest results recorded outcomes for 8 behaviours: 7 pass, 1 unobservable.
 
 <sub>ttest scorecard · terminal `ghostty` 1.4.0 · standard `kitty-graphics-protocol`</sub>
 
@@ -29,22 +29,20 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The bottom line warns that replies alone do not prove these squares appeared. The earlier placement-checkpoint capture is preparation evidence: the squares may not have appeared yet, and the bottom warning is not written until afterward.
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test scored)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
 
-![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: visual-unconfirmed
-- Test *demo*: visual-unconfirmed
-
-The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: The picture has not been compared with an approved picture for this terminal.
+- Test *demo*: The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
@@ -52,9 +50,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Run `2026-11-17T114458Z-a2f0`, primary cold run of a paired acquisition, recorded 2026-11-17T11:44:58Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -72,7 +70,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -84,9 +82,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Run `2026-11-17T114458Z-a2f0`, primary cold run of a paired acquisition, recorded 2026-11-17T11:44:58Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -99,7 +97,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -111,9 +109,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Run `2026-11-17T114458Z-a2f0`, primary cold run of a paired acquisition, recorded 2026-11-17T11:44:58Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -126,7 +124,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -138,9 +136,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Run `2026-11-17T114458Z-a2f0`, primary cold run of a paired acquisition, recorded 2026-11-17T11:44:58Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -153,7 +151,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -165,9 +163,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Run `2026-11-17T114458Z-a2f0`, primary cold run of a paired acquisition, recorded 2026-11-17T11:44:58Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -180,7 +178,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -192,9 +190,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Run `2026-11-17T114458Z-a2f0`, primary cold run of a paired acquisition, recorded 2026-11-17T11:44:58Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -207,7 +205,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -219,9 +217,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Run `2026-11-17T114458Z-a2f0`, primary cold run of a paired acquisition, recorded 2026-11-17T11:44:58Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -234,7 +232,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T144936Z-37c7/ghostty-final-render.lisp.evidence/2026-11-16T144936Z-37c7/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T114458Z-a2f0/run.lisp.evidence/2026-11-17T114458Z-a2f0/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -246,9 +244,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
+- Run `2026-11-17T114458Z-a2f0`, primary cold run of a paired acquisition, recorded 2026-11-17T11:44:58Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -283,35 +281,28 @@ Statuses counted: verified, verified-provisional, draft.
 | kitty-graphics-protocol | — (7/7, n<10) | 87.5% (7/8) | 8 | 7 | 0 | 0 | 0 | 1 | 0 | 0 |
 | kitty-graphics-protocol (own) | — (7/7, n<10) | 87.5% (7/8) | 8 | 7 | 0 | 0 | 0 | 1 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?62;22;52c` |
-| secondary device attributes (DA2) | `>1;10;0c` |
-| version (XTVERSION) | `ghostty 1.4.0` |
-| screen size | 24 rows × 80 columns, found by asking the window size |
-| DEC level claimed on the wire | Level 2 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
-| xterm policy (OSC 60/61) | `nil` |
-| screen checksum (DECRQCRA) | `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-16T144936Z-37c7`, reference run, recorded 2026-11-16T14:49:36Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 6c416f08b9fd559afe3bffc89cb635ac5b01c2e91e8b0febb7a37f3023101b0e.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-17T114458Z-a2f0`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 
-<sub>Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.</sub>
+</details>

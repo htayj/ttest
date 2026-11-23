@@ -2,7 +2,7 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-This run recorded outcomes for 7 behaviours: 5 pass, 1 fail, 1 unobservable.
+The newest results recorded outcomes for 7 behaviours: 5 pass, 1 fail, 1 unobservable.
 
 <sub>ttest scorecard · terminal `ghostty` 1.4.0 · standard `terminal-unicode-core`</sub>
 
@@ -65,7 +65,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.evidence/2026-11-16T172157Z-beac/1/4/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/4/captures/terminal-unicode-core-width-disable--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -77,9 +77,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172157Z-beac`, reference run, recorded 2026-11-16T17:21:57Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment cbf285e1c49e5a5f358e688b6d2875185201daafe7039498a13e4f7a39e02bc7.
+- Run `2026-11-20T191011Z-358f`, primary cold run of a paired acquisition, recorded 2026-11-20T19:10:11Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment ba2551bfd37ba87ce459e69b3f227fa1fe7d2a8cb3b62e986b7401b561763c4b.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -92,7 +92,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.evidence/2026-11-16T172157Z-beac/1/6/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/6/captures/terminal-unicode-core-width-enable--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -104,9 +104,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172157Z-beac`, reference run, recorded 2026-11-16T17:21:57Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment cbf285e1c49e5a5f358e688b6d2875185201daafe7039498a13e4f7a39e02bc7.
+- Run `2026-11-20T191011Z-358f`, primary cold run of a paired acquisition, recorded 2026-11-20T19:10:11Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment ba2551bfd37ba87ce459e69b3f227fa1fe7d2a8cb3b62e986b7401b561763c4b.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -119,14 +119,14 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on Ghostty GUI in an isolated X11 window (test demo)](references/2026-11-16T172157Z-beac/ghostty-core-final.lisp.evidence/2026-11-16T172157Z-beac/1/8/captures/terminal-unicode-core-width-overwrite--demo.png)
+![Moving back replaces a cluster instead of extending it on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/8/captures/terminal-unicode-core-width-overwrite--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: this could not be checked: no route: needs one of :grid
-- Test *demo*: this could not be checked: no route: needs one of :grid
+- Test *scored*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -136,9 +136,11 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T172157Z-beac`, reference run, recorded 2026-11-16T17:21:57Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs — · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment cbf285e1c49e5a5f358e688b6d2875185201daafe7039498a13e4f7a39e02bc7.
+- Run `2026-11-20T191011Z-358f`, primary cold run of a paired acquisition, recorded 2026-11-20T19:10:11Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment ba2551bfd37ba87ce459e69b3f227fa1fe7d2a8cb3b62e986b7401b561763c4b.
+- Note from test `terminal-unicode-core/width/overwrite#scored`: no route: needs one of :grid
+- Note from test `terminal-unicode-core/width/overwrite#demo`: no route: needs one of :grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -257,35 +259,28 @@ Statuses counted: verified, verified-provisional, draft.
 | terminal-unicode-core | — (5/6, n<10) | 85.7% (6/7) | 7 | 5 | 1 | 0 | 0 | 1 | 0 | 0 |
 | terminal-unicode-core (own) | — (5/6, n<10) | 85.7% (6/7) | 7 | 5 | 1 | 0 | 0 | 1 | 0 | 0 |
 
-### Probe
+### Where these results come from
 
-| | |
-|---|---|
-| device attributes (DA1) | `?62;22;52c` |
-| secondary device attributes (DA2) | `>1;10;0c` |
-| version (XTVERSION) | `ghostty 1.4.0` |
-| screen size | 24 rows × 80 columns, found by asking the window size |
-| DEC level claimed on the wire | Level 2 |
-| mode report (DECRQM) | `:answered` |
-| setting report (DECRQSS) | `:answered` |
-| cursor and tab-stop report (DECRQPSR) | `:unanswered` |
-| xterm policy (OSC 60/61) | `nil` |
-| screen checksum (DECRQCRA) | `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)` |
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
 
-<details><summary>About this capture</summary>
+<details><summary>About these captures</summary>
 
-- Run `2026-11-20T191011Z-358f`, primary cold run of a paired acquisition, recorded 2026-11-20T19:10:11Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment ba2551bfd37ba87ce459e69b3f227fa1fe7d2a8cb3b62e986b7401b561763c4b.
-
-</details>
-
-**How ttest looked at the terminal**
-
+- Run `2026-11-20T191011Z-358f`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 
-<sub>Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.</sub>
+</details>

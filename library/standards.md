@@ -19,18 +19,18 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | DEC VT52 DECscope | `dec-vt52` | hardware | 1 | draft | [10](README.md#dec-vt52) | 10 | Awaiting re-verification: 8; draft: 2 | The VT52 escape set, also reachable as the VT52 mode of later DEC terminals. |
 | DEC VT55 DECgraphic Scope | `dec-vt55` | hardware | 1 | stub | 0 | 10 |  |  |
 | DEC VT61/VT62 DECscope (block-mode VT52 derivative) | `dec-vt61` | hardware | 1 | stub | 0 | 10 |  |  |
-| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware | 1 | draft | [57](README.md#dec-vt100) | 107 | verified-provisional: 12; Awaiting re-verification: 39; draft: 6 | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
-| DEC VT102 (DEC Level 1) | `dec-vt102` | hardware | 1 | draft | [16](README.md#dec-vt102) | 125 | Awaiting re-verification: 8; draft: 7 | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
+| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware | 1 | draft | [57](README.md#dec-vt100) | 107 | verified-provisional: 13; Awaiting re-verification: 38; draft: 6 | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
+| DEC VT102 (DEC Level 1) | `dec-vt102` | hardware | 1 | draft | [16](README.md#dec-vt102) | 125 | verified: 8; draft: 7 | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
 | DEC VT125 (VT102 + first-generation ReGIS) | `dec-vt125` | hardware | 1 | stub | 0 | 125 |  |  |
 | DEC VT131 / VT132 (VT102 with block mode) | `dec-vt131` | hardware | 1 | stub | 0 | 125 |  |  |
-| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware | 1 | draft | [33](README.md#dec-vt220) | 160 | verified-provisional: 1; Awaiting re-verification: 23; draft: 8 |  |
+| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware | 1 | draft | [33](README.md#dec-vt220) | 160 | verified: 11; verified-provisional: 13; draft: 8 |  |
 | DEC VT240 / VT241 (VT220 + ReGIS + sixel + Tektronix) | `dec-vt240` | hardware | 1 | stub | 0 | 160 |  |  |
-| DEC VT320 (DEC Level 3) | `dec-vt320` | hardware | 1 | draft | [22](README.md#dec-vt320) | 181 | Awaiting re-verification: 16; draft: 4; disputed: 1 |  |
+| DEC VT320 (DEC Level 3) | `dec-vt320` | hardware | 1 | draft | [22](README.md#dec-vt320) | 181 | verified-provisional: 16; draft: 4; disputed: 1 |  |
 | DEC VT330 / VT340 / VT340+ (Level 3 graphics terminals) | `dec-vt330-vt340` | hardware | 1 | stub | 0 | 181 |  |  |
 | DEC VT382 (Kanji / Hangul / Thai Level 3 terminals) | `dec-vt382` | hardware | 1 | stub | 0 | 181 |  |  |
-| DEC VT420 (DEC Level 4) | `dec-vt420` | hardware | 1 | draft | [36](README.md#dec-vt420) | 218 | Awaiting re-verification: 31; draft: 3 |  |
+| DEC VT420 (DEC Level 4) | `dec-vt420` | hardware | 1 | draft | [36](README.md#dec-vt420) | 218 | verified-provisional: 31; draft: 3 |  |
 | DEC VT510 (Level 4 text terminal with PC/ANSI emulations) | `dec-vt510` | hardware | 1 | stub | 0 | 227 |  |  |
-| DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware | 1 | draft | [13](README.md#dec-vt520) | 238 | Awaiting re-verification: 9; draft: 2 |  |
+| DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware | 1 | draft | [13](README.md#dec-vt520) | 238 | verified-provisional: 9; draft: 2 |  |
 | DEC Sixel Graphics | `dec-sixel` | protocol | 2 | stub | 0 | 0 |  |  |
 | DEC ReGIS (Remote Graphic Instruction Set) | `dec-regis` | protocol | 2 | stub | 0 | 0 |  |  |
 | Sixel as implemented by modern emulators (DEC sixel plus the xterm deltas) | `sixel-modern` | protocol | 2 | stub | 0 | 1 |  |  |
@@ -85,7 +85,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | XTerm alternate screen buffer (47, 1046-1049, ED 3) | `xterm-alt-screen` | protocol | 4 | draft | [5](README.md#xterm-alt-screen) | 5 | verified: 5 |  |
 | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | `xterm-title` | protocol | 4 | draft | [4](README.md#xterm-title) | 4 | verified: 2; verified-provisional: 2 |  |
 | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | `xterm-queries` | protocol | 4 | draft | [5](README.md#xterm-queries) | 5 | verified: 5 |  |
-| XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | `xterm-winops` | protocol | 4 | draft | [4](README.md#xterm-winops) | 4 | verified: 1; verified-provisional: 3 |  |
+| XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | `xterm-winops` | protocol | 4 | draft | [4](README.md#xterm-winops) | 4 | Awaiting re-verification: 4 |  |
 | aixterm 16-colour SGR (90-97 / 100-107) | `aixterm-bright-colors` | protocol | 4 | stub | 0 | 0 |  |  |
 | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | `kitty-keyboard-protocol` | protocol | 4 | draft | [20](README.md#kitty-keyboard-protocol) | 20 | verified: 19; draft: 1 |  |
 | kitty terminal graphics protocol (APC G) | `kitty-graphics-protocol` | protocol | 4 | draft | [8](README.md#kitty-graphics-protocol) | 8 | verified: 7; draft: 1 |  |

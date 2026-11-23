@@ -2,7 +2,7 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-This run recorded outcomes for 115 behaviours: 87 pass, 14 fail, 1 unsupported, 13 unobservable.
+This run recorded outcomes for 110 behaviours: 87 pass, 14 fail, 1 unsupported, 8 unobservable.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt102`</sub>
 
@@ -119,11 +119,6 @@ This run recorded outcomes for 115 behaviours: 87 pass, 14 fail, 1 unsupported, 
 | ✅ pass | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
 | ✅ pass | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
 | ✅ pass | [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. |
-| ❔ unobservable | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. |
-| ❔ unobservable | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text. |
-| ❔ unobservable | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. |
-| ❔ unobservable | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside. |
-| ❔ unobservable | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice. |
 | ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
 
 <a id="ecma-48-controls-bs-moves-back-one-position"></a>
@@ -877,6 +872,9 @@ A program can delete a given number of characters at the cursor, pulling the res
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: (:route :grid)
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: (:route :grid)
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: (:route :grid)
 
 </details>
 
@@ -1051,6 +1049,9 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: (:route :grid)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: (:route :grid)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: (:route :grid)
 
 </details>
 
@@ -1747,6 +1748,8 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
 
 </details>
 
@@ -1805,6 +1808,8 @@ A program can switch on underlining for whatever it writes next, until it switch
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
 
 </details>
 
@@ -1863,6 +1868,8 @@ A program can make whatever it writes next blink, until it switches blinking off
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss)
 
 </details>
 
@@ -1921,6 +1928,8 @@ A program can swap the text and background colours for whatever it writes next, 
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
 
 </details>
 
@@ -1979,6 +1988,9 @@ A program can switch off bold, underline, blinking and reverse video all at once
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss)
 
 </details>
 
@@ -2274,6 +2286,8 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :grid)
 
 </details>
 
@@ -2332,6 +2346,8 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :grid)
 
 </details>
 
@@ -2390,6 +2406,8 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :grid)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :grid)
 
 </details>
 
@@ -2448,6 +2466,8 @@ Flipping back and forth between the two character-set slots does not empty them:
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :grid)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :grid)
 
 </details>
 
@@ -2516,6 +2536,13 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#up`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#down`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#right`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#left`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -2579,6 +2606,8 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#from-middle`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -2644,6 +2673,10 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -2699,7 +2732,7 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: reprobed after DECSCL: level 2
+- Test *demo*: this could not be checked
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
@@ -2710,6 +2743,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -2773,6 +2807,8 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#one-line`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -2837,6 +2873,9 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -2901,6 +2940,9 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -2956,7 +2998,7 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: reprobed after DECSCL: level 2
+- Test *demo*: this could not be checked
 
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
 
@@ -2967,6 +3009,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -3030,6 +3073,8 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#answered`: no reply before the sentinel; reprobed after DECSCL: level 2
+- Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#demo`: no reply before the sentinel; reprobed after DECSCL: level 2
 
 </details>
 
@@ -3093,6 +3138,8 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: reprobed after DECSCL: level 2
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -3151,6 +3198,8 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: (:route :grid)
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: (:route :grid)
 
 </details>
 
@@ -3202,13 +3251,14 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: (:route :grid)
 
 </details>
 
@@ -3956,8 +4006,8 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **Why this could not be scored**
 
-- Test *restores-reverse*: this could not be checked: no route: needs one of :checksum
-- Test *restores-plain*: this could not be checked: no route: needs one of :checksum
+- Test *restores-reverse*: the test could not read the screen to check this
+- Test *restores-plain*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
@@ -3968,6 +4018,9 @@ Along with the cursor position, the terminal remembers the current text style, s
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: attribute expectations skipped: the grid backend reports no attributes
 
 </details>
 
@@ -4026,6 +4079,8 @@ The terminal also remembers which character set is in use when a program saves t
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: (:route :grid)
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: (:route :grid)
 
 </details>
 
@@ -4756,6 +4811,8 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up`: reprobed after DECSCL: level 2
+- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: reprobed after DECSCL: level 2
 
 </details>
 
@@ -4825,7 +4882,7 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC \[ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102.
 
-![Identifying as a VT102 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg)
+![Identifying as a VT102 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4868,18 +4925,15 @@ Asked what kind of device it is, a VT102 answers with the code for a VT102. Prog
 - Test *da1*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 2 ; 2 2 c`
 - Test *demo*: expected an answer like `ESC [ ? 6 c`; it answered `ESC [ ? 6 2 ; 2 2 c`
 
-The picture has not been compared with an approved picture for this terminal.
-
 [Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt102)
 
-<sub>`dec-vt100/reports/da1-vt100-parameters` · status Awaiting re-verification (recorded: verified-provisional) · overridden in dec-vt102 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified-provisional · overridden in dec-vt102 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -5627,8 +5681,8 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **Why this could not be scored**
 
-- Test *one-sgr*: this could not be checked: no route: needs one of :checksum
-- Test *separate-sgrs*: this could not be checked: no route: needs one of :checksum
+- Test *one-sgr*: the test could not read the screen to check this
+- Test *separate-sgrs*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
@@ -5639,6 +5693,9 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: attribute expectations skipped: the grid backend reports no attributes
 
 </details>
 
@@ -5690,8 +5747,8 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **Why this could not be scored**
 
-- Test *after-cup*: this could not be checked: no route: needs one of :checksum
-- Test *after-cr-lf*: this could not be checked: no route: needs one of :checksum
+- Test *after-cup*: the test could not read the screen to check this
+- Test *after-cr-lf*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
@@ -5702,6 +5759,9 @@ Once a style such as reverse video is on, every character written gets it until 
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: attribute expectations skipped: the grid backend reports no attributes
 
 </details>
 
@@ -5753,8 +5813,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: this could not be checked: no route: needs one of :checksum
-- Test *ed*: this could not be checked: no route: needs one of :checksum
+- Test *el*: the test could not read the screen to check this
+- Test *ed*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
@@ -5765,6 +5825,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum
 
 </details>
 
@@ -6066,7 +6128,7 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 **What you should see:** Row 6 first held ABCD followed by a long run of x's reaching the right edge. The cursor went to the first x and the terminal was told to delete 99 characters, more than the row had left. Row 6 now reads only ABCD, every x is gone, and row 7 underneath is unchanged. A terminal that ignores an oversized count leaves the x's in place; one that carries the deletion onto the next row eats the start of row 7.
 
-![Deleting more characters than the line has left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/dch-clamps-at-line-end--demo.svg)
+![Deleting more characters than the line has left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/dch-clamps-at-line-end--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6104,20 +6166,18 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ✅, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status verified · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ✅, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: (:route :grid)
 
 </details>
 
@@ -6129,7 +6189,7 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 **What you should see:** Row 8 first read "Hello, XXXXworld". The cursor went to the first X, the terminal deleted four characters, and a capital W was then written wherever the cursor had stopped. Row 8 now reads "Hello, World", and the line "Terminal answered:" matches "Correct answer: row 8, column 8" above it. A terminal that moves the cursor while deleting puts the W somewhere else on the row and answers a different position.
 
-![Deleting characters leaves the cursor where it was on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/dch-leaves-cursor-in-place--demo.svg)
+![Deleting characters leaves the cursor where it was on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/dch-leaves-cursor-in-place--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6167,20 +6227,16 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status verified · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: (:route :grid)
 
 </details>
 
@@ -6192,7 +6248,7 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 
 **What you should see:** Each edit below was sent with a count of 0. On row 5 the X has been deleted, so the digits read 1234 without a gap. Under "Insert one blank line above B" a blank row now separates A from B, and C follows B. Under "Delete the X line" the X line is gone, so E sits directly under D. A terminal that treats 0 as "nothing" still shows 12X34, no blank row between A and B, and the X line between D and E.
 
-![A count of zero deletes or inserts one on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/dch-il-dl-zero-means-one--demo.svg)
+![A count of zero deletes or inserts one on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/dch-il-dl-zero-means-one--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6237,18 +6293,17 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 - Test *dl*: expected row 4 to read “three”; row 4 read “two”; expected row 5 to read “”; row 5 read “three”
 - Test *demo*: expected row 5 to read “Delete one character at the X:   1234”; row 5 read “Delete one character at the X:   12X34”; expected row 9 to read “”; row 9 read “    B”; expected row 10 to read “    B”; row 10 read “    C”; expected row 11 to read “    C”; row 11 was blank; expected row 14 to read “    D”; row 14 read “    X”
 
-The picture has not been compared with an approved picture for this terminal.
-
 [Compare with the original](../../library/dec-vt102/edit/dch-il-dl-zero-means-one/README.md)
 
 <sub>`dec-vt102/edit/dch-il-dl-zero-means-one` · status draft · tests `dec-vt102/edit/dch-il-dl-zero-means-one#dch` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#il` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#dl` ❌, `dec-vt102/edit/dch-il-dl-zero-means-one#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: (:route :grid)
 
 </details>
 
@@ -6260,7 +6315,7 @@ When a program inserts a blank line or deletes a line at the cursor, the cursor 
 
 **What you should see:** The cursor was placed in column 40 of row 18 and a blank line was inserted there; the letter I and its label were then written wherever the cursor stood, so they start in column 1 of row 18. Then a line was deleted from column 40 of row 21, and the letter D with its label starts in column 1 of row 21. Both "Terminal answered:" lines match the "Correct answer:" lines above them. A terminal that leaves the cursor in column 40 answers column 40 and writes the I and D lines halfway across the screen.
 
-![Inserting or deleting a line sends the cursor to the start of the line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/il-dl-move-cursor-to-column-one--demo.svg)
+![Inserting or deleting a line sends the cursor to the start of the line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/il-dl-move-cursor-to-column-one--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6298,20 +6353,15 @@ When a program inserts a blank line or deletes a line at the cursor, the cursor 
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/edit/il-dl-move-cursor-to-column-one/README.md)
 
 <sub>`dec-vt102/edit/il-dl-move-cursor-to-column-one` · status draft · tests `dec-vt102/edit/il-dl-move-cursor-to-column-one#il` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#il-inside-region` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#dl-inside-region` ✅, `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -6323,7 +6373,7 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
-![Inserting lines inside a scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/il-stays-inside-scrolling-region--demo.svg)
+![Inserting lines inside a scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/il-stays-inside-scrolling-region--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6361,20 +6411,15 @@ A program can fence off a band of rows, called the scrolling region, and work in
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -6386,7 +6431,7 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
-![Deleting lines inside a scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/dl-stays-inside-scrolling-region--demo.svg)
+![Deleting lines inside a scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/dl-stays-inside-scrolling-region--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6424,20 +6469,15 @@ Inside a scrolling region, the band of rows a program has fenced off, deleting l
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -6449,7 +6489,7 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 **What you should see:** Rows 6 to 9 formed a scrolling region and the cursor was on row 12, below it, in column 30. The terminal was told to insert one line and then to delete two. Rows 12, 13 and 14 still say they are on rows 12, 13 and 14, and the line "Terminal answered:" matches "Correct answer: row 12, column 30". A terminal that carries out the commands anyway moves or removes those lines and usually answers column 1.
 
-![Inserting or deleting lines outside the scrolling region does nothing on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/il-dl-ignored-outside-scrolling-region--demo.svg)
+![Inserting or deleting lines outside the scrolling region does nothing on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/il-dl-ignored-outside-scrolling-region--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6487,20 +6527,15 @@ When a program has fenced off a band of rows as its scrolling region, the rows o
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status verified · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -6512,7 +6547,7 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 **What you should see:** Row 7 ended in ABCDEFGH at the right edge of the screen. In insert mode, 1234 was written just before the A: the letters slid right, so row 7 now ends in 1234ABCD at the right edge, and EFGH were dropped. Row 8 is unchanged. A terminal without insert mode writes over the letters and shows 1234EFGH; one that wraps the pushed letters shows EFGH at the start of row 8.
 
-![Insert mode drops what is pushed off the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/irm-drops-characters-past-right-edge--demo.svg)
+![Insert mode drops what is pushed off the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/irm-drops-characters-past-right-edge--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6550,20 +6585,18 @@ In insert mode, each new character pushes the rest of its line one place to the 
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
 
-<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status verified · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: (:route :grid)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: (:route :grid)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: (:route :grid)
 
 </details>
 
@@ -6575,7 +6608,7 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 **What you should see:** Row 8 read "In insert mode: \[\] &lt;- ..." and the cursor went to the \] before the word "inserted" was written in insert mode. The word now sits between the brackets, the \] and the rest of the sentence moved right, and the line "Terminal answered:" matches "Correct answer: row 8, column 26", the column of the \]. A terminal that does not move the cursor while inserting answers column 18; one without insert mode writes over the \] and the text after it.
 
-![Insert mode moves the cursor along as it writes on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/edit/irm-cursor-advances-as-in-replace--demo.svg)
+![Insert mode moves the cursor along as it writes on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/edit/irm-cursor-advances-as-in-replace--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6613,360 +6646,17 @@ In insert mode the terminal makes room for each new character, but the cursor st
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
-<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status verified · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt102-printer-mc-zero-prints-screen"></a>
-
-## ❔ Printing the displayed page
-
-The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. The printer sink should receive the displayed text and line endings.
-
-**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows SCREEN followed by 24 line feeds from the xterm sink. Those line feeds are distinct from the raw carriage-return/line-feed pair in printer-controller mode.
-
-![Printing the displayed page on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/printer/mc-zero-prints-screen--demo.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 15, column 6
-+--------------------------------------------------------------------------------+
-|SCREEN                                                                          |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Printing the displayed page                                                     |
-|                                                                                |
-|Printer sink bytes are captured separately; this is not printer hardware.       |
-|                                                                                |
-|Observed escaped bytes: printer not observed: printer byte observation is unavai|
-|lable                                                                           |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: this could not be checked: printer byte observation is unavailable
-- Test *demo*: this could not be checked: printer byte observation is unavailable
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt102/printer/mc-zero-prints-screen/README.md)
-
-<sub>`dec-vt102/printer/mc-zero-prints-screen` · status draft · tests `dec-vt102/printer/mc-zero-prints-screen#scored` ❔, `dec-vt102/printer/mc-zero-prints-screen#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
-- Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt102-printer-mc-five-routes-to-printer"></a>
-
-## ❔ Sending raw text to the printer
-
-Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text.
-
-**What you should see:** The printer sink line shows RAW then 0x0D 0x0A, not just a line feed. The explanatory text is drawn only after printer-controller mode is turned off.
-
-![Sending raw text to the printer on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/printer/mc-five-routes-to-printer--demo.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 15, column 6
-+--------------------------------------------------------------------------------+
-|RAW                                                                             |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Sending raw text to the printer                                                 |
-|                                                                                |
-|Printer sink bytes are captured separately; this is not printer hardware.       |
-|                                                                                |
-|Observed escaped bytes: printer not observed: printer byte observation is unavai|
-|lable                                                                           |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: this could not be checked: printer byte observation is unavailable
-- Test *demo*: this could not be checked: printer byte observation is unavailable
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt102/printer/mc-five-routes-to-printer/README.md)
-
-<sub>`dec-vt102/printer/mc-five-routes-to-printer` · status draft · tests `dec-vt102/printer/mc-five-routes-to-printer#scored` ❔, `dec-vt102/printer/mc-five-routes-to-printer#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
-- Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt102-printer-mc-four-resumes-display"></a>
-
-## ❔ Returning from the printer to the screen
-
-After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. The printer sink should contain only the earlier RAW line.
-
-**What you should see:** DISPLAY appears at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
-
-![Returning from the printer to the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/printer/mc-four-resumes-display--demo.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 12, column 74
-+--------------------------------------------------------------------------------+
-|RAW                                                                             |
-|DISPLAY                                                                         |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Returning from the printer to the screen                                        |
-|                                                                                |
-|Printer sink bytes are captured separately; this is not printer hardware.       |
-|                                                                                |
-|Observed escaped bytes: printer not observed: printer byte observation is unavai|
-|lable                                                                           |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: this could not be checked: printer byte observation is unavailable
-- Test *demo*: this could not be checked: printer byte observation is unavailable
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt102/printer/mc-four-resumes-display/README.md)
-
-<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` ❔, `dec-vt102/printer/mc-four-resumes-display#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
-- Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt102-printer-decpex-selects-print-extent"></a>
-
-## ❔ Printing the margin region or the whole page
-
-OUT is outside a two-row margin region and IN is inside. One print selects only the region; the next selects the full page.
-
-**What you should see:** OUT and IN remain on rows 1 and 2. The final sink observation contains both words for the full-page print; the separately scored first print contains only IN.
-
-![Printing the margin region or the whole page on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/printer/decpex-selects-print-extent--demo.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 14, column 62
-+--------------------------------------------------------------------------------+
-|OUT                                                                             |
-|IN                                                                              |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Printing the margin region or the whole page                                    |
-|                                                                                |
-|Printer sink bytes are captured separately; this is not printer hardware.       |
-|                                                                                |
-|Observed escaped bytes: (not checked: an earlier step failed)                   |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: this could not be checked: printer byte observation is unavailable
-- Test *demo*: this could not be checked: printer byte observation is unavailable
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt102/printer/decpex-selects-print-extent/README.md)
-
-<sub>`dec-vt102/printer/decpex-selects-print-extent` · status draft · tests `dec-vt102/printer/decpex-selects-print-extent#scored` ❔, `dec-vt102/printer/decpex-selects-print-extent#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
-- Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
-
-</details>
-
-<a id="dec-vt102-printer-decpff-controls-form-feed"></a>
-
-## ❔ Ending a printed page with form feed
-
-The same page is printed twice. Form-feed mode is off for the first print and on for the second. Only the second print should end with byte 12.
-
-**What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the line feeds; the earlier scored print has no 0x0C.
-
-![Ending a printed page with form feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/printer/decpff-controls-form-feed--demo.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 14, column 62
-+--------------------------------------------------------------------------------+
-|FORM                                                                            |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|Ending a printed page with form feed                                            |
-|                                                                                |
-|Printer sink bytes are captured separately; this is not printer hardware.       |
-|                                                                                |
-|Observed escaped bytes: (not checked: an earlier step failed)                   |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: this could not be checked: printer byte observation is unavailable
-- Test *demo*: this could not be checked: printer byte observation is unavailable
-
-The picture has not been compared with an approved picture for this terminal.
-
-[Compare with the original](../../library/dec-vt102/printer/decpff-controls-form-feed/README.md)
-
-<sub>`dec-vt102/printer/decpff-controls-form-feed` · status draft · tests `dec-vt102/printer/decpff-controls-form-feed#scored` ❔, `dec-vt102/printer/decpff-controls-form-feed#demo` ❔</sub>
-
-<details><summary>About this capture</summary>
-
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
-- Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: (:route :grid)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: (:route :grid)
 
 </details>
 
@@ -6978,7 +6668,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **What you should see:** Insert mode was switched on, the terminal was fully reset (which also clears the screen), and then this explanation was drawn. Row 8 first read "XXXXX &lt;- HELLO must replace these five X's"; then HELLO was written at the start of row 8. Row 8 now reads "HELLO &lt;- HELLO must replace these five X's" with no X left. If insert mode survived the reset, the X's are pushed right and row 8 reads "HELLOXXXXX &lt;- ...".
 
-![A full reset turns insert mode off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.svg)
+![A full reset turns insert mode off on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt102/reset/ris-resets-insert-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7016,20 +6706,16 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 </details>
 
-The picture has not been compared with an approved picture for this terminal.
-
-This pass checks what the terminal stored and reported, not how the screen looks.
-
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 
-<sub>`dec-vt102/reset/ris-resets-insert-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: (:route :grid)
 
 </details>
 
@@ -7053,15 +6739,15 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt102 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt102 | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt102 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Headline set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L1 dec-vt102 | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cumulative L1 | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -7069,9 +6755,9 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 90.3% (28/31) | 77.5% (31/40) | 40 | 28 | 3 | 0 | 0 | 9 | 0 | 0 |
-| dec-vt102 (own) | — (1/2, n<10) | 28.6% (2/7) | 7 | 1 | 1 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | — (8/8, n<10) | 66.7% (8/12) | 12 | 8 | 0 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt102 | 90.2% (37/41) | 91.1% (41/45) | 45 | 37 | 4 | 0 | 0 | 4 | 0 | 0 |
+| dec-vt102 (own) | 81.8% (9/11) | 100% (11/11) | 11 | 9 | 2 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | — (9/9, n<10) | 69.2% (9/13) | 13 | 9 | 0 | 0 | 0 | 4 | 0 | 0 |
 | ecma-48 (own) | 100% (15/15) | 100% (15/15) | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -7080,8 +6766,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 90.3% (28/31) | 77.5% (31/40) | 40 | 28 | 3 | 0 | 0 | 9 | 0 | 0 |
-| cumulative L1 | 90.3% (28/31) | 77.5% (31/40) | 40 | 28 | 3 | 0 | 0 | 9 | 0 | 0 |
+| L1 dec-vt102 | 90.2% (37/41) | 91.1% (41/45) | 45 | 37 | 4 | 0 | 0 | 4 | 0 | 0 |
+| cumulative L1 | 90.2% (37/41) | 91.1% (41/45) | 45 | 37 | 4 | 0 | 0 | 4 | 0 | 0 |
 
 ### Probe
 
@@ -7100,8 +6786,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
 
 </details>
