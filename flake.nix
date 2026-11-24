@@ -157,6 +157,7 @@
                 fileset = pkgs.lib.fileset.unions [
                   ./goldens/glyph-atlas
                   ./goldens/vt100-chart
+                  ./bin/ttest
                   ./ttest.asd
                   ./flake.lock
                   ./src

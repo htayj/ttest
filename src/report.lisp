@@ -403,7 +403,7 @@
                                                                    (standard-display-name catalog overridden-in)
                                                                    " version")
                                                              " above)")))))
-                                   (inlines (list :outcome (getf entry :outcome)))
+                                   (inlines (list :outcome (getf entry :outcome)) (scaled-class-label entry))
                                    (join-inlines (evidence-links scored entry) (list :br)))))))))
 
 (defun origin-text (origin)
@@ -619,8 +619,8 @@
     (list* :run (run-stub run) :path path :key (scored-run-key path)
            :directory (root-relative (uiop:pathname-directory-pathname path) root)
            :card card
-           :observational-only (set-difference (mapcar #'result-behaviour-id (remove-if-not #'observational-scaled-result-p (run-results run)))
-                                               (mapcar #'result-behaviour-id (reduction-results (run-results run))) :test #'equal)
+           :observational-only (set-difference (mapcar #'result-behaviour-id (remove-if-not #'uncounted-scaled-result-p (run-results run)))
+                                               (mapcar #'result-behaviour-id (scored-results (run-results run))) :test #'equal)
            :behaviours (remove-duplicates (mapcar #'result-behaviour-id (run-results run)) :test #'equal)
            (when indexed
              (list :generation (list :generation (or card (root-relative path root))
@@ -956,7 +956,11 @@
          (text (inlines (list :marker (score-outcome score)) " "
                         (verbatim "~A" (numbers-text (provisional-row score)))
                         (when (plusp (getf headline :n))
-                          (inlines '(:br) (verbatim "headline: ~A" (numbers-text headline)))))))
+                          (inlines '(:br) (verbatim "headline: ~A" (numbers-text headline))))
+                        (let ((scaled (find :scaled-glyph (getf score :provisional) :key (lambda (row) (getf row :class)))))
+                          (when scaled
+                            (inlines '(:br) (verbatim "~A: ~D pass, ~D fail" *scaled-class-row-label*
+                                                      (getf scaled :pass) (getf scaled :fail))))))))
     (inlines (list* :link (card-target scored) text))))
 
 (defun subject-anchor (subject-id)
@@ -1557,6 +1561,10 @@
               (list :scored-pass (count-if (lambda (r) (and (glyph-result-observation r) (eq :pass (result-conformance-outcome r)))) results)
                     :scored-fail (count-if (lambda (r) (and (glyph-result-observation r) (eq :fail (result-conformance-outcome r)))) results))))))
 
+(defun scaled-class-counts (results)
+  (let ((outcomes (mapcar #'scaled-class-outcome results)))
+    (list :pass (count :pass outcomes) :fail (count :fail outcomes))))
+
 (defun add-counts (totals counts)
   (loop for (key n) on counts by #'cddr do (incf (getf totals key 0) n))
   totals)
@@ -1582,7 +1590,8 @@
                                         collect (list outcome (count outcome results :key #'result-conformance-outcome)))
                         :tiers (loop for tier from 1 to 4 collect (count tier results :key #'result-conformance-tier))
                         :prerequisites (count-if #'assumption-skip-p results)
-                        :known (length (known-entries (known-from-run run))) :glyph counts)))
+                        :known (length (known-entries (known-from-run run))) :glyph counts
+                        :scaled-class (scaled-class-counts (run-results run)))))
           :verification
           (loop for status in '(:draft :disputed :verified-provisional :verified)
                 collect (list status (count status (catalog-verifications catalog)
@@ -1599,7 +1608,7 @@
                               :outcomes (loop for outcome in (cons :not-applicable *outcome-severity*)
                                               collect (list outcome (count outcome results :key #'result-conformance-outcome)))
                               :tiers (loop for tier from 1 to 4 collect (count tier results :key #'result-conformance-tier))
-                              :glyph counts))
+                              :glyph counts :scaled-class (scaled-class-counts (run-results run))))
           :current-glyph current-totals
           :effective
           (loop for status in '(:draft :disputed :verified-provisional :awaiting-reverification :verified)

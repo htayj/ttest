@@ -62,9 +62,11 @@
                     (when (getf item :nondeterministic) " (nondeterministic)"))))))
 
 (defun acquisition-outcome (result)
-  (format nil "~(~A~)~@[ · ~{~(~A~)~^, ~}~]" (result-outcome result)
+  (format nil "~(~A~)~@[ · ~{~(~A~)~^, ~}~]~@[ · ~A~]" (result-outcome result)
           (when (result-conformance-outcome result)
-            (mapcar (lambda (v) (getf v :outcome)) (result-visual result)))))
+            (mapcar (lambda (v) (getf v :outcome)) (result-visual result)))
+          (let ((counted (scaled-class-outcome result)))
+            (when counted (format nil "~A: ~(~A~)" *scaled-class-row-label* counted)))))
 
 (defun acquisition-tables (rows)
   (let ((groups (make-hash-table :test 'equal)))
@@ -159,7 +161,7 @@
                                        (inlines (if (equal a b) (format nil "~A ×2" a) (format nil "~A / ~A" a b))))
                                      (inlines (cond ((eq :fail (result-outcome r)) (failure-inlines wanted actual))
                                                     ((member (first actual) '(:width :input)) (observation-inlines actual))
-                                                    (t (result-note r)))
+                                                    (t (result-display-note r)))
                                               (unless (equalp actual (result-observed rr))
                                                 (inlines " · repeat: " (observation-inlines (result-observed rr)))))
                                      (inlines (acquisition-media r path root)

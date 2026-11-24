@@ -84,6 +84,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [wezterm--xterm-modified-keys](wezterm--xterm-modified-keys.md)
 - [wezterm--xterm-mouse](wezterm--xterm-mouse.md)
 - [xterm--bracketed-paste](xterm--bracketed-paste.md)
+- [xterm--dec-vt100](xterm--dec-vt100.md)
 - [xterm--dec-vt420](xterm--dec-vt420.md)
 - [xterm--in-band-resize-2048](xterm--in-band-resize-2048.md)
 - [xterm--kitty-graphics-protocol](xterm--kitty-graphics-protocol.md)

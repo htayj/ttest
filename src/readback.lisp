@@ -592,7 +592,8 @@
                    (equal (getf metadata :crop) (getf *glyph-environment* :crop))
                    (eql (getf metadata :geometry-epoch) (session-geometry-epoch session)))
         (error "~A: ~A" name (or note "capture crop or epoch disagrees")))
-      (values (glyph-read-frame (evidence-absolute-path file relative) (getf item :pixels-sha256) name)
+      (values (glyph-scaled-capture-mutation
+               (glyph-read-frame (evidence-absolute-path file relative) (getf item :pixels-sha256) name) name)
               (getf metadata :geometry-epoch) item))))
 
 (defun glyph-capture-blink-frame (session test-id stem cell phase)
@@ -834,6 +835,25 @@
 (defvar *delivery-mutation* nil)
 
 (defun glyph-scaled-calibration () *glyph-scaled-calibration*)
+
+(defparameter *glyph-scaled-shifted-frames*
+  '((:shifted-crop "glyph-s0" "glyph-k1" "glyph-s1" "glyph-s2") (:shifted-crop-s2 "glyph-s2")))
+
+(defun glyph-scaled-shift-frame (image background)
+  (let* ((width (pixel-image-width image)) (rgba (pixel-image-rgba image))
+         (shifted (make-array (length rgba) :element-type '(unsigned-byte 8)))
+         (pixel (coerce background 'vector)))
+    (dotimes (row (pixel-image-height image))
+      (let ((start (* 4 width row)))
+        (replace shifted rgba :start1 start :start2 (+ start 4) :end2 (+ start (* 4 width)))
+        (replace shifted pixel :start1 (+ start (* 4 (1- width))))))
+    (make-pixel-image :width width :height (pixel-image-height image) :rgba shifted)))
+
+(defun glyph-scaled-capture-mutation (image name)
+  (if (and *glyph-scaled-case-state*
+           (member name (rest (assoc *delivery-mutation* *glyph-scaled-shifted-frames*)) :test #'string=))
+      (glyph-scaled-shift-frame image (glyph-rgba-color (getf *glyph-environment* :background)))
+      image))
 
 (defun glyph-scaled-fixture-mark (record)
   (if *delivery-mutation*
