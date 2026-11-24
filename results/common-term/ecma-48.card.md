@@ -22,7 +22,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on common-term in an isolated X11 window (test demo)](pairs/2026-11-23T175953Z-3565/run.lisp.evidence/2026-11-23T175953Z-3565/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T001533Z-75b3/run.lisp.evidence/2026-11-24T001533Z-75b3/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -34,9 +34,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T175953Z-3565`, primary cold run of a paired acquisition, recorded 2026-11-23T17:59:53Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ebe0a4ec95c2aee1855040a98275dc3c75f19fe0`
-- Capture: COMMON-TERM; 16 pt; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 5e253ab7052bf460627abe3e1a692598353f130256b83557a2cfe02926e672ef.
+- Run `2026-11-24T001533Z-75b3`, primary cold run of a paired acquisition, recorded 2026-11-24T00:15:33Z.
+- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0644bff94c0093958035dfa23dad1efd034c324`
+- Capture: COMMON-TERM; 16 pt; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -77,7 +77,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-23T175953Z-3565`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-11-24T001533Z-75b3`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
