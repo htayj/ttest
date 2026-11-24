@@ -13,7 +13,7 @@ for revision in sys.argv[1:]:
     commit = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
     objects.add(("commit", commit))
     objects.add(("tree", git("rev-parse", commit + "^{tree}").decode().strip()))
-    for row in git("ls-tree", "-rt", commit, "standards").decode().splitlines():
+    for row in git("ls-tree", "-rt", commit, "standards", "subjects").decode().splitlines():
         meta, path = row.split("\t", 1)
         _, kind, oid = meta.split()
         if kind == "tree" and (path.count("/") <= 1 or path.endswith("/behaviours")):

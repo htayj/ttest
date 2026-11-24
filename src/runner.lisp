@@ -34,6 +34,7 @@
   version
   nixpkgs
   catalog-rev
+  declaration-scopes
   max-level
   routes
   (backend :tty)
@@ -1686,6 +1687,7 @@
               :version version
               :nixpkgs nixpkgs
               :catalog-rev catalog-rev
+              :declaration-scopes (declaration-scopes catalog subject (standard-id standard) entries)
               :max-level max-level
               :routes (session-routes session initial-probe)
               :probe (remove-plist-key initial-probe :da1-control)
@@ -1738,6 +1740,7 @@
       (make-run :id run-id :subject (subject-id subject)
                 :version (resolve-subject-version catalog subject)
                 :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level
+                :declaration-scopes (declaration-scopes catalog subject (catalog-id standard-id) (list entry))
                 :routes (append (session-routes session probe)
                                 (when (some (lambda (result) (and (consp (result-observed result)) (eq :glyph (first (result-observed result))))) results)
                                   '(:glyph))
@@ -1746,6 +1749,17 @@
                 :probe (remove-plist-key probe :da1-control)
                 :standard-id (standard-id (find-standard catalog standard-id))
                 :environment environment :e2e e2e :results results))))
+
+(defun merge-declaration-scopes (shards)
+  (when (some #'run-declaration-scopes shards)
+    (let ((rows nil))
+      (dolist (shard shards (nreverse rows))
+        (let* ((id (result-behaviour-id (first (run-results shard))))
+               (row (assoc id (run-declaration-scopes shard) :test #'equal))
+               (old (assoc id rows :test #'equal)))
+          (unless (and row (or (not old) (equal old row)))
+            (step-fail "missing or incompatible declaration scope for ~A" id))
+          (unless old (push row rows)))))))
 
 (defun aggregate-case-shards (shards expected-case-ids &key run-id environment e2e)
   (unless (and shards (= (length expected-case-ids) (length (remove-duplicates expected-case-ids :test #'equal))))
@@ -1765,6 +1779,7 @@
     (unless (= (hash-table-count by-id) (length expected-case-ids))
       (step-fail "missing case shard"))
     (setf (run-id aggregate) (or run-id (run-id first))
+          (run-declaration-scopes aggregate) (merge-declaration-scopes shards)
           (run-environment aggregate) environment
           (run-e2e aggregate) (append e2e (list :instances
                                                (mapcar (lambda (shard)

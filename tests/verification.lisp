@@ -692,3 +692,11 @@
     (false (t::witnessed-revision-blob revision "standards/ecma-48/behaviours/missing.lisp"))
     (remhash (gethash revision t::*reference-trees*) t::*reference-trees*)
     (false (t::witnessed-revision-blob revision path))))
+
+(define-test (verification incomplete-override-namespace)
+  (let* ((revision "2a71e93659d214ab482bdb508ce48159185eabf9")
+         (t::*reference-trees* (t::reference-trees (t::system-root)))
+         (subject "subjects/ghostty-vt.lisp"))
+    (true (assoc "standards/dec-vt102/overrides.lisp" (t::revision-scope-pins revision subject) :test #'equal))
+    (remhash (t::witnessed-revision-blob revision "standards/dec-vt102") t::*reference-trees*)
+    (false (t::revision-scope-pins revision subject))))
