@@ -3,11 +3,11 @@
     "common-term": {
       "flake": false,
       "locked": {
-        "lastModified": 1795452624,
-        "narHash": "sha256-jb5Lkf8hS4vVXO8i7tq3LQz0tbZ4wOCAxG7Ai7b2dxA=",
+        "lastModified": 1795557192,
+        "narHash": "sha256-WuuJEBY4HaACruKuiYZ/bnQklmFZ7V28+eMF/cD+FHM=",
         "owner": "htayj",
         "repo": "common-term",
-        "rev": "e824670a5c6e2aa15b7fd26a186675f9db3cb2b5",
+        "rev": "8bfc651380192d6b0e45b0881325ec6cca26e881",
         "type": "github"
       },
       "original": {

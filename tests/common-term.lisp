@@ -217,13 +217,13 @@ common-term, a Common Lisp terminal, running on a private display with its built
         (false (search "Engine only" markdown))
         (is = 1 (common-term-occurrences disclosure markdown))))))
 
-(defparameter *gate-rev* "e824670a5c6e2aa15b7fd26a186675f9db3cb2b5")
-(defparameter *gate-version* "0-unstable-2026-11-23-e824670")
-(defparameter *gate-store* "/nix/store/81jv4amwy83vfyqncyzjvfm9231v6s4h-common-term-0-unstable-2026-11-23-e824670")
+(defparameter *gate-rev* "8bfc651380192d6b0e45b0881325ec6cca26e881")
+(defparameter *gate-version* "0-unstable-2026-11-24-8bfc651")
+(defparameter *gate-store* "/nix/store/mnq1c172za6gfs3rh7f88f118b2yznn5-common-term-0-unstable-2026-11-24-8bfc651")
 (defparameter *gate-old-store* "/nix/store/bzwdl09rnzkviwgcad9zlfrxdsy1aqm4-common-term-0-unstable-2026-11-22-8ae021d")
 (defparameter *gate-run-id* "2026-11-23T175953Z-3565")
 
-(defun gate-lock (root &key (rev *gate-rev*) (last-modified 1795452624))
+(defun gate-lock (root &key (rev *gate-rev*) (last-modified 1795557192))
   (t::write-text-file
    (merge-pathnames "flake.lock" root)
    (format nil "{\"nodes\": {\"common-term\": {\"locked\": {\"rev\": ~S, \"narHash\": \"sha256-fixture\", \"lastModified\": ~D, \"type\": \"github\"}}, \"root\": {\"inputs\": {\"common-term\": \"common-term\"}}}, \"root\": \"root\", \"version\": 7}"
@@ -356,9 +356,9 @@ common-term, a Common Lisp terminal, running on a private display with its built
       (finish (t::map-acquisitions root #'list)))
     (with-results-directory (root)
       (gate-pair root catalog :version "0-unstable-2026-11-22-8ae021d" :store *gate-old-store*)
-      (gate-refused-everywhere root catalog "flake.lock pins 0-unstable-2026-11-23-e824670"))
+      (gate-refused-everywhere root catalog "flake.lock pins 0-unstable-2026-11-24-8bfc651"))
     (with-results-directory (root)
-      (gate-lock root :rev "02d325834fcfdcabe3ebc83bae9a09f5a45de36a")
+      (gate-lock root :rev "02d325834fcfdcabe3ebc83bae9a09f5a45de36a" :last-modified 1795400000)
       (let ((loose (report-run-path root "common-term" "loose")))
         (t::write-run (gate-run catalog "2026-11-23T190000Z-eeee"
                                 :e2e '(:schema 1 :admitted t :cleanup :verified)) loose)
@@ -376,7 +376,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
     (with-results-directory (root)
       (gate-pair root catalog :store *gate-old-store*)
       (gate-refused-everywhere root catalog "its environment names package common-term-0-unstable-2026-11-22-8ae021d"
-                               "is not a common-term-0-unstable-2026-11-23-e824670 store path"))
+                               "is not a common-term-0-unstable-2026-11-24-8bfc651 store path"))
     (with-results-directory (root)
       (gate-pair root catalog :policy-store *gate-old-store*)
       (gate-refused-everywhere root catalog
@@ -385,8 +385,8 @@ common-term, a Common Lisp terminal, running on a private display with its built
       (gate-pair root catalog :repeat-store *gate-old-store*)
       (gate-refused-everywhere root catalog "its cold repeat is not a verified replay of the same package"))
     (with-results-directory (root)
-      (gate-pair root catalog :store "/nix/store/short-common-term-0-unstable-2026-11-23-e824670")
-      (gate-refused-everywhere root catalog "is not a common-term-0-unstable-2026-11-23-e824670 store path"))))
+      (gate-pair root catalog :store "/nix/store/short-common-term-0-unstable-2026-11-24-8bfc651")
+      (gate-refused-everywhere root catalog "is not a common-term-0-unstable-2026-11-24-8bfc651 store path"))))
 
 (define-test common-term-publication-gate-refuses-failed-admission
   :parent common-term-adapter
