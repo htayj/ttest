@@ -82,6 +82,9 @@
   (list (glyph-cup-form *glyph-vt100-calibration-cursor*)))
 
 (defun e2e-preflight-child (controller adapter transport)
+  (admission-child (getf (find-e2e-adapter adapter) :admission-policy) controller adapter transport))
+
+(defmethod admission-child ((policy (eql :vt)) controller adapter transport)
   (let ((session (if (eq adapter :vt100)
                      (make-instance 'session :transport transport :timeout 15)
                      (make-instance 'session :transport transport)))
@@ -189,6 +192,9 @@
                             (control-fail "Empty or single-colour glyph ruler")))))
 
 (defun e2e-preflight-host (controller adapter context plan)
+  (admission-host (getf (find-e2e-adapter adapter) :admission-policy) controller adapter context plan))
+
+(defmethod admission-host ((policy (eql :vt)) controller adapter context plan)
   (let* ((deadline (deadline-after 90)) (vt100 (eq adapter :vt100))
          (independent (or (e2e-context-value context :independent-input)
                           (setf (e2e-context-value context :independent-input)

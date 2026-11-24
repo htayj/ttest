@@ -129,30 +129,42 @@
   (destructuring-bind (&optional (rows 24) (cols 80)) (getf (subject-config subject) :geometry)
     (list :rows rows :cols cols)))
 
-(defparameter *backends* '("tty" "ghostty-vt"))
+(defvar *backend-transports* nil)
 
-(defun run-backend-name (subject options)
+(defun register-backend-transport (backend constructor)
+  (unless (and (keywordp backend) (functionp constructor)) (error "Invalid transport: ~S" backend))
+  (setf *backend-transports* (acons backend constructor (remove backend *backend-transports* :key #'car))))
+
+(register-backend-transport :tty
+  (lambda (subject options)
+    (declare (ignore subject))
+    (make-instance 'tty-transport :path (getf options :tty "/dev/tty"))))
+
+(register-backend-transport :ghostty-vt
+  (lambda (subject options)
+    (declare (ignore options))
+    (load-quietly "ttest/ghostty-vt")
+    (apply #'make-instance (find-class 'ghostty-vt-transport) (library-geometry-initargs subject))))
+
+(defun backend-entry-name (entry) (catalog-id (car entry)))
+
+(defun run-backend-entry (subject options)
   (let* ((declared (catalog-id (getf (subject-config subject) :backend :tty)))
-         (backend (or (getf options :backend) declared)))
-    (unless (member backend *backends* :test #'string=)
-      (usage-fail "--backend must be ~{~A~^ or ~}, not ~A" *backends* backend))
+         (backend (or (getf options :backend) declared))
+         (entry (find backend *backend-transports* :key #'backend-entry-name :test #'string=)))
+    (unless entry
+      (usage-fail "--backend must be ~{~A~^ or ~}, not ~A" (mapcar #'backend-entry-name (reverse *backend-transports*)) backend))
     (unless (string= backend declared)
       (usage-fail "subject ~A runs on the ~A backend; --backend ~A would file another terminal's results under it"
                   (subject-id subject) declared backend))
     (when (and (getf options :tty) (string/= backend "tty"))
       (usage-fail "--tty goes with the tty backend, not ~A" backend))
-    backend))
+    entry))
 
 (defun backend-transport (catalog options)
   (let* ((subject (find-subject catalog (getf options :subject)))
-         (backend (run-backend-name subject options)))
-    (cond ((string= backend "tty")
-           (values (make-instance 'tty-transport :path (getf options :tty "/dev/tty")) :tty))
-          ((string= backend "ghostty-vt")
-           (load-quietly "ttest/ghostty-vt")
-           (values (apply #'make-instance (find-class 'ghostty-vt-transport)
-                          (library-geometry-initargs subject))
-                   :ghostty-vt)))))
+         (entry (run-backend-entry subject options)))
+    (values (funcall (cdr entry) subject options) (car entry))))
 
 (defun perform-run (catalog options run-id timeout out)
   (let* ((root (catalog-root catalog))
@@ -733,7 +745,8 @@
             (controller nil))
         (unwind-protect
              (multiple-value-bind (unopened backend) (backend-transport catalog options)
-               (unless (eq backend :tty) (usage-fail "selected-case child requires tty"))
+               (unless (eq backend (getf (find-e2e-adapter (getf plan :adapter)) :backend))
+                 (usage-fail "Selected-case transport does not match the adapter"))
                (when (eq (getf plan :adapter) :vt100) (setf (tty-transport-flow-control unopened) t))
                (with-transport (transport unopened)
                  (setf controller (open-control (subseq address 5) (getf plan :instance) '(24 80) :timeout 30

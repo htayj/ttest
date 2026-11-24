@@ -252,3 +252,20 @@
         (setf (getf (t::run-e2e run) :admitted) nil)
         (fail (t::publish-e2e-generation run nil path catalog nil) t::protocol-error)
         (false (probe-file path))))))
+
+(define-test registered-transport
+  :parent cli
+  (let ((t::*backend-transports* t::*backend-transports*)
+        (catalog (catalog-of '(subject :id :fixture :config (:backend :fixture)))))
+    (t::register-backend-transport :fixture
+      (lambda (subject options)
+        (assert (equal (t::subject-id subject) (getf options :subject)))
+        (make-instance 't::scripted-transport)))
+    (multiple-value-bind (transport backend) (t::backend-transport catalog '(:subject "fixture"))
+      (true (typep transport 't::scripted-transport))
+      (is eq :fixture backend))
+    (fail (t::backend-transport catalog '(:subject "fixture" :backend "tty")) t::usage-error)
+    (fail (t::backend-transport catalog '(:subject "fixture" :tty "/dev/tty")) t::usage-error)
+    (fail (t::register-backend-transport "fixture" (lambda (subject options) (list subject options))))
+    (fail (t::backend-transport (catalog-of '(subject :id :other :config (:backend :unregistered))) '(:subject "other"))
+          t::usage-error)))

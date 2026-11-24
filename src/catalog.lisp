@@ -435,15 +435,26 @@
               ((eq (first form) :repeat) (some #'sequence-form-problem (cddr form)))))))
 
 (defparameter *step-kinds*
-  '(:send :expect-cursor :expect-reply :expect-no-reply :expect-grid :snapshot :show-observation
+  '(:send :expect-cursor :expect-reply :expect-grid :snapshot :show-observation
     :via :expect-mode :expect-status :expect-invalid-status :expect-cursor-report :expect-tab-stops
     :expect-checksum :detect :input :expect-link :printer-mark :expect-printer :expect-width :expect-golden :expect-glyph
     :witness-glyph))
 
 (defparameter *assertion-step-kinds*
-  '(:expect-cursor :expect-reply :expect-no-reply :expect-grid :expect-mode :expect-status
+  '(:expect-cursor :expect-reply :expect-grid :expect-mode :expect-status
     :expect-invalid-status :expect-cursor-report :expect-tab-stops :expect-checksum
     :input :expect-link :expect-printer :expect-width :expect-golden :expect-glyph))
+
+(defvar *observation-kinds* nil)
+
+(defun register-observation-kind (kind validator executor)
+  (unless (and (keywordp kind) (not (member kind *step-kinds*))
+               (functionp validator) (functionp executor))
+    (error "Invalid observation registration for ~S" kind))
+  (setf *observation-kinds* (acons kind (list validator executor)
+                                  (remove kind *observation-kinds* :key #'car))))
+
+(defun observation-kinds () (mapcar #'car *observation-kinds*))
 
 (defparameter *step-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply
     :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels :glyph :glyph-scaled))
@@ -561,7 +572,8 @@
 
 (defun assertion-step-p (step-form)
   (and (consp step-form)
-       (or (member (first step-form) *assertion-step-kinds*)
+       (or (assoc (first step-form) *observation-kinds*)
+           (member (first step-form) *assertion-step-kinds*)
            (and (eq :via (first step-form))
                 (proper-list-p step-form)
                 (rest step-form)
@@ -1138,9 +1150,12 @@
       (error (condition) (format nil "~A" condition)))))
 
 (defun step-problem (step-form)
+  (let ((handler (and (consp step-form) (proper-list-p step-form)
+                      (assoc (first step-form) *observation-kinds*))))
+    (when handler (return-from step-problem (funcall (second handler) step-form))))
   (if (not (and (consp step-form) (proper-list-p step-form)
                 (member (first step-form) *step-kinds*)))
-      (format nil "~S is not a test step (~{~(~S~)~^, ~})" step-form *step-kinds*)
+      (format nil "~S is not a test step (~{~(~S~)~^, ~})" step-form (append *step-kinds* (observation-kinds)))
       (destructuring-bind (kind &rest arguments) step-form
         (ecase kind
           (:input (input-block-problem arguments))
@@ -1156,9 +1171,6 @@
                (format nil "~S takes exactly one reply pattern" step-form)
                (handler-case (progn (check-pattern (first arguments)) nil)
                  (protocol-error (condition) (ttest-error-message condition)))))
-          (:expect-no-reply
-           (when arguments
-             (format nil "~S takes no arguments" step-form)))
           (:expect-glyph
            (unless arguments (format nil "~S needs one or more glyph clauses" step-form)))
           (:witness-glyph
@@ -1310,7 +1322,7 @@
                          (unless (some #'assertion-step-p (case-steps demo))
                            (error-at (ttest-case-id demo)
                                      "the demo test makes no assertion (~{~(~S~)~^, ~})"
-                                     *assertion-step-kinds*)))))))
+                                     (append *assertion-step-kinds* (observation-kinds)))))))))
              (check-eff (where id)
                (handler-case (progn (effective-behaviours catalog id) t)
                  (catalog-error (condition)
