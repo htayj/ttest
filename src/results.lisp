@@ -330,6 +330,20 @@
   '(:parked :fiducial :blank-before :control-destination :unperturbed :context :width :raster
     :control-reference :ink :context-reference :witness :two-level :distinguishable))
 
+(defun glyph-scaled-candidate-proof-p (item)
+  (let* ((hashes (getf item :hashes)) (candidates (getf hashes :candidates))
+         (distances (getf item :distances)) (reading (getf item :reading)))
+    (and (proper-list-p candidates) (proper-list-p distances)
+         (every #'consp candidates) (every #'consp distances)
+         (< 1 (length candidates)) (= (length candidates) (length distances))
+         (assoc :expected candidates) (assoc reading candidates)
+         (= (length candidates) (length (remove-duplicates candidates :key #'car))
+            (length (remove-duplicates candidates :key #'cdr :test #'equal)))
+         (loop for (label . hash) in candidates for distance = (cdr (assoc label distances))
+               always (and (or (eq label :expected) (assoc label *glyph-scaled-fail-classes*))
+                           (sha256-string-p hash) (typep distance '(integer 0))
+                           (eq (zerop distance) (eq label reading)))))))
+
 (defun validate-glyph-scaled-observation (item file form)
   (check-plist item '(:route :method :claims :executed :report-class :decision :gate :note :finding :nearest
                       :reading :fail-class :gates :class :distances :hashes :control-mismatches :layout
@@ -366,7 +380,7 @@
     (when (eq class :decided)
       (let ((frames (mapcar (lambda (capture) (getf capture :frame)) (getf item :captures)))
             (hashes (getf item :hashes)))
-        (unless (and executed (getf item :strip) (not (getf item :gate)) (eq :two-level (getf item :class))
+        (unless (and executed (glyph-scaled-candidate-proof-p item) (getf item :strip) (not (getf item :gate)) (eq :two-level (getf item :class))
                      (every (lambda (key) (eq t (getf (getf item :gates) key))) *glyph-scaled-gate-keys*)
                      (if (eq decision :pass)
                          (and (eq :expected (getf item :reading)) (null (getf item :fail-class)))

@@ -61,6 +61,38 @@
 (defun reduction-results (results)
   (remove-if #'observational-scaled-result-p results))
 
+(defun scaled-class-outcome (result)
+  (let* ((observation (glyph-scaled-result-observation result))
+         (outcome (and observation (consp (result-conformance result)) (not (result-leaked result))
+                       (eq :unobservable (result-conformance-outcome result))
+                       (glyph-scaled-class-outcome observation (result-subject result) (result-test-id result)))))
+    (and outcome (handler-case (validate-glyph-scaled-observation observation nil nil) (data-error () nil))
+         outcome)))
+
+(defun uncounted-scaled-result-p (result)
+  (and (observational-scaled-result-p result) (not (scaled-class-outcome result))))
+
+(defun scored-results (results)
+  (remove-if #'uncounted-scaled-result-p results))
+
+(defun result-scored-outcome (result)
+  (or (scaled-class-outcome result) (result-conformance-outcome result)))
+
+(defun result-shown-outcome (result)
+  (or (scaled-class-outcome result) (result-outcome result)))
+
+(defun result-display-note (result)
+  (let ((observation (glyph-scaled-result-observation result))
+        (parts (note-parts (result-note result))))
+    (if (and observation (eq :decided (getf observation :report-class))
+             (glyph-scoring-subject-p (result-subject result)) (not (getf observation :fixture))
+             (equal (first parts) (glyph-scaled-note observation)))
+        (join-notes (cons (glyph-scaled-class-note observation (scaled-class-outcome result)) (rest parts)))
+        (result-note result))))
+
+(defun combined-scored-outcome (results)
+  (combined-outcome (remove nil (mapcar #'result-scored-outcome (scored-results results)))))
+
 (defun combined-conformance-outcome (results)
   (combined-outcome (remove nil (mapcar #'result-conformance-outcome (reduction-results results)))))
 
@@ -1740,12 +1772,12 @@
         unless (eq k key)
           append (list k v)))
 
-(defun behaviour-outcomes (run)
+(defun behaviour-outcomes (run &optional (combine #'combined-scored-outcome))
   (let ((grouped '()))
     (dolist (result (run-results run))
       (let ((entry (assoc (result-behaviour-id result) grouped :test #'string=)))
         (if entry
             (push result (cdr entry))
             (push (list (result-behaviour-id result) result) grouped))))
-    (mapcar (lambda (entry) (cons (car entry) (or (combined-conformance-outcome (cdr entry)) :unobservable)))
+    (mapcar (lambda (entry) (cons (car entry) (or (funcall combine (cdr entry)) :unobservable)))
             (nreverse grouped))))
