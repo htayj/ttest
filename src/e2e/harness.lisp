@@ -329,7 +329,9 @@
          (plan-path (merge-pathnames "plan.lisp" work))
          (shard-path (merge-pathnames "shard.lisp" work))
          (listener (progn (e2e-owned-environment context) (make-e2e-listener work (getf plan :instance))))
-         (process nil) (controller nil) (shard nil) (receipt nil))
+         (process nil) (controller nil) (shard nil) (receipt nil)
+         (*trace-marks* (list (merge-pathnames "launch-timing.lisp" work))))
+    (trace-mark :instance-start)
     (unwind-protect
          (progn
            (if (eq :x11 (getf (find-e2e-adapter adapter) :display))
@@ -355,6 +357,7 @@
                    (mapcar (lambda (file) (list (namestring file) (e2e-sha256-file file))) (getf spec :config-files)))
              (write-data-forms (list plan) plan-path :if-exists :error)
              (sb-posix:chmod (namestring plan-path) #o400)
+             (trace-mark :launch)
              (setf process
                    (e2e-launch-owned-program
                     (let ((command (append (list "env" (format nil "TTEST_CONTROL_NONCE=~A" (e2e-listener-nonce listener))
@@ -364,10 +367,13 @@
                       (if (eq adapter :foot) (e2e-wayland-command context command) command))
                     :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work))))
            (write-data-forms (list (e2e-context-value context :pid)) (merge-pathnames "terminal.pid" work))
+           (trace-mark :pid-admitted :terminal (process-start-record (e2e-context-value context :pid)))
            (e2e-prepare-instance adapter subject context)
+           (trace-mark :window-ready)
            (setf controller (e2e-accept-control listener nil :timeout 15
                                                 :preflight (lambda (connection)
                                                              (e2e-preflight-host connection adapter context plan))))
+           (trace-mark :ready)
            (e2e-serve-control controller adapter context :timeout (getf job :timeout)
                               :finished-validator
                               (lambda (file code)

@@ -828,6 +828,12 @@
   (main argv))
 
 (defun command-e2e-child (options)
+  (with-trace-marks ((merge-pathnames "child-timing.lisp" (user-pathname (getf options :out))))
+    (trace-mark :entry :ancestry (process-ancestry (sb-posix:getpid)))
+    (handler-bind ((error (lambda (condition) (trace-mark :failure :reason (princ-to-string condition)))))
+      (command-e2e-child-traced options))))
+
+(defun command-e2e-child-traced (options)
   (let* ((path (user-pathname (getf options :e2e-plan)))
          (expected (uiop:getenv "TTEST_E2E_PLAN_SHA256")))
     (unless (and expected (equal expected (e2e-sha256-file path)))
@@ -836,18 +842,23 @@
            (catalog (load-catalog (getf plan :catalog-root)))
            (out (user-pathname (getf options :out)))
            (address (getf options :control)))
+      (trace-mark :catalog-loaded)
       (unless (uiop:string-prefix-p "unix:" address) (usage-fail "--control requires unix:PATH"))
       (when (getf options :max-level)
         (setf (getf options :max-level) (parse-max-level (getf options :max-level))))
       (let ((prerequisites (e2e-validate-case-plan plan catalog options))
             (controller nil))
+        (trace-mark :plan-validated)
         (unwind-protect
              (multiple-value-bind (unopened backend) (backend-transport catalog options)
                (unless (eq backend :tty) (usage-fail "selected-case child requires tty"))
                (with-transport (transport unopened)
+                 (trace-mark :transport-open :winsize (transport-dimensions transport))
                  (setf controller (open-control (subseq address 5) (getf plan :instance) '(24 80) :timeout 30
                                                 :preflight (lambda (connection)
+                                                             (trace-mark :preflight-start)
                                                              (e2e-preflight-child connection (getf plan :adapter) transport))))
+                 (trace-mark :ready)
                  (let* ((admission (e2e-read-object (getf plan :admission-file)))
                         (*golden-observation-context*
                           (list :environment (getf admission :environment) :subject (getf options :subject)
@@ -878,6 +889,7 @@
                                           :startup (list :geometry geometry :winsize winsize
                                                          :geometry-source (if (eq (getf plan :adapter) :st) :cpr-and-winsize :18t))
                                           :replay (getf plan :replay) :source-hash (getf plan :source-hash)))))
+                     (trace-mark :case-finished :note (result-note (first (run-results run))))
                      (write-run run out)
                      (e2e-write-completion out (run-id run) (mapcar #'result-test-id (run-results run))
                                            (e2e-run-files run out))

@@ -50,7 +50,8 @@
                       (probe-window-size session)))
         (size (transport-dimensions (session-transport session))))
     (unless (equal geometry (list (getf size :rows) (getf size :cols)))
-      (control-fail "Preflight tty geometry disagrees with winsize"))
+      (control-fail "Preflight tty geometry disagrees with winsize (reply ~:[none~;~:*~{~D~^ ~}~], winsize ~{~S~^ ~})"
+                    geometry size))
     (control-json-object "geometry" (coerce geometry 'vector)
                          "source" (if (eq adapter :st) "cpr-and-winsize" "18t")
                          "winsize" (vector (getf size :rows) (getf size :cols)
@@ -86,9 +87,21 @@
   (setf (e2e-context-value context :observed-palette) (coerce (gethash "palette" data) 'list))
   nil)
 
+(defun e2e-transcript-tail (session count)
+  (let* ((transcript (session-transcript session)) (end (length transcript)))
+    (loop for index from (max 0 (- end count)) below end
+          collect (destructuring-bind (direction octets) (aref transcript index)
+                    (list direction (coerce octets 'list))))))
+
 (defun e2e-preflight-child (controller adapter transport)
-  (let ((session (make-instance 'session :transport transport))
-        (sequence 0) (deadline (deadline-after 90)))
+  (let ((session (make-instance 'session :transport transport)))
+    (handler-bind ((error (lambda (condition)
+                            (trace-mark :preflight-failure :reason (princ-to-string condition)
+                                                           :transcript-tail (e2e-transcript-tail session 48)))))
+      (e2e-preflight-child-exchange controller adapter transport session))))
+
+(defun e2e-preflight-child-exchange (controller adapter transport session)
+  (let ((sequence 0) (deadline (deadline-after 90)))
     (labels ((exchange (stage &optional (data (control-json-object)))
                (incf sequence)
                (unless (equal stage (nth (1- sequence) *control-preflight-stages*))
@@ -158,7 +171,8 @@
     (unless (and (equal expected geometry) (equal geometry (subseq (coerce size 'list) 0 2))
                  (equal geometry (getf measurement :geometry))
                  (eq source (getf (find-e2e-adapter adapter) :geometry-policy)))
-      (control-fail "Preflight geometry observers disagree"))
+      (control-fail "Preflight geometry observers disagree (expected ~{~D~^ ~}, reply ~{~D~^ ~}, winsize ~{~D~^ ~}, measured ~{~D~^ ~})"
+                    expected geometry (coerce size 'list) (getf measurement :geometry)))
     (when startup
       (e2e-admit-geometry adapter context (list :geometry geometry :geometry-source source) winsize
                           (getf measurement :rectangle) (getf measurement :client)))
