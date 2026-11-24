@@ -683,6 +683,7 @@
 
 (defun glyph-calibration-frames (session test-id geometry cell-size fg bg epoch prepare record)
   (let ((serial 0) (vt100 (glyph-vt100-p)))
+    (unless (or vt100 (glyph-window-report-p session cell-size)) (error "cell-size report disagrees"))
     (labels ((frame (name)
                (multiple-value-bind (image observed-epoch)
                    (glyph-capture-frame session test-id (format nil "glyph-cal-~D-~A" (incf serial) name))
@@ -772,7 +773,6 @@
               (bg (glyph-rgba-color (getf environment :background)))
               (references (make-hash-table :test #'equal))
               plan lookup agrees)
-          (unless (or vt100 (glyph-window-report-p session cell-size)) (error "cell-size report disagrees"))
           (unwind-protect
                (multiple-value-bind (blank tofu park-picture marker-picture)
                    (glyph-calibration-frames

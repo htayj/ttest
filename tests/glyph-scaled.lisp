@@ -799,6 +799,21 @@
       (refused (scaled-test-case `((:send ,@first (:csi "5;1" #\H) (:esc "#5") (:csi "5;30" #\H) (:text "Z"))
                                    (:via (:glyph-scaled (:expect-glyph ,*scaled-test-restore*)))))))))
 
+(define-test glyph-scaled-cell-size-report
+  :parent glyph-scaled
+  (let ((t::*glyph-environment* '(:cell-size (4 4) :foreground "ffffff" :background "000000"
+                                  :reference-encoding :utf-8 :color-class :two-level :box-drawing :font))
+        (t::*glyph-context* '(:subject "xterm-420"))
+        (case (first (first (scaled-test-catalogue-cases)))))
+    (with-test-function (t::glyph-ready-environment-p (constantly t))
+      (with-test-function (t::glyph-reviewed-lookup (constantly t))
+        (with-test-function (t::glyph-scaled-reviewed-lookup (constantly (scaled-test-lookup)))
+          (with-test-function (t::query-first-match (constantly (t::make-control :params '(6 5 4))))
+            (multiple-value-bind (ready absence) (t::calibrate-glyph-scaled (make-fake-session) case '(24 80))
+              (false ready)
+              (is eq :absent (getf absence :report-class))
+              (true (search "cell-size report disagrees" (getf absence :note))))))))))
+
 (define-test glyph-scaled-route-absence
   :parent glyph-scaled
   (let ((t::*glyph-environment* nil) (t::*glyph-context* (list :subject "xterm-420")))
