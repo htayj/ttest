@@ -1000,7 +1000,7 @@
   (destructuring-bind (geometry case s0 epoch item) *glyph-case-state*
     (declare (ignore geometry))
     (multiple-value-bind (observation evidence note) (observe-glyph session case clauses s0 epoch item)
-      (setf *glyph-case-evidence* evidence)
+      (setf *glyph-case-evidence* (append *glyph-case-evidence* evidence))
       (values (glyph-conformance-outcome observation :u1-c :subject-id (getf *glyph-context* :subject))
               (cons :glyph observation) (list :glyph clauses)
               (join-notes (list *glyph-calibration-note* note)) 4))))
@@ -1345,12 +1345,23 @@
             (calibrate-glyph session (ttest-case-id case) geometry clauses)))
       (when *glyph-calibration*
         (handler-case
-            (unwind-protect
-                 (progn
-                   (session-send session '(:csi "?25" #\l))
-                   (multiple-value-bind (s0 epoch item) (glyph-capture-frame session (ttest-case-id case) "glyph-s0")
-                     (setf *glyph-case-state* (list geometry case s0 epoch item))))
-              (session-send session '(:csi "?25" #\h)))
+            (if (glyph-ready-blink *glyph-calibration*)
+                (let ((home (multiple-value-list (session-cpr session))))
+                  (unwind-protect
+                       (progn
+                         (unless (equal *glyph-vt100-calibration-cursor* (glyph-park session *glyph-vt100-calibration-cursor*))
+                           (error "S0 cursor CPR disagrees"))
+                         (multiple-value-bind (s0 epoch item items)
+                             (glyph-capture-blink-frame session (ttest-case-id case) "glyph-s0" *glyph-vt100-calibration-cursor* :dark)
+                           (setf *glyph-case-state* (list geometry case s0 epoch item)
+                                 *glyph-case-evidence* (remove item items))))
+                    (when (first home) (session-send session (glyph-cup-form home)))))
+                (unwind-protect
+                     (progn
+                       (session-send session '(:csi "?25" #\l))
+                       (multiple-value-bind (s0 epoch item) (glyph-capture-frame session (ttest-case-id case) "glyph-s0")
+                         (setf *glyph-case-state* (list geometry case s0 epoch item))))
+                  (session-send session '(:csi "?25" #\h))))
           (glyph-evidence-error (condition) (error condition))
           (error (condition) (setf *glyph-calibration-note* (format nil "glyph S0 failed: ~A" condition))))))
     (let ((env (probe-geometry-env session probe required :geometry geometry :detection detection)))

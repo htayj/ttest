@@ -25,14 +25,6 @@ await_vt100_window_then_run='
   sleep "${TTEST_VT100_BOOT_SECONDS:-1.5}"
   "$@" 2>"$0.stderr"; echo $? >"$0.exit"'
 
-terminal_simulator_vt100() {
-  if [ -n "${TTEST_TERMINAL_SIMULATOR:-}" ]; then
-    echo "$TTEST_TERMINAL_SIMULATOR"
-  else
-    echo "$(nix build "$root#terminal-simulator" --no-link --print-out-paths)/bin/vt100"
-  fi
-}
-
 inside_terminal_simulator() {
   local standard=$1 out=$2 vt100=$3 work simulator_status=0
   shift 3
@@ -166,7 +158,7 @@ for standard in "${standards[@]}"; do
     [ -n "$subject" ] || continue
     max_level=$(reference_max_level "$line")
     if [ "$subject" = terminal-simulator-vt100 ] && [ -z "$vt100" ]; then
-      vt100=$(terminal_simulator_vt100)
+      vt100=$("$root/scripts/run-vt100" --print-path)
     fi
     echo "== $standard on $subject${max_level:+ (--max-level $max_level)}" >&2
     run_reference "$standard" "$subject" "$max_level"

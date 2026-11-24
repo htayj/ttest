@@ -727,3 +727,86 @@
                       while position count t)))
       (false (search "(:LINK " (prin1-to-string blocks)))
       (is equal "c/strip.png" (third (second (find :image blocks :key #'first)))))))
+
+(define-test glyph-vt100-encoding
+  :parent glyph
+  (let ((prefix '(27 91 48 109 15 27 40 66 27 41 66)) (cpr '(27 91 54 110)))
+    (flet ((bytes (text) (coerce (t::glyph-control-bytes (t::make-glyph-write :row 1 :column 1 :text text) :dec-vt100) 'list)))
+      (is equal (append prefix '(27 91 49 59 49 72 113) cpr) (bytes "q"))
+      (is equal (append prefix '(27 91 49 59 49 72 27 40 48 113 120 27 40 66) cpr) (bytes "─│"))
+      (is equal (append prefix '(27 91 49 59 49 72 27 40 65 35 27 40 66 49 27 40 65 35 27 40 66) cpr) (bytes "£1£"))
+      (is equal (append prefix '(27 91 49 59 49 72 35 27 40 48 106 27 40 66 65) cpr) (bytes "#┘A"))
+      (fail (bytes "é")))
+    (is equal (append prefix '(27 91 49 59 49 72 226 148 128) cpr)
+        (coerce (t::glyph-control-bytes (t::make-glyph-write :row 1 :column 1 :text "─")) 'list))))
+
+(define-test glyph-vt100-oracles
+  :parent glyph
+  (let ((rom '(:terminal :vt100 :reference-encoding :dec-vt100 :color-class :two-level :box-drawing :rom))
+        (font '(:terminal :xterm :reference-encoding :utf-8 :color-class :two-level :box-drawing :font)))
+    (is equal '(:in-frame :raster) (t::glyph-subject-oracles "terminal-simulator-vt100" rom t))
+    (false (t::glyph-subject-oracles "xterm-102" rom t))
+    (false (t::glyph-subject-oracles "terminal-simulator-vt100" font t)))
+  (is equal '(:in-frame :raster) (t::glyph-admission-oracles :dec-vt100 t :two-level :rom))
+  (false (t::glyph-admission-oracles :dec-vt100 nil :two-level :rom))
+  (false (t::glyph-admission-oracles :dec-vt100 t :multilevel :rom))
+  (false (t::glyph-admission-oracles :dec-vt100 t :two-level :font))
+  (is equal '(:in-frame :raster) (t::glyph-admission-oracles :utf-8 t :two-level :font))
+  (is equal '(:in-frame) (t::glyph-admission-oracles :utf-8 nil :two-level :font))
+  (false (t::glyph-admission-oracles :utf-8 nil :two-level :font :require-raster-p t)))
+
+(define-test glyph-vt100-fixed-geometry :parent glyph
+  (let ((env '(:terminal :vt100 :font-size 10 :dpi 96 :scale 1 :box-drawing :rom :reference-encoding :dec-vt100
+               :display :xvfb :color-class :two-level :cell-size (10 20) :geometry (24 80) :crop (5 5 800 480))))
+    (true (t::glyph-environment-p env))
+    (dolist (change '((:cell-size (11 20)) (:geometry (24 79)) (:crop (6 5 800 480))))
+      (false (t::glyph-environment-p (append change env))))))
+
+(defun glyph-test-interleaved-lit (image cell)
+  (destructuring-bind (row col) cell
+    (dotimes (y 4)
+      (when (evenp y)
+        (dotimes (x 4) (glyph-test-dot image (list row col) x y))))))
+
+(define-test glyph-interleaved-lit-cells
+  :parent glyph
+  (let* ((geometry '(4 6)) (size *glyph-test-cell-size*) (fg *glyph-test-foreground*) (bg *glyph-test-background*)
+         (solid (glyph-test-frame geometry)) (interleaved (glyph-test-frame geometry)))
+    (loop for row from 1 to 4 do
+      (loop for col from 1 to 6
+            when (evenp (+ row col))
+              do (glyph-test-interleaved-lit interleaved (list row col))
+                 (dotimes (y 4) (dotimes (x 4) (glyph-test-dot solid (list row col) x y)))))
+    (true (t::glyph-ruler-p solid geometry size fg bg))
+    (false (t::glyph-ruler-p interleaved geometry size fg bg))
+    (true (t::glyph-ruler-p interleaved geometry size fg bg :interleave t))
+    (false (t::glyph-ruler-p solid geometry size fg bg :interleave t))
+    (true (t::glyph-lit-cell-p interleaved '(1 1) size fg bg t))
+    (false (t::glyph-lit-cell-p interleaved '(1 1) size fg bg nil))
+    (glyph-test-dot interleaved '(1 1) 2 1)
+    (false (t::glyph-lit-cell-p interleaved '(1 1) size fg bg t))
+    (false (t::glyph-ruler-p interleaved geometry size fg bg :interleave t))))
+
+(define-test glyph-blink-pairs
+  :parent glyph
+  (let* ((geometry '(4 6)) (size *glyph-test-cell-size*) (fg *glyph-test-foreground*) (bg *glyph-test-background*)
+         (dark (glyph-test-frame geometry)) (lit (glyph-test-frame geometry)) (stray (glyph-test-frame geometry))
+         (frames nil))
+    (glyph-test-interleaved-lit lit '(2 3))
+    (glyph-test-interleaved-lit stray '(2 3))
+    (glyph-test-dot stray '(4 6) 0 0)
+    (true (t::glyph-blink-pair-p dark lit '(2 3) size fg bg))
+    (false (t::glyph-blink-pair-p lit dark '(2 3) size fg bg))
+    (false (t::glyph-blink-pair-p dark stray '(2 3) size fg bg))
+    (false (t::glyph-blink-pair-p dark lit '(2 4) size fg bg))
+    (setf frames (list lit dark lit dark))
+    (multiple-value-bind (chosen other)
+        (t::glyph-blink-frames (lambda () (pop frames)) '(2 3) size fg bg)
+      (true (t::pixel-images-equal-p dark chosen))
+      (true (t::pixel-images-equal-p lit other)))
+    (setf frames (list lit stray dark dark))
+    (fail (t::glyph-blink-frames (lambda () (pop frames)) '(2 3) size fg bg))
+    (setf frames (list lit dark stray))
+    (fail (t::glyph-blink-frames (lambda () (pop frames)) '(2 3) size fg bg))
+    (setf frames (list dark dark dark))
+    (fail (t::glyph-blink-frames (lambda () (or (pop frames) dark)) '(2 3) size fg bg :seconds 0.2))))

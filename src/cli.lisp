@@ -10,6 +10,7 @@
                  [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS]
                  [--watchdog SECONDS] [--case ID ...] [--render-profile m3-static|m3-blink|m4-glyph]
        ttest glyph-atlas build|check [--scaled] [--out DIR]
+       ttest vt100-chart build|check
        ttest glyph-counts [--root DIR]
        ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
                           --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
@@ -655,6 +656,16 @@
                                  root (uiop:ensure-directory-pathname fonts) :scaled (getf options :scaled)))
       0)))
 
+(defun command-vt100-chart (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments)
+    (declare (ignore options))
+    (expect-positionals positionals 1 "vt100-chart")
+    (let ((operation (first positionals)) (root (merge-pathnames "goldens/vt100-chart/" (system-root))))
+      (unless (member operation '("build" "check") :test #'equal)
+        (usage-fail "vt100-chart expects build or check"))
+      (format t "~A~%" (if (string= operation "build") (vt100-chart-build root) (vt100-chart-check root)))
+      0)))
+
 (defun command-glyph-counts (arguments)
   (multiple-value-bind (positionals options) (parse-arguments arguments :options '("root"))
     (expect-positionals positionals 0 "glyph-counts")
@@ -679,6 +690,7 @@
           ((string= command "library") (command-library arguments))
           ((string= command "glyph-counts") (command-glyph-counts arguments))
           ((string= command "glyph-atlas") (command-glyph-atlas arguments))
+          ((string= command "vt100-chart") (command-vt100-chart arguments))
           ((string= command "e2e-baseline") (command-e2e-baseline arguments))
           ((string= command "report") (command-report arguments))
           ((string= command "prune-runs") (command-prune-runs arguments))
@@ -722,6 +734,7 @@
         (unwind-protect
              (multiple-value-bind (unopened backend) (backend-transport catalog options)
                (unless (eq backend :tty) (usage-fail "selected-case child requires tty"))
+               (when (eq (getf plan :adapter) :vt100) (setf (tty-transport-flow-control unopened) t))
                (with-transport (transport unopened)
                  (setf controller (open-control (subseq address 5) (getf plan :instance) '(24 80) :timeout 30
                                                 :preflight (lambda (connection)
@@ -733,10 +746,11 @@
                                 :goldens-directory (merge-pathnames "goldens/" (catalog-root catalog))))
                         (standard (find-standard catalog (getf options :standard)))
                         (session (make-instance 'session :transport transport :controller controller
+                                                       :timeout (if (eq (getf plan :adapter) :vt100) 15 1.0)
                                                        :geometry-epoch (controller-geometry-epoch controller)
                                                        :capture (make-capture :run-file out)
                                                        :encoding (find-encoding (standard-encoding standard))))
-                        (geometry (if (eq (getf plan :adapter) :st)
+                        (geometry (if (member (getf plan :adapter) '(:st :vt100))
                                       (probe-size-by-cpr session) (probe-window-size session)))
                         (winsize (transport-dimensions transport)))
                    (unless (and (equal (getf admission :plan-hash) (e2e-data-hash plan))
@@ -755,7 +769,7 @@
                                           :raw-config-hashes (mapcar (lambda (item) (list (file-namestring (first item)) (second item)))
                                                                      (getf plan :raw-config-hashes))
                                           :startup (list :geometry geometry :winsize winsize
-                                                         :geometry-source (if (eq (getf plan :adapter) :st) :cpr-and-winsize :18t))
+                                                         :geometry-source (if (member (getf plan :adapter) '(:st :vt100)) :cpr-and-winsize :18t))
                                           :replay (getf plan :replay) :source-hash (getf plan :source-hash)))))
                      (write-run run out)
                      (e2e-write-completion out (run-id run) (mapcar #'result-test-id (run-results run))

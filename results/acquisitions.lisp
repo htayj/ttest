@@ -5619,3 +5619,4 @@
 ("xterm-102/pairs/2026-11-24T015244Z-786e/run.lisp" :pair :cross-check)
 ("xterm-420/pairs/2026-11-24T015409Z-d19d/run.lisp" :pair :cross-check)
 ("xterm-102/pairs/2026-11-24T021511Z-d238/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-11-24T002631Z-cdc9/run.lisp" :pair :declared-diagnostic)

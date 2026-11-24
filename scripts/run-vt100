@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+#|
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+usage='usage: run-vt100 [--render-profile PROFILE] (--print-path | -- COMMAND [ARG...])'
+profile=
+if [[ ${1-} == --render-profile ]]; then
+  [[ ${2-} =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "$usage" >&2; exit 2; }
+  profile=$2
+  shift 2
+fi
+[[ ( $# == 1 && $1 == --print-path ) || ( $# -ge 2 && $1 == -- ) ]] || { echo "$usage" >&2; exit 2; }
+if [[ $profile != m4-glyph && -n ${TTEST_TERMINAL_SIMULATOR:-} ]]; then
+  binary=$TTEST_TERMINAL_SIMULATOR
+else
+  package=$(sbcl --script "$0" "$profile")
+  store=$(nix build "$root#$package" --no-link --print-out-paths)
+  binary=$store/bin/vt100
+fi
+if [[ $1 == --print-path ]]; then
+  printf '%s\n' "$binary"
+else
+  exec "$binary" "$@"
+fi
+exit
+|#
+(require :asdf)
+(asdf:load-asd (merge-pathnames "../ttest.asd" *load-truename*))
+(let ((*standard-output* *error-output*)) (asdf:load-system :ttest))
+(in-package #:ttest)
+(let ((profile (first (uiop:command-line-arguments))) (catalog (make-catalog)))
+  (load-data-file catalog (merge-pathnames "subjects/terminal-simulator-vt100.lisp" (system-root)) 'subject)
+  (write-line (subject-flake-package (find-subject catalog :terminal-simulator-vt100)
+                                     (find-symbol (string-upcase profile) :keyword))))

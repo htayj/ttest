@@ -14,7 +14,8 @@
               (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1 :superseded-by "pairs/2026-11-22T004509Z-aeca/run")
               (:subject :xterm-420 :run "pairs/2026-11-22T004509Z-aeca/run" :max-level 1 :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-23T174058Z-4f49/run" :glyph-anchor t :outcome :pass :tier 4)
-              (:subject :ghostty-vt :run "references/2026-11-23T173838Z-a173/run" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "references/2026-11-23T173838Z-a173/run" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "pairs/2026-11-24T002631Z-cdc9/run" :glyph-anchor t :outcome :pass :tier 4))
   :status :verified-provisional
   :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
@@ -30,7 +31,8 @@
               (:subject :xterm-420 :run "run-2026-11-16T011128Z" :max-level 1 :outcome :unobservable :tier 1 :superseded-by "pairs/2026-11-22T004509Z-aeca/run")
               (:subject :xterm-420 :run "pairs/2026-11-22T004509Z-aeca/run" :max-level 1 :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-23T174058Z-4f49/run" :outcome :unobservable :tier 1)
-              (:subject :ghostty-vt :run "references/2026-11-23T173838Z-a173/run" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "references/2026-11-23T173838Z-a173/run" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "pairs/2026-11-24T002631Z-cdc9/run" :glyph-anchor t :outcome :pass :tier 4))
   :status :verified-provisional
   :notes "Final-run review: the demo now requires glyph-grid readback, just like the pound test. The former checksum failure compared a stored character code rather than glyph appearance. Fresh reference runs agree with the observation limit; the simulator screenshot visibly shows Price: £5, but visual review is not an automated grid pass.")
 
@@ -606,7 +608,8 @@
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :unobservable :tier 1 :superseded-by "pairs/2026-11-22T233538Z-edf7/run")
               (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :pass :tier 2 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
               (:subject :xterm-102 :run "pairs/2026-11-23T174058Z-4f49/run" :glyph-anchor t :outcome :pass :tier 4)
-              (:subject :ghostty-vt :run "references/2026-11-23T173838Z-a173/run" :outcome :pass :tier 2))
+              (:subject :ghostty-vt :run "references/2026-11-23T173838Z-a173/run" :outcome :pass :tier 2)
+              (:subject :terminal-simulator-vt100 :run "pairs/2026-11-24T002631Z-cdc9/run" :glyph-anchor t :outcome :pass :tier 4))
   :status :verified-provisional
   :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 

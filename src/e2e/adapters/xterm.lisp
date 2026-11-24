@@ -973,6 +973,7 @@
           :color-class (e2e-context-value context :glyph-calibration-color-class))))
 
 (defun e2e-build-x11-policy (adapter subject context)
+  (when (eq adapter :vt100) (return-from e2e-build-x11-policy (e2e-build-vt100-policy context)))
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
     (control-fail "Render policy must be built exactly once before configuration"))
   (unless (e2e-x11-render-profile-p adapter (e2e-context-value context :render-profile :m3-static))
@@ -1032,6 +1033,7 @@
        (uiop:string-prefix-p (concatenate 'string (getf pin :store) "/") (getf pin :file))))
 
 (defun e2e-validate-x11-policy (adapter subject context)
+  (when (eq adapter :vt100) (return-from e2e-validate-x11-policy (e2e-validate-vt100-policy context)))
   (let* ((data (e2e-policy-data context))
          (render (getf data :render-policy))
          (printer (getf data :printer-policy)))
@@ -1091,6 +1093,7 @@
     (format nil "~Dx~D" cols rows)))
 
 (defun e2e-observed-environment (adapter context)
+  (when (eq adapter :vt100) (return-from e2e-observed-environment (e2e-vt100-observed-environment context)))
   (multiple-value-bind (fonts font-paths) (e2e-observed-fonts adapter context)
     (let* ((work (e2e-context-value context :work-directory))
            (rect (e2e-context-value context :text-rectangle))
@@ -1163,6 +1166,8 @@
                     collect (list (file-namestring file) (media-sha256 file)))))))
 
 (defun e2e-check-calibration-images (context)
+  (when (e2e-context-value context :vt100-calibration-captures)
+    (return-from e2e-check-calibration-images (e2e-vt100-check-calibration-images context)))
   (let* ((work (e2e-context-value context :work-directory))
          (blank (load-pixel-image (merge-pathnames "captures/blank.png" work)))
          (ruler (load-pixel-image (merge-pathnames "captures/ruler.png" work)))

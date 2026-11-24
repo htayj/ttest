@@ -22,14 +22,6 @@ await_vt100_window_then_run='
   sleep "${TTEST_VT100_BOOT_SECONDS:-1.5}"
   "$@" 2>"$0.stderr"; echo $? >"$0.exit"'
 
-terminal_simulator_vt100() {
-  if [ -n "${TTEST_TERMINAL_SIMULATOR:-}" ]; then
-    echo "$TTEST_TERMINAL_SIMULATOR"
-  else
-    echo "$(nix build "$root#terminal-simulator" --no-link --print-out-paths)/bin/vt100"
-  fi
-}
-
 run_in_terminal_simulator() {
   local work=$1 vt100=$2 out="$1/terminal-simulator-vt100.lisp" simulator_status=0
   env -u WAYLAND_DISPLAY \
@@ -67,7 +59,7 @@ fi
 
 [ $# -le 1 ] || { echo "$usage" >&2; exit 2; }
 work=$(mkdir -p "${1:-${TMPDIR:-/tmp}}" && mktemp -d "${1:-${TMPDIR:-/tmp}}/ttest-exemplars.XXXXXX")
-vt100=$(terminal_simulator_vt100)
+vt100=$("$root/scripts/run-vt100" --print-path)
 echo "work directory: $work"
 echo "terminal-simulator: $vt100"
 

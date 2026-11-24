@@ -5,10 +5,11 @@
   SDL2,
   SDL2_image,
   libGL,
+  flat ? false,
 }:
 
 stdenv.mkDerivation {
-  pname = "terminal-simulator";
+  pname = if flat then "terminal-simulator-flat" else "terminal-simulator";
   version = "0-unstable-2024-03-03";
 
   src = fetchFromGitHub {
@@ -44,13 +45,17 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dm755 vt100/vt100 "$out/bin/vt100"
-    install -Dm644 -t "$out/share/terminal-simulator" common/vertex.shader common/crt.shader vt100/icon.jpg
+    install -Dm644 -t "$out/share/terminal-simulator" common/vertex.shader common/crt.shader vt100/icon.jpg${lib.optionalString flat ''
+
+      install -Dm644 ${./terminal-simulator-flat.shader} "$out/share/terminal-simulator/crt.shader"''}
     install -Dm644 -t "$out/share/doc/terminal-simulator" README.md LICENSE
     runHook postInstall
   '';
 
   meta = {
-    description = "DEC VT100 simulator running the genuine firmware (23-061E2/032E2/033E2/034E2) on an 8080 emulator; no AVO";
+    description =
+      "DEC VT100 simulator running the genuine firmware (23-061E2/032E2/033E2/034E2) on an 8080 emulator; no AVO"
+      + lib.optionalString flat "; flat nearest-neighbour presentation instead of the CRT shader";
     longDescription = ''
       Dev-time oracle for ttest's dec-vt100 exemplars only. The firmware ROM is embedded in the
       upstream source; this package is never redistributed and is not part of the flake checks.

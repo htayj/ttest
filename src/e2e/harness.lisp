@@ -105,9 +105,16 @@
           (let ((item (find (getf capture :path) (result-evidence result)
                             :key (lambda (entry) (getf entry :path)) :test #'equal)))
             (unless (and item
-                         (equal (getf capture :path)
-                                (format nil "captures/~A.png" (file-name-safe (evidence-stem (result-test-id result)
-                                                                  (format nil "glyph-~(~A~)" (getf capture :frame))))))
+                         (member (getf capture :path)
+                                 (let ((stem (format nil "glyph-~(~A~)" (getf capture :frame))))
+                                   (if (glyph-vt100-p (e2e-context-value context :environment))
+                                       (loop for serial from 1 to 64
+                                             collect (format nil "captures/~A.png"
+                                                             (file-name-safe (evidence-stem (result-test-id result)
+                                                                                            (format nil "~A-~D" stem serial)))))
+                                       (list (format nil "captures/~A.png"
+                                                     (file-name-safe (evidence-stem (result-test-id result) stem))))))
+                                 :test #'equal)
                          (member (getf item :path) (e2e-context-value context :created-media) :test #'equal)
                          (equal (getf capture :rgba-sha256) (getf item :pixels-sha256))
                          (equal (getf capture :rgba-sha256)

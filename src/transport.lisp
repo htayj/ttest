@@ -73,6 +73,7 @@
    (write-timeout :initarg :write-timeout :initform 5 :reader tty-transport-write-timeout)
    (quiet-period :initarg :quiet-period :initform 0.2 :reader tty-transport-quiet-period)
    (quiet-limit :initarg :quiet-limit :initform 1 :reader tty-transport-quiet-limit)
+   (flow-control :initarg :flow-control :initform nil :accessor tty-transport-flow-control)
    (fd :initform nil :accessor tty-transport-fd)
    (saved-termios :initform nil :accessor tty-transport-saved-termios)))
 
@@ -86,16 +87,20 @@
     (flet ((word (offset) (+ (aref size offset) (ash (aref size (1+ offset)) 8))))
       (list :rows (word 0) :cols (word 2) :pixel-width (word 4) :pixel-height (word 6)))))
 
-(defun make-raw-termios (termios)
+(defun make-raw-termios (termios &optional flow-control)
   (setf (sb-posix:termios-lflag termios)
         (logandc2 (sb-posix:termios-lflag termios)
                   (logior sb-posix:icanon sb-posix:echo sb-posix:isig sb-posix:iexten))
         (sb-posix:termios-iflag termios)
         (logandc2 (sb-posix:termios-iflag termios)
-                  (logior sb-posix:ixon sb-posix:icrnl sb-posix:inlcr))
+                  (logior (if flow-control 0 sb-posix:ixon) sb-posix:icrnl sb-posix:inlcr))
         (sb-posix:termios-oflag termios)
         (logandc2 (sb-posix:termios-oflag termios) sb-posix:opost))
   (let ((control-characters (sb-posix:termios-cc termios)))
+    (when flow-control
+      (setf (aref control-characters sb-posix:vstart) #x11
+            (aref control-characters sb-posix:vstop) #x13
+            (sb-posix:termios-iflag termios) (logior sb-posix:ixon (sb-posix:termios-iflag termios))))
     (setf (aref control-characters sb-posix:vmin) 0
           (aref control-characters sb-posix:vtime) 0
           (sb-posix:termios-cc termios) control-characters))
@@ -120,7 +125,7 @@
          (handler-case
              (progn
                (setf (tty-transport-saved-termios transport) (sb-posix:tcgetattr fd))
-               (sb-posix:tcsetattr fd sb-posix:tcsanow (make-raw-termios (sb-posix:tcgetattr fd)))
+               (sb-posix:tcsetattr fd sb-posix:tcsanow (make-raw-termios (sb-posix:tcgetattr fd) (tty-transport-flow-control transport)))
                (setf configured t))
            (sb-posix:syscall-error (condition)
              (transport-failure "Cannot put ~A into raw mode: ~A" path condition)))

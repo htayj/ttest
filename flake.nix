@@ -136,6 +136,7 @@
         wcwidth-oracle = pkgs.callPackage ./nix/wcwidth-oracle.nix { };
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
+        terminal-simulator-flat = pkgs.callPackage ./nix/terminal-simulator.nix { flat = true; };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
       });
 
@@ -155,6 +156,7 @@
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
                   ./goldens/glyph-atlas
+                  ./goldens/vt100-chart
                   ./ttest.asd
                   ./flake.lock
                   ./src
