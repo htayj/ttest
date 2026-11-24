@@ -5615,3 +5615,7 @@
 ("ghostty-vt/references/2026-11-23T173900Z-2d00/run.lisp" :legacy)
 ("ghostty-vt/references/2026-11-23T173927Z-c513/run.lisp" :legacy)
 ("ghostty-vt/references/2026-11-23T173946Z-d529/run.lisp" :legacy)
+("xterm-420/pairs/2026-11-24T015054Z-f3f9/run.lisp" :pair :cross-check)
+("xterm-102/pairs/2026-11-24T015244Z-786e/run.lisp" :pair :cross-check)
+("xterm-420/pairs/2026-11-24T015409Z-d19d/run.lisp" :pair :cross-check)
+("xterm-102/pairs/2026-11-24T021511Z-d238/run.lisp" :pair :cross-check)
