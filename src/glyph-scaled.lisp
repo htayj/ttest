@@ -666,24 +666,31 @@
 (defun glyph-scaled-missing-rasters (plan lookup)
   (remove-if (lambda (need) (funcall lookup (first need) (second need))) (glyph-scaled-raster-needs plan)))
 
-(defun glyph-scaled-atlas-lookup (single directory)
+(defun glyph-scaled-atlas-table (directory allowed)
   (let* ((manifest (first (read-data-file (merge-pathnames "atlas.lisp" directory))))
          (scales (getf (getf manifest :profile) :scales))
          (table (make-hash-table :test #'equal)))
-    (dolist (entry (getf manifest :entries))
+    (dolist (entry (getf manifest :entries) table)
       (let* ((code (getf entry :codepoint)) (scale (getf entry :scale))
              (recipe (rest (assoc scale scales))) (canvas (getf recipe :canvas))
              (mask (load-pbm (checked-media-path directory (getf entry :file) (getf entry :sha256)))))
-        (unless (and (unicode-scalar-p code) (member scale '(:double-width :double-height)) canvas
+        (unless (and (unicode-scalar-p code) (member scale allowed) canvas
                      (equal (getf entry :file) (format nil "U+~4,'0X.~A.pbm" code (getf recipe :suffix)))
                      (equal (getf entry :size) canvas) (equal canvas (reverse (array-dimensions mask)))
                      (not (gethash (list code scale) table)))
           (error "Invalid scaled glyph atlas entry: ~S" entry))
         (setf (gethash (list code scale) table)
-              (make-glyph-raster :mask mask :bitmap-left 0 :bitmap-top 0 :ascender 0))))
+              (make-glyph-raster :mask mask :bitmap-left 0 :bitmap-top 0 :ascender 0))))))
+
+(defun glyph-scaled-atlas-lookup (single directory &optional single-directory)
+  (let ((table (glyph-scaled-atlas-table directory '(:double-width :double-height)))
+        (supplement (if single-directory
+                        (glyph-scaled-atlas-table single-directory '(:single))
+                        (make-hash-table :test #'equal))))
     (lambda (cluster kind)
       (if (eq kind :single)
-          (funcall single cluster)
+          (or (funcall single cluster)
+              (and (= 1 (length cluster)) (gethash (list (char-code (char cluster 0)) :single) supplement)))
           (and (= 1 (length cluster)) (gethash (list (char-code (char cluster 0)) kind) table))))))
 
 (defparameter *glyph-scaled-line-attributes* '((3 . :top) (4 . :bottom) (5 . :single) (6 . :double-width)))

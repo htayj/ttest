@@ -170,6 +170,15 @@
             (t::write-data-forms (list bad) review-path)
             (fail (t::glyph-atlas-check-review atlas))))
         (t::write-data-forms (list review) review-path)
+        (fail (t::glyph-atlas-check root fonts :scaled t))
+        (let ((supplement (t::glyph-atlas-directory (merge-pathnames "goldens/glyph-atlas/" (t::system-root))
+                                                    (t::glyph-scaled-single-atlas-profile (t::glyph-atlas-fonts fonts)))))
+          (t::glyph-atlas-build root fonts :scaled :single)
+          (fail (t::glyph-atlas-check root fonts :scaled t))
+          (uiop:copy-file (merge-pathnames "review.lisp" supplement)
+                          (merge-pathnames "review.lisp" (t::glyph-atlas-directory
+                                                          root (t::glyph-scaled-single-atlas-profile
+                                                                (t::glyph-atlas-fonts fonts))))))
         (is equal atlas (t::glyph-atlas-check root fonts :scaled t))
         (let ((file (merge-pathnames "U+0042.dhl.pbm" atlas)))
           (with-open-file (stream file :direction :output :if-exists :append) (terpri stream))
@@ -181,6 +190,49 @@
           (fail (t::glyph-raster-output font "12" "96" flags "0042" (namestring file)
                                         "--char-size" "24" "24" "20" "38" "1"))
           (false (probe-file file)))))))
+
+(define-test glyph-scaled-single-atlas-supplement
+  :parent glyph-profile
+  (when (uiop:getenv "TTEST_E2E_GLYPH_FONTCONFIG")
+    (with-results-directory (root)
+      (let* ((fonts (uiop:ensure-directory-pathname (uiop:getenv "TTEST_E2E_FONT_DIR")))
+             (profile (t::glyph-scaled-single-atlas-profile (t::glyph-atlas-fonts fonts)))
+             (goldens (merge-pathnames "goldens/glyph-atlas/" (t::system-root)))
+             (committed (t::glyph-atlas-directory goldens profile))
+             (main (t::glyph-atlas-directory goldens (t::glyph-atlas-profile (t::glyph-atlas-fonts fonts))))
+             (atlas (t::glyph-atlas-build root fonts :scaled :single))
+             (entries (getf (first (t::read-data-file (merge-pathnames "atlas.lisp" atlas))) :entries)))
+        (is equal (map 'list #'char-code "DEFGHIWZ") (getf profile :codepoints))
+        (true (notany (lambda (code) (member code t::*glyph-atlas-codepoints*)) (getf profile :codepoints)))
+        (is equal (pathname-directory committed) (pathname-directory (t::glyph-atlas-check goldens fonts :scaled :single)))
+        (is = 8 (length entries))
+        (dolist (name (t::glyph-atlas-generated-files atlas))
+          (is equalp (t::glyph-atlas-file-bytes (merge-pathnames name atlas))
+              (t::glyph-atlas-file-bytes (merge-pathnames name committed))))
+        (dolist (entry (getf (first (t::read-data-file (merge-pathnames "atlas.lisp" main))) :entries))
+          (when (member (getf entry :codepoint) (map 'list #'char-code "ABC"))
+            (let* ((placed (t::glyph-atlas-render-entry (merge-pathnames (getf profile :face) fonts) profile
+                                                        (getf entry :codepoint) root
+                                                        (first (getf profile :scales))))
+                   (mask (t::load-pbm (merge-pathnames (getf placed :file) root)))
+                   (trimmed (t::load-pbm (merge-pathnames (getf entry :file) main)))
+                   (left (getf entry :bitmap-left)) (top (- (getf entry :ascender) (getf entry :bitmap-top))))
+              (is equal '(19 10) (array-dimensions mask))
+              (true (loop for y below 19 always
+                          (loop for x below 10 always
+                                (= (aref mask y x)
+                                   (if (and (<= top y) (< (- y top) (array-dimension trimmed 0))
+                                            (<= left x) (< (- x left) (array-dimension trimmed 1)))
+                                       (aref trimmed (- y top) (- x left))
+                                       0))))))))
+        (let ((review (merge-pathnames "review.lisp" atlas)))
+          (fail (t::glyph-atlas-check-review atlas))
+          (uiop:copy-file (merge-pathnames "review.lisp" committed) review)
+          (t::glyph-atlas-check-review atlas)
+          (let ((bad (first (t::read-data-file review))))
+            (setf (getf (first (getf bad :glyphs)) :scale) :double-width)
+            (t::write-data-forms (list bad) review :if-exists :supersede)
+            (fail (t::glyph-atlas-check-review atlas))))))))
 
 (define-test glyph-scaled-atlas-transform-counterexample
   :parent glyph-profile

@@ -97,6 +97,8 @@ Scope: declared claim.
 | ❔ unobservable | [Reversing the screen colours](#dec-vt100-rendering-decscnm-reverses-screen) | Screen reversal exchanges the foreground and background for the whole page. |
 | ❔ unobservable | [A line of wider letters](#dec-vt100-rendering-decdwl-doubles-glyph-width) | The same ABCDEFGH text is drawn on two rows. |
 | ❔ unobservable | [Two rows make one tall line](#dec-vt100-rendering-decdhl-draws-two-halves) | A top half and bottom half of the same letters are written on adjacent rows. |
+| ❔ unobservable | [A wide line drawn at normal width again](#dec-vt100-rendering-decswl-draws-single-width-again) | Row 5 is first made double width and BIG is written on it. |
+| ❔ unobservable | [An erased wide line drawn at normal width again](#dec-vt100-rendering-erase-draws-single-width-again) | Row 5 is first made double width and WIDE is written on it. |
 | ✅ pass | [Cursor reports inside a scrolling region (origin mode)](#dec-vt100-reports-cpr-honours-origin-mode) | With origin mode on, the terminal reports the cursor's row counted from the top of the scrolling region, not from the top of the screen, the same way cursor jumps are counted in that mode. |
 | ➖ not-applicable | [Identifying as a VT100](#dec-vt100-reports-da1-vt100-parameters) | Asked what kind of device it is, a VT100 answers with the code for a VT100 followed by its options: 0 for none, 2 for the Advanced Video Option, an add-on board that gives more character styles. |
 | ✅ pass | [Asking the terminal for its line settings](#dec-vt100-reports-decreqtparm-reply-shape) | A program can ask a VT100 for its serial-line settings, such as parity, bits per character and line speeds, and the terminal answers with a coded report. |
@@ -2727,6 +2729,88 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 </details>
 
+<a id="dec-vt100-rendering-decswl-draws-single-width-again"></a>
+
+## ❔ A wide line drawn at normal width again
+
+Row 5 is first made double width and BIG is written on it. The row is then switched back to single width and a Z is written at column 30. The letters already on the row and the new Z should now be drawn at normal width.
+
+**What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. A Z twice as wide, about halfway across the screen, means the row stayed wide.
+
+![A wide line drawn at normal width again on xterm acting as a VT102 (test glyph)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph-s0.png)
+
+![A wide line drawn at normal width again on xterm acting as a VT102 (test glyph)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph-k1.png)
+
+![A wide line drawn at normal width again on xterm acting as a VT102 (test glyph)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph-s1.png)
+
+![A wide line drawn at normal width again on xterm acting as a VT102 (test glyph)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph-s2.png)
+
+![A wide line drawn at normal width again on xterm acting as a VT102 (test glyph)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/1/captures/dec-vt100-rendering-decswl-draws-single-width-again--glyph-glyph.png)
+
+**Why this could not be scored**
+
+- Test *glyph*: The row looks exactly like the pinned font at normal width, pixel for pixel, after it was seen double width in the same terminal, and not like the row left double width. Not scored: this comparison is observational until it is admitted.
+
+[Compare with the original](../../library/dec-vt100/rendering/decswl-draws-single-width-again/README.md)
+
+<sub>`dec-vt100/rendering/decswl-draws-single-width-again` · status draft · tests `dec-vt100/rendering/decswl-draws-single-width-again#glyph` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-24T021511Z-d238`, primary cold run of a paired acquisition, recorded 2026-11-24T02:15:11Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c7c9597845febf35a1ed246f46f65375638ef9037c6d2e6082ccf038f4fbd76.
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: glyph route decided pass (observational, scaled class not admitted); (:route :glyph-scaled)
+
+</details>
+
+<a id="dec-vt100-rendering-erase-draws-single-width-again"></a>
+
+## ❔ An erased wide line drawn at normal width again
+
+Row 5 is first made double width and WIDE is written on it. The screen, or the part from row 4 down, is then erased, which returns every completely erased line to single width. BIG and a Z at column 30 written afterwards should be drawn at normal width.
+
+**What you should see:** BIG at normal width at the left edge of row 5, and a normal-width Z at column 30 of the same row. Wide letters on row 5 mean the erase did not return the line to single width.
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-two)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph-s0.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-two)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph-k1.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-two)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph-s1.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-two)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph-s2.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-two)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/2/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-two-glyph.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-zero-from-above)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph-s0.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-zero-from-above)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph-k1.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-zero-from-above)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph-s1.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-zero-from-above)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph-s2.png)
+
+![An erased wide line drawn at normal width again on xterm acting as a VT102 (test ed-zero-from-above)](pairs/2026-11-24T021511Z-d238/run.lisp.evidence/2026-11-24T021511Z-d238/1/3/captures/dec-vt100-rendering-erase-draws-single-width-again--ed-zero-from-above-glyph.png)
+
+**Why this could not be scored**
+
+- Test *ed-two*: The row looks exactly like the pinned font at normal width, pixel for pixel, after it was seen double width in the same terminal, and not like the row left double width. Not scored: this comparison is observational until it is admitted.
+- Test *ed-zero-from-above*: The row looks exactly like the pinned font at normal width, pixel for pixel, after it was seen double width in the same terminal, and not like the row left double width. Not scored: this comparison is observational until it is admitted.
+
+[Compare with the original](../../library/dec-vt100/rendering/erase-draws-single-width-again/README.md)
+
+<sub>`dec-vt100/rendering/erase-draws-single-width-again` · status draft · tests `dec-vt100/rendering/erase-draws-single-width-again#ed-two` ❔, `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above` ❔</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-11-24T021511Z-d238`, primary cold run of a paired acquisition, recorded 2026-11-24T02:15:11Z.
+- Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3c7c9597845febf35a1ed246f46f65375638ef9037c6d2e6082ccf038f4fbd76.
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: glyph route decided pass (observational, scaled class not admitted); (:route :glyph-scaled)
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: glyph route decided pass (observational, scaled class not admitted); (:route :glyph-scaled)
+
+</details>
+
 <a id="dec-vt100-reports-cpr-honours-origin-mode"></a>
 
 ## ✅ Cursor reports inside a scrolling region (origin mode)
@@ -3455,6 +3539,22 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
+- Run `2026-11-24T021511Z-d238`: primary cold run of a paired acquisition · no level limit · 2 behaviours
+- device attributes (DA1): `?6c`
+- secondary device attributes (DA2): `>0;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-23T174058Z-4f49`: primary cold run of a paired acquisition · no level limit · 8 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;412;0c`

@@ -764,10 +764,8 @@
       (append record (list :fixture t :mutation *delivery-mutation*))
       record))
 
-(defun glyph-scaled-reviewed-lookup (environment single)
+(defun glyph-scaled-reviewed-directory (environment fonts profile)
   (let* ((root (merge-pathnames "glyph-atlas/" (getf *glyph-context* :goldens-directory)))
-         (fonts (glyph-atlas-fonts (uiop:ensure-directory-pathname (uiop:getenv "TTEST_E2E_FONT_DIR"))))
-         (profile (glyph-scaled-atlas-profile fonts))
          (directory (glyph-atlas-directory root profile))
          (manifest (first (read-data-file (merge-pathnames "atlas.lisp" directory)))))
     (unless (and (equal fonts (getf environment :font-files)) (equal (getf manifest :profile) profile)
@@ -777,7 +775,15 @@
                        always (equal (getf environment key) (getf profile key))))
       (error "scaled atlas profile disagrees with the capture environment"))
     (glyph-atlas-check-review directory)
-    (values (glyph-scaled-atlas-lookup single directory) (getf manifest :fingerprint))))
+    (values directory (getf manifest :fingerprint))))
+
+(defun glyph-scaled-reviewed-lookup (environment single)
+  (let ((fonts (glyph-atlas-fonts (uiop:ensure-directory-pathname (uiop:getenv "TTEST_E2E_FONT_DIR")))))
+    (multiple-value-bind (directory fingerprint)
+        (glyph-scaled-reviewed-directory environment fonts (glyph-scaled-atlas-profile fonts))
+      (multiple-value-bind (single-directory single-fingerprint)
+          (glyph-scaled-reviewed-directory environment fonts (glyph-scaled-single-atlas-profile fonts))
+        (values (glyph-scaled-atlas-lookup single directory single-directory) fingerprint single-fingerprint)))))
 
 (defun glyph-scaled-subject-problem (subject environment)
   (cond ((not (glyph-scoring-subject-p subject)) ":glyph-scaled needs one of the eight UTF-8 xterm subjects")
@@ -839,10 +845,10 @@
         (absent ":glyph-scaled needs an integral UTF-8 m4-glyph capture profile"))
       (let ((fg (glyph-rgba-color (getf environment :foreground)))
             (bg (glyph-rgba-color (getf environment :background)))
-            single lookup scaled-id)
+            single lookup scaled-id single-id)
         (handler-case
             (progn (setf single (glyph-reviewed-lookup environment))
-                   (multiple-value-setq (lookup scaled-id) (glyph-scaled-reviewed-lookup environment single)))
+                   (multiple-value-setq (lookup scaled-id single-id) (glyph-scaled-reviewed-lookup environment single)))
           (glyph-evidence-error (condition) (error condition))
           (error (condition) (absent ":glyph-scaled needs the reviewed 1× and 2× atlases: ~A" condition)))
         (let* ((blank-plan (plan-glyph-scaled clause geometry cell-size
@@ -887,7 +893,7 @@
                        (multiple-value-bind (id relative)
                            (glyph-write-references
                             session (list :geometry geometry :cell-size cell-size :epoch epoch :oracles '(:in-frame :raster)
-                                          :route :glyph-scaled :scaled-atlas scaled-id
+                                          :route :glyph-scaled :scaled-atlas scaled-id :single-atlas single-id
                                           :blank (pixels-fingerprint blank) :park (pixels-fingerprint park-picture)
                                           :fiducial (pixels-fingerprint marker-picture) :tofu (mapcar #'pixels-fingerprint tofu)
                                           :references (sort (loop for key being the hash-keys of references using (hash-value band)

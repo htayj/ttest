@@ -35,6 +35,21 @@
                        (:double-height :suffix "dhl" :point-size (24 24) :ppem (32 32)
                         :canvas (20 38) :baseline 30 :split-y 19))))))
 
+(defun glyph-scaled-single-atlas-profile (fonts &key (load-flags *glyph-atlas-load-flags*))
+  (let ((profile (glyph-atlas-profile fonts :load-flags load-flags)))
+    (setf (getf profile :codepoints) (remove-if (lambda (code) (member code *glyph-atlas-codepoints*))
+                                                *glyph-scaled-atlas-codepoints*)
+          (getf profile :placement) :fixed-baseline-per-cell)
+    (append profile
+            '(:scales ((:single :suffix "sgl" :point-size (12 12) :ppem (16 16) :canvas (10 19) :baseline 15))))))
+
+(defun glyph-atlas-scaled-profile (fonts scaled &key (load-flags *glyph-atlas-load-flags*))
+  (funcall (case scaled
+             ((nil) #'glyph-atlas-profile)
+             (:single #'glyph-scaled-single-atlas-profile)
+             (t #'glyph-scaled-atlas-profile))
+           fonts :load-flags load-flags))
+
 (defun glyph-atlas-directory (root profile)
   (merge-pathnames (format nil "~A~A/" (if (getf profile :scales) "scaled/" "") (canonical-fingerprint profile)) root))
 
@@ -56,8 +71,7 @@
             (when scale (list :scale (first scale))) metrics)))
 
 (defun glyph-atlas-build (root font-directory &key (load-flags *glyph-atlas-load-flags*) scaled)
-  (let* ((profile (funcall (if scaled #'glyph-scaled-atlas-profile #'glyph-atlas-profile)
-                           (glyph-atlas-fonts font-directory) :load-flags load-flags))
+  (let* ((profile (glyph-atlas-scaled-profile (glyph-atlas-fonts font-directory) scaled :load-flags load-flags))
          (fingerprint (canonical-fingerprint profile))
          (directory (glyph-atlas-directory root profile))
          (manifest (merge-pathnames "atlas.lisp" directory))
@@ -121,6 +135,12 @@
           (checked-media-path directory (getf entry :file) hash))))))
 
 (defun glyph-atlas-check (root font-directory &key scaled)
+  (if (eq scaled t)
+      (prog1 (glyph-atlas-check-one root font-directory t)
+        (glyph-atlas-check-one root font-directory :single))
+      (glyph-atlas-check-one root font-directory scaled)))
+
+(defun glyph-atlas-check-one (root font-directory scaled)
   (let ((temporary (uiop:ensure-directory-pathname
                     (sb-posix:mkdtemp (merge-pathnames "ttest-glyph-atlas-XXXXXX" (uiop:temporary-directory))))))
     (unwind-protect

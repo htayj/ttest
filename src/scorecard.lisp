@@ -249,13 +249,16 @@
                      (append (remove-plist-key probe :max-level) (list :max-level level))
                      probe))))
 
+(defun counted-scorecard-entries (behaviours)
+  (remove-if (lambda (entry) (every #'observational-scaled-result-p (getf entry :results))) behaviours))
+
 (defun score-run (run catalog)
   (let* ((standard-id (run-standard-id run))
          (standard (find-standard catalog standard-id))
          (order (linearize catalog standard-id))
          (spine (typep (standard-level standard) '(integer 1 5)))
          (behaviours (scored-behaviours run catalog (and spine (delta-levels catalog))))
-         (counted (remove-if (lambda (entry) (every #'observational-scaled-result-p (getf entry :results))) behaviours))
+         (counted (counted-scorecard-entries behaviours))
          (top (spine-level-top standard counted))
          (wire (wire-level (run-probe run))))
     (append (run-capture-info run)
@@ -928,7 +931,7 @@
      (list (list :paragraph (inlines (list :strong "Why this could not be scored"))))
      (when (and blocked (getf entry :unmet-assumptions))
        (list (list :paragraph (assumption-sentence (getf entry :unmet-assumptions)))))
-     (when (some (lambda (result) (and (result-evidence result) (not (glyph-result-observation result)))) unscored)
+     (when (some (lambda (result) (and (result-evidence result) (not (glyph-family-observation result)))) unscored)
        (list (list :paragraph
                    (inlines "The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against "
                             (list :em "What you should see") "."))))
@@ -1419,7 +1422,7 @@
       (list (list :heading 1 (inlines (scorecard-title score))))
       (when (getf score :subject-explain)
         (list (list :paragraph (inlines (getf score :subject-explain)))))
-      (list (list :paragraph (inlines (outcome-count-sentence behaviours (getf score :sources))))
+      (list (list :paragraph (inlines (outcome-count-sentence (counted-scorecard-entries behaviours) (getf score :sources))))
             (list :paragraph
                   (inlines (list* :sub (inlines "ttest scorecard · terminal " (list :code subject)
                                                 (and (getf score :version) (inlines " " (getf score :version)))
