@@ -761,7 +761,7 @@
           (counted (glyph-scaled-counted-text result counted))
           ((not (eq :decided (getf observation :report-class)))
            (format nil "~A; not scored." (glyph-scaled-note observation)))
-          ((and (eq :fail (getf observation :decision)) (glyph-scoring-subject-p (result-subject result))
+          ((and (eq :fail (getf observation :decision)) (glyph-scaled-subject-p (result-subject result))
                 (not (getf observation :fixture)))
            (glyph-scaled-finding-text observation))
           ((not (eq :pass (getf observation :decision)))

@@ -882,7 +882,7 @@
         (values (glyph-scaled-atlas-lookup single directory single-directory) fingerprint single-fingerprint)))))
 
 (defun glyph-scaled-subject-problem (subject environment)
-  (cond ((not (glyph-scoring-subject-p subject)) ":glyph-scaled needs one of the eight UTF-8 xterm subjects")
+  (cond ((not (glyph-scaled-subject-p subject)) ":glyph-scaled needs one of the eight UTF-8 xterm subjects")
         ((not (and (eq :two-level (getf environment :color-class)) (eq :font (getf environment :box-drawing))
                    (eq :utf-8 (getf environment :reference-encoding))))
          ":glyph-scaled needs a two-level subject with raster admission")))

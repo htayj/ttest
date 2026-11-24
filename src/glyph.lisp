@@ -357,6 +357,9 @@
   (member subject-id '("xterm" "xterm-102" "xterm-220" "xterm-320" "xterm-420" "xterm-520"
                        "xterm-525" "xterm-220-udk" "terminal-simulator-vt100") :test #'equal))
 
+(defun glyph-scaled-subject-p (subject-id)
+  (and (glyph-scoring-subject-p subject-id) (not (equal subject-id "terminal-simulator-vt100"))))
+
 (defun glyph-conformance-outcome (observation policy &key subject-id)
   (ecase policy
     (:u1-d :unobservable)

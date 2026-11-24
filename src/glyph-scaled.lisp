@@ -525,7 +525,7 @@
 (defparameter *glyph-scaled-stayed-wide-counted-tests* '("dec-vt100/rendering/decswl-draws-single-width-again#glyph"))
 
 (defun glyph-scaled-class-outcome (observation subject-id test-id)
-  (when (and (glyph-scoring-subject-p subject-id) (not (getf observation :fixture))
+  (when (and (glyph-scaled-subject-p subject-id) (not (getf observation :fixture))
              (eq :decided (getf observation :report-class)))
     (case (getf observation :decision)
       (:pass (and (eq :expected (getf observation :reading)) :pass))

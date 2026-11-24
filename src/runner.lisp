@@ -85,7 +85,7 @@
   (let ((observation (glyph-scaled-result-observation result))
         (parts (note-parts (result-note result))))
     (if (and observation (eq :decided (getf observation :report-class))
-             (glyph-scoring-subject-p (result-subject result)) (not (getf observation :fixture))
+             (glyph-scaled-subject-p (result-subject result)) (not (getf observation :fixture))
              (equal (first parts) (glyph-scaled-note observation)))
         (join-notes (cons (glyph-scaled-class-note observation (scaled-class-outcome result)) (rest parts)))
         (result-note result))))
