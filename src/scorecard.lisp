@@ -255,7 +255,8 @@
          (order (linearize catalog standard-id))
          (spine (typep (standard-level standard) '(integer 1 5)))
          (behaviours (scored-behaviours run catalog (and spine (delta-levels catalog))))
-         (top (spine-level-top standard behaviours))
+         (counted (remove-if (lambda (entry) (every #'observational-scaled-result-p (getf entry :results))) behaviours))
+         (top (spine-level-top standard counted))
          (wire (wire-level (run-probe run))))
     (append (run-capture-info run)
             (subject-plain-fields catalog (run-subject run))
@@ -263,11 +264,11 @@
                   :claim-role (run-claim-role run catalog)
                   :standard-name (standard-name standard))
             (loop for (key nil statuses) in *score-sets*
-                  append (list key (set-rows standard-id order behaviours statuses)))
+                  append (list key (set-rows standard-id order counted statuses)))
             (list :wire-level wire
                   :levels (and top
                                (loop for (key nil statuses) in *score-sets*
-                                     append (list key (level-rows behaviours statuses top wire))))
+                                     append (list key (level-rows counted statuses top wire))))
                   :behaviours behaviours))))
 
 (defun format-percent (ratio)
@@ -719,9 +720,19 @@
     (:visual-mismatch . "The picture looks different from the approved picture for this terminal.")
     (:visual-unconfirmed . "The picture has not been compared with an approved picture for this terminal.")))
 
+(defun glyph-scaled-result-text (result)
+  (let ((observation (glyph-scaled-result-observation result)))
+    (cond ((not (and (eq :decided (getf observation :report-class)) (eq :pass (getf observation :decision))))
+           (format nil "~A; not scored." (glyph-scaled-note observation)))
+          ((nth 6 (getf observation :layout))
+           "The row looks exactly like the pinned font at normal width, pixel for pixel, after it was seen double width in the same terminal, and not like the row left double width. Not scored: this comparison is observational until it is admitted.")
+          (t "The rows together look exactly like the pinned font drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This does not check how the rows were drawn, which row drew which half, or how many columns the rows accept. Not scored: this comparison is observational until it is admitted."))))
+
 (defun result-problem-inlines (result)
   (when (glyph-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-result-text result))))
+  (when (glyph-scaled-result-observation result)
+    (return-from result-problem-inlines (inlines (glyph-scaled-result-text result))))
   (case (result-outcome result)
     ((:visual-match :visual-mismatch :visual-unconfirmed)
      (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))

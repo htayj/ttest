@@ -876,6 +876,8 @@
                (publish-e2e-generation run repeat out catalog known)))))))))
 
 (defun publish-e2e-generation (run repeat out catalog known &key before-completion)
+  (when (or (glyph-scaled-fixture-run-p run) (and repeat (glyph-scaled-fixture-run-p repeat)))
+    (control-fail "Delivery-mutation fixture runs cannot be published"))
   (unless (and (getf (run-e2e run) :admitted) (eq :verified (getf (run-e2e run) :cleanup))
                (environment-p (run-environment run)))
     (control-fail "Cannot publish an unadmitted or unclean E2E generation"))

@@ -263,7 +263,7 @@
 
 (defun reference-entries-from-run (run run-name)
   (let ((grouped '()))
-    (dolist (result (run-results run))
+    (dolist (result (reduction-results (run-results run)))
       (let ((entry (assoc (result-behaviour-id result) grouped :test #'string=)))
         (if entry
             (push result (cdr entry))

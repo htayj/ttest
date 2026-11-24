@@ -697,7 +697,8 @@
                     (uiop:escape-sh-token (namestring sink))) resources)
       (push "*printAttributes: 0" resources)
       (push "*printerFormFeed: false" resources))
-    (append resources (when (eq profile :m4-glyph) (list "*forceBoxChars: false")) subject-resources)))
+    (append resources (when (eq profile :m4-glyph) (list "*forceBoxChars: false" "*fontDoublesize: true"))
+            subject-resources)))
 
 (register-e2e-adapter :xterm)
 

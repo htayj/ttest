@@ -23,9 +23,11 @@
                       "DejaVuSansMono-Oblique.ttf" "DejaVuSansMono.ttf")
         collect (list name (media-sha256 (merge-pathnames name directory)))))
 
+(defparameter *glyph-scaled-atlas-codepoints* (map 'list #'char-code "ABCDEFGHIWZ"))
+
 (defun glyph-scaled-atlas-profile (fonts &key (load-flags *glyph-atlas-load-flags*))
   (let ((profile (glyph-atlas-profile fonts :load-flags load-flags)))
-    (setf (getf profile :codepoints) (map 'list #'char-code "ABCDEFGHIWZ")
+    (setf (getf profile :codepoints) (copy-list *glyph-scaled-atlas-codepoints*)
           (getf profile :placement) :fixed-baseline-per-cell)
     (append profile
             '(:scales ((:double-width :suffix "dwl" :point-size (24 12) :ppem (32 16)

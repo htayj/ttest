@@ -437,7 +437,8 @@
 (defparameter *step-kinds*
   '(:send :expect-cursor :expect-reply :expect-no-reply :expect-grid :snapshot :show-observation
     :via :expect-mode :expect-status :expect-invalid-status :expect-cursor-report :expect-tab-stops
-    :expect-checksum :detect :input :expect-link :printer-mark :expect-printer :expect-width :expect-golden :expect-glyph))
+    :expect-checksum :detect :input :expect-link :printer-mark :expect-printer :expect-width :expect-golden :expect-glyph
+    :witness-glyph))
 
 (defparameter *assertion-step-kinds*
   '(:expect-cursor :expect-reply :expect-no-reply :expect-grid :expect-mode :expect-status
@@ -445,7 +446,7 @@
     :input :expect-link :expect-printer :expect-width :expect-golden :expect-glyph))
 
 (defparameter *step-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply
-    :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels :glyph))
+    :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels :glyph :glyph-scaled))
 
 (defparameter *step-mode-states*
   '(:set :reset :permanently-set :permanently-reset :not-recognised))
@@ -1059,6 +1060,78 @@
           (when (glyph-forbidden-send-p (step-send-forms (append steps (ttest-case-restore test))))
             "Glyph case contains a forbidden send")))))
 
+(defun glyph-scaled-row-options (form)
+  (and (consp form) (proper-list-p form) (eq :row (first form))
+       (if (stringp (third form)) (nthcdr 3 form) (nthcdr 2 form))))
+
+(defun glyph-scaled-clause-p (clause)
+  (flet ((scaled-row-p (form) (loop for key in (glyph-scaled-row-options form) by #'cddr thereis (eq key :scale))))
+    (and (consp clause) (proper-list-p clause)
+         (case (first clause)
+           (:row (scaled-row-p clause))
+           (:block (and (consp (second clause)) (proper-list-p (second clause))
+                        (some #'scaled-row-p (second clause))))))))
+
+(defun glyph-scaled-case-group (steps)
+  (loop for step in steps thereis
+        (when (and (consp step) (eq :via (first step)) (proper-list-p step))
+          (find-if (lambda (group)
+                     (let ((route (and (consp group) (first group))))
+                       (or (eq route :glyph-scaled) (and (consp route) (member :glyph-scaled route)))))
+                   (rest step)))))
+
+(defun glyph-scaled-test-p (test)
+  (let ((steps (case-steps test)))
+    (or (glyph-scaled-case-group steps)
+        (some (lambda (step)
+                (or (eq :witness-glyph (first step))
+                    (and (eq :expect-glyph (first step)) (some #'glyph-scaled-clause-p (rest step)))))
+              (observer-steps steps)))))
+
+(defun glyph-scaled-case-items (test)
+  (flet ((sends (steps phase)
+           (loop for step in steps
+                 when (and (consp step) (eq :send (first step))) collect (list* :send phase (rest step)))))
+    (append (sends (butlast (case-steps test)) :payload)
+            (loop for step in (rest (second (car (last (case-steps test)))))
+                  append (case (first step)
+                           (:send (sends (list step) :payload))
+                           (:witness-glyph (list (list :witness)))))
+            (sends (ttest-case-restore test) :restore))))
+
+(defun glyph-scaled-case-parts (test)
+  (let* ((steps (case-steps test)) (last (car (last steps))))
+    (unless (equal '(24 80) (ttest-case-geometry test))
+      (error "Scaled glyph tests declare :geometry (24 80)"))
+    (unless (and (consp last) (eq :via (first last)) (proper-list-p last) (= 2 (length last))
+                 (consp (second last)) (proper-list-p (second last)) (eq :glyph-scaled (first (second last))))
+      (error "A scaled glyph test ends with one (:via (:glyph-scaled …)) step and no other branch"))
+    (unless (every (lambda (step) (and (consp step) (eq :send (first step)))) (butlast steps))
+      (error "Scaled glyph tests only send before their :glyph-scaled group"))
+    (unless (every (lambda (step) (and (consp step) (proper-list-p step) (eq :send (first step))))
+                   (ttest-case-restore test))
+      (error "Scaled glyph restore takes only sends"))
+    (let* ((group (rest (second last))) (kinds (mapcar (lambda (step) (and (consp step) (first step))) group))
+           (witness (find :witness-glyph group :key #'first)))
+      (unless (and (eq :expect-glyph (car (last kinds))) (= 1 (count :expect-glyph kinds))
+                   (<= (count :witness-glyph kinds) 1)
+                   (every (lambda (kind) (member kind '(:send :witness-glyph :expect-glyph))) kinds))
+        (error "A :glyph-scaled group holds sends, at most one :witness-glyph and one final :expect-glyph"))
+      (when (and witness (not (eq :send (nth (1+ (position :witness-glyph kinds)) kinds))))
+        (error "A :witness-glyph is followed by a :send"))
+      (let ((clauses (rest (car (last group)))))
+        (unless (and (= 1 (length clauses)) (glyph-scaled-clause-p (first clauses)))
+          (error "A scaled :expect-glyph takes exactly one clause with :scale rows"))
+        (values (first clauses) (second witness))))))
+
+(defun glyph-scaled-case-problem (test)
+  (when (glyph-scaled-test-p test)
+    (handler-case
+        (multiple-value-bind (clause witness) (glyph-scaled-case-parts test)
+          (glyph-scaled-check-payload clause witness '(24 80) (glyph-scaled-case-items test))
+          nil)
+      (error (condition) (format nil "~A" condition)))))
+
 (defun step-problem (step-form)
   (if (not (and (consp step-form) (proper-list-p step-form)
                 (member (first step-form) *step-kinds*)))
@@ -1083,6 +1156,9 @@
              (format nil "~S takes no arguments" step-form)))
           (:expect-glyph
            (unless arguments (format nil "~S needs one or more glyph clauses" step-form)))
+          (:witness-glyph
+           (unless (and (= 1 (length arguments)) (consp (first arguments)) (eq :row (first (first arguments))))
+             (format nil "~S takes one (:row ROW TEXT :scale :double-width) pre-state" step-form)))
           (:expect-grid
            (unless (and arguments (every #'grid-clause-p arguments))
              (format nil "~S needs one or more (:row R TEXT), (:cell R C TEXT) or (:cursor R C) clauses"
@@ -1187,7 +1263,9 @@
                                           (duplicate-snapshot-problem test)
                                           (printer-marks-problem test)
                                           (unless (some #'step-problem (case-steps test))
-                                            (glyph-case-problem test))))
+                                            (if (glyph-scaled-test-p test)
+                                                (glyph-scaled-case-problem test)
+                                                (glyph-case-problem test)))))
                      (when problem (error-at (ttest-case-id test) "~A" problem)))
                    (dolist (step-form (append (ttest-case-setup test) (ttest-case-steps test)
                                               (ttest-case-restore test)))
@@ -1295,6 +1373,9 @@
                      (not (and (member :glyph (behaviour-observability behaviour))
                                (member :grid (behaviour-observability behaviour)))))
             (error-at id "glyph tests require :grid and :glyph in :observability"))
+          (when (and (some #'glyph-scaled-test-p (behaviour-tests behaviour))
+                     (not (member :glyph-scaled (behaviour-observability behaviour))))
+            (error-at id "scaled glyph tests require :glyph-scaled in :observability"))
           (check-sources id (behaviour-sources behaviour))))
       (dolist (override (all-overrides catalog))
         (let* ((in (override-in override))
@@ -1321,6 +1402,10 @@
               (unless (and behaviour (member :grid (behaviour-observability behaviour))
                            (member :glyph (behaviour-observability behaviour)))
                 (error-at where "glyph overrides require :grid and :glyph in the behaviour's :observability"))))
+          (when (some #'glyph-scaled-test-p (override-tests override))
+            (let ((behaviour (gethash of (catalog-behaviours catalog))))
+              (unless (and behaviour (member :glyph-scaled (behaviour-observability behaviour)))
+                (error-at where "scaled glyph overrides require :glyph-scaled in the behaviour's :observability"))))
           (check-sources where (override-sources override))
           (check-exemplar where (override-exemplar override) in)
           (when (override-tests override)
