@@ -349,6 +349,8 @@
                    ((equal blob (funcall hash-file relative :git)) :current)
                    (t :changed)))))))
 
+(defvar *reference-scope-reader* (constantly :unproven))
+
 (defun stale-reason (root behaviour-file behaviour entry read-reference hash-file)
   (let* ((path (run-file-for root entry))
          (run (and path (funcall read-reference path)))
@@ -362,6 +364,16 @@
            (format nil "~A run ~A does not contain this subject and behaviour" subject name))
           (t
            (case (reference-source-state root relative run hash-file)
+             (:current
+              (let ((state (funcall *reference-scope-reader* run behaviour)))
+                (when state
+                  (format nil "~A run ~A: ~A in ~A" subject name
+                          (ecase state
+                            (:unproven "no verifiable effective declaration")
+                            (:not-selected "behaviour no longer selected")
+                            (:binding "subject claim binding changed")
+                            (:override "effective override or include context changed"))
+                          (run-standard-id run)))))
              (:changed (format nil "~A differs from the source recorded by ~A run ~A" relative subject name))
              (:unpinned (format nil "~A has no verifiable source pin in ~A run ~A" relative subject name)))))))
 
@@ -410,7 +422,7 @@
                                 '(:outcome :tier :max-level :glyph-anchor)))
                     (format nil "~A run ~A does not support the recorded replacement verdict" subject name))))))))
 
-(defun call-with-reference-readers (root function)
+(defun call-with-reference-readers (root function &optional catalog)
   (let ((*reference-trees* (reference-trees root))
         (runs (make-hash-table :test #'equal))
         (hashes (make-hash-table :test #'equal)))
@@ -424,7 +436,8 @@
                            (ecase method
                              (:sha256 (e2e-sha256-file (merge-pathnames relative root)))
                              (:git (git-object-id :blob (read-octets (merge-pathnames relative root))))))))))
-      (funcall function #'read-reference #'hash-file))))
+      (let ((*reference-scope-reader* (make-scope-reader (or catalog (and root (load-catalog root))) root #'hash-file)))
+        (funcall function #'read-reference #'hash-file)))))
 
 (defun stale-records (catalog root)
   (call-with-reference-readers root
@@ -446,7 +459,8 @@
                            (push (list id standard (format nil "historical ~A run ~A; superseded by ~A"
                                                           (getf entry :subject) (getf entry :run) replacement))
                                  historical))))))
-        (values (nreverse stale) (nreverse historical))))))
+        (values (nreverse stale) (nreverse historical))))
+    catalog))
 
 (defun current-reference-p (root file id entry entries read-reference hash-file)
   (and file (not (getf entry :superseded-by))
@@ -477,7 +491,8 @@
                                    (current-reference-p root file id entry entries read-reference hash-file))
                                  entries)
                   (gethash (list id (verification-record-standard record)) support)
-                  (record-supported-status catalog current))))))
+                  (record-supported-status catalog current)))))
+      catalog)
     support))
 
 (defun current-ceiling (catalog id standard)

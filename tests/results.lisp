@@ -412,10 +412,13 @@
   (with-results-directory (root)
     (let* ((id "a/g/example") (file (merge-pathnames "behaviours.lisp" root))
            (digest (make-string 64 :initial-element #\a))
+           (catalog (catalog-of (standard-form :a) (behaviour-form id) '(subject :id :s)))
+           (t::*reference-scope-reader* (t::make-scope-reader catalog root (constantly digest)))
            (old '(:subject "s" :run "old" :superseded-by "new"))
            (new '(:subject "s" :run "new" :outcome :unobservable :tier 1))
            (r (t::make-result :behaviour-id id :test-id "a/g/example#demo" :outcome :unobservable))
            (run (t::make-run :subject "s" :standard-id "a" :results (list r)
+                             :declaration-scopes (t::declaration-scopes catalog (t::find-subject catalog "s") "a")
                              :e2e `(:pins (:catalog (("behaviours.lisp" ,digest)))))))
       (dolist (name '("old" "new"))
         (with-open-file (s (ensure-directories-exist (merge-pathnames (format nil "results/s/~A.lisp" name) root))
@@ -430,3 +433,134 @@
         (true (problem))
         (setf (t::result-io r) '((:direction :tx :octets #(27 99) :cleanup nil)))
         (false (problem))))))
+
+(defun scope-fixture (root override binding)
+  (flet ((put (name &rest forms)
+           (let ((path (merge-pathnames name root)))
+             (with-open-file (s (ensure-directories-exist path) :direction :output :if-exists :supersede)
+               (dolist (form forms) (write-line form s))))))
+    (put "standards/index.lisp" "(standard :id :base :parameters ((:version :type :version)))"
+         "(standard :id :middle :includes ((:base)))" "(standard :id :leaf :includes ((:middle)))")
+    (put "standards/sources.lisp")
+    (put "standards/base/behaviours/cases.lisp" "(behaviour :id base/g/key :origin :base :status :draft)"
+         "(behaviour :id base/g/control :origin :base :status :draft)")
+    (let ((name "standards/middle/overrides.lisp"))
+      (cond (override (put name (format nil "(override :in :middle :of base/g/key :description ~S)" override)))
+            ((probe-file (merge-pathnames name root)) (delete-file (merge-pathnames name root)))))
+    (put "subjects/s.lisp" (format nil "(subject :id :s :declared-claims (:leaf :base)~@[ :config (:claim-bindings ((:leaf :version ~S)))~])" binding))
+    (put "subjects/control.lisp" "(subject :id :control :declared-claims (:leaf :base))")))
+
+(defun record-scope-fixture (root catalog subject standard scopes)
+  (let* ((id (format nil "~A-~A" standard (if scopes "new" "legacy")))
+         (output (merge-pathnames (format nil "results/~A/~A.lisp" subject id) root))
+         (files (append (t::sorted-files root "standards/**/*.lisp") (t::sorted-files root "subjects/*.lisp")))
+         (pins (loop for path in files for sha = (t::e2e-sha256-file path)
+                     for copy = (merge-pathnames (format nil "standards/reference-scope/~A.source" sha) root)
+                     unless (probe-file copy) do (uiop:copy-file path (ensure-directories-exist copy))
+                     collect (list (enough-namestring path root) sha))))
+    (t::write-run
+     (t::make-run :id id :subject subject :standard-id standard :catalog-rev "uncommitted"
+                  :declaration-scopes (and scopes (t::declaration-scopes catalog (t::find-subject catalog subject) standard))
+                  :e2e (list :pins (list :subject subject :standard standard :catalog pins))
+                  :results (loop for bid in '("base/g/key" "base/g/control")
+                                 collect (t::make-result :test-id (concatenate 'string bid "#one")
+                                                         :behaviour-id bid :outcome :pass :tier 1)))
+     output)
+    (t::e2e-write-completion output id '("base/g/key#one" "base/g/control#one") (list (file-namestring output)))
+    (list :subject subject :run id)))
+
+(define-test effective-reference-mutations
+  :parent "results"
+  (dolist (kind '(:override :binding))
+    (dolist (change '((nil "1") ("1" nil) ("1" "2")))
+      (with-results-directory (root)
+        (flet ((install (value)
+                 (scope-fixture root (and (eq kind :override) value) (and (eq kind :binding) value))))
+          (install (first change))
+          (let* ((before (t::load-catalog root))
+                 (queries (loop for scopes in '(nil t) append
+                                (loop for (subject standard) in '(("s" "leaf") ("s" "base") ("control" "leaf"))
+                                      collect (list subject standard (record-scope-fixture root before subject standard scopes))))))
+            (install (second change))
+            (let ((after (t::load-catalog root)))
+              (t::call-with-reference-readers root
+                (lambda (read-file hash-file)
+                  (loop for (subject standard entry) in queries do
+                    (dolist (bid '("base/g/key" "base/g/control"))
+                      (let ((reason (t::stale-reason root (gethash bid (t::catalog-locations after)) bid entry read-file hash-file)))
+                        (if (and (equal standard "leaf")
+                                 (if (eq kind :override) (equal bid "base/g/key") (equal subject "s")))
+                            (true (and reason (search (if (eq kind :override) "override" "binding") reason))
+                                  "~S ~S ~A ~A: ~A" kind change entry bid reason)
+                            (false reason "~S ~S ~A ~A" kind change entry bid))))))
+                after))))))))
+
+(define-test unknown-effective-declaration
+  :parent "results"
+  (with-results-directory (root)
+    (scope-fixture root "historical" nil)
+    (let* ((before (t::load-catalog root)) (id "base/g/key")
+           (entry (record-scope-fixture root before "s" "leaf" nil))
+           (old-file (merge-pathnames "standards/middle/overrides.lisp" root))
+           (archive (merge-pathnames (format nil "standards/reference-scope/~A.source" (t::e2e-sha256-file old-file)) root)))
+      (scope-fixture root nil nil)
+      (with-open-file (out archive :direction :output :if-exists :supersede) (write-line "" out))
+      (let ((after (t::load-catalog root)))
+        (t::call-with-reference-readers root
+          (lambda (read-file hash-file)
+            (true (search "no verifiable effective declaration"
+                          (t::stale-reason root (gethash id (t::catalog-locations after)) id entry read-file hash-file))))
+          after)))))
+
+(defun rescope-fixture (root entry id function)
+  (let* ((subject (getf entry :subject))
+         (run (t::read-run (merge-pathnames (format nil "results/~A/~A.lisp" subject (getf entry :run)) root)))
+         (output (merge-pathnames (format nil "results/~A/~A.lisp" subject id) root)))
+    (setf (t::run-id run) id)
+    (dolist (result (t::run-results run))
+      (when (t::result-run-id result) (setf (t::result-run-id result) id)))
+    (funcall function run)
+    (t::write-run run output)
+    (t::e2e-write-completion output id (mapcar #'t::result-test-id (t::run-results run)) (list (file-namestring output)))
+    (list :subject subject :run id)))
+
+(define-test unprovable-or-unselected-effective-declaration
+  :parent "results"
+  (with-results-directory (root)
+    (scope-fixture root "1" nil)
+    (let* ((before (t::load-catalog root))
+           (new (record-scope-fixture root before "s" "leaf" t))
+           (legacy (record-scope-fixture root before "s" "leaf" nil))
+           (dropped (rescope-fixture root new "dropped-row"
+                                     (lambda (run)
+                                       (setf (t::run-declaration-scopes run)
+                                             (remove "base/g/key" (t::run-declaration-scopes run) :key #'first :test #'equal)))))
+           (foreign (rescope-fixture root legacy "foreign-subject"
+                                     (lambda (run) (setf (getf (getf (t::run-e2e run) :pins) :subject) "control"))))
+           (indexless (rescope-fixture root legacy "no-index"
+                                       (lambda (run)
+                                         (setf (getf (getf (t::run-e2e run) :pins) :catalog)
+                                               (remove "standards/index.lisp" (getf (getf (t::run-e2e run) :pins) :catalog)
+                                                       :key #'first :test #'equal))))))
+      (flet ((reasons (catalog)
+               (t::call-with-reference-readers root
+                 (lambda (read-file hash-file)
+                   (loop for entry in (list new legacy dropped foreign indexless)
+                         collect (loop for bid in '("base/g/key" "base/g/control")
+                                       collect (t::stale-reason root (gethash bid (t::catalog-locations catalog)) bid
+                                                                entry read-file hash-file))))
+                 catalog)))
+        (destructuring-bind (fresh-new fresh-legacy row foreign-pins index-pins) (reasons before)
+          (false (or (first fresh-new) (second fresh-new) (first fresh-legacy) (second fresh-legacy)))
+          (true (search "no verifiable effective declaration" (first row)))
+          (false (second row))
+          (dolist (reason (append foreign-pins index-pins))
+            (true (search "no verifiable effective declaration" reason))))
+        (with-open-file (s (merge-pathnames "standards/index.lisp" root) :direction :output :if-exists :supersede)
+          (dolist (form '("(standard :id :base :parameters ((:version :type :version)))"
+                          "(standard :id :middle :includes ((:base)))" "(standard :id :leaf)"))
+            (write-line form s)))
+        (destructuring-bind (unselected-new unselected-legacy &rest ignore) (reasons (t::load-catalog root))
+          (declare (ignore ignore))
+          (dolist (reason (append unselected-new unselected-legacy))
+            (true (search "behaviour no longer selected" reason))))))))

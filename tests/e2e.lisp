@@ -21,6 +21,26 @@
     (fail (t::selected-case-entry catalog "dec-vt102" "not-present" :include-draft t)
         't::protocol-error)))
 
+(define-test e2e-case-shard-declaration-scopes
+  :parent e2e
+  (let* ((catalog (runner-catalog))
+         (shards (loop for (case-id run-id) in '(("ecma-48/cursor/cup#positions" "r/1/1") ("ecma-48/cursor/cup#demo" "r/1/2"))
+                       collect (t::run-selected-case catalog "xterm-102" "dec-vt102" (make-fake-session) case-id
+                                                     :include-draft t :run-id run-id :nixpkgs "pin" :catalog-rev "rev")))
+         (ids (mapcar (lambda (shard) (t::result-test-id (first (t::run-results shard)))) shards))
+         (expected (assoc "ecma-48/cursor/cup"
+                          (t::declaration-scopes catalog (t::find-subject catalog "xterm-102") "dec-vt102") :test #'equal))
+         (bare (t::copy-run (second shards)))
+         (conflicting (t::copy-run (second shards))))
+    (true expected)
+    (is equal (list expected) (t::run-declaration-scopes (t::aggregate-case-shards shards ids)))
+    (setf (t::run-declaration-scopes bare) nil
+          (t::run-declaration-scopes conflicting)
+          (list (list (first expected) (second expected) (make-string 64 :initial-element #\0))))
+    (fail (t::aggregate-case-shards (list (first shards) bare) ids) 't::protocol-error)
+    (fail (t::aggregate-case-shards (list bare (first shards)) ids) 't::protocol-error)
+    (fail (t::aggregate-case-shards (list (first shards) conflicting) ids) 't::protocol-error)))
+
 (define-test e2e-scheduler-replay
   :parent e2e-case-isolation
   (let ((launches nil) (cleaned nil) (counter 0))

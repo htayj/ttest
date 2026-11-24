@@ -1,11 +1,9 @@
 (override :of dec-vt100/reports/da1-vt100-parameters :in :dec-vt102
   :description "DA1 answers CSI ? 6 c."
-  :plain-title "Identifying as a VT102"
-  :explain "Asked what kind of device it is, a VT102 answers with the code for a VT102. Programs use the answer to tell a VT102 from a VT100, and so to know they can use the VT102's extra editing functions: deleting characters, inserting and deleting lines, and insert mode."
+  :plain-title "Fixture VT102 identity"
+  :explain "Answers as a VT102."
   :you-should-see "The terminal was asked what kind of device it is. The line \"Terminal answered:\" shows ESC [ ? 6 c, matching the correct answer printed below it. A VT100-style answer such as ESC [ ? 1 ; 2 c, or any other code, means the terminal is not identifying as a VT102."
-  :exemplar (:system :xterm-102
-             :caveat "Stand-in: no VT102 emulator is available, so this is xterm configured to identify as a VT102 (decTerminalID 102), not DEC VT102 firmware."
-             :stand-in t)
+  :exemplar (:system :xterm-102 :caveat "Fixture stand-in.")
   :sources ((:doc :vt102-ug :where "Chapter 5, 5.5.2.26 Reports, DA")
             (:doc :ctlseqs :where "CSI Ps c"))
   :notes "VT102 User Guide 5.5.2.26 gives ESC [ ? 6 c as the VT102 response; ctlseqs lists it for decTerminalID 102."

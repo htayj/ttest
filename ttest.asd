@@ -31,6 +31,7 @@
                              (:file "runner")
                              (:file "results")
                              (:file "reference-trees")
+                             (:file "reference-scope")
                              (:file "verification")
                              (:file "document")
                              (:file "scorecard")
