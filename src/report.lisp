@@ -1026,7 +1026,10 @@
               (loop for subject in subjects
                     collect (cons (inlines (list :link (format nil "#~A" (subject-anchor subject))
                                                  (subject-plain-name catalog subject))
-                                           " " (list :sub (list :code (subject-display-name catalog subject))))
+                                           " " (list :sub (list :code (subject-display-name catalog subject)))
+                                           (when (and (equal subject "common-term")
+                                                      (null (subject-declared-claims (find-subject catalog subject))))
+                                             (inlines " · cross-checks only")))
                                   (mapcar (lambda (standard)
                                             (let ((scored (find-if (lambda (scored)
                                                                      (let ((run (getf scored :run)))
@@ -1043,7 +1046,7 @@
    (append
     (list (list :heading 1 (inlines "ttest"))
           (list :paragraph
-                (inlines "ttest is a terminal conformance suite. It sends a terminal the control sequences programs rely on — moving the cursor, asking the terminal what it is, wrapping at the end of a line — checks what the terminal does, and scores it against the standards and hardware terminals it claims to follow. Every behaviour is explained in plain language in the "
+                (inlines "ttest is a terminal conformance suite. It sends a terminal the control sequences programs rely on — moving the cursor, asking the terminal what it is, wrapping at the end of a line — checks what the terminal does, and compares the results with standards and hardware terminals. A cross-check is a comparison, not a claim the terminal makes. Every behaviour is explained in plain language in the "
                          '(:link (:library) "behaviour library")
                          ", next to a capture of how it looked on the system it comes from."))
           (list :heading 2 (inlines "Latest scorecards"))
@@ -1052,7 +1055,7 @@
                                     (status-summary catalog (all-behaviours catalog)) "."))
           (overview-matrix-block catalog runs)
           (list :paragraph
-                (inlines "Each scorecard uses the newest result recorded for each behaviour on that terminal, whichever test run it came from. In each cell the marker is the worst behaviour outcome, "
+                (inlines "A dot means no scorecard, not a failed or unsupported feature. Each scorecard uses the newest result recorded for each behaviour on that terminal, whichever test run it came from. In each cell the marker is the worst behaviour outcome, "
                          '(:em "det") " (det-score) is the share of behaviours with a definite answer that passed, and "
                          '(:em "cov") " (coverage) is the share of applicable behaviours whose outcome could be determined, both over the provisional set (verified plus still-being-verified behaviours); a "
                          '(:em "headline")

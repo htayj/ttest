@@ -1,0 +1,24 @@
+ttest scorecard: common-term 0-unstable-2026-11-23-e824670 against terminal-unicode-core
+run 2026-11-24T040811Z-5f28  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e
+probe: DA1 ?1;2c  DA2 >1;10;0c  XTVERSION nerimux lispterm/nerimux-0.4.0  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?1;2c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  terminal-unicode-core        —                  —                    0     0     0     0     0     0     0     0
+  terminal-unicode-core (own)  —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  terminal-unicode-core        — (0/7, n<10)      100% (7/7)           7     0     2     0     5     0     0     0
+  terminal-unicode-core (own)  — (0/7, n<10)      100% (7/7)           7     0     2     0     5     0     0     0
+
+behaviours
+  unsupported      terminal-unicode-core/width/clusters               draft
+  fail             terminal-unicode-core/width/disable                draft
+  fail             terminal-unicode-core/width/enable                 draft
+  unsupported      terminal-unicode-core/width/overwrite              draft
+  unsupported      terminal-unicode-core/width/vs15                   draft
+  unsupported      terminal-unicode-core/width/vs16                   draft
+  unsupported      terminal-unicode-core/width/zwj                    draft

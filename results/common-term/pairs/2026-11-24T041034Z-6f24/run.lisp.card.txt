@@ -1,0 +1,29 @@
+ttest scorecard: common-term 0-unstable-2026-11-23-e824670 against wcwidth-spec
+run 2026-11-24T041034Z-6f24  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e
+probe: DA1 ?1;2c  DA2 >1;10;0c  XTVERSION nerimux lispterm/nerimux-0.4.0  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?1;2c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  wcwidth-spec                 —                  —                    0     0     0     0     0     0     0     0
+  wcwidth-spec (own)           —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  wcwidth-spec                 25% (3/12)         100% (12/12)        12     3     9     0     0     0     0     0
+  wcwidth-spec (own)           25% (3/12)         100% (12/12)        12     3     9     0     0     0     0     0
+
+behaviours
+  pass             wcwidth-spec/width/exceptions                      draft
+  fail             wcwidth-spec/width/hangul                          draft
+  pass             wcwidth-spec/width/indic                           draft
+  fail             wcwidth-spec/width/marks                           draft
+  fail             wcwidth-spec/width/modifiers                       draft
+  pass             wcwidth-spec/width/narrow                          draft
+  fail             wcwidth-spec/width/regional                        draft
+  fail             wcwidth-spec/width/spacing-marks                   draft
+  fail             wcwidth-spec/width/vs15                            draft
+  fail             wcwidth-spec/width/vs16                            draft
+  fail             wcwidth-spec/width/wide                            draft
+  fail             wcwidth-spec/width/zwj                             draft

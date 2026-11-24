@@ -186,7 +186,7 @@
     (list :subject-title (or (and subject (subject-plain-title subject)) subject-id)
           :subject-explain (and subject (subject-explain subject)))))
 
-(defun set-rows (standard-id order behaviours statuses)
+(defun set-rows (standard-id order behaviours statuses &key hide-own-ratios)
   (let ((members (remove-if-not (lambda (entry) (member (getf entry :status) statuses))
                                 behaviours)))
     (flet ((entries (selected)
@@ -197,7 +197,8 @@
                   for own = (remove home members :key (lambda (entry) (getf entry :row))
                                                  :test-not #'equal)
                   when (or own (string= home standard-id))
-                    collect (score-row (format nil "~A (own)" home) (entries own)))))))
+                    collect (append (score-row (format nil "~A (own)" home) (entries own))
+                                    (when hide-own-ratios (list :hide-ratios t))))))))
 
 (defun level-row-label (level wire)
   (format nil "L~D ~A~:[~; (not claimed on the wire)~]"
@@ -267,14 +268,17 @@
          (spine (typep (standard-level standard) '(integer 1 5)))
          (behaviours (scored-behaviours run catalog (and spine (delta-levels catalog))))
          (top (spine-level-top standard behaviours))
-         (wire (wire-level (run-probe run))))
+         (wire (wire-level (run-probe run)))
+         (role (run-claim-role run catalog))
+         (cross-check-only (and (equal "common-term" (run-subject run)) (eq :cross-check role))))
     (append (run-capture-info run)
             (subject-plain-fields catalog (run-subject run))
             (list :standard standard-id
-                  :claim-role (run-claim-role run catalog)
+                  :claim-role role
+                  :cross-check-only cross-check-only
                   :standard-name (standard-name standard))
             (loop for (key nil statuses) in *score-sets*
-                  append (list key (set-rows standard-id order behaviours statuses)))
+                  append (list key (set-rows standard-id order behaviours statuses :hide-own-ratios cross-check-only)))
             (list :wire-level wire
                   :levels (and top
                                (loop for (key nil statuses) in *score-sets*
@@ -289,7 +293,7 @@
 (defun format-det-score (row)
   (let ((score (getf row :det-score))
         (determinable (getf row :determinable)))
-    (cond ((null score) "—")
+    (cond ((or (getf row :hide-ratios) (null score)) "—")
           ((getf row :reliable)
            (format nil "~A (~D/~D)" (format-percent score) (getf row :pass) determinable))
           (t
@@ -297,7 +301,7 @@
 
 (defun format-coverage (row)
   (let ((coverage (getf row :coverage)))
-    (if coverage
+    (if (and coverage (not (getf row :hide-ratios)))
         (format nil "~A (~D/~D)" (format-percent coverage)
                 (getf row :determinable)
                 (- (getf row :n) (getf row :not-applicable)))
@@ -313,12 +317,12 @@
             (getf row :unsupported) (getf row :unobservable)
             (getf row :not-applicable) (getf row :error))))
 
-(defun print-probe (probe stream)
+(defun print-probe (probe stream &key (label "wire claims"))
   (format stream "probe: DA1 ~:[none~;~:*~A~]  DA2 ~:[none~;~:*~A~]  XTVERSION ~:[none~;~:*~A~]  geometry ~:[unknown~;~:*~{~D×~D~}~@[ (~(~A~))~]~]~%"
           (getf probe :da1) (getf probe :da2) (getf probe :xtversion)
           (getf probe :geometry) (getf probe :geometry-source))
-  (format stream "wire claims (reported, not scored): DA1 ~:[none~;~:*~A~]~@[ (DEC Level ~D)~]~%"
-          (getf probe :da1) (wire-level probe))
+  (format stream "~A (reported, not scored): DA1 ~:[none~;~:*~A~]~@[ (DEC Level ~D)~]~%"
+          label (getf probe :da1) (wire-level probe))
   (let ((routes (probe-route-plist probe)))
     (when routes
       (format stream "routes: ~{~A~^  ~}~%"
@@ -352,8 +356,10 @@
           (getf score :subject) (getf score :version) (getf score :standard))
   (format stream "run ~A  backend ~:[unknown~;~:*~(~A~)~]  nixpkgs ~:[unknown~;~:*~A~]  catalog ~A~%"
           (getf score :run-id) (getf score :backend) (getf score :nixpkgs) (getf score :catalog-rev))
+  (when (getf score :cross-check-only)
+    (format stream "Scope: cross-check only. ~A~%" *common-term-maintainer-disclosure*))
   (print-engine-provenance score stream)
-  (print-probe (getf score :probe) stream)
+  (print-probe (getf score :probe) stream :label (if (getf score :cross-check-only) "device attributes" "wire claims"))
   (loop for (key label statuses) in *score-sets*
         do (format stream "~%~A set (~{~(~A~)~^ + ~})~%" label statuses)
            (print-rows (getf score key) stream)
@@ -968,8 +974,11 @@
 
 (defun capture-environment-text (environment)
   (if environment
-      (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
-              (getf environment :terminal) (getf environment :font-size)
+      (format nil "Capture: ~A; ~A; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
+              (getf environment :terminal)
+              (if (eq :common-term (getf environment :terminal))
+                  (format nil "~{~A~^ × ~} pixel bitmap cells" (getf environment :cell-size))
+                  (format nil "~A pt" (getf environment :font-size)))
               (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
               (getf environment :crop) (environment-fingerprint environment))
       "Legacy capture: rendering environment unpinned."))
@@ -1205,7 +1214,7 @@
                            " " (or (getf engine :disclosure) *common-term-engine-disclosure*)
                            " " *common-term-maintainer-disclosure*))))))
 
-(defun probe-rows (probe)
+(defun probe-rows (probe &key level-label)
   (flet ((row (label value) (list (inlines label) value))
          (code (text) (inlines (list :code text))))
     (append
@@ -1217,12 +1226,15 @@
                           (getf probe :geometry)
                           (geometry-source-text (getf probe :geometry-source)))))
      (and (wire-level probe)
-          (list (row "DEC level claimed on the wire" (verbatim "Level ~D" (wire-level probe)))))
+          (list (row (or level-label "DEC level claimed on the wire") (verbatim "Level ~D" (wire-level probe)))))
      (loop for (key value) on (probe-route-plist probe) by #'cddr
            collect (row (cdr (assoc key *probe-route-labels*)) (probe-route-value value))))))
 
 (defun capture-probe-rows (info)
-  (append (engine-probe-rows (getf info :engine)) (probe-rows (getf info :probe))))
+  (append (engine-probe-rows (getf info :engine))
+          (probe-rows (getf info :probe)
+                      :level-label (when (equal "common-term" (getf info :subject))
+                                     "DEC level inferred from DA1 (not a declared claim)"))))
 
 (defun probe-table (score)
   (list :table nil (capture-probe-rows score)))
@@ -1283,6 +1295,8 @@
   (append
    (list (list :heading 2 (inlines "The numbers")))
    (mapcar (lambda (explanation) (list :paragraph (inlines explanation))) *measure-explanations*)
+   (when (getf score :cross-check-only)
+     (list (list :paragraph (inlines "The first row scores the behaviours measured in this cross-check. The (own) rows retain the counts but show no score or coverage percentage because the terminal declares no claim here."))))
    (when (getf score :levels)
      (list (list :paragraph (level-explanation (getf score :wire-level)
                                                (< 1 (length (remove-duplicates

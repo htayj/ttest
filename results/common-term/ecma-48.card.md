@@ -1,6 +1,6 @@
 # How common-term in an isolated X11 window did against ECMA-48 Control Functions for Coded Character Sets (5th edition)
 
-common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. ttest and common-term share a maintainer.
+common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
 The newest results recorded outcomes for 1 behaviour: 1 pass.
 
@@ -36,7 +36,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 - Run `2026-11-24T001533Z-75b3`, primary cold run of a paired acquisition, recorded 2026-11-24T00:15:33Z.
 - Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f0644bff94c0093958035dfa23dad1efd034c324`
-- Capture: COMMON-TERM; 16 pt; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -52,6 +52,8 @@ The **headline set** counts only behaviours whose sources have been checked and 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
 The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+The first row scores the behaviours measured in this cross-check. The (own) rows retain the counts but show no score or coverage percentage because the terminal declares no claim here.
 
 ### Headline set
 
@@ -82,7 +84,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`
 - screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
+- DEC level inferred from DA1 (not a declared claim): Level 1
 - mode report (DECRQM): `:answered`
 - setting report (DECRQSS): `:answered`
 - cursor and tab-stop report (DECRQPSR): `:unanswered`

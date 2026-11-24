@@ -2,7 +2,7 @@
 
 (defparameter *common-term-engine-attribute* "packages.x86_64-linux.common-term-engine.outPath")
 (defparameter *common-term-engine-line-limit* (* 4 1024 1024))
-(defparameter *common-term-maintainer-disclosure* "ttest and common-term share a maintainer.")
+(defparameter *common-term-maintainer-disclosure* "The same person owns and maintains ttest and common-term.")
 (defvar *locked-engine-packages* (make-hash-table :test 'equal))
 
 (defparameter *common-term-engine-disclosure*

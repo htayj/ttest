@@ -10,7 +10,7 @@
 (defparameter *common-term-card-head*
   "# How common-term in an isolated X11 window did against DEC VT102 (DEC Level 1)
 
-common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. ttest and common-term share a maintainer.
+common-term, a Common Lisp terminal, running on a private display with its built-in Terminus bitmap font, its own colour palette and its CPU renderer. Screenshots are its own output. common-term declares no standard, so every result here is a cross-check. Asked for its primary device attributes (DA1) it answers CSI ? 1 ; 2 c, which reads as a VT100 with the Advanced Video Option; asked for its secondary device attributes (DA2) it answers CSI &gt; 1 ; 10 ; 0 c, whose first parameter xterm's table reads as a VT220-class terminal. The two replies disagree; both are shown and neither is treated as a claim. Colours are scored as common-term draws them. When asked for its colours it reports different values (it draws dark red as aa0000 but reports 800000, and draws its default text colour as aaaaaa but reports ffffff); the reported values are recorded separately as a finding. The protocol roster does not cover the full DEC or ECMA suites. The separate ECMA-48 cross-check covers cursor-position reports only. The same person owns and maintains ttest and common-term.
 
 ")
 
@@ -331,7 +331,16 @@ common-term, a Common Lisp terminal, running on a private display with its built
         (true card)
         (true (search "Scope: cross-check only; this terminal does not declare this claim." markdown))
         (is = 1 (common-term-occurrences t::*common-term-maintainer-disclosure* markdown))
-        (true (search "(own) | —" markdown) markdown))
+        (true (search "(own) | — | — |" markdown) markdown)
+        (false (search "DEC level claimed on the wire" markdown))
+        (true (search "8 × 16 pixel bitmap cells" markdown))
+        (let ((rows (getf (getf card :score) :provisional)))
+          (true (getf (first rows) :coverage))
+          (false (getf (first rows) :hide-ratios))
+          (true (some (lambda (row) (and (getf row :coverage) (getf row :hide-ratios))) (rest rows)))
+          (dolist (row (rest rows))
+            (is equal "—" (t::format-det-score row))
+            (is equal "—" (t::format-coverage row)))))
       (true (t::acquisition-documents catalog root)))))
 
 (define-test common-term-publication-gate-refuses-a-stale-pin
