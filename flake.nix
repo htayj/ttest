@@ -155,6 +155,7 @@
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
                   ./goldens/glyph-atlas
+                  ./bin/ttest
                   ./ttest.asd
                   ./flake.lock
                   ./src

@@ -848,7 +848,26 @@
 
 (defparameter *glyph-scaled-delivery-mutations*
   '(:drop-double-width :drop-top :drop-bottom :swap-halves :drop-single-width :erase-row-not-display
-    :hide-cursor :control-row-double-width :witness-before-last-glyph))
+    :hide-cursor :control-row-double-width :witness-before-last-glyph :stale-target :shifted-crop
+    :shifted-crop-s2 :core-font :no-font-doublesize :substituted-font))
+
+(defparameter *glyph-scaled-launch-mutations*
+  '((:core-font "*renderFont: false" "*font: fixed")
+    (:no-font-doublesize "*fontDoublesize: false")
+    (:substituted-font "*faceName: DejaVu Sans Mono:style=Bold")))
+
+(defun glyph-scaled-resource-name (resource)
+  (subseq resource 0 (position #\: resource)))
+
+(defun glyph-scaled-launch-resources (resources)
+  (let ((overrides (rest (assoc *delivery-mutation* *glyph-scaled-launch-mutations*))))
+    (if overrides
+        (append (remove-if (lambda (resource)
+                             (member (glyph-scaled-resource-name resource) overrides
+                                     :key #'glyph-scaled-resource-name :test #'string=))
+                           resources)
+                overrides)
+        resources)))
 
 (defun glyph-scaled-rewrite-bytes (bytes replacements)
   (let ((out (make-array (length bytes) :element-type '(unsigned-byte 8) :adjustable t :fill-pointer 0))
@@ -882,7 +901,9 @@
                                                      (cons (encode-forms '((:csi "0" #\J))) line))))
            bytes))
       (:hide-cursor (concatenate '(simple-array (unsigned-byte 8) (*)) bytes (encode-forms '((:csi "?25" #\l)))))
-      ((:control-row-double-width :witness-before-last-glyph) bytes))))
+      ((:control-row-double-width :witness-before-last-glyph :stale-target :shifted-crop :shifted-crop-s2
+        :core-font :no-font-doublesize :substituted-font)
+       bytes))))
 
 (defun glyph-scaled-split-last-print (bytes)
   (if (and (plusp (length bytes)) (<= #x21 (aref bytes (1- (length bytes))) #x7e)

@@ -1009,6 +1009,7 @@
 
 (defun expect-glyph-scaled (session clauses)
   (multiple-value-bind (observation evidence note) (observe-glyph-scaled session (first clauses))
+    (when (eq *delivery-mutation* :stale-target) (glyph-scaled-flush-held session))
     (setf *glyph-case-evidence* evidence)
     (multiple-value-bind (outcome text) (glyph-scaled-conformance-outcome observation)
       (values outcome (cons :glyph-scaled observation) (list :glyph-scaled (first clauses))
@@ -1024,9 +1025,9 @@
          (after (eq :after-witness (getf state :phase)))
          (bytes (glyph-scaled-mutate-bytes (encode-forms forms) mutation
                                            :after-witness after :row (getf state :witness-row))))
-    (when (eq mutation :witness-before-last-glyph)
+    (when (member mutation '(:witness-before-last-glyph :stale-target))
       (glyph-scaled-flush-held session)
-      (unless after
+      (unless (and after (eq mutation :witness-before-last-glyph))
         (multiple-value-bind (head tail) (glyph-scaled-split-last-print bytes)
           (setf bytes head (getf *glyph-scaled-case-state* :held) tail))))
     (when (plusp (length bytes)) (session-send session (cons :bytes (coerce bytes 'list))))
@@ -1035,6 +1036,7 @@
 (defun witness-glyph-scaled (session)
   (let* ((state *glyph-scaled-case-state*)
          (park (list (first (getf state :geometry)) *glyph-scaled-park-column*)))
+    (when (eq *delivery-mutation* :stale-target) (glyph-scaled-flush-held session))
     (handler-case
         (let ((cpr (glyph-park session park)))
           (multiple-value-bind (image epoch item) (glyph-capture-frame session (getf state :case-id) "glyph-k1")
