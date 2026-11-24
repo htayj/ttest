@@ -5615,3 +5615,4 @@
 ("ghostty-vt/references/2026-11-23T173900Z-2d00/run.lisp" :legacy)
 ("ghostty-vt/references/2026-11-23T173927Z-c513/run.lisp" :legacy)
 ("ghostty-vt/references/2026-11-23T173946Z-d529/run.lisp" :legacy)
+("terminal-simulator-vt100/pairs/2026-11-24T002631Z-cdc9/run.lisp" :pair :declared-diagnostic)

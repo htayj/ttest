@@ -50,14 +50,19 @@
 (defun glyph-profile-metrics-p (value)
   (and (eql 12 (getf value :font-size)) (eql 96 (getf value :dpi)) (eql 1 (getf value :scale))))
 
+(defun vt100-profile-metrics-p (value)
+  (and (eql 10 (getf value :font-size)) (eql 96 (getf value :dpi)) (eql 1 (getf value :scale))))
+
 (defun canonical-semantic-config (config)
   (unless (and (recognized-plist-p config (cons :glyph-profile-sha256 *semantic-config-fields*))
                (if (eq :m4-glyph (getf config :render-profile))
                    (and (sha256-string-p (getf config :glyph-profile-sha256))
-                        (glyph-profile-metrics-p config)
-                        (equal (getf config :foreground) (if (eq :st (getf config :terminal)) "e5e5e5" "ffffff"))
+                        (if (eq :vt100 (getf config :terminal))
+                            (and (vt100-profile-metrics-p config) (equal (getf config :foreground) "bdbdbd"))
+                            (and (glyph-profile-metrics-p config)
+                                 (equal (getf config :foreground) (if (eq :st (getf config :terminal)) "e5e5e5" "ffffff"))))
                         (equal (getf config :background) "000000"))
-                   (not (member :glyph-profile-sha256 config))))
+                   (and (not (member :glyph-profile-sha256 config)) (not (eq :vt100 (getf config :terminal))))))
     (error "Unclassified semantic configuration field"))
   (canonical-data
    (loop for (key value) on config by #'cddr
@@ -75,6 +80,16 @@
   '(:antialias :hintstyle :freetype-version :box-drawing :reference-encoding :buffer-scale :color-class))
 
 (defun glyph-environment-p (value)
+  (if (eq :vt100 (getf value :terminal))
+      (and (vt100-profile-metrics-p value) (equal '(10 20) (getf value :cell-size))
+           (equal '(24 80) (getf value :geometry)) (equal '(5 5 800 480) (getf value :crop))
+           (null (getf value :antialias)) (null (getf value :hintstyle))
+           (null (getf value :freetype-version)) (eq :rom (getf value :box-drawing))
+           (eq :dec-vt100 (getf value :reference-encoding)) (null (getf value :buffer-scale))
+           (eq :xvfb (getf value :display)) (member (getf value :color-class) '(:two-level :multilevel)))
+      (font-glyph-environment-p value)))
+
+(defun font-glyph-environment-p (value)
   (and (glyph-profile-metrics-p value) (null (getf value :antialias)) (eq :hintfull (getf value :hintstyle))
        (let ((version (getf value :freetype-version))) (and (stringp version) (plusp (length version))))
        (member (getf value :box-drawing) '(:font :builtin :unknown))
@@ -116,9 +131,11 @@
                                         (stringp (first font)) (not (find #\/ (first font)))
                                         (sha256-string-p (second font)))) fonts)))
        (let ((palette (getf value :palette)))
-         (and (proper-list-p palette) (= 16 (length palette))
+         (if (eq :vt100 (getf value :terminal))
+             (and (eq :m4-glyph (getf value :render-profile)) (null palette))
+             (and (proper-list-p palette) (= 16 (length palette))
               (every (lambda (color) (and (stringp color) (= 6 (length color))
-                                         (every (lambda (c) (digit-char-p c 16)) color))) palette)))))
+                                         (every (lambda (c) (digit-char-p c 16)) color))) palette))))))
 
 (defun environment-fingerprint (environment)
   (unless (environment-p environment) (error "Incomplete or invalid capture environment"))

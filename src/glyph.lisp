@@ -174,10 +174,39 @@
 (defun glyph-cup-form (cell)
   (destructuring-bind (row column) cell `(:csi ,(format nil "~D;~D" row column) #\H)))
 
-(defun glyph-control-bytes (write)
+(defparameter *glyph-vt100-special-graphics*
+  '((#\BOX_DRAWINGS_LIGHT_UP_AND_LEFT . #\j) (#\BOX_DRAWINGS_LIGHT_DOWN_AND_LEFT . #\k)
+    (#\BOX_DRAWINGS_LIGHT_DOWN_AND_RIGHT . #\l) (#\BOX_DRAWINGS_LIGHT_UP_AND_RIGHT . #\m)
+    (#\BOX_DRAWINGS_LIGHT_VERTICAL_AND_HORIZONTAL . #\n) (#\BOX_DRAWINGS_LIGHT_HORIZONTAL . #\q)
+    (#\BOX_DRAWINGS_LIGHT_VERTICAL_AND_RIGHT . #\t) (#\BOX_DRAWINGS_LIGHT_VERTICAL_AND_LEFT . #\u)
+    (#\BOX_DRAWINGS_LIGHT_UP_AND_HORIZONTAL . #\v) (#\BOX_DRAWINGS_LIGHT_DOWN_AND_HORIZONTAL . #\w)
+    (#\BOX_DRAWINGS_LIGHT_VERTICAL . #\x)))
+
+(defun glyph-vt100-code (character)
+  (let ((graphic (cdr (assoc character *glyph-vt100-special-graphics*))))
+    (cond (graphic (cons "0" graphic))
+          ((char= character #\POUND_SIGN) (cons "A" #\#))
+          ((<= #x21 (char-code character) #x7e) (cons "B" character))
+          (t (error "No VT100 character set shows ~S" character)))))
+
+(defun glyph-text-forms (text encoding)
+  (ecase encoding
+    (:utf-8 `((:text ,text)))
+    (:dec-vt100
+     (let ((forms nil) (current "B"))
+       (loop for character across text
+             for (set . code) = (glyph-vt100-code character)
+             do (unless (equal set current)
+                  (push (list :esc (concatenate 'string "(" set)) forms)
+                  (setf current set))
+                (push (list :text (string code)) forms))
+       (unless (equal current "B") (push '(:esc "(B") forms))
+       (nreverse forms)))))
+
+(defun glyph-control-bytes (write &optional (encoding :utf-8))
   (encode-forms `((:csi "0" #\m) (:c0 :si) (:esc "(B") (:esc ")B")
                   ,(glyph-cup-form (list (glyph-write-row write) (glyph-write-column write)))
-                  (:text ,(glyph-write-text write)) (:csi "6" #\n))))
+                  ,@(glyph-text-forms (glyph-write-text write) encoding) (:csi "6" #\n))))
 
 (defun glyph-fiducial-bytes (cell)
   (encode-forms `(,(glyph-cup-form cell) (:csi "7" #\m) (:text " ") (:csi "0" #\m) (:csi "6" #\n))))
@@ -200,12 +229,13 @@
               collect (cell-window-pixels image (glyph-cell-window cell) cell-size))))
 
 (defun glyph-ink-p (cells background tofu)
-  (and cells (= (length tofu) 2)
+  (and cells (or (eq tofu :none) (= (length tofu) 2))
        (every (lambda (image)
                 (and (not (background-only-p image background))
-                     (every (lambda (sentinel)
-                              (and (pixel-image-p sentinel) (pixel-image-size-equal-p image sentinel)
-                                   (not (pixel-images-equal-p image sentinel)))) tofu))) cells)))
+                     (or (eq tofu :none)
+                         (every (lambda (sentinel)
+                                  (and (pixel-image-p sentinel) (pixel-image-size-equal-p image sentinel)
+                                       (not (pixel-images-equal-p image sentinel)))) tofu)))) cells)))
 
 (defun glyph-reference-key (window candidate)
   (list (glyph-candidate-label candidate) (third window) (fifth window)
@@ -279,9 +309,12 @@
                            (replace (pixel-image-rgba canvas) fg :start1 (* 4 (+ px (* py width))))))))))))))
 
 (defun glyph-admission-oracles (reference-encoding atlas-agrees-p color-class box-drawing &key require-raster-p)
-  (when (eq reference-encoding :utf-8)
-    (cond ((and atlas-agrees-p (eq color-class :two-level) (eq box-drawing :font)) '(:in-frame :raster))
-          ((not require-raster-p) '(:in-frame)))))
+  (case reference-encoding
+    (:utf-8
+     (cond ((and atlas-agrees-p (eq color-class :two-level) (eq box-drawing :font)) '(:in-frame :raster))
+           ((not require-raster-p) '(:in-frame))))
+    (:dec-vt100
+     (when (and atlas-agrees-p (eq color-class :two-level) (eq box-drawing :rom)) '(:in-frame :raster)))))
 
 (defun glyph-raster-agrees-p (references rasters)
   (and references (= (length references) (length rasters))
@@ -322,7 +355,7 @@
 
 (defun glyph-scoring-subject-p (subject-id)
   (member subject-id '("xterm" "xterm-102" "xterm-220" "xterm-320" "xterm-420" "xterm-520"
-                       "xterm-525" "xterm-220-udk") :test #'equal))
+                       "xterm-525" "xterm-220-udk" "terminal-simulator-vt100") :test #'equal))
 
 (defun glyph-conformance-outcome (observation policy &key subject-id)
   (ecase policy
@@ -373,7 +406,8 @@
                       :width (equal cprs (loop for (nil . candidate) in controls
                                                collect (mapcar #'glyph-write-cpr (glyph-candidate-writes candidate))))))
          (tofu-hit (loop for cells in control-cells thereis
-                         (loop for cell in cells thereis (some (lambda (sentinel) (and (pixel-image-p sentinel) (pixel-images-equal-p cell sentinel))) tofu))))
+                         (loop for cell in cells thereis (some (lambda (sentinel) (and (pixel-image-p sentinel) (pixel-images-equal-p cell sentinel)))
+                                                               (unless (eq tofu :none) tofu)))))
          (failure (loop for (key value) on gates by #'cddr unless value
                         return (if (and (eq key :control-reference) tofu-hit) :ink key))))
     (let* ((blocked (or blocked-by failure))
@@ -455,22 +489,41 @@
               :frame-hashes (loop for frame in frames collect (mapcar #'pixels-fingerprint frame))
               :marker-hashes (mapcar #'pixels-fingerprint (list park-s1 park-s2 fiducial-s2)))))))
 
-(defun glyph-ruler-p (image geometry cell-size foreground background)
+(defun glyph-lit-region-p (image region foreground background interleave)
+  (if interleave
+      (destructuring-bind (x y w h) region
+        (loop for row below h
+              always (background-only-p image (if (evenp row) foreground background) (list x (+ y row) w 1))))
+      (background-only-p image foreground region)))
+
+(defun glyph-lit-cell-p (image cell cell-size foreground background interleave)
+  (glyph-lit-region-p image (cell-region-pixels (glyph-cell-window cell) cell-size) foreground background interleave))
+
+(defun glyph-blink-pair-p (dark lit cell cell-size foreground background)
+  (let ((region (cell-region-pixels (glyph-cell-window cell) cell-size)))
+    (and (pixel-image-size-equal-p dark lit)
+         (glyph-window-blank-p dark (glyph-cell-window cell) cell-size background)
+         (glyph-lit-region-p lit region foreground background t)
+         (= (differing-pixel-count dark lit) (differing-pixel-count dark lit region)))))
+
+(defun glyph-ruler-p (image geometry cell-size foreground background &key interleave)
   (when (glyph-grid-image-p image geometry cell-size)
     (let ((cells (glyph-window-cells (list :cells 1 1 (first geometry) (second geometry)))))
       (and (loop for (row col) in cells
-                 always (glyph-window-blank-p image (glyph-cell-window (list row col)) cell-size
-                                              (if (evenp (+ row col)) foreground background)))
+                 always (if (evenp (+ row col))
+                            (glyph-lit-cell-p image (list row col) cell-size foreground background interleave)
+                            (glyph-window-blank-p image (glyph-cell-window (list row col)) cell-size background)))
            (loop for (dx dy) in '((-1 0) (1 0) (0 -1) (0 1))
                  always (loop for cell in cells
                               for (x y w h) = (cell-region-pixels (glyph-cell-window cell) cell-size)
                               for shifted-x = (+ x dx) for shifted-y = (+ y dy)
                               thereis (and (<= 0 shifted-x (- (pixel-image-width image) w))
                                            (<= 0 shifted-y (- (pixel-image-height image) h))
-                                           (not (background-only-p image foreground (list shifted-x shifted-y w h)))
+                                           (not (glyph-lit-region-p image (list shifted-x shifted-y w h)
+                                                                    foreground background interleave))
                                            (not (background-only-p image background (list shifted-x shifted-y w h))))))))))
 
-(defun glyph-addressed-fiducials-p (image geometry cell-size expected cprs foreground background)
+(defun glyph-addressed-fiducials-p (image geometry cell-size expected cprs foreground background &key interleave)
   (and (glyph-grid-image-p image geometry cell-size) expected (equal expected cprs) (not (equalp foreground background))
        (every (lambda (cell) (and (positive-integer-list-p cell 2) (<= (first cell) (first geometry))
                                   (<= (second cell) (second geometry)))) expected)
@@ -484,5 +537,6 @@
                                    (setf (nth axis shifted) (1+ (mod (+ (1- (nth axis cell)) shift) limit)))
                                    (member shifted expected :test #'equal))) expected))))
        (loop for cell in (glyph-window-cells (list :cells 1 1 (first geometry) (second geometry)))
-             always (glyph-window-blank-p image (glyph-cell-window cell) cell-size
-                                          (if (member cell expected :test #'equal) foreground background)))))
+             always (if (member cell expected :test #'equal)
+                        (glyph-lit-cell-p image cell cell-size foreground background interleave)
+                        (glyph-window-blank-p image (glyph-cell-window cell) cell-size background)))))
