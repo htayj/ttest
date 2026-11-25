@@ -322,11 +322,12 @@
                    :exemplar (parse-exemplar (getf plist :exemplar) file form))))
 
 (defun parse-subject (plist file form)
-  (check-plist plist '(:id :program :nixpkgs-attr :version :declared-claims :config :launch
+  (check-plist plist '(:id :program :nixpkgs-attr :flake-attr :version :declared-claims :config :launch
                        :no-probe :reference :notes :plain-title :explain)
                file form)
   (require-keys plist '(:id) file form)
-  (let ((version (getf plist :version))
+  (let ((flake-attr (getf plist :flake-attr))
+        (version (getf plist :version))
         (config (getf plist :config)))
     (unless (and (proper-list-p config) (evenp (length config))
                  (every #'keywordp (loop for (key) on config by #'cddr collect key)))
@@ -334,9 +335,14 @@
     (check-plist config (loop for (key) on config by #'cddr collect key) file form)
     (unless (typep version '(or null string))
       (data-fail file form ":version must be a string"))
+    (unless (typep flake-attr '(or null string))
+      (data-fail file form ":flake-attr must be a string"))
+    (when (and flake-attr (getf plist :nixpkgs-attr))
+      (data-fail file form ":flake-attr and :nixpkgs-attr are mutually exclusive"))
     (make-subject :id (data-id (getf plist :id) file form)
                   :program (getf plist :program)
                   :nixpkgs-attr (getf plist :nixpkgs-attr)
+                  :flake-attr flake-attr
                   :version version
                   :declared-claims (data-ids (getf plist :declared-claims) file form)
                   :config (getf plist :config)
@@ -357,14 +363,19 @@
                :retrieved (getf plist :retrieved)
                :local (getf plist :local)))
 
-(defun parse-versions (plist file form)
-  (check-plist plist '(:nixpkgs :attrs) file form)
-  (let ((attrs (data-list (getf plist :attrs) file form ":attrs")))
+(defun parse-version-pairs (plist key file form)
+  (let ((pairs (data-list (getf plist key) file form key)))
     (unless (every (lambda (pair)
                      (and (consp pair) (stringp (car pair)) (stringp (cdr pair))))
-                   attrs)
-      (data-fail file form ":attrs must be a list of (\"attr\" . \"version\") pairs"))
-    (make-versions :nixpkgs (getf plist :nixpkgs) :attrs attrs)))
+                   pairs)
+      (data-fail file form "~S must be a list of (\"attr\" . \"version\") pairs" key))
+    pairs))
+
+(defun parse-versions (plist file form)
+  (check-plist plist '(:nixpkgs :attrs :flake) file form)
+  (make-versions :nixpkgs (getf plist :nixpkgs)
+                 :attrs (parse-version-pairs plist :attrs file form)
+                 :flake (parse-version-pairs plist :flake file form)))
 
 (defun parse-data-form (form file)
   (unless (and (consp form) (symbolp (car form)) (car form) (proper-list-p form))

@@ -1801,6 +1801,11 @@
   :sources ((:doc :ctlseqs :where "CSI ? Pm h, Ps = 4 7, Use Alternate Screen Buffer"))
   :notes "ctlseqs gives this private mode no mnemonic; ttest names unnamed private modes ?N.")
 
+(function :name "ED3" :origin :xterm-alt-screen :sequence (:csi "3" #\J)
+  :present-on ()
+  :sources ((:doc :ctlseqs :where "Functions using CSI: ED, Ps = 3, Erase Saved Lines"))
+  :notes "Xterm's saved-lines selector does not add to the ECMA-48 ED parameters.")
+
 (function :name "?1047" :kind :dec-mode :number 1047 :origin :xterm-alt-screen :sequence (:csi "?1047" #\h)
   :present-on ()
   :sources ((:doc :ctlseqs :where "CSI ? Pm h, Ps = 1 0 4 7, Use Alternate Screen Buffer"))

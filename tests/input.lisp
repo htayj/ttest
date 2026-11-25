@@ -279,3 +279,50 @@
           (is eq :unavailable (getf (t::session-input-action transaction '(:kind :paste :text "a" :selection :clipboard)) :status))
           (is eq :unobservable (getf (t::session-input-expect transaction '(:bytes 97) 100 10 100) :outcome))
           (is eq :pass (getf (t::session-input-end transaction) :outcome)))))))
+
+(defun vt100-keyboard-dialect-transport (dialect fault)
+  (let ((ansi (eq dialect :dec)))
+    (make-instance 'input-test-transport :chunk-size 1 :responder
+      (lambda (bytes)
+        (loop for control in (t::feed-parser (t::make-reply-parser) bytes)
+              for raw = (t::control-raw control)
+              when (equalp raw #(27 60)) do (setf ansi t)
+              when (equalp raw #(27 91 63 50 108)) do (setf ansi nil)
+              when (equalp raw #(27 91 63 50 104)) do (setf ansi (eq dialect :dec)))
+        (if (and ansi (equalp bytes #(27 91 99)))
+            (ecase fault
+              (:none #(27 91 63 49 59 50 99)) (:missing #())
+              (:dirty #(88 27 91 63 49 59 50 99)) (:tail #(27 91 63 49 59 50 99 0)))
+            #())))))
+
+(defun vt100-keyboard-fence (case phase dialect fault &optional extra)
+  (let ((transport (vt100-keyboard-dialect-transport dialect fault)))
+    (t::with-transport (transport transport)
+      (let ((session (make-instance 't::session :transport transport)))
+        (ecase phase
+          (:entry
+           (loop for step in (t::case-steps case) until (eq :input (first step))
+                 when (eq :send (first step)) do (t::send-step-forms session (rest step))))
+          (:restore (t::perform-restore session case)))
+        (when extra (t::send-step-forms session extra))
+        (handler-case (list (getf (t::session-input-end (t::session-input-begin session)) :outcome)
+                            (input-test-events transport))
+          (t::protocol-error () (list :refused (input-test-events transport))))))))
+
+(define-test vt100-keyboard-ansi-boundaries
+  :parent input-lifetimes
+  (let ((catalog (t::load-catalog (t::system-root))))
+    (dolist (name '("decckm-selects-cursor-encoding" "deckpam-selects-application-keypad"
+                    "deckpnm-restores-numeric-keypad"))
+      (let ((cases (t::behaviour-tests
+                    (t::find-behaviour catalog (concatenate 'string "dec-vt100/keyboard/" name)))))
+        (is equal '(:scored :demo) (mapcar #'t::ttest-case-slug cases))
+        (dolist (case cases)
+          (dolist (phase '(:entry :restore))
+            (dolist (dialect '(:urxvt :dec))
+              (dolist (fault '(:none :missing :dirty :tail))
+                (destructuring-bind (outcome events) (vt100-keyboard-fence case phase dialect fault)
+                  (is eq (if (eq fault :none) :pass :refused) outcome)
+                  (false events))))
+            (is eq :refused (first (vt100-keyboard-fence case phase :urxvt :none '((:csi "?2" #\h)))))
+            (is eq :pass (first (vt100-keyboard-fence case phase :dec :none '((:csi "?2" #\h)))))))))))

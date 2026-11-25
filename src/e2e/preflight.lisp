@@ -50,7 +50,8 @@
                       (probe-window-size session)))
         (size (transport-dimensions (session-transport session))))
     (unless (equal geometry (list (getf size :rows) (getf size :cols)))
-      (control-fail "Preflight tty geometry disagrees with winsize"))
+      (control-fail "Preflight tty geometry disagrees with winsize (reply ~:[none~;~:*~{~D~^ ~}~], winsize ~{~S~^ ~})"
+                    geometry size))
     (control-json-object "geometry" (coerce geometry 'vector)
                          "source" (if (member adapter '(:st :vt100)) "cpr-and-winsize" "18t")
                          "winsize" (vector (getf size :rows) (getf size :cols)
@@ -78,6 +79,20 @@
                 (list :method :terminal-routed-private-sink :start offset :end (getf observed :offset)
                       :bytes (getf observed :bytes)))))))
 
+(defmethod e2e-preflight-palette (adapter session)
+  (control-json-object "palette" (coerce (e2e-calibration-palette session) 'vector)))
+
+(defmethod e2e-preflight-observe-palette (adapter context data)
+  (control-json-keys data '("palette") nil)
+  (setf (e2e-context-value context :observed-palette) (coerce (gethash "palette" data) 'list))
+  nil)
+
+(defun e2e-transcript-tail (session count)
+  (let* ((transcript (session-transcript session)) (end (length transcript)))
+    (loop for index from (max 0 (- end count)) below end
+          collect (destructuring-bind (direction octets) (aref transcript index)
+                    (list direction (coerce octets 'list))))))
+
 (defun e2e-vt100-park-forms ()
   (list (glyph-cup-form *glyph-vt100-calibration-cursor*)))
 
@@ -87,9 +102,14 @@
 (defmethod admission-child ((policy (eql :vt)) controller adapter transport)
   (let ((session (if (eq adapter :vt100)
                      (make-instance 'session :transport transport :timeout 15)
-                     (make-instance 'session :transport transport)))
-        (vt100 (eq adapter :vt100))
-        (sequence 0) (deadline (deadline-after 90)))
+                     (make-instance 'session :transport transport))))
+    (handler-bind ((error (lambda (condition)
+                            (trace-mark :preflight-failure :reason (princ-to-string condition)
+                                                           :transcript-tail (e2e-transcript-tail session 48)))))
+      (e2e-preflight-child-exchange controller adapter transport session))))
+
+(defun e2e-preflight-child-exchange (controller adapter transport session)
+  (let ((vt100 (eq adapter :vt100)) (sequence 0) (deadline (deadline-after 90)))
     (labels ((exchange (stage &optional (data (control-json-object)))
                (incf sequence)
                (unless (equal stage (nth (1- sequence) *control-preflight-stages*))
@@ -140,7 +160,7 @@
         (exchange (second item) (e2e-preflight-measure adapter session)))
       (exchange "palette" (if vt100
                               (control-json-object)
-                              (control-json-object "palette" (coerce (e2e-calibration-palette session) 'vector))))
+                              (e2e-preflight-palette adapter session)))
       (session-send session '(:csi "0" #\m))
       (unless vt100 (session-send session '(:csi "?25" #\l)))
       (session-send session '(:csi "2" #\J) '(:csi "" #\H))
@@ -174,7 +194,8 @@
     (unless (and (equal expected geometry) (equal geometry (subseq (coerce size 'list) 0 2))
                  (equal geometry (getf measurement :geometry))
                  (eq source (getf (find-e2e-adapter adapter) :geometry-policy)))
-      (control-fail "Preflight geometry observers disagree"))
+      (control-fail "Preflight geometry observers disagree (expected ~{~D~^ ~}, reply ~{~D~^ ~}, winsize ~{~D~^ ~}, measured ~{~D~^ ~})"
+                    expected geometry (coerce size 'list) (getf measurement :geometry)))
     (when startup
       (e2e-admit-geometry adapter context (list :geometry geometry :geometry-source source) winsize
                           (getf measurement :rectangle) (getf measurement :client)))
@@ -233,9 +254,11 @@
                      ((equal stage "wide-result") (e2e-preflight-geometry adapter context data (if vt100 '(24 80) '(30 100))))
                      ((equal stage "home-result") (e2e-preflight-geometry adapter context data '(24 80)))
                      ((equal stage "palette")
-                      (multiple-value-bind (palette present) (gethash "palette" data)
-                        (unless (eq present (not vt100)) (control-fail "Preflight palette observation disagrees with the adapter"))
-                        (setf (e2e-context-value context :observed-palette) (coerce palette 'list))))
+                      (if vt100
+                          (progn (control-json-keys data nil nil)
+                                 (setf (e2e-context-value context :observed-palette) nil))
+                          (let ((capture (e2e-preflight-observe-palette adapter context data)))
+                            (when capture (push capture captures)))))
                      ((member stage '("blank" "ruler") :test #'equal)
                       (when (and (equal stage "blank") (e2e-glyph-profile-p context) (not (eq adapter :foot)))
                         (e2e-x11-assert-input-released))

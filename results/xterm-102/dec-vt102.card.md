@@ -135,7 +135,7 @@ Scope: declared claim.
 | ✅ pass | [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. |
 | ✅ pass | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. |
 | ✅ pass | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text. |
-| ❔ unobservable | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. |
+| ❔ unobservable | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
 | ✅ pass | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside. |
 | ✅ pass | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice. |
 | ❔ unobservable | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
@@ -3905,9 +3905,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 ## ❔ Returning from the printer to the screen
 
-After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. The printer sink should contain only the earlier RAW line.
+The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer.
 
-**What you should see:** DISPLAY appears at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
+**What you should see:** DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
 
 ![Returning from the printer to the screen on xterm acting as a VT102 (test demo)](pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/55/captures/dec-vt102-printer-mc-four-resumes-display--demo.png)
 

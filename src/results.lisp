@@ -158,7 +158,80 @@
     (data-fail file form "incomplete or invalid capture environment"))
   environment)
 
+(defparameter *common-term-engine-protocol* 1)
+
+(defparameter *pinned-engine-provenance-keys*
+  '(:source :rev :nar-hash :last-modified :flake-version :package :driver-sha256 :dev
+    :engine-version :protocol :disclosure))
+
+(defparameter *checkout-engine-provenance-keys*
+  '(:source :path :git-rev :git-dirty :runtime-package :runtime-rev :runtime-nar-hash :driver-sha256 :dev
+    :engine-version :protocol :disclosure))
+
+(defun lowercase-hex-p (text length)
+  (and (stringp text) (= length (length text))
+       (every (lambda (char) (find char "0123456789abcdef")) text)))
+
+(defun nonempty-string-p (value)
+  (and (stringp value) (plusp (length value))))
+
+(defun store-path-p (value)
+  (and (stringp value) (uiop:string-prefix-p "/nix/store/" value) (> (length value) 11)
+       (not (find #\/ value :start 11))))
+
+(defun valid-engine-provenance-p (engine)
+  (and (proper-list-p engine)
+       (eq :pinned (getf engine :source))
+       (recognized-plist-p engine *pinned-engine-provenance-keys*)
+       (lowercase-hex-p (getf engine :rev) 40)
+       (nonempty-string-p (getf engine :nar-hash))
+       (uiop:string-prefix-p "sha256-" (getf engine :nar-hash))
+       (typep (getf engine :last-modified) '(integer 1))
+       (nonempty-string-p (getf engine :flake-version))
+       (store-path-p (getf engine :package))
+       (lowercase-hex-p (getf engine :driver-sha256) 64)
+       (member (getf engine :dev) '(nil t))
+       (nonempty-string-p (getf engine :engine-version))
+       (eql *common-term-engine-protocol* (getf engine :protocol))
+       (nonempty-string-p (getf engine :disclosure))))
+
+(defun valid-checkout-engine-provenance-p (engine)
+  (and (proper-list-p engine)
+       (eq :checkout (getf engine :source))
+       (recognized-plist-p engine *checkout-engine-provenance-keys*)
+       (nonempty-string-p (getf engine :path))
+       (typep (getf engine :git-rev) '(or null string))
+       (member (getf engine :git-dirty) '(nil t))
+       (store-path-p (getf engine :runtime-package))
+       (lowercase-hex-p (getf engine :runtime-rev) 40)
+       (nonempty-string-p (getf engine :runtime-nar-hash))
+       (lowercase-hex-p (getf engine :driver-sha256) 64)
+       (eq t (getf engine :dev))
+       (nonempty-string-p (getf engine :engine-version))
+       (eql *common-term-engine-protocol* (getf engine :protocol))
+       (nonempty-string-p (getf engine :disclosure))))
+
+(defun validate-run-engine (backend engine file form)
+  (cond ((and (eq backend :common-term-engine)
+              (not (or (valid-engine-provenance-p engine) (valid-checkout-engine-provenance-p engine))))
+         (data-fail file form "a common-term engine run needs complete engine provenance (pin or checkout, runtime package, driver hash, protocol ~D) and its disclosure"
+                    *common-term-engine-protocol*))
+        ((and engine (not (eq backend :common-term-engine)))
+         (data-fail file form ":engine provenance belongs only to the common-term-engine backend")))
+  engine)
+
+(defun dev-run-p (run)
+  (and (eq :common-term-engine (run-backend run))
+       (or (getf (run-engine run) :dev) (eq :checkout (getf (run-engine run) :source)))))
+
+(defun refuse-dev-run (run path)
+  (when (dev-run-p run)
+    (error 'ttest-error
+           :message (format nil "~A is a ttest dev run of the common-term engine; dev runs stay in scratch and are never scored, compared or published from results/"
+                            path))))
+
 (defun run-form (run)
+  (validate-run-engine (run-backend run) (run-engine run) nil nil)
   (validate-run-environment (run-environment run) nil nil)
   `(run :id ,(run-id run)
         :subject ,(data-keyword (run-subject run))
@@ -170,6 +243,7 @@
         ,@(and (run-max-level run) (list :max-level (run-max-level run)))
         ,@(and (run-routes run) (list :routes (run-routes run)))
         :backend ,(run-backend run)
+        ,@(and (run-engine run) (list :engine (run-engine run)))
         ,@(and (run-capture-command run) (list :capture-command (run-capture-command run)))
         :probe ,(run-probe run)
         ,@(and (run-environment run) (list :environment (run-environment run)))
@@ -473,12 +547,22 @@
     (data-fail file form "malformed declaration scopes"))
   rows)
 
+(defun parse-run-e2e (value file form)
+  (let* ((metadata (parse-metadata-plist value file form))
+         (pins (parse-metadata-plist (getf metadata :pins) file form)))
+    (multiple-value-bind (key scope) (get-properties pins '(:include-draft))
+      (when (and key (not (typep scope 'boolean)))
+        (data-fail file form "E2E :include-draft pin must be boolean")))
+    metadata))
+
 (defun parse-run-header (form file)
   (let ((plist (data-form-plist form "RUN" file)))
     (check-plist plist '(:id :subject :version :nixpkgs :catalog-rev :max-level :routes :backend
-                         :capture-command :probe :standard :environment :e2e :declaration-scopes :include-draft)
+                         :engine :capture-command :probe :standard :environment :e2e
+                         :declaration-scopes :include-draft)
                  file form)
     (require-keys plist '(:id :subject :standard) file form)
+    (validate-run-engine (getf plist :backend) (getf plist :engine) file form)
     (multiple-value-bind (key value) (get-properties plist '(:include-draft))
       (when (and key (or (not (typep value 'boolean)) (getf plist :e2e)))
         (data-fail file form ":include-draft must be boolean; E2E runs record it in their pins")))
@@ -492,10 +576,11 @@
               :max-level (getf plist :max-level)
               :routes (getf plist :routes)
               :backend (getf plist :backend)
+              :engine (getf plist :engine)
               :capture-command (getf plist :capture-command)
               :probe (getf plist :probe)
               :environment (validate-run-environment (getf plist :environment) file form)
-              :e2e (parse-metadata-plist (getf plist :e2e) file form)
+              :e2e (parse-run-e2e (getf plist :e2e) file form)
               :standard-id (data-id (getf plist :standard) file form))))
 
 (defun parse-result (form file)
@@ -610,7 +695,8 @@
       (data-fail pathname nil "empty run file"))
     (let ((run (parse-run-header (first forms) pathname)))
       (setf (run-results run)
-            (mapcar (lambda (form) (parse-result form pathname)) (rest forms)))
+            (loop for form in (rest forms)
+                  collect (check-result-ownership run (parse-result form pathname) pathname form)))
       (dolist (result (run-results run))
         (when (and (glyph-result-observation result)
                    (not (and (run-e2e run) (equal (result-subject result) (run-subject run))
@@ -624,6 +710,15 @@
 
 (defun glyph-scaled-fixture-run-p (run)
   (some (lambda (result) (getf (glyph-scaled-result-observation result) :fixture)) (run-results run)))
+
+(defun check-result-ownership (run result pathname form)
+  (let ((subject (result-subject result))
+        (run-id (result-run-id result)))
+    (when (or (and subject (not (equal subject (run-subject run))))
+              (and run-id (not (equal run-id (run-id run)))))
+      (data-fail pathname form "result ~A names ~@[subject ~A~]~:[~; and ~]~@[run ~A~], but the file is run ~A of subject ~A"
+                 (result-test-id result) subject (and subject run-id) run-id (run-id run) (run-subject run)))
+    result))
 
 (defun validate-run-semantic-policies (pathname run &optional manifest)
   (when (eql 2 (getf (run-e2e run) :schema))

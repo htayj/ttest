@@ -14,7 +14,7 @@ Scope: declared claim.
 |---|---|---|
 | ✅ pass | [Jumping the cursor to a row and column](#ecma-48-cursor-cup) | A program can tell the terminal to move the cursor straight to a given row and column, counted from 1 at the top-left corner. |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
-| ✅ pass | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
+| ✅ pass (animation not verified) | [Blinking text](#ecma-48-sgr-sgr-five-selects-blink) | A program can make whatever it writes next blink, until it switches blinking off again. |
 
 <a id="ecma-48-cursor-cup"></a>
 
@@ -72,7 +72,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-sgr-sgr-five-selects-blink"></a>
 
-## ✅ Blinking text
+## ✅ (animation not verified) Blinking text
 
 A program can make whatever it writes next blink, until it switches blinking off again. It is used sparingly for alarms and urgent messages.
 

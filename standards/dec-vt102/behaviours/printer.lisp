@@ -10,7 +10,7 @@
   :area :printer :observability (:printer) :encoding-axis :any :detection :none
   :sources ((:doc :vt102-ug :where "Chapter 5, §§5.5.2.23 Printing, 5.5.2.24 Printer Extent, 5.5.2.25 Print Termination Character") (:doc :dec-std-070 :where "Chapter 7, DECPEX p. 7-38; DECPFF p. 7-37") (:doc :xterm-man :where "VT100 Widget Resources: printAttributes, printerExtent, printerFormFeed and printerNewLine"))
   :status :draft
-  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. Xterm screen-copy emits LF, whereas VT102 UG says CR LF after each printed line. This explicit stand-in discrepancy is retained, not normalized or presented as firmware line-ending proof. Sink assertion follows the M3 brief and the audited xterm route; independent verifier must retain the DEC source disagreement."
+  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. The VT102 User Guide specifies CR LF for screen printing. This fixture instead checks the xterm stand-in: printAttributes=0 suppresses the CR used in attributed output, printerNewLine=true (the pinned xterm default) terminates the last row, DECPEX selects the full page and DECPFF is reset. The private sink must contain the exact LF-only translation, not normalized or credited as DEC firmware evidence."
   :tests ((test :slug :scored :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
                     (:send (:csi "?18" #\l) (:csi "?19" #\h) (:csi "1;1" #\H) (:text "SCREEN"))
@@ -60,31 +60,43 @@
 
 (behaviour :id dec-vt102/printer/mc-four-resumes-display :origin :dec-vt102 :level 1
   :title "Returning from the printer to the screen"
-  :description "After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. The printer sink should contain only the earlier RAW line."
+  :description "The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer."
   :plain-title "Returning from the printer to the screen"
-  :explain "After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. The printer sink should contain only the earlier RAW line."
-  :you-should-see "DISPLAY appears at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text."
-  :exemplar (:system :xterm-102 :stand-in t
+  :explain "The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer."
+  :you-should-see "DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text."
+  :exemplar (:system :xterm-420 :stand-in t
              :caveat "Xterm stand-in on an owned display, not DEC firmware. Diagnostic evidence does not establish hardware conformance.")
   :sequences ((:csi "4" #\i :name "MC"))
   :area :printer :observability (:printer :grid) :encoding-axis :any :detection :none
   :sources ((:doc :vt102-ug :where "Chapter 5, §§5.5.2.23 Printing, 5.5.2.24 Printer Extent, 5.5.2.25 Print Termination Character") (:doc :dec-std-070 :where "Chapter 7, DECPEX p. 7-38; DECPFF p. 7-37") (:doc :xterm-man :where "VT100 Widget Resources: printAttributes, printerExtent, printerFormFeed and printerNewLine"))
   :status :draft
-  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. Printer process can persist across MC4; offset-based exact suffix excludes DISPLAY. Grid route independently checks resumed display."
+  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. Printer process can persist across MC4; offset-based exact suffix excludes DISPLAY. An independent grid or checksum route must read EARLIER both before and immediately after the raw print, and then DISPLAY after the display write. On the checksum route, each read also checks the blank immediately after the word and the first cell of the next row. On xterm this requires a checksum-capable stand-in; a sink-only result is not enough."
   :tests ((test :slug :scored :kind :printer :geometry (24 80)
-            :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
+            :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H) (:text "EARLIER") (:csi "1;1" #\H))
+                    (:via (:grid (:expect-grid (:row 1 "EARLIER") (:row 2 "")))
+                          (:checksum (:expect-grid (:row 1 "EARLIER") (:row 2 ""))))
                     (:printer-mark :start)
-                    (:send (:csi "5" #\i) (:bytes 82 65 87 13 10) (:csi "4" #\i) (:text "DISPLAY"))
+                    (:send (:csi "5" #\i) (:bytes 82 65 87 13 10) (:csi "4" #\i))
+                    (:via (:grid (:expect-grid (:row 1 "EARLIER") (:row 2 "")))
+                          (:checksum (:expect-grid (:row 1 "EARLIER") (:row 2 ""))))
+                    (:send (:csi "1;1" #\H) (:text "DISPLAY"))
                     (:expect-printer (:bytes 82 65 87 13 10) :since :start :timeout-ms 1000)
-                    (:via (:grid (:expect-grid (:row 1 "DISPLAY"))) (:checksum (:expect-grid (:row 1 "DISPLAY")))))
+                    (:via (:grid (:expect-grid (:row 1 "DISPLAY") (:row 2 "")))
+                          (:checksum (:expect-grid (:row 1 "DISPLAY") (:row 2 "")))))
             :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))
           (test :slug :demo :kind :printer :geometry (24 80)
-            :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
+            :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H) (:text "EARLIER") (:csi "1;1" #\H))
+                    (:via (:grid (:expect-grid (:row 1 "EARLIER") (:row 2 "")))
+                          (:checksum (:expect-grid (:row 1 "EARLIER") (:row 2 ""))))
                     (:printer-mark :start)
-                    (:send (:csi "5" #\i) (:bytes 82 65 87 13 10) (:csi "4" #\i) (:text "DISPLAY"))
+                    (:send (:csi "5" #\i) (:bytes 82 65 87 13 10) (:csi "4" #\i))
+                    (:via (:grid (:expect-grid (:row 1 "EARLIER") (:row 2 "")))
+                          (:checksum (:expect-grid (:row 1 "EARLIER") (:row 2 ""))))
+                    (:send (:csi "1;1" #\H) (:text "DISPLAY"))
                     (:expect-printer (:bytes 82 65 87 13 10) :since :start :timeout-ms 1000)
                     (:show-observation :at (14 1) :label "Observed escaped bytes: ")
-                    (:via (:grid (:expect-grid (:row 1 "DISPLAY"))) (:checksum (:expect-grid (:row 1 "DISPLAY"))))
+                    (:via (:grid (:expect-grid (:row 1 "DISPLAY") (:row 2 "")))
+                          (:checksum (:expect-grid (:row 1 "DISPLAY") (:row 2 ""))))
                     (:send (:csi "" #\r) (:csi "10;1" #\H) (:text "Returning from the printer to the screen") (:csi "12;1" #\H) (:text "Printer sink bytes are captured separately; this is not printer hardware."))
                     (:snapshot))
             :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))))

@@ -236,7 +236,10 @@
               (setf (gethash key seen) t))
           (dolist (entry (verification-record-reference record))
             (unless (gethash (getf entry :subject) (catalog-subjects catalog))
-              (error-at where ":reference subject ~A is not in subjects/" (getf entry :subject))))
+              (error-at where ":reference subject ~A is not in subjects/" (getf entry :subject)))
+            (when (engine-only-subject-p catalog (getf entry :subject))
+              (error-at where ":reference subject ~A is an engine-only subject; engine results never verify a behaviour"
+                        (getf entry :subject))))
           (cond ((null behaviour)
                  (error-at where "no behaviour ~A" id))
                 ((and (record-override-p catalog record)
@@ -314,6 +317,10 @@
   (let ((by-behaviour '()))
     (dolist (pathname run-pathnames)
       (let ((run (read-run pathname)))
+        (when (eq :common-term-engine (run-backend run))
+          (error 'ttest-error
+                 :message (format nil "~A is a common-term engine run; engine results are never reference evidence"
+                                  (uiop:native-namestring pathname))))
         (format stream ";; ~A: subject ~A, standard ~A~@[, max-level ~D~]~%"
                 (pathname-name pathname) (run-subject run) (run-standard-id run)
                 (getf (run-probe run) :max-level))

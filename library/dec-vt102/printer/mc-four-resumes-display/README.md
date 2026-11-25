@@ -1,14 +1,14 @@
 # Returning from the printer to the screen
 
-After one raw print, printer-controller mode is turned off and DISPLAY is written to the screen. The printer sink should contain only the earlier RAW line.
+The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer.
 
 ## What you should see
 
-DISPLAY appears at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
+DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
 
 ## The original
 
-No exemplar has been captured yet; it will come from **xterm acting as a VT102**.
+No exemplar has been captured yet; it will come from **xterm acting as a VT420**.
 
 *Caveat:* Xterm stand-in on an owned display, not DEC firmware. Diagnostic evidence does not establish hardware conformance.
 

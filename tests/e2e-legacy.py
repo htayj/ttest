@@ -1,0 +1,213 @@
+import copy
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+
+spec = importlib.util.spec_from_file_location('legacy', Path(__file__).resolve().parents[1] / 'scripts/e2e-legacy.py')
+legacy = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(legacy)
+
+
+def fixture(route):
+    marker, generation = '3' * 16, '4' * 32
+    data = dict(route=route, version=1, role=legacy.ROLES[route], programs={'library': '/pinned/library'})
+    phases = []
+    for phase in legacy.PHASES:
+        reply = list(b'\x1b[4;19R' if phase == 'marker' else b'\x1b[1;1R')
+        child = dict(phase=phase, generation=generation, pid=100, geometry=[24, 80], reply=reply)
+        if route == 'ghostty-vt':
+            child.update(observer='library-grid', rows=[''] * 24, cursor=[4, 19] if phase == 'marker' else [1, 1])
+            if phase == 'marker':
+                child['rows'][3] = '  ' + marker
+            host = dict(mapped='/pinned/library', process=100)
+            owners = [100]
+        else:
+            child.update(observer='tty', rows=[], cursor=[])
+            rows = [''] * 24
+            if phase == 'marker':
+                rows[3] = '  ' + marker
+            host = dict(pane='%0', server=101, client=102, window_owner=103, rows=rows)
+            owners = [100, 101, 102, 103]
+        phases.append(dict(child=child, host=host))
+    args = (data, generation, marker, 'ecma-48', 'selected', 'a' * 64)
+    return dict(policy=copy.deepcopy(data), generation=generation, marker=marker, selection=['ecma-48', 'selected'],
+                phases=phases, cleanup=dict(exited=owners, socket_absent=True), shard_sha256='a' * 64), args
+
+
+class Admission(unittest.TestCase):
+    def test_routes(self):
+        for route in legacy.ROLES:
+            record, args = fixture(route)
+            legacy.validate(record, *args)
+            for path, value in [(['policy', 'version'], 0), (['policy', 'role'], 'origin'),
+                                (['generation'], '1' * 32), (['marker'], '2' * 16), (['selection', 1], 'other'),
+                                (['shard_sha256'], 'b' * 64), (['phases'], []),
+                                (['phases', 1, 'child', 'pid'], 101), (['phases', 1, 'child', 'reply'], [27]),
+                                (['phases', 0, 'child', 'geometry'], [80, 24]), (['cleanup', 'exited'], []),
+                                (['cleanup', 'socket_absent'], False)]:
+                with self.subTest(route=route, path=path):
+                    bad = copy.deepcopy(record)
+                    target = bad
+                    for key in path[:-1]:
+                        target = target[key]
+                    target[path[-1]] = value
+                    with self.assertRaises(ValueError):
+                        legacy.validate(bad, *args)
+
+    def test_route_identity(self):
+        for route, key, value in [('tmux-in-xterm', 'pane', '%1'), ('tmux-in-xterm', 'rows', [''] * 24),
+                                  ('tmux-in-xterm', 'server', 300), ('ghostty-vt', 'mapped', '/different')]:
+            with self.subTest(route=route, key=key):
+                record, args = fixture(route)
+                record['phases'][1]['host'][key] = value
+                with self.assertRaises(ValueError):
+                    legacy.validate(record, *args)
+
+    def test_process_identities(self):
+        for route, host, value in [('tmux-in-xterm', 'client', 101), ('tmux-in-xterm', 'server', True),
+                                   ('ghostty-vt', 'process', 1)]:
+            with self.subTest(route=route, host=host, value=value):
+                record, args = fixture(route)
+                for pair in record['phases']:
+                    pair['host'][host] = value
+                if route == 'ghostty-vt':
+                    for pair in record['phases']:
+                        pair['child']['pid'] = value
+                    record['cleanup']['exited'] = [value]
+                else:
+                    first = record['phases'][0]
+                    record['cleanup']['exited'] = sorted([first['child']['pid'], first['host']['server'],
+                                                          first['host']['client'], first['host']['window_owner']])
+                with self.assertRaises(ValueError):
+                    legacy.validate(record, *args)
+
+    def test_child_messages(self):
+        marker, generation = '3' * 16, '4' * 32
+        record, _ = fixture('ghostty-vt')
+        good = record['phases'][1]['child']
+        legacy.check_message(good, 'ghostty-vt', generation, marker, 'marker', 100)
+        for key, value in [('observer', 'tty'), ('cursor', [4, 18]), ('phase', 'restore'),
+                           ('rows', [''] * 4 + ['  ' + marker] + [''] * 19)]:
+            with self.subTest(key=key):
+                bad = dict(good, **{key: value})
+                with self.assertRaises(ValueError):
+                    legacy.check_message(bad, 'ghostty-vt', generation, marker, 'marker', 100)
+
+
+class Pane(unittest.TestCase):
+    def answer(self, panes, screen):
+        def query(argv):
+            return {'list-panes': panes, 'capture-pane': screen}[argv[3]]
+        return query
+
+    def test_pane_state(self):
+        marker = '3' * 16
+        panes = 'probe %0 100 80 24 555\n'
+        screen = '\n' * 3 + '  ' + marker + '\n' * 21
+        with mock.patch.object(legacy, 'query', self.answer(panes, screen)):
+            self.assertEqual(legacy.check_pane(['tmux', '-S', 'sock'], 100, 'marker', marker)[0], 555)
+        for name, panes_out, screen_out in [
+                ('second pane', panes + 'probe %1 101 80 24 555\n', screen),
+                ('other session', 'other %0 100 80 24 555\n', screen),
+                ('other pane process', 'probe %0 101 80 24 555\n', screen),
+                ('resized pane', 'probe %0 100 81 24 555\n', screen),
+                ('marker on another row', panes, '\n' * 4 + '  ' + marker + '\n' * 20),
+                ('stray text', panes, screen.replace('\n\n', '\nx\n', 1)),
+                ('short screen', panes, '\n' * 3 + '  ' + marker + '\n' * 20)]:
+            with self.subTest(name):
+                with mock.patch.object(legacy, 'query', self.answer(panes_out, screen_out)):
+                    with self.assertRaises(ValueError):
+                        legacy.check_pane(['tmux', '-S', 'sock'], 100, 'marker', marker)
+
+
+class Policy(unittest.TestCase):
+    FILES = {'ghostty-vt': ['subjects/ghostty-vt.lisp'],
+             'tmux-in-xterm': ['subjects/tmux-in-xterm.lisp', 'subjects/tmux-in-xterm.conf', 'subjects/xterm-102.lisp',
+                               'scripts/e2e-display.sh', 'scripts/e2e-bus.sh']}
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name) / 'tree'
+        self.store = str(Path(sys.executable).resolve())
+        self.other = str(Path(hashlib.__file__).resolve())
+        self.assertTrue(self.store.startswith('/nix/store/') and self.other.startswith('/nix/store/'))
+        common = ['scripts/e2e-legacy.py', 'scripts/legacy-selected.lisp', 'scripts/e2e-dispatch.py',
+                  'scripts/e2e-supervisor.c', 'ttest.asd', 'flake.lock', 'src/a.lisp', 'src/e2e/b.lisp']
+        for name in common + [name for names in self.FILES.values() for name in names]:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name)
+        patches = [mock.patch.object(legacy, 'ROOT', self.root),
+                   mock.patch.object(legacy.shutil, 'which', lambda name: self.store),
+                   mock.patch.dict(os.environ, {'TTEST_LIBGHOSTTY_VT': self.store, 'TTEST_E2E_FONTCONFIG': self.store})]
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.addCleanup(self.temporary.cleanup)
+
+    def receipt(self, route):
+        record, _ = fixture(route)
+        data = legacy.policy(route)
+        record['policy'] = data
+        if route == 'ghostty-vt':
+            for pair in record['phases']:
+                pair['host']['mapped'] = data['programs']['library']
+        directory = Path(self.temporary.name) / route
+        directory.mkdir()
+        (directory / 'run.lisp').write_text('(run)\n')
+        record['shard_sha256'] = legacy.digest(directory / 'run.lisp')
+        (directory / 'admission.json').write_text(json.dumps(record))
+        return [str(directory), route, 'ecma-48', 'selected', record['generation'], record['marker'],
+                legacy.fingerprint(data)]
+
+    def test_non_store_program_refused(self):
+        outside = Path(self.temporary.name) / 'library.so'
+        outside.write_text('')
+        with self.assertRaises(ValueError):
+            legacy.pinned(outside)
+
+    def test_policy_change_refuses_recorded_receipt(self):
+        def edit(name):
+            return lambda: (self.root / name).write_text('changed')
+        mutations = [('edited source', edit('src/e2e/b.lisp')), ('new source', edit('src/e2e/c.lisp')),
+                     ('edited runner', edit('scripts/legacy-selected.lisp')),
+                     ('edited shard', lambda: Path(args[0], 'run.lisp').write_text('(other)\n'))]
+        for route in legacy.ROLES:
+            mutations_for_route = mutations + [(name, edit(name)) for name in self.FILES[route]]
+            for name, mutate in mutations_for_route:
+                with self.subTest(route=route, mutation=name):
+                    for directory in (Path(self.temporary.name) / route,):
+                        if directory.exists():
+                            shutil.rmtree(directory)
+                    for path in self.FILES[route] + ['src/e2e/b.lisp', 'scripts/legacy-selected.lisp']:
+                        (self.root / path).write_text(path)
+                    (self.root / 'src/e2e/c.lisp').unlink(missing_ok=True)
+                    args = self.receipt(route)
+                    legacy.verify_file(*args)
+                    mutate()
+                    with self.assertRaises(ValueError):
+                        legacy.verify_file(*args)
+
+    def test_program_change_refuses_recorded_receipt(self):
+        for route, key in [('ghostty-vt', 'TTEST_LIBGHOSTTY_VT'), ('tmux-in-xterm', 'TTEST_E2E_FONTCONFIG')]:
+            with self.subTest(route=route):
+                args = self.receipt(route)
+                legacy.verify_file(*args)
+                with mock.patch.dict(os.environ, {key: self.other}):
+                    with self.assertRaises(ValueError):
+                        legacy.verify_file(*args)
+        args[-1] = '0' * 64
+        with self.assertRaises(ValueError):
+            legacy.verify_file(*args)
+
+
+if __name__ == '__main__':
+    unittest.main()

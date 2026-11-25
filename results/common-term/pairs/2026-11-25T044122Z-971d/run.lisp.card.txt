@@ -1,0 +1,31 @@
+ttest scorecard: common-term 0-unstable-2026-11-24-8bfc651 against xterm-mouse
+run 2026-11-25T044122Z-971d  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 4947165804588337fbdec8af0cd78240d7e4f6ec
+Scope: cross-check only. The same person owns and maintains ttest and common-term.
+probe: DA1 ?1;2c  DA2 >1;10;0c  XTVERSION nerimux lispterm/nerimux-0.4.0  geometry 24×80 (18t)
+device attributes (reported, not scored): DA1 ?1;2c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-mouse                  15.4% (2/13)       100% (13/13)        13     2    11     0     0     0     0     0
+  xterm-mouse (own)            —                  —                   13     2    11     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-mouse                  15.4% (2/13)       100% (13/13)        13     2    11     0     0     0     0     0
+  xterm-mouse (own)            —                  —                   13     2    11     0     0     0     0     0
+
+behaviours
+  fail             xterm-mouse/events/normal-reports-press-release    verified
+  fail             xterm-mouse/events/highlight-handshake-completes   verified
+  fail             xterm-mouse/events/button-motion-requires-button   verified
+  fail             xterm-mouse/events/any-motion-reports-movement     verified
+  fail             xterm-mouse/events/utf8-encodes-coordinates        verified
+  fail             xterm-mouse/events/sgr-encodes-press-release       verified
+  fail             xterm-mouse/events/urxvt-encodes-coordinates       verified
+  fail             xterm-mouse/events/sgr-pixel-uses-text-pixels      verified
+  pass             xterm-mouse/events/focus-reports-transitions       verified
+  fail             xterm-mouse/modes/mouse-tracking-modes-are-stored  verified
+  fail             xterm-mouse/modes/mouse-protocols-are-mutually-exclusive verified
+  fail             xterm-mouse/modes/mouse-encodings-are-mutually-exclusive verified
+  pass             xterm-mouse/modes/focus-event-mode-is-stored       verified

@@ -190,7 +190,7 @@
     (list :subject-title (or (and subject (subject-plain-title subject)) subject-id)
           :subject-explain (and subject (subject-explain subject)))))
 
-(defun set-rows (standard-id order behaviours statuses)
+(defun set-rows (standard-id order behaviours statuses &key hide-own-ratios)
   (let ((members (remove-if-not (lambda (entry) (member (getf entry :status) statuses))
                                 behaviours)))
     (flet ((entries (selected &optional (key :outcome))
@@ -201,7 +201,8 @@
                           for own = (remove home members :key (lambda (entry) (getf entry :row))
                                                          :test-not #'equal)
                           when (or own (string= home standard-id))
-                            collect (score-row (format nil "~A (own)" home) (entries own))))
+                            collect (append (score-row (format nil "~A (own)" home) (entries own))
+                                            (when hide-own-ratios (list :hide-ratios t)))))
               (let ((scaled (remove-if-not (lambda (entry) (getf entry :scaled-class)) members)))
                 (when scaled
                   (list (append (score-row *scaled-class-row-label* (entries scaled :scaled-class)) (list :class :scaled-glyph)))))))))
@@ -241,6 +242,15 @@
                      (subject-declared-claims subject)))
           :declared :cross-check))))
 
+(defun check-run-backend (run catalog)
+  (let* ((subject (gethash (run-subject run) (catalog-subjects catalog)))
+         (configured (and subject (getf (subject-config subject) :backend))))
+    (when (and (or (eq :common-term-engine (run-backend run)) (eq :common-term-engine configured))
+               (not (eq (run-backend run) configured)))
+      (error 'ttest-error
+             :message (format nil "run ~A of ~A was recorded on the ~(~A~) backend, but that subject runs on ~(~A~); an engine result is never filed under another subject"
+                              (run-id run) (run-subject run) (run-backend run) configured)))))
+
 (defun run-capture-info (run)
   (list :run-id (run-id run)
         :subject (run-subject run)
@@ -248,6 +258,7 @@
         :nixpkgs (run-nixpkgs run)
         :catalog-rev (run-catalog-rev run)
         :backend (run-backend run)
+        :engine (run-engine run)
         :environment (run-environment run)
         :e2e (run-e2e run)
         :probe (let ((probe (run-probe run))
@@ -260,6 +271,7 @@
   (remove-if (lambda (entry) (every #'uncounted-scaled-result-p (getf entry :results))) behaviours))
 
 (defun score-run (run catalog)
+  (check-run-backend run catalog)
   (let* ((standard-id (run-standard-id run))
          (standard (find-standard catalog standard-id))
          (order (linearize catalog standard-id))
@@ -267,14 +279,17 @@
          (behaviours (scored-behaviours run catalog (and spine (delta-levels catalog))))
          (counted (counted-scorecard-entries behaviours))
          (top (spine-level-top standard counted))
-         (wire (wire-level (run-probe run))))
+         (wire (wire-level (run-probe run)))
+         (role (run-claim-role run catalog))
+         (cross-check-only (and (equal "common-term" (run-subject run)) (eq :cross-check role))))
     (append (run-capture-info run)
             (subject-plain-fields catalog (run-subject run))
             (list :standard standard-id
-                  :claim-role (run-claim-role run catalog)
+                  :claim-role role
+                  :cross-check-only cross-check-only
                   :standard-name (standard-name standard))
             (loop for (key nil statuses) in *score-sets*
-                  append (list key (set-rows standard-id order counted statuses)))
+                  append (list key (set-rows standard-id order counted statuses :hide-own-ratios cross-check-only)))
             (list :wire-level wire
                   :levels (and top
                                (loop for (key nil statuses) in *score-sets*
@@ -289,7 +304,7 @@
 (defun format-det-score (row)
   (let ((score (getf row :det-score))
         (determinable (getf row :determinable)))
-    (cond ((null score) "—")
+    (cond ((or (getf row :hide-ratios) (null score)) "—")
           ((getf row :reliable)
            (format nil "~A (~D/~D)" (format-percent score) (getf row :pass) determinable))
           (t
@@ -297,7 +312,7 @@
 
 (defun format-coverage (row)
   (let ((coverage (getf row :coverage)))
-    (if coverage
+    (if (and coverage (not (getf row :hide-ratios)))
         (format nil "~A (~D/~D)" (format-percent coverage)
                 (getf row :determinable)
                 (- (getf row :n) (getf row :not-applicable)))
@@ -313,12 +328,12 @@
             (getf row :unsupported) (getf row :unobservable)
             (getf row :not-applicable) (getf row :error))))
 
-(defun print-probe (probe stream)
+(defun print-probe (probe stream &key (label "wire claims"))
   (format stream "probe: DA1 ~:[none~;~:*~A~]  DA2 ~:[none~;~:*~A~]  XTVERSION ~:[none~;~:*~A~]  geometry ~:[unknown~;~:*~{~D×~D~}~@[ (~(~A~))~]~]~%"
           (getf probe :da1) (getf probe :da2) (getf probe :xtversion)
           (getf probe :geometry) (getf probe :geometry-source))
-  (format stream "wire claims (reported, not scored): DA1 ~:[none~;~:*~A~]~@[ (DEC Level ~D)~]~%"
-          (getf probe :da1) (wire-level probe))
+  (format stream "~A (reported, not scored): DA1 ~:[none~;~:*~A~]~@[ (DEC Level ~D)~]~%"
+          label (getf probe :da1) (wire-level probe))
   (let ((routes (probe-route-plist probe)))
     (when routes
       (format stream "routes: ~{~A~^  ~}~%"
@@ -335,12 +350,27 @@
       (format stream "  prerequisite-blocked: ~D (not executed; not passes)~%" (length blocked))
       (loop for (id . causes) in blocked do (format stream "  ~A blocked by ~{~A~^, ~}~%" id causes)))))
 
+(defun print-engine-provenance (score stream)
+  (let ((engine (getf score :engine)))
+    (when (eq :common-term-engine (getf score :backend))
+      (if (eq :pinned (getf engine :source))
+          (format stream "engine pinned ~A (common-term ~A, package ~A)~%"
+                  (getf engine :engine-version) (getf engine :rev) (getf engine :flake-version))
+          (format stream "engine checkout ~A (~A~@[ at ~A~]~:[~;, uncommitted changes~])~%"
+                  (getf engine :engine-version) (getf engine :path) (getf engine :git-rev)
+                  (getf engine :git-dirty)))
+      (format stream "ENGINE ONLY: ~A ~A~%" (or (getf engine :disclosure) *common-term-engine-disclosure*)
+              *common-term-maintainer-disclosure*))))
+
 (defun print-scorecard (score stream)
   (format stream "ttest scorecard: ~A~@[ ~A~] against ~A~%"
           (getf score :subject) (getf score :version) (getf score :standard))
   (format stream "run ~A  backend ~:[unknown~;~:*~(~A~)~]  nixpkgs ~:[unknown~;~:*~A~]  catalog ~A~%"
           (getf score :run-id) (getf score :backend) (getf score :nixpkgs) (getf score :catalog-rev))
-  (print-probe (getf score :probe) stream)
+  (when (getf score :cross-check-only)
+    (format stream "Scope: cross-check only. ~A~%" *common-term-maintainer-disclosure*))
+  (print-engine-provenance score stream)
+  (print-probe (getf score :probe) stream :label (if (getf score :cross-check-only) "device attributes" "wire claims"))
   (loop for (key label statuses) in *score-sets*
         do (format stream "~%~A set (~{~(~A~)~^ + ~})~%" label statuses)
            (print-rows (getf score key) stream)
@@ -832,10 +862,18 @@
 (defparameter *drawn-evidence-caption*
   "Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.")
 
+(defparameter *engine-evidence-caption*
+  "Drawn by ttest from common-term's engine screen contents (the engine runs without its window), not a screenshot of the common-term terminal.")
+
+(defun drawn-evidence-caption (info)
+  (if (eq :common-term-engine (getf info :backend))
+      *engine-evidence-caption*
+      *drawn-evidence-caption*))
+
 (defun evidence-target (directory item)
   (list :evidence directory (getf item :path)))
 
-(defun evidence-blocks (results alt card-directory directory)
+(defun evidence-blocks (results alt card-directory directory &optional (caption *drawn-evidence-caption*))
   (let ((items (evidence-items results)))
     (append
      (loop for result in results
@@ -861,7 +899,7 @@
                                                    (evidence-target directory (list :path (getf item :poster))))))
                           (:png (list :image target (format nil "~A (test ~A)" alt slug)))
                           (:svg (list :image target (format nil "~A (test ~A)" alt slug)
-                                      :caption (inlines *drawn-evidence-caption*)))
+                                      :caption (inlines caption)))
                           (:mp4 (list :video target (format nil "Video of test ~A" slug)))
                           (:txt (let ((text (read-evidence-text card-directory item)))
                                   (if text
@@ -900,6 +938,16 @@
           collect (list :paragraph
                         (inlines (format nil "Whole-screen captures for test ~A: " (test-slug-text (result-test-id result)))
                                  (join-inlines frames "; ") "."))))
+
+(defun entry-outcome-inlines (entry &optional (node :outcome))
+  (let ((outcome (getf entry :outcome)))
+    (inlines (list node outcome)
+             (when (eq node :outcome) (scaled-class-label entry))
+             (when (and (eq :pass outcome) (eq :visual-unconfirmed (getf entry :visual))
+                        (some (lambda (result)
+                                (some (lambda (item) (getf item :animation)) (result-evidence result)))
+                              (getf entry :results)))
+               " (animation not verified)"))))
 
 (defun entry-title (entry)
   (or (getf entry :plain-title) (getf entry :id)))
@@ -1025,8 +1073,11 @@
 
 (defun capture-environment-text (environment)
   (if environment
-      (format nil "Capture: ~A; ~A pt; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
-              (getf environment :terminal) (getf environment :font-size)
+      (format nil "Capture: ~A; ~A; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
+              (getf environment :terminal)
+              (if (eq :common-term (getf environment :terminal))
+                  (format nil "~{~A~^ × ~} pixel bitmap cells" (getf environment :cell-size))
+                  (format nil "~A pt" (getf environment :font-size)))
               (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
               (getf environment :crop) (environment-fingerprint environment))
       "Legacy capture: rendering environment unpinned."))
@@ -1037,6 +1088,16 @@
           ((search "/pairs/" directory) "primary cold run of a paired acquisition")
           ((search "/references/" directory) "reference run")
           (t "whole run"))))
+
+(defun engine-about-items (info)
+  (let ((engine (getf info :engine)))
+    (when (eq :common-term-engine (getf info :backend))
+      (list (inlines (list :strong "Engine only, not the common-term terminal:") " "
+                     (if (eq :pinned (getf engine :source))
+                         (inlines "engine " (list :code (getf engine :engine-version))
+                                  " · common-term pin " (list :code (getf engine :rev)))
+                         (inlines "engine checkout " (list :code (getf engine :path))
+                                  " · revision " (list :code (or (getf engine :git-rev) "unknown")))))))))
 
 (defun capture-about-block (info directory &optional extra)
   (list :about (inlines "About this capture")
@@ -1049,6 +1110,7 @@
                         " · nixpkgs " (list :code (getf info :nixpkgs))
                         " · catalog " (list :code (getf info :catalog-rev)))
                (inlines (capture-environment-text (getf info :environment))))
+         (engine-about-items info)
          extra)))
 
 (defun glyph-candidate-name (label)
@@ -1177,18 +1239,20 @@
 
 (defun behaviour-section-blocks (score entry card-directory directory)
   (let ((id (getf entry :id))
+        (info (let ((source (getf entry :source)))
+                (if source (run-capture-info (getf source :run)) score)))
         (results (getf entry :results))
         (overridden-in (getf entry :overridden-in))
         (subject-title (or (getf score :subject-title) (getf score :subject))))
     (append
-     (list (list :heading 2 (inlines (list :marker (getf entry :outcome)) " " (entry-title entry))
+     (list (list :heading 2 (inlines (entry-outcome-inlines entry :marker) " " (entry-title entry))
                  :id (behaviour-anchor id)))
      (when (getf entry :explain)
        (list (list :paragraph (inlines (getf entry :explain)))))
      (when (getf entry :you-should-see)
        (list (list :paragraph (inlines '(:strong "What you should see:") " " (getf entry :you-should-see)))))
      (evidence-blocks results (format nil "~A on ~A" (entry-title entry) subject-title)
-                      card-directory directory)
+                      card-directory directory (drawn-evidence-caption info))
      (problem-blocks entry)
      (glyph-card-blocks results)
      (glyph-scaled-card-blocks results)
@@ -1214,10 +1278,9 @@
                                                                            (list :marker (result-shown-outcome result))))
                                                                 results)
                                                         ", ")))))
-           (let ((source (getf entry :source)))
-             (capture-about-block (if source (run-capture-info (getf source :run)) score) directory
-                                  (append (note-about-items entry) (exact-check-about-items entry)
-                                          (visual-about-items entry))))))))
+           (capture-about-block info directory
+                                (append (note-about-items entry) (exact-check-about-items entry)
+                                        (visual-about-items entry)))))))
 
 (defun outcome-count-sentence (behaviours &optional composite)
   (let ((counts (loop for outcome in (append *tallied-outcomes* '(:not-applicable))
@@ -1231,7 +1294,7 @@
   (list (list :heading 2 (inlines "Summary"))
         (list :table (list (inlines "outcome") (inlines "behaviour") (inlines "what it means"))
               (loop for entry in behaviours
-                    collect (list (inlines (list :outcome (getf entry :outcome)) (scaled-class-label entry))
+                    collect (list (entry-outcome-inlines entry)
                                   (inlines (list :link (format nil "#~A" (behaviour-anchor (getf entry :id)))
                                                  (entry-title entry)))
                                   (inlines (first-sentence (or (getf entry :explain) ""))))))))
@@ -1320,7 +1383,9 @@
                         (eq (getf score :backend) :tty)
                         "The terminal answers cursor position reports (CPR), so cursor checks were read back directly.")
                    (and (eq (getf score :backend) :ghostty-vt)
-                        "ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal."))
+                        "ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.")
+                   (and (eq (getf score :backend) :common-term-engine)
+                        "ttest reads the screen contents from common-term's engine over a byte and grid protocol, so screen-content checks need no report from the terminal; keys, mouse, paste, focus, resizing and pixels are not delivered to the engine, so checks that need them are unobservable."))
              (loop for (key mnemonic checks level) in *report-routes*
                    collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
              (list (checksum-route-sentence (getf probe :decrqcra) max-level)
@@ -1362,7 +1427,31 @@
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 
-(defun probe-rows (probe)
+(defun engine-probe-rows (engine)
+  (flet ((row (label value) (list (inlines label) (inlines (list :code value)))))
+    (when engine
+      (list* (row "engine source" (string-downcase (getf engine :source)))
+             (row "engine version" (getf engine :engine-version))
+             (if (eq :pinned (getf engine :source))
+                 (list (row "common-term pin" (getf engine :rev))
+                       (row "pin narHash" (getf engine :nar-hash))
+                       (row "package version" (getf engine :flake-version))
+                       (row "engine package" (getf engine :package)))
+                 (list (row "checkout" (getf engine :path))
+                       (row "checkout revision" (or (getf engine :git-rev) "unknown"))
+                       (row "uncommitted changes" (if (getf engine :git-dirty) "yes" "no"))
+                       (row "runtime package" (getf engine :runtime-package))
+                       (row "runtime pin" (getf engine :runtime-rev))))))))
+
+(defun engine-disclosure-blocks (score)
+  (let ((engine (getf score :engine)))
+    (when (eq :common-term-engine (getf score :backend))
+      (list (list :paragraph
+                  (inlines (list :strong "Engine only, not the common-term terminal.")
+                           " " (or (getf engine :disclosure) *common-term-engine-disclosure*)
+                           " " *common-term-maintainer-disclosure*))))))
+
+(defun probe-rows (probe &key level-label)
   (flet ((row (label value) (list (inlines label) value))
          (code (text) (inlines (list :code text))))
     (append
@@ -1374,12 +1463,18 @@
                           (getf probe :geometry)
                           (geometry-source-text (getf probe :geometry-source)))))
      (and (wire-level probe)
-          (list (row "DEC level claimed on the wire" (verbatim "Level ~D" (wire-level probe)))))
+          (list (row (or level-label "DEC level claimed on the wire") (verbatim "Level ~D" (wire-level probe)))))
      (loop for (key value) on (probe-route-plist probe) by #'cddr
            collect (row (cdr (assoc key *probe-route-labels*)) (probe-route-value value))))))
 
+(defun capture-probe-rows (info)
+  (append (engine-probe-rows (getf info :engine))
+          (probe-rows (getf info :probe)
+                      :level-label (when (equal "common-term" (getf info :subject))
+                                     "DEC level inferred from DA1 (not a declared claim)"))))
+
 (defun probe-table (score)
-  (list :table nil (probe-rows (getf score :probe))))
+  (list :table nil (capture-probe-rows score)))
 
 (defun composite-run-about-items (info directory count)
   (let* ((probe (getf info :probe))
@@ -1388,7 +1483,7 @@
      (list (inlines "Run " (list :code (getf info :run-id))
                     (format nil ": ~A · ~:[no level limit~;~:*level limit ~D~] · ~D behaviour~:P"
                             (run-kind-text info directory) max-level count)))
-     (loop for (label value) in (probe-rows probe)
+     (loop for (label value) in (capture-probe-rows info)
            collect (inlines label ": " value))
      (mapcar #'inlines (route-sentences info))
      (when (and (calibrated-p (getf probe :decrqcra))
@@ -1438,6 +1533,8 @@
   (append
    (list (list :heading 2 (inlines "The numbers")))
    (mapcar (lambda (explanation) (list :paragraph (inlines explanation))) *measure-explanations*)
+   (when (getf score :cross-check-only)
+     (list (list :paragraph (inlines "The first row scores the behaviours measured in this cross-check. The (own) rows retain the counts but show no score or coverage percentage because the terminal declares no claim here."))))
    (when (getf score :levels)
      (list (list :paragraph (level-explanation (getf score :wire-level)
                                                (< 1 (length (remove-duplicates
@@ -1474,6 +1571,7 @@
      :blocks
      (append
       (list (list :heading 1 (inlines (scorecard-title score))))
+      (engine-disclosure-blocks score)
       (when (getf score :subject-explain)
         (list (list :paragraph (inlines (getf score :subject-explain)))))
       (list (list :paragraph (inlines (outcome-count-sentence (counted-scorecard-entries behaviours) (getf score :sources))))

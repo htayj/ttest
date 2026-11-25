@@ -39,6 +39,7 @@
   max-level
   routes
   (backend :tty)
+  engine
   capture-command
   probe
   standard-id
@@ -155,7 +156,7 @@
   forced-routes
   detection)
 
-(defparameter *runner-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
+(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
 
 (defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
 
@@ -167,6 +168,8 @@
     (or (null max-level) (>= max-level minimum))))
 
 (defun session-routes (session &optional (probe (session-probe-result session)))
+  (when (typep (session-transport session) 'transcript-transport)
+    (return-from session-routes (transcript-routes (session-transport session))))
   (append '(:cpr)
           (and (transport-grid (session-transport session)) '(:grid))
           (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
@@ -1260,6 +1263,7 @@
                  :probe probe
                  :routes (session-routes session probe)))
 
+(defvar *executing-case-id* nil)
 (defvar *case-evidence* nil)
 (defvar *case-visual* nil)
 
@@ -1453,7 +1457,7 @@
       (values probe (format nil "restore failed: ~A" (ttest-error-message condition)) t))))
 
 (defun run-case (session case probe &key (required t) context detection)
-  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil)
+  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*executing-case-id* (ttest-case-id case))
         (*case-evidence* nil) (*case-visual* nil))
     (session-clear-transcript session)
     (clrhash (session-printer-marks session))
@@ -1662,16 +1666,31 @@
       (error 'run-aborted :message (format nil "probe error: ~A" (getf probe :error))))
     (setf (session-probe-result session) probe)))
 
+(defun with-assumed-behaviours (entries behaviour-ids)
+  (let ((by-id (make-hash-table :test 'equal))
+        (selected (make-hash-table :test 'equal)))
+    (dolist (entry entries)
+      (setf (gethash (behaviour-id (resolved-behaviour entry)) by-id) entry))
+    (labels ((select (id)
+               (let ((entry (gethash id by-id)))
+                 (when (and entry (not (gethash id selected)))
+                   (setf (gethash id selected) t)
+                   (mapc #'select (behaviour-assumes (resolved-behaviour entry)))))))
+      (mapc #'select behaviour-ids))
+    (remove-if-not (lambda (entry) (gethash (behaviour-id (resolved-behaviour entry)) selected))
+                   entries)))
+
 (defun run-standard (catalog subject-id standard-id session
-                     &key include-draft no-probe max-level (run-id (make-run-id))
+                     &key include-draft no-probe max-level (run-id (make-run-id)) only-behaviours
                        (nixpkgs (locked-nixpkgs-revision (catalog-root catalog)))
                        (catalog-rev (catalog-revision (catalog-root catalog))))
   (let* ((subject (find-subject catalog subject-id))
          (standard (find-standard catalog standard-id))
-         (entries (remove-if-not (lambda (entry)
-                                   (runnable-p (resolved-behaviour entry) include-draft))
-                                 (effective-behaviours catalog (standard-id standard)
-                                                       :bindings (subject-claim-bindings subject (standard-id standard)))))
+         (runnable (remove-if-not (lambda (entry)
+                                    (runnable-p (resolved-behaviour entry) include-draft))
+                                  (effective-behaviours catalog (standard-id standard)
+                                                        :bindings (subject-claim-bindings subject (standard-id standard)))))
+         (entries (if only-behaviours (with-assumed-behaviours runnable only-behaviours) runnable))
          (version (resolve-subject-version catalog subject))
          (probe (start-probe session (or no-probe (subject-no-probe subject)) max-level))
          (initial-probe probe)

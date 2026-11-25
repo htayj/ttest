@@ -29,7 +29,9 @@
                              (:file "glyph")
                              (:file "glyph-scaled")
                              (:file "runner")
+                             (:file "bell-observation")
                              (:file "results")
+                             (:file "common-term-engine")
                              (:file "reference-trees")
                              (:file "reference-scope")
                              (:file "verification")
@@ -49,13 +51,24 @@
   :depends-on ("ttest/e2e" "ttest/linux-vt-identity")
   :components ((:file "src/e2e/linux-vt-admission")))
 
+(defsystem "ttest/linux-vt"
+  :description "QEMU guest relay transport for the Linux kernel VT"
+  :depends-on ("ttest/linux-vt-admission")
+  :components ((:file "src/e2e/linux-vt-transport")))
+
+(defsystem "ttest/bell-admission"
+  :depends-on ("ttest/e2e")
+  :serial t
+  :components ((:file "src/e2e/bell-fixture") (:file "src/e2e/bell-admission")
+               (:file "src/e2e/adapters/plan9port-9term")))
+
 (defsystem "ttest/linux-pilot"
   :description "Non-voting Linux VT gate discriminators"
   :depends-on ("ttest/linux-vt-identity")
   :components ((:file "src/linux-pilot")))
 
 (defsystem "ttest/tests"
-  :depends-on ("ttest/linux-vt-admission" "ttest/linux-pilot" "parachute")
+  :depends-on ("ttest/linux-vt" "ttest/bell-admission" "ttest/linux-pilot" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -74,6 +87,9 @@
                              (:file "results")
                              (:file "linux-pilot")
                              (:file "linux-vt-admission")
+                             (:file "linux-vt-transport")
+                             (:file "bell-admission")
+                             (:file "bell-9term")
                              (:file "scorecard")
                              (:file "report")
                              (:file "pixels")
@@ -83,9 +99,12 @@
                              (:file "glyph-scaled")
                              (:file "control")
                              (:file "e2e")
+                             (:file "bitmap-cpu")
+                             (:file "common-term")
                              (:file "glyph-atlas")
                              (:file "site")
-                             (:file "cli"))))
+                             (:file "cli")
+                             (:file "common-term-engine"))))
   :perform (test-op (op c)
              (declare (ignore op c))
              (let ((report (uiop:symbol-call :parachute :test :ttest/tests)))
@@ -112,6 +131,17 @@
                (unless (eq :passed (uiop:symbol-call :parachute :status report))
                  (error "ttest/ghostty-vt/tests failed")))))
 
+(defsystem "ttest/common-term-engine/tests"
+  :description "Tests against the pinned common-term engine child process"
+  :depends-on ("ttest/tests")
+  :components ((:module "tests" :components ((:file "common-term-engine-live"))))
+  :perform (test-op (op c)
+             (declare (ignore op c))
+             (let ((report (uiop:symbol-call :parachute :test
+                                             (uiop:find-symbol* '#:common-term-engine-live '#:ttest/tests))))
+               (unless (eq :passed (uiop:symbol-call :parachute :status report))
+                 (error "ttest/common-term-engine/tests failed")))))
+
 (defsystem "ttest/e2e"
   :description "Isolated real-terminal controller and adapters"
   :depends-on ("ttest")
@@ -134,4 +164,6 @@
                                            (:file "wezterm")
                                            (:file "foot")
                                            (:file "vt100")))
-                             (:file "preflight")))))
+                             (:file "preflight")
+                             (:file "bitmap-cpu")
+                             (:file "common-term-adapter" :pathname "adapters/common-term")))))

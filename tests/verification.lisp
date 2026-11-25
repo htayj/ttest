@@ -525,6 +525,14 @@
           't::data-error)
     (fail (t::parse-run-header '(run :id "x" :subject :xterm :standard :a :include-draft nil
                                  :e2e (:pins (:include-draft t))) nil) 't::data-error)
+    (dolist (pins '((:include-draft t :include-draft nil) (:include-draft nil :include-draft t)
+                    (:include-draft) (:include-draft :invalid)))
+      (fail (t::parse-run-header `(run :id "x" :subject :xterm :standard :a :e2e (:pins ,pins)) nil)
+            't::data-error))
+    (dolist (scope '(nil t))
+      (is eq scope (t::recorded-draft-scope
+                    (t::parse-run-header `(run :id "x" :subject :xterm :standard :a
+                                           :e2e (:pins (:include-draft ,scope))) nil))))
     (setf (t::run-e2e new) '(:pins (:include-draft :invalid))
           (t::run-e2e old) (t::run-e2e new))
     (false (t::reference-replacement-covers-p old new id))))
