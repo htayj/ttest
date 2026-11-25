@@ -391,7 +391,9 @@
   (or (run-max-level run) (getf (run-probe run) :max-level)))
 
 (defun recorded-draft-scope (run)
-  (getf (getf (run-e2e run) :pins) :include-draft :unrecorded))
+  (if (run-e2e run)
+      (getf (getf (run-e2e run) :pins) :include-draft :unrecorded)
+      (run-include-draft run)))
 
 (defun reference-replacement-covers-p (original replacement behaviour)
   (let ((cases (reference-case-ids original behaviour))
@@ -399,7 +401,7 @@
     (and cases (equal (run-subject original) (run-subject replacement))
          (equal (run-standard-id original) (run-standard-id replacement))
          (equal (run-level original) (run-level replacement))
-         (or (eq :unrecorded draft-scope) (eql draft-scope (recorded-draft-scope replacement)))
+         (typep draft-scope 'boolean) (eq draft-scope (recorded-draft-scope replacement))
          (subsetp cases (reference-case-ids replacement behaviour) :test #'equal))))
 
 (defun reference-replacement-problem (root file id entry entries read-reference hash-file)
