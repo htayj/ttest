@@ -41,13 +41,21 @@
                              (:file "cli"))))
   :in-order-to ((test-op (test-op "ttest/tests"))))
 
+(defsystem "ttest/linux-vt-identity"
+  :depends-on ("ttest")
+  :components ((:file "src/linux-vt-identity")))
+
+(defsystem "ttest/linux-vt-admission"
+  :depends-on ("ttest/e2e" "ttest/linux-vt-identity")
+  :components ((:file "src/e2e/linux-vt-admission")))
+
 (defsystem "ttest/linux-pilot"
   :description "Non-voting Linux VT gate discriminators"
-  :depends-on ("ttest")
+  :depends-on ("ttest/linux-vt-identity")
   :components ((:file "src/linux-pilot")))
 
 (defsystem "ttest/tests"
-  :depends-on ("ttest/e2e" "ttest/linux-pilot" "parachute")
+  :depends-on ("ttest/linux-vt-admission" "ttest/linux-pilot" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -65,6 +73,7 @@
                              (:file "runner")
                              (:file "results")
                              (:file "linux-pilot")
+                             (:file "linux-vt-admission")
                              (:file "scorecard")
                              (:file "report")
                              (:file "pixels")

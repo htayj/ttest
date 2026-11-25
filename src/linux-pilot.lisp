@@ -12,21 +12,9 @@
      :unknown-attributes-and-pixels :semicolon-fg :colon-fg :semicolon-bg :colon-bg
      :marker-cpr-after)))
 
-(defun linux-pilot-release-p (release)
-  (and (control-basename-p release)
-       (destructuring-bind (&optional major minor patch &rest tail)
-           (uiop:split-string release :separator ".")
-         (and patch (not tail)
-              (member (list major minor) '(("5" "15") ("6" "15") ("6" "16") ("6" "17")
-                                           ("6" "18") ("7" "0") ("7" "1")) :test #'equal)
-              (or (equal patch "0")
-                  (and (equal major "5") (plusp (length patch))
-                       (char/= #\0 (char patch 0))
-                       (every #'digit-char-p patch)))))))
-
 (defun resolve-linux-pilot-case (image case-id)
   (check-plist image '(:kernel-release :image-sha256 :config-sha256) nil image)
-  (unless (and (linux-pilot-release-p (getf image :kernel-release))
+  (unless (and (linux-vt-release-p (getf image :kernel-release))
                (every (lambda (key) (sha256-string-p (getf image key)))
                       '(:image-sha256 :config-sha256)))
     (data-fail nil image "invalid Linux pilot image identity"))
