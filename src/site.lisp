@@ -412,15 +412,28 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 (defun site-card-location (subject)
   (list "cards" subject))
 
-(defun site-card-pages (runs commit)
+(defun anchor-provisional-own-row (page score)
+  (let* ((heading (search "<h3>Provisional set</h3>" page))
+         (end (and heading (search "</table>" page :start2 heading)))
+         (label (getf (projected-score-row score :provisional :own) :label))
+         (row (and end (search (format nil "<tr><td>~A</td>" (html-escape label)) page
+                               :start2 heading :end2 end))))
+    (unless row (error "Cannot anchor ~A in the provisional score table" label))
+    (concatenate 'string (subseq page 0 row) (format nil "<tr id=\"~A\">" *own-row-anchor*)
+                 (subseq page (+ row (length "<tr>"))))))
+
+(defun site-card-pages (catalog runs commit)
   (loop for scored in runs
         for run = (getf scored :run)
-        collect (cons (card-site-path (run-subject run) (run-standard-id run))
-                      (site-page (scorecard-document (getf scored :score)
-                                                     :card-directory (uiop:pathname-directory-pathname (getf scored :path))
-                                                     :directory (getf scored :directory))
-                                 (site-card-location (run-subject run))
-                                 commit))))
+        for standard = (run-standard-id run)
+        for score = (getf scored :score)
+        for page = (site-page (scorecard-document score
+                                                  :card-directory (uiop:pathname-directory-pathname (getf scored :path))
+                                                  :directory (getf scored :directory))
+                              (site-card-location (run-subject run)) commit)
+        collect (cons (card-site-path (run-subject run) standard)
+                      (if (eq :own (nth-value 1 (standard-role catalog standard)))
+                          (anchor-provisional-own-row page score) page))))
 
 (defun site-exemplar-files (catalog library-directory)
   (loop for (id override-in) in (append (mapcar (lambda (behaviour) (list (behaviour-id behaviour) nil))
@@ -456,7 +469,7 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
          (pages (append (list (cons "index.html"
                                     (site-page (overview-document catalog runs) '() commit :current :overview))
                               (cons "style.css" (string-left-trim '(#\Newline) *site-css*)))
-                        (site-card-pages runs commit)
+                        (site-card-pages catalog runs commit)
                         (site-library-pages catalog root library-directory commit runs))))
     (loop for (path . source) in (site-exemplar-files catalog library-directory)
           do (register-site-file *site-files* path source))
