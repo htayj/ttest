@@ -267,15 +267,30 @@
               (and caveat (list :caveat caveat))
               (and (getf exemplar :stand-in) (list :stand-in t))))))
 
+(defun parse-required-rows (plist tests file form)
+  (when (member :required-rows plist)
+    (let ((slugs (getf plist :required-rows)))
+      (unless (and slugs (proper-list-p slugs) (every #'keywordp slugs)
+                   (= (length slugs) (length (remove-duplicates slugs))))
+        (data-fail file form ":required-rows needs distinct case slugs"))
+      (loop for slug in slugs for test = (find slug tests :key #'ttest-case-slug)
+            unless (and test (= 1 (count slug tests :key #'ttest-case-slug))
+                        (not (eq slug :demo)) (eq :input (ttest-case-kind test))
+                        (loop for block in (append (ttest-case-setup test) (ttest-case-steps test))
+                              thereis (and (eq :input (first block)) (assoc :press (rest block)))))
+              do (data-fail file form "required row ~S must name one scored input case with a stimulus" slug)
+            collect test))))
+
 (defun parse-behaviour (plist file form)
   (check-plist plist '(:id :origin :alternative-to :title :description :sequences :area
                        :observability :encoding-axis :detection :required :when :level :level-justified
-                       :min-version :requires-config :assumes :sources :status :tests :notes
+                       :min-version :requires-config :assumes :sources :status :tests :required-rows :notes
                        :plain-title :explain :you-should-see :exemplar)
                file form)
   (require-keys plist '(:id :origin) file form)
   (let* ((id (data-id (getf plist :id) file form))
-         (alternative-to (getf plist :alternative-to)))
+         (alternative-to (getf plist :alternative-to))
+         (tests (parse-tests (getf plist :tests) id file form)))
     (make-behaviour :id id
                     :home (behaviour-id-home id file form)
                     :origin (parse-origin (getf plist :origin) file form)
@@ -296,7 +311,8 @@
                     :assumes (data-ids (getf plist :assumes) file form)
                     :sources (getf plist :sources)
                     :status (getf plist :status)
-                    :tests (parse-tests (getf plist :tests) id file form)
+                    :tests tests
+                    :required-rows (parse-required-rows plist tests file form)
                     :notes (getf plist :notes)
                     :plain-title (presentation-text plist :plain-title file form)
                     :explain (presentation-text plist :explain file form)

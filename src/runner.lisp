@@ -956,6 +956,7 @@
   :pass)
 
 (defvar *input-cleanup-leaked* nil)
+(defvar *record-row-checks* nil)
 
 (defun input-step-action (step)
   (destructuring-bind (kind &rest arguments) step
@@ -998,6 +999,11 @@
                 (destructuring-bind (expectation &key (timeout-ms 1000) (quiet-ms 100) (max-bytes 65536))
                     (rest step)
                   (let ((observation (session-input-expect transaction expectation timeout-ms quiet-ms max-bytes)))
+                    (when *record-row-checks*
+                      (session-observe-io session :control :data
+                                          (list :row-check expectation :actual (getf observation :actual)
+                                                :outcome (getf observation :outcome) :quiet-ms quiet-ms
+                                                :timeout-ms timeout-ms :max-bytes max-bytes) nil))
                     (setf outcome (getf observation :outcome)
                           observed (cons :input observation)
                           expected (list :input expectation)
@@ -1589,8 +1595,9 @@
         (results '()))
     (dolist (case (resolved-tests entry))
       (multiple-value-bind (result probe-after)
-          (reset-then-run-case session case probe (behaviour-required behaviour)
-                               (resolved-context entry) detection)
+          (let ((*record-row-checks* (and (member case (behaviour-required-rows behaviour)) t)))
+            (reset-then-run-case session case probe (behaviour-required behaviour)
+                                 (resolved-context entry) detection))
         (setf probe probe-after)
         (push result results)))
     (values (nreverse results) probe)))

@@ -613,10 +613,17 @@
               :probe (and max-level (list :max-level max-level))
               :e2e (and paired (list :paired-run paired)))))
 
-(defun result-candidate (root run path &key indexed)
+(defun result-candidate (root run path &key indexed catalog repeat)
   (let* ((card (sibling-pathname path ".card.md"))
          (card (and (probe-file card) (root-relative card root))))
-    (list* :run (run-stub run) :path path :key (scored-run-key path)
+    (list* :incomplete-families
+           (when catalog
+             (loop for id in (remove-duplicates (mapcar #'result-behaviour-id (run-results run)) :test #'equal)
+                   for behaviour = (gethash id (catalog-behaviours catalog))
+                   when (and behaviour (behaviour-required-rows behaviour)
+                             (not (and (or repeat (setf repeat (ignore-errors (read-run (sibling-pathname path ".repeat.lisp")))))
+                                       (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))
+           :run (run-stub run) :path path :key (scored-run-key path)
            :directory (root-relative (uiop:pathname-directory-pathname path) root)
            :card card
            :observational-only (set-difference (mapcar #'result-behaviour-id (remove-if-not #'uncounted-scaled-result-p (run-results run)))
@@ -626,29 +633,38 @@
              (list :generation (list :generation (or card (root-relative path root))
                                      (run-subject run) (run-id run)))))))
 
-(defun result-candidates (root)
+(defun result-candidates (root &optional catalog)
   (let ((candidates '()))
     (dolist (path (run-pathnames root))
       (let ((run (read-run path)))
         (unless (getf (run-e2e run) :paired-run)
-          (push (result-candidate root run path) candidates))))
+          (push (result-candidate root run path :catalog catalog) candidates))))
     (map-acquisitions root (lambda (path run repeat purpose)
-                             (declare (ignore repeat purpose))
-                             (push (result-candidate root run path :indexed t) candidates)))
+                             (declare (ignore purpose))
+                             (push (result-candidate root run path :indexed t :catalog catalog :repeat repeat) candidates)))
     (nreverse candidates)))
 
 (defun superseded-results (catalog root)
   (let ((superseded (make-hash-table :test 'equal)))
     (dolist (record (catalog-verifications catalog) superseded)
-      (dolist (entry (verification-record-reference record))
-        (let ((path (and (getf entry :superseded-by) (run-file-for root entry))))
-          (when path
-            (setf (gethash (list (verification-record-behaviour record) (scored-run-key path)) superseded) t)))))))
+      (let* ((id (verification-record-behaviour record)) (behaviour (gethash id (catalog-behaviours catalog)))
+             (entries (verification-record-reference record)))
+        (dolist (entry entries)
+          (let ((path (and (getf entry :superseded-by) (run-file-for root entry))))
+            (when (and path
+                       (or (not (and behaviour (behaviour-required-rows behaviour)))
+                           (call-with-reference-readers root
+                             (lambda (read-reference hash-file)
+                               (let ((file (gethash id (catalog-locations catalog))))
+                                 (and file (not (reference-replacement-problem root file id entry entries
+                                                                               read-reference hash-file behaviour)))))
+                             catalog)))
+              (setf (gethash (list id (scored-run-key path)) superseded) t))))))))
 
 (defun current-result-groups (catalog root)
   (let ((superseded (superseded-results catalog root))
         (groups (make-hash-table :test 'equal)))
-    (dolist (candidate (result-candidates root) groups)
+    (dolist (candidate (result-candidates root catalog) groups)
       (let* ((run (getf candidate :run))
              (key (list (run-subject run) (run-standard-id run)))
              (behaviours (or (gethash key groups)
@@ -662,7 +678,9 @@
   (loop for id in (sort (loop for id being the hash-keys of behaviours collect id) #'string<)
         for ordered = (sort (copy-list (gethash id behaviours)) #'newer-scored-p :key #'car)
         for eligible = (remove-if #'cdr ordered)
-        for current = (car (or (find-if-not (lambda (pair) (member id (getf (car pair) :observational-only) :test #'equal)) eligible)
+        for current = (car (or (find-if-not (lambda (pair)
+                                              (or (member id (getf (car pair) :observational-only) :test #'equal)
+                                                  (member id (getf (car pair) :incomplete-families) :test #'equal))) eligible)
                                (first eligible)))
         when current
           collect (list id current (remove current (mapcar #'car ordered)))))
@@ -697,7 +715,7 @@
                 append (remove id (run-results (getf source :run)) :key #'result-behaviour-id :test-not #'equal))
           (run-version run)
           (agreed-value (loop for source in runs collect (run-version (getf source :run)))))
-    (let ((score (score-run run catalog)))
+    (let ((score (score-run run catalog :sources sources)))
       (list* :source base :sources runs :composite-run run
              (loop for (key value) on score by #'cddr
                    append (list key (if (eq key :behaviours)

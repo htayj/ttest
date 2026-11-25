@@ -162,12 +162,25 @@
                                                             (xterm-subject-p catalog exemplar-system))
                                                    (list exemplar-system))) :test #'equal)))))
 
-(defun record-supported-status (catalog record)
+(defun complete-family-reference-p (root behaviour entry standard read-reference &key (require-match t))
+  (let* ((path (run-file-for root entry)) (run (and path (funcall read-reference path))))
+    (when (and run (equal standard (run-standard-id run)) (equal (getf entry :subject) (run-subject run)))
+      (let* ((repeat-p (getf (run-e2e run) :paired-run))
+             (name (namestring path)) (suffix ".repeat.lisp")
+             (peer-path (if repeat-p
+                            (when (uiop:string-suffix-p name suffix)
+                              (pathname (subseq name 0 (- (length name) (length suffix)))))
+                            (sibling-pathname path suffix)))
+             (peer (and peer-path (probe-file peer-path) (funcall read-reference peer-path))))
+        (and peer (row-family-pair-p behaviour (if repeat-p peer run) (if repeat-p run peer) :require-match require-match))))))
+
+(defun record-supported-status (catalog record &optional (read-reference (lambda (p) (ignore-errors (read-run p)))))
   (let* ((audit (verification-record-source-audit record))
          (audit-ok (and audit (member (getf audit :result) *audit-passing-results*)))
          (disputes (remove-if-not (lambda (entry) (null (getf entry :agrees)))
                                   (verification-record-cross-suite record)))
-         (standard-id (verification-record-standard record)))
+         (standard-id (verification-record-standard record))
+         (behaviour (gethash (verification-record-behaviour record) (catalog-behaviours catalog))))
     (multiple-value-bind (references stand-ins) (record-reference-subjects catalog record)
       (let ((real-pass (some (lambda (entry)
                                (and (member (getf entry :subject) references :test #'string=)
@@ -188,6 +201,14 @@
                (values :disputed (list (format nil "~{~(~S~)~^, ~} disagree~:[s~;~]"
                                                (mapcar (lambda (entry) (getf entry :suite)) disputes)
                                                (rest disputes)))))
+              ((and behaviour (behaviour-required-rows behaviour))
+               (if (some (lambda (entry)
+                           (and (member (getf entry :subject) references :test #'equal)
+                                (passing-entry-p entry catalog record)
+                                (complete-family-reference-p (catalog-root catalog) behaviour entry standard-id read-reference)))
+                         (verification-record-reference record))
+                   (values :verified nil)
+                   (values :draft '("required rows lack a complete agreeing cold pair on the reference subject"))))
               ((or real-pass
                    (and both-pass
                         (not (getf (reference-plan (find-standard catalog standard-id)) :unavailable-reference))
@@ -391,7 +412,7 @@
          (equal (run-level original) (run-level replacement))
          (subsetp cases (reference-case-ids replacement behaviour) :test #'equal))))
 
-(defun reference-replacement-problem (root file id entry entries read-reference hash-file)
+(defun reference-replacement-problem (root file id entry entries read-reference hash-file &optional behaviour)
   (let* ((name (getf entry :superseded-by))
          (subject (getf entry :subject))
          (replacement (find-if (lambda (other)
@@ -414,6 +435,10 @@
              (cond ((not (and (equal subject (run-subject original))
                               (reference-replacement-covers-p original new id)))
                     (format nil "~A run ~A does not cover the original scope of run ~A"
+                            subject name (getf entry :run)))
+                   ((and behaviour (behaviour-required-rows behaviour)
+                         (not (complete-family-reference-p root behaviour replacement (run-standard-id original) read-reference :require-match nil)))
+                    (format nil "~A run ~A lacks complete required-row pair evidence; cannot supersede ~A"
                             subject name (getf entry :run)))
                    (unexercised
                     (format nil "~A run ~A lacks case execution evidence for ~A; cannot supersede ~A"
@@ -451,7 +476,8 @@
                 (dolist (entry entries)
                   (let* ((replacement (getf entry :superseded-by))
                          (reason (if replacement
-                                     (reference-replacement-problem root file id entry entries read-reference hash-file)
+                                     (reference-replacement-problem root file id entry entries read-reference hash-file
+                                                                    (gethash id (catalog-behaviours catalog)))
                                      (stale-reason root file id entry read-reference hash-file)))
                          (standard (verification-record-standard record)))
                     (cond (reason (push (list id standard reason) stale))
@@ -462,7 +488,7 @@
         (values (nreverse stale) (nreverse historical))))
     catalog))
 
-(defun current-reference-p (root file id entry entries read-reference hash-file)
+(defun current-reference-p (root file id entry entries read-reference hash-file behaviour)
   (and file (not (getf entry :superseded-by))
        (not (stale-reason root file id entry read-reference hash-file))
        (let* ((name (getf entry :run))
@@ -474,7 +500,7 @@
               (notany (lambda (old)
                         (and (equal name (getf old :superseded-by))
                              (equal (getf entry :subject) (getf old :subject))
-                             (reference-replacement-problem root file id old entries read-reference hash-file)))
+                             (reference-replacement-problem root file id old entries read-reference hash-file behaviour)))
                       entries)))))
 
 (defun compute-current-support (catalog)
@@ -488,10 +514,11 @@
                  (current (copy-verification-record record)))
             (setf (verification-record-reference current)
                   (remove-if-not (lambda (entry)
-                                   (current-reference-p root file id entry entries read-reference hash-file))
+                                   (current-reference-p root file id entry entries read-reference hash-file
+                                                        (gethash id (catalog-behaviours catalog))))
                                  entries)
                   (gethash (list id (verification-record-standard record)) support)
-                  (record-supported-status catalog current)))))
+                  (record-supported-status catalog current read-reference)))))
       catalog)
     support))
 

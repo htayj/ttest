@@ -68,6 +68,7 @@
   (assumes '() :type list)
   sources
   status
+  (required-rows '() :type list)
   (tests '() :type list)
   notes
   plain-title

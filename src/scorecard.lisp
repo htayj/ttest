@@ -157,7 +157,7 @@
 (defun wire-level (probe)
   (or (getf probe :level) (da1-pp-level (getf probe :da1-pp))))
 
-(defun scored-behaviours (run catalog &optional deltas)
+(defun scored-behaviours (run catalog &optional deltas sources)
   (let* ((overridden (overriding-standards catalog (run-standard-id run)))
          (outcomes (behaviour-outcomes run))
          (prerequisite-outcomes (behaviour-outcomes run #'combined-conformance-outcome))
@@ -165,6 +165,8 @@
            (loop for (id . outcome) in outcomes
                  for behaviour = (gethash id (catalog-behaviours catalog))
                  for overridden-in = (cdr (assoc id overridden :test #'string=))
+                 for coverage = (when (and behaviour (behaviour-required-rows behaviour))
+                                  (row-family-coverage behaviour (or (getf (cdr (assoc id sources :test #'equal)) :run) run)))
                  for (status recorded) = (when behaviour (multiple-value-list (effective-status catalog behaviour overridden-in)))
                  collect (list* :id id
                                 :home (and behaviour (behaviour-home behaviour))
@@ -173,11 +175,13 @@
                                 :row (or overridden-in (and behaviour (behaviour-home behaviour)))
                                 :status (or status :unknown) :recorded-status recorded
                                 :required (if behaviour (behaviour-required behaviour) t)
-                                :outcome outcome
+                                :outcome (if (and coverage (eq :pass outcome)
+                                                  (< (getf coverage :matched) (getf coverage :expected))) :unobservable outcome)
                                 :scaled-class (combined-outcome (remove nil (mapcar #'scaled-class-outcome (behaviour-results run id))))
                                 :visual (combined-visual-outcome
                                          (loop for result in (behaviour-results run id)
                                                append (result-visual result)))
+                                :row-coverage coverage
                                 :results (behaviour-results run id)
                                 :unmet-assumptions (recorded-unmet-assumptions catalog behaviour (behaviour-results run id)
                                                                       prerequisite-outcomes overridden)
@@ -259,12 +263,12 @@
 (defun counted-scorecard-entries (behaviours)
   (remove-if (lambda (entry) (every #'uncounted-scaled-result-p (getf entry :results))) behaviours))
 
-(defun score-run (run catalog)
+(defun score-run (run catalog &key sources)
   (let* ((standard-id (run-standard-id run))
          (standard (find-standard catalog standard-id))
          (order (linearize catalog standard-id))
          (spine (typep (standard-level standard) '(integer 1 5)))
-         (behaviours (scored-behaviours run catalog (and spine (delta-levels catalog))))
+         (behaviours (scored-behaviours run catalog (and spine (delta-levels catalog)) sources))
          (counted (counted-scorecard-entries behaviours))
          (top (spine-level-top standard counted))
          (wire (wire-level (run-probe run))))
@@ -335,6 +339,11 @@
       (format stream "  prerequisite-blocked: ~D (not executed; not passes)~%" (length blocked))
       (loop for (id . causes) in blocked do (format stream "  ~A blocked by ~{~A~^, ~}~%" id causes)))))
 
+(defun row-coverage-text (counts)
+  (destructuring-bind (&key expected admitted delivered matched) counts
+    (format nil "Rows expected: ~D. Stimuli admitted: ~D. Stimuli proven delivered: ~D. Rows matched: ~D."
+            expected admitted delivered matched)))
+
 (defun print-scorecard (score stream)
   (format stream "ttest scorecard: ~A~@[ ~A~] against ~A~%"
           (getf score :subject) (getf score :version) (getf score :standard))
@@ -352,7 +361,9 @@
   (dolist (entry (getf score :behaviours))
     (format stream "  ~16A ~50A ~A~@[, overridden in ~A~]~%"
             (string-downcase (getf entry :outcome)) (getf entry :id) (status-label (getf entry :status) (getf entry :recorded-status))
-            (getf entry :overridden-in)))
+            (getf entry :overridden-in))
+    (when (getf entry :row-coverage)
+      (format stream "    ~A~%" (row-coverage-text (getf entry :row-coverage)))))
   (print-ratchet-comparison score stream "known-gap ratchet")
   (print-ratchet-comparison (getf score :repeat-comparison) stream "cold repeat known-gap ratchet")
   score)
@@ -1190,6 +1201,8 @@
      (evidence-blocks results (format nil "~A on ~A" (entry-title entry) subject-title)
                       card-directory directory)
      (problem-blocks entry)
+     (when (getf entry :row-coverage)
+       (list (list :paragraph (inlines (row-coverage-text (getf entry :row-coverage))))))
      (glyph-card-blocks results)
      (glyph-scaled-card-blocks results)
      (visual-regression-blocks entry)
