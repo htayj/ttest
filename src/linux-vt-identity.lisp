@@ -1,0 +1,13 @@
+(in-package #:ttest)
+
+(defun linux-vt-release-p (release)
+  (and (control-basename-p release)
+       (destructuring-bind (&optional major minor patch &rest tail)
+           (uiop:split-string release :separator ".")
+         (and patch (not tail)
+              (member (list major minor) '(("5" "15") ("6" "15") ("6" "16") ("6" "17")
+                                           ("6" "18") ("7" "0") ("7" "1")) :test #'equal)
+              (or (equal patch "0")
+                  (and (equal major "5") (plusp (length patch))
+                       (char/= #\0 (char patch 0))
+                       (every #'digit-char-p patch)))))))
