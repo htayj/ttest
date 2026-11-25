@@ -4,7 +4,7 @@ For people working on ttest. A behaviour is *measured* when it passes, fails, de
 
 See also: [overview](../README.md) · [behaviour library](README.md) · [all standards](standards.md)
 
-Catalogue behaviours (each counted once): verified: 93; verified-provisional: 114; Awaiting re-verification: 76; draft: 72; disputed: 1.
+Catalogue behaviours (each counted once): verified: 93; verified-provisional: 114; Awaiting re-verification: 76; draft: 73; disputed: 1.
 
 Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
