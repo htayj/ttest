@@ -114,6 +114,8 @@
          (values (if markdown "library/README.md" "library/index.html") (first arguments)))
         (:standards
          (values (if markdown "library/standards.md" "library/standards.html") (first arguments)))
+        (:coverage
+         (values (if markdown "library/coverage.md" "library/coverage.html") (first arguments)))
         (:behaviour
          (destructuring-bind (id &optional anchor) arguments
            (values (format nil "library/~A/~:[index.html~;README.md~]" id markdown) anchor)))
@@ -152,6 +154,7 @@
                 (:em (format stream "*~A*" (inner arguments)))
                 (:code (write-string (markdown-code (first arguments)) stream))
                 (:sub (format stream "<sub>~A</sub>" (inner arguments)))
+                (:span (write-string (inner (rest arguments)) stream))
                 (:br (write-string "<br>" stream))
                 (:marker (write-string (outcome-marker (first arguments)) stream))
                 (:outcome (write-string (markdown-outcome (first arguments)) stream))
@@ -193,7 +196,8 @@
          (destructuring-bind (content &key id) arguments
            (format nil "~@[<a id=\"~A\"></a>~%~%~]~A~%" id (text content))))
         (:table
-         (destructuring-bind (header rows &key align) arguments
+         (destructuring-bind (header rows &key align class row-headers) arguments
+           (declare (ignore class row-headers))
            (let ((columns (length (or header (first rows)))))
              (with-output-to-string (stream)
                (if header
@@ -268,6 +272,10 @@
                            (format stream "<code>~A</code>" (html-escape (first arguments)))
                            (write-string "—" stream)))
                 (:sub (format stream "<small>~A</small>" (inner arguments)))
+                (:span (destructuring-bind ((&key class title) &rest content) arguments
+                         (format stream "<span~@[ class=\"~A\"~]~@[ title=\"~A\"~]>~A</span>"
+                                 (and class (html-escape class)) (and title (html-escape title))
+                                 (inner content))))
                 (:br (write-string "<br>" stream))
                 ((:marker :outcome) (write-string (html-outcome-badge (first arguments)) stream))
                 (:thumbnail (destructuring-bind (target alt &optional link) arguments
@@ -287,21 +295,25 @@
 (defun html-id-attribute (id)
   (if id (format nil " id=\"~A\"" (html-escape id)) ""))
 
-(defun render-html-table (header rows align resolver)
-  (flet ((cells (tag cells)
+(defun render-html-table (header rows align resolver &key class row-headers)
+  (flet ((cells (tag cells &optional row-header)
            (format nil "~{~A~}"
                    (loop for cell in cells
                          for index from 0
-                         collect (format nil "<~A~:[~; class=\"num\"~]~:[~; scope=\"col\"~]>~A</~A>"
-                                         tag (eq :right (nth index align)) (string= tag "th")
-                                         (render-html-inlines cell resolver) tag)))))
+                         for cell-tag = (if (and row-header (zerop index)) "th" tag)
+                         collect (format nil "<~A~:[~; class=\"num\"~]~@[ scope=\"~A\"~]>~A</~A>"
+                                         cell-tag (eq :right (nth index align))
+                                         (cond ((string= tag "th") "col")
+                                               ((string= cell-tag "th") "row"))
+                                         (render-html-inlines cell resolver) cell-tag)))))
     (with-output-to-string (stream)
-      (format stream "<div class=\"table-wrap\" tabindex=\"0\"><table>~%")
+      (format stream "<div class=\"table-wrap~@[ ~A-wrap~]\" tabindex=\"0\"><table~@[ class=\"~A\"~]>~%"
+              (and class (html-escape class)) (and class (html-escape class)))
       (when header
         (format stream "<thead><tr>~A</tr></thead>~%" (cells "th" header)))
       (format stream "<tbody>~%")
       (dolist (row rows)
-        (format stream "<tr>~A</tr>~%" (cells "td" row)))
+        (format stream "<tr>~A</tr>~%" (cells "td" row row-headers)))
       (format stream "</tbody></table></div>~%"))))
 
 (defun render-html-block (block resolver)
@@ -315,8 +327,8 @@
          (destructuring-bind (content &key id) arguments
            (format nil "<p~A>~A</p>~%" (html-id-attribute id) (text content))))
         (:table
-         (destructuring-bind (header rows &key align) arguments
-           (render-html-table header rows align resolver)))
+         (destructuring-bind (header rows &key align class row-headers) arguments
+           (render-html-table header rows align resolver :class class :row-headers row-headers)))
         (:image
          (destructuring-bind (target alt &key caption poster) arguments
            (let ((source (html-escape (funcall resolver target))))
