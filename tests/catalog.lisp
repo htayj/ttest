@@ -955,6 +955,26 @@
       (setf (t::subject-config subject) (list :claim-bindings entries))
       (true (t::subject-bindings-problem catalog subject)))))
 
+(define-test (catalog wezterm-config-option)
+  (false (t::wezterm-config-problem '(:e2e-adapter :wezterm)))
+  (false (t::wezterm-config-problem '(:e2e-adapter :wezterm :wezterm-config (:enable-kitty-keyboard t))))
+  (dolist (config '((:e2e-adapter :kitty :wezterm-config (:enable-kitty-keyboard t))
+                    (:wezterm-config (:enable-kitty-keyboard t))
+                    (:e2e-adapter :wezterm :wezterm-config nil)
+                    (:e2e-adapter :wezterm :wezterm-config (:enable-kitty-keyboard))
+                    (:e2e-adapter :wezterm :wezterm-config (:enable-kitty-keyboard nil))
+                    (:e2e-adapter :wezterm :wezterm-config (:enable-kitty-keyboard "true"))
+                    (:e2e-adapter :wezterm :wezterm-config (:enable-kitty-keyboard t :enable-kitty-keyboard t))
+                    (:e2e-adapter :wezterm :wezterm-config (:enable-csi-u-key-encoding t))
+                    (:e2e-adapter :wezterm :wezterm-config (:enable-kitty-keyboard . t))
+                    (:e2e-adapter :wezterm :wezterm-config "enable_kitty_keyboard = true")))
+    (true (t::wezterm-config-problem config) "~S" config)
+    (fail (t::wezterm-config-options (t::make-subject :id "w" :config config)) t::catalog-error))
+  (let ((problems (t::validate-catalog
+                   (catalog-of '(subject :id :w :program "wezterm"
+                                 :config (:e2e-adapter :wezterm :wezterm-config (:enable-kitty-keyboard nil)))))))
+    (true (find "w" problems :key #'t::problem-where :test #'equal))))
+
 (define-test (catalog render-profile-package)
   (let ((subject (t::make-subject :config '(:flake-package "sim"
                                             :render-profile-packages ((:m4-glyph . "sim-flat"))))))

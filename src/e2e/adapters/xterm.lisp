@@ -914,8 +914,9 @@
               :shell-integration nil :remote-control nil :cursor :steady :spare-pixels 1))
     (:ghostty '(:default-config-files nil :padding (0 0) :decoration nil :shell-integration nil
                 :checksum-report t :confirm-close nil :single-instance nil :resize-overlay nil :scrollbar nil :cursor :steady))
-    (:wezterm '(:tab-bar nil :decorations :none :wayland nil :front-end :opengl :updates nil
-                :always-new-process t :padding (0 0 0 0) :cursor :steady))))
+    (:wezterm (append '(:tab-bar nil :decorations :none :wayland nil :front-end :opengl :updates nil
+                        :always-new-process t :padding (0 0 0 0) :cursor :steady)
+                      (wezterm-config-options subject)))))
 
 (defun e2e-x11-render-profile-p (adapter profile)
   (or (member profile '(:m3-static :m4-glyph)) (and (eq adapter :xterm) (eq profile :m3-blink))))
