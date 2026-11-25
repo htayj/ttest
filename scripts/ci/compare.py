@@ -17,6 +17,7 @@ SHA256 = re.compile(r'[0-9a-f]{64}')
 RUN_ID = re.compile(r'\d{4}-\d\d-\d\dT\d{6}Z-[0-9a-f]+')
 RUN_FILES = {'run.lisp', 'run.lisp.repeat.lisp'}
 CARDS = {'run.lisp.card.md', 'run.lisp.card.txt'}
+CARD_RECORDED = re.compile(rb'(, recorded )\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ([,.])')
 SEALS = {'run.lisp.complete.lisp', 'run.lisp.repeat.lisp.complete.lisp'}
 LAUNCH_PREFIX = 'launch-specific hash of the launch prefix, which names the per-run window class'
 RECORD_EXCLUSIONS = {
@@ -526,7 +527,7 @@ def load_artifact(path, work):
         raise ValueError(f'{path}: invalid manifest schema or file list')
     canonical = {}
     covered = set()
-    summary = {'exact': 0, 'records': [], 'animations': {}, 'removed': collections.Counter()}
+    summary = {'exact': 0, 'card-times': 0, 'records': [], 'animations': {}, 'removed': collections.Counter()}
     for job, pair in manifest['pairs'].items():
         job_dir = work / 'pairs' / job
         if pair != validate_pair(job_dir, FIXTURE[job]):
@@ -580,6 +581,10 @@ def load_artifact(path, work):
                 summary['animations'][stable_name] = canonical[stable_name]
             elif local in CARDS:
                 content = normalized_content(job_dir / local, run_id)
+                if b'PILOT-TIME' in content:
+                    raise ValueError('Reserved recording-time marker in card content')
+                content, recorded = CARD_RECORDED.subn(rb'\1PILOT-TIME\2', content)
+                summary['card-times'] += recorded
                 canonical[stable_name] = hashlib.sha256(content).hexdigest()
                 summary['exact'] += 1
             else:
@@ -597,7 +602,9 @@ def load_artifact(path, work):
 def report(first, second):
     lines = [
         f'Byte-exact: {first["exact"]} files (still captures, posters, semantic configs, cards), case verdicts, '
-        'tiers and capture environments; run ids normalised to PILOT-RUN in paths, records and cards',
+        'tiers and capture environments; run ids normalised to PILOT-RUN in paths, records and cards; '
+        f'card "recorded <UTC time>" stamps normalised to PILOT-TIME (run 1: {first["card-times"]}, '
+        f'run 2: {second["card-times"]})',
         'Projected run records, every field exact except the allowlisted paths below:',
         *(f'  {name}' for name in sorted(first['records'])),
         f'Excluded run-record fields (values removed in run 1 / run 2; counts must match outside {COALESCED}):',

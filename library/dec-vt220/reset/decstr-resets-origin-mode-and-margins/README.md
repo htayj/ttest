@@ -54,4 +54,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status verified-provisional · origin dec-vt220 · home `dec-vt220` · sequences `DECSTR: CSI ! p`, `DECOM: CSI ?6 h`, `DECSTBM: CSI Pt;Pb r`</sub>
+<sub>`dec-vt220/reset/decstr-resets-origin-mode-and-margins` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt220 · home `dec-vt220` · sequences `DECSTR: CSI ! p`, `DECOM: CSI ?6 h`, `DECSTBM: CSI Pt;Pb r`</sub>

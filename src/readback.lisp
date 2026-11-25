@@ -515,3 +515,492 @@
          (routes (list :decrqm decrqm :decrqss decrqss :decrqpsr decrqpsr
                        :policy policy :decrqcra decrqcra)))
     routes))
+
+(defstruct glyph-ready
+  id path cell-size foreground background blank tofu park fiducial references lookup oracles epoch blink)
+
+(defvar *glyph-environment* nil)
+(defvar *glyph-context* nil)
+(defvar *glyph-calibration* nil)
+(defvar *glyph-calibration-note* nil)
+
+(defun glyph-calibration () *glyph-calibration*)
+
+(defun glyph-window-report-p (session cell-size)
+  (let ((reply (query-first-match session '(:csi "16" #\t) '(:csi :params (6 :int :int) :final #\t))))
+    (or (null reply) (equal (rest (control-params reply)) (reverse cell-size)))))
+
+(defun glyph-vt100-p (&optional (environment *glyph-environment*))
+  (eq :dec-vt100 (getf environment :reference-encoding)))
+
+(defun glyph-text-encoding ()
+  (if (glyph-vt100-p) :dec-vt100 :utf-8))
+
+(defparameter *glyph-vt100-calibration-cursor* '(12 41))
+
+(defun glyph-capture-environment (environment semantic-config)
+  (when (and (eq :m4-glyph (getf environment :render-profile)) semantic-config
+             (eq :m4-glyph (getf semantic-config :render-profile))
+             (environment-p environment)
+             (equal (getf environment :semantic-config-sha256) (semantic-config-fingerprint semantic-config)))
+    (append environment (list :foreground (getf semantic-config :foreground) :background (getf semantic-config :background)
+                              :glyph-profile-sha256 (getf semantic-config :glyph-profile-sha256)))))
+
+(defun glyph-subject-oracles (subject environment agrees)
+  (let ((box (getf environment :box-drawing)))
+    (cond ((or (equal subject "terminal-simulator-vt100") (eq :vt100 (getf environment :terminal))
+               (glyph-vt100-p environment))
+           (when (and (equal subject "terminal-simulator-vt100") (eq :vt100 (getf environment :terminal))
+                      (glyph-vt100-p environment))
+             (glyph-admission-oracles :dec-vt100 agrees (getf environment :color-class) box)))
+          ((or (glyph-scoring-subject-p subject) (member subject '("st" "urxvt") :test #'equal))
+           (glyph-admission-oracles (getf environment :reference-encoding) agrees (getf environment :color-class) box
+                                    :require-raster-p t))
+          ((and (eq box :builtin) (member subject '("kitty" "ghostty" "alacritty" "foot" "wezterm") :test #'equal))
+           (glyph-admission-oracles (getf environment :reference-encoding) nil (getf environment :color-class) box)))))
+
+(defun glyph-ready-environment-p (session geometry environment)
+  (destructuring-bind (&key render-profile reference-encoding cell-size crop buffer-scale &allow-other-keys) environment
+    (and (eq render-profile :m4-glyph)
+         (or (eq reference-encoding :utf-8)
+             (and (eq reference-encoding :dec-vt100) (eq :vt100 (getf environment :terminal))))
+         (equal geometry (getf environment :geometry))
+         (not (transport-grid (session-transport session)))
+         (control-capability-p (session-controller session) :screenshot)
+         (session-capture session)
+         (positive-integer-list-p geometry 2) (every (lambda (n) (>= n 4)) geometry)
+         (positive-integer-list-p cell-size 2) (proper-list-p crop) (= 4 (length crop))
+         (equal (cddr crop) (mapcar #'* cell-size (reverse geometry)))
+         (or (null buffer-scale) (eql buffer-scale 1)))))
+
+(define-condition glyph-evidence-error (ttest-error) ())
+
+(defun glyph-read-frame (path expected-hash name)
+  (handler-case
+      (let ((image (load-pixel-image path)))
+        (unless (equal (pixels-fingerprint image) expected-hash)
+          (error "screenshot hash disagrees"))
+        image)
+    (error (condition)
+      (error 'glyph-evidence-error :message (format nil "~A: ~A" name condition)))))
+
+(defun glyph-capture-frame (session test-id name)
+  (multiple-value-bind (items note) (take-snapshot session test-id :name name :settle :stable)
+    (let* ((item (first items)) (file (capture-run-file (session-capture session)))
+           (relative (getf item :path)) (metadata (getf item :capture)))
+      (unless (and (not note) (e2e-safe-relative-path-p relative)
+                   (equal (getf metadata :crop) (getf *glyph-environment* :crop))
+                   (eql (getf metadata :geometry-epoch) (session-geometry-epoch session)))
+        (error "~A: ~A" name (or note "capture crop or epoch disagrees")))
+      (values (glyph-scaled-capture-mutation
+               (glyph-read-frame (evidence-absolute-path file relative) (getf item :pixels-sha256) name) name)
+              (getf metadata :geometry-epoch) item))))
+
+(defun glyph-capture-blink-frame (session test-id stem cell phase)
+  (let* ((calibration *glyph-calibration*) (size (glyph-ready-cell-size calibration))
+         (serial 0) (frames nil))
+    (flet ((frame ()
+             (multiple-value-bind (image epoch item)
+                 (glyph-capture-frame session test-id (format nil "~A-~D" stem (incf serial)))
+               (push (list image epoch item) frames)
+               image)))
+      (multiple-value-bind (dark lit)
+          (glyph-blink-frames #'frame cell size (glyph-ready-foreground calibration) (glyph-ready-background calibration)
+                              :dark-count 1)
+        (unless (= 1 (length (remove-duplicates (mapcar #'second frames))))
+          (error "~A: geometry epoch changed between blink phases" stem))
+        (destructuring-bind (image epoch item) (find (if (eq phase :dark) dark lit) frames :key #'first)
+          (values image epoch item (mapcar #'third (reverse frames))))))))
+
+(defun glyph-park (session cell)
+  (session-send session (glyph-cup-form cell))
+  (multiple-value-list (session-cpr session)))
+
+(defun glyph-draw-write (session write)
+  (let ((bytes (glyph-control-bytes write (glyph-text-encoding))))
+    (session-send session (cons :bytes (coerce (subseq bytes 0 (- (length bytes) 4)) 'list)))
+    (multiple-value-list (session-cpr session))))
+
+(defun glyph-draw-fiducial (session cell)
+  (session-send session (glyph-cup-form cell) '(:csi "7" #\m) '(:text " ") '(:csi "0" #\m))
+  (multiple-value-list (session-cpr session)))
+
+(defun glyph-clear (session)
+  (unless (glyph-vt100-p) (session-send session '(:csi "?25" #\l)))
+  (session-send session '(:csi "0" #\m) '(:c0 :si) '(:esc "(B") '(:esc ")B") '(:csi "2" #\J)))
+
+(defun glyph-blink-frames (frame cell cell-size foreground background &key (dark-count 2) (seconds 15))
+  (let ((deadline (deadline-after seconds)) (darks nil) (lit nil) (count 0))
+    (loop until (and lit (>= (length darks) dark-count))
+          do (unless (and (plusp (seconds-until deadline)) (<= (incf count) 48))
+               (error "cursor blink phases were not both observed at ~S" cell))
+             (let ((image (funcall frame)))
+               (cond ((glyph-window-blank-p image (glyph-cell-window cell) cell-size background) (push image darks))
+                     ((glyph-lit-cell-p image cell cell-size foreground background t)
+                      (when (and lit (not (pixel-images-equal-p lit image)))
+                        (error "frames differ between lit cursor phases"))
+                      (setf lit image))
+                     (t (error "cursor cell ~S shows neither blink phase" cell)))))
+    (unless (every (lambda (image) (pixel-images-equal-p image (first darks))) darks)
+      (error "frames differ between dark cursor phases"))
+    (unless (glyph-blink-pair-p (first darks) lit cell cell-size foreground background)
+      (error "blink phases differ outside the cursor cell ~S" cell))
+    (values (first darks) lit)))
+
+(defun glyph-fiducial-addresses (geometry)
+  (destructuring-bind (rows cols) geometry
+    (remove-duplicates
+     (append (loop for col in (remove-if (lambda (n) (> n cols)) (list 1 2 4 7 11 cols))
+                   append (list (list 1 col) (list rows col)))
+             (loop for row in (remove-if (lambda (n) (> n rows)) '(2 4 7 11))
+                   append (list (list row 1) (list row cols)))) :test #'equal)))
+
+(defun glyph-rgba-color (hex)
+  (append (loop for i from 0 below 6 by 2 collect (parse-integer hex :start i :end (+ i 2) :radix 16)) '(255)))
+
+(defun glyph-reviewed-lookup (environment)
+  (let* ((root (merge-pathnames "glyph-atlas/" (getf *glyph-context* :goldens-directory)))
+         (fonts (glyph-atlas-fonts (uiop:ensure-directory-pathname (uiop:getenv "TTEST_E2E_FONT_DIR"))))
+         (profile (glyph-atlas-profile fonts))
+         (fingerprint (canonical-fingerprint profile))
+         (directory (merge-pathnames (format nil "~A/" fingerprint) root))
+         (manifest (first (read-data-file (merge-pathnames "atlas.lisp" directory)))))
+    (unless (and (equal fonts (getf environment :font-files)) (equal (getf manifest :profile) profile) (equal (getf manifest :fingerprint) fingerprint)
+                 (loop for key in '(:cell-size :font-size :dpi :foreground :background :freetype-version
+                                    :antialias :hintstyle)
+                       always (equal (getf environment key) (getf profile key))))
+      (error "atlas profile disagrees with the capture environment"))
+    (glyph-atlas-check-review directory)
+    (glyph-atlas-lookup directory (getf manifest :entries))))
+
+(defun glyph-vt100-chart-lookup (environment)
+  (multiple-value-bind (lookup fingerprint)
+      (vt100-chart-lookup (merge-pathnames "vt100-chart/" (getf *glyph-context* :goldens-directory)))
+    (unless (equal (getf environment :glyph-profile-sha256)
+                   (vt100-glyph-profile-sha256 fingerprint
+                                               (media-sha256 (merge-pathnames "nix/terminal-simulator-flat.shader" (system-root)))))
+      (error "VT100 chart profile disagrees with the capture environment"))
+    lookup))
+
+(defun glyph-calibration-frames (session test-id geometry cell-size fg bg epoch prepare record)
+  (let ((serial 0) (vt100 (glyph-vt100-p)))
+    (unless (or vt100 (glyph-window-report-p session cell-size)) (error "cell-size report disagrees"))
+    (labels ((frame (name)
+               (multiple-value-bind (image observed-epoch)
+                   (glyph-capture-frame session test-id (format nil "glyph-cal-~D-~A" (incf serial) name))
+                 (unless (and (eql epoch observed-epoch) (glyph-grid-image-p image geometry cell-size))
+                   (error "~A: geometry changed" name))
+                 image))
+             (stable (name &optional (cursor *glyph-vt100-calibration-cursor*))
+               (if vt100
+                   (progn
+                     (unless (equal cursor (glyph-park session cursor)) (error "~A: cursor CPR disagrees" name))
+                     (glyph-blink-frames (lambda () (frame name)) cursor cell-size fg bg))
+                   (let ((first (frame name)))
+                     (unless (pixel-images-equal-p first (frame name)) (error "~A: frames differ" name))
+                     first)))
+             (crop (image cell) (cell-window-pixels image (glyph-cell-window cell) cell-size))
+             (sample (text cell)
+               (let ((write (glyph-make-write (first cell) (second cell) text geometry)))
+                 (unless (equal (glyph-draw-write session write) (glyph-write-cpr write))
+                   (error "~S has no width proof" text)))))
+      (session-send session '(:csi "?6" #\l) '(:csi "" #\r) '(:csi "?7" #\l))
+      (glyph-clear session)
+      (let ((blank (stable "blank")) tofu park-picture marker-picture)
+        (multiple-value-bind (park marker) (funcall prepare blank)
+          (unless (background-only-p blank bg) (error "blank screen contains ink"))
+          (unless park (error "no room for clean controls"))
+          (apply #'session-send session
+                 (loop for row from 1 to (first geometry) append
+                       (loop for col from 1 to (second geometry) when (evenp (+ row col))
+                             append (list (glyph-cup-form (list row col)) '(:csi "7" #\m) '(:text " ")))))
+          (unless (glyph-ruler-p (stable "ruler") geometry cell-size fg bg :interleave vt100) (error "ruler disagrees"))
+          (glyph-clear session)
+          (let* ((cells (glyph-fiducial-addresses geometry))
+                 (cprs (loop for cell in cells collect
+                             (prog1 (glyph-park session cell)
+                               (session-send session '(:csi "7" #\m) '(:text " ") '(:csi "0" #\m))))))
+            (unless (glyph-addressed-fiducials-p (stable "origin") geometry cell-size cells cprs fg bg :interleave vt100)
+              (error "addressed grid origin disagrees")))
+          (glyph-clear session)
+          (let ((texts (if vt100
+                           (list "q" "─" "#" "£")
+                           (list "q" "─" "#" "£" (string (code-char #x378)) (string (code-char #xf0000))))))
+            (loop for text in texts for col from 1 do
+              (sample text (list 1 col)) (sample text (list 3 (+ col 1))))
+            (let* ((frame (stable "invariance"))
+                   (pictures (loop for col from 1 to (length texts) collect (crop frame (list 1 col)))))
+              (unless (loop for picture in pictures for col from 2
+                            always (pixel-images-equal-p picture (crop frame (list 3 col))))
+                (error "row or column changes glyph ink"))
+              (setf tofu (if vt100 :none (nthcdr 4 pictures)))
+              (unless (and (glyph-ink-p (subseq pictures 0 4) bg tofu)
+                           (glyph-distinguishable-p (subseq pictures 0 2))
+                           (glyph-distinguishable-p (subseq pictures 2 4)))
+                (error "calibration glyphs are blank, tofu or indistinguishable"))))
+          (glyph-clear session)
+          (if vt100
+              (setf park-picture (crop (nth-value 1 (stable "park" park)) park))
+              (progn
+                (unless (equal park (glyph-park session park)) (error "parking CPR disagrees"))
+                (session-send session '(:csi "?25" #\h))
+                (setf park-picture (crop (stable "park") park))
+                (session-send session '(:csi "?25" #\l))))
+          (unless (equal (list (first marker) (1+ (second marker))) (glyph-draw-fiducial session marker))
+            (error "fiducial CPR disagrees"))
+          (setf marker-picture (crop (stable "marker") marker))
+          (when (some (lambda (image) (background-only-p image bg)) (list park-picture marker-picture))
+            (error "park or fiducial is blank"))
+          (let ((recorded (funcall record #'stable blank tofu)))
+            (glyph-clear session)
+            (glyph-park session '(1 1))
+            (unless (pixel-images-equal-p blank (stable "restored")) (error "calibration could not restore blank screen"))
+            (values blank tofu park-picture marker-picture recorded)))))))
+
+(defun glyph-write-references (session data)
+  (let* ((file (capture-run-file (session-capture session)))
+         (relative (format nil "glyph-references/~A.lisp" (file-name-safe (pathname-name file))))
+         (path (evidence-absolute-path file relative)))
+    (write-data-forms (list data) path :if-exists :error)
+    (values (media-sha256 path) relative)))
+
+(defun calibrate-glyph (session test-id geometry clauses)
+  (let* ((environment *glyph-environment*) (cell-size (getf environment :cell-size))
+         (epoch (session-geometry-epoch session)) (vt100 (glyph-vt100-p environment)))
+    (unless (glyph-ready-environment-p session geometry environment)
+      (return-from calibrate-glyph (values nil "glyph calibration failed: no integral UTF-8 glyph capture profile")))
+    (handler-case
+        (let ((fg (glyph-rgba-color (getf environment :foreground)))
+              (bg (glyph-rgba-color (getf environment :background)))
+              (references (make-hash-table :test #'equal))
+              plan lookup agrees)
+          (unwind-protect
+               (multiple-value-bind (blank tofu park-picture marker-picture)
+                   (glyph-calibration-frames
+                    session test-id geometry cell-size fg bg epoch
+                    (lambda (blank)
+                      (setf plan (plan-glyph clauses geometry cell-size blank bg)
+                            lookup (case (getf environment :box-drawing)
+                                     (:font (glyph-reviewed-lookup environment))
+                                     (:rom (glyph-vt100-chart-lookup environment)))
+                            agrees (not (null lookup)))
+                      (when plan (values (glyph-plan-park plan) (glyph-plan-fiducial plan))))
+                    (lambda (stable blank tofu)
+                      (dolist (block (glyph-plan-blocks plan))
+                        (let ((refs nil))
+                          (loop for (window . candidate) in (glyph-block-controls block) do
+                            (glyph-clear session)
+                            (let ((cprs (mapcar (lambda (write) (glyph-draw-write session write))
+                                                (glyph-candidate-writes candidate))))
+                              (multiple-value-bind (ref gate)
+                                  (record-glyph-reference (funcall stable "reference" (glyph-plan-park plan))
+                                                          blank window candidate cprs cell-size bg tofu)
+                                (unless ref (error "reference ~S: ~A" (glyph-candidate-label candidate) gate))
+                                (push ref refs)
+                                (setf (gethash (glyph-reference-key window candidate) references) ref)
+                                (when agrees
+                                  (let ((raster (glyph-atlas-window window candidate cell-size lookup fg bg)))
+                                    (unless (and raster (pixel-images-equal-p raster (glyph-reference-window ref)))
+                                      (setf agrees nil)))))))
+                          (unless (glyph-reference-set-distinct-p refs)
+                            (error "clean reference candidates are indistinguishable"))))))
+                 (let ((oracles (glyph-subject-oracles (getf *glyph-context* :subject) environment agrees)))
+                   (unless oracles (error "no admitted oracle for the subject and its measured render profile"))
+                   (multiple-value-bind (id relative)
+                       (glyph-write-references
+                        session (append
+                                 (list :geometry geometry :cell-size cell-size :epoch epoch :oracles oracles
+                                       :blank (pixels-fingerprint blank) :park (pixels-fingerprint park-picture)
+                                       :fiducial (pixels-fingerprint marker-picture)
+                                       :tofu (if (eq tofu :none) :none (mapcar #'pixels-fingerprint tofu))
+                                       :references (sort (loop for key being the hash-keys of references using (hash-value ref)
+                                                               collect (list key (glyph-reference-evidence ref)))
+                                                         #'string< :key #'prin1-to-string))
+                                 (when vt100
+                                   (list :blink (list :calibration-cursor *glyph-vt100-calibration-cursor*
+                                                      :encoding :dec-vt100)))))
+                     (make-glyph-ready :id id :path relative :cell-size cell-size :foreground fg :background bg
+                                       :blank blank :tofu tofu :park park-picture :fiducial marker-picture
+                                       :references references :lookup lookup :epoch epoch :oracles oracles
+                                       :blink vt100))))
+            (apply #'session-send session (append *reset-forms* (unless vt100 '((:csi "?25" #\h)))))))
+      (glyph-evidence-error (condition) (error condition))
+      (error (condition) (values nil (format nil "glyph calibration failed: ~A" condition))))))
+
+(defstruct (glyph-scaled-ready (:include glyph-ready)) clause witness timeline plan margin)
+
+(defvar *glyph-scaled-calibration* nil)
+(defvar *glyph-scaled-absence* nil)
+(defvar *glyph-scaled-case-state* nil)
+(defvar *delivery-mutation* nil)
+
+(defun glyph-scaled-calibration () *glyph-scaled-calibration*)
+
+(defparameter *glyph-scaled-shifted-frames*
+  '((:shifted-crop "glyph-s0" "glyph-k1" "glyph-s1" "glyph-s2") (:shifted-crop-s2 "glyph-s2")))
+
+(defun glyph-scaled-shift-frame (image background)
+  (let* ((width (pixel-image-width image)) (rgba (pixel-image-rgba image))
+         (shifted (make-array (length rgba) :element-type '(unsigned-byte 8)))
+         (pixel (coerce background 'vector)))
+    (dotimes (row (pixel-image-height image))
+      (let ((start (* 4 width row)))
+        (replace shifted rgba :start1 start :start2 (+ start 4) :end2 (+ start (* 4 width)))
+        (replace shifted pixel :start1 (+ start (* 4 (1- width))))))
+    (make-pixel-image :width width :height (pixel-image-height image) :rgba shifted)))
+
+(defun glyph-scaled-capture-mutation (image name)
+  (if (and *glyph-scaled-case-state*
+           (member name (rest (assoc *delivery-mutation* *glyph-scaled-shifted-frames*)) :test #'string=))
+      (glyph-scaled-shift-frame image (glyph-rgba-color (getf *glyph-environment* :background)))
+      image))
+
+(defun glyph-scaled-fixture-mark (record)
+  (if *delivery-mutation*
+      (append record (list :fixture t :mutation *delivery-mutation*))
+      record))
+
+(defun glyph-scaled-reviewed-directory (environment fonts profile)
+  (let* ((root (merge-pathnames "glyph-atlas/" (getf *glyph-context* :goldens-directory)))
+         (directory (glyph-atlas-directory root profile))
+         (manifest (first (read-data-file (merge-pathnames "atlas.lisp" directory)))))
+    (unless (and (equal fonts (getf environment :font-files)) (equal (getf manifest :profile) profile)
+                 (equal (getf manifest :fingerprint) (canonical-fingerprint profile))
+                 (loop for key in '(:cell-size :font-size :dpi :foreground :background :freetype-version
+                                    :antialias :hintstyle)
+                       always (equal (getf environment key) (getf profile key))))
+      (error "scaled atlas profile disagrees with the capture environment"))
+    (glyph-atlas-check-review directory)
+    (values directory (getf manifest :fingerprint))))
+
+(defun glyph-scaled-reviewed-lookup (environment single)
+  (let ((fonts (glyph-atlas-fonts (uiop:ensure-directory-pathname (uiop:getenv "TTEST_E2E_FONT_DIR")))))
+    (multiple-value-bind (directory fingerprint)
+        (glyph-scaled-reviewed-directory environment fonts (glyph-scaled-atlas-profile fonts))
+      (multiple-value-bind (single-directory single-fingerprint)
+          (glyph-scaled-reviewed-directory environment fonts (glyph-scaled-single-atlas-profile fonts))
+        (values (glyph-scaled-atlas-lookup single directory single-directory) fingerprint single-fingerprint)))))
+
+(defun glyph-scaled-subject-problem (subject environment)
+  (cond ((not (glyph-scaled-subject-p subject)) ":glyph-scaled needs one of the eight UTF-8 xterm subjects")
+        ((not (and (eq :two-level (getf environment :color-class)) (eq :font (getf environment :box-drawing))
+                   (eq :utf-8 (getf environment :reference-encoding))))
+         ":glyph-scaled needs a two-level subject with raster admission")))
+
+(defun glyph-scaled-gate-record (gate reason)
+  (list :route :glyph-scaled :executed nil :report-class :gate-failed :decision :unobservable :gate gate
+        :note reason))
+
+(defun glyph-scaled-reference-disagreements (raster band cells cell-size)
+  (unless (and raster (pixel-images-equal-p raster band))
+    (or (loop for (cluster physical picture) in cells
+              for expected = (and raster (cell-window-pixels raster (glyph-cell-window (list 1 physical)) cell-size))
+              unless (and expected (pixel-images-equal-p expected picture)) collect cluster)
+        (error "scaled glyph reference differs from the raster outside its glyph cells"))))
+
+(defun glyph-scaled-reference-band (stable session row mode spans geometry cell-size background tofu lookup foreground)
+  (glyph-clear session)
+  (apply #'session-send session (glyph-scaled-row-forms row mode spans))
+  (unless (equal (multiple-value-list (session-cpr session)) (glyph-scaled-row-cpr row mode spans))
+    (error "reference ~S ~S has no width proof" mode spans))
+  (let* ((frame (funcall stable "reference"))
+         (columns (second geometry))
+         (band (cell-window-pixels frame (glyph-scaled-band row columns) cell-size))
+         (cells (loop for (column . cluster) in (glyph-scaled-cells spans)
+                      for physical = (if (eq mode :spaced) (1- (* 2 column)) column)
+                      collect (list cluster physical
+                                    (cell-window-pixels frame (glyph-cell-window (list row physical)) cell-size))))
+         (raster (glyph-scaled-render-window (glyph-scaled-band row columns)
+                                             (list (list row mode (glyph-scaled-cells spans)))
+                                             cell-size lookup foreground background)))
+    (unless (and (or (= row 1) (glyph-window-blank-p frame (list :cells 1 1 (1- row) columns) cell-size background))
+                 (or (= row (first geometry))
+                     (glyph-window-blank-p frame (list :cells (1+ row) 1 (first geometry) columns) cell-size background)))
+      (error "reference ~S ~S drew outside its row" mode spans))
+    (unless (glyph-ink-p (mapcar #'third cells) background tofu)
+      (error "reference ~S ~S is blank or tofu" mode spans))
+    (values band
+            (glyph-scaled-reference-disagreements raster band cells cell-size)
+            (two-level-p band foreground background))))
+
+(defun calibrate-glyph-scaled (session case geometry)
+  (let* ((environment *glyph-environment*) (cell-size (getf environment :cell-size))
+         (epoch (session-geometry-epoch session)) (subject (getf *glyph-context* :subject))
+         clause witness timeline)
+    (flet ((absent (control &rest arguments)
+             (return-from calibrate-glyph-scaled (values nil (glyph-scaled-absent (apply #'format nil control arguments))))))
+      (handler-case
+          (multiple-value-setq (clause witness) (glyph-scaled-case-parts case))
+        (error (condition) (absent "invalid scaled glyph test: ~A" condition)))
+      (handler-case (setf timeline (glyph-scaled-check-payload clause witness geometry (glyph-scaled-case-items case)))
+        (error (condition) (absent "invalid scaled glyph test: ~A" condition)))
+      (when environment
+        (let ((problem (glyph-scaled-subject-problem subject environment)))
+          (when problem (absent "~A" problem))))
+      (unless (glyph-ready-environment-p session geometry environment)
+        (absent ":glyph-scaled needs an integral UTF-8 m4-glyph capture profile"))
+      (let ((fg (glyph-rgba-color (getf environment :foreground)))
+            (bg (glyph-rgba-color (getf environment :background)))
+            single lookup scaled-id single-id)
+        (handler-case
+            (progn (setf single (glyph-reviewed-lookup environment))
+                   (multiple-value-setq (lookup scaled-id single-id) (glyph-scaled-reviewed-lookup environment single)))
+          (glyph-evidence-error (condition) (error condition))
+          (error (condition) (absent ":glyph-scaled needs the reviewed 1× and 2× atlases: ~A" condition)))
+        (let* ((blank-plan (plan-glyph-scaled clause geometry cell-size
+                                              (solid-pixel-image (* (second geometry) (first cell-size))
+                                                                 (* (first geometry) (second cell-size)) bg)
+                                              bg :witness witness))
+               (missing (and blank-plan (glyph-scaled-missing-rasters blank-plan lookup))))
+          (unless blank-plan (absent ":glyph-scaled has no 24×80 layout for this clause"))
+          (when missing
+            (absent ":glyph-scaled needs reviewed 1× and 2× rasters for every glyph; missing ~{~{~A ~(~A~)~}~^, ~}"
+                    missing)))
+        (multiple-value-bind (ok reason margins)
+            (glyph-scaled-reachable-gate clause timeline geometry cell-size lookup fg bg :witness witness)
+          (unless ok
+            (return-from calibrate-glyph-scaled
+              (values nil (glyph-scaled-gate-record :reachable-pictures
+                                                    (format nil "pictures indistinguishable: ~(~A~)" reason)))))
+          (handler-case
+              (let ((references (make-hash-table :test #'equal)) (disagreeing nil) (two-level t) plan)
+                (unwind-protect
+                     (multiple-value-bind (blank tofu park-picture marker-picture)
+                         (glyph-calibration-frames
+                          session (ttest-case-id case) geometry cell-size fg bg epoch
+                          (lambda (blank)
+                            (setf plan (plan-glyph-scaled clause geometry cell-size blank bg :witness witness))
+                            (when plan (values (glyph-scaled-plan-park plan) (glyph-scaled-plan-fiducial plan))))
+                          (lambda (stable blank tofu)
+                            (declare (ignore blank))
+                            (let ((row (cdr (first (glyph-scaled-control-band (first (glyph-scaled-plan-controls plan)))))))
+                              (dolist (key (glyph-scaled-reference-requests plan))
+                                (destructuring-bind (mode spans) key
+                                  (multiple-value-bind (band wrong level)
+                                      (glyph-scaled-reference-band stable session row mode spans geometry cell-size
+                                                                   bg tofu lookup fg)
+                                    (setf (gethash key references) band
+                                          disagreeing (union disagreeing wrong :test #'equal)
+                                          two-level (and two-level level))))))))
+                       (when disagreeing
+                         (absent ":glyph-scaled needs 1× raster agreement for every glyph; disagree: ~{~A~^ ~}"
+                                 disagreeing))
+                       (unless two-level (absent ":glyph-scaled needs a two-level subject with raster admission"))
+                       (multiple-value-bind (id relative)
+                           (glyph-write-references
+                            session (list :geometry geometry :cell-size cell-size :epoch epoch :oracles '(:in-frame :raster)
+                                          :route :glyph-scaled :scaled-atlas scaled-id :single-atlas single-id
+                                          :blank (pixels-fingerprint blank) :park (pixels-fingerprint park-picture)
+                                          :fiducial (pixels-fingerprint marker-picture) :tofu (mapcar #'pixels-fingerprint tofu)
+                                          :references (sort (loop for key being the hash-keys of references using (hash-value band)
+                                                                  collect (list key (pixels-fingerprint band)))
+                                                            #'string< :key #'prin1-to-string)))
+                         (values (make-glyph-scaled-ready
+                                  :id id :path relative :cell-size cell-size :foreground fg :background bg
+                                  :blank blank :tofu tofu :park park-picture :fiducial marker-picture
+                                  :references references :lookup lookup :epoch epoch :oracles '(:in-frame :raster)
+                                  :clause clause :witness witness :timeline timeline :plan plan :margin margins)
+                                 nil)))
+                  (apply #'session-send session (append *reset-forms* '((:csi "?25" #\h))))))
+            (glyph-evidence-error (condition) (error condition))
+            (error (condition) (absent "glyph calibration failed: ~A" condition))))))))

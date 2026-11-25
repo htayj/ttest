@@ -555,12 +555,26 @@
         (is = 4 (t::control-function-level entry))
         (is equal '("dec-vt510" "dec-vt520") (t::control-function-present-on entry))
         (is = 3 (length (t::control-function-sources entry)))))
-    (is equal "DECHEM" (t::control-function-name (t::registry-alias-owner catalog "DECHCEM")))
+    (let ((hebrew (t::registry-entry catalog "DECHEM")))
+      (is eq hebrew (t::registry-alias-owner catalog "DECHCEM"))
+      (is = 36 (t::control-function-number hebrew))
+      (is equal '(:csi "?36" #\h) (t::control-function-sequence hebrew))
+      (is = 60 (t::control-function-number (t::registry-entry catalog "DECHCCM"))))
     (let ((entry (t::registry-entry catalog "DECSTUI")))
       (is equal "dec-vt420" (t::control-function-origin entry))
       (is = 4 (t::control-function-level entry))
+      (is equal '(:dcs "!{D...D") (t::control-function-sequence entry))
       (is equal '("dec-vt420" "dec-vt520") (t::control-function-present-on entry)))
-    (dolist (name '("DECARR" "DECATCBM" "DECATCUM" "DECBBSM" "DECCRTST" "DECCTR"
-                    "DECDLDA" "DECECM" "DECES" "DECFWM" "DECHWUM" "DECPS" "DECRPL"
-                    "DECSEST" "DECSIN" "DECSPMA" "DECSTGLT" "DECSZS" "DECSSL"))
+    (loop for (name sequence models) in
+          '(("DECCTR" (:dcs "2$sD...D") ("dec-vt330-vt340" "dec-vt520"))
+            ("DECES" (:csi "&" #\x) ("dec-vt330-vt340" "dec-vt420" "dec-vt520"))
+            ("DECSTGLT" (:csi "Ps)" #\{) ("dec-vt330-vt340" "dec-vt520")))
+          for entry = (t::registry-entry catalog name)
+          do (is equal sequence (t::control-function-sequence entry))
+             (is equal "dec-vt330-vt340" (t::control-function-origin entry))
+             (is = 3 (t::control-function-level entry))
+             (is equal models (t::control-function-present-on entry)))
+    (dolist (name '("DECARR" "DECATCBM" "DECATCUM" "DECBBSM" "DECCRTST"
+                    "DECDLDA" "DECECM" "DECFWM" "DECHWUM" "DECPS" "DECRPL"
+                    "DECSEST" "DECSIN" "DECSPMA" "DECSZS" "DECSSL"))
       (false (t::registry-entry catalog name)))))

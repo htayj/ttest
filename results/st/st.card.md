@@ -1762,7 +1762,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ❔, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1883,7 +1883,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3300,10 +3300,10 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| st | 60% (6/10) | 18.5% (10/54) | 54 | 6 | 4 | 0 | 0 | 44 | 0 | 0 |
+| st | 60% (6/10) | 19.2% (10/52) | 52 | 6 | 4 | 0 | 0 | 42 | 0 | 0 |
 | st (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (4/5, n<10) | 35.7% (5/14) | 14 | 4 | 1 | 0 | 0 | 9 | 0 | 0 |
-| dec-vt100 (own) | — (2/5, n<10) | 29.4% (5/17) | 17 | 2 | 3 | 0 | 0 | 12 | 0 | 0 |
+| dec-vt100 (own) | — (2/5, n<10) | 33.3% (5/15) | 15 | 2 | 3 | 0 | 0 | 10 | 0 | 0 |
 | ecma-48 (own) | — | 0% (0/15) | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/8) | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
 

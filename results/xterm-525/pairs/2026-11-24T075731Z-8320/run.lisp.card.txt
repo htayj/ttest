@@ -1,0 +1,19 @@
+ttest scorecard: xterm-525 412 against dec-vt100
+run 2026-11-24T075731Z-8320  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 28e079e6670eb43cd65f4e4e492f16ab96dafecf
+probe: DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >65;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :refused
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  unobservable     dec-vt100/rendering/decdwl-doubles-glyph-width     draft
+  unobservable     dec-vt100/rendering/decdhl-draws-two-halves        draft

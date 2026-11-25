@@ -47,8 +47,22 @@
 (defparameter *semantic-transient-fields*
   '(:run-id :window-class :app-id :work-root :home :socket :printer-sink))
 
+(defun glyph-profile-metrics-p (value)
+  (and (eql 12 (getf value :font-size)) (eql 96 (getf value :dpi)) (eql 1 (getf value :scale))))
+
+(defun vt100-profile-metrics-p (value)
+  (and (eql 10 (getf value :font-size)) (eql 96 (getf value :dpi)) (eql 1 (getf value :scale))))
+
 (defun canonical-semantic-config (config)
-  (unless (recognized-plist-p config *semantic-config-fields*)
+  (unless (and (recognized-plist-p config (cons :glyph-profile-sha256 *semantic-config-fields*))
+               (if (eq :m4-glyph (getf config :render-profile))
+                   (and (sha256-string-p (getf config :glyph-profile-sha256))
+                        (if (eq :vt100 (getf config :terminal))
+                            (and (vt100-profile-metrics-p config) (equal (getf config :foreground) "bdbdbd"))
+                            (and (glyph-profile-metrics-p config)
+                                 (equal (getf config :foreground) (if (eq :st (getf config :terminal)) "e5e5e5" "ffffff"))))
+                        (equal (getf config :background) "000000"))
+                   (and (not (member :glyph-profile-sha256 config)) (not (eq :vt100 (getf config :terminal))))))
     (error "Unclassified semantic configuration field"))
   (canonical-data
    (loop for (key value) on config by #'cddr
@@ -61,6 +75,28 @@
   '(:schema :terminal :version :package-store :nixpkgs :adapter-rev :semantic-config-sha256
     :display :display-version :renderer :driver-store :font-files :font-size :dpi :scale :palette
     :locale :keyboard-layout :render-profile :cell-size :geometry :crop))
+
+(defparameter *glyph-environment-fields*
+  '(:antialias :hintstyle :freetype-version :box-drawing :reference-encoding :buffer-scale :color-class))
+
+(defun glyph-environment-p (value)
+  (if (eq :vt100 (getf value :terminal))
+      (and (vt100-profile-metrics-p value) (equal '(10 20) (getf value :cell-size))
+           (equal '(24 80) (getf value :geometry)) (equal '(5 5 800 480) (getf value :crop))
+           (null (getf value :antialias)) (null (getf value :hintstyle))
+           (null (getf value :freetype-version)) (eq :rom (getf value :box-drawing))
+           (eq :dec-vt100 (getf value :reference-encoding)) (null (getf value :buffer-scale))
+           (eq :xvfb (getf value :display)) (member (getf value :color-class) '(:two-level :multilevel)))
+      (font-glyph-environment-p value)))
+
+(defun font-glyph-environment-p (value)
+  (and (glyph-profile-metrics-p value) (null (getf value :antialias)) (eq :hintfull (getf value :hintstyle))
+       (let ((version (getf value :freetype-version))) (and (stringp version) (plusp (length version))))
+       (member (getf value :box-drawing) '(:font :builtin :unknown))
+       (member (getf value :reference-encoding) '(:utf-8 :8-bit))
+       (let ((scale (getf value :buffer-scale)))
+         (or (null scale) (and (eq :sway (getf value :display)) (typep scale '(integer 1)))))
+       (member (getf value :color-class) '(:two-level :multilevel))))
 
 (defun positive-integer-list-p (value count)
   (and (proper-list-p value) (= count (length value))
@@ -78,10 +114,14 @@
        (every (lambda (k) (rgb24-string-p (getf record k))) '(:foreground :background))))
 
 (defun environment-p (value)
-  (and (recognized-plist-p value (cons :wire-palette *environment-fields*))
-       (if (eq :common-term (getf value :terminal)) (wire-palette-p (getf value :wire-palette))
-           (not (loop for (field nil) on value by #'cddr thereis (eq field :wire-palette))))
-       (every (lambda (key) (member key value)) *environment-fields*)
+  (and (recognized-plist-p value (list* :wire-palette (append *environment-fields* *glyph-environment-fields*)))
+       (let* ((glyph (eq :m4-glyph (getf value :render-profile)))
+              (bitmap (eq :common-term (getf value :terminal)))
+              (fields (append *environment-fields* (when glyph *glyph-environment-fields*) (when bitmap '(:wire-palette)))))
+         (and (= (length value) (* 2 (length fields)))
+              (loop for (key nil) on value by #'cddr always (member key fields))
+              (or (not bitmap) (wire-palette-p (getf value :wire-palette)))
+              (or (not glyph) (glyph-environment-p value))))
        (eql 1 (getf value :schema)) (keywordp (getf value :terminal))
        (every (lambda (key) (let ((text (getf value key)))
                               (and (stringp text) (plusp (length text)))))
@@ -89,7 +129,7 @@
                 :locale :keyboard-layout))
        (sha256-string-p (getf value :semantic-config-sha256))
        (member (getf value :display) '(:xvfb :sway))
-       (member (getf value :render-profile) '(:m3-static :m3-blink))
+       (member (getf value :render-profile) '(:m3-static :m3-blink :m4-glyph))
        (every (lambda (key) (let ((number (getf value key))) (and (rationalp number) (plusp number))))
               '(:font-size :dpi :scale))
        (positive-integer-list-p (getf value :cell-size) 2)
@@ -103,7 +143,10 @@
               (every (lambda (font) (and (proper-list-p font) (= 2 (length font))
                                         (stringp (first font)) (not (find #\/ (first font)))
                                         (sha256-string-p (second font)))) fonts)))
-       (palette16-p (getf value :palette))))
+       (let ((palette (getf value :palette)))
+         (if (eq :vt100 (getf value :terminal))
+             (and (eq :m4-glyph (getf value :render-profile)) (null palette))
+             (palette16-p palette)))))
 
 (defun environment-fingerprint (environment)
   (unless (environment-p environment) (error "Incomplete or invalid capture environment"))
@@ -120,13 +163,15 @@
     (let* ((png (pngload:load-file path :flatten t))
            (data (pngload:data png))
            (channels (/ (length data) (* width height)))
+           (gray-scale (if (eq :greyscale (pngload:color-type png))
+                           (/ 255 (1- (ash 1 (pngload:bit-depth png)))) 1))
            (rgba (make-array (* width height 4) :element-type '(unsigned-byte 8))))
       (unless (member channels '(1 2 3 4)) (error "Invalid PNG channels"))
       (dotimes (pixel (* width height))
         (let ((source (* pixel channels)) (target (* pixel 4)))
           (dotimes (channel 3)
             (setf (aref rgba (+ target channel))
-                  (aref data (+ source (if (<= channels 2) 0 channel)))))
+                  (* gray-scale (aref data (+ source (if (<= channels 2) 0 channel))))))
           (setf (aref rgba (+ target 3))
                 (if (evenp channels) (aref data (+ source (1- channels))) 255))))
       (make-pixel-image :width width :height height :rgba rgba))))
@@ -176,6 +221,10 @@
                                                   palette)))))
                                  (position (reduce #'max counts) counts))))))
 
+(defun rgba-at-equal-p (left right offset &optional (right-offset offset))
+  (loop for channel below 4
+        always (= (aref left (+ offset channel)) (aref right (+ right-offset channel)))))
+
 (defun compare-pixel-images (baseline actual method &key cell-size palette)
   (unless (and (= (pixel-image-width baseline) (pixel-image-width actual))
                (= (pixel-image-height baseline) (pixel-image-height actual)))
@@ -183,9 +232,7 @@
   (ecase method
     (:rgba-exact
      (let ((different (loop for offset from 0 below (length (pixel-image-rgba baseline)) by 4
-                            unless (loop for channel below 4
-                                         always (= (aref (pixel-image-rgba baseline) (+ offset channel))
-                                                   (aref (pixel-image-rgba actual) (+ offset channel))))
+                            unless (rgba-at-equal-p (pixel-image-rgba baseline) (pixel-image-rgba actual) offset)
                               collect (/ offset 4))))
        (values (if different :visual-mismatch :visual-match) different)))
     (:palette-cells
@@ -290,3 +337,69 @@
           (when (= attempt 3) (error "Capture remained blank after bounded retries"))
           (funcall pause (nth attempt '(100 200 400)))
           (incf attempt))))))
+
+(defun pixel-image-size-equal-p (left right)
+  (and (= (pixel-image-width left) (pixel-image-width right))
+       (= (pixel-image-height left) (pixel-image-height right))))
+
+(defun pixel-images-equal-p (left right)
+  (and (pixel-image-size-equal-p left right)
+       (equalp (pixel-image-rgba left) (pixel-image-rgba right))))
+
+(defun differing-pixel-count (left right &optional region)
+  (when region
+    (setf left (pixel-region left region) right (pixel-region right region)))
+  (unless (pixel-image-size-equal-p left right) (error "Image dimensions differ"))
+  (let ((a (pixel-image-rgba left)) (b (pixel-image-rgba right)))
+    (loop for offset from 0 below (length a) by 4 count (not (rgba-at-equal-p a b offset)))))
+
+(defun cell-window-pixels (image window cell-size)
+  (pixel-region image (cell-region-pixels window cell-size)))
+
+(defun background-only-p (image background &optional region)
+  (not (pixel-image-nonblank-p image background region)))
+
+(defun two-level-p (image foreground background)
+  (let ((rgba (pixel-image-rgba image))
+        (fg (coerce foreground 'vector)) (bg (coerce background 'vector)))
+    (loop for offset from 0 below (length rgba) by 4
+          always (or (rgba-at-equal-p rgba fg offset 0) (rgba-at-equal-p rgba bg offset 0)))))
+
+(defun solid-pixel-image (width height color)
+  (let ((rgba (make-array (* 4 width height) :element-type 'octet))
+        (pixel (coerce color 'vector)))
+    (loop for offset from 0 below (length rgba) by 4 do (replace rgba pixel :start1 offset))
+    (make-pixel-image :width width :height height :rgba rgba)))
+
+(defun read-pbm-mask (stream)
+  (labels ((white-p (byte) (member byte '(9 10 11 12 13 32)))
+           (content-byte ()
+             (loop for byte = (read-byte stream nil) do
+               (cond ((null byte) (return nil))
+                     ((= byte 35)
+                      (loop for next = (read-byte stream nil) until (or (null next) (= next 10))))
+                     ((not (white-p byte)) (return byte)))))
+           (token ()
+             (let ((first (or (content-byte) (error "Incomplete PBM header"))))
+               (coerce (loop for byte = first then (read-byte stream nil)
+                             until (or (null byte) (white-p byte)) collect (code-char byte)) 'string))))
+    (let* ((magic (token))
+           (width (parse-integer (token))) (height (parse-integer (token))))
+      (unless (and (member magic '("P1" "P4") :test #'string=)
+                   (<= 1 width 8192) (<= 1 height 8192) (<= (* width height) 16777216))
+        (error "Invalid PBM format or dimensions"))
+      (let ((mask (make-array (list height width) :element-type 'bit))
+            (plain (string= magic "P1")))
+        (dotimes (y height)
+          (if plain
+              (dotimes (x width)
+                (setf (aref mask y x) (case (content-byte) (48 0) (49 1) (otherwise (error "Invalid PBM bit")))))
+              (loop for start from 0 below width by 8 for byte = (read-byte stream)
+                    do (loop for x from start below (min width (+ start 8))
+                             do (setf (aref mask y x) (ldb (byte 1 (- 7 (- x start))) byte))))))
+        (when (if plain (content-byte) (read-byte stream nil)) (error "Trailing PBM raster data"))
+        mask))))
+
+(defun load-pbm (path)
+  (with-open-file (stream path :element-type 'octet)
+    (read-pbm-mask stream)))

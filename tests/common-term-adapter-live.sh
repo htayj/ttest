@@ -20,7 +20,7 @@ export CL_SOURCE_REGISTRY="$root/"
 run_display() {
     until awk '/^full / {split($2,n,"="); exit !(n[2]<=5)}' /proc/pressure/memory &&
           awk '/^MemAvailable:/ {exit !($2>=4194304)}' /proc/meminfo; do sleep 1; done
-    bash "$root/scripts/e2e-display.sh" "$out/$1" 290 299 "$TTEST_E2E_FONTCONFIG" "${@:2}"
+    python3 -I "$root/scripts/e2e-dispatch.py" --runners 1 -- bash "$root/scripts/e2e-display.sh" "$out/$1" 310 319 "$TTEST_E2E_FONTCONFIG" "${@:2}"
 }
 run_display display -- sbcl --script "$root/tests/common-term-adapter-live.lisp" "$out/"
 run_display no-xres --without-x-resource -- bash "$root/tests/common-term-adapter-live.sh" --check-no-xres

@@ -16,17 +16,17 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt102                    90.5% (38/42)      91.3% (42/46)       46    38     4     0     0     4     0     0
+  dec-vt102                    90.2% (37/41)      93.2% (41/44)       44    37     4     0     0     3     0     0
   dec-vt102 (own)              81.8% (9/11)       100% (11/11)        11     9     2     0     0     0     0     0
-  dec-vt100 (own)              — (9/9, n<10)      69.2% (9/13)        13     9     0     0     0     4     0     0
+  dec-vt100 (own)              — (8/8, n<10)      72.7% (8/11)        11     8     0     0     0     3     0     0
   ecma-48 (own)                100% (16/16)       100% (16/16)        16    16     0     0     0     0     0     0
   ecma-35 (own)                — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
   dec-vt52 (own)               — (0/2, n<10)      100% (2/2)           2     0     2     0     0     0     0     0
   by DEC level (DA1 claims Level 2)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 90.2% (37/41)      91.1% (41/45)       45    37     4     0     0     4     0     0
+  L1 dec-vt102                 90% (36/40)        93.0% (40/43)       43    36     4     0     0     3     0     0
   L2 dec-vt220                 — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
-  cumulative L1–L2             90.5% (38/42)      91.3% (42/46)       46    38     4     0     0     4     0     0
+  cumulative L1–L2             90.2% (37/41)      93.2% (41/44)       44    37     4     0     0     3     0     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
@@ -90,11 +90,11 @@ behaviours
   pass             dec-vt100/cursor/cuf-stops-at-right-margin         Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cub-stops-at-left-margin          Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cursor-moves-treat-zero-as-one    Awaiting re-verification (recorded: verified)
-  pass             dec-vt100/cursor/cursor-moves-never-scroll         verified-provisional
+  pass             dec-vt100/cursor/cursor-moves-never-scroll         Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/cursor/bs-stops-at-left-margin           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/vt-and-ff-act-as-line-feed        Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/decsc-saves-cursor-position       Awaiting re-verification (recorded: verified)
-  unobservable     dec-vt100/cursor/decsc-saves-graphic-rendition     verified-provisional
+  unobservable     dec-vt100/cursor/decsc-saves-graphic-rendition     Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/cursor/decsc-saves-character-set         verified-provisional
   pass             dec-vt100/cursor/decsc-saves-origin-mode           Awaiting re-verification (recorded: verified)
   pass             dec-vt100/erase/ed-leaves-cursor-in-place          Awaiting re-verification (recorded: verified)

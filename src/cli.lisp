@@ -11,7 +11,10 @@
                  (engine-only development loop; writes only outside any git work tree)
        ttest e2e --terminal NAME --standard ID --out PATH [--subject ID] [--include-draft]
                  [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS]
-                 [--watchdog SECONDS] [--case ID ...]
+                 [--watchdog SECONDS] [--case ID ...] [--render-profile m3-static|m3-blink|m4-glyph]
+       ttest glyph-atlas build|check [--scaled] [--out DIR]
+       ttest vt100-chart build|check
+       ttest glyph-counts [--root DIR]
        ttest e2e-baseline --from RUN --repeat RUN --review FILE --test ID --snapshot NAME
                           --region TOP,LEFT,BOTTOM,RIGHT --site DIR [--method rgba-exact|palette-cells]
        ttest validate
@@ -129,37 +132,49 @@
   (destructuring-bind (&optional (rows 24) (cols 80)) (getf (subject-config subject) :geometry)
     (list :rows rows :cols cols)))
 
-(defparameter *backends* '("tty" "ghostty-vt" "common-term-engine"))
+(defvar *backend-transports* nil)
 
-(defun run-backend-name (subject options)
+(defun register-backend-transport (backend constructor)
+  (unless (and (keywordp backend) (functionp constructor)) (error "Invalid transport: ~S" backend))
+  (setf *backend-transports* (acons backend constructor (remove backend *backend-transports* :key #'car))))
+
+(register-backend-transport :tty
+  (lambda (subject options)
+    (declare (ignore subject))
+    (make-instance 'tty-transport :path (getf options :tty "/dev/tty"))))
+
+(register-backend-transport :ghostty-vt
+  (lambda (subject options)
+    (declare (ignore options))
+    (load-quietly "ttest/ghostty-vt")
+    (apply #'make-instance (find-class 'ghostty-vt-transport) (library-geometry-initargs subject))))
+
+(register-backend-transport :common-term-engine
+  (lambda (subject options)
+    (apply #'make-instance 'common-term-engine-transport :lock-root (getf options :lock-root)
+           (append (loop for key in '(:source :cache :log :dev)
+                         when (getf options key) append (list key (getf options key)))
+                   (library-geometry-initargs subject)))))
+
+(defun backend-entry-name (entry) (catalog-id (car entry)))
+
+(defun run-backend-entry (subject options)
   (let* ((declared (catalog-id (getf (subject-config subject) :backend :tty)))
-         (backend (or (getf options :backend) declared)))
-    (unless (member backend *backends* :test #'string=)
-      (usage-fail "--backend must be ~{~A~^ or ~}, not ~A" *backends* backend))
+         (backend (or (getf options :backend) declared))
+         (entry (find backend *backend-transports* :key #'backend-entry-name :test #'string=)))
+    (unless entry
+      (usage-fail "--backend must be ~{~A~^ or ~}, not ~A" (mapcar #'backend-entry-name (reverse *backend-transports*)) backend))
     (unless (string= backend declared)
       (usage-fail "subject ~A runs on the ~A backend; --backend ~A would file another terminal's results under it"
                   (subject-id subject) declared backend))
     (when (and (getf options :tty) (string/= backend "tty"))
       (usage-fail "--tty goes with the tty backend, not ~A" backend))
-    backend))
+    entry))
 
 (defun backend-transport (catalog options)
   (let* ((subject (find-subject catalog (getf options :subject)))
-         (backend (run-backend-name subject options)))
-    (cond ((string= backend "tty")
-           (values (make-instance 'tty-transport :path (getf options :tty "/dev/tty")) :tty))
-          ((string= backend "ghostty-vt")
-           (load-quietly "ttest/ghostty-vt")
-           (values (apply #'make-instance (find-class 'ghostty-vt-transport)
-                          (library-geometry-initargs subject))
-                   :ghostty-vt))
-          ((string= backend "common-term-engine")
-           (values (apply #'make-instance 'common-term-engine-transport
-                          :lock-root (catalog-root catalog)
-                          (append (loop for key in '(:source :cache :log :dev)
-                                        when (getf options key) append (list key (getf options key)))
-                                  (library-geometry-initargs subject)))
-                   :common-term-engine)))))
+         (entry (run-backend-entry subject options)))
+    (values (funcall (cdr entry) subject (list* :lock-root (catalog-root catalog) options)) (car entry))))
 
 (defun perform-run (catalog options run-id timeout out)
   (let* ((root (catalog-root catalog))
@@ -787,6 +802,41 @@
       (prune-runs (load-catalog root) root :delete (getf options :delete)))
     0))
 
+(defun command-glyph-atlas (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments :flags '("scaled") :options '("out"))
+    (expect-positionals positionals 1 "glyph-atlas")
+    (let* ((operation (first positionals))
+           (fonts (uiop:getenv "TTEST_E2E_FONT_DIR"))
+           (root (if (getf options :out)
+                     (uiop:ensure-directory-pathname (user-pathname (getf options :out)))
+                     (merge-pathnames "goldens/glyph-atlas/" (system-root)))))
+      (unless (member operation '("build" "check") :test #'equal)
+        (usage-fail "glyph-atlas expects build or check"))
+      (unless (and fonts (uiop:directory-exists-p fonts))
+        (usage-fail "TTEST_E2E_FONT_DIR is required"))
+      (format t "~A~%" (funcall (if (string= operation "build") #'glyph-atlas-build #'glyph-atlas-check)
+                                 root (uiop:ensure-directory-pathname fonts) :scaled (getf options :scaled)))
+      0)))
+
+(defun command-vt100-chart (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments)
+    (declare (ignore options))
+    (expect-positionals positionals 1 "vt100-chart")
+    (let ((operation (first positionals)) (root (merge-pathnames "goldens/vt100-chart/" (system-root))))
+      (unless (member operation '("build" "check") :test #'equal)
+        (usage-fail "vt100-chart expects build or check"))
+      (format t "~A~%" (if (string= operation "build") (vt100-chart-build root) (vt100-chart-check root)))
+      0)))
+
+(defun command-glyph-counts (arguments)
+  (multiple-value-bind (positionals options) (parse-arguments arguments :options '("root"))
+    (expect-positionals positionals 0 "glyph-counts")
+    (let* ((directory (getf options :root))
+           (catalog (if directory (load-catalog (uiop:ensure-directory-pathname (user-pathname directory)))
+                        (load-catalog))))
+      (call-with-data-printing (lambda () (write (glyph-counts catalog)) (terpri)))))
+  0)
+
 (defun dispatch-command (argv)
   (let ((command (first argv))
         (arguments (rest argv)))
@@ -801,6 +851,9 @@
           ((string= command "score") (command-score arguments))
           ((string= command "known") (command-known arguments))
           ((string= command "library") (command-library arguments))
+          ((string= command "glyph-counts") (command-glyph-counts arguments))
+          ((string= command "glyph-atlas") (command-glyph-atlas arguments))
+          ((string= command "vt100-chart") (command-vt100-chart arguments))
           ((string= command "e2e-baseline") (command-e2e-baseline arguments))
           ((string= command "report") (command-report arguments))
           ((string= command "prune-runs") (command-prune-runs arguments))
@@ -851,7 +904,9 @@
         (trace-mark :plan-validated)
         (unwind-protect
              (multiple-value-bind (unopened backend) (backend-transport catalog options)
-               (unless (eq backend :tty) (usage-fail "selected-case child requires tty"))
+               (unless (eq backend (getf (find-e2e-adapter (getf plan :adapter)) :backend))
+                 (usage-fail "Selected-case transport does not match the adapter"))
+               (when (eq (getf plan :adapter) :vt100) (setf (tty-transport-flow-control unopened) t))
                (with-transport (transport unopened)
                  (trace-mark :transport-open :winsize (transport-dimensions transport))
                  (setf controller (open-control (subseq address 5) (getf plan :instance) '(24 80) :timeout 30
@@ -866,10 +921,11 @@
                                 :goldens-directory (merge-pathnames "goldens/" (catalog-root catalog))))
                         (standard (find-standard catalog (getf options :standard)))
                         (session (make-instance 'session :transport transport :controller controller
+                                                       :timeout (if (eq (getf plan :adapter) :vt100) 15 1.0)
                                                        :geometry-epoch (controller-geometry-epoch controller)
                                                        :capture (make-capture :run-file out)
                                                        :encoding (find-encoding (standard-encoding standard))))
-                        (geometry (if (eq (getf plan :adapter) :st)
+                        (geometry (if (member (getf plan :adapter) '(:st :vt100))
                                       (probe-size-by-cpr session) (probe-window-size session)))
                         (winsize (transport-dimensions transport)))
                    (unless (and (equal (getf admission :plan-hash) (e2e-data-hash plan))
@@ -882,12 +938,13 @@
                                :include-draft (getf options :include-draft) :max-level (getf options :max-level)
                                :prerequisite-outcomes prerequisites :run-id (getf plan :instance)
                                :environment (getf admission :environment)
+                               :semantic-config (getf (getf admission :admission) :semantic-config)
                                :e2e (list :schema 1 :plan-hash (e2e-data-hash plan) :aggregate (getf plan :run)
                                           :launch-sha256 (getf plan :launch-sha256)
                                           :raw-config-hashes (mapcar (lambda (item) (list (file-namestring (first item)) (second item)))
                                                                      (getf plan :raw-config-hashes))
                                           :startup (list :geometry geometry :winsize winsize
-                                                         :geometry-source (if (eq (getf plan :adapter) :st) :cpr-and-winsize :18t))
+                                                         :geometry-source (if (member (getf plan :adapter) '(:st :vt100)) :cpr-and-winsize :18t))
                                           :replay (getf plan :replay) :source-hash (getf plan :source-hash)))))
                      (trace-mark :case-finished :note (result-note (first (run-results run))))
                      (write-run run out)
@@ -959,8 +1016,13 @@
            (watchdog (second limits))
            (profile (option-keyword (getf options :render-profile "m3-static")))
            (fonts (uiop:getenv "TTEST_E2E_FONT_DIR"))
-           (fontconfig (merge-pathnames "fonts.conf" work)))
-      (unless (member profile '(:m3-static :m3-blink)) (usage-fail "unknown render profile"))
+           (fontconfig (if (eq profile :m4-glyph)
+                           (let ((pinned (uiop:getenv "TTEST_E2E_GLYPH_FONTCONFIG")))
+                             (unless (and pinned (probe-file pinned))
+                               (usage-fail "TTEST_E2E_GLYPH_FONTCONFIG is required"))
+                             (truename pinned))
+                           (merge-pathnames "fonts.conf" work))))
+      (unless (member profile '(:m3-static :m3-blink :m4-glyph)) (usage-fail "unknown render profile"))
       (unless (and fonts (probe-file fonts)) (usage-fail "TTEST_E2E_FONT_DIR is required"))
       (e2e-check-subject adapter subject)
       (find-standard catalog standard)
@@ -981,9 +1043,10 @@
                         :fontconfig (namestring fontconfig) :render-profile profile))
              (context (make-e2e-context :work-directory (merge-pathnames "display/" work)
                                        :display-base base :display-maximum maximum :fontconfig fontconfig)))
-        (write-text-file fontconfig
-                         (format nil "<?xml version=\"1.0\"?><!DOCTYPE fontconfig SYSTEM \"urn:fontconfig:fonts.dtd\"><fontconfig><dir>~A</dir><cachedir>~A</cachedir></fontconfig>"
-                                 (xml-escape fonts) (xml-escape (namestring (merge-pathnames "font-cache/" work)))))
+        (unless (eq profile :m4-glyph)
+          (write-text-file fontconfig
+                           (format nil "<?xml version=\"1.0\"?><!DOCTYPE fontconfig SYSTEM \"urn:fontconfig:fonts.dtd\"><fontconfig><dir>~A</dir><cachedir>~A</cachedir></fontconfig>"
+                                   (xml-escape fonts) (xml-escape (namestring (merge-pathnames "font-cache/" work))))))
         (write-data-forms (list job) job-path :if-exists :error)
         (call-with-error-file
          out
@@ -1003,6 +1066,8 @@
                (publish-e2e-generation run repeat out catalog known)))))))))
 
 (defun publish-e2e-generation (run repeat out catalog known &key before-completion)
+  (when (or (glyph-scaled-fixture-run-p run) (and repeat (glyph-scaled-fixture-run-p repeat)))
+    (control-fail "Delivery-mutation fixture runs cannot be published"))
   (unless (and (getf (run-e2e run) :admitted) (eq :verified (getf (run-e2e run) :cleanup))
                (environment-p (run-environment run)))
     (control-fail "Cannot publish an unadmitted or unclean E2E generation"))

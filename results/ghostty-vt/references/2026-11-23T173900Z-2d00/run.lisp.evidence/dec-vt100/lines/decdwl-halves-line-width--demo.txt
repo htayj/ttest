@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 1
++--------------------------------------------------------------------------------+
+|Double-width lines hold half as many characters                                 |
+|                                                                                |
+|Row 5 was made double-width. On each of rows 5 and 7, Z was written after a     |
+|jump to column 999, so it marks the last position of its line.                  |
+|WIDE LETTERS                                                                   Z|
+|                                                                                |
+|ordinary line                                                                  Z|
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

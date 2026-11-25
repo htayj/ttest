@@ -1,0 +1,116 @@
+(in-package #:ttest)
+
+(defun scope-digest (data)
+  (sha256-octets (sb-ext:string-to-octets
+                  (with-output-to-string (stream)
+                    (call-with-data-printing (lambda () (write data :stream stream))))
+                  :external-format :utf-8)))
+
+(defun declaration-scopes (catalog subject standard &optional
+                            (entries (effective-behaviours catalog standard :bindings (subject-claim-bindings subject standard))))
+  (let* ((binding (find standard (getf (subject-config subject) :claim-bindings)
+                        :test #'equal :key (lambda (row) (catalog-id (first row)))))
+         (values (subject-claim-bindings subject standard))
+         (binding-pin (scope-digest (list :binding-v1 (subject-id subject) standard
+                                          (not (null (member standard (subject-declared-claims subject) :test #'equal)))
+                                          (not (null binding))
+                                          (sort (loop for (key value) on values by #'cddr collect (list key value))
+                                                #'string< :key #'first))))
+         (order (linearize catalog standard :edge-holds-p (lambda (edge) (when-holds-p (edge-when edge) values)))))
+    (loop for entry in entries for id = (behaviour-id (resolved-behaviour entry))
+          for overrides = (applicable-overrides catalog id order)
+          for context = (resolved-context entry)
+          collect (list id binding-pin
+                        (scope-digest
+                         (list :override-v1 id (first overrides)
+                               (and context (list (edge-under context) (edge-enter context) (edge-exit context)))
+                               (loop for field in (list #'override-tests #'override-plain-title #'override-explain
+                                                        #'override-you-should-see #'override-exemplar)
+                                     for provider = (find-if field overrides)
+                                     collect (and provider (list (override-in provider) (funcall field provider))))))))))
+
+(defun scope-override-path-p (path)
+  (and (stringp path) (uiop:string-prefix-p "standards/" path)
+       (= 2 (count #\/ path)) (uiop:string-suffix-p path "/overrides.lisp")))
+
+(defun revision-scope-pins (revision subject-path)
+  (let* ((standards (witnessed-revision-blob revision "standards"))
+         (index (witnessed-revision-blob revision "standards/index.lisp"))
+         (subject (witnessed-revision-blob revision subject-path)))
+    (when (and index subject)
+      (multiple-value-bind (dirs present) (gethash (list :directories standards) *reference-trees*)
+        (when present
+          (list* (list "standards/index.lisp" index) (list subject-path subject)
+                 (loop for (name . tree) in dirs
+                       for entries = (multiple-value-bind (entries known) (gethash tree *reference-trees*)
+                                       (unless known (return-from revision-scope-pins nil))
+                                       entries)
+                       for blob = (cdr (assoc "overrides.lisp" entries :test #'equal))
+                       when blob collect (list (format nil "standards/~A/overrides.lisp" name) blob))))))))
+
+(defun run-scope-pins (run)
+  (let* ((pins (getf (run-e2e run) :pins))
+         (catalog (getf pins :catalog))
+         (subject-path (format nil "subjects/~A.lisp" (run-subject run))))
+    (unless (control-basename-p (run-subject run)) (return-from run-scope-pins nil))
+    (cond (catalog
+           (when (and (equal (getf pins :subject) (run-subject run))
+                      (equal (getf pins :standard) (run-standard-id run))
+                      (assoc "standards/index.lisp" catalog :test #'equal)
+                      (assoc subject-path catalog :test #'equal))
+             (loop for (path digest) in catalog
+                   when (or (equal path subject-path) (equal path "standards/index.lisp") (scope-override-path-p path))
+                     collect (progn (unless (sha256-string-p digest) (return-from run-scope-pins nil))
+                                    (list path digest)))))
+          (t (revision-scope-pins (run-catalog-rev run) subject-path)))))
+
+(defun portable-scope-files (root)
+  (let ((files (make-id-table)))
+    (dolist (file (and root (sorted-files root "standards/reference-scope/*.source")))
+      (let ((bytes (read-octets file)))
+        (setf (gethash (sha256-octets bytes) files) file
+              (gethash (git-object-id :blob bytes) files) file)))
+    files))
+
+(defun make-scope-reader (current root hash-file)
+  (let ((archives (portable-scope-files root)) (declarations (make-id-table))
+        (snapshots (make-id-table)) (runs (make-hash-table)) (scopes (make-id-table)))
+    (labels ((source-file (path digest)
+               (or (gethash digest archives)
+                   (and (e2e-safe-relative-path-p path)
+                        (probe-file (merge-pathnames path root))
+                        (equal digest (funcall hash-file path (if (sha256-string-p digest) :sha256 :git)))
+                        (merge-pathnames path root))))
+             (snapshot (pins)
+               (when pins
+                 (or (gethash pins snapshots)
+                     (let ((catalog (make-catalog :behaviours-by-home (catalog-behaviours-by-home current))))
+                       (loop for (path digest) in pins for file = (source-file path digest)
+                             unless file do (return-from snapshot nil)
+                             do (dolist (item (or (gethash digest declarations)
+                                                  (setf (gethash digest declarations)
+                                                        (mapcar (lambda (form) (parse-data-form form file)) (read-data-file file)))))
+                                  (unless (typep item (cond ((equal path "standards/index.lisp") 'standard)
+                                                            ((scope-override-path-p path) 'override)
+                                                            (t 'subject)))
+                                    (return-from snapshot nil))
+                                  (catalog-add catalog item)))
+                       (unless (catalog-duplicates catalog) (setf (gethash pins snapshots) catalog))))))
+             (rows (catalog run)
+               (when catalog
+                 (let ((key (list catalog (run-subject run) (run-standard-id run))))
+                   (multiple-value-bind (rows known) (gethash key scopes)
+                     (if known rows
+                         (setf (gethash key scopes)
+                               (declaration-scopes catalog (find-subject catalog (run-subject run)) (run-standard-id run)))))))))
+      (lambda (run id)
+        (handler-case
+            (let* ((now (assoc id (rows current run) :test #'equal))
+                   (old (assoc id (or (run-declaration-scopes run)
+                                      (multiple-value-bind (rows known) (gethash run runs)
+                                        (if known rows (setf (gethash run runs) (rows (snapshot (run-scope-pins run)) run)))))
+                               :test #'equal)))
+              (cond ((not old) :unproven) ((not now) :not-selected)
+                    ((not (equal (second old) (second now))) :binding)
+                    ((not (equal (third old) (third now))) :override)))
+          (ttest-error () :unproven))))))

@@ -4,20 +4,22 @@ root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 work=$(mktemp -d "${1:?usage: script-harnesses.sh SCRATCH-DIRECTORY}/harnesses.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"
-cp "$root"/scripts/{run-common,run-xterm,run-tmux,run-ghostty-vt,reference-runs}.sh "$work/scripts/"
+cp "$root"/scripts/{run-common,run-xterm,run-tmux,run-ghostty-vt,reference-runs,exemplars,run-mame}.sh "$work/scripts/"
+printf 'import sys\nsys.exit(sys.argv[1:] != ["--check"])\n' >"$work/scripts/e2e-dispatch.py"
 cp "$root"/subjects/xterm-{102,220-8bit,525}.lisp "$work/subjects/"
 cp "$root"/subjects/tmux-in-xterm.conf "$work/subjects/"
 cat >"$work/mocks/xvfb-run" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
 printf '%s\n' "$@" >>"$HARNESS_LOG"
-shift 3
-export DISPLAY=:mock
+[ "$1" = -a ] && [ "$2" = -n ] && [ "$4" = -s ] || exit 64
+export DISPLAY=":$3"
+shift 5
 exec "$@"
 SH
 cat >"$work/mocks/xdotool" <<'SH'
 #!/usr/bin/env bash
-if [ "${DISPLAY:-}" = :small ]; then
+if [ "${DISPLAY:-}" = :311 ]; then
   echo '640 480'
 else
   echo '1280 1024'
@@ -61,13 +63,36 @@ if [ ! -x /usr/bin/env ]; then
   done
 fi
 export PATH="$work/mocks:$PATH" HARNESS_LOG="$work/invocations" TTEST_LOG="$work/ttest-invocations"
+export TTEST_E2E_DISPLAY_MIN=310
 unset DISPLAY
+mv "$work/scripts/e2e-dispatch.py" "$work/scripts/e2e-dispatch.stub"
+cp "$root/scripts/e2e-dispatch.py" "$work/scripts/"
+for launcher in run-xterm run-tmux reference-runs exemplars; do
+  status=0
+  env -u TTEST_DISPATCH_PID "$work/scripts/$launcher.sh" dec-vt520 >"$work/unleased.log" 2>&1 || status=$?
+  [ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
+done
+status=0
+env -u TTEST_DISPATCH_PID "$work/scripts/run-mame.sh" vt52 >"$work/unleased.log" 2>&1 || status=$?
+[ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
+[ ! -e "$HARNESS_LOG" ] || exit 1
+[ ! -e "$TTEST_LOG" ] || exit 1
+mv "$work/scripts/e2e-dispatch.stub" "$work/scripts/e2e-dispatch.py"
+for launcher in run-xterm run-tmux; do
+  status=0
+  DISPLAY=:0 "$work/scripts/$launcher.sh" >"$work/foreign.log" 2>&1 || status=$?
+  [ "$status" = 70 ] && rg -q 'owned display' "$work/foreign.log" || { cat "$work/foreign.log" >&2; exit 1; }
+done
+[ ! -e "$HARNESS_LOG" ] || exit 1
+[ ! -e "$TTEST_LOG" ] || exit 1
 "$work/scripts/run-xterm.sh" xterm-220-8bit dec-vt220 -- --max-level 2 >"$work/run.log"
 rg -q -- '-screen 0 1280x1024x24' "$HARNESS_LOG"
+rg -qx -- '-n' "$HARNESS_LOG"
+rg -qx 310 "$HARNESS_LOG"
 rg -q '^LANG=C$' "$HARNESS_LOG"
 rg -q '^\*utf8: 0$' "$HARNESS_LOG"
 rg -q '^\*c132: true$' "$HARNESS_LOG"
-DISPLAY=:small "$work/scripts/run-xterm.sh" xterm-220-8bit dec-vt220 >"$work/small-display.log"
+DISPLAY=:311 "$work/scripts/run-xterm.sh" xterm-220-8bit dec-vt220 >"$work/small-display.log"
 [ "$(rg -c -- '-screen 0 1280x1024x24' "$HARNESS_LOG")" = 2 ]
 status=0
 "$work/scripts/reference-runs.sh" dec-vt520 >"$work/reference.log" 2>&1 || status=$?
@@ -81,7 +106,7 @@ TTEST_INCLUDE_DRAFT=0 "$work/scripts/run-xterm.sh" xterm-525 dec-vt520 >"$work/v
 ! rg -q -- '^--include-draft$' "$TTEST_LOG"
 : >"$TTEST_LOG"
 : >"$HARNESS_LOG"
-TTEST_INCLUDE_DRAFT=0 "$work/scripts/run-tmux.sh" ecma-48 >"$work/tmux.log"
+DISPLAY=:310 TTEST_INCLUDE_DRAFT=0 "$work/scripts/run-tmux.sh" ecma-48 >"$work/tmux.log"
 rg -q '^ecma-48$' "$TTEST_LOG"
 ! rg -q -- '^--include-draft$' "$TTEST_LOG"
 rg -q '^\*c132: true$' "$HARNESS_LOG"
@@ -161,3 +186,33 @@ print('evidence inventory checks passed: 17')
 PY
 
 python3 -IB "$root/tests/ci-compare.py" "$work"
+python3 -IB "$root/tests/ci-acquire.py"
+
+mkdir -p "$work/sim/bin" "$work/sim-flat/bin"
+cat >"$work/mocks/nix" <<'SH'
+#!/usr/bin/env bash
+set -eu
+case "$2" in
+  *'#terminal-simulator') printf '%s\n' "$VT100_TEST_ROOT/sim" ;;
+  *'#terminal-simulator-flat') printf '%s\n' "$VT100_TEST_ROOT/sim-flat" ;;
+  *) exit 2 ;;
+esac
+SH
+cat >"$work/sim-flat/bin/vt100" <<'SH'
+#!/usr/bin/env bash
+printf '%s\n' "$0" "$@"
+SH
+chmod +x "$work/mocks/nix" "$work/sim-flat/bin/vt100"
+if [ ! -x /usr/bin/env ]; then
+  for script in "$work/mocks/nix" "$work/sim-flat/bin/vt100"; do
+    sed -i "1s|^#!/usr/bin/env bash|#!$(command -v bash)|" "$script"
+  done
+fi
+export VT100_TEST_ROOT="$work"
+unset TTEST_TERMINAL_SIMULATOR
+[ "$(bash "$root/scripts/run-vt100" --print-path)" = "$work/sim/bin/vt100" ]
+[ "$(bash "$root/scripts/run-vt100" --render-profile m3-static --print-path)" = "$work/sim/bin/vt100" ]
+export TTEST_TERMINAL_SIMULATOR="$work/custom-crt"
+[ "$(bash "$root/scripts/run-vt100" --print-path)" = "$work/custom-crt" ]
+[ "$(bash "$root/scripts/run-vt100" --render-profile m4-glyph -- probe 'one argument')" = \
+  "$(printf '%s\n' "$work/sim-flat/bin/vt100" -- probe 'one argument')" ]

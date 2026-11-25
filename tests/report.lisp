@@ -5,10 +5,7 @@
 (defun report-catalog ()
   (let ((catalog (scorecard-fixture-text (fixture-catalog))))
     (setf (t::behaviour-exemplar (t::find-behaviour catalog "ecma-48/cursor/cup"))
-          '(:system :xterm-102 :caveat "Fixture caveat.")
-          (t::override-exemplar (t::find-override catalog "dec-vt100/reports/da1-vt100-parameters"
-                                                  "dec-vt102"))
-          '(:system :xterm-102 :caveat "Fixture stand-in."))
+          '(:system :xterm-102 :caveat "Fixture caveat."))
     catalog))
 
 (defun report-run (catalog subject run-id &rest fake-initargs)
@@ -669,6 +666,7 @@
                  (let* ((result (t::make-result :behaviour-id id :test-id "h/cursor/cup#one" :outcome outcome
                                                 :tier 1 :observed observed :subject subject :run-id name))
                         (run (t::make-run :id name :subject subject :standard-id "h" :results (list result)
+                                          :declaration-scopes (t::declaration-scopes catalog (t::find-subject catalog subject) "h")
                                           :e2e (and pin `(:pins (:catalog ((,path ,pin)))))))
                         (output (report-run-path root subject name)))
                    (t::write-run run output)

@@ -34,6 +34,7 @@
   version
   nixpkgs
   catalog-rev
+  declaration-scopes
   max-level
   routes
   (backend :tty)
@@ -55,8 +56,47 @@
       (result-tier result)
       (getf (result-conformance result) :tier)))
 
+(defun observational-scaled-result-p (result)
+  (and (not (result-leaked result)) (eq :unobservable (result-conformance-outcome result))
+       (glyph-scaled-result-observation result)))
+
+(defun reduction-results (results)
+  (remove-if #'observational-scaled-result-p results))
+
+(defun scaled-class-outcome (result)
+  (let* ((observation (glyph-scaled-result-observation result))
+         (outcome (and observation (consp (result-conformance result)) (not (result-leaked result))
+                       (eq :unobservable (result-conformance-outcome result))
+                       (glyph-scaled-class-outcome observation (result-subject result) (result-test-id result)))))
+    (and outcome (handler-case (validate-glyph-scaled-observation observation nil nil) (data-error () nil))
+         outcome)))
+
+(defun uncounted-scaled-result-p (result)
+  (and (observational-scaled-result-p result) (not (scaled-class-outcome result))))
+
+(defun scored-results (results)
+  (remove-if #'uncounted-scaled-result-p results))
+
+(defun result-scored-outcome (result)
+  (or (scaled-class-outcome result) (result-conformance-outcome result)))
+
+(defun result-shown-outcome (result)
+  (or (scaled-class-outcome result) (result-outcome result)))
+
+(defun result-display-note (result)
+  (let ((observation (glyph-scaled-result-observation result))
+        (parts (note-parts (result-note result))))
+    (if (and observation (eq :decided (getf observation :report-class))
+             (glyph-scaled-subject-p (result-subject result)) (not (getf observation :fixture))
+             (equal (first parts) (glyph-scaled-note observation)))
+        (join-notes (cons (glyph-scaled-class-note observation (scaled-class-outcome result)) (rest parts)))
+        (result-note result))))
+
+(defun combined-scored-outcome (results)
+  (combined-outcome (remove nil (mapcar #'result-scored-outcome (scored-results results)))))
+
 (defun combined-conformance-outcome (results)
-  (combined-outcome (remove nil (mapcar #'result-conformance-outcome results))))
+  (combined-outcome (remove nil (mapcar #'result-conformance-outcome (reduction-results results)))))
 
 (defun combined-visual-outcome (observations)
   (let ((outcomes (mapcar (lambda (item) (getf item :outcome)) observations)))
@@ -115,7 +155,7 @@
   forced-routes
   detection)
 
-(defparameter *runner-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply))
+(defparameter *runner-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
 
 (defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
 
@@ -133,7 +173,9 @@
           (loop for route in *report-route-keys*
                 when (and (eq :answered (getf probe route)) (probe-level-allows-p probe 3))
                   collect route)
-          '(:reply)))
+          '(:reply)
+          (when (glyph-calibration) '(:glyph))
+          (when (glyph-scaled-calibration) '(:glyph-scaled))))
 
 (defun route-spec-routes (spec)
   (if (listp spec) spec (list spec)))
@@ -795,12 +837,13 @@
           (setf (env-forced-routes inner) (route-spec-routes (first group)))
           (let* ((result (perform-step-list session (rest group) inner))
                  (outcome (step-result-outcome result))
-                 (read-only (every (lambda (step)
+                 (read-only (and (not (eq :glyph (first group)))
+                                 (every (lambda (step)
                                      (member (first step)
                                              '(:expect-mode :expect-status :expect-invalid-status
                                                :expect-cursor-report :expect-tab-stops
                                                :expect-checksum :expect-grid :expect-cursor)))
-                                   (rest group))))
+                                   (rest group)))))
             (if (and read-only (member outcome '(:unobservable :unsupported)))
                 (push (format nil "~A unavailable: ~A" (route-note (first group))
                               (step-result-note result)) unavailable)
@@ -815,8 +858,16 @@
                                                (list (route-note (first group)))
                                                (step-result-routes result))
                                        :test #'equal :from-end t)))))))))
+    (when (and (equal specs '(:glyph-scaled)) (null unavailable))
+      (let ((record (glyph-scaled-fixture-mark
+                     (or *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled is not advertised")))))
+        (return-from perform-via
+          (values :unobservable (cons :glyph-scaled record)
+                  (list :glyph-scaled (second (car (last (first groups)))))
+                  (glyph-scaled-note record) nil nil))))
     (values (if unavailable :unobservable (missing-route-outcome specs env)) nil nil
-            (join-notes (append (reverse unavailable) (list (no-route-note specs)))))))
+            (join-notes (append (reverse unavailable) (list (no-route-note specs)
+                                                                  (and (member :glyph specs) *glyph-calibration-note*)))))))
 
 (defun da1-parameters (probe)
   (let ((da1 (getf probe :da1)))
@@ -975,13 +1026,75 @@
             (getf (rest observed) :reason) note))
     (values outcome observed expected note 1)))
 
+(defvar *glyph-case-state* nil)
+(defvar *glyph-case-evidence* nil)
+(declaim (ftype function observe-glyph))
+
+(defun expect-glyph (session clauses)
+  (destructuring-bind (geometry case s0 epoch item) *glyph-case-state*
+    (declare (ignore geometry))
+    (multiple-value-bind (observation evidence note) (observe-glyph session case clauses s0 epoch item)
+      (setf *glyph-case-evidence* (append *glyph-case-evidence* evidence))
+      (values (glyph-conformance-outcome observation :u1-c :subject-id (getf *glyph-context* :subject))
+              (cons :glyph observation) (list :glyph clauses)
+              (join-notes (list *glyph-calibration-note* note)) 4))))
+
+(declaim (ftype function observe-glyph-scaled))
+
+(defun expect-glyph-scaled (session clauses)
+  (multiple-value-bind (observation evidence note) (observe-glyph-scaled session (first clauses))
+    (when (eq *delivery-mutation* :stale-target) (glyph-scaled-flush-held session))
+    (setf *glyph-case-evidence* evidence)
+    (multiple-value-bind (outcome text) (glyph-scaled-conformance-outcome observation)
+      (values outcome (cons :glyph-scaled observation) (list :glyph-scaled (first clauses))
+              (join-notes (list text note)) 4))))
+
+(defun glyph-scaled-flush-held (session)
+  (let ((held (getf *glyph-scaled-case-state* :held)))
+    (setf (getf *glyph-scaled-case-state* :held) nil)
+    (when (plusp (length held)) (session-send session (cons :bytes (coerce held 'list))))))
+
+(defun glyph-scaled-send (session forms)
+  (let* ((mutation *delivery-mutation*) (state *glyph-scaled-case-state*)
+         (after (eq :after-witness (getf state :phase)))
+         (bytes (glyph-scaled-mutate-bytes (encode-forms forms) mutation
+                                           :after-witness after :row (getf state :witness-row))))
+    (when (member mutation '(:witness-before-last-glyph :stale-target))
+      (glyph-scaled-flush-held session)
+      (unless (and after (eq mutation :witness-before-last-glyph))
+        (multiple-value-bind (head tail) (glyph-scaled-split-last-print bytes)
+          (setf bytes head (getf *glyph-scaled-case-state* :held) tail))))
+    (when (plusp (length bytes)) (session-send session (cons :bytes (coerce bytes 'list))))
+    :pass))
+
+(defun witness-glyph-scaled (session)
+  (let* ((state *glyph-scaled-case-state*)
+         (park (list (first (getf state :geometry)) *glyph-scaled-park-column*)))
+    (when (eq *delivery-mutation* :stale-target) (glyph-scaled-flush-held session))
+    (handler-case
+        (let ((cpr (glyph-park session park)))
+          (multiple-value-bind (image epoch item) (glyph-capture-frame session (getf state :case-id) "glyph-k1")
+            (setf (getf *glyph-scaled-case-state* :k1) image (getf *glyph-scaled-case-state* :k1-epoch) epoch
+                  (getf *glyph-scaled-case-state* :k1-item) item (getf *glyph-scaled-case-state* :k1-cpr) cpr)))
+      (glyph-evidence-error (condition) (error condition))
+      (error (condition) (setf (getf *glyph-scaled-case-state* :k1-note) (format nil "glyph K1 failed: ~A" condition))))
+    (setf (getf *glyph-scaled-case-state* :phase) :after-witness)
+    (when (eq *delivery-mutation* :witness-before-last-glyph) (glyph-scaled-flush-held session))
+    (values :pass nil nil nil)))
+
+(register-observation-kind :expect-no-reply
+  (lambda (step) (when (rest step) (format nil "~S takes no arguments" step)))
+  (lambda (session arguments env) (declare (ignore env)) (expect-no-reply session arguments)))
+
 (defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
   (destructuring-bind (kind &rest arguments) test-step
     (let ((geometry (env-geometry env)))
       (case kind
-        (:send (send-step-forms session arguments))
+        (:send (if (and *glyph-scaled-case-state* *delivery-mutation*)
+                   (glyph-scaled-send session arguments)
+                   (send-step-forms session arguments)))
         (:input (perform-input-block session arguments env))
         (:printer-mark (session-mark-printer session (first arguments)))
         (:expect-printer
@@ -999,8 +1112,19 @@
         (:expect-width (expect-width session arguments geometry))
         (:expect-cursor (expect-cursor session arguments geometry))
         (:expect-reply (expect-reply session arguments (env-required env)))
-        (:expect-no-reply (expect-no-reply session arguments))
         (:expect-grid (expect-grid session arguments env))
+        (:expect-glyph
+         (if (equal '(:glyph-scaled) (env-forced-routes env))
+             (progn (unless (glyph-scaled-calibration)
+                      (step-fail ":expect-glyph requires a calibrated :glyph-scaled branch"))
+                    (expect-glyph-scaled session arguments))
+             (progn (unless (and (glyph-calibration) (equal '(:glyph) (env-forced-routes env)))
+                      (step-fail ":expect-glyph requires a calibrated :glyph branch"))
+                    (expect-glyph session arguments))))
+        (:witness-glyph
+         (unless (and (glyph-scaled-calibration) (equal '(:glyph-scaled) (env-forced-routes env)))
+           (step-fail ":witness-glyph requires a calibrated :glyph-scaled branch"))
+         (witness-glyph-scaled session))
         (:expect-mode (expect-mode session arguments env))
         (:expect-status (expect-status session arguments env))
         (:expect-invalid-status (expect-invalid-status session arguments env))
@@ -1009,7 +1133,9 @@
         (:expect-checksum (expect-checksum session arguments env))
         (:via (perform-via session arguments env))
         (:detect (perform-detect session arguments env))
-        (t (step-fail "unknown test step ~S" kind))))))
+        (t (let ((handler (assoc kind *observation-kinds*)))
+             (unless handler (step-fail "unknown test step ~S" kind))
+             (funcall (third handler) session arguments env)))))))
 
 (defun skip-outcome-p (outcome)
   (member outcome '(:no-grid :no-grid-refused)))
@@ -1190,6 +1316,7 @@
                    (t (setf shown :not-checked)))
              (setf *case-evidence* evidence *case-visual* (reverse visual))
           until (and decided (not (snapshot-ahead-p later))))
+    (setf evidence (append evidence *glyph-case-evidence*))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
@@ -1217,20 +1344,72 @@
 
 (defun perform-case (session case probe required context detection)
   (let* ((geometry (case-geometry case probe))
-         (env (probe-geometry-env session probe required :geometry geometry :detection detection))
+         (steps (case-steps case))
+         (group (glyph-case-group steps))
+         (clauses (and group (glyph-group-clauses group)))
+         (*glyph-calibration* nil) (*glyph-calibration-note* nil)
+         (*glyph-case-state* (list geometry case nil nil nil))
+         (*glyph-case-evidence* nil)
+         (scaled (glyph-scaled-test-p case))
+         (*glyph-scaled-calibration* nil) (*glyph-scaled-absence* nil) (*glyph-scaled-case-state* nil)
          (enter (and context (edge-enter context)))
          (exit (and context (edge-exit context))))
-    (when enter
-      (session-send session enter))
-    (multiple-value-prog1
-        (perform-steps session
-                       (append (ttest-case-setup case) (ttest-case-steps case))
-                       geometry
-                       required
-                       case
-                       env)
-      (when exit
-        (session-send session exit)))))
+    (when scaled
+      (setf *glyph-scaled-case-state*
+            (list :phase :payload :geometry geometry :case-id (ttest-case-id case)
+                  :witness-row (handler-case (multiple-value-bind (clause witness) (glyph-scaled-case-parts case)
+                                               (declare (ignore clause))
+                                               (second witness))
+                                 (error () nil))))
+      (cond ((or enter exit)
+             (setf *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled tests take no edge context sends")))
+            ((transport-grid (session-transport session))
+             (setf *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled needs controller screenshots, not a grid")))
+            (t (multiple-value-setq (*glyph-scaled-calibration* *glyph-scaled-absence*)
+                 (calibrate-glyph-scaled session case geometry))
+               (when *glyph-scaled-calibration*
+                 (handler-case
+                     (unwind-protect
+                          (progn
+                            (session-send session '(:csi "?25" #\l))
+                            (multiple-value-bind (s0 epoch item) (glyph-capture-frame session (ttest-case-id case) "glyph-s0")
+                              (setf (getf *glyph-scaled-case-state* :s0) s0 (getf *glyph-scaled-case-state* :s0-epoch) epoch
+                                    (getf *glyph-scaled-case-state* :s0-item) item)))
+                       (session-send session '(:csi "?25" #\h)))
+                   (glyph-evidence-error (condition) (error condition))
+                   (error (condition)
+                     (setf (getf *glyph-scaled-case-state* :s0-note) (format nil "glyph S0 failed: ~A" condition))))))))
+    (when (and group (not (transport-grid (session-transport session))))
+      (multiple-value-setq (*glyph-calibration* *glyph-calibration-note*)
+        (if (or (glyph-clauses-problem clauses geometry) (glyph-forbidden-send-p (remove nil (list enter exit))))
+            (values nil "glyph calibration failed: invalid glyph footprint or context")
+            (calibrate-glyph session (ttest-case-id case) geometry clauses)))
+      (when *glyph-calibration*
+        (handler-case
+            (if (glyph-ready-blink *glyph-calibration*)
+                (let ((home (multiple-value-list (session-cpr session))))
+                  (unwind-protect
+                       (progn
+                         (unless (equal *glyph-vt100-calibration-cursor* (glyph-park session *glyph-vt100-calibration-cursor*))
+                           (error "S0 cursor CPR disagrees"))
+                         (multiple-value-bind (s0 epoch item items)
+                             (glyph-capture-blink-frame session (ttest-case-id case) "glyph-s0" *glyph-vt100-calibration-cursor* :dark)
+                           (setf *glyph-case-state* (list geometry case s0 epoch item)
+                                 *glyph-case-evidence* (remove item items))))
+                    (when (first home) (session-send session (glyph-cup-form home)))))
+                (unwind-protect
+                     (progn
+                       (session-send session '(:csi "?25" #\l))
+                       (multiple-value-bind (s0 epoch item) (glyph-capture-frame session (ttest-case-id case) "glyph-s0")
+                         (setf *glyph-case-state* (list geometry case s0 epoch item))))
+                  (session-send session '(:csi "?25" #\h))))
+          (glyph-evidence-error (condition) (error condition))
+          (error (condition) (setf *glyph-calibration-note* (format nil "glyph S0 failed: ~A" condition))))))
+    (let ((env (probe-geometry-env session probe required :geometry geometry :detection detection)))
+      (when enter (session-send session enter))
+      (multiple-value-prog1
+          (perform-steps session steps geometry required case env)
+        (when exit (session-send session exit))))))
 
 (defun case-sends-decscl-p (case)
   (some #'decscl-request-p
@@ -1278,6 +1457,13 @@
         (*case-evidence* nil) (*case-visual* nil))
     (session-clear-transcript session)
     (clrhash (session-printer-marks session))
+    (let ((problem (glyph-scaled-case-problem case)))
+      (when problem
+        (return-from run-case
+          (values (make-result :test-id (ttest-case-id case) :behaviour-id (case-behaviour-id case)
+                               :outcome :error :tier 1 :conformance '(:outcome :error :tier 1)
+                               :note (format nil "invalid scaled glyph test: ~A" problem))
+                  probe))))
     (multiple-value-bind (outcome observed expected note tier evidence conformance visual)
         (handler-case (perform-case session case probe required context detection)
           (ttest-error (condition)
@@ -1522,6 +1708,7 @@
               :version version
               :nixpkgs nixpkgs
               :catalog-rev catalog-rev
+              :declaration-scopes (declaration-scopes catalog subject (standard-id standard) entries)
               :max-level max-level
               :routes (session-routes session initial-probe)
               :probe (remove-plist-key initial-probe :da1-control)
@@ -1545,7 +1732,7 @@
                           &key include-draft no-probe max-level prerequisite-outcomes
                             (run-id (make-run-id))
                             (nixpkgs (locked-nixpkgs-revision (catalog-root catalog)))
-                            (catalog-rev (catalog-revision (catalog-root catalog))) environment e2e)
+                            (catalog-rev (catalog-revision (catalog-root catalog))) environment semantic-config e2e)
   (let* ((subject (find-subject catalog subject-id))
          (entry (selected-case-entry catalog standard-id case-id :include-draft include-draft
                                      :bindings (subject-claim-bindings subject standard-id)))
@@ -1558,7 +1745,10 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((unmet (find-if (lambda (id) (not (eq :pass (gethash id outcomes))))
+    (let* ((*glyph-environment* (glyph-capture-environment environment semantic-config))
+           (*glyph-context* (list :subject (subject-id subject)
+                                  :goldens-directory (merge-pathnames "goldens/" (catalog-root catalog))))
+           (unmet (find-if (lambda (id) (not (eq :pass (gethash id outcomes))))
                           (behaviour-assumes behaviour)))
            (results (if unmet
                         (skipped-results (resolved-tests entry) :unobservable
@@ -1571,9 +1761,26 @@
       (make-run :id run-id :subject (subject-id subject)
                 :version (resolve-subject-version catalog subject)
                 :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level
-                :routes (session-routes session probe) :probe (remove-plist-key probe :da1-control)
+                :declaration-scopes (declaration-scopes catalog subject (catalog-id standard-id) (list entry))
+                :routes (append (session-routes session probe)
+                                (when (some (lambda (result) (and (consp (result-observed result)) (eq :glyph (first (result-observed result))))) results)
+                                  '(:glyph))
+                                (when (some (lambda (result) (getf (glyph-scaled-result-observation result) :executed)) results)
+                                  '(:glyph-scaled)))
+                :probe (remove-plist-key probe :da1-control)
                 :standard-id (standard-id (find-standard catalog standard-id))
                 :environment environment :e2e e2e :results results))))
+
+(defun merge-declaration-scopes (shards)
+  (when (some #'run-declaration-scopes shards)
+    (let ((rows nil))
+      (dolist (shard shards (nreverse rows))
+        (let* ((id (result-behaviour-id (first (run-results shard))))
+               (row (assoc id (run-declaration-scopes shard) :test #'equal))
+               (old (assoc id rows :test #'equal)))
+          (unless (and row (or (not old) (equal old row)))
+            (step-fail "missing or incompatible declaration scope for ~A" id))
+          (unless old (push row rows)))))))
 
 (defun aggregate-case-shards (shards expected-case-ids &key run-id environment e2e)
   (unless (and shards (= (length expected-case-ids) (length (remove-duplicates expected-case-ids :test #'equal))))
@@ -1593,6 +1800,7 @@
     (unless (= (hash-table-count by-id) (length expected-case-ids))
       (step-fail "missing case shard"))
     (setf (run-id aggregate) (or run-id (run-id first))
+          (run-declaration-scopes aggregate) (merge-declaration-scopes shards)
           (run-environment aggregate) environment
           (run-e2e aggregate) (append e2e (list :instances
                                                (mapcar (lambda (shard)
@@ -1611,12 +1819,12 @@
         unless (eq k key)
           append (list k v)))
 
-(defun behaviour-outcomes (run)
+(defun behaviour-outcomes (run &optional (combine #'combined-scored-outcome))
   (let ((grouped '()))
     (dolist (result (run-results run))
       (let ((entry (assoc (result-behaviour-id result) grouped :test #'string=)))
         (if entry
-            (push (result-conformance-outcome result) (cdr entry))
-            (push (list (result-behaviour-id result) (result-conformance-outcome result)) grouped))))
-    (mapcar (lambda (entry) (cons (car entry) (or (combined-outcome (remove nil (cdr entry))) :unobservable)))
+            (push result (cdr entry))
+            (push (list (result-behaviour-id result) result) grouped))))
+    (mapcar (lambda (entry) (cons (car entry) (or (funcall combine (cdr entry)) :unobservable)))
             (nreverse grouped))))

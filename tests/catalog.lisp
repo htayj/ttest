@@ -972,6 +972,15 @@
       (setf (t::subject-config subject) (list :claim-bindings entries))
       (true (t::subject-bindings-problem catalog subject)))))
 
+(define-test (catalog render-profile-package)
+  (let ((subject (t::make-subject :config '(:flake-package "sim"
+                                            :render-profile-packages ((:m4-glyph . "sim-flat"))))))
+    (is equal "sim-flat" (t::subject-flake-package subject :m4-glyph))
+    (is equal "sim" (t::subject-flake-package subject :m3-static))
+    (is equal "sim" (t::subject-flake-package subject :m3-blink))
+    (is equal "sim" (t::subject-flake-package subject)))
+  (is equal "plain" (t::subject-flake-package (t::make-subject :config '(:flake-package "plain")) :m4-glyph)))
+
 (define-test (catalog m3-manifest-and-raw-boundaries)
   (let ((catalog (catalog-of (standard-form :width)
                              (behaviour-form "width/advance/sample" :tests

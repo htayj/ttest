@@ -352,6 +352,7 @@
         for label = (format nil "~A ~A"
                             (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
                             (test-slug-text (result-test-id result)))
+        unless (glyph-frame-item-p (glyph-result-observation result) item)
         collect (cond ((member (getf item :kind) *picture-evidence-kinds*)
                        (inlines (list :thumbnail target label (card-target scored (behaviour-anchor (getf entry :id))))))
                       ((member (getf item :kind) '(:txt :mp4))
@@ -626,6 +627,8 @@
     (list* :run (run-stub run) :path path :key (scored-run-key path)
            :directory (root-relative (uiop:pathname-directory-pathname path) root)
            :card card
+           :observational-only (set-difference (mapcar #'result-behaviour-id (remove-if-not #'uncounted-scaled-result-p (run-results run)))
+                                               (mapcar #'result-behaviour-id (scored-results (run-results run))) :test #'equal)
            :behaviours (remove-duplicates (mapcar #'result-behaviour-id (run-results run)) :test #'equal)
            (when indexed
              (list :generation (list :generation (or card (root-relative path root))
@@ -666,7 +669,9 @@
 (defun current-selections (behaviours)
   (loop for id in (sort (loop for id being the hash-keys of behaviours collect id) #'string<)
         for ordered = (sort (copy-list (gethash id behaviours)) #'newer-scored-p :key #'car)
-        for current = (car (find-if-not #'cdr ordered))
+        for eligible = (remove-if #'cdr ordered)
+        for current = (car (or (find-if-not (lambda (pair) (member id (getf (car pair) :observational-only) :test #'equal)) eligible)
+                               (first eligible)))
         when current
           collect (list id current (remove current (mapcar #'car ordered)))))
 
@@ -975,7 +980,11 @@
          (text (inlines (list :marker (score-outcome score)) " "
                         (verbatim "~A" (numbers-text (provisional-row score)))
                         (when (plusp (getf headline :n))
-                          (inlines '(:br) (verbatim "headline: ~A" (numbers-text headline)))))))
+                          (inlines '(:br) (verbatim "headline: ~A" (numbers-text headline))))
+                        (let ((scaled (find :scaled-glyph (getf score :provisional) :key (lambda (row) (getf row :class)))))
+                          (when scaled
+                            (inlines '(:br) (verbatim "~A: ~D pass, ~D fail" *scaled-class-row-label*
+                                                      (getf scaled :pass) (getf scaled :fail))))))))
     (inlines (list* :link (card-target scored) text))))
 
 (defun subject-anchor (subject-id)
@@ -1335,3 +1344,322 @@
                           (let ((*print-pretty* nil) (*print-readably* t))
                             (prin1 (unicode-width-summary results catalog) stream)
                             (terpri stream)))))
+
+(defun glyph-plan-evidence (plan)
+  (when plan
+    (list :targets (mapcar #'glyph-block-window (glyph-plan-blocks plan))
+          :controls (loop for block in (glyph-plan-blocks plan)
+                          collect (loop for (window . candidate) in (glyph-block-controls block)
+                                        collect (list :window window :label (glyph-candidate-label candidate)
+                                                      :writes (mapcan #'glyph-write-cells (glyph-candidate-writes candidate)))))
+          :fiducial (glyph-plan-fiducial plan) :park (glyph-plan-park plan))))
+
+(defun glyph-strip-color (rgba offset)
+  (format nil "#~2,'0X~2,'0X~2,'0X" (aref rgba offset) (aref rgba (+ offset 1)) (aref rgba (+ offset 2))))
+
+(defvar *glyph-strip-scale* 6)
+
+(defun glyph-strip-panel (stream image label x y &optional compare)
+  (let ((width (pixel-image-width image)) (height (pixel-image-height image)) (rgba (pixel-image-rgba image)))
+    (format stream "<text x='~D' y='~D' font-family='monospace' font-size='13'>~A</text>~%" x (+ y 15) (html-escape label))
+    (loop for row below height do
+      (loop for col below width for offset = (* 4 (+ col (* row width))) do
+        (format stream "<rect x='~D' y='~D' width='~D' height='~D' fill='~A'~A/>~%"
+                (+ x (* *glyph-strip-scale* col)) (+ y 23 (* *glyph-strip-scale* row))
+                *glyph-strip-scale* *glyph-strip-scale* (glyph-strip-color rgba offset)
+                (if (and compare (not (rgba-at-equal-p rgba (pixel-image-rgba compare) offset)))
+                    " stroke='#ff4545' stroke-width='1'" ""))))))
+
+(defun glyph-strip-layout (groups)
+  (let ((y 0) (width 0) (panels nil))
+    (loop for (outline group) in groups do
+      (let ((x 8) (line-height 0))
+        (loop for (image label) in group for i from 0
+              for panel-width = (+ 10 (max (* 10 (length label)) (* *glyph-strip-scale* (pixel-image-width image))))
+              for panel-height = (+ 32 (* *glyph-strip-scale* (pixel-image-height image)))
+              do (when (and (> x 8) (> (+ x panel-width) 8192))
+                   (incf y line-height)
+                   (setf x 8 line-height 0))
+                 (push (list image label x y (and outline (plusp i) (caar group))) panels)
+                 (incf x panel-width)
+                 (setf width (max width x) line-height (max line-height panel-height)))
+        (incf y line-height)))
+    (values (nreverse panels) width y)))
+
+(defun glyph-write-strip (session case plan image rasters blocks)
+  (let* ((file (capture-run-file (session-capture session)))
+         (relative (format nil "captures/~A.png" (file-name-safe (evidence-stem (ttest-case-id case) "glyph"))))
+         (path (evidence-absolute-path file relative))
+         (size (glyph-plan-cell-size plan))
+         (groups (loop for block in (glyph-plan-blocks plan) for raster-group in rasters for verdict in blocks
+                       for target = (cell-window-pixels image (glyph-block-window block) size)
+                       collect (list (not (eq :pass (getf verdict :decision)))
+                                     (cons (list target "Target")
+                                           (append (loop for (window . candidate) in (glyph-block-controls block)
+                                                         collect (list (cell-window-pixels image window size)
+                                                                       (format nil "This terminal's ~A" (glyph-candidate-name (glyph-candidate-label candidate)))))
+                                                   (when (first raster-group)
+                                                     (list (list (first raster-group)
+                                                                 (if (glyph-vt100-p) "DEC chart: expected" "Pinned font: expected"))))))))))
+    (glyph-strip-file path groups)
+    relative))
+
+(defun glyph-strip-file (path groups)
+  (ensure-directories-exist path)
+  (when (probe-file path) (error "Glyph strip already exists"))
+  (multiple-value-bind (panels width height) (glyph-strip-layout groups)
+    (let ((svg (with-output-to-string (out)
+                 (format out "<svg xmlns='http://www.w3.org/2000/svg' width='~D' height='~D' shape-rendering='crispEdges'>~%" width height)
+                 (dolist (panel panels) (apply #'glyph-strip-panel out panel))
+                 (write-line "</svg>" out))))
+      (with-input-from-string (input svg)
+        (uiop:run-program (list "magick" "svg:-" (namestring path)) :input input :output nil :error-output nil)))))
+
+(defun observe-glyph (session case clauses s0 epoch0 item0)
+  (let* ((calibration (glyph-calibration)) (geometry (first *glyph-case-state*))
+         (size (glyph-ready-cell-size calibration)) (fg (glyph-ready-foreground calibration))
+         (bg (glyph-ready-background calibration)) (oracles (glyph-ready-oracles calibration))
+         (id (ttest-case-id case)) (plan nil) (park-cprs nil) (epochs (when epoch0 (list epoch0)))
+         (captures (when item0 (list (list :frame :s0 :path (getf item0 :path) :rgba-sha256 (getf item0 :pixels-sha256)))))
+         (strip nil) (items (when item0 (list item0))) (executed nil) (failure-note nil))
+    (labels ((frame (key name)
+               (multiple-value-bind (image epoch item companions)
+                   (if (glyph-ready-blink calibration)
+                       (glyph-capture-blink-frame session id name (glyph-plan-park plan) :lit)
+                       (glyph-capture-frame session id name))
+                 (push epoch epochs)
+                 (dolist (other companions) (unless (eq other item) (push other items)))
+                 (push item items)
+                 (push (list :frame key :path (getf item :path) :rgba-sha256 (getf item :pixels-sha256)) captures)
+                 image))
+             (failure (key) (list :decision :unobservable :gate key :executed executed)))
+      (let* ((evaluation
+               (handler-case
+                   (block observe
+                     (unless (and s0 (eql epoch0 (glyph-ready-epoch calibration)))
+                       (return-from observe (failure :s0)))
+                     (multiple-value-bind (initial reason) (plan-glyph clauses geometry size s0 bg)
+                       (setf plan initial)
+                       (unless plan (return-from observe (failure reason))))
+                     (setf executed t)
+                     (push (glyph-park session (glyph-plan-park plan)) park-cprs)
+                     (unless (equal (first park-cprs) (glyph-plan-park plan))
+                       (return-from observe (failure :parked)))
+                     (let ((s1 (frame :s1 "glyph-s1")))
+                       (unless (eql (first epochs) epoch0) (return-from observe (failure :geometry-epoch)))
+                       (multiple-value-bind (refined reason) (plan-glyph clauses geometry size s0 bg :s1 s1)
+                         (unless refined (return-from observe (failure reason)))
+                         (setf plan refined))
+                       (let* ((cprs (loop for block in (glyph-plan-blocks plan)
+                                          collect (loop for (nil . candidate) in (glyph-block-controls block)
+                                                        collect (mapcar (lambda (write) (glyph-draw-write session write))
+                                                                        (glyph-candidate-writes candidate)))))
+                              (fiducial-cpr (glyph-draw-fiducial session (glyph-plan-fiducial plan)))
+                              (rasters (loop for block in (glyph-plan-blocks plan)
+                                             collect (when (member :raster oracles)
+                                                       (loop for candidate in (glyph-block-candidates block)
+                                                             collect (glyph-atlas-window (glyph-block-window block) candidate size
+                                                                                         (glyph-ready-lookup calibration) fg bg))))))
+                         (push (glyph-park session (glyph-plan-park plan)) park-cprs)
+                         (let* ((s2 (frame :s2 "glyph-s2"))
+                                (value (evaluate-glyph plan s0 s1 s2 :foreground fg :background bg
+                                                       :tofu (glyph-ready-tofu calibration)
+                                                       :references (glyph-ready-references calibration) :cprs cprs :rasters rasters
+                                                       :oracles oracles :allow-multilevel-p (equal '(:in-frame) oracles)
+                                                       :park-picture (glyph-ready-park calibration) :fiducial-picture (glyph-ready-fiducial calibration)
+                                                       :fiducial-cpr fiducial-cpr :park-cprs (reverse park-cprs) :epochs (reverse epochs))))
+                           (when (getf value :blocks)
+                             (setf (getf value :blocks)
+                                   (mapcar (lambda (block group) (list* :cprs group block))
+                                           (getf value :blocks) cprs))
+                             (handler-case
+                                 (progn
+                                   (setf strip (glyph-write-strip session case plan s2 rasters (getf value :blocks)))
+                                   (push (list :kind :png :path strip :sha256
+                                               (media-sha256 (evidence-absolute-path
+                                                              (capture-run-file (session-capture session)) strip))) items))
+                               (error (condition)
+                                 (setf failure-note (format nil "glyph strip unavailable: ~A" condition) strip nil
+                                       (getf value :decision) :unobservable (getf value :tier) nil (getf value :gate) :strip))))
+                           value))))
+                 (glyph-evidence-error (condition) (error condition))
+                 (error (condition)
+                   (setf failure-note (format nil "glyph observation failed: ~A" condition))
+                   (failure :capture))))
+             (record (list* :profile :m4-glyph :calibration-id (glyph-ready-id calibration)
+                            :references (glyph-ready-path calibration) :plan (glyph-plan-evidence plan)
+                            :park-cpr (reverse park-cprs) :epochs (reverse epochs) :captures (reverse captures)
+                            :strip strip (if (getf evaluation :oracles) evaluation (list* :oracles oracles evaluation)))))
+        (values record (reverse items) failure-note)))))
+
+(defun observe-glyph-scaled (session clause)
+  (let* ((calibration (glyph-scaled-calibration)) (state *glyph-scaled-case-state*)
+         (geometry (getf state :geometry)) (id (getf state :case-id))
+         (size (glyph-ready-cell-size calibration)) (fg (glyph-ready-foreground calibration))
+         (bg (glyph-ready-background calibration)) (lookup (glyph-ready-lookup calibration))
+         (witness (glyph-scaled-ready-witness calibration))
+         (s0 (getf state :s0)) (k1 (getf state :k1)) (epoch0 (getf state :s0-epoch))
+         (plan nil) (park-cprs nil) (strip nil) (note nil) (epochs nil)
+         (items (remove nil (list (getf state :s0-item) (and witness (getf state :k1-item)))))
+         (captures (append (when (getf state :s0-item)
+                             (list (list :frame :s0 :path (getf (getf state :s0-item) :path)
+                                         :rgba-sha256 (getf (getf state :s0-item) :pixels-sha256))))
+                           (when (and witness (getf state :k1-item))
+                             (list (list :frame :k1 :path (getf (getf state :k1-item) :path)
+                                         :rgba-sha256 (getf (getf state :k1-item) :pixels-sha256)))))))
+    (labels ((frame (key name)
+               (multiple-value-bind (image epoch item) (glyph-capture-frame session id name)
+                 (setf epochs (append epochs (list epoch)) items (append items (list item))
+                       captures (append captures (list (list :frame key :path (getf item :path)
+                                                             :rgba-sha256 (getf item :pixels-sha256)))))
+                 image))
+             (failure (gate &optional (executed t))
+               (if executed
+                   (glyph-scaled-plan-failure gate)
+                   (list :route :glyph-scaled :executed nil :report-class :gate-failed :decision :unobservable
+                         :gate gate))))
+      (let* ((evaluation
+               (handler-case
+                   (block observe
+                     (unless (and s0 (eql epoch0 (glyph-ready-epoch calibration)))
+                       (return-from observe (failure :s0 nil)))
+                     (when (and witness (not k1)) (return-from observe (failure :witness)))
+                     (multiple-value-bind (initial reason) (plan-glyph-scaled clause geometry size s0 bg :witness witness)
+                       (unless initial (return-from observe (failure reason)))
+                       (setf plan initial))
+                     (push (glyph-park session (glyph-scaled-plan-park plan)) park-cprs)
+                     (unless (equal (first park-cprs) (glyph-scaled-plan-park plan)) (return-from observe (failure :parked)))
+                     (let ((s1 (frame :s1 "glyph-s1")))
+                       (unless (eql epoch0 (first epochs)) (return-from observe (failure :geometry-epoch)))
+                       (multiple-value-bind (refined reason)
+                           (plan-glyph-scaled clause geometry size s0 bg :s1 s1 :witness witness)
+                         (unless refined (return-from observe (failure reason)))
+                         (setf plan refined))
+                       (when (eq *delivery-mutation* :control-row-double-width)
+                         (session-send session (glyph-cup-form (list (cdr (first (glyph-scaled-control-band
+                                                                                   (first (glyph-scaled-plan-controls plan)))))
+                                                                     1))
+                                       '(:esc "#6")))
+                       (let* ((cprs (loop for control in (glyph-scaled-plan-controls plan) collect
+                                          (loop for (row mode spans) in (glyph-scaled-control-rows plan control)
+                                                collect (progn (apply #'session-send session (glyph-scaled-row-forms row mode spans))
+                                                               (multiple-value-list (session-cpr session))))))
+                              (fiducial-cpr (glyph-draw-fiducial session (glyph-scaled-plan-fiducial plan))))
+                         (push (glyph-park session (glyph-scaled-plan-park plan)) park-cprs)
+                         (let* ((s2 (frame :s2 "glyph-s2"))
+                                (value (evaluate-glyph-scaled
+                                        plan s0 s1 s2 :k1 k1 :foreground fg :background bg
+                                        :tofu (glyph-ready-tofu calibration)
+                                        :references (glyph-ready-references calibration) :cprs cprs :lookup lookup
+                                        :park-picture (glyph-ready-park calibration)
+                                        :fiducial-picture (glyph-ready-fiducial calibration)
+                                        :fiducial-cpr fiducial-cpr
+                                        :park-cprs (append (reverse park-cprs) (when witness (list (getf state :k1-cpr))))
+                                        :epochs (append (list epoch0) epochs (when witness (list (getf state :k1-epoch)))))))
+                           (when (getf value :executed)
+                             (handler-case
+                                 (let* ((file (capture-run-file (session-capture session)))
+                                        (relative (format nil "captures/~A.png" (file-name-safe (evidence-stem id "glyph")))))
+                                   (let ((*glyph-strip-scale* 2))
+                                     (glyph-strip-file (evidence-absolute-path file relative)
+                                                       (list (list (not (eq :pass (getf value :decision)))
+                                                                   (glyph-scaled-strip-panels plan s2 k1 lookup fg bg)))))
+                                   (setf strip relative)
+                                   (setf items (append items (list (list :kind :png :path strip :sha256
+                                                                         (media-sha256 (evidence-absolute-path file strip)))))))
+                               (error (condition)
+                                 (setf note (format nil "glyph strip unavailable: ~A" condition) strip nil))))
+                           value))))
+                 (glyph-evidence-error (condition) (error condition))
+                 (error (condition)
+                   (setf note (format nil "glyph observation failed: ~A" condition))
+                   (failure :capture))))
+             (record (glyph-scaled-fixture-mark
+                      (append (list :profile :m4-glyph :calibration-id (glyph-ready-id calibration)
+                                    :references (glyph-ready-path calibration)
+                                    :park-cpr (append (reverse park-cprs) (when witness (list (getf state :k1-cpr))))
+                                    :epochs (append (when epoch0 (list epoch0)) epochs
+                                                    (when (and witness (getf state :k1-epoch)) (list (getf state :k1-epoch))))
+                                    :captures captures :strip strip
+                                    :double-size-hypothesis
+                                    (cdr (assoc (getf *glyph-environment* :terminal) *glyph-scaled-double-size-hypotheses*)))
+                              evaluation))))
+        (values record items (join-notes (list (getf state :s0-note) (getf state :k1-note) note)))))))
+
+(defun glyph-result-counts (results &optional scored)
+  (let ((observations (remove nil (mapcar #'glyph-result-observation results))))
+    (append (list :admitted (length observations)
+                  :decided (count-if (lambda (o) (member (getf o :decision) '(:pass :fail))) observations)
+                  :no-match (count-if (lambda (o)
+                                        (find :no-match (getf o :blocks) :key (lambda (b) (getf b :finding)))) observations)
+                  :unavailable (count-if (lambda (r)
+                                           (and (not (glyph-result-observation r))
+                                                (search "needs one of" (or (result-note r) ""))
+                                                (search ":glyph" (or (result-note r) "")))) results))
+            (when scored
+              (list :scored-pass (count-if (lambda (r) (and (glyph-result-observation r) (eq :pass (result-conformance-outcome r)))) results)
+                    :scored-fail (count-if (lambda (r) (and (glyph-result-observation r) (eq :fail (result-conformance-outcome r)))) results))))))
+
+(defun scaled-class-counts (results)
+  (let ((outcomes (mapcar #'scaled-class-outcome results)))
+    (list :pass (count :pass outcomes) :fail (count :fail outcomes))))
+
+(defun add-counts (totals counts)
+  (loop for (key n) on counts by #'cddr do (incf (getf totals key 0) n))
+  totals)
+
+(defun glyph-routed-behaviour-p (behaviour)
+  (some (lambda (test) (glyph-case-group (case-steps test))) (behaviour-tests behaviour)))
+
+(defun glyph-counts (catalog &optional (root (catalog-root catalog)))
+  (let ((runs (scored-runs catalog root))
+        (totals (list :admitted 0 :decided 0 :no-match 0 :unavailable 0))
+        (current-totals (list :admitted 0 :decided 0 :no-match 0 :unavailable 0 :scored-pass 0 :scored-fail 0)))
+    (append
+     (list :runs
+          (loop for entry in runs
+                for run = (getf entry :run) for score = (getf entry :score)
+                collect
+                (let* ((results (reduction-results (run-results run)))
+                       (counts (glyph-result-counts results)))
+                  (add-counts totals counts)
+                  (list :subject (run-subject run) :standard (run-standard-id run)
+                        :headline (getf score :headline) :provisional (getf score :provisional)
+                        :outcomes (loop for outcome in (cons :not-applicable *outcome-severity*)
+                                        collect (list outcome (count outcome results :key #'result-conformance-outcome)))
+                        :tiers (loop for tier from 1 to 4 collect (count tier results :key #'result-conformance-tier))
+                        :prerequisites (count-if #'assumption-skip-p results)
+                        :known (length (known-entries (known-from-run run))) :glyph counts
+                        :scaled-class (scaled-class-counts (run-results run)))))
+          :verification
+          (loop for status in '(:draft :disputed :verified-provisional :verified)
+                collect (list status (count status (catalog-verifications catalog)
+                                            :key (lambda (record) (record-supported-status catalog record)))))
+          :glyph totals
+          :current
+          (loop for card in (current-scorecards catalog root)
+                for score = (getf card :score) for run = (getf score :composite-run)
+                for results = (reduction-results (run-results run))
+                for counts = (glyph-result-counts results t)
+                do (add-counts current-totals counts)
+                collect (list :subject (run-subject run) :standard (run-standard-id run)
+                              :headline (getf score :headline) :provisional (getf score :provisional)
+                              :outcomes (loop for outcome in (cons :not-applicable *outcome-severity*)
+                                              collect (list outcome (count outcome results :key #'result-conformance-outcome)))
+                              :tiers (loop for tier from 1 to 4 collect (count tier results :key #'result-conformance-tier))
+                              :glyph counts :scaled-class (scaled-class-counts (run-results run))))
+          :current-glyph current-totals
+          :effective
+          (loop for status in '(:draft :disputed :verified-provisional :awaiting-reverification :verified)
+                collect (list status (count status (all-behaviours catalog)
+                                            :key (lambda (behaviour) (effective-status catalog behaviour)))))
+          :glyph-behaviours
+          (loop for behaviour in (all-behaviours catalog)
+                when (glyph-routed-behaviour-p behaviour)
+                  collect (multiple-value-bind (effective recorded) (effective-status catalog behaviour)
+                            (list (behaviour-id behaviour) :recorded recorded :effective effective
+                                  :supported (current-ceiling catalog (behaviour-id behaviour) (behaviour-home behaviour))))))
+     (let ((observations (loop for entry in runs
+                               append (remove nil (mapcar #'glyph-scaled-result-observation
+                                                          (run-results (getf entry :run)))))))
+       (when observations (list :glyph-scaled (glyph-scaled-counts observations)))))))

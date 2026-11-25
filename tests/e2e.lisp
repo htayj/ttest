@@ -21,6 +21,26 @@
     (fail (t::selected-case-entry catalog "dec-vt102" "not-present" :include-draft t)
         't::protocol-error)))
 
+(define-test e2e-case-shard-declaration-scopes
+  :parent e2e
+  (let* ((catalog (runner-catalog))
+         (shards (loop for (case-id run-id) in '(("ecma-48/cursor/cup#positions" "r/1/1") ("ecma-48/cursor/cup#demo" "r/1/2"))
+                       collect (t::run-selected-case catalog "xterm-102" "dec-vt102" (make-fake-session) case-id
+                                                     :include-draft t :run-id run-id :nixpkgs "pin" :catalog-rev "rev")))
+         (ids (mapcar (lambda (shard) (t::result-test-id (first (t::run-results shard)))) shards))
+         (expected (assoc "ecma-48/cursor/cup"
+                          (t::declaration-scopes catalog (t::find-subject catalog "xterm-102") "dec-vt102") :test #'equal))
+         (bare (t::copy-run (second shards)))
+         (conflicting (t::copy-run (second shards))))
+    (true expected)
+    (is equal (list expected) (t::run-declaration-scopes (t::aggregate-case-shards shards ids)))
+    (setf (t::run-declaration-scopes bare) nil
+          (t::run-declaration-scopes conflicting)
+          (list (list (first expected) (second expected) (make-string 64 :initial-element #\0))))
+    (fail (t::aggregate-case-shards (list (first shards) bare) ids) 't::protocol-error)
+    (fail (t::aggregate-case-shards (list bare (first shards)) ids) 't::protocol-error)
+    (fail (t::aggregate-case-shards (list (first shards) conflicting) ids) 't::protocol-error)))
+
 (define-test e2e-scheduler-replay
   :parent e2e-case-isolation
   (let ((launches nil) (cleaned nil) (counter 0))
@@ -1036,3 +1056,104 @@
     (is = 5 (t::control-request-limit controller :screenshot nil nil))
     (is = 5 (t::e2e-control-request-limit (t::control-plist-json nil)))
     (is = 2 (t::control-request-limit controller :screenshot request 2))))
+
+(defmethod t::admission-host ((policy (eql :fixture)) controller adapter context plan)
+  (list controller adapter context plan))
+
+(defmethod t::admission-child ((policy (eql :fixture)) controller adapter transport)
+  (list controller adapter transport))
+
+(defmethod t::validate-admission-record ((policy (eql :fixture)) context record)
+  (eq (getf record :fixture-proof) (t::e2e-context-value context :challenge)))
+
+(define-test adapter-selects-admission-policy
+  :parent e2e-semantic-config
+  (let ((t::*e2e-adapters* (make-hash-table :test #'eq)))
+    (t::register-e2e-adapter :fixture :admission-policy :fixture)
+    (is equal '(:control :fixture :context :plan) (t::e2e-preflight-host :control :fixture :context :plan))
+    (is equal '(:control :fixture :transport) (t::e2e-preflight-child :control :fixture :transport))
+    (let* ((semantic '(:terminal :fixture))
+           (record (list :instance "fixture" :capabilities (t::e2e-capability-records nil) :fixture-proof :nonce))
+           (context (t::make-e2e-context :run-id "fixture" :challenge :nonce :admission record
+                     :render-policy (t::%make-e2e-render-policy semantic (t::semantic-config-fingerprint semantic)))))
+      (fail (t::e2e-ready-capabilities context) t::protocol-error)
+      (setf (t::e2e-context-value context :admission-seal)
+            (t::%make-e2e-admission-seal (t::e2e-data-hash record)
+                                         (t::e2e-capabilities-from-records (getf record :capabilities))))
+      (true (t::e2e-ready-capabilities context))
+      (setf (t::e2e-context-value context :run-id) "other")
+      (fail (t::e2e-ready-capabilities context) t::protocol-error)
+      (setf (t::e2e-context-value context :run-id) "fixture"
+            (t::e2e-context-value context :challenge) :other)
+      (fail (t::e2e-ready-capabilities context) t::protocol-error))
+    (fail (t::register-e2e-adapter :fixture-unknown-backend :backend :no-such-backend) t::protocol-error)
+    (fail (t::find-e2e-adapter :fixture-unknown-backend) t::protocol-error)))
+
+(define-test previously-recorded-policy-refused-at-launch
+  :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (with-results-directory (root)
+       (let* ((context (t::make-e2e-context :work-directory root :render-profile :m3-static))
+              (policy (t::e2e-build-x11-policy :xterm nil context))
+              (pin (symbol-function 't::e2e-program-pin)))
+         (unwind-protect
+              (progn
+                (setf (symbol-function 't::e2e-program-pin)
+                      (lambda (name)
+                        (let ((data (funcall pin name)))
+                          (when (equal name "ttest-e2e-xinput")
+                            (setf (getf data :sha256) (make-string 64 :initial-element #\c)))
+                          data)))
+                (fail (t::e2e-launch-spec :xterm nil context '("runner")) t::protocol-error)
+                (false (t::e2e-context-value context :launch-spec))
+                (is equal (t::e2e-render-policy-fingerprint policy)
+                    (t::semantic-config-fingerprint (t::e2e-read-object (merge-pathnames "render-policy.lisp" root)))))
+           (setf (symbol-function 't::e2e-program-pin) pin))
+         (true (t::e2e-validate-x11-policy :xterm nil context))
+         (let* ((changed (t::e2e-policy-data context))
+                (render (getf changed :render-policy))
+                (sources (copy-tree (getf render :sources))))
+           (setf (second (first sources)) (make-string 64 :initial-element #\d)
+                 (getf render :sources) sources
+                 (getf changed :render-policy) render
+                 (getf changed :adapter-rev) (t::canonical-fingerprint sources)
+                 (getf changed :template-rev) (getf changed :adapter-rev)
+                 (t::e2e-context-value context :render-policy)
+                 (t::%make-e2e-render-policy changed (t::semantic-config-fingerprint changed)))
+           (fail (t::e2e-validate-x11-policy :xterm nil context) t::protocol-error)))))))
+
+(define-test vt100-policy-refuses-changed-helper
+  :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (with-results-directory (root)
+       (let ((binary (symbol-function 't::e2e-vt100-binary))
+             (chart (symbol-function 't::e2e-vt100-chart-fingerprint))
+             (sources (symbol-function 't::e2e-vt100-sources))
+             (pin (symbol-function 't::e2e-program-pin)))
+         (unwind-protect
+              (let ((context (t::make-e2e-context :work-directory root :render-profile :m4-glyph)))
+                (setf (symbol-function 't::e2e-vt100-binary)
+                      (lambda ()
+                        (values (list :program "vt100" :file "/nix/store/fixture-terminal-simulator-flat/bin/vt100"
+                                      :store "/nix/store/fixture-terminal-simulator-flat"
+                                      :package "terminal-simulator-flat-fixture"
+                                      :sha256 (make-string 64 :initial-element #\d))
+                                (make-string 64 :initial-element #\e)))
+                      (symbol-function 't::e2e-vt100-chart-fingerprint) (lambda () "fixture-chart")
+                      (symbol-function 't::e2e-vt100-sources)
+                      (lambda () (list (list "src/e2e/adapters/vt100.lisp" (make-string 64 :initial-element #\f)))))
+                (t::e2e-build-vt100-policy context)
+                (true (t::e2e-validate-vt100-policy context))
+                (setf (symbol-function 't::e2e-program-pin)
+                      (lambda (name)
+                        (let ((data (funcall pin name)))
+                          (when (equal name "ttest-e2e-xinput")
+                            (setf (getf data :sha256) (make-string 64 :initial-element #\c)))
+                          data)))
+                (fail (t::e2e-validate-vt100-policy context) t::protocol-error))
+           (setf (symbol-function 't::e2e-vt100-binary) binary
+                 (symbol-function 't::e2e-vt100-chart-fingerprint) chart
+                 (symbol-function 't::e2e-vt100-sources) sources
+                 (symbol-function 't::e2e-program-pin) pin)))))))

@@ -519,7 +519,14 @@
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :unobservable :tier 1)
               (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :unobservable :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
-              (:subject :ghostty-vt :run "references/2026-11-16T173304Z-e426/v7-ghostty-vt220" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004315Z-36b5/dec-vt220"))
+              (:subject :ghostty-vt :run "references/2026-11-16T173304Z-e426/v7-ghostty-vt220" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004315Z-36b5/dec-vt220")
+              (:subject :xterm :run "pairs/2026-11-23T152630Z-8e1b/run" :max-level 4 :glyph-anchor t :outcome :pass :tier 4)
+              (:subject :xterm-220 :run "pairs/2026-11-23T154103Z-ddf1/run" :max-level 2 :glyph-anchor t :outcome :pass :tier 4)
+              (:subject :xterm-320 :run "pairs/2026-11-23T154934Z-ba93/run" :max-level 3 :glyph-anchor t :outcome :pass :tier 4)
+              (:subject :xterm-420 :run "pairs/2026-11-23T155753Z-50ea/run" :max-level 4 :glyph-anchor t :outcome :pass :tier 4)
+              (:subject :xterm-520 :run "pairs/2026-11-23T160544Z-a9e9/run" :max-level 5 :glyph-anchor t :outcome :pass :tier 4)
+              (:subject :xterm-525 :run "pairs/2026-11-23T161400Z-f9b9/run" :max-level 5 :glyph-anchor t :outcome :pass :tier 4)
+              (:subject :xterm-220-udk :run "pairs/2026-11-23T162144Z-5306/run" :max-level 2 :glyph-anchor t :outcome :pass :tier 4))
   :status :draft
   :notes "Historical xterm pictures were judged visually correct but were not glyph-readback passes. The fresh library run still fails the numerical assertions. New E2E regression attempts and their acquisition/prerequisite blockers are recorded separately; no unavailable or unobservable capture is a passing exemplar. Existing historical evidence and both ECMA-35 assumptions are retained.")
 

@@ -193,7 +193,8 @@
              (unless (and (rgb24-string-p (gethash "foreground" wire)) (rgb24-string-p (gethash "background" wire)))
                (control-fail "Invalid preflight wire defaults"))
              (palette wire))
-           (palette (control-json-keys data '("palette") nil)))))
+           (progn (control-json-keys data nil '("palette"))
+                  (when (nth-value 1 (gethash "palette" data)) (palette data))))))
     (t (control-json-keys data nil nil)))
   data)
 

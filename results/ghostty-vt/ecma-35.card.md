@@ -27,7 +27,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T201956Z-51b5/run.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
+![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -75,8 +75,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T201956Z-51b5`, reference run, recorded 2026-11-20T20:19:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :grid)
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :grid)
@@ -92,7 +92,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T201956Z-51b5/run.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.svg)
+![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -140,8 +140,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T201956Z-51b5`, reference run, recorded 2026-11-20T20:19:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :grid)
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :grid)
@@ -157,7 +157,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T201956Z-51b5/run.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
+![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -205,8 +205,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T201956Z-51b5`, reference run, recorded 2026-11-20T20:19:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :grid)
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :grid)
@@ -222,7 +222,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T201956Z-51b5/run.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.svg)
+![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -270,8 +270,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T201956Z-51b5`, reference run, recorded 2026-11-20T20:19:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :grid)
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :grid)
@@ -287,7 +287,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T201956Z-51b5/run.lisp.evidence/ecma-35/invocation/ls2-invokes-g2-until-shift-in--demo.svg)
+![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/invocation/ls2-invokes-g2-until-shift-in--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -335,8 +335,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T201956Z-51b5`, reference run, recorded 2026-11-20T20:19:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: (:route :grid)
 - Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: (:route :grid)
@@ -352,7 +352,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T201956Z-51b5/run.lisp.evidence/ecma-35/invocation/ss2-invokes-g2-for-one-character--demo.svg)
+![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/invocation/ss2-invokes-g2-for-one-character--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -400,8 +400,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T201956Z-51b5`, reference run, recorded 2026-11-20T20:19:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: (:route :grid)
 - Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: (:route :grid)
@@ -417,7 +417,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T201956Z-51b5/run.lisp.evidence/ecma-35/invocation/ls3-invokes-g3-until-shift-in--demo.svg)
+![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/invocation/ls3-invokes-g3-until-shift-in--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -465,8 +465,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T201956Z-51b5`, reference run, recorded 2026-11-20T20:19:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: (:route :grid)
 - Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: (:route :grid)
@@ -482,7 +482,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T201956Z-51b5/run.lisp.evidence/ecma-35/invocation/ss3-invokes-g3-for-one-character--demo.svg)
+![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173946Z-d529/run.lisp.evidence/ecma-35/invocation/ss3-invokes-g3-for-one-character--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -530,8 +530,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T201956Z-51b5`, reference run, recorded 2026-11-20T20:19:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: (:route :grid)
 - Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: (:route :grid)
@@ -575,7 +575,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-20T201956Z-51b5`: reference run · no level limit · 8 behaviours
+- Run `2026-11-23T173946Z-d529`: reference run · no level limit · 8 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

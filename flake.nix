@@ -36,6 +36,7 @@
           ${./tests/supervisor-stop-barrier.c} -Wl,--wrap=kill -o "$out/bin/ttest-test-gated-supervisor"
       '';
       e2eFonts = pkgs: pkgs.callPackage ./nix/e2e-fonts.nix { };
+      e2eGlyphFonts = pkgs: pkgs.callPackage ./nix/e2e-fonts.nix { glyph = true; };
       hasGhosttyVt = pkgs: pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.libghostty-vt;
       ghosttyVtLibrary = pkgs:
         "${pkgs.libghostty-vt}/lib/libghostty-vt${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
@@ -59,7 +60,7 @@
             root = ./.;
             fileset = fileset.unions [
               ./bin/ttest ./flake.lock ./flake.nix ./scripts/build-core.lisp ./goldens ./src ./standards ./subjects ./third_party/unicode ./ttest.asd
-              ./scripts/e2e-matrix.py ./scripts/e2e-display.sh ./scripts/e2e-bus.sh
+              ./scripts/e2e-matrix.py ./scripts/e2e-dispatch.py ./scripts/e2e-display.sh ./scripts/e2e-bus.sh
               ./scripts/e2e-child.sh ./scripts/e2e-printer.sh ./scripts/e2e-supervisor.c
               ./scripts/e2e-xevent.c ./scripts/e2e-xgeometry.c ./scripts/e2e-xinput.c
               ./scripts/capture-animation.sh
@@ -73,6 +74,7 @@
         default = pkgs.mkShell ({
           packages = [
             (lispFor pkgs)
+            (pkgs.callPackage ./nix/e2e-glyph-raster.nix { })
             pkgs.rlwrap
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.callPackage ./nix/e2e-supervisor.nix { })
@@ -123,6 +125,7 @@
           ];
 
           TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
+          TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
           TTEST_E2E_FONTCONFIG = "${e2eFonts pkgs}/fonts.conf";
           LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.libffi ];
           shellHook = ''
@@ -146,9 +149,12 @@
         '';
         nine-front-image = pkgs.callPackage ./nix/9front.nix { };
         e2e-fonts = e2eFonts pkgs;
+        e2e-glyph-fontconfig = e2eGlyphFonts pkgs;
+        e2e-glyph-raster = pkgs.callPackage ./nix/e2e-glyph-raster.nix { };
         wcwidth-oracle = pkgs.callPackage ./nix/wcwidth-oracle.nix { };
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
+        terminal-simulator-flat = pkgs.callPackage ./nix/terminal-simulator.nix { flat = true; };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
       } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
         common-term = commonTerm pkgs;
@@ -160,7 +166,10 @@
         unit =
           pkgs.runCommand "ttest-unit"
             {
-              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ]
+              TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
+              TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 pkgs.fontconfig
+                (pkgs.callPackage ./nix/e2e-glyph-raster.nix { }) ]
                 ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
                   (pkgs.callPackage ./nix/e2e-supervisor.nix { })
                   (gatedSupervisor pkgs)
@@ -168,6 +177,9 @@
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
+                  ./goldens/glyph-atlas
+                  ./goldens/vt100-chart
+                  ./bin/ttest
                   ./ttest.asd
                   ./flake.lock
                   ./src
@@ -385,8 +397,6 @@
             '';
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         e2e-smoke = (pkgs.callPackage ./nix/e2e-smoke.nix {
-          displayMin = 200;
-          displayMax = 209;
           lisp = lispFor pkgs;
           fonts = e2eFonts pkgs;
           src = pkgs.lib.fileset.toSource {
@@ -409,6 +419,8 @@
         } ''
           bash ${./tests/common-term-package.sh} ${commonTerm pkgs} ${lockFile} ${./scripts/check-common-term-pin.sh} core
           bash ${./tests/common-term-package.sh} ${commonTermFasl pkgs} ${lockFile} ${./scripts/check-common-term-pin.sh} fasl
+          cp ${./scripts/e2e-dispatch.py} e2e-dispatch.py
+          python3 -I e2e-dispatch.py --init
           cp ${./scripts/e2e-display.sh} e2e-display.sh
           cp ${./scripts/e2e-bus.sh} e2e-bus.sh
           export XDG_CACHE_HOME="$TMPDIR/slot-cache"
@@ -416,7 +428,7 @@
           for package in ${commonTerm pkgs} ${commonTermFasl pkgs}; do
             role=$(jq -er .runtime.launchArtefact "$package/share/common-term/provenance.json")
             mkdir "$TMPDIR/$role"
-            bash e2e-display.sh "$TMPDIR/display-$role" 290 299 ${e2eFonts pkgs}/fonts.conf -- \
+            python3 -I e2e-dispatch.py --runners 1 -- bash e2e-display.sh "$TMPDIR/display-$role" 310 319 ${e2eFonts pkgs}/fonts.conf -- \
               python3 -I "$live" "$package/bin/common-term" "$TMPDIR/$role" 20 --trace-first > "$role.jsonl"
           done
           python3 -I "$live" --compare 20 core.jsonl fasl.jsonl

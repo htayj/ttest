@@ -1,4 +1,4 @@
-{ pkgs, lisp, src, fonts, displayMin ? 180, displayMax ? 199 }:
+{ pkgs, lisp, src, fonts }:
 pkgs.runCommand "ttest-e2e-smoke" {
   nativeBuildInputs = [
     lisp pkgs.bash pkgs.coreutils pkgs.xvfb-run pkgs.xterm pkgs.xdotool
@@ -10,8 +10,6 @@ pkgs.runCommand "ttest-e2e-smoke" {
   ];
   inherit src;
   TTEST_E2E_FONT_DIR = "${fonts}/fonts";
-  TTEST_E2E_DISPLAY_MIN = toString displayMin;
-  TTEST_E2E_DISPLAY_MAX = toString displayMax;
   TTEST_E2E_FONTCONFIG = "${fonts}/fonts.conf";
 } ''
   export HOME="$TMPDIR/home" XDG_CACHE_HOME="$TMPDIR/cache"
@@ -20,8 +18,11 @@ pkgs.runCommand "ttest-e2e-smoke" {
   chmod -R u+w source
   cd source
   command -v ttest-e2e-xevent > /dev/null
-  python3 -I tests/e2e-display-isolation.py "$PWD" "$TMPDIR/isolation"
-  bash tests/e2e-classic.sh --fixture route-smoke --group xterm --out "$TMPDIR/smoke" || {
+  python3 -I scripts/e2e-dispatch.py --init
+  python3 -I tests/e2e-dispatch-kill.py controller "$TMPDIR/dispatch-kill"
+  dispatch=(python3 -I scripts/e2e-dispatch.py --runners 1 --)
+  "''${dispatch[@]}" python3 -I tests/e2e-display-isolation.py "$PWD" "$TMPDIR/isolation"
+  "''${dispatch[@]}" bash tests/e2e-classic.sh --fixture route-smoke --group xterm --out "$TMPDIR/smoke" || {
     for log in "$TMPDIR/smoke/control.log" "$TMPDIR/smoke"/*/child.stderr; do
       if [ -f "$log" ]; then
         echo "Smoke failure: $log" >&2
@@ -33,4 +34,5 @@ pkgs.runCommand "ttest-e2e-smoke" {
   mkdir -p "$out"
   cp -r "$TMPDIR/smoke/." "$out/"
   cp -r "$TMPDIR/isolation" "$out/isolation"
+  cp "$TMPDIR/dispatch-kill/resources.json" "$out/dispatch-kill.json"
 ''

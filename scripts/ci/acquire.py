@@ -29,17 +29,26 @@ def cpu_info():
     return {'models': sorted(models), 'flags': sorted(flags)}
 
 
-def cgroup_limits():
-    member = Path('/proc/self/cgroup').read_text().splitlines()
+WORKLOAD_LIMITS = {'memory.high': 'max', 'memory.max': str(4 * 1024**3), 'memory.swap.max': '0'}
+
+
+def check_cgroup(membership, root, read_only):
+    member = membership.splitlines()
     if len(member) != 1 or not member[0].startswith('0::/'):
         raise RuntimeError('Expected unified cgroup v2 membership')
-    root = Path('/sys/fs/cgroup')
+    if not read_only:
+        raise RuntimeError('Expected a read-only cgroup v2 view')
     leaf = root / member[0][4:]
-    expected = {'memory.high': 3 * 1024**3, 'memory.max': 4 * 1024**3, 'memory.swap.max': 0}
-    actual = {name: (leaf / name).read_text().strip() for name in expected}
-    if actual != {name: str(value) for name, value in expected.items()}:
-        raise RuntimeError(f'Expected workload memory limits {expected}; observed {actual}')
-    return {'mode': 'oci-workload-cgroup', **expected}
+    actual = {name: (leaf / name).read_text().strip() for name in WORKLOAD_LIMITS}
+    if actual != WORKLOAD_LIMITS:
+        raise RuntimeError(f'Expected workload memory limits {WORKLOAD_LIMITS}; observed {actual}')
+    return {'mode': 'oci-workload-cgroup', 'read-only': True, **WORKLOAD_LIMITS}
+
+
+def cgroup_limits():
+    root = Path('/sys/fs/cgroup')
+    return check_cgroup(Path('/proc/self/cgroup').read_text(), root,
+                        bool(os.statvfs(root).f_flag & os.ST_RDONLY))
 
 
 def main():
@@ -54,12 +63,12 @@ def main():
     requested = {entry['id']: entry for entry in json.loads(fixture.read_text())}
     containment = cgroup_limits()
     pairs = {}
-    for job, argv, _ in resolved:
+    for job, argv in resolved:
         work = payload.parent / job
         work.mkdir()
         primary = work / 'run.lisp'
-        subprocess.run(['bash', str(source / 'bin/ttest'), 'e2e', '--display-base',
-                        os.environ['TTEST_E2E_DISPLAY_MIN'], '--out', str(primary), *argv], check=True)
+        subprocess.run(['python3', '-I', str(source / 'scripts/e2e-dispatch.py'), '--runners', '1', '--',
+                        'bash', str(source / 'bin/ttest'), 'e2e', '--out', str(primary), *argv], check=True)
         pair = validate_pair(work, requested[job])
         for path in [*pair['files'], 'run.lisp.complete.lisp']:
             source_file = work / path

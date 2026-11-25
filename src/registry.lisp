@@ -387,6 +387,7 @@
          ((:expect-cursor-report :expect-tab-stops) '(:decrqpsr))
          (:expect-checksum '(:checksum))
          (:expect-grid '(:grid))
+         (:expect-glyph (if (some #'glyph-scaled-clause-p (rest step-form)) '(:glyph-scaled) '(:glyph)))
          (:expect-cursor '(:cpr))
          ((:expect-reply :expect-no-reply) '(:reply)))))
 

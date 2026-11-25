@@ -126,5 +126,5 @@
 (destructuring-bind (mode work &optional address) (uiop:command-line-arguments)
   (if (equal mode "child") (bitmap-live-child work address)
       (progn
-        (assert (member (uiop:getenv "DISPLAY") (loop for n from 290 to 299 collect (format nil ":~D" n)) :test #'equal))
+        (assert (member (uiop:getenv "DISPLAY") (loop for n from 310 to 319 collect (format nil ":~D" n)) :test #'equal))
         (bitmap-live-variant mode (uiop:ensure-directory-pathname work)))))

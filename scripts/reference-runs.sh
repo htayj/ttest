@@ -3,6 +3,7 @@ set -euo pipefail
 shopt -s inherit_errexit
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
+require_acquisition_lease
 
 usage="usage: reference-runs.sh [--no-import] STANDARD...   (inside nix develop; needs xvfb-run, xdotool, import)
   Runs every reference subject that 'ttest index --reference STANDARD' names, with its --max-level,
@@ -25,17 +26,10 @@ await_vt100_window_then_run='
   sleep "${TTEST_VT100_BOOT_SECONDS:-1.5}"
   "$@" 2>"$0.stderr"; echo $? >"$0.exit"'
 
-terminal_simulator_vt100() {
-  if [ -n "${TTEST_TERMINAL_SIMULATOR:-}" ]; then
-    echo "$TTEST_TERMINAL_SIMULATOR"
-  else
-    echo "$(nix build "$root#terminal-simulator" --no-link --print-out-paths)/bin/vt100"
-  fi
-}
-
 inside_terminal_simulator() {
   local standard=$1 out=$2 vt100=$3 work simulator_status=0
   shift 3
+  require_owned_display
   work=$(mktemp -d "${TMPDIR:-/tmp}/ttest-vt100-state.XXXXXX")
   use_x11_capture
   env -u WAYLAND_DISPLAY \
@@ -80,14 +74,14 @@ run_reference() {
   [ -n "$max_level" ] && level_args=(--max-level "$max_level")
   case "$subject" in
     xterm-*)
-      xvfb-run -a -s "$xvfb_server_args" "$root/scripts/run-xterm.sh" "$subject" "$standard" \
+      xvfb-run -a -n "${TTEST_E2E_DISPLAY_MIN:?}" -s "$xvfb_server_args" "$root/scripts/run-xterm.sh" "$subject" "$standard" \
         -- "${level_args[@]}" >"$log" 2>&1 || status=$?
       out=$(rg -o -r '$1' '^run file: (.*)$' "$log" || true)
       ;;
     terminal-simulator-vt100)
       out=$(run_file_for "$subject")
       mkdir -p "$(dirname "$out")"
-      xvfb-run -a -s "$xvfb_server_args" "$0" --inside-terminal-simulator "$standard" "$out" "$vt100" \
+      xvfb-run -a -n "${TTEST_E2E_DISPLAY_MIN:?}" -s "$xvfb_server_args" "$0" --inside-terminal-simulator "$standard" "$out" "$vt100" \
         "${level_args[@]}" >"$log" 2>&1 || status=$?
       ;;
     ghostty-vt)
@@ -166,7 +160,7 @@ for standard in "${standards[@]}"; do
     [ -n "$subject" ] || continue
     max_level=$(reference_max_level "$line")
     if [ "$subject" = terminal-simulator-vt100 ] && [ -z "$vt100" ]; then
-      vt100=$(terminal_simulator_vt100)
+      vt100=$("$root/scripts/run-vt100" --print-path)
     fi
     echo "== $standard on $subject${max_level:+ (--max-level $max_level)}" >&2
     run_reference "$standard" "$subject" "$max_level"

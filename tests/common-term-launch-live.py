@@ -197,7 +197,7 @@ if __name__ == '__main__':
     else:
         _, launcher, root, count, *options = sys.argv
         assert int(count) > 0 and options in ([], ['--trace'], ['--trace-first'])
-        assert re.fullmatch(r':29\d', os.environ['DISPLAY'])
+        assert re.fullmatch(r':31\d', os.environ['DISPLAY'])
         for case_index in range(int(count)):
             memory_guard()
             trace = options == ['--trace'] or (options == ['--trace-first'] and case_index == 0)

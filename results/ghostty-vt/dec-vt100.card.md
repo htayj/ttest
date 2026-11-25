@@ -127,7 +127,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/controls/bs-moves-back-one-position--demo.svg)
+![Moving back one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/controls/bs-moves-back-one-position--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -175,8 +175,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -190,7 +190,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/controls/cr-moves-to-line-home--demo.svg)
+![Returning to the start of a line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/controls/cr-moves-to-line-home--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -238,8 +238,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -253,7 +253,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/controls/lf-moves-to-following-line--demo.svg)
+![Moving down without returning left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/controls/lf-moves-to-following-line--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -301,8 +301,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -316,7 +316,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.svg)
+![Keeping the column during a vertical tab on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -364,8 +364,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -379,7 +379,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/controls/ff-preserves-character-position--demo.svg)
+![Keeping the column during a form feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/controls/ff-preserves-character-position--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -427,8 +427,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -442,7 +442,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/cursor/cup--demo.svg)
+![Jumping the cursor to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/cursor/cup--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -490,8 +490,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -505,7 +505,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.svg)
+![Leaving out the row or column of a cursor jump on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -553,8 +553,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -568,7 +568,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/cursor/cuu-moves-cursor-up--demo.svg)
+![Moving the cursor up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/cursor/cuu-moves-cursor-up--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -616,8 +616,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -631,7 +631,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/cursor/cud-moves-cursor-down--demo.svg)
+![Moving the cursor down on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/cursor/cud-moves-cursor-down--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -679,8 +679,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -694,7 +694,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/cursor/cuf-moves-cursor-right--demo.svg)
+![Moving the cursor right on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/cursor/cuf-moves-cursor-right--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -742,8 +742,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -757,7 +757,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/cursor/cub-moves-cursor-left--demo.svg)
+![Moving the cursor left on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/cursor/cub-moves-cursor-left--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -805,8 +805,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -820,7 +820,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/cursor/hvp-moves-cursor-to-line-and-column--demo.svg)
+![Jumping the cursor to a row and column (second form) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/cursor/hvp-moves-cursor-to-line-and-column--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -868,8 +868,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -883,7 +883,7 @@ A program can wipe everything from the cursor position to the bottom of the scre
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.svg)
+![Erasing from the cursor to the end of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -931,8 +931,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -946,7 +946,7 @@ A program can wipe everything from the top-left corner of the screen up to the c
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.svg)
+![Erasing from the top of the screen to the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -994,8 +994,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1009,7 +1009,7 @@ A program can wipe the entire screen in one step. This is what the clear command
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.svg)
+![Clearing the whole screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1057,8 +1057,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1072,7 +1072,7 @@ A program can wipe the rest of the row from the cursor onwards, including the ch
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.svg)
+![Erasing from the cursor to the end of the row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1120,8 +1120,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1135,7 +1135,7 @@ A program can wipe the start of the row up to the cursor, including the characte
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.svg)
+![Erasing from the start of the row to the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1183,8 +1183,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1198,7 +1198,7 @@ A program can wipe the entire row the cursor is on without touching any other ro
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.svg)
+![Erasing the whole row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1246,8 +1246,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1261,7 +1261,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
+![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1309,8 +1309,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1324,7 +1324,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/reports/da-request-answered--demo.svg)
+![Asking the terminal what kind of device it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/reports/da-request-answered--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1372,8 +1372,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1387,7 +1387,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/reports/dsr-five-answered-with-status--demo.svg)
+![Asking the terminal whether it is working on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/reports/dsr-five-answered-with-status--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1435,8 +1435,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1450,7 +1450,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/scroll/nel-moves-to-start-of-next-line--demo.svg)
+![Going to the start of the next row in one step on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/scroll/nel-moves-to-start-of-next-line--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1498,8 +1498,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1513,7 +1513,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/scroll/ri-moves-cursor-up-one-line--demo.svg)
+![Stepping the cursor up one row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/scroll/ri-moves-cursor-up-one-line--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1561,8 +1561,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1576,7 +1576,7 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 **What you should see:** The word BOLD between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal BOLD is drawn brighter or with thicker strokes, while the surrounding words look ordinary. When the terminal does not support this style, BOLD looks exactly like the words around it.
 
-![Bold text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.svg)
+![Bold text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/sgr/sgr-one-selects-bold--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1624,8 +1624,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
 - Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
@@ -1641,7 +1641,7 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 **What you should see:** The word UNDERLINED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal UNDERLINED has a line under it, while the surrounding words look ordinary. When the terminal does not support this style, UNDERLINED looks exactly like the words around it.
 
-![Underlined text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.svg)
+![Underlined text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/sgr/sgr-four-selects-underline--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1689,8 +1689,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
 - Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
@@ -1708,7 +1708,7 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Blinking text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.svg)
+![Blinking text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/sgr/sgr-five-selects-blink--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1756,8 +1756,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
 - Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
@@ -1773,7 +1773,7 @@ A program can swap the text and background colours for whatever it writes next, 
 
 **What you should see:** The word REVERSED between the brackets on row 6 was written with the style switched on and the words around it without it. In a working terminal REVERSED is drawn in negative image, with the text and background colours swapped, while the surrounding words look ordinary. When the terminal does not support this style, REVERSED looks exactly like the words around it.
 
-![Reverse-video text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.svg)
+![Reverse-video text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/sgr/sgr-seven-selects-negative-image--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1821,8 +1821,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
 - Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
@@ -1840,7 +1840,7 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Switching all text styles off at once on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.svg)
+![Switching all text styles off at once on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/sgr/sgr-zero-cancels-all-renditions--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1888,8 +1888,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
 - Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
@@ -1969,7 +1969,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/tabs/hts-sets-tab-stop--demo.svg)
+![Setting a tab stop on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/tabs/hts-sets-tab-stop--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2017,8 +2017,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2032,7 +2032,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/tabs/tbc-zero-clears-stop-at-cursor--demo.svg)
+![Removing one tab stop on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/tabs/tbc-zero-clears-stop-at-cursor--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2080,8 +2080,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2095,7 +2095,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/tabs/tbc-no-parameter-means-zero--demo.svg)
+![Removing one tab stop with the short form on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/tabs/tbc-no-parameter-means-zero--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2146,8 +2146,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2161,7 +2161,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-48/tabs/tbc-three-clears-all-stops--demo.svg)
+![Removing all tab stops on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-48/tabs/tbc-three-clears-all-stops--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2209,8 +2209,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2224,7 +2224,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
+![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2272,8 +2272,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :grid)
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :grid)
@@ -2289,7 +2289,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **What you should see:** Row 6 reads qqqqqqqqqq in ordinary letters: the line-drawing set was loaded into G1 just before, but no shift was sent. Row 8 shows a horizontal line: the same q's written after the shift-out control. When loading G1 switches sets immediately, row 6 is a line too; when shift-out is ignored, row 8 shows q's.
 
-![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.svg)
+![Loading the second character set does not switch to it on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-35/designation/scs-into-g1-waits-for-shift-out--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2337,8 +2337,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :grid)
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :grid)
@@ -2354,7 +2354,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
+![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2402,8 +2402,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :grid)
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :grid)
@@ -2419,7 +2419,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **What you should see:** Rows 6, 7 and 8 each show a short horizontal line: each was written as q's after a shift-out, with shift-ins and shift-outs in between but the line-drawing set loaded into G1 only once, before row 6. Row 10 reads qqqq in ordinary letters: ASCII was loaded into G1 before it. When a shift forgets the loaded set, rows 7 and 8 show q's.
 
-![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.svg)
+![Switching sets does not forget what was loaded on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-35/designation/designation-survives-locking-shifts--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2467,8 +2467,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :grid)
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :grid)
@@ -2484,7 +2484,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-35/invocation/ls2-invokes-g2-until-shift-in--demo.svg)
+![Using character slot G2 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-35/invocation/ls2-invokes-g2-until-shift-in--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2532,8 +2532,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: (:route :grid)
 - Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: (:route :grid)
@@ -2549,7 +2549,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-35/invocation/ss2-invokes-g2-for-one-character--demo.svg)
+![Using character slot G2 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-35/invocation/ss2-invokes-g2-for-one-character--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2597,8 +2597,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: (:route :grid)
 - Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: (:route :grid)
@@ -2614,7 +2614,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-35/invocation/ls3-invokes-g3-until-shift-in--demo.svg)
+![Using character slot G3 until switching back on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-35/invocation/ls3-invokes-g3-until-shift-in--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2662,8 +2662,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: (:route :grid)
 - Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: (:route :grid)
@@ -2679,7 +2679,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/ecma-35/invocation/ss3-invokes-g3-for-one-character--demo.svg)
+![Using character slot G3 for just one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/ecma-35/invocation/ss3-invokes-g3-for-one-character--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2727,8 +2727,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: (:route :grid)
 - Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: (:route :grid)
@@ -2744,7 +2744,7 @@ The VT52 moves the cursor one step at a time with four short commands, one per d
 
 **What you should see:** A plus sign marks the middle of a small cross; the letters U, D, R and L cover the dots directly above, below, right and left of it, each written after one VT52 move from the plus sign. The letter E covers the dot in the top-right corner of the screen: it was moved up and right three times each from row 2, column 78, more than there was room for. When the moves do nothing, the letters pile up on the plus sign; when they do not stop at the edge, E is missing from its corner.
 
-![VT52 arrow commands move one step and stop at the edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/cursor/cursor-moves-stop-at-edges--demo.svg)
+![VT52 arrow commands move one step and stop at the edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/cursor/cursor-moves-stop-at-edges--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2800,8 +2800,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#up`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#down`: reprobed after DECSCL: level 2
@@ -2822,7 +2822,7 @@ The VT52 has a one-step command that sends the cursor to the top-left corner of 
 
 **What you should see:** The letter H covers the dot in the top-left corner: it was written after the VT52 home command, sent with the cursor near the bottom of the screen. When the command is ignored, H appears near the bottom instead and the dot stays visible.
 
-![The VT52 home command on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/cursor/esc-h-homes-cursor--demo.svg)
+![The VT52 home command on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/cursor/esc-h-homes-cursor--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2873,8 +2873,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-h-homes-cursor#from-middle`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: reprobed after DECSCL: level 2
@@ -2890,7 +2890,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
+![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2943,8 +2943,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 2
@@ -2962,7 +2962,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **What you should see:** The letter A covers the dot on row 6, column 30: the cursor was on row 6 when a VT52 jump asked for row 25 (one past the bottom) and column 30, so only the column changed. The letter B covers the dot on row 9, column 31: a jump asked for row 9 and column 81 (one past the right edge), so only the row changed. When the terminal stops at the edge instead, A lands on the bottom row and B in the last column.
 
-![A VT52 jump past the edge keeps that coordinate on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.svg)
+![A VT52 jump past the edge keeps that coordinate on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/cursor/esc-y-ignores-out-of-range-values--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3016,8 +3016,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: reprobed after DECSCL: level 2
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3032,7 +3032,7 @@ The VT52's reverse line feed moves the cursor up one row, keeping its column; it
 
 **What you should see:** The letter A covers the dot on row 9, column 20: it was written after one VT52 reverse line feed from row 10. When the command is ignored, A sits on row 10 under the dot.
 
-![The VT52 reverse line feed moves up a row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/cursor/esc-i-moves-cursor-up--demo.svg)
+![The VT52 reverse line feed moves up a row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/cursor/esc-i-moves-cursor-up--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3083,8 +3083,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#one-line`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: reprobed after DECSCL: level 2
@@ -3100,7 +3100,7 @@ The VT52 clears the rest of the screen from the cursor onwards with one command,
 
 **What you should see:** Rows 1 to 8 still hold their text, row 9 holds x's up to column 39 followed by an A at column 40, and everything below row 9 is empty: the screen was full of x's and was erased from row 9, column 40 with the VT52 command, then A was written. When the command erases nothing, x's remain below row 9; when it moves the cursor, A is elsewhere.
 
-![The VT52 erase to the end of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.svg)
+![The VT52 erase to the end of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/erase/esc-j-erases-to-end-of-screen--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3152,8 +3152,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: reprobed after DECSCL: level 2
@@ -3170,7 +3170,7 @@ The VT52 clears the rest of the current line with one command and leaves the cur
 
 **What you should see:** Row 6 holds x's up to column 39 followed by A at column 40 and then nothing; rows 5 and 7 are still full of x's. Row 6 was erased from column 40 with the VT52 command and A was written straight after. When nothing is erased, x's follow the A; when other rows are erased too, rows 5 or 7 are empty.
 
-![The VT52 erase to the end of the line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.svg)
+![The VT52 erase to the end of the line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/erase/esc-k-erases-to-end-of-line--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3222,8 +3222,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: reprobed after DECSCL: level 2
@@ -3240,7 +3240,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **What you should see:** The letter A covers the dot on row 6, column 11. The terminal was switched to VT52 commands, the cursor placed on row 6, column 10 with a VT52 jump, the terminal switched back with the VT52 "enter ANSI mode" command, and the cursor moved right one column with the normal command before A was written. When the switch back fails, the normal command shows up as stray characters and A is elsewhere.
 
-![Leaving VT52 mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/modes/esc-less-than-returns-to-ansi-mode--demo.svg)
+![Leaving VT52 mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/modes/esc-less-than-returns-to-ansi-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3294,8 +3294,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: reprobed after DECSCL: level 2
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -3310,7 +3310,7 @@ A program can ask whether a terminal is using the older VT52 commands. A VT100 i
 
 **What you should see:** The terminal was switched to VT52 commands and asked to identify itself. The line "Terminal answered:" shows ESC / Z, matching the correct compatibility-mode answer printed above it. "(no answer)" or a different code does not match the VT100's VT52-mode reply.
 
-![Identifying VT52 compatibility mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/reports/esc-z-identifies-as-vt52--demo.svg)
+![Identifying VT52 compatibility mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/reports/esc-z-identifies-as-vt52--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3361,8 +3361,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#answered`: no reply before the sentinel; reprobed after DECSCL: level 2
 - Note from test `dec-vt52/reports/esc-z-identifies-as-vt52#demo`: no reply before the sentinel; reprobed after DECSCL: level 2
@@ -3378,7 +3378,7 @@ On the top row, the VT52's reverse line feed pushes the whole screen down one ro
 
 **What you should see:** The top row is empty except for an S written there after the scroll, and the line "was on row 1" now sits on row 2, "was on row 2" on row 3. When the command does not scroll, the title and those lines stay where they were and S overwrites the title's first letter.
 
-![The VT52 reverse line feed scrolls back at the top on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.svg)
+![The VT52 reverse line feed scrolls back at the top on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt52/scroll/esc-i-at-top-scrolls-down--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3429,8 +3429,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: reprobed after DECSCL: level 2
@@ -3446,7 +3446,7 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/charset/special-graphics-draws-lines--demo.svg)
+![Drawing boxes with the line-drawing characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/charset/special-graphics-draws-lines--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3494,8 +3494,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: (:route :grid)
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: (:route :grid)
@@ -3511,7 +3511,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "Price: £5" followed by "(ABC unchanged)": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads "Price: #5".
 
-![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
+![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3559,8 +3559,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: (:route :grid)
 - Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: (:route :grid)
@@ -3576,7 +3576,7 @@ If a program jumps the cursor to a row or column beyond the edge of the screen, 
 
 **What you should see:** The title stays on the top row, the letter R sits in the top-right corner, B in the bottom-left corner and C in the bottom-right corner, with the cursor on C; a legend below the title says where each letter belongs. When a jump past the edge is ignored or wraps around, its letter appears somewhere else; when the screen scrolls, the title and the legend move up or disappear.
 
-![Jumping past the edge of the screen stops at the edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.svg)
+![Jumping past the edge of the screen stops at the edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cup-clamps-to-screen--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3624,8 +3624,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3639,7 +3639,7 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![A zero row or column in a cursor jump means 1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cup-zero-parameter-means-one--demo.svg)
+![A zero row or column in a cursor jump means 1 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cup-zero-parameter-means-one--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3687,8 +3687,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3702,7 +3702,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. Inside it the letter A covers the dot on row 7, column 4 (row 3 of the region), and B covers the dot at the start of row 10, the region's last row, although B was sent to row 99. When origin mode is ignored, A appears on row 3 of the screen and B on the bottom row of the screen, and both dots stay visible.
 
-![Cursor jumps inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cup-honours-origin-mode--demo.svg)
+![Cursor jumps inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cup-honours-origin-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3750,8 +3750,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3765,7 +3765,7 @@ When a program moves the cursor up by more rows than there are, the terminal sto
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 8, the region's first row, although it was moved up 20 rows from row 12. The letter B covers the dot at the end of the top row: it started on row 5, above the region, and stopped on row 1. When the region is ignored, A lands on row 1 and overwrites part of the title; when the cursor wraps around, a letter turns up near the bottom of the screen and its dot stays visible.
 
-![Moving the cursor up stops at the top of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cuu-stops-at-top-margin--demo.svg)
+![Moving the cursor up stops at the top of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cuu-stops-at-top-margin--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3813,8 +3813,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3828,7 +3828,7 @@ When a program moves the cursor down by more rows than there are, the terminal s
 
 **What you should see:** Two bars of = mark the scrolling region, rows 8 to 14. The letter A covers the dot on row 14, the region's last row, although it was moved down 20 rows from row 9. The letter B covers the dot on the bottom row of the screen: it started on row 18, below the region. When the region is ignored, A lands on the bottom row next to B; when the screen scrolls, the bars and the title move up.
 
-![Moving the cursor down stops at the bottom of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cud-stops-at-bottom-margin--demo.svg)
+![Moving the cursor down stops at the bottom of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cud-stops-at-bottom-margin--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3876,8 +3876,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3891,7 +3891,7 @@ When a program moves the cursor right by more columns than are left on the line,
 
 **What you should see:** The letters A and B sit in the last column of rows 5 and 7, at the far right, each at the end of the arrow that points to its place. A was moved right 200 columns from the start of its row, B 40 columns from column 60. When the cursor wraps instead of stopping, the letters land at the start of rows 6 and 8, under the arrows.
 
-![Moving the cursor right stops at the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cuf-stops-at-right-margin--demo.svg)
+![Moving the cursor right stops at the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cuf-stops-at-right-margin--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3939,8 +3939,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3954,7 +3954,7 @@ When a program moves the cursor left by more columns than there are, the termina
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was moved left 99 columns from column 40, B 3 columns from column 2. When the cursor wraps back instead of stopping, a letter lands at the end of the row above and its dot stays visible.
 
-![Moving the cursor left stops at the left edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cub-stops-at-left-margin--demo.svg)
+![Moving the cursor left stops at the left edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cub-stops-at-left-margin--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4002,8 +4002,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4017,7 +4017,7 @@ DEC terminals read a 0 in a cursor-movement command as 1, so "move up 0 rows" mo
 
 **What you should see:** A plus sign marks the middle of a small cross on row 10. The letters U, D, R and L cover the dots directly above, below, right and left of it: each was written after moving the cursor 0 steps from the plus sign. When 0 means no movement, the letters all land on the plus sign itself (only the last, L, stays visible there) and the four dots remain.
 
-![A cursor move of zero steps moves one step on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cursor-moves-treat-zero-as-one--demo.svg)
+![A cursor move of zero steps moves one step on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cursor-moves-treat-zero-as-one--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4065,8 +4065,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4080,7 +4080,7 @@ Moving the cursor up from the top row or down from the bottom row leaves the tex
 
 **What you should see:** The title stays on the top row and the line "bottom row: this text must stay on row 24" stays on the bottom row, with the letters T and B covering the dots that mark where the cursor ended after moving 5 rows up from the top and 5 rows down from the bottom. When cursor movement scrolls, the title or the bottom line moves off its row and a blank row appears.
 
-![Moving the cursor never scrolls the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/cursor-moves-never-scroll--demo.svg)
+![Moving the cursor never scrolls the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/cursor-moves-never-scroll--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4124,12 +4124,12 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/cursor/cursor-moves-never-scroll/README.md)
 
-<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status verified-provisional · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cursor-moves-never-scroll` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top` ✅, `dec-vt100/cursor/cursor-moves-never-scroll#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4143,7 +4143,7 @@ Backspace moves the cursor one place to the left. In the first column there is n
 
 **What you should see:** The letters A and B cover the dots in the first column of rows 5 and 7. A was written after five backspaces from column 3, B after three backspaces from column 1. When backspace wraps to the line above, a letter turns up at the end of the row above its dot and the dot stays visible.
 
-![Backspace in the first column stays put on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/bs-stops-at-left-margin--demo.svg)
+![Backspace in the first column stays put on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/bs-stops-at-left-margin--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4191,8 +4191,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4206,7 +4206,7 @@ Two old printer controls, vertical tab and form feed, mean "skip to the next mar
 
 **What you should see:** The letters V and F cover the dots on rows 6 and 9, column 20: each was written after one vertical tab or form feed sent from the row above, column 20. The legend stays on screen. When form feed clears the screen, everything above F disappears; when either control jumps elsewhere, its letter lands on another row and its dot stays visible.
 
-![Vertical tab and form feed act as a line feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/vt-and-ff-act-as-line-feed--demo.svg)
+![Vertical tab and form feed act as a line feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/vt-and-ff-act-as-line-feed--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4254,8 +4254,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4269,7 +4269,7 @@ A program can ask the terminal to remember where the cursor is, move away to dra
 
 **What you should see:** The letter A covers the dot on row 8, column 30, where the cursor was saved before it moved to the bottom-right corner to write "far away". When restoring fails, A appears right after "far away" in the bottom-right corner, or at the top-left corner, and the dot stays visible.
 
-![Saving and restoring the cursor position on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/decsc-saves-cursor-position--demo.svg)
+![Saving and restoring the cursor position on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/decsc-saves-cursor-position--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4317,8 +4317,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4334,7 +4334,7 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 attribute expectations skipped: the grid backend reports no attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Saving and restoring the text style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.svg)
+![Saving and restoring the text style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4382,12 +4382,12 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: no route: needs one of :checksum
 - Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum
@@ -4405,7 +4405,7 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/decsc-saves-character-set--demo.svg)
+![Saving and restoring the character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/decsc-saves-character-set--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4453,8 +4453,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: (:route :grid)
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: (:route :grid)
@@ -4470,7 +4470,7 @@ When origin mode is on, cursor jumps count from the top of the scrolling region.
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10. The letter A covers the dot on row 10, the region's last row: it was written after restoring a cursor saved with origin mode on (origin mode was switched off in between) and jumping to row 99, which stops at the region's bottom only while origin mode is on. When origin mode is not restored, A lands on the bottom row of the screen and the dot stays visible.
 
-![Saving and restoring origin mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/cursor/decsc-saves-origin-mode--demo.svg)
+![Saving and restoring origin mode on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/cursor/decsc-saves-origin-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4518,8 +4518,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4533,7 +4533,7 @@ A program can erase everything after the cursor, or everything before it, to cle
 
 **What you should see:** The rows above row 8 and the start of row 8 were erased, then the letter B was written: it sits right after the arrow on row 8. Rows 9 to 15 still show their x's. Everything after row 16, column 40 was erased, then A was written: it sits right after the arrow on row 16. When an erase moves the cursor, B or A appears somewhere else, often in a corner.
 
-![Erasing part of the screen leaves the cursor where it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/erase/ed-leaves-cursor-in-place--demo.svg)
+![Erasing part of the screen leaves the cursor where it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/erase/ed-leaves-cursor-in-place--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4581,8 +4581,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4596,7 +4596,7 @@ Clearing the whole screen on a DEC terminal does not send the cursor to the top-
 
 **What you should see:** The screen was full of x's and was cleared while the cursor was on row 12, column 40; then the letter A was written. A sits right after the arrow on row 12. When clearing moves the cursor home, A appears in the top-left corner (overwriting the title's first letter) and nothing follows the arrow.
 
-![Clearing the whole screen does not move the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/erase/ed-two-leaves-cursor-in-place--demo.svg)
+![Clearing the whole screen does not move the cursor on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/erase/ed-two-leaves-cursor-in-place--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4644,8 +4644,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4659,7 +4659,7 @@ A program can erase the rest of a line, the start of it, or all of it, for examp
 
 **What you should see:** Rows 6, 8 and 10 were full of x's. On row 6 everything from column 40 on was erased, on row 8 everything up to column 40, and row 10 completely, each time with the cursor on column 40; then A, B and C were written. A follows the remaining x's on row 6; B and C sit right after their arrows on rows 8 and 10. When an erase moves the cursor, the letter appears at the start or end of its row instead.
 
-![Erasing part of a line leaves the cursor where it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/erase/el-leaves-cursor-in-place--demo.svg)
+![Erasing part of a line leaves the cursor where it is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/erase/el-leaves-cursor-in-place--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4707,8 +4707,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4722,7 +4722,7 @@ The four arrow keys send cursor movements in normal mode and application reports
 
 **What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
 
-![Arrow keys switch their reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/keyboard/decckm-selects-cursor-encoding--demo.svg)
+![Arrow keys switch their reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/keyboard/decckm-selects-cursor-encoding--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4770,8 +4770,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4785,7 +4785,7 @@ The demo presses the physical-keypad identities KP\_1 and KP\_Enter after select
 
 **What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
 
-![The keypad can send application reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/keyboard/deckpam-selects-application-keypad--demo.svg)
+![The keypad can send application reports on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/keyboard/deckpam-selects-application-keypad--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4836,8 +4836,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Exact check for test `dec-vt100/keyboard/deckpam-selects-application-keypad#scored`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `1 (fail) [hex: 31] (gui)`
 - Exact check for test `dec-vt100/keyboard/deckpam-selects-application-keypad#demo`: expected `(:INPUT (:BYTES 27 79 113))`; input bytes `1 (fail) [hex: 31] (gui)`
@@ -4853,7 +4853,7 @@ The demo presses the physical-keypad identities KP\_1 and KP\_Enter after select
 
 **What you should see:** The page names each injected Gesture and places Expected escaped bytes above Observed escaped bytes. Each observed line should match the expected line immediately above it. ESC is byte 27; 0x0D is carriage return. These are captured input bytes, not a PASS label.
 
-![The keypad returns to numbers on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/keyboard/deckpnm-restores-numeric-keypad--demo.svg)
+![The keypad returns to numbers on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/keyboard/deckpnm-restores-numeric-keypad--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4901,8 +4901,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4916,7 +4916,7 @@ A DEC terminal can show a whole line in characters twice as wide, for headings. 
 
 **What you should see:** Row 5 shows "WIDE LETTERS" in double-width characters, ending in a Z that sits in the line's last position, at the right edge of the screen. Row 7 is an ordinary line whose Z, written in its last column, is also at the right edge. When double width is not supported, row 5 has ordinary letters and its Z sits in the middle of the screen, in column 40.
 
-![Double-width lines hold half as many characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/lines/decdwl-halves-line-width--demo.svg)
+![Double-width lines hold half as many characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/lines/decdwl-halves-line-width--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4968,8 +4968,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -4983,7 +4983,7 @@ A DEC terminal can show a heading in characters twice as tall and twice as wide,
 
 **What you should see:** Rows 5 and 6 together show "BIG" in double-height letters (the top halves on row 5, the bottom halves on row 6), each row ending in half of a big Z at the right edge of the screen. When double height is not supported, "BIG" appears twice in ordinary letters and each Z sits in column 40, the middle of the screen.
 
-![Double-height lines hold half as many characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/lines/decdhl-halves-line-width--demo.svg)
+![Double-height lines hold half as many characters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/lines/decdhl-halves-line-width--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5035,8 +5035,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5050,7 +5050,7 @@ When the screen, or the part holding a double-width line, is erased, the line go
 
 **What you should see:** Row 5 was a double-width line before the screen was cleared. After the clear, "ordinary again" on row 5 is in normal-width letters and a Z, written after a jump to column 999 on that row, is at the far right of the screen. When the line stays double-width, the text is wide and Z sits where column 40 ends.
 
-![Clearing the screen makes wide lines normal again on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/lines/erase-restores-single-width--demo.svg)
+![Clearing the screen makes wide lines normal again on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/lines/erase-restores-single-width--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5102,8 +5102,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5117,7 +5117,7 @@ A DEC terminal can show either 80 or 132 characters per line, and programs switc
 
 **What you should see:** The screen is in 132-column mode, so the characters are narrower and the ruler of digits along row 5 reaches the right edge. The letter Z sits at the far right of row 7, in column 132, where a jump to column 999 stopped. When the terminal stays at 80 columns, the ruler wraps onto row 6 and Z sits in column 80, in the middle of the line of dots.
 
-![Switching between 80 and 132 columns on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/modes/deccolm-selects-column-count--demo.svg)
+![Switching between 80 and 132 columns on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/modes/deccolm-selects-column-count--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5168,8 +5168,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5183,7 +5183,7 @@ Switching between 80 and 132 columns wipes the screen, cancels any scrolling reg
 
 **What you should see:** The screen is in 132-column mode and shows only this explanation: the rows of x's drawn before the switch are gone. The letter H is in the top-left corner (written right after the switch, so the cursor was at home), and the letter B is four places to its right on the same top row: it was written after moving up 99 rows from row 7, which shows that the scrolling region set before the switch (rows 5 to 10) is gone. When the screen is not cleared, x's remain; when the cursor stays put, H appears in the middle of the screen; when the scrolling region survives, B stops on row 5.
 
-![Switching the line width clears the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/modes/deccolm-clears-screen-and-homes--demo.svg)
+![Switching the line width clears the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/modes/deccolm-clears-screen-and-homes--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5235,8 +5235,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5250,7 +5250,7 @@ On a DEC terminal in new-line mode, a line feed also returns the cursor to the s
 
 **What you should see:** The letters V and F cover the dots at the start of rows 6 and 9: each was written after one vertical tab or form feed sent from column 30 of the row above, with new-line mode on. When new-line mode does not apply to them, the letters land in column 30 of those rows and the dots stay visible.
 
-![New-line mode also applies to vertical tab and form feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/modes/lnm-applies-to-vt-and-ff--demo.svg)
+![New-line mode also applies to vertical tab and form feed on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/modes/lnm-applies-to-vt-and-ff--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5298,8 +5298,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5313,7 +5313,7 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 **What you should see:** The whole screen is light with dark letters, and the text says so. When the screen stays dark with light letters, the setting was ignored.
 
-![Switching the whole screen to dark-on-light on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/modes/decscnm-is-a-mode--demo.svg)
+![Switching the whole screen to dark-on-light on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/modes/decscnm-is-a-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5361,8 +5361,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5376,7 +5376,7 @@ A VT100 can pretend to be its predecessor, the VT52, which used a different and 
 
 **What you should see:** The letter A covers the dot on row 8, column 20. It was written after the switch to VT52 commands, two VT52 "cursor up" commands from row 10, and the switch back. When the switch is ignored, the VT52 commands do nothing and A lands on row 10, under the dot; stray characters may also appear there.
 
-![Switching to the older VT52 command set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/modes/decanm-reset-enters-vt52-mode--demo.svg)
+![Switching to the older VT52 command set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/modes/decanm-reset-enters-vt52-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5427,8 +5427,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up`: reprobed after DECSCL: level 2
 - Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: reprobed after DECSCL: level 2
@@ -5444,7 +5444,7 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 **What you should see:** The page has a light background and dark letters, including NORMAL COLOURS on row 6. The dark default background should have become light across the entire page.
 
-![Reversing the screen colours on libghostty-vt, Ghostty's terminal library (no window) (test scored)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/rendering/decscnm-reverses-screen--scored-appearance.svg)
+![Reversing the screen colours on libghostty-vt, Ghostty's terminal library (no window) (test scored)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/rendering/decscnm-reverses-screen--scored-appearance.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5482,7 +5482,7 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 </details>
 
-![Reversing the screen colours on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/rendering/decscnm-reverses-screen--demo-appearance.svg)
+![Reversing the screen colours on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/rendering/decscnm-reverses-screen--demo-appearance.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5533,8 +5533,8 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -5551,7 +5551,7 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 **What you should see:** ABCDEFGH on row 6 is normal width. ABCDEFGH on row 8 is twice as wide and the same height, beginning at the same left edge.
 
-![A line of wider letters on libghostty-vt, Ghostty's terminal library (no window) (test scored)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/rendering/decdwl-doubles-glyph-width--scored-appearance.svg)
+![A line of wider letters on libghostty-vt, Ghostty's terminal library (no window) (test scored)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/rendering/decdwl-doubles-glyph-width--scored-appearance.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5589,7 +5589,7 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 </details>
 
-![A line of wider letters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/rendering/decdwl-doubles-glyph-width--demo-appearance.svg)
+![A line of wider letters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/rendering/decdwl-doubles-glyph-width--demo-appearance.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5640,8 +5640,8 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -5658,7 +5658,7 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 **What you should see:** Normal ABCDEFGH sits on row 6. Rows 8 and 9 join into one tall, wide ABCDEFGH without a mismatched or repeated half.
 
-![Two rows make one tall line on libghostty-vt, Ghostty's terminal library (no window) (test scored)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/rendering/decdhl-draws-two-halves--scored-appearance.svg)
+![Two rows make one tall line on libghostty-vt, Ghostty's terminal library (no window) (test scored)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/rendering/decdhl-draws-two-halves--scored-appearance.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5696,7 +5696,7 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 </details>
 
-![Two rows make one tall line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/rendering/decdhl-draws-two-halves--demo-appearance.svg)
+![Two rows make one tall line on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/rendering/decdhl-draws-two-halves--demo-appearance.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5747,8 +5747,8 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -5765,7 +5765,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.svg)
+![Cursor reports inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5813,8 +5813,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5828,7 +5828,7 @@ Asked what kind of device it is, a VT100 answers with the code for a VT100 follo
 
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 1 ; 0 c (a VT100 without options) or ESC \[ ? 1 ; 2 c (a VT100 with the Advanced Video Option), matching one of the two correct answers printed below it. Any other code means the terminal is not identifying as a plain VT100 or one with the Advanced Video Option (the VT100 has other option codes, for its processor and graphics options, but this standard does not accept them).
 
-![Identifying as a VT100 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg)
+![Identifying as a VT100 on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5879,8 +5879,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5894,7 +5894,7 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 **What you should see:** The terminal was asked for its line settings twice. Each "Terminal answered:" line shows ESC \[ followed by seven numbers separated by ; and a final x: the first answer starts with 2 and the second with 3, and both have 1 in the sixth place. "(no answer)" or a different shape means the request is not supported.
 
-![Asking the terminal for its line settings on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.svg)
+![Asking the terminal for its line settings on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5947,8 +5947,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/reports/decreqtparm-reply-shape#unsolicited-allowed`: no reply before the sentinel
 - Note from test `dec-vt100/reports/decreqtparm-reply-shape#no-parameter`: no reply before the sentinel
@@ -5966,7 +5966,7 @@ The full-reset command puts the terminal back as it was at power-on: the screen 
 
 **What you should see:** The screen was reset with a scrolling region (rows 5 to 10) and origin mode on; afterwards this explanation was drawn and the letter A written after a jump to row 99. A covers the dot at the start of the bottom row. When the region or origin mode survives the reset, A lands on row 10 or is mixed into the explanation, and the dot stays visible.
 
-![A full reset removes the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reset/ris-resets-margins-and-origin-mode--demo.svg)
+![A full reset removes the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/reset/ris-resets-margins-and-origin-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6014,8 +6014,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6029,7 +6029,7 @@ DEC service engineers used a test pattern that fills the whole screen with the l
 
 **What you should see:** The whole screen is filled with the letter E, except for a box in the middle holding this explanation. A star sits in the top-left corner: it was written right after the pattern was drawn, so the cursor was at home. When the pattern is not supported, the screen is empty around the box; when the cursor stays where it was, the star is elsewhere.
 
-![The screen-alignment test pattern on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reset/decaln-fills-screen-with-e--demo.svg)
+![The screen-alignment test pattern on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/reset/decaln-fills-screen-with-e--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6077,8 +6077,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6092,7 +6092,7 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 **What you should see:** The screen is full of E's except a box in the middle holding this explanation. The bottom-left corner shows the letter A instead of an E: before the pattern, rows 5 to 10 were a scrolling region with origin mode on, and A was written after a jump to row 99 once the pattern had been drawn. When the region or origin mode survives, A replaces an E at the start of row 10 instead and the bottom-left corner shows E.
 
-![The test pattern also removes the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/reset/decaln-resets-margins-and-origin-mode--demo.svg)
+![The test pattern also removes the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/reset/decaln-resets-margins-and-origin-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6140,8 +6140,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6155,7 +6155,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark a region, rows 5 to 10, and the letter O covers the dot at the start of row 5: it was written after the region was set again with origin mode on. When setting a region leaves the cursor where it was, H and O appear near the bottom of the screen and the dots stay visible.
 
-![Setting a scrolling region sends the cursor home on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.svg)
+![Setting a scrolling region sends the cursor home on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6203,8 +6203,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6218,7 +6218,7 @@ The smallest scrolling region a DEC terminal accepts is two rows. A request for 
 
 **What you should see:** Two bars of = mark a region, rows 5 to 10. The letter A covers the dot on row 7, where the cursor was when a one-row region (row 8 only) was requested: the request did nothing. B covers the dot on row 10: it was written after moving the cursor down 20 rows from A, which stops at the old region's last row. When the bad request is obeyed, A lands in the top-left corner, and B lands below the bars.
 
-![A scrolling region must be at least two rows on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/decstbm-rejects-single-line-region--demo.svg)
+![A scrolling region must be at least two rows on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/decstbm-rejects-single-line-region--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6266,8 +6266,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6281,7 +6281,7 @@ When a program sets a scrolling region but leaves out its top or bottom row, the
 
 **What you should see:** The letters A and B cover the dots on the bottom row and C covers the dot on row 10. Each was written after moving the cursor down 99 rows: after a region was cleared with no limits (A), after a region with only a top row, 5 (B), and after a region with only a bottom row, 10 (C). When a missing limit is not taken as the edge of the screen, a letter stops on an earlier row and its dot stays visible.
 
-![Leaving out the region's limits means the whole screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/decstbm-defaults-to-full-screen--demo.svg)
+![Leaving out the region's limits means the whole screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/decstbm-defaults-to-full-screen--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6329,8 +6329,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6344,7 +6344,7 @@ With the terminal's new-line setting off, index moves the cursor straight down o
 
 **What you should see:** The letters A and B cover the dots on rows 6 and 10, column 20: A was written after one index from row 5, B after two from row 8. When index does not move the cursor, the letters land on rows 5 and 8; when it also returns to the first column, they land at the start of the row.
 
-![Index: moving down one row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/ind-moves-down-one-line--demo.svg)
+![Index: moving down one row on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/ind-moves-down-one-line--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6392,8 +6392,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6407,7 +6407,7 @@ When the cursor is on the last row of the scrolling region and the program moves
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region, ending with 3 on row 10, the region's last row: each digit was written after an index at the bottom row, so the earlier ones moved up with the scroll. Nothing is below the lower bar. When the cursor leaves the region, the digits land below the lower bar.
 
-![Moving down at the bottom of the region keeps the cursor there on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/ind-stays-on-bottom-margin--demo.svg)
+![Moving down at the bottom of the region keeps the cursor there on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/ind-stays-on-bottom-margin--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6455,8 +6455,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6470,7 +6470,7 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-![Scrolling up moves only the rows of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/ind-scrolls-only-the-region--demo.svg)
+![Scrolling up moves only the rows of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/ind-scrolls-only-the-region--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6518,8 +6518,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6533,7 +6533,7 @@ Reverse index moves the cursor up one row. When the cursor is already on the fir
 
 **What you should see:** Two bars of = mark the region, rows 5 to 10. The digits 1, 2 and 3 form a staircase inside the region going up to 3 on row 5, the region's first row: each was written after a reverse index on that row, so the earlier ones moved down with the scroll. Nothing is above the upper bar. When the cursor leaves the region, the digits land above the upper bar.
 
-![Moving up at the top of the region keeps the cursor there on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/ri-stays-on-top-margin--demo.svg)
+![Moving up at the top of the region keeps the cursor there on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/ri-stays-on-top-margin--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6581,8 +6581,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6596,7 +6596,7 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them rows 5 and 6 are empty and "region row 5" to "region row 8" now sit on rows 7 to 10, because the region scrolled down twice. When the whole screen scrolls instead, the outside lines move down too; when nothing scrolls, the region still starts with "region row 5" on row 5.
 
-![Scrolling down moves only the rows of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/ri-scrolls-only-the-region--demo.svg)
+![Scrolling down moves only the rows of the scrolling region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/ri-scrolls-only-the-region--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6644,8 +6644,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6659,7 +6659,7 @@ Once a scrolling region is set, only the region scrolls. If the cursor has been 
 
 **What you should see:** The title stays on the top row and the line "bottom row: must stay on row 24" stays on the bottom row. The letter L covers the dot at the end of the bottom row (written after a line feed there) and R covers the dot at the end of the top row (written after a reverse index there). Two bars of = mark the region, rows 5 to 10, which must be unchanged. When the screen scrolls, the title or the bottom line moves and a letter lands one row away from its dot.
 
-![Outside the scrolling region nothing scrolls on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/scroll/index-outside-region-never-scrolls--demo.svg)
+![Outside the scrolling region nothing scrolls on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/scroll/index-outside-region-never-scrolls--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6707,8 +6707,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6724,7 +6724,7 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 attribute expectations skipped: the grid backend reports no attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Text styles add up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.svg)
+![Text styles add up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6775,8 +6775,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum
@@ -6793,7 +6793,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.svg)
+![A text style stays on when the cursor moves on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6844,8 +6844,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum
@@ -6862,7 +6862,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.svg)
+![Erasing leaves plain blanks, whatever the style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6913,8 +6913,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum
@@ -6930,7 +6930,7 @@ A tab moves the cursor to the next tab stop. When there are no more stops on the
 
 **What you should see:** On row 6, with tab stops only at columns 20 and 40, the digits 1, 2 and 3 cover the dots at columns 20, 40 and 80 (the far right): each was written after one tab. On row 8 the digit 4 covers the dot at the far right: it was written after three tabs from column 75. Row 9 stays empty. When a tab past the last stop wraps, 3 or 4 turns up at the start of the next row.
 
-![A tab past the last tab stop stops at the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.svg)
+![A tab past the last tab stop stops at the right edge on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/tabs/ht-stops-at-last-column--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6978,8 +6978,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6993,7 +6993,7 @@ With automatic wrapping on, a character written in the last column of a line sta
 
 **What you should see:** X sits in the last column of row 5, and Y covers the dot at the start of row 6: the wrap happened only when Y arrived. Right after X was written, the terminal was asked where the cursor is; the line "Terminal answered:" must match the line above it, "Correct answer: row 5, column 80", the column X is in. Z sits in the bottom-right corner with the cursor on it, and the title is still on the top row, because writing Z did not scroll the screen. A terminal that moves the cursor off the edge answers column 81 or row 6, column 1, even when the letters land in the right places; a terminal that wraps as soon as it writes in the last column also scrolls everything up one row when Z is written: the title disappears and Z ends up on the second-to-last row.
 
-![Writing in the last column waits before wrapping on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--demo.svg)
+![Writing in the last column waits before wrapping on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7041,8 +7041,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -7056,7 +7056,7 @@ After a character lands in the last column, the terminal waits to wrap until the
 
 **What you should see:** Row 5 starts with Y and ends with X: X was written in the last column, the cursor went back to the start of the line, and Y was written there. Row 8 ends with "YX": after X the cursor stepped one place left and Y was written there. The dots at the start of rows 6 and 9 stay uncovered. When the wrap is not cancelled, Y appears on row 6 or row 9 instead.
 
-![Moving the cursor away cancels a waiting wrap on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion--demo.svg)
+![Moving the cursor away cancels a waiting wrap on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7104,8 +7104,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -7119,7 +7119,7 @@ Changing the text style, for example switching reverse video off, does not move 
 
 **What you should see:** Row 5 ends with X in the last column and row 6 starts with Y, covering the dot there: the style was switched between X and Y. When changing the style cancels the wrap, Y replaces X at the end of row 5 and the dot on row 6 stays visible.
 
-![Changing the text style keeps a waiting wrap on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/wrap/pending-wrap-survives-sgr--demo.svg)
+![Changing the text style keeps a waiting wrap on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/wrap/pending-wrap-survives-sgr--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7167,8 +7167,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -7182,7 +7182,7 @@ With automatic wrapping switched off, text that runs past the right edge does no
 
 **What you should see:** Row 5 ends with the letter Z in the last column: "XYZ" was written starting in that column with wrapping off, so Y replaced X and Z replaced Y. Row 6 starts with a dot that nothing covers. When the terminal wraps anyway, Y and Z appear at the start of row 6.
 
-![With wrapping off, the last column is overwritten on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004305Z-f995/dec-vt100.lisp.evidence/dec-vt100/wrap/decawm-reset-overwrites-last-column--demo.svg)
+![With wrapping off, the last column is overwritten on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-23T173900Z-2d00/run.lisp.evidence/dec-vt100/wrap/decawm-reset-overwrites-last-column--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7230,8 +7230,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004305Z-f995`, reference run, recorded 2026-11-19T00:43:05Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -7264,8 +7264,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 91.2% (31/34) | 82.9% (34/41) | 41 | 31 | 3 | 0 | 0 | 7 | 0 | 0 |
-| dec-vt100 (own) | 91.7% (11/12) | 63.2% (12/19) | 19 | 11 | 1 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 | 90.9% (30/33) | 84.6% (33/39) | 39 | 30 | 3 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt100 (own) | 90.9% (10/11) | 64.7% (11/17) | 17 | 10 | 1 | 0 | 0 | 6 | 0 | 0 |
 | ecma-48 (own) | 100% (12/12) | 100% (12/12) | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -7276,7 +7276,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-19T004305Z-f995`: reference run · no level limit · 107 behaviours
+- Run `2026-11-23T173900Z-2d00`: reference run · no level limit · 107 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

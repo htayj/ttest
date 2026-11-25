@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 10, column 64
++--------------------------------------------------------------------------------+
+|Using character slot G2 until switching back                                    |
+|                                                                                |
+|G0 holds ordinary letters; G2 holds line drawing. Three q bytes follow.         |
+|                                                                                |
+|                                                                                |
+|──q                                                                             |
+|                                                                                |
+|EXPECTED: two line segments, then one ordinary q letter                         |
+|                                                                                |
+|The trial is on row 6; this explanation is ordinary ASCII text.                 |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

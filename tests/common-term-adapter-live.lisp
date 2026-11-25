@@ -74,7 +74,7 @@
     id))
 
 (defun ct-live (root)
-  (assert (member (uiop:getenv "DISPLAY") (loop for n from 290 to 299 collect (format nil ":~D" n)) :test #'equal))
+  (assert (member (uiop:getenv "DISPLAY") (loop for n from 310 to 319 collect (format nil ":~D" n)) :test #'equal))
   (multiple-value-bind (a work-a)
       (ct-live-launch root "CtLiveA"
                       (format nil "set -eu~%w=$1~%stty raw -echo~%: > \"$w/ready\"~%until [ -e \"$w/rename\" ]; do sleep 0.02; done~%printf '\\033]2;CtRenamed\\007'~%dd bs=1 count=1 of=\"$w/input\" 2>/dev/null~%until [ -e \"$w/stop\" ]; do sleep 0.02; done~%"))

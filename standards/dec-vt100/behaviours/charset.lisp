@@ -6,20 +6,22 @@
   :you-should-see "A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x."
   :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
   :sequences ((:esc "(0" :name "SCS"))
-  :area :charset :observability (:grid) :encoding-axis :any :detection :none :level 1
+  :area :charset :observability (:grid :glyph) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.1, Table 3-9 Special Graphics Characters")
             (:doc :vt100-ug :where "Chapter 3, 3.3.3, SCS (ESC ( 0: Special Graphics)")
             (:doc :dec-std-070 :where "Appendix A, VT52 Emulation, Table 2 Special Character and Line Drawing Set"))
-  :notes "Glyph-level: only the grid route can read it. A checksum reports the character code (l), not the glyph (┌), so xterm through DECRQCRA is unobservable here; how SCS and the shifts designate and invoke sets is ecma-35's."
+  :notes "Glyph-level: only the grid route can read it. A checksum reports the character code (l), not the glyph (┌), so xterm through DECRQCRA is unobservable here; how SCS and the shifts designate and invoke sets is ecma-35's. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :status :verified-provisional
   :tests ((test :slug :line-pieces :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:esc "(0") (:text "jklmnqtuvwx") (:esc "(B"))
-                    (:via (:grid (:expect-grid (:row 3 "┘┐┌└┼─├┤┴┬│")))))
+                    (:via (:grid (:expect-grid (:row 3 "┘┐┌└┼─├┤┴┬│")))
+                          (:glyph (:expect-glyph (:row 3 "┘┐┌└┼─├┤┴┬│" :versus ("jklmnqtuvwx") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B"))))
           (test :slug :ascii-unaffected :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:esc "(0") (:text "ABC") (:esc "(B"))
-                    (:via (:grid (:expect-grid (:row 3 "ABC")))))
+                    (:via (:grid (:expect-grid (:row 3 "ABC")))
+                          (:glyph (:expect-glyph (:row 3 "ABC" :versus () :about :visible :written-once t)))))
             :restore ((:send (:esc "(B"))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
@@ -55,15 +57,16 @@
   :you-should-see "Row 6 reads \"Price: £5\" followed by \"(ABC unchanged)\": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads \"Price: #5\"."
   :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
   :sequences ((:esc "(A" :name "SCS"))
-  :area :charset :observability (:grid) :encoding-axis :any :detection :none :level 1
+  :area :charset :observability (:grid :glyph) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, SCS (ESC ( A: United Kingdom Set)")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.16 Character Sets and Selection"))
-  :notes "Glyph-level: the grid route only (a checksum reads the code of #). The VT100 User Guide's Table 3-9 heading treats the US and UK sets as differing only in the # position."
+  :notes "Glyph-level: the grid route only (a checksum reads the code of #). The VT100 User Guide's Table 3-9 heading treats the US and UK sets as differing only in the # position. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :status :verified-provisional
   :tests ((test :slug :pound :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:esc "(A") (:text "#1#") (:esc "(B"))
-                    (:via (:grid (:expect-grid (:row 3 "£1£")))))
+                    (:via (:grid (:expect-grid (:row 3 "£1£")))
+                          (:glyph (:expect-glyph (:row 3 "£1£" :versus ("#1#") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B"))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))

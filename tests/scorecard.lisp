@@ -124,17 +124,14 @@
 (defun scorecard-fixture-text (catalog)
   (let ((cup (t::find-behaviour catalog "ecma-48/cursor/cup"))
         (wrap (t::find-behaviour catalog "dec-vt100/wrap/decawm-pending-wrap"))
-        (cpr (t::find-behaviour catalog "ecma-48/reports/cpr-reply"))
-        (da1 (t::find-override catalog "dec-vt100/reports/da1-vt100-parameters" "dec-vt102")))
+        (cpr (t::find-behaviour catalog "ecma-48/reports/cpr-reply")))
     (setf (t::behaviour-plain-title cup) "Fixture cursor jump"
           (t::behaviour-explain cup) "Moves the cursor. Second sentence."
           (t::behaviour-you-should-see cup) "A box with [brackets]."
           (t::behaviour-plain-title wrap) "Fixture wrap"
           (t::behaviour-plain-title cpr) nil
           (t::behaviour-explain cpr) nil
-          (t::behaviour-you-should-see cpr) nil
-          (t::override-plain-title da1) "Fixture VT102 identity"
-          (t::override-explain da1) "Answers as a VT102.")
+          (t::behaviour-you-should-see cpr) nil)
     catalog))
 
 (defun scorecard-fixture-score (&rest fake-initargs)

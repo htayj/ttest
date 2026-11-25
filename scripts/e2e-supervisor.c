@@ -216,6 +216,14 @@ static int leased_display(int argc, char **argv, int minimum, int maximum, const
 }
 
 int main(int argc, char **argv) {
+    pid_t parent = getppid();
+    if (argc > 2 && !strcmp(argv[1], "--parent")) {
+        char expected[32];
+        snprintf(expected, sizeof(expected), "%ld", (long)parent);
+        if (strcmp(argv[2], expected)) return 70;
+        argc -= 2;
+        argv += 2;
+    }
     int attached = argc > 1 && !strcmp(argv[1], "--attached");
     if (attached) { argc--; argv++; }
     const char *cleanup_root = NULL;
@@ -253,7 +261,6 @@ int main(int argc, char **argv) {
     int work_root = cleanup_root ? open_root(cleanup_root) : -2;
     unsigned long long work_mount = 0;
     if (work_root == -1 || (work_root >= 0 && mount_identity(work_root, &work_mount))) return 70;
-    pid_t parent = getppid();
     if (prctl(PR_SET_CHILD_SUBREAPER, 1) || prctl(PR_SET_PDEATHSIG, SIGTERM)) return 70;
     struct sigaction action = { .sa_handler = stop };
     sigemptyset(&action.sa_mask);

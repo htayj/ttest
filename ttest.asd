@@ -22,12 +22,17 @@
                              (:file "input")
                              (:file "readback")
                              (:file "pixels")
+                             (:file "glyph-atlas")
+                             (:file "vt100-chart")
                              (:file "capture")
                              (:file "unicode-width")
+                             (:file "glyph")
+                             (:file "glyph-scaled")
                              (:file "runner")
                              (:file "results")
                              (:file "common-term-engine")
                              (:file "reference-trees")
+                             (:file "reference-scope")
                              (:file "verification")
                              (:file "document")
                              (:file "scorecard")
@@ -37,8 +42,21 @@
                              (:file "cli"))))
   :in-order-to ((test-op (test-op "ttest/tests"))))
 
+(defsystem "ttest/linux-vt-identity"
+  :depends-on ("ttest")
+  :components ((:file "src/linux-vt-identity")))
+
+(defsystem "ttest/linux-vt-admission"
+  :depends-on ("ttest/e2e" "ttest/linux-vt-identity")
+  :components ((:file "src/e2e/linux-vt-admission")))
+
+(defsystem "ttest/linux-pilot"
+  :description "Non-voting Linux VT gate discriminators"
+  :depends-on ("ttest/linux-vt-identity")
+  :components ((:file "src/linux-pilot")))
+
 (defsystem "ttest/tests"
-  :depends-on ("ttest/e2e" "parachute")
+  :depends-on ("ttest/linux-vt-admission" "ttest/linux-pilot" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -55,15 +73,20 @@
                              (:file "readback")
                              (:file "runner")
                              (:file "results")
+                             (:file "linux-pilot")
+                             (:file "linux-vt-admission")
                              (:file "scorecard")
                              (:file "report")
                              (:file "pixels")
                              (:file "capture")
                              (:file "unicode-width")
+                             (:file "glyph")
+                             (:file "glyph-scaled")
                              (:file "control")
                              (:file "e2e")
                              (:file "bitmap-cpu")
                              (:file "common-term")
+                             (:file "glyph-atlas")
                              (:file "site")
                              (:file "cli")
                              (:file "common-term-engine"))))
@@ -124,7 +147,8 @@
                                            (:file "kitty")
                                            (:file "ghostty")
                                            (:file "wezterm")
-                                           (:file "foot")))
+                                           (:file "foot")
+                                           (:file "vt100")))
                              (:file "preflight")
                              (:file "bitmap-cpu")
                              (:file "common-term-adapter" :pathname "adapters/common-term")))))

@@ -25,7 +25,7 @@
 (defun foot-e2e-build-policy (context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
     (control-fail "Foot policy must precede rendering and be built once"))
-  (unless (eq :m3-static (e2e-context-value context :render-profile :m3-static))
+  (unless (member (e2e-context-value context :render-profile :m3-static) '(:m3-static :m4-glyph))
     (control-fail "Foot production policy supports only static rendering"))
   (multiple-value-bind (fonts paths) (e2e-observed-fonts :foot context)
     (declare (ignore paths))
@@ -33,14 +33,15 @@
                                            "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                                            "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
                                            "src/e2e/adapters/foot.lisp" "scripts/e2e-wayland-receiver.c"
-                                           "scripts/e2e-child.sh" "scripts/e2e-supervisor.c")
+                                           "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py")
                           collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
            (revision (canonical-fingerprint sources))
            (data (list :schema 1 :terminal :foot :adapter-rev revision :template-rev revision
                        :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
                        :font-features '("liga=0" "clig=0") :font-size 12 :dpi 96 :scale 1
                        :foreground "ffffff" :background "000000" :palette (copy-list *foot-e2e-palette*)
-                       :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us" :render-profile :m3-static
+                       :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us"
+                       :render-profile (e2e-context-value context :render-profile :m3-static)
                        :terminal-flags '(:standalone t :pad (0 0) :resize-by-cells t :decorations nil :cursor-blink nil :dpi-aware nil)
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources :renderer :pixman
                                             :terminal-package (e2e-program-pin "foot")
@@ -51,7 +52,7 @@
                        :helper-pins (mapcar #'e2e-program-pin
                                            '("sway" "swaymsg" "wtype" "wl-copy" "wl-paste" "grim" "fc-list" "bash"
                                              "ttest-e2e-supervisor" "ttest-e2e-wayland-receiver")))))
-      (setf data (e2e-portable-policy-data data)
+      (setf data (e2e-portable-policy-data (e2e-pin-glyph-profile data context))
             (e2e-context-value context :render-policy)
             (%make-e2e-render-policy (copy-tree data) (semantic-config-fingerprint data)))
       (write-data-forms (list (canonical-semantic-config data))
@@ -237,6 +238,15 @@
      (e2e-action adapter context '(:kind :focus :target :terminal)))
     (otherwise '(:status :unavailable :observed nil :reason "Foot pointer/other action observation channel is unavailable"))))
 
+(defun foot-e2e-capture-metadata-crop (context window)
+  (let ((global (getf window :global)) (client (getf window :client)))
+    (if (e2e-glyph-profile-p context)
+        (progn
+          (unless (and (equal '(0 0) (subseq client 0 2)) (equal (cddr client) (cddr global)))
+            (control-fail "Foot glyph capture is not the measured whole client"))
+          client)
+        global)))
+
 (defmethod e2e-capture ((adapter (eql :foot)) context request)
   (when (getf request :animation) (control-fail "Foot animation acquisition is not admitted"))
   (let* ((name (getf request :name))
@@ -261,7 +271,7 @@
         (when (>= elapsed 2) (control-fail "Foot screenshot did not settle")))
       (sleep 0.05))
     (e2e-register-capture-file context relative)
-    (list :path relative :crop rect :rgba-sha256 previous
+    (list :path relative :crop (foot-e2e-capture-metadata-crop context window) :rgba-sha256 previous
           :geometry-epoch (e2e-context-value context :geometry-epoch 0))))
 
 (defmethod e2e-prepare-instance ((adapter (eql :foot)) subject context)

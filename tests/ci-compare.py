@@ -517,7 +517,19 @@ def test_artifact_controls(work, first, second):
     assert_comparison(first, bad, 1, 'Invalid sealed pair')
 
 
+def test_card_times():
+    card = (b'- Run `X`, whole run, recorded 2026-11-23T19:30:33Z.\n'
+            b'- Run `Y`, whole run, recorded 2026-11-23T19:31:42Z, level limit 2.\n'
+            b'Recorded at 2026-11-23T19:30:33Z by hand\n')
+    normalised, count = compare.CARD_RECORDED.subn(rb'\1PILOT-TIME\2', card)
+    assert count == 2, count
+    assert normalised == (b'- Run `X`, whole run, recorded PILOT-TIME.\n'
+                          b'- Run `Y`, whole run, recorded PILOT-TIME, level limit 2.\n'
+                          b'Recorded at 2026-11-23T19:30:33Z by hand\n'), normalised
+
+
 work = Path(sys.argv[1])
+test_card_times()
 test_capture_roster()
 test_record_projection()
 test_animation_projection()

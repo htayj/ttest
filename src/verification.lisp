@@ -39,7 +39,7 @@
   entry)
 
 (defun parse-reference-entry (entry file form)
-  (check-plist entry '(:subject :run :max-level :outcome :tier :notes :superseded-by) file form)
+  (check-plist entry '(:subject :run :max-level :outcome :tier :notes :superseded-by :glyph-anchor) file form)
   (let ((replacement (getf entry :superseded-by)))
     (when (and replacement
                (not (and (stringp replacement) (e2e-safe-relative-path-p replacement)
@@ -51,6 +51,11 @@
     (data-fail file form "a :reference entry needs :run, the run file's name"))
   (unless (member (getf entry :outcome) *outcomes*)
     (data-fail file form ":outcome ~S is not a result outcome" (getf entry :outcome)))
+  (when (and (member :glyph-anchor entry)
+             (not (and (eq t (getf entry :glyph-anchor)) (eql 4 (getf entry :tier))
+                       (eq :pass (getf entry :outcome))
+                       (glyph-scoring-subject-p (data-id (getf entry :subject) file form)))))
+    (data-fail file form "invalid anchored glyph verification entry"))
   (unless (typep (getf entry :tier) '(integer 0))
     (data-fail file form "a :reference entry needs :tier, a non-negative integer"))
   (unless (typep (getf entry :max-level) '(or null (integer 1 5)))
@@ -108,18 +113,27 @@
         when (and (not (getf entry :superseded-by)) (funcall subject-test (getf entry :subject)))
           collect entry))
 
-(defun passing-entry-p (entry)
-  (and (not (getf entry :superseded-by)) (eq :pass (getf entry :outcome)) (<= (getf entry :tier) 2)))
+(defun passing-entry-p (entry &optional catalog record)
+  (and (not (getf entry :superseded-by)) (eq :pass (getf entry :outcome))
+       (or (<= (getf entry :tier) 2)
+           (and catalog record (getf entry :glyph-anchor)
+                (let* ((path (run-file-for (catalog-root catalog) entry))
+                       (run (and path (ignore-errors (read-run path))))
+                       (derived (and run (second (assoc (verification-record-behaviour record)
+                                                        (reference-entries-from-run run (getf entry :run)) :test #'equal)))))
+                  (and (getf derived :glyph-anchor) (equal (run-subject run) (getf entry :subject))
+                       (equal (run-standard-id run) (verification-record-standard record))))))))
 
 (defun emulator-agreement-p (catalog record)
   (let ((xterm (reference-outcomes record (lambda (id) (xterm-subject-p catalog id))))
         (ghostty (reference-outcomes record (lambda (id) (string= id "ghostty-vt")))))
-    (flet ((outcome-in (entries outcome)
+    (flet ((passing (entry) (passing-entry-p entry catalog record))
+           (outcome-in (entries outcome)
              (some (lambda (entry) (eq outcome (getf entry :outcome))) entries)))
-      (let ((both-pass (and (some #'passing-entry-p xterm) (some #'passing-entry-p ghostty))))
+      (let ((both-pass (and (some #'passing xterm) (some #'passing ghostty))))
         (values (or both-pass
-                    (and (some #'passing-entry-p xterm) (outcome-in ghostty :unobservable))
-                    (and (outcome-in xterm :unobservable) (some #'passing-entry-p ghostty)))
+                    (and (some #'passing xterm) (outcome-in ghostty :unobservable))
+                    (and (outcome-in xterm :unobservable) (some #'passing ghostty)))
                 both-pass)))))
 
 (defun record-reference-subjects (catalog record)
@@ -157,11 +171,11 @@
     (multiple-value-bind (references stand-ins) (record-reference-subjects catalog record)
       (let ((real-pass (some (lambda (entry)
                                (and (member (getf entry :subject) references :test #'string=)
-                                    (passing-entry-p entry)))
+                                    (passing-entry-p entry catalog record)))
                              (verification-record-reference record)))
             (stand-in-pass (some (lambda (entry)
                                    (and (member (getf entry :subject) stand-ins :test #'string=)
-                                        (passing-entry-p entry)))
+                                        (passing-entry-p entry catalog record)))
                                  (verification-record-reference record)))
             (agreement nil)
             (both-pass nil))
@@ -252,7 +266,7 @@
 
 (defun reference-entries-from-run (run run-name)
   (let ((grouped '()))
-    (dolist (result (run-results run))
+    (dolist (result (reduction-results (run-results run)))
       (let ((entry (assoc (result-behaviour-id result) grouped :test #'string=)))
         (if entry
             (push result (cdr entry))
@@ -268,6 +282,12 @@
                                       :run run-name)
                                 (let ((level (getf (run-probe run) :max-level)))
                                   (and level (list :max-level level)))
+                                (when (and conformance (eq :pass (combined-conformance-outcome conformance))
+                                           (some (lambda (r) (anchored-glyph-pass-p r (run-subject run))) conformance)
+                                           (every (lambda (r) (or (<= (result-conformance-tier r) 2)
+                                                                  (anchored-glyph-pass-p r (run-subject run))))
+                                                  conformance))
+                                  '(:glyph-anchor t))
                                 (if conformance
                                     (list :outcome (combined-conformance-outcome conformance)
                                           :tier (reduce #'max conformance :key #'result-conformance-tier))
@@ -336,6 +356,8 @@
                    ((equal blob (funcall hash-file relative :git)) :current)
                    (t :changed)))))))
 
+(defvar *reference-scope-reader* (constantly :unproven))
+
 (defun stale-reason (root behaviour-file behaviour entry read-reference hash-file)
   (let* ((path (run-file-for root entry))
          (run (and path (funcall read-reference path)))
@@ -349,6 +371,16 @@
            (format nil "~A run ~A does not contain this subject and behaviour" subject name))
           (t
            (case (reference-source-state root relative run hash-file)
+             (:current
+              (let ((state (funcall *reference-scope-reader* run behaviour)))
+                (when state
+                  (format nil "~A run ~A: ~A in ~A" subject name
+                          (ecase state
+                            (:unproven "no verifiable effective declaration")
+                            (:not-selected "behaviour no longer selected")
+                            (:binding "subject claim binding changed")
+                            (:override "effective override or include context changed"))
+                          (run-standard-id run)))))
              (:changed (format nil "~A differs from the source recorded by ~A run ~A" relative subject name))
              (:unpinned (format nil "~A has no verifiable source pin in ~A run ~A" relative subject name)))))))
 
@@ -394,10 +426,10 @@
                     (format nil "~A run ~A lacks case execution evidence for ~A; cannot supersede ~A"
                             subject name (result-test-id unexercised) (getf entry :run)))
                    ((not (every (lambda (key) (equal (getf replacement key) (getf derived key)))
-                                '(:outcome :tier :max-level)))
+                                '(:outcome :tier :max-level :glyph-anchor)))
                     (format nil "~A run ~A does not support the recorded replacement verdict" subject name))))))))
 
-(defun call-with-reference-readers (root function)
+(defun call-with-reference-readers (root function &optional catalog)
   (let ((*reference-trees* (reference-trees root))
         (runs (make-hash-table :test #'equal))
         (hashes (make-hash-table :test #'equal)))
@@ -411,7 +443,8 @@
                            (ecase method
                              (:sha256 (e2e-sha256-file (merge-pathnames relative root)))
                              (:git (git-object-id :blob (read-octets (merge-pathnames relative root))))))))))
-      (funcall function #'read-reference #'hash-file))))
+      (let ((*reference-scope-reader* (make-scope-reader (or catalog (and root (load-catalog root))) root #'hash-file)))
+        (funcall function #'read-reference #'hash-file)))))
 
 (defun stale-records (catalog root)
   (call-with-reference-readers root
@@ -433,7 +466,8 @@
                            (push (list id standard (format nil "historical ~A run ~A; superseded by ~A"
                                                           (getf entry :subject) (getf entry :run) replacement))
                                  historical))))))
-        (values (nreverse stale) (nreverse historical))))))
+        (values (nreverse stale) (nreverse historical))))
+    catalog))
 
 (defun current-reference-p (root file id entry entries read-reference hash-file)
   (and file (not (getf entry :superseded-by))
@@ -443,7 +477,7 @@
               (results (remove id (run-results run) :key #'result-behaviour-id :test-not #'equal))
               (derived (second (assoc id (reference-entries-from-run run name) :test #'equal))))
          (and results (every #'case-execution-evidence-p results)
-              (every (lambda (key) (equal (getf entry key) (getf derived key))) '(:outcome :tier))
+              (every (lambda (key) (equal (getf entry key) (getf derived key))) '(:outcome :tier :glyph-anchor))
               (notany (lambda (old)
                         (and (equal name (getf old :superseded-by))
                              (equal (getf entry :subject) (getf old :subject))
@@ -464,7 +498,8 @@
                                    (current-reference-p root file id entry entries read-reference hash-file))
                                  entries)
                   (gethash (list id (verification-record-standard record)) support)
-                  (record-supported-status catalog current))))))
+                  (record-supported-status catalog current)))))
+      catalog)
     support))
 
 (defun current-ceiling (catalog id standard)

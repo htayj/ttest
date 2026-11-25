@@ -685,7 +685,7 @@
                           (format nil "*foreground: #~A" (e2e-policy-value context :foreground "ffffff"))
                           (format nil "*background: #~A" (e2e-policy-value context :background "000000"))
                           "*showBlinkAsBold: false" "*alwaysHighlight: true"
-                          (format nil "*cursorBlink: ~A" (ecase profile (:m3-static "false") (:m3-blink "true")))
+                          (format nil "*cursorBlink: ~A" (ecase profile ((:m3-static :m4-glyph) "false") (:m3-blink "true")))
                           (format nil "*decTerminalID: ~D" (or id 420)))))
     (loop for color in (e2e-policy-value context :palette *e2e-x11-palette*) for n from 0 do
       (push (format nil "*color~D: #~A" n color) resources))
@@ -698,7 +698,9 @@
                     (uiop:escape-sh-token (namestring sink))) resources)
       (push "*printAttributes: 0" resources)
       (push "*printerFormFeed: false" resources))
-    (append resources subject-resources)))
+    (glyph-scaled-launch-resources
+     (append resources (when (eq profile :m4-glyph) (list "*forceBoxChars: false" "*fontDoublesize: true"))
+             subject-resources))))
 
 (register-e2e-adapter :xterm)
 
@@ -917,30 +919,90 @@
                 :always-new-process t :padding (0 0 0 0) :cursor :steady))))
 
 (defun e2e-x11-render-profile-p (adapter profile)
-  (or (eq profile :m3-static) (and (eq adapter :xterm) (eq profile :m3-blink))))
+  (or (member profile '(:m3-static :m4-glyph)) (and (eq adapter :xterm) (eq profile :m3-blink))))
+
+(defun e2e-glyph-profile-p (context)
+  (eq :m4-glyph (e2e-context-value context :render-profile)))
+
+(defun e2e-glyph-xft-suffix (context)
+  (if (e2e-glyph-profile-p context) ":antialias=false:hintstyle=hintfull" ""))
+
+(defun e2e-glyph-fontconfig-hash (path)
+  (unless (and path (probe-file path)) (control-fail "Missing glyph fontconfig"))
+  (let ((settings (uiop:run-program
+                   (list "env" (format nil "FONTCONFIG_FILE=~A" path) "fc-match" "-f"
+                         "%{family}|%{style}|%{dpi}|%{antialias}|%{hinting}|%{hintstyle}|%{rgba}|%{lcdfilter}|%{embeddedbitmap}"
+                         "DejaVu Sans Mono:style=Book:size=12")
+                   :output :string)))
+    (unless (equal settings "DejaVu Sans Mono|Book|96|False|True|3|5|0|False")
+      (control-fail "Glyph fontconfig did not deliver the mono profile: ~S" settings)))
+  (media-sha256 path))
+
+(defun e2e-pin-glyph-profile (data context)
+  (when (e2e-glyph-profile-p context)
+    (let* ((profile (glyph-atlas-profile (getf data :font-files)))
+           (atlas (canonical-fingerprint profile))
+           (path (or (e2e-context-value context :fontconfig) (uiop:getenv "FONTCONFIG_FILE")))
+           (config (e2e-glyph-fontconfig-hash path)))
+      (setf (e2e-context-value context :glyph-raster-profile) profile
+            (getf data :glyph-profile-sha256) (canonical-fingerprint
+                                               (list :atlas atlas :fontconfig config
+                                                     :raster-helper (e2e-program-pin "ttest-e2e-glyph-raster"))))))
+  data)
+
+(defun e2e-glyph-environment (adapter context policy)
+  (let* ((profile (e2e-context-value context :glyph-raster-profile))
+         (resources (getf (getf policy :terminal-flags) :resources))
+         (eight-bit (some (lambda (resource)
+                            (and (uiop:string-prefix-p "*utf8:" resource)
+                                 (string= "0" (string-trim " " (subseq resource 6)))))
+                          resources))
+         (box-resource (loop with effective
+                             for (flag value) on (e2e-context-value context :launch-prefix)
+                             when (and (equal flag "-xrm") (uiop:string-prefix-p "*forceBoxChars:" value))
+                               do (setf effective (string-trim " " (subseq value (length "*forceBoxChars:"))))
+                             finally (return effective))))
+    (list :antialias (getf profile :antialias) :hintstyle (getf profile :hintstyle)
+          :freetype-version (getf profile :freetype-version)
+          :reference-encoding (if eight-bit :8-bit :utf-8)
+          :box-drawing (case adapter
+                         (:xterm (cond ((or eight-bit (string-equal "true" box-resource)) :builtin)
+                                       ((string-equal "false" box-resource) :font)
+                                       (t :unknown)))
+                         ((:kitty :ghostty :alacritty :foot :wezterm) :builtin)
+                         (otherwise :unknown))
+          :buffer-scale (e2e-context-value context :observed-buffer-scale)
+          :color-class (e2e-context-value context :glyph-calibration-color-class))))
+
+(defun e2e-x11-policy-sources (adapter)
+  (loop for relative in (remove-duplicates
+           (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
+                 "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
+                 "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
+                 (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
+                 "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
+                 "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
+                 "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
+                 "scripts/capture-animation.sh") :test #'equal)
+        collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
+
+(defun e2e-x11-helper-pins ()
+  (mapcar #'e2e-program-pin
+          '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
+            "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
+            "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
 
 (defmethod e2e-build-x11-policy (adapter subject context)
+  (when (eq adapter :vt100) (return-from e2e-build-x11-policy (e2e-build-vt100-policy context)))
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
     (control-fail "Render policy must be built exactly once before configuration"))
   (unless (e2e-x11-render-profile-p adapter (e2e-context-value context :render-profile :m3-static))
     (control-fail "Unsupported X11 render profile for ~S" adapter))
   (multiple-value-bind (fonts paths) (e2e-observed-fonts adapter context)
     (declare (ignore paths))
-    (let* ((sources (loop for relative in (remove-duplicates
-                                          (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
-                                                "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
-                                                "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
-                                                (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
-                                                "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
-                                                "scripts/e2e-child.sh" "scripts/e2e-supervisor.c"
-                                                "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
-                                                "scripts/capture-animation.sh") :test #'equal)
-                          collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
+    (let* ((sources (e2e-x11-policy-sources adapter))
            (revision (canonical-fingerprint sources))
-           (helpers (mapcar #'e2e-program-pin
-                            '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
-                              "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
-                              "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+           (helpers (e2e-x11-helper-pins))
            (data (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
                        :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
                        :font-features (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t))
@@ -963,7 +1025,7 @@
                        :printer-helper (when (eq adapter :xterm)
                                          (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
                        :helper-pins helpers)))
-      (setf data (e2e-portable-policy-data data)
+      (setf data (e2e-portable-policy-data (e2e-pin-glyph-profile data context))
             (e2e-context-value context :render-policy)
             (%make-e2e-render-policy (copy-tree data) (semantic-config-fingerprint data)))
       (write-data-forms (list (canonical-semantic-config data))
@@ -979,6 +1041,7 @@
        (uiop:string-prefix-p (concatenate 'string (getf pin :store) "/") (getf pin :file))))
 
 (defmethod e2e-validate-x11-policy (adapter subject context)
+  (when (eq adapter :vt100) (return-from e2e-validate-x11-policy (e2e-validate-vt100-policy context)))
   (let* ((data (e2e-policy-data context))
          (render (getf data :render-policy))
          (printer (getf data :printer-policy)))
@@ -1001,13 +1064,13 @@
                               :repeat nil :layout :us :caps-lock nil :num-lock nil))
                  (recognized-plist-p render '(:font-family :sources :terminal-package :renderer :display :bus))
                  (equal "DejaVu Sans Mono" (getf render :font-family))
-                 (let ((sources (getf render :sources)))
-                   (and (proper-list-p sources) sources
-                        (every (lambda (entry) (and (proper-list-p entry) (= 2 (length entry))
-                                                   (portable-media-path-p (first entry)) (sha256-string-p (second entry)))) sources)))
+                 (let ((sources (e2e-x11-policy-sources adapter)))
+                   (and (equal sources (getf render :sources))
+                        (equal (canonical-fingerprint sources) (getf data :adapter-rev))
+                        (equal (getf data :adapter-rev) (getf data :template-rev))))
                  (e2e-policy-pin-p (getf render :terminal-package))
                  (let ((pins (getf data :helper-pins)))
-                   (and (proper-list-p pins) pins (every #'e2e-policy-pin-p pins)))
+                   (and (equal pins (e2e-x11-helper-pins)) (every #'e2e-policy-pin-p pins)))
                  (equal (getf render :renderer)
                         (if (member adapter '(:kitty :ghostty :wezterm :alacritty))
                             '(:api :opengl :software t :driver :llvmpipe) '(:api :xft)))
@@ -1038,6 +1101,7 @@
     (format nil "~Dx~D" cols rows)))
 
 (defmethod e2e-observed-environment (adapter context)
+  (when (eq adapter :vt100) (return-from e2e-observed-environment (e2e-vt100-observed-environment context)))
   (multiple-value-bind (fonts font-paths) (e2e-observed-fonts adapter context)
     (let* ((work (e2e-context-value context :work-directory))
            (rect (e2e-context-value context :text-rectangle))
@@ -1092,6 +1156,8 @@
                               :cell-size (list (getf rect :cell-width) (getf rect :cell-height)) :geometry '(24 80)
                               :crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height))))
            (raw-launch (merge-pathnames "raw-launch.lisp" work)))
+      (when (e2e-glyph-profile-p context)
+        (setf environment (append environment (e2e-glyph-environment adapter context policy))))
       (when policy
         (setf environment (e2e-portable-policy-data environment))
         (unless (and (equal fonts (getf policy :font-files)) (equal palette (getf policy :palette)))
@@ -1108,6 +1174,8 @@
                     collect (list (file-namestring file) (media-sha256 file)))))))
 
 (defun e2e-check-calibration-images (context)
+  (when (e2e-context-value context :vt100-calibration-captures)
+    (return-from e2e-check-calibration-images (e2e-vt100-check-calibration-images context)))
   (let* ((work (e2e-context-value context :work-directory))
          (blank (load-pixel-image (merge-pathnames "captures/blank.png" work)))
          (ruler (load-pixel-image (merge-pathnames "captures/ruler.png" work)))
@@ -1125,6 +1193,9 @@
       (loop for row from 2 below 24 do (dolist (col '(1 80)) (cell row col (oddp row)))))
     (unless (pixel-image-nonblank-p ruler '(0 0 0 255) (list (* 2 cw) (* 2 ch) (* 20 cw) ch))
       (control-fail "Calibration text token is blank"))
+    (when (e2e-glyph-profile-p context)
+      (setf (e2e-context-value context :glyph-calibration-color-class)
+            (e2e-glyph-ruler-color-class ruler)))
     (list :blank (pixels-fingerprint blank) :ruler (pixels-fingerprint ruler)
           :cell-size (list cw ch) :crop (list (getf rect :x) (getf rect :y) (* 80 cw) (* 24 ch)))))
 

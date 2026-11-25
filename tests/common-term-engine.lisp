@@ -202,13 +202,13 @@
   :parent common-term-engine
   (let ((engine (t::parse-subject (rest (engine-subject-form)) nil nil))
         (xterm (t::parse-subject '(:id :xterm-102 :program "xterm") nil nil)))
-    (is equal "common-term-engine" (t::run-backend-name engine '()))
+    (is equal "common-term-engine" (t::backend-entry-name (t::run-backend-entry engine '())))
     (loop for (subject options fragment) in
           (list (list engine '(:backend "tty") "subject common-term-engine runs on the common-term-engine backend")
                 (list engine '(:backend "ghostty-vt") "would file another terminal's results under it")
                 (list xterm '(:backend "common-term-engine") "subject xterm-102 runs on the tty backend")
                 (list engine '(:tty "/dev/null") "--tty goes with the tty backend"))
-          do (true (search fragment (transport-error-text (lambda () (t::run-backend-name subject options))))
+          do (true (search fragment (transport-error-text (lambda () (t::run-backend-entry subject options))))
                    "~S" fragment)))
   (let ((catalog (with-engine-subject (report-catalog))))
     (true (search "never filed under another subject"
