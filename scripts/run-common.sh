@@ -10,6 +10,14 @@ known_file_for() {
   echo "$root/results/$1/known-$standard.lisp"
 }
 
+require_acquisition_lease() {
+  python3 -I "$root/scripts/e2e-dispatch.py" --check
+}
+
+require_owned_display() {
+  [[ ${DISPLAY-} =~ ^:31[0-9]$ ]] || { echo "${0##*/}: DISPLAY must be an owned display :310-:319" >&2; exit 70; }
+}
+
 use_x11_capture() {
   export TTEST_CAPTURE_CMD="${TTEST_CAPTURE_CMD:-scripts/capture-x11.sh}"
 }

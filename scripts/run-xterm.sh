@@ -2,6 +2,7 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
+require_acquisition_lease
 
 usage="usage: run-xterm.sh [SUBJECT [STANDARD]] [-- TTEST-RUN-ARGS...]   (inside nix develop)
   Starts a 1280x1024 Xvfb screen when DISPLAY is unset or smaller, so 132 columns fit.
@@ -23,10 +24,11 @@ done
 display_width=0
 display_height=0
 if [ -n "${DISPLAY:-}" ]; then
+  require_owned_display
   read -r display_width display_height < <(xdotool getdisplaygeometry)
 fi
 if [ "$display_width" -lt 1280 ] || [ "$display_height" -lt 1024 ]; then
-  exec xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' "$0" "${positionals[@]}" -- "${extra[@]}"
+  exec xvfb-run -a -n "${TTEST_E2E_DISPLAY_MIN:?}" -s '-screen 0 1280x1024x24 -nolisten tcp' "$0" "${positionals[@]}" -- "${extra[@]}"
 fi
 
 subject=${positionals[0]:-xterm-102}

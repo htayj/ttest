@@ -36,7 +36,7 @@
                           "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                           "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/vt100-chart.lisp"
                           "goldens/vt100-chart/chart.lisp" "nix/terminal-simulator-flat.shader"
-                          "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh" "scripts/e2e-supervisor.c"
+                          "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
                           "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c")
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
 

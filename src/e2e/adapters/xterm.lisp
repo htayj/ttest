@@ -980,7 +980,7 @@
                  "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
                  (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
                  "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
-                 "scripts/e2e-child.sh" "scripts/e2e-supervisor.c"
+                 "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
                  "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
                  "scripts/capture-animation.sh") :test #'equal)
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))

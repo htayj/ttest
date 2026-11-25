@@ -2,6 +2,7 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
+require_acquisition_lease
 
 usage="usage: run-mame.sh DRIVER [STANDARD]   (DRIVER: vt52 or vt240; needs TTEST_MAME_ROMPATH and an X display)"
 driver=${1:?$usage}
@@ -66,10 +67,7 @@ if ! verify=$("$mame" -rompath "$TTEST_MAME_ROMPATH" -verifyroms "$driver" 2>&1)
   refuse "the $driver ROM set in $TTEST_MAME_ROMPATH does not verify" "$package"
 fi
 
-if [ -z "${DISPLAY:-}" ]; then
-  echo "run-mame.sh: no X display; run it under xvfb-run -a" >&2
-  exit 2
-fi
+require_owned_display
 
 socat=${TTEST_SOCAT:-$(command -v socat || echo "$(nix build --inputs-from "$root" nixpkgs#socat --no-link --print-out-paths)/bin/socat")}
 work=$(mktemp -d "${TMPDIR:-/tmp}/ttest-mame-$driver.XXXXXX")

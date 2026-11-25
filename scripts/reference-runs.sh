@@ -3,6 +3,7 @@ set -euo pipefail
 shopt -s inherit_errexit
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
+require_acquisition_lease
 
 usage="usage: reference-runs.sh [--no-import] STANDARD...   (inside nix develop; needs xvfb-run, xdotool, import)
   Runs every reference subject that 'ttest index --reference STANDARD' names, with its --max-level,
@@ -28,6 +29,7 @@ await_vt100_window_then_run='
 inside_terminal_simulator() {
   local standard=$1 out=$2 vt100=$3 work simulator_status=0
   shift 3
+  require_owned_display
   work=$(mktemp -d "${TMPDIR:-/tmp}/ttest-vt100-state.XXXXXX")
   use_x11_capture
   env -u WAYLAND_DISPLAY \
@@ -72,14 +74,14 @@ run_reference() {
   [ -n "$max_level" ] && level_args=(--max-level "$max_level")
   case "$subject" in
     xterm-*)
-      xvfb-run -a -s "$xvfb_server_args" "$root/scripts/run-xterm.sh" "$subject" "$standard" \
+      xvfb-run -a -n "${TTEST_E2E_DISPLAY_MIN:?}" -s "$xvfb_server_args" "$root/scripts/run-xterm.sh" "$subject" "$standard" \
         -- "${level_args[@]}" >"$log" 2>&1 || status=$?
       out=$(rg -o -r '$1' '^run file: (.*)$' "$log" || true)
       ;;
     terminal-simulator-vt100)
       out=$(run_file_for "$subject")
       mkdir -p "$(dirname "$out")"
-      xvfb-run -a -s "$xvfb_server_args" "$0" --inside-terminal-simulator "$standard" "$out" "$vt100" \
+      xvfb-run -a -n "${TTEST_E2E_DISPLAY_MIN:?}" -s "$xvfb_server_args" "$0" --inside-terminal-simulator "$standard" "$out" "$vt100" \
         "${level_args[@]}" >"$log" 2>&1 || status=$?
       ;;
     ghostty-vt)
