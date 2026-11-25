@@ -16,7 +16,7 @@
 (defparameter *relay-requests*
   '((:hello #x01 64) (:write #x02 0) (:mode #x03 1) (:identity #x10 1048576) (:winsize #x11 8)
     (:vcsa #x12 130054) (:vcsu #x13 260100) (:active-vt #x14 2) (:termios #x15 49) (:cmap #x16 48)
-    (:font #x17 65548) (:linux-query #x18 10)))
+    (:font #x17 65548) (:linux-query #x18 10) (:select-sample #x19 0) (:paste-selection #x1a 0)))
 
 (defun relay-request-code (kind)
   (or (second (assoc kind *relay-requests*)) (error "Unknown relay request ~S" kind)))
@@ -690,7 +690,7 @@
       (let ((*print-readably* nil) (*print-pretty* t) (*print-right-margin* 120))
         (prin1 receipt stream) (terpri stream)))))
 
-(defun linux-vt-diagnostic (&key script kernel initramfs work line release config-sha256 image-sha256
+(defun linux-vt-diagnostic (&key script kernel initramfs work line release config-sha256 image-sha256 pilot
                               (command-line *linux-vt-command-line*) (geometry '(48 128)) (row 2) (col 3)
                               (marker (linux-vt-random-marker)))
   (unless (and (linux-vt-release-p release) (equal line (subseq release 0 (position #\. release :from-end t)))
@@ -778,7 +778,10 @@
              (let* ((key-ids (qmp-press-key (getf guest :qmp) "a" 20))
                     (bytes (linux-vt-collect-data transport 5 0.5)))
                (note :key (list :qmp key-ids :data bytes))
-               (check :key-delivered (equalp #(97) bytes))))
+               (check :key-delivered (equalp #(97) bytes)))
+             (when pilot
+               (unless (every #'second checks) (control-fail "Pilot refused by VT diagnostic"))
+               (funcall pilot guest)))
         (let ((teardown (linux-vt-shutdown guest))
               (host-after (linux-vt-host-view)))
           (check :teardown (and (eql 0 (getf teardown :exit)) (not (getf teardown :alive))

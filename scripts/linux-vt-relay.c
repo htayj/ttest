@@ -3,6 +3,7 @@
 #include <fcntl.h>
 #include <linux/kd.h>
 #include <linux/vt.h>
+#include <linux/tiocl.h>
 #include <poll.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -19,7 +20,7 @@ enum {
     HEADER = 24, MAX_GENERATION = 64, MAX_REQUEST = 8192, MAX_REPLY = 1 << 20, DATA_CHUNK = 4096,
     HELLO = 0x01, WRITE = 0x02, MODE = 0x03, IDENTITY = 0x10, WINSIZE = 0x11, VCSA = 0x12, VCSU = 0x13,
     ACTIVE_VT = 0x14, TERMIOS = 0x15, CMAP = 0x16, FONT = 0x17, LINUX_QUERY = 0x18,
-    DATA = 0xa0, FAULT = 0xef
+    SELECT_SAMPLE = 0x19, PASTE_SELECTION = 0x1a, DATA = 0xa0, FAULT = 0xef
 };
 
 static int control = -1, tty = -1;
@@ -188,7 +189,7 @@ static void font(uint32_t ref)
 static void linux_query(uint32_t ref, const uint8_t *payload, uint32_t length)
 {
     uint8_t answer[10];
-    static const uint8_t allowed[] = { 6, 7, 12, 17 };
+    static const uint8_t allowed[] = { 6, 7, 12, 17, 18 };
     if (length != 1 || !memchr(allowed, payload[0], sizeof allowed)) halt(ref, "TIOCLINUX subcode");
     char argument[8] = { (char)payload[0] };
     errno = 0;
@@ -228,6 +229,20 @@ static void request(const uint8_t *header, const uint8_t *payload)
     }
     if (length) halt(seq, "unexpected request payload");
     switch (kind) {
+    case SELECT_SAMPLE: {
+        struct tiocl_selection span = { .xs = 1, .ys = 1, .xe = 8, .ye = 1, .sel_mode = TIOCL_SELCHAR };
+        uint8_t arg[1 + sizeof span] = { TIOCL_SETSEL };
+        memcpy(arg + 1, &span, sizeof span);
+        if (ioctl(tty, TIOCLINUX, arg)) halt(seq, "select sample");
+        send_frame(kind | 0x80, seq, NULL, 0);
+        break;
+    }
+    case PASTE_SELECTION: {
+        uint8_t arg = TIOCL_PASTESEL;
+        if (ioctl(tty, TIOCLINUX, &arg)) halt(seq, "paste selection");
+        send_frame(kind | 0x80, seq, NULL, 0);
+        break;
+    }
     case IDENTITY: identity(seq); break;
     case WINSIZE: {
         struct winsize size;
