@@ -166,12 +166,6 @@
 (defun headline-row (score)
   (first (getf score :headline)))
 
-(defun score-outcome (score)
-  (combined-outcome (mapcar (lambda (entry) (getf entry :outcome)) (getf score :behaviours))))
-
-(defun numbers-text (row)
-  (format nil "det ~A · cov ~A" (format-det-score row) (format-coverage row)))
-
 (defun exemplar-system-id (exemplar)
   (let ((system (and (consp exemplar) (getf exemplar :system))))
     (and system (or (stringp system) (symbolp system)) (catalog-id system))))
@@ -747,7 +741,9 @@
     (sort (append (list (list "README.md" "library/index.html" '("library")
                               (library-index-document catalog library-directory) :library)
                         (list "standards.md" "library/standards.html" '("library")
-                              (standards-document catalog) :standards))
+                              (standards-document catalog) :standards)
+                        (list "coverage.md" "library/coverage.html" '("library")
+                              (coverage-document catalog cards) :coverage))
                   documents)
           #'string< :key #'first)))
 
@@ -950,18 +946,60 @@
   (or (getf import :problem) (getf import :missing)))
 
 
+(defparameter *standard-short-names*
+  '(("ecma-48" . "ECMA-48") ("ecma-35" . "ECMA-35") ("dec-vt52" . "VT52") ("dec-vt100" . "VT100")
+    ("dec-vt102" . "VT102") ("dec-vt220" . "VT220") ("dec-vt320" . "VT320") ("dec-vt420" . "VT420")
+    ("dec-vt520" . "VT520") ("xterm" . "xterm") ("xterm-mouse" . "xterm mouse")
+    ("xterm-modified-keys" . "xterm keys") ("bracketed-paste" . "bracketed paste")
+    ("osc-52-clipboard" . "OSC 52 clipboard") ("xterm-color-control" . "xterm colours")
+    ("xterm-extended-sgr-color" . "256/true colour") ("xterm-alt-screen" . "alt screen")
+    ("xterm-title" . "titles") ("xterm-queries" . "xterm queries") ("xterm-winops" . "window ops")
+    ("rxvt-unicode" . "urxvt") ("st" . "st") ("kitty" . "kitty")
+    ("kitty-keyboard-protocol" . "kitty keyboard") ("kitty-graphics-protocol" . "kitty graphics")
+    ("synchronized-output-2026" . "sync output") ("in-band-resize-2048" . "in-band resize")
+    ("osc8-hyperlinks" . "hyperlinks") ("wcwidth-spec" . "wcwidth")
+    ("terminal-unicode-core" . "Unicode core")))
+
+(defun standard-short-name (standard-id)
+  (or (cdr (assoc standard-id *standard-short-names* :test #'string=)) standard-id))
+
+(defparameter *subject-short-names*
+  '(("alacritty" . "Alacritty") ("ghostty" . "Ghostty") ("ghostty-vt" . "libghostty-vt")
+    ("terminal-simulator-vt100" . "VT100 (emulated)") ("tmux-in-xterm" . "tmux in xterm")
+    ("urxvt" . "rxvt-unicode") ("wezterm" . "WezTerm") ("xterm-102" . "xterm VT102")
+    ("xterm-220" . "xterm VT220") ("xterm-220-8bit" . "xterm VT220 (8-bit)")
+    ("xterm-220-nrcs" . "xterm VT220 (German)") ("xterm-220-udk" . "xterm VT220 (UDK)")
+    ("xterm-320" . "xterm VT320") ("xterm-420" . "xterm VT420") ("xterm-520" . "xterm VT520")
+    ("xterm-525" . "xterm VT525")))
+
+(defun subject-short-name (subject-id)
+  (or (cdr (assoc subject-id *subject-short-names* :test #'string=)) subject-id))
+
+(defun score-fraction-text (row)
+  (if (plusp (getf row :determinable))
+      (format nil "~D/~D" (getf row :pass) (getf row :determinable))
+      "—"))
+
+(defun score-tooltip (row)
+  (let ((determinable (getf row :determinable)))
+    (cond ((zerop determinable) "Not measured yet: no definite result counts toward this score")
+          ((getf row :reliable) (format nil "~A passed" (format-percent (getf row :det-score))))
+          (t (format nil "Only ~D behaviour~:P gave a definite answer, too few for a meaningful percentage"
+                     determinable)))))
+
+(defun score-band (row)
+  (let ((score (getf row :det-score)))
+    (cond ((zerop (getf row :determinable)) "none")
+          ((not (getf row :reliable)) "small")
+          ((= score 1) "all")
+          ((>= score 9/10) "most")
+          ((>= score 1/2) "some")
+          (t "low"))))
+
 (defun matrix-cell (scored)
-  (let* ((score (getf scored :score))
-         (headline (headline-row score))
-         (text (inlines (list :marker (score-outcome score)) " "
-                        (verbatim "~A" (numbers-text (provisional-row score)))
-                        (when (plusp (getf headline :n))
-                          (inlines '(:br) (verbatim "headline: ~A" (numbers-text headline))))
-                        (let ((scaled (find :scaled-glyph (getf score :provisional) :key (lambda (row) (getf row :class)))))
-                          (when scaled
-                            (inlines '(:br) (verbatim "~A: ~D pass, ~D fail" *scaled-class-row-label*
-                                                      (getf scaled :pass) (getf scaled :fail))))))))
-    (inlines (list* :link (card-target scored) text))))
+  (let ((row (provisional-row (getf scored :score))))
+    (inlines (list :span (list :class (format nil "score score-~A" (score-band row)) :title (score-tooltip row))
+                   (list :link (card-target scored) (score-fraction-text row))))))
 
 (defun subject-anchor (subject-id)
   (format nil "terminal-~A" subject-id))
@@ -984,30 +1022,51 @@
                                               (inlines " — " (subject-explain subject))))
                                 :id (subject-anchor subject-id)))))))
 
+(defun run-standards (catalog runs)
+  (sort (remove-duplicates (mapcar (lambda (scored) (run-standard-id (getf scored :run))) runs)
+                           :test #'string=)
+        #'< :key (lambda (id) (standard-rank catalog id))))
+
+(defun find-scored (runs subject standard)
+  (find-if (lambda (scored)
+             (let ((run (getf scored :run)))
+               (and (string= (run-subject run) subject)
+                    (string= (run-standard-id run) standard))))
+           runs))
+
 (defun overview-matrix-block (catalog runs)
   (let ((subjects (run-subjects runs))
-        (standards (sort (remove-duplicates (mapcar (lambda (scored) (run-standard-id (getf scored :run))) runs)
-                                            :test #'string=)
-                         #'< :key (lambda (id) (standard-rank catalog id)))))
-    (if (null runs)
-        (list :paragraph (inlines "No runs have been recorded yet."))
-        (list :table
-              (cons (inlines "terminal")
-                    (mapcar (lambda (id)
-                              (inlines (standard-display-name catalog id) " " (list :code id)))
-                            standards))
-              (loop for subject in subjects
-                    collect (cons (inlines (list :link (format nil "#~A" (subject-anchor subject))
-                                                 (subject-plain-name catalog subject))
-                                           " " (list :sub (list :code (subject-display-name catalog subject))))
-                                  (mapcar (lambda (standard)
-                                            (let ((scored (find-if (lambda (scored)
-                                                                     (let ((run (getf scored :run)))
-                                                                       (and (string= (run-subject run) subject)
-                                                                            (string= (run-standard-id run) standard))))
-                                                                   runs)))
-                                              (if scored (matrix-cell scored) (inlines "·"))))
-                                          standards)))))))
+        (standards (run-standards catalog runs)))
+    (list :table
+          (cons (inlines "terminal")
+                (mapcar (lambda (id)
+                          (inlines (list :span (list :class "col-label" :title (standard-display-name catalog id))
+                                         (standard-short-name id))))
+                        standards))
+          (loop for subject in subjects
+                collect (cons (inlines (list :span (list :title (subject-display-name catalog subject))
+                                             (list :link (format nil "#~A" (subject-anchor subject))
+                                                   (subject-short-name subject))))
+                              (mapcar (lambda (standard)
+                                        (let ((scored (find-scored runs subject standard)))
+                                          (and scored (matrix-cell scored))))
+                                      standards)))
+          :class "matrix" :row-headers t)))
+
+(defun overview-matrix-blocks (catalog runs repository)
+  (if (null runs)
+      (list (list :paragraph (inlines "No runs have been recorded yet.")))
+      (list (list :paragraph
+                  (inlines "Scores are "
+                           '(:strong "passed/total")
+                           " for behaviours with a definite result, including those still being verified. A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that standard."
+                           (unless repository
+                             " Hover a score for details or a column for the standard's full name.")))
+            (overview-matrix-block catalog runs)
+            (list :paragraph
+                  (inlines "Click a score for the full scorecard, with a picture of every demo. How much of each standard ttest can measure yet is on the "
+                           '(:link (:coverage) "test coverage")
+                           " page.")))))
 
 (defun overview-document (catalog runs &key repository)
   (make-document
@@ -1019,19 +1078,8 @@
                 (inlines "ttest is a terminal conformance suite. It sends a terminal the control sequences programs rely on — moving the cursor, asking the terminal what it is, wrapping at the end of a line — checks what the terminal does, and scores it against the standards and hardware terminals it claims to follow. Every behaviour is explained in plain language in the "
                          '(:link (:library) "behaviour library")
                          ", next to a capture of how it looked on the system it comes from."))
-          (list :heading 2 (inlines "Latest scorecards"))
-          (verification-freshness-block)
-          (list :paragraph (inlines "Catalogue behaviours (each counted once): "
-                                    (status-summary catalog (all-behaviours catalog)) "."))
-          (overview-matrix-block catalog runs)
-          (list :paragraph
-                (inlines "Each scorecard uses the newest result recorded for each behaviour on that terminal, whichever test run it came from. In each cell the marker is the worst behaviour outcome, "
-                         '(:em "det") " (det-score) is the share of behaviours with a definite answer that passed, and "
-                         '(:em "cov") " (coverage) is the share of applicable behaviours whose outcome could be determined, both over the provisional set (verified plus still-being-verified behaviours); a "
-                         '(:em "headline")
-                         " line appears once verified behaviours exist. "
-                         '(:verbatim "A det-score shows as — with the raw count, such as — (6/9, n<10), while fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.")
-                         " Click a cell for the full scorecard, with a picture of every demo: a screenshot for terminals with a window, a drawing of the screen contents for libraries without one.")))
+          (list :heading 2 (inlines "Latest scorecards")))
+    (overview-matrix-blocks catalog runs repository)
     (when (and repository (catalog-root catalog)
                (probe-file (merge-pathnames "results/acquisitions.lisp" (catalog-root catalog))))
       (list (list :paragraph (inlines '(:link (:acquisition "index") "Cold-run matrix")
@@ -1041,7 +1089,9 @@
           (list :list (list (inlines '(:link (:library) "Behaviour library")
                                      " — every behaviour in plain language, with its original exemplar.")
                             (inlines '(:link (:standards) "Standards")
-                                     " — every standard, terminal and protocol in the catalog."))))
+                                     " — every standard, terminal and protocol in the catalog.")
+                            (inlines '(:link (:coverage) "Test coverage")
+                                     " — for people working on ttest: how much of each scorecard has been measured so far."))))
     (when repository
       (list (list :heading 2 (inlines "Regenerating these pages"))
             (list :paragraph
@@ -1058,6 +1108,61 @@
             (list :paragraph
                   (inlines '(:code "nix flake check") " (check " '(:code "report")
                            ") fails while they are out of date.")))))))
+
+(defun coverage-text (row)
+  (let ((applicable (- (getf row :n) (getf row :not-applicable)))
+        (determinable (getf row :determinable)))
+    (if (zerop applicable)
+        (if (zerop (getf row :n)) "no behaviours in this score set" "no behaviours apply")
+        (format nil "~D of ~D behaviour~:P measured (~A); ~A"
+                determinable applicable (format-percent (getf row :coverage))
+                (cond ((zerop determinable) "none passed or failed yet")
+                      ((getf row :reliable)
+                       (format nil "~D of ~D passed (~A)" (getf row :pass) determinable
+                               (format-percent (getf row :det-score))))
+                      (t (format nil "~D of ~D passed (too few for a percentage)" (getf row :pass) determinable)))))))
+
+(defun coverage-row (catalog scored)
+  (let* ((run (getf scored :run))
+         (score (getf scored :score))
+         (headline (headline-row score))
+         (scaled (find :scaled-glyph (getf score :provisional) :key (lambda (row) (getf row :class)))))
+    (list (inlines (subject-plain-name catalog (run-subject run)))
+          (inlines (list :link (card-target scored) (standard-short-name (run-standard-id run))))
+          (inlines (coverage-text (provisional-row score))
+                   (when scaled
+                     (inlines '(:br) (verbatim "~A: ~D pass, ~D fail" *scaled-class-row-label*
+                                               (getf scaled :pass) (getf scaled :fail)))))
+          (inlines (if (plusp (getf headline :n))
+                       (coverage-text headline)
+                       "no verified behaviours yet")))))
+
+(defun coverage-document (catalog runs)
+  (make-document
+   :title "Test coverage"
+   :blocks
+   (append
+    (list (list :heading 1 (inlines "Test coverage"))
+          (list :paragraph
+                (inlines "For people working on ttest. A behaviour is "
+                         '(:em "measured")
+                         " when it passes, fails, deviates in a documented way, or shows that a required feature is missing. Behaviours that do not apply are left out. The scores on the "
+                         '(:link (:overview) "overview")
+                         " use the “verified and still being verified” column, which includes draft tests."))
+          (list :paragraph (inlines "See also: " '(:link (:overview) "overview") " · "
+                                    '(:link (:library) "behaviour library") " · "
+                                    '(:link (:standards) "all standards")))
+          (list :paragraph (inlines "Catalogue behaviours (each counted once): "
+                                    (status-summary catalog (all-behaviours catalog)) "."))
+          (verification-freshness-block)
+          (list :paragraph
+                (inlines "Each scorecard uses the newest result recorded for each behaviour on that terminal, whichever test run it came from.")))
+    (if (null runs)
+        (list (list :paragraph (inlines "No runs have been recorded yet.")))
+        (list (list :table
+                    (mapcar #'inlines '("terminal" "standard"
+                                        "verified and still being verified" "verified only"))
+                    (mapcar (lambda (scored) (coverage-row catalog scored)) runs)))))))
 
 (defun readme-text (catalog root &optional (cards (current-scorecards catalog root)))
   (render-markdown (overview-document catalog cards :repository t) '()))
