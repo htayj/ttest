@@ -4,7 +4,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
 
 The newest results recorded outcomes for 3 behaviours: 3 pass.
 
-<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-23-e824670 · standard `bracketed-paste`</sub>
+<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-24-8bfc651 · standard `bracketed-paste`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
@@ -24,7 +24,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Marking pasted text on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T031755Z-ec7b/run.lisp.evidence/2026-11-24T031755Z-ec7b/1/2/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
+![Marking pasted text on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T031647Z-3a78/run.lisp.evidence/2026-11-25T031647Z-3a78/1/2/captures/bracketed-paste-events-paste-wraps-when-enabled--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -36,9 +36,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T031755Z-ec7b`, primary cold run of a paired acquisition, recorded 2026-11-24T03:17:55Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T031647Z-3a78`, primary cold run of a paired acquisition, recorded 2026-11-25T03:16:47Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -51,7 +51,7 @@ A real clipboard paste inserts two leading spaces, paste me, and two trailing sp
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Leaving pasted text unmarked on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T031755Z-ec7b/run.lisp.evidence/2026-11-24T031755Z-ec7b/1/4/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
+![Leaving pasted text unmarked on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T031647Z-3a78/run.lisp.evidence/2026-11-25T031647Z-3a78/1/4/captures/bracketed-paste-events-paste-unwrapped-when-disabled--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -63,9 +63,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T031755Z-ec7b`, primary cold run of a paired acquisition, recorded 2026-11-24T03:17:55Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T031647Z-3a78`, primary cold run of a paired acquisition, recorded 2026-11-25T03:16:47Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -78,7 +78,7 @@ Shells and editors can ask the terminal to mark text that is pasted, as opposed 
 
 **What you should see:** Marking of pasted text (setting 2004) was switched on, then the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?2004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting, and "(no answer)" that it cannot report settings at all.
 
-![Asking to have pasted text marked as pasted on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T031755Z-ec7b/run.lisp.evidence/2026-11-24T031755Z-ec7b/1/6/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
+![Asking to have pasted text marked as pasted on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T031647Z-3a78/run.lisp.evidence/2026-11-25T031647Z-3a78/1/6/captures/bracketed-paste-modes-bracketed-paste-mode-is-stored--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -90,9 +90,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T031755Z-ec7b`, primary cold run of a paired acquisition, recorded 2026-11-24T03:17:55Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T031647Z-3a78`, primary cold run of a paired acquisition, recorded 2026-11-25T03:16:47Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -135,7 +135,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-24T031755Z-ec7b`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- Run `2026-11-25T031647Z-3a78`: primary cold run of a paired acquisition · no level limit · 3 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

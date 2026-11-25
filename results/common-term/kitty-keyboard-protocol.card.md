@@ -4,7 +4,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
 
 The newest results recorded outcomes for 20 behaviours: 1 pass, 8 fail, 10 unsupported, 1 unobservable.
 
-<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-23-e824670 · standard `kitty-keyboard-protocol`</sub>
+<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-24-8bfc651 · standard `kitty-keyboard-protocol`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
@@ -41,7 +41,7 @@ Instead of receiving a typed letter, a program can ask to receive the identity o
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting a letter as a key rather than text on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/2/captures/kitty-keyboard-protocol-keyboard-all-keys-as-escape--demo.png)
+![Reporting a letter as a key rather than text on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/2/captures/kitty-keyboard-protocol-keyboard-all-keys-as-escape--demo.png)
 
 **What went wrong**
 
@@ -56,9 +56,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `kitty-keyboard-protocol/keyboard/all-keys-as-escape#scored`: expected `(:INPUT (:BYTES 27 91 57 55 117))`; input bytes `a (fail) [hex: 61] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/all-keys-as-escape#demo`: expected `(:INPUT (:BYTES 27 91 57 55 117))`; input bytes `a (fail) [hex: 61] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -73,7 +73,7 @@ A shortcut can have both an ordinary and a shifted identity. The demo taps Contr
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The shifted identity may be absent; a redundant US base identity is also accepted.
 
-![Including a shifted shortcut identity on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/4/captures/kitty-keyboard-protocol-keyboard-alternate-key-identity--demo.png)
+![Including a shifted shortcut identity on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/4/captures/kitty-keyboard-protocol-keyboard-alternate-key-identity--demo.png)
 
 **What went wrong**
 
@@ -88,9 +88,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `kitty-keyboard-protocol/keyboard/alternate-key-identity#scored`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 49 48 53 59 54 117)   (:BYTES 27 91 49 48 53 58 55 51 59 54 117)   (:BYTES 27 91 49 48 53 58 55 51 58 49 48 53 59 54 117)   (:BYTES 27 91 49 48 53 58 58 49 48 53 59 54 117)))`; input bytes `0x09 (fail) [hex: 09] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/alternate-key-identity#demo`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 49 48 53 59 54 117)   (:BYTES 27 91 49 48 53 58 55 51 59 54 117)   (:BYTES 27 91 49 48 53 58 55 51 58 49 48 53 59 54 117)   (:BYTES 27 91 49 48 53 58 58 49 48 53 59 54 117)))`; input bytes `0x09 (fail) [hex: 09] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -105,7 +105,7 @@ A program can ask for both the key identity and the letter it would type in one 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The observed report may spell out the default modifier as 1 between the two semicolons. ESC means the escape byte, and 0x0D means carriage return.
 
-![Including the typed letter inside a key report on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/6/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
+![Including the typed letter inside a key report on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/6/captures/kitty-keyboard-protocol-keyboard-associated-text--demo.png)
 
 **What went wrong**
 
@@ -120,9 +120,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `kitty-keyboard-protocol/keyboard/associated-text#scored`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 57 55 59 59 57 55 117)   (:BYTES 27 91 57 55 59 49 59 57 55 117)))`; input bytes `a (fail) [hex: 61] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/associated-text#demo`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 57 55 59 59 57 55 117)   (:BYTES 27 91 57 55 59 49 59 57 55 117)))`; input bytes `a (fail) [hex: 61] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -137,7 +137,7 @@ A program can turn off selected keyboard features without disturbing the others.
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 2 8 u.
 
-![Turning off selected keyboard settings on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/8/captures/kitty-keyboard-protocol-keyboard-clear-selected-flags--demo.png)
+![Turning off selected keyboard settings on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/8/captures/kitty-keyboard-protocol-keyboard-clear-selected-flags--demo.png)
 
 **What went wrong**
 
@@ -152,9 +152,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/clear-selected-flags#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/clear-selected-flags#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -169,7 +169,7 @@ Control-I and Tab usually send the same character. The demo asks to tell them ap
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Control-I apart from Tab on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/10/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
+![Telling Control-I apart from Tab on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/10/captures/kitty-keyboard-protocol-keyboard-disambiguated-control-i--demo.png)
 
 **What went wrong**
 
@@ -184,9 +184,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-control-i#scored`: expected `(:INPUT (:BYTES 27 91 49 48 53 59 53 117))`; input bytes `0x09 (fail) [hex: 09] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-control-i#demo`: expected `(:INPUT (:BYTES 27 91 49 48 53 59 53 117))`; input bytes `0x09 (fail) [hex: 09] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -201,7 +201,7 @@ An Escape key can otherwise look like the beginning of a terminal command. The d
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Telling Escape apart from the start of a command on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/12/captures/kitty-keyboard-protocol-keyboard-disambiguated-escape--demo.png)
+![Telling Escape apart from the start of a command on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/12/captures/kitty-keyboard-protocol-keyboard-disambiguated-escape--demo.png)
 
 **What went wrong**
 
@@ -216,9 +216,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-escape#scored`: expected `(:INPUT (:BYTES 27 91 50 55 117))`; input bytes `ESC (fail) [hex: 1B] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/disambiguated-escape#demo`: expected `(:INPUT (:BYTES 27 91 50 55 117))`; input bytes `ESC (fail) [hex: 1B] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -233,7 +233,7 @@ Not every key report ends in the letter u. The demo taps F3 with unambiguous rep
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping function-key endings distinct on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/14/captures/kitty-keyboard-protocol-keyboard-functional-key-table--demo.png)
+![Keeping function-key endings distinct on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/14/captures/kitty-keyboard-protocol-keyboard-functional-key-table--demo.png)
 
 **What went wrong**
 
@@ -248,9 +248,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-table#scored`: expected `(:INPUT (:BYTES 27 91 49 51 126))`; input bytes `ESC O R (fail) [hex: 1B 4F 52] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/functional-key-table#demo`: expected `(:INPUT (:BYTES 27 91 49 51 126))`; input bytes `ESC O R (fail) [hex: 1B 4F 52] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -265,7 +265,7 @@ A full-screen program has its own saved keyboard settings, separate from the nor
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Keeping main and alternate screen settings separate on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/16/captures/kitty-keyboard-protocol-keyboard-independent-screen-stacks--demo.png)
+![Keeping main and alternate screen settings separate on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/16/captures/kitty-keyboard-protocol-keyboard-independent-screen-stacks--demo.png)
 
 **What went wrong**
 
@@ -280,9 +280,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/independent-screen-stacks#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/independent-screen-stacks#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -297,7 +297,7 @@ Making ambiguous shortcuts distinct should still let Enter submit a command. The
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Keeping Enter usable with disambiguation on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/18/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
+![Keeping Enter usable with disambiguation on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/18/captures/kitty-keyboard-protocol-keyboard-legacy-enter-exception--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -309,9 +309,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -324,7 +324,7 @@ A key report can identify several held modifier keys together. The demo taps Con
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Combining Shift and Control in a key report on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/20/captures/kitty-keyboard-protocol-keyboard-modifier-mask--demo.png)
+![Combining Shift and Control in a key report on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/20/captures/kitty-keyboard-protocol-keyboard-modifier-mask--demo.png)
 
 **What went wrong**
 
@@ -339,9 +339,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `kitty-keyboard-protocol/keyboard/modifier-mask#scored`: expected `(:INPUT (:BYTES 27 91 49 48 53 59 54 117))`; input bytes `0x09 (fail) [hex: 09] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/modifier-mask#demo`: expected `(:INPUT (:BYTES 27 91 49 48 53 59 54 117))`; input bytes `0x09 (fail) [hex: 09] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -356,7 +356,7 @@ A program can discard several temporary keyboard settings in one operation. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring several saved settings at once on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/22/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
+![Restoring several saved settings at once on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/22/captures/kitty-keyboard-protocol-keyboard-multi-pop--demo.png)
 
 **What went wrong**
 
@@ -371,9 +371,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/multi-pop#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/multi-pop#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -388,7 +388,7 @@ Programs can save settings inside other temporary settings, like putting one boo
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring nested keyboard settings in order on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/24/captures/kitty-keyboard-protocol-keyboard-nested-stack--demo.png)
+![Restoring nested keyboard settings in order on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/24/captures/kitty-keyboard-protocol-keyboard-nested-stack--demo.png)
 
 **What went wrong**
 
@@ -403,9 +403,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/nested-stack#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/nested-stack#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -420,7 +420,7 @@ A program can enable additional keyboard features without losing those already e
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 1 u.
 
-![Adding keyboard settings without clearing others on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/26/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
+![Adding keyboard settings without clearing others on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/26/captures/kitty-keyboard-protocol-keyboard-or-flags--demo.png)
 
 **What went wrong**
 
@@ -435,9 +435,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/or-flags#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/or-flags#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -452,7 +452,7 @@ A program can restore its last saved keyboard settings. The demo saves setting 1
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 1 u.
 
-![Restoring one saved keyboard setting on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/28/captures/kitty-keyboard-protocol-keyboard-pop-default-one--demo.png)
+![Restoring one saved keyboard setting on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/28/captures/kitty-keyboard-protocol-keyboard-pop-default-one--demo.png)
 
 **What went wrong**
 
@@ -467,9 +467,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/pop-default-one#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/pop-default-one#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -484,7 +484,7 @@ A program can save the current keyboard settings and temporarily turn all extra 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Saving settings with a temporary empty mask on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/30/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
+![Saving settings with a temporary empty mask on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/30/captures/kitty-keyboard-protocol-keyboard-push-default-zero--demo.png)
 
 **What went wrong**
 
@@ -499,9 +499,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/push-default-zero#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/push-default-zero#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -516,7 +516,7 @@ Programs can ask which keyboard features are enabled without changing them. The 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 9 u.
 
-![Reading the current keyboard settings on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/32/captures/kitty-keyboard-protocol-keyboard-query-current-flags--demo.png)
+![Reading the current keyboard settings on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/32/captures/kitty-keyboard-protocol-keyboard-query-current-flags--demo.png)
 
 **What went wrong**
 
@@ -531,9 +531,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/query-current-flags#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/query-current-flags#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -548,7 +548,7 @@ A program can ask when a key is released, not just when it is pressed. The demo 
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. The two byte lines should match. ESC means the escape byte, and 0x0D means carriage return.
 
-![Reporting when Escape is released on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/34/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
+![Reporting when Escape is released on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/34/captures/kitty-keyboard-protocol-keyboard-release-event--demo.png)
 
 **What went wrong**
 
@@ -563,9 +563,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `kitty-keyboard-protocol/keyboard/release-event#scored`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 50 55 117 27 91 50 55 59 49 58 51 117)   (:BYTES 27 91 50 55 59 49 58 49 117 27 91 50 55 59 49 58 51 117)))`; input bytes `ESC (fail) [hex: 1B] (gui)`
 - Exact check for test `kitty-keyboard-protocol/keyboard/release-event#demo`: expected `(:INPUT  (:ONE-OF (:BYTES 27 91 50 55 117 27 91 50 55 59 49 58 51 117)   (:BYTES 27 91 50 55 59 49 58 49 117 27 91 50 55 59 49 58 51 117)))`; input bytes `ESC (fail) [hex: 1B] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -580,7 +580,7 @@ A program can distinguish a held key repeating from its first press. The demo re
 
 **What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. On an unavailable repeat route the observation must say unavailable; on the library route the final displayed bytes include both the repeat and the release.
 
-![Distinguishing a repeated key from its first press on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/36/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png)
+![Distinguishing a repeated key from its first press on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/36/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png)
 
 **Why this could not be scored**
 
@@ -597,9 +597,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/repeat-event#scored`: Controller action capability :KEY-REPEAT is unavailable
 - Note from test `kitty-keyboard-protocol/keyboard/repeat-event#demo`: Controller action capability :KEY-REPEAT is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -614,7 +614,7 @@ A program can replace its keyboard settings instead of adding to them. The demo 
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 8 u.
 
-![Replacing keyboard settings on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/38/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
+![Replacing keyboard settings on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/38/captures/kitty-keyboard-protocol-keyboard-replace-flags--demo.png)
 
 **What went wrong**
 
@@ -629,9 +629,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/replace-flags#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/replace-flags#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -646,7 +646,7 @@ Restoring more saved keyboard settings than exist should turn all extra features
 
 **What you should see:** The Gesture line describes the settings exercise. Intermediate replies are checked in order. The final Observed escaped bytes line should match Expected escaped bytes: ESC \[ ? 0 u.
 
-![Resetting settings after popping past saved levels on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033947Z-6efd/run.lisp.evidence/2026-11-24T033947Z-6efd/1/40/captures/kitty-keyboard-protocol-keyboard-stack-underflow--demo.png)
+![Resetting settings after popping past saved levels on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033636Z-1701/run.lisp.evidence/2026-11-25T033636Z-1701/1/40/captures/kitty-keyboard-protocol-keyboard-stack-underflow--demo.png)
 
 **What went wrong**
 
@@ -661,9 +661,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033947Z-6efd`, primary cold run of a paired acquisition, recorded 2026-11-24T03:39:47Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033636Z-1701`, primary cold run of a paired acquisition, recorded 2026-11-25T03:36:36Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-keyboard-protocol/keyboard/stack-underflow#scored`: no reply before the sentinel
 - Note from test `kitty-keyboard-protocol/keyboard/stack-underflow#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -708,7 +708,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-24T033947Z-6efd`: primary cold run of a paired acquisition · no level limit · 20 behaviours
+- Run `2026-11-25T033636Z-1701`: primary cold run of a paired acquisition · no level limit · 20 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

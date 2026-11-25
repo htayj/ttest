@@ -4,7 +4,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
 
 The newest results recorded outcomes for 7 behaviours: 2 fail, 5 unsupported.
 
-<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-23-e824670 · standard `terminal-unicode-core`</sub>
+<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-24-8bfc651 · standard `terminal-unicode-core`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
@@ -51,9 +51,9 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T040811Z-5f28`, primary cold run of a paired acquisition, recorded 2026-11-24T04:08:11Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T035248Z-65c8`, primary cold run of a paired acquisition, recorded 2026-11-25T03:52:48Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `terminal-unicode-core/width/clusters#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/clusters#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -67,7 +67,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is reset (2).
 
-![The cluster switch reports off after disabling on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T040811Z-5f28/run.lisp.evidence/2026-11-24T040811Z-5f28/1/4/captures/terminal-unicode-core-width-disable--demo.png)
+![The cluster switch reports off after disabling on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T035248Z-65c8/run.lisp.evidence/2026-11-25T035248Z-65c8/1/4/captures/terminal-unicode-core-width-disable--demo.png)
 
 **What went wrong**
 
@@ -82,9 +82,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T040811Z-5f28`, primary cold run of a paired acquisition, recorded 2026-11-24T04:08:11Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T035248Z-65c8`, primary cold run of a paired acquisition, recorded 2026-11-25T03:52:48Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `terminal-unicode-core/width/disable#scored`: expected `(:MODE (:DEC 2027) :SET)`; observed `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
 - Exact check for test `terminal-unicode-core/width/disable#demo`: expected `(:MODE (:DEC 2027) :SET)`; observed `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -99,7 +99,7 @@ The program changes the cluster switch, asks the terminal for its state, and dis
 
 **What you should see:** The Observed state line should say ?2027 is set (1).
 
-![The cluster switch reports on after enabling on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T040811Z-5f28/run.lisp.evidence/2026-11-24T040811Z-5f28/1/6/captures/terminal-unicode-core-width-enable--demo.png)
+![The cluster switch reports on after enabling on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T035248Z-65c8/run.lisp.evidence/2026-11-25T035248Z-65c8/1/6/captures/terminal-unicode-core-width-enable--demo.png)
 
 **What went wrong**
 
@@ -114,9 +114,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T040811Z-5f28`, primary cold run of a paired acquisition, recorded 2026-11-24T04:08:11Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T035248Z-65c8`, primary cold run of a paired acquisition, recorded 2026-11-25T03:52:48Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `terminal-unicode-core/width/enable#scored`: expected `(:MODE (:DEC 2027) :SET)`; observed `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
 - Exact check for test `terminal-unicode-core/width/enable#demo`: expected `(:MODE (:DEC 2027) :SET)`; observed `(:MODE (:DEC 2027) :NOT-RECOGNISED 0)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -144,9 +144,9 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T040811Z-5f28`, primary cold run of a paired acquisition, recorded 2026-11-24T04:08:11Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T035248Z-65c8`, primary cold run of a paired acquisition, recorded 2026-11-25T03:52:48Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `terminal-unicode-core/width/overwrite#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/overwrite#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -173,9 +173,9 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T040811Z-5f28`, primary cold run of a paired acquisition, recorded 2026-11-24T04:08:11Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T035248Z-65c8`, primary cold run of a paired acquisition, recorded 2026-11-25T03:52:48Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `terminal-unicode-core/width/vs15#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/vs15#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -202,9 +202,9 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T040811Z-5f28`, primary cold run of a paired acquisition, recorded 2026-11-24T04:08:11Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T035248Z-65c8`, primary cold run of a paired acquisition, recorded 2026-11-25T03:52:48Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `terminal-unicode-core/width/vs16#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/vs16#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -231,9 +231,9 @@ With the cluster switch confirmed on, the listed characters are printed below a 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T040811Z-5f28`, primary cold run of a paired acquisition, recorded 2026-11-24T04:08:11Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T035248Z-65c8`, primary cold run of a paired acquisition, recorded 2026-11-25T03:52:48Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `terminal-unicode-core/width/zwj#scored`: detection: DECRQM says ?2027 is not recognised (0)
 - Note from test `terminal-unicode-core/width/zwj#demo`: detection: DECRQM says ?2027 is not recognised (0)
 
@@ -277,7 +277,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-24T040811Z-5f28`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-11-25T035248Z-65c8`: primary cold run of a paired acquisition · no level limit · 7 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

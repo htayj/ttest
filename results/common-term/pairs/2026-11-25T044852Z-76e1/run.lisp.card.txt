@@ -1,0 +1,23 @@
+ttest scorecard: common-term 0-unstable-2026-11-24-8bfc651 against xterm-modified-keys
+run 2026-11-25T044852Z-76e1  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 4947165804588337fbdec8af0cd78240d7e4f6ec
+Scope: cross-check only. The same person owns and maintains ttest and common-term.
+probe: DA1 ?1;2c  DA2 >1;10;0c  XTVERSION nerimux lispterm/nerimux-0.4.0  geometry 24×80 (18t)
+device attributes (reported, not scored): DA1 ?1;2c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-modified-keys          — (0/5, n<10)      100% (5/5)           5     0     3     0     2     0     0     0
+  xterm-modified-keys (own)    —                  —                    5     0     3     0     2     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-modified-keys          — (0/5, n<10)      100% (5/5)           5     0     3     0     2     0     0     0
+  xterm-modified-keys (own)    —                  —                    5     0     3     0     2     0     0     0
+
+behaviours
+  fail             xterm-modified-keys/encoding/modify-other-keys-level-one verified
+  fail             xterm-modified-keys/encoding/modify-other-keys-level-two verified
+  fail             xterm-modified-keys/encoding/format-other-keys-selects-csi-u verified
+  unsupported      xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys verified
+  unsupported      xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss verified

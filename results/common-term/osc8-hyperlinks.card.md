@@ -4,7 +4,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
 
 The newest results recorded outcomes for 5 behaviours: 5 unobservable.
 
-<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-23-e824670 · standard `osc8-hyperlinks`</sub>
+<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-24-8bfc651 · standard `osc8-hyperlinks`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
@@ -26,7 +26,7 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033812Z-16dc/run.lisp.evidence/2026-11-24T033812Z-16dc/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
+![Closing a link twice leaves ordinary text on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033337Z-45e7/run.lisp.evidence/2026-11-25T033337Z-45e7/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
 
 **Why this could not be scored**
 
@@ -43,9 +43,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033812Z-16dc`, primary cold run of a paired acquisition, recorded 2026-11-24T03:38:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033337Z-45e7`, primary cold run of a paired acquisition, recorded 2026-11-25T03:33:37Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -60,7 +60,7 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033812Z-16dc/run.lisp.evidence/2026-11-24T033812Z-16dc/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+![Switching directly to a different link on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033337Z-45e7/run.lisp.evidence/2026-11-25T033337Z-45e7/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
 
 **Why this could not be scored**
 
@@ -77,9 +77,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033812Z-16dc`, primary cold run of a paired acquisition, recorded 2026-11-24T03:38:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033337Z-45e7`, primary cold run of a paired acquisition, recorded 2026-11-25T03:33:37Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -94,7 +94,7 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033812Z-16dc/run.lisp.evidence/2026-11-24T033812Z-16dc/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+![A link stops before the next letter on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033337Z-45e7/run.lisp.evidence/2026-11-25T033337Z-45e7/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
 
 **Why this could not be scored**
 
@@ -111,9 +111,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033812Z-16dc`, primary cold run of a paired acquisition, recorded 2026-11-24T03:38:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033337Z-45e7`, primary cold run of a paired acquisition, recorded 2026-11-25T03:33:37Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -128,7 +128,7 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033812Z-16dc/run.lisp.evidence/2026-11-24T033812Z-16dc/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+![Replacing a letter removes its old link on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033337Z-45e7/run.lisp.evidence/2026-11-25T033337Z-45e7/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
 
 **Why this could not be scored**
 
@@ -145,9 +145,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033812Z-16dc`, primary cold run of a paired acquisition, recorded 2026-11-24T03:38:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033337Z-45e7`, primary cold run of a paired acquisition, recorded 2026-11-25T03:33:37Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -162,7 +162,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T033812Z-16dc/run.lisp.evidence/2026-11-24T033812Z-16dc/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
+![Link instructions stay invisible on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T033337Z-45e7/run.lisp.evidence/2026-11-25T033337Z-45e7/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
 
 **Why this could not be scored**
 
@@ -179,9 +179,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T033812Z-16dc`, primary cold run of a paired acquisition, recorded 2026-11-24T03:38:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T033337Z-45e7`, primary cold run of a paired acquisition, recorded 2026-11-25T03:33:37Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -226,7 +226,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-24T033812Z-16dc`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-11-25T033337Z-45e7`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

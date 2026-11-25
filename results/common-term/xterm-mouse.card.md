@@ -4,7 +4,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
 
 The newest results recorded outcomes for 13 behaviours: 2 pass, 11 fail.
 
-<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-23-e824670 · standard `xterm-mouse`</sub>
+<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-24-8bfc651 · standard `xterm-mouse`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
@@ -34,7 +34,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting a mouse press and release on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/2/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
+![Reporting a mouse press and release on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/2/captures/xterm-mouse-events-normal-reports-press-release--demo.png)
 
 **What went wrong**
 
@@ -49,9 +49,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/events/normal-reports-press-release#scored`: expected `(:INPUT (:BYTES 27 91 77 32 36 34 27 91 77 35 36 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/normal-reports-press-release#demo`: expected `(:INPUT (:BYTES 27 91 77 32 36 34 27 91 77 35 36 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -66,7 +66,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Finishing a mouse selection handshake on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/4/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
+![Finishing a mouse selection handshake on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/4/captures/xterm-mouse-events-highlight-handshake-completes--demo.png)
 
 **What went wrong**
 
@@ -81,9 +81,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/events/highlight-handshake-completes#scored`: expected `(:INPUT (:BYTES 27 91 77 32 36 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/highlight-handshake-completes#demo`: expected `(:INPUT (:BYTES 27 91 77 32 36 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -98,7 +98,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion only while a button is held on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/6/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
+![Reporting motion only while a button is held on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/6/captures/xterm-mouse-events-button-motion-requires-button--demo.png)
 
 **What went wrong**
 
@@ -113,9 +113,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/events/button-motion-requires-button#scored`: expected `(:INPUT (:BYTES 27 91 77 32 37 34 27 91 77 64 38 34 27 91 77 35 38 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/button-motion-requires-button#demo`: expected `(:INPUT (:BYTES 27 91 77 32 37 34 27 91 77 64 38 34 27 91 77 35 38 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -130,7 +130,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting motion without a held button on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/8/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
+![Reporting motion without a held button on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/8/captures/xterm-mouse-events-any-motion-reports-movement--demo.png)
 
 **What went wrong**
 
@@ -145,9 +145,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/events/any-motion-reports-movement#scored`: expected `(:INPUT (:BYTES 27 91 77 67 37 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/any-motion-reports-movement#demo`: expected `(:INPUT (:BYTES 27 91 77 67 37 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -162,7 +162,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Encoding a distant mouse column as UTF-8 on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/10/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
+![Encoding a distant mouse column as UTF-8 on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/10/captures/xterm-mouse-events-utf8-encodes-coordinates--demo.png)
 
 **What went wrong**
 
@@ -177,9 +177,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/events/utf8-encodes-coordinates#scored`: expected `(:INPUT (:BYTES 27 91 77 32 194 132 34 27 91 77 35 194 132 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/utf8-encodes-coordinates#demo`: expected `(:INPUT (:BYTES 27 91 77 32 194 132 34 27 91 77 35 194 132 34))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -194,7 +194,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Distinguishing mouse press from release on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/12/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
+![Distinguishing mouse press from release on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/12/captures/xterm-mouse-events-sgr-encodes-press-release--demo.png)
 
 **What went wrong**
 
@@ -209,9 +209,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/events/sgr-encodes-press-release#scored`: expected `(:INPUT (:BYTES 27 91 60 48 59 52 59 50 77 27 91 60 48 59 52 59 50 109))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/sgr-encodes-press-release#demo`: expected `(:INPUT (:BYTES 27 91 60 48 59 52 59 50 77 27 91 60 48 59 52 59 50 109))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -226,7 +226,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Writing mouse coordinates as decimal numbers on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/14/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
+![Writing mouse coordinates as decimal numbers on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/14/captures/xterm-mouse-events-urxvt-encodes-coordinates--demo.png)
 
 **What went wrong**
 
@@ -241,9 +241,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/events/urxvt-encodes-coordinates#scored`: expected `(:INPUT (:BYTES 27 91 51 50 59 52 59 50 77 27 91 51 53 59 52 59 50 77))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/urxvt-encodes-coordinates#demo`: expected `(:INPUT (:BYTES 27 91 51 50 59 52 59 50 77 27 91 51 53 59 52 59 50 77))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -258,7 +258,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting mouse position in pixels on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/16/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
+![Reporting mouse position in pixels on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/16/captures/xterm-mouse-events-sgr-pixel-uses-text-pixels--demo.png)
 
 **What went wrong**
 
@@ -273,9 +273,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/events/sgr-pixel-uses-text-pixels#scored`: expected `(:INPUT  (:BYTES 27 91 60 48 59 50 49 59 49 51 77 27 91 60 48 59 50 49 59 49 51 109))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Exact check for test `xterm-mouse/events/sgr-pixel-uses-text-pixels#demo`: expected `(:INPUT  (:BYTES 27 91 60 48 59 50 49 59 49 51 77 27 91 60 48 59 50 49 59 49 51 109))`; input bytes `(empty capture) (fail) [hex: ] (gui)`
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -290,7 +290,7 @@ With mouse tracking disabled and focus notifications enabled independently, movi
 
 **What you should see:** Each Gesture line names a real injected action. Expected escaped bytes and Observed escaped bytes below it should match exactly, including spaces shown as 0x20. ESC is the invisible escape byte; + separates reports and is not an extra byte. (empty capture) means silence during the bounded observation.
 
-![Reporting when the window loses and regains focus on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/18/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
+![Reporting when the window loses and regains focus on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/18/captures/xterm-mouse-events-focus-reports-transitions--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -302,9 +302,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -317,7 +317,7 @@ Programs such as editors, file managers and tmux ask the terminal to report mous
 
 **What you should see:** Mouse reporting of clicks (mode 1000) was switched on and the terminal was asked whether it is on. The line "Terminal answered:" must read "DECRQM says ?1000 is set (1)", like the line "Correct answer:" above it: the terminal's own report that the setting is on. "reset (2)" means the switch was ignored, "not recognised (0)" means the terminal has no such setting, and "(no answer)" means it cannot report settings at all.
 
-![Turning mouse reporting on and off on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/22/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
+![Turning mouse reporting on and off on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/22/captures/xterm-mouse-modes-mouse-tracking-modes-are-stored--demo.png)
 
 **What went wrong**
 
@@ -334,9 +334,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/modes/mouse-tracking-modes-are-stored#button-tracking`: expected `(:MODE (:DEC 1000) :SET)`; observed `(:MODE (:DEC 1000) :NOT-RECOGNISED 0)`
 - Exact check for test `xterm-mouse/modes/mouse-tracking-modes-are-stored#button-motion`: expected `(:MODE (:DEC 1002) :SET)`; observed `(:MODE (:DEC 1002) :NOT-RECOGNISED 0)`
 - Exact check for test `xterm-mouse/modes/mouse-tracking-modes-are-stored#any-motion`: expected `(:MODE (:DEC 1003) :SET)`; observed `(:MODE (:DEC 1003) :NOT-RECOGNISED 0)`
@@ -353,7 +353,7 @@ There are several kinds of mouse reporting: clicks only, clicks and dragging, or
 
 **What you should see:** Reporting of clicks (setting 1000) was switched on, then reporting of clicks and dragging (setting 1002). The terminal was asked about both. For 1000 the line "Terminal answered:" must read "DECRQM says ?1000 is reset (2)" (switched off by the newer choice), and for 1002 "DECRQM says ?1002 is set (1)", each like the "Correct answer:" line above it. "set (1)" for 1000 means the terminal keeps both kinds on at once.
 
-![Only one kind of mouse reporting at a time on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/25/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
+![Only one kind of mouse reporting at a time on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/25/captures/xterm-mouse-modes-mouse-protocols-are-mutually-exclusive--demo.png)
 
 **What went wrong**
 
@@ -369,9 +369,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#button-then-motion`: expected `(:MODE (:DEC 1000) :RESET)`; observed `(:MODE (:DEC 1000) :NOT-RECOGNISED 0)`
 - Exact check for test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#motion-then-any`: expected `(:MODE (:DEC 1002) :RESET)`; observed `(:MODE (:DEC 1002) :NOT-RECOGNISED 0)`
 - Exact check for test `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo`: expected `(:MODE (:DEC 1000) :RESET)`; observed `(:MODE (:DEC 1000) :NOT-RECOGNISED 0)`
@@ -387,7 +387,7 @@ Mouse reports can be spelled in several ways; the modern one (called SGR) works 
 
 **What you should see:** The modern spelling (setting 1006) was chosen and the terminal asked about it: the first "Terminal answered:" line must read "DECRQM says ?1006 is set (1)". Then another spelling (setting 1015) was chosen and the terminal asked about 1006 again: the second line must read "DECRQM says ?1006 is reset (2)". Each must match the "Correct answer:" line above it; "set (1)" on the second means the terminal keeps two spellings on at once.
 
-![Choosing how mouse reports are spelled on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/28/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
+![Choosing how mouse reports are spelled on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/28/captures/xterm-mouse-modes-mouse-encodings-are-mutually-exclusive--demo.png)
 
 **What went wrong**
 
@@ -403,9 +403,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Exact check for test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#sgr-stored`: expected `(:MODE (:DEC 1006) :SET)`; observed `(:MODE (:DEC 1006) :NOT-RECOGNISED 0)`
 - Exact check for test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#urxvt-replaces-sgr`: expected `(:MODE (:DEC 1006) :RESET)`; observed `(:MODE (:DEC 1006) :NOT-RECOGNISED 0)`
 - Exact check for test `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo`: expected `(:MODE (:DEC 1006) :SET)`; observed `(:MODE (:DEC 1006) :NOT-RECOGNISED 0)`
@@ -421,7 +421,7 @@ A program can ask the terminal to tell it when the user switches to or away from
 
 **What you should see:** Focus reports (setting 1004) were switched on, then the terminal was asked whether they are on. The line "Terminal answered:" must read "DECRQM says ?1004 is set (1)", like the line "Correct answer:" above it. "reset (2)" means the switch was ignored, "not recognised (0)" that the terminal has no such setting.
 
-![Asking to be told when the window gains or loses focus on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T024812Z-ecac/run.lisp.evidence/2026-11-24T024812Z-ecac/1/30/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
+![Asking to be told when the window gains or loses focus on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T044122Z-971d/run.lisp.evidence/2026-11-25T044122Z-971d/1/30/captures/xterm-mouse-modes-focus-event-mode-is-stored--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -433,9 +433,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T024812Z-ecac`, primary cold run of a paired acquisition, recorded 2026-11-24T02:48:12Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T044122Z-971d`, primary cold run of a paired acquisition, recorded 2026-11-25T04:41:22Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -478,7 +478,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-24T024812Z-ecac`: primary cold run of a paired acquisition · no level limit · 13 behaviours
+- Run `2026-11-25T044122Z-971d`: primary cold run of a paired acquisition · no level limit · 13 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

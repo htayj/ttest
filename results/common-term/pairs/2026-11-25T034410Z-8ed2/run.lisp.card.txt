@@ -1,0 +1,26 @@
+ttest scorecard: common-term 0-unstable-2026-11-24-8bfc651 against kitty-graphics-protocol
+run 2026-11-25T034410Z-8ed2  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 4947165804588337fbdec8af0cd78240d7e4f6ec
+Scope: cross-check only. The same person owns and maintains ttest and common-term.
+probe: DA1 ?1;2c  DA2 >1;10;0c  XTVERSION nerimux lispterm/nerimux-0.4.0  geometry 24×80 (18t)
+device attributes (reported, not scored): DA1 ?1;2c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-graphics-protocol      — (0/7, n<10)      100% (7/7)           7     0     0     0     7     0     0     0
+  kitty-graphics-protocol (own) —                  —                    7     0     0     0     7     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-graphics-protocol      — (0/7, n<10)      87.5% (7/8)          8     0     0     0     7     1     0     0
+  kitty-graphics-protocol (own) —                  —                    8     0     0     0     7     1     0     0
+
+behaviours
+  unobservable     kitty-graphics-protocol/graphics/opaque-rgb-placement draft
+  unsupported      kitty-graphics-protocol/graphics/query-rgb-replies verified
+  unsupported      kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix verified
+  unsupported      kitty-graphics-protocol/graphics/query-does-not-store verified
+  unsupported      kitty-graphics-protocol/graphics/transmission-acknowledged verified
+  unsupported      kitty-graphics-protocol/graphics/placement-acknowledged verified
+  unsupported      kitty-graphics-protocol/graphics/missing-image-enoent verified
+  unsupported      kitty-graphics-protocol/graphics/delete-frees-image verified

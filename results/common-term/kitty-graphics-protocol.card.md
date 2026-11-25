@@ -4,7 +4,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
 
 The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobservable.
 
-<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-23-e824670 · standard `kitty-graphics-protocol`</sub>
+<sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-24-8bfc651 · standard `kitty-graphics-protocol`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
@@ -29,13 +29,13 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The bottom line warns that replies alone do not prove these squares appeared. The earlier placement-checkpoint capture is preparation evidence: the squares may not have appeared yet, and the bottom warning is not written until afterward.
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test scored)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
 
-![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
 
 **Why this could not be scored**
 
@@ -50,9 +50,9 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T034704Z-58d9`, primary cold run of a paired acquisition, recorded 2026-11-24T03:47:04Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T034410Z-8ed2`, primary cold run of a paired acquisition, recorded 2026-11-25T03:44:10Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot rgb-blocks: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -70,7 +70,7 @@ A program can send one red dot as a trial picture. The terminal should report th
 
 **What you should see:** The picture trial is invisible. Expected reply and Observed reply should both identify the trial image and end in OK. The terminal is also asked to identify itself after the trial so a missing graphics reply cannot leave the program waiting indefinitely.
 
-![Trying a tiny picture without keeping it on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
+![Trying a tiny picture without keeping it on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/4/captures/kitty-graphics-protocol-graphics-query-rgb-replies--demo.png)
 
 **What went wrong**
 
@@ -85,9 +85,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T034704Z-58d9`, primary cold run of a paired acquisition, recorded 2026-11-24T03:47:04Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T034410Z-8ed2`, primary cold run of a paired acquisition, recorded 2026-11-25T03:44:10Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-graphics-protocol/graphics/query-rgb-replies#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/query-rgb-replies#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -102,7 +102,7 @@ A picture request cannot name both an exact image and an image number. This tria
 
 **What you should see:** No picture should be drawn. Expected reply names EINVAL, and Observed reply should begin with the same identifier fields and EINVAL error name. Any explanation after the error name can differ or be absent.
 
-![Rejecting two conflicting picture identifiers on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
+![Rejecting two conflicting picture identifiers on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/6/captures/kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix--demo.png)
 
 **What went wrong**
 
@@ -117,9 +117,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T034704Z-58d9`, primary cold run of a paired acquisition, recorded 2026-11-24T03:47:04Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T034410Z-8ed2`, primary cold run of a paired acquisition, recorded 2026-11-25T03:44:10Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -134,7 +134,7 @@ Trying a picture is different from saving it. After a successful trial, this pro
 
 **What you should see:** No picture should be drawn. The trial first receives OK. Expected reply then names ENOENT for the attempted display, and Observed reply should start with that same image, placement and error name.
 
-![A trial picture is not saved for later display on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
+![A trial picture is not saved for later display on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/8/captures/kitty-graphics-protocol-graphics-query-does-not-store--demo.png)
 
 **What went wrong**
 
@@ -149,9 +149,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T034704Z-58d9`, primary cold run of a paired acquisition, recorded 2026-11-24T03:47:04Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T034410Z-8ed2`, primary cold run of a paired acquisition, recorded 2026-11-25T03:44:10Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-graphics-protocol/graphics/query-does-not-store#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/query-does-not-store#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -166,7 +166,7 @@ Programs can upload a small picture now and display it later. This trial sends a
 
 **What you should see:** Only the text labels should be visible; this is a save-only request, not a display request. Expected reply and Observed reply should identify the saved image and end in OK. This reply check does not prove that a picture can be drawn.
 
-![Saving a picture without asking to show it on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
+![Saving a picture without asking to show it on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/10/captures/kitty-graphics-protocol-graphics-transmission-acknowledged--demo.png)
 
 **What went wrong**
 
@@ -181,9 +181,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T034704Z-58d9`, primary cold run of a paired acquisition, recorded 2026-11-24T03:47:04Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T034410Z-8ed2`, primary cold run of a paired acquisition, recorded 2026-11-25T03:44:10Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-graphics-protocol/graphics/transmission-acknowledged#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/transmission-acknowledged#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -198,7 +198,7 @@ After saving a two-by-two red picture, the program asks to put it at a labelled 
 
 **What you should see:** A tiny red square should sit at row 12, column 10, immediately below the location label. Expected reply and Observed reply should end in OK and name the same image and placement. The scored claim here is the reply, not the square appearance.
 
-![Acknowledging a request to show a saved red square on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
+![Acknowledging a request to show a saved red square on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/12/captures/kitty-graphics-protocol-graphics-placement-acknowledged--demo.png)
 
 **What went wrong**
 
@@ -213,9 +213,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T034704Z-58d9`, primary cold run of a paired acquisition, recorded 2026-11-24T03:47:04Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T034410Z-8ed2`, primary cold run of a paired acquisition, recorded 2026-11-25T03:44:10Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-graphics-protocol/graphics/placement-acknowledged#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/placement-acknowledged#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -230,7 +230,7 @@ An application may accidentally request an image the terminal does not have. The
 
 **What you should see:** No picture should be drawn. Expected reply names ENOENT for the requested picture and placement, and Observed reply should begin with those same identifiers and error name. The explanation after the colon is not prescribed.
 
-![Asking for a picture that was never saved on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
+![Asking for a picture that was never saved on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/14/captures/kitty-graphics-protocol-graphics-missing-image-enoent--demo.png)
 
 **What went wrong**
 
@@ -245,9 +245,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T034704Z-58d9`, primary cold run of a paired acquisition, recorded 2026-11-24T03:47:04Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T034410Z-8ed2`, primary cold run of a paired acquisition, recorded 2026-11-25T03:44:10Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-graphics-protocol/graphics/missing-image-enoent#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/missing-image-enoent#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -262,7 +262,7 @@ The program saves a red picture, then deletes its stored data, not just a visibl
 
 **What you should see:** No picture should remain or appear. The upload first receives OK. After deletion, Expected reply names ENOENT for the display attempt, and Observed reply should begin with the same identifiers and error name.
 
-![Removing a saved picture so it cannot be shown again on common-term in an isolated X11 window (test demo)](pairs/2026-11-24T034704Z-58d9/run.lisp.evidence/2026-11-24T034704Z-58d9/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
+![Removing a saved picture so it cannot be shown again on common-term in an isolated X11 window (test demo)](pairs/2026-11-25T034410Z-8ed2/run.lisp.evidence/2026-11-25T034410Z-8ed2/1/16/captures/kitty-graphics-protocol-graphics-delete-frees-image--demo.png)
 
 **What went wrong**
 
@@ -277,9 +277,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T034704Z-58d9`, primary cold run of a paired acquisition, recorded 2026-11-24T03:47:04Z.
-- Terminal `common-term 0-unstable-2026-11-23-e824670` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `5b26055d8b5e53f3db1ec4da6504bcba2fcf8f8e`
-- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment e27be249c9c3b13fd859a2bc689ec33000c282750b1c510ad0f5889181092046.
+- Run `2026-11-25T034410Z-8ed2`, primary cold run of a paired acquisition, recorded 2026-11-25T03:44:10Z.
+- Terminal `common-term 0-unstable-2026-11-24-8bfc651` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `4947165804588337fbdec8af0cd78240d7e4f6ec`
+- Capture: COMMON-TERM; 8 × 16 pixel bitmap cells; renderer X11 CPU PutImage; grid 24 × 80; crop 0 0 640 384; environment 7de3a990b5d12fe6570be92bdc4b294752fd8661b8e07af538e02cbb3b8db3b1.
 - Note from test `kitty-graphics-protocol/graphics/delete-frees-image#scored`: no reply before the sentinel
 - Note from test `kitty-graphics-protocol/graphics/delete-frees-image#demo`: no reply before the sentinel
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -324,7 +324,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-24T034704Z-58d9`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- Run `2026-11-25T034410Z-8ed2`: primary cold run of a paired acquisition · no level limit · 8 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `nerimux lispterm/nerimux-0.4.0`

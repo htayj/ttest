@@ -850,6 +850,15 @@
                               (inlines (list :link target
                                              (format nil "Evidence ~(~A~) (test ~A)" kind slug))))))))))
 
+(defun entry-outcome-inlines (entry &optional (node :outcome))
+  (let ((outcome (getf entry :outcome)))
+    (inlines (list node outcome)
+             (when (and (eq :pass outcome) (eq :visual-unconfirmed (getf entry :visual))
+                        (some (lambda (result)
+                                (some (lambda (item) (getf item :animation)) (result-evidence result)))
+                              (getf entry :results)))
+               " (animation not verified)"))))
+
 (defun entry-title (entry)
   (or (getf entry :plain-title) (getf entry :id)))
 
@@ -1022,7 +1031,7 @@
         (overridden-in (getf entry :overridden-in))
         (subject-title (or (getf score :subject-title) (getf score :subject))))
     (append
-     (list (list :heading 2 (inlines (list :marker (getf entry :outcome)) " " (entry-title entry))
+     (list (list :heading 2 (inlines (entry-outcome-inlines entry :marker) " " (entry-title entry))
                  :id (behaviour-anchor id)))
      (when (getf entry :explain)
        (list (list :paragraph (inlines (getf entry :explain)))))
@@ -1069,7 +1078,7 @@
   (list (list :heading 2 (inlines "Summary"))
         (list :table (list (inlines "outcome") (inlines "behaviour") (inlines "what it means"))
               (loop for entry in behaviours
-                    collect (list (inlines (list :outcome (getf entry :outcome)))
+                    collect (list (entry-outcome-inlines entry)
                                   (inlines (list :link (format nil "#~A" (behaviour-anchor (getf entry :id)))
                                                  (entry-title entry)))
                                   (inlines (first-sentence (or (getf entry :explain) ""))))))))

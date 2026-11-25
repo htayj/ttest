@@ -409,7 +409,7 @@
                                                                    (standard-display-name catalog overridden-in)
                                                                    " version")
                                                              " above)")))))
-                                   (inlines (list :outcome (getf entry :outcome)))
+                                   (entry-outcome-inlines entry)
                                    (join-inlines (evidence-links scored entry) (list :br)))))))))
 
 (defun origin-text (origin)

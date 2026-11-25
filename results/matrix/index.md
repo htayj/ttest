@@ -20,6 +20,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [common-term--kitty-graphics-protocol](common-term--kitty-graphics-protocol.md)
 - [common-term--kitty-keyboard-protocol](common-term--kitty-keyboard-protocol.md)
 - [common-term--osc8-hyperlinks](common-term--osc8-hyperlinks.md)
+- [common-term--synchronized-output-2026](common-term--synchronized-output-2026.md)
 - [common-term--terminal-unicode-core](common-term--terminal-unicode-core.md)
 - [common-term--wcwidth-spec](common-term--wcwidth-spec.md)
 - [common-term--xterm-modified-keys](common-term--xterm-modified-keys.md)
