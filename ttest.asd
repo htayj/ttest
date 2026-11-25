@@ -50,13 +50,18 @@
   :depends-on ("ttest/e2e" "ttest/linux-vt-identity")
   :components ((:file "src/e2e/linux-vt-admission")))
 
+(defsystem "ttest/linux-vt"
+  :description "QEMU guest relay transport for the Linux kernel VT"
+  :depends-on ("ttest/linux-vt-admission")
+  :components ((:file "src/e2e/linux-vt-transport")))
+
 (defsystem "ttest/linux-pilot"
   :description "Non-voting Linux VT gate discriminators"
   :depends-on ("ttest/linux-vt-identity")
   :components ((:file "src/linux-pilot")))
 
 (defsystem "ttest/tests"
-  :depends-on ("ttest/linux-vt-admission" "ttest/linux-pilot" "parachute")
+  :depends-on ("ttest/linux-vt" "ttest/linux-pilot" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -75,6 +80,7 @@
                              (:file "results")
                              (:file "linux-pilot")
                              (:file "linux-vt-admission")
+                             (:file "linux-vt-transport")
                              (:file "scorecard")
                              (:file "report")
                              (:file "pixels")

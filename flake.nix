@@ -132,6 +132,13 @@
             export CL_SOURCE_REGISTRY="$PWD/"
           '';
         } // ghosttyVtEnv pkgs // commonTermEngineEnv pkgs);
+      } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        linux-vt-kernel = pkgs.mkShell {
+          packages = with pkgs; [ bc bison flex gnumake gnutar gawk gzip jq perl pkg-config xz ];
+          buildInputs = with pkgs; [ elfutils elfutils.dev ];
+          hardeningDisable = [ "all" ];
+          NIX_NO_SELF_RPATH = "1";
+        };
       });
 
       packages = forAllSystems (pkgs: {
@@ -156,11 +163,20 @@
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
         terminal-simulator-flat = pkgs.callPackage ./nix/terminal-simulator.nix { flat = true; };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
-      } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+      } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") ({
         common-term = commonTerm pkgs;
         common-term-fasl = commonTermFasl pkgs;
         common-term-engine = commonTermEngine pkgs;
-      });
+        linux-vt-guest = pkgs.callPackage ./nix/linux-vt-guest.nix { };
+      } // nixpkgs.lib.mapAttrs' (line: pin:
+          let
+            version = nixpkgs.lib.removePrefix "v" pin.tag;
+            major = builtins.head (nixpkgs.lib.splitString "." version);
+          in nixpkgs.lib.nameValuePair "linux-vt-source-${line}" (pkgs.fetchurl {
+            url = "https://cdn.kernel.org/pub/linux/kernel/v${major}.x/linux-${version}.tar.xz";
+            inherit (pin) sha256;
+          })) (import ./nix/linux-vt-kernel-pins.nix)
+      ));
 
       checks = forAllSystems (pkgs: {
         unit =
