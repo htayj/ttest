@@ -29,6 +29,7 @@
                              (:file "glyph")
                              (:file "glyph-scaled")
                              (:file "runner")
+                             (:file "bell-observation")
                              (:file "results")
                              (:file "reference-trees")
                              (:file "reference-scope")
@@ -49,13 +50,18 @@
   :depends-on ("ttest/e2e" "ttest/linux-vt-identity")
   :components ((:file "src/e2e/linux-vt-admission")))
 
+(defsystem "ttest/bell-admission"
+  :depends-on ("ttest/e2e")
+  :serial t
+  :components ((:file "src/e2e/bell-fixture") (:file "src/e2e/bell-admission")))
+
 (defsystem "ttest/linux-pilot"
   :description "Non-voting Linux VT gate discriminators"
   :depends-on ("ttest/linux-vt-identity")
   :components ((:file "src/linux-pilot")))
 
 (defsystem "ttest/tests"
-  :depends-on ("ttest/linux-vt-admission" "ttest/linux-pilot" "parachute")
+  :depends-on ("ttest/bell-admission" "ttest/linux-vt-admission" "ttest/linux-pilot" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -74,6 +80,7 @@
                              (:file "results")
                              (:file "linux-pilot")
                              (:file "linux-vt-admission")
+                             (:file "bell-admission")
                              (:file "scorecard")
                              (:file "report")
                              (:file "pixels")
