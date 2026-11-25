@@ -63,12 +63,12 @@ def main():
     requested = {entry['id']: entry for entry in json.loads(fixture.read_text())}
     containment = cgroup_limits()
     pairs = {}
-    for job, argv, _ in resolved:
+    for job, argv in resolved:
         work = payload.parent / job
         work.mkdir()
         primary = work / 'run.lisp'
-        subprocess.run(['bash', str(source / 'bin/ttest'), 'e2e', '--display-base',
-                        os.environ['TTEST_E2E_DISPLAY_MIN'], '--out', str(primary), *argv], check=True)
+        subprocess.run(['python3', '-I', str(source / 'scripts/e2e-dispatch.py'), '--runners', '1', '--',
+                        'bash', str(source / 'bin/ttest'), 'e2e', '--out', str(primary), *argv], check=True)
         pair = validate_pair(work, requested[job])
         for path in [*pair['files'], 'run.lisp.complete.lisp']:
             source_file = work / path

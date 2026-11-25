@@ -42,6 +42,8 @@
   (loop for key in '("x" "y" "width" "height") collect (gethash key object)))
 
 (defun e2e-start-wayland (context)
+  (uiop:run-program (list "python3" "-I" (namestring (merge-pathnames "scripts/e2e-dispatch.py" (system-root)))
+                          "--check"))
   (when (e2e-context-value context :wayland-process)
     (control-fail "Context already owns a compositor"))
   (let* ((work (uiop:ensure-directory-pathname (e2e-context-value context :work-directory)))

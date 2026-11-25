@@ -1081,6 +1081,10 @@
     (when (eq *delivery-mutation* :witness-before-last-glyph) (glyph-scaled-flush-held session))
     (values :pass nil nil nil)))
 
+(register-observation-kind :expect-no-reply
+  (lambda (step) (when (rest step) (format nil "~S takes no arguments" step)))
+  (lambda (session arguments env) (declare (ignore env)) (expect-no-reply session arguments)))
+
 (defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
@@ -1107,7 +1111,6 @@
         (:expect-width (expect-width session arguments geometry))
         (:expect-cursor (expect-cursor session arguments geometry))
         (:expect-reply (expect-reply session arguments (env-required env)))
-        (:expect-no-reply (expect-no-reply session arguments))
         (:expect-grid (expect-grid session arguments env))
         (:expect-glyph
          (if (equal '(:glyph-scaled) (env-forced-routes env))
@@ -1129,7 +1132,9 @@
         (:expect-checksum (expect-checksum session arguments env))
         (:via (perform-via session arguments env))
         (:detect (perform-detect session arguments env))
-        (t (step-fail "unknown test step ~S" kind))))))
+        (t (let ((handler (assoc kind *observation-kinds*)))
+             (unless handler (step-fail "unknown test step ~S" kind))
+             (funcall (third handler) session arguments env)))))))
 
 (defun skip-outcome-p (outcome)
   (member outcome '(:no-grid :no-grid-refused)))

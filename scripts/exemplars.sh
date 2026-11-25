@@ -2,6 +2,7 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
+require_acquisition_lease
 
 usage="usage: exemplars.sh [PARENT-DIR]   (inside nix develop; needs xvfb-run, xdotool, import)"
 xvfb_server_args='-screen 0 1280x1024x24 -nolisten tcp'
@@ -48,6 +49,7 @@ run_in_xterm() {
 }
 
 if [ "${1:-}" = --inside-x ]; then
+  require_owned_display
   use_x11_capture
   case "$2" in
     terminal-simulator-vt100) run_in_terminal_simulator "$3" "$4" ;;
@@ -63,8 +65,8 @@ vt100=$("$root/scripts/run-vt100" --print-path)
 echo "work directory: $work"
 echo "terminal-simulator: $vt100"
 
-xvfb-run -a -s "$xvfb_server_args" "$0" --inside-x terminal-simulator-vt100 "$work" "$vt100"
-xvfb-run -a -s "$xvfb_server_args" "$0" --inside-x xterm-102 "$work"
+xvfb-run -a -n "${TTEST_E2E_DISPLAY_MIN:?}" -s "$xvfb_server_args" "$0" --inside-x terminal-simulator-vt100 "$work" "$vt100"
+xvfb-run -a -n "${TTEST_E2E_DISPLAY_MIN:?}" -s "$xvfb_server_args" "$0" --inside-x xterm-102 "$work"
 
 status=0
 for run in "$work/terminal-simulator-vt100.lisp" "$work/xterm-102.lisp"; do

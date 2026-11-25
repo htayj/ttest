@@ -24,7 +24,7 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-export TTEST_E2E_DISPLAY_MIN=300 TTEST_E2E_DISPLAY_MAX=309
+python3 -I scripts/e2e-dispatch.py --init
 started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 python3 -IB -c 'import runpy, sys; sys.path.insert(0, sys.argv[1]); del sys.argv[1]; runpy.run_module("acquire", run_name="__main__")' "$source_root/scripts/ci" "$source_root" "$work/payload" \
     "$TTEST_CATALOG_REV" "$RUN_LABEL" "$started"

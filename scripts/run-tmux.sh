@@ -2,6 +2,8 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
+require_acquisition_lease
+require_owned_display
 
 standard=${1:-$standard}
 subject=tmux-in-xterm

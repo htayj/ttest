@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 import argparse
 import collections
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -16,7 +15,7 @@ CGROUP = Path('/sys/fs/cgroup')
 MIB = 1024**2
 FLOOR = 4 * 1024 * MIB
 POLL = 0.2
-DISPLAY_RANGES = tuple((low, low + 9) for low in range(230, 310, 10))
+DISPATCH = ROOT / 'scripts/e2e-dispatch.py'
 
 
 def write_json(path, value):
@@ -40,18 +39,13 @@ def scope_path():
     return path
 
 
-def pool_lock():
-    return Path(os.environ['XDG_RUNTIME_DIR']) / 'ttest-e2e-matrix.lock'
-
-
-def worker(lock_fd, directory, low, argv):
-    if not os.path.samestat(os.fstat(lock_fd), pool_lock().stat()):
-        raise RuntimeError('worker did not inherit the matrix pool lock')
+def worker(directory, argv):
+    subprocess.run(['python3', '-I', str(DISPATCH), '--check'], check=True)
     scope = scope_path()
     (directory / 'scope').write_text(str(scope))
     start = time.monotonic()
     peak_resident = 0
-    with subprocess.Popen([str(ROOT / 'bin/ttest'), 'e2e', '--display-base', low,
+    with subprocess.Popen([str(ROOT / 'bin/ttest'), 'e2e', '--display-base', os.environ['TTEST_E2E_DISPLAY_MIN'],
                            '--out', str(directory / 'run.lisp'), *argv]) as process:
         while True:
             stat = read_fields(scope / 'memory.stat')
@@ -76,6 +70,8 @@ def load_manifest(path):
     seen = set()
     jobs = []
     for entry in entries:
+        if type(entry.get('runners', 1)) is not int or entry.get('runners', 1) != 1:
+            raise ValueError('acquisition requires exactly one runner')
         label = entry['id']
         if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_.-]*', label) or label in seen:
             raise ValueError(f'invalid or duplicate job id: {label!r}')
@@ -102,59 +98,8 @@ def load_manifest(path):
             if not isinstance(case, str) or not case or case.startswith('-'):
                 raise ValueError(f'{label}: invalid case id')
             argv.extend(('--case', case))
-        jobs.append((label, argv, workload(entry['terminal'], entry['subject'], entry['standard'], cases)))
+        jobs.append((label, argv))
     return jobs
-
-
-WIDTH_SAMPLE = re.compile(r'wcwidth-spec/width/[a-z0-9-]+#(?:u[0-9a-f]{6}(?:-[0-9a-f]{6})*|latin-combining-acute)')
-WIDTH_RUNNERS = {
-    ('xterm', 'xterm-420', 'width'): len(DISPLAY_RANGES),
-    ('foot', 'foot', 'width'): 6,
-}
-QUALIFIED_X11_WIDTH = {
-    (adapter, adapter, 'width') for adapter in ('st', 'urxvt', 'alacritty', 'kitty', 'ghostty', 'wezterm')
-}
-QUALIFIED_X11_SAMPLES = {
-    'wcwidth-spec/width/narrow#u000020',
-    'wcwidth-spec/width/wide#u00274e',
-    'wcwidth-spec/width/marks#latin-combining-acute',
-    'wcwidth-spec/width/vs16#u000041-00fe0f',
-}
-VISUAL_JOBS = {
-    ('xterm', 'xterm-420', 'wcwidth-spec', 'wcwidth-spec/width/zwj#demo'),
-    ('xterm', 'xterm-420', 'osc8-hyperlinks', 'osc8-hyperlinks/cells/overwrite-clears-link#demo'),
-    ('xterm', 'xterm-420', 'xterm', 'xterm-mouse/events/normal-reports-press-release#demo'),
-    ('kitty', 'kitty', 'kitty-keyboard-protocol', 'kitty-keyboard-protocol/keyboard/query-current-flags#demo'),
-    ('kitty', 'kitty', 'kitty-graphics-protocol', 'kitty-graphics-protocol/graphics/transmission-acknowledged#demo'),
-}
-
-
-def workload(terminal, subject, standard, cases):
-    width = (terminal, subject, 'width')
-    if standard == 'wcwidth-spec':
-        if width in WIDTH_RUNNERS and all(WIDTH_SAMPLE.fullmatch(case) for case in cases):
-            return width
-        if width in QUALIFIED_X11_WIDTH and len(cases) <= 2 and QUALIFIED_X11_SAMPLES.issuperset(cases):
-            return width
-    if len(cases) == 1 and (terminal, subject, standard, cases[0]) in VISUAL_JOBS:
-        return (terminal, subject, standard, cases[0])
-    return None
-
-
-def default_runners(jobs):
-    core = os.environ.get('TTEST_CORE', str(ROOT / 'result/bin/ttest-core'))
-    if not Path(core).is_absolute() or not Path(core).is_file() or not os.access(core, os.X_OK):
-        return 1
-    kinds = {kind for _, _, kind in jobs}
-    if len(kinds) == 1:
-        width_runners = WIDTH_RUNNERS.get(next(iter(kinds)))
-        if width_runners is not None:
-            return min(len(jobs), width_runners)
-        if kinds <= QUALIFIED_X11_WIDTH:
-            return min(len(jobs), 3)
-    if kinds <= VISUAL_JOBS and len(kinds) == len(jobs):
-        return len(jobs)
-    return 1
 
 
 def remaining_reservation(directory, budget):
@@ -165,7 +110,7 @@ def remaining_reservation(directory, budget):
     return max(0, budget - current)
 
 
-def run_matrix(args, jobs, lock_fd):
+def run_matrix(args, jobs):
     args.out.mkdir(parents=True)
     args.cache.mkdir(parents=True, exist_ok=True)
     worker_env = dict(os.environ)
@@ -201,23 +146,22 @@ def run_matrix(args, jobs, lock_fd):
                         break
                     if slot in running:
                         continue
-                    label, argv, _ = pending[0]
+                    label, argv = pending[0]
                     slot_root = args.out / f'runner-{slot + 1}'
                     directory = slot_root / label
                     directory.mkdir(parents=True)
                     cache = args.cache / slot_root.name
                     cache.mkdir(exist_ok=True)
-                    low, high = map(str, DISPLAY_RANGES[slot])
-                    env = dict(worker_env, XDG_CACHE_HOME=str(cache), TTEST_E2E_DISPLAY_MIN=low,
-                               TTEST_E2E_DISPLAY_MAX=high)
-                    command = ['agent-job', '--memory-high', f'{args.memory_high}M', '--memory-max',
+                    env = dict(worker_env, XDG_CACHE_HOME=str(cache))
+                    command = ['ttest-e2e-supervisor', '--parent', str(os.getpid()), '--',
+                               'agent-job', '--memory-high', f'{args.memory_high}M', '--memory-max',
                                f'{args.memory_max}M', '--swap-max', '0', '--', 'nix', 'develop', '--offline',
                                *([str(args.dev_shell)] if args.dev_shell else []),
-                               '-c', 'python3', '-I', __file__, '_worker', str(lock_fd), str(directory), low, *argv]
+                               '-c', 'python3', '-I', str(DISPATCH), '--runners', '1', '--',
+                               'python3', '-I', __file__, '_worker', str(directory), *argv]
                     with (directory / 'tool.log').open('w') as log:
                         process = subprocess.Popen(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
-                                                   stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
-                                                   pass_fds=(lock_fd,))
+                                                   stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
                     running[slot] = process, label, directory
                     pending.popleft()
                     reservation += budget
@@ -237,28 +181,20 @@ def run_matrix(args, jobs, lock_fd):
 
 def main():
     if sys.argv[1:2] == ['_worker']:
-        return worker(int(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], sys.argv[5:])
+        return worker(Path(sys.argv[2]), sys.argv[3:])
     parser = argparse.ArgumentParser(description='Run explicit cold e2e rosters in isolated agent-job scopes.')
     parser.add_argument('manifest', type=Path, help='JSON list of {id, terminal, subject, standard, cases, include_draft?, max_level?, watchdog?}')
     parser.add_argument('--out', type=lambda value: Path(value).resolve(), required=True, help='fresh output directory')
     parser.add_argument('--cache', type=lambda value: Path(value).resolve(), required=True, help='private cache root')
     parser.add_argument('--dev-shell', type=lambda value: Path(value).resolve(), help='previously pinned nix develop profile')
-    parser.add_argument('--runners', type=int, choices=range(1, len(DISPLAY_RANGES) + 1),
-                        help='override the compiled workload default (otherwise serial for unqualified workloads)')
+    parser.add_argument('--runners', type=int, choices=[1], required=True)
     parser.add_argument('--memory-high', type=int, required=True, help='per-scope memory.high in MiB')
     parser.add_argument('--memory-max', type=int, required=True, help='per-scope memory.max in MiB')
     args = parser.parse_args()
     if not 0 < args.memory_high <= args.memory_max:
         parser.error('require 0 < memory-high <= memory-max')
     jobs = load_manifest(args.manifest)
-    if args.runners is None:
-        args.runners = default_runners(jobs)
-    with pool_lock().open('a') as handle:
-        try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            parser.error('another e2e matrix already owns the runner ranges')
-        return run_matrix(args, jobs, handle.fileno())
+    return run_matrix(args, jobs)
 
 
 if __name__ == '__main__':

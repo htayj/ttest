@@ -208,7 +208,7 @@
   (find-e2e-adapter adapter)
   (let* ((config (subject-config subject))
          (expected (case adapter (:urxvt "urxvt") (t (string-downcase (symbol-name adapter))))))
-    (unless (and (or (null (getf config :backend)) (eq (getf config :backend) :tty))
+    (unless (and (eq (getf config :backend :tty) (getf (find-e2e-adapter adapter) :backend))
                  (stringp (subject-program subject)) (string= (subject-program subject) expected)
                  (or (null (getf config :e2e-adapter)) (eq (getf config :e2e-adapter) adapter)))
       (control-fail "Subject is not a compatible tty adapter profile")))

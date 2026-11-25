@@ -1972,3 +1972,23 @@
                (fail (t::e2e-preflight-printer :xterm context "printer-result") t::protocol-error)
                (false (t::e2e-context-value context :printer-proof)))))
       (setf (symbol-function 't::e2e-action) action))))
+
+(define-test registered-observation-kind
+  :parent runner
+  (let ((t::*observation-kinds* t::*observation-kinds*)
+        (env (t::make-step-env :geometry '(24 80))))
+    (t::register-observation-kind :fixture-observe
+      (lambda (step) (unless (equal (rest step) '(:sample)) "expected :sample"))
+      (lambda (session arguments context) (values :pass session arguments context)))
+    (false (t::step-problem '(:fixture-observe :sample)))
+    (true (t::step-problem '(:fixture-observe :other)))
+    (true (t::assertion-step-p '(:via (:grid (:fixture-observe :sample)))))
+    (is equal (list :pass :session '(:sample) env)
+        (multiple-value-list (t::perform-step :session '(:fixture-observe :sample) env))))
+  (true (t::step-problem '(:fixture-observe :sample)))
+  (let ((t::*observation-kinds* t::*observation-kinds*))
+    (fail (t::register-observation-kind :expect-grid (lambda (step) step) (lambda (&rest arguments) arguments)))
+    (fail (t::register-observation-kind :fixture-observe nil (lambda (&rest arguments) arguments)))
+    (false (assoc :fixture-observe t::*observation-kinds*))
+    (false (t::step-problem '(:expect-no-reply)))
+    (true (t::step-problem '(:expect-no-reply 1)))))

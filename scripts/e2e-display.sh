@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+python3 -I "$(dirname -- "${BASH_SOURCE[0]}")/e2e-dispatch.py" --check
 if [[ ${1:-} == --inside ]]; then
     shift
     number=$1 work=$2 fonts=$3 directory=$4
     shift 4
-    [[ $DISPLAY == ":$number" ]] || exit 70
+    [[ $number =~ ^31[0-9]$ && $DISPLAY == ":$number" ]] || exit 70
     export XAUTHORITY="$work/runtime/server.auth"
     timeout 10 bash -c '
         lock=$1 wrapper=$2
@@ -42,7 +43,7 @@ shift
 [[ $work == /* && $fonts == /* && -f $fonts ]] || exit 64
 [[ $minimum =~ ^[0-9]{1,5}$ && $maximum =~ ^[0-9]{1,5}$ ]] || exit 64
 minimum=$((10#$minimum)) maximum=$((10#$maximum))
-(( minimum >= 140 && maximum <= 65535 && minimum <= maximum )) || exit 64
+(( minimum >= 310 && maximum <= 319 && minimum <= maximum )) || exit 64
 : "${XDG_CACHE_HOME:?task-specific cache required}"
 umask 077
 mkdir -p "$work"/{home,config,runtime,logs,printer,captures}

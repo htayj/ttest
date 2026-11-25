@@ -45,7 +45,7 @@
             root = ./.;
             fileset = fileset.unions [
               ./bin/ttest ./flake.lock ./flake.nix ./scripts/build-core.lisp ./goldens ./src ./standards ./subjects ./third_party/unicode ./ttest.asd
-              ./scripts/e2e-matrix.py ./scripts/e2e-display.sh ./scripts/e2e-bus.sh
+              ./scripts/e2e-matrix.py ./scripts/e2e-dispatch.py ./scripts/e2e-display.sh ./scripts/e2e-bus.sh
               ./scripts/e2e-child.sh ./scripts/e2e-printer.sh ./scripts/e2e-supervisor.c
               ./scripts/e2e-xevent.c ./scripts/e2e-xgeometry.c ./scripts/e2e-xinput.c
               ./scripts/capture-animation.sh
@@ -371,8 +371,6 @@
             '';
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         e2e-smoke = (pkgs.callPackage ./nix/e2e-smoke.nix {
-          displayMin = 200;
-          displayMax = 209;
           lisp = lispFor pkgs;
           fonts = e2eFonts pkgs;
           src = pkgs.lib.fileset.toSource {

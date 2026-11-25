@@ -33,7 +33,7 @@
                                            "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                                            "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
                                            "src/e2e/adapters/foot.lisp" "scripts/e2e-wayland-receiver.c"
-                                           "scripts/e2e-child.sh" "scripts/e2e-supervisor.c")
+                                           "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py")
                           collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
            (revision (canonical-fingerprint sources))
            (data (list :schema 1 :terminal :foot :adapter-rev revision :template-rev revision

@@ -973,6 +973,24 @@
           :buffer-scale (e2e-context-value context :observed-buffer-scale)
           :color-class (e2e-context-value context :glyph-calibration-color-class))))
 
+(defun e2e-x11-policy-sources (adapter)
+  (loop for relative in (remove-duplicates
+           (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
+                 "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
+                 "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
+                 (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
+                 "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
+                 "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
+                 "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
+                 "scripts/capture-animation.sh") :test #'equal)
+        collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
+
+(defun e2e-x11-helper-pins ()
+  (mapcar #'e2e-program-pin
+          '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
+            "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
+            "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+
 (defun e2e-build-x11-policy (adapter subject context)
   (when (eq adapter :vt100) (return-from e2e-build-x11-policy (e2e-build-vt100-policy context)))
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
@@ -981,21 +999,9 @@
     (control-fail "Unsupported X11 render profile for ~S" adapter))
   (multiple-value-bind (fonts paths) (e2e-observed-fonts adapter context)
     (declare (ignore paths))
-    (let* ((sources (loop for relative in (remove-duplicates
-                                          (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
-                                                "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
-                                                "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
-                                                (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
-                                                "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
-                                                "scripts/e2e-child.sh" "scripts/e2e-supervisor.c"
-                                                "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
-                                                "scripts/capture-animation.sh") :test #'equal)
-                          collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
+    (let* ((sources (e2e-x11-policy-sources adapter))
            (revision (canonical-fingerprint sources))
-           (helpers (mapcar #'e2e-program-pin
-                            '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
-                              "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
-                              "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+           (helpers (e2e-x11-helper-pins))
            (data (list :schema 1 :terminal adapter :adapter-rev revision :template-rev revision
                        :font-files fonts :font-faces '("Book" "Bold" "Oblique" "Bold Oblique")
                        :font-features (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t))
@@ -1057,13 +1063,13 @@
                               :repeat nil :layout :us :caps-lock nil :num-lock nil))
                  (recognized-plist-p render '(:font-family :sources :terminal-package :renderer :display :bus))
                  (equal "DejaVu Sans Mono" (getf render :font-family))
-                 (let ((sources (getf render :sources)))
-                   (and (proper-list-p sources) sources
-                        (every (lambda (entry) (and (proper-list-p entry) (= 2 (length entry))
-                                                   (portable-media-path-p (first entry)) (sha256-string-p (second entry)))) sources)))
+                 (let ((sources (e2e-x11-policy-sources adapter)))
+                   (and (equal sources (getf render :sources))
+                        (equal (canonical-fingerprint sources) (getf data :adapter-rev))
+                        (equal (getf data :adapter-rev) (getf data :template-rev))))
                  (e2e-policy-pin-p (getf render :terminal-package))
                  (let ((pins (getf data :helper-pins)))
-                   (and (proper-list-p pins) pins (every #'e2e-policy-pin-p pins)))
+                   (and (equal pins (e2e-x11-helper-pins)) (every #'e2e-policy-pin-p pins)))
                  (equal (getf render :renderer)
                         (if (member adapter '(:kitty :ghostty :wezterm :alacritty))
                             '(:api :opengl :software t :driver :llvmpipe) '(:api :xft)))

@@ -36,7 +36,7 @@
                           "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                           "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/vt100-chart.lisp"
                           "goldens/vt100-chart/chart.lisp" "nix/terminal-simulator-flat.shader"
-                          "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh" "scripts/e2e-supervisor.c"
+                          "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
                           "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c")
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
 
@@ -47,6 +47,12 @@
                    :authentication :private-cookie :reset nil :lease :exclusive)
         :bus '(:scope :private-session :activation nil :address :abstract)))
 
+(defun e2e-vt100-helper-pins ()
+  (mapcar #'e2e-program-pin
+          '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
+            "xdotool" "xclip" "import" "magick" "ttest-e2e-xevent"
+            "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+
 (defun e2e-build-vt100-policy (context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
     (control-fail "Render policy must be built exactly once before configuration"))
@@ -55,10 +61,7 @@
   (multiple-value-bind (pin shader) (e2e-vt100-binary)
     (let* ((render (e2e-portable-policy-data (e2e-vt100-render-policy pin shader)))
            (revision (canonical-fingerprint (getf render :sources)))
-           (helpers (mapcar #'e2e-program-pin
-                            '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
-                              "xdotool" "xclip" "import" "magick" "ttest-e2e-xevent"
-                              "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+           (helpers (e2e-vt100-helper-pins))
            (data (list :schema 1 :terminal :vt100 :adapter-rev revision :template-rev revision
                        :font-files (list (list "vt100" (getf pin :sha256))) :font-faces '("23-018E2-00")
                        :font-features '(:package-defaults t) :font-size 10 :dpi 96 :scale 1 :palette nil
@@ -93,7 +96,7 @@
                    (e2e-policy-pin-p pin) (equal pin current)
                    (equal render (e2e-vt100-render-policy current shader))
                    (equal (getf data :adapter-rev) (canonical-fingerprint (getf render :sources)))
-                   (let ((pins (getf data :helper-pins))) (and (proper-list-p pins) pins (every #'e2e-policy-pin-p pins)))
+                   (let ((pins (getf data :helper-pins))) (and (equal pins (e2e-vt100-helper-pins)) (every #'e2e-policy-pin-p pins)))
                    (equal '(:enabled nil) (getf data :printer-policy)) (null (getf data :printer-helper))
                    (equal (getf data :glyph-profile-sha256)
                           (vt100-glyph-profile-sha256 (e2e-vt100-chart-fingerprint) shader)))

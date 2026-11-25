@@ -12,7 +12,8 @@ shift
 label=$1 adapter=$2 subject=$3 profile=$4
 shift 4
 export XDG_CACHE_HOME="$scratch/cache" TMPDIR="$scratch"
-export TTEST_E2E_DISPLAY_MIN=270 TTEST_E2E_DISPLAY_MAX=279 TTEST_CORE=
+python3 -I "$root/scripts/e2e-dispatch.py" --check
+export TTEST_CORE=
 unset DISPLAY WAYLAND_DISPLAY
 mkdir -- "$scratch/catalog"
 cp -a -- "$root/standards" "$root/subjects" "$scratch/catalog/"
@@ -72,4 +73,4 @@ until awk '$1=="full" { exit !(substr($2,7)+0 <= 5) }' /proc/pressure/memory &&
       awk '$1=="MemAvailable:" { exit !($2 >= 4194304) }' /proc/meminfo; do sleep 5; done
 exec bin/ttest e2e --catalog-root "$scratch/catalog/" --terminal "$adapter" --subject "$subject" \
   --standard dec-vt100 --include-draft "${args[@]}" --render-profile "$profile" \
-  --repeat-captures 2 --display-base 270 --work-dir "$scratch/work" --out "$scratch/$label.lisp"
+  --repeat-captures 2 --display-base "$TTEST_E2E_DISPLAY_MIN" --work-dir "$scratch/work" --out "$scratch/$label.lisp"
