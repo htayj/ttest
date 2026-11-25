@@ -1966,13 +1966,37 @@
   :origin :dec-vt510 :sequence (:csi "?36" #\h) :level 4
   :present-on (:dec-vt510 :dec-vt520)
   :sources ((:doc :dec-vt510-doc :where "DECHEM—Hebrew Encoding Mode; SM/RM and DECRQM mode 36")
-            (:doc :dec-vt520-doc :where "Chapter 4, DECRQM mode table, Hebrew encoding ?36 DECHCEM")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECHEM, p. 5-57 and Table 5-3; Chapter 4 private mode table and Appendix F reset under DECHCEM")
             (:doc :dec-host-interface-checklist :where "Mode States p.7 and Keyboard Processing p.9, DECHCEM, 1st Used VT510"))
-  :notes "DECHEM is the VT510 function-heading spelling; DECHCEM occurs in DEC's mode tables/checklist. Both name Hebrew encoding mode 36, not horizontal cursor coupling DECHCCM (mode 60).")
+  :notes "Both names refer to the same ?36 set/reset mode, not DECHCCM (?60 horizontal cursor coupling). The Level 4 classification refers to the first documented model, not a mandatory Level 4 feature. The xterm stand-ins ignore mode changes; a permanently reset mode report is not evidence of Hebrew encoding. No current subject is known to implement the mode transition.")
 
 (function :name "DECSTUI" :origin :dec-vt420 :sequence (:dcs "!{D...D") :level 4
   :present-on (:dec-vt420 :dec-vt520)
-  :sources ((:doc :dec-std-070 :where "Chapter 4, Set Terminal Unit ID, p.26")
+  :sources ((:doc :dec-std-070 :where "Chapter 4, Set Terminal Unit ID, p.26; VT420 service conditions and 7/11 final byte")
+            (:doc :dec-vt420-doc :where "Chapter 4, Table 4-1, p. 86; listed as ignored in Level 1")
             (:doc :dec-host-interface-checklist :where "Terminal Management p.3, DECSTUI, 1st Used VT420")
-            (:doc :dec-vt520-doc :where "Chapter 5, DECSTUI, p.5-153, VT Level 4 or higher"))
-  :notes "Restricted NVR write, normally ignored unless NVR checksum is invalid or internal service jumper is set. Function page and STD070 specify !{; VT520 Chapter 4 summary prints !f. No normal-operation test or NVR modification is proposed. VT510 presence is not established in this audit.")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSTUI, p.5-153; Appendix F; compare Chapter 4 terminal ID summary"))
+  :notes "Restricted write of four hexadecimal pairs to nonvolatile memory, normally ignored unless its checksum is invalid or the internal service jumper is set. The function page, Appendix F and STD 070 specify !{; the VT520 summary's !f and n/a for VT420 contradict those primary descriptions. The VT520 availability line says Level 4 or higher, but the service note on the same page specifies Level 4 mode. A Level 5 service write is not established. No current subject is known to implement the write; reading a unit ID through DA3 or DECRPTUI does not show write support. VT510 write support is unconfirmed.")
+
+(function :name "DECCTR" :origin :dec-vt330-vt340 :sequence (:dcs "2$sD...D") :level 3
+  :present-on (:dec-vt330-vt340 :dec-vt520)
+  :sources ((:doc :dec-vt330-vt340-doc :where "VT300 Reports, pp. 206–209; VT340 color report and VT330 refusal; VT300 control summary")
+            (:doc :dec-std-070 :where "Section 5.6.3.4, p. 5-109, optional TSI and Color Text at levels 2x, 3x and 4x")
+            (:doc :dec-vt520-doc :where "Section 4.7.4 color table forms, Chapter 5 DECCTR and DECTSR, and Appendix F"))
+  :notes "This entry is the terminal-to-host color-table report, not DECRQTSR's CSI request or DECRSTS's DCS restore. Level 3 is the earliest documented implementing model here, the VT340; VT330 returns a refusal, and later support in the VT520 family is on VT525. The reply is 2$s, not the 2$p restore form printed under Response on VT520 p. 5-114. No color-table feature is implied for all terminals at one of the optional extension levels.")
+
+(function :name "DECSTGLT" :origin :dec-vt330-vt340 :sequence (:csi "Ps)" #\{) :level 3
+  :present-on (:dec-vt330-vt340 :dec-vt520)
+  :sources ((:doc :dec-vt330-vt340-doc :where "Select Text/Graphics Look-Up Table Mode, pp. 187–188; final byte 7/11")
+            (:doc :dec-std-070 :where "Select Text/Graphics Look-Up Table, p. 5-113, Level 3 documented exception")
+            (:doc :dec-vt520-doc :where "Chapter 5, DECSTGLT, p. 5-151"))
+  :notes "The VT300 manual's closing-brace glyph disagrees with its numeric final byte 7/11; STD 070 and the VT520 manual both confirm the opening brace. The earliest color-model witness is VT340; the later VT525 adds selector 3 and uses different mapping defaults. This is not a mandatory Level 3 feature or a claim of support on the monochrome models.")
+
+(function :name "DECES" :origin :dec-vt330-vt340 :sequence (:csi "&" #\x) :level 3
+  :present-on (:dec-vt330-vt340 :dec-vt420 :dec-vt520)
+  :sources ((:doc :dec-vt330-vt340-doc :where "Session Management, pp. 249–256, Enable Session Command, bytes 9/11 2/6 7/8")
+            (:doc :dec-vt420-doc :where "Chapter 14, Enable Session Command, p. 303")
+            (:doc :dec-host-interface-checklist :where "Terminal Communication p.11, DECES, 1st Used VT340, VT420")
+            (:doc :dec-std-070 :where "p. 5-215, Session Management Extension")
+            (:doc :dec-vt520-doc :where "Sections 4.7.1 and 5, DECES p. 5-53"))
+  :notes "Makes the receiving session active. The earliest level here describes the documented VT300 session extension, not all Level 3 terminals. The checklist names VT340 and VT420; their manuals agree on the bytes and the direct VT420 evidence outweighs the VT520 summary's n/a. The VT330/VT340 family ID represents the early manual and does not infer support on every variant.")
