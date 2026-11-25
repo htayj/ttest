@@ -57,30 +57,40 @@
   value)
 
 (defparameter *control-key-names*
-  (append (loop for c across "abcdefghijklmnopqrstuvwxyz" collect (string c))
-          (loop for n below 10 collect (format nil "digit-~D" n))
-          (loop for n below 10 collect (format nil "kp-~D" n))
-          (loop for n from 1 to 24 collect (format nil "f~D" n))
-          '("space" "tab" "enter" "escape" "backspace" "up" "down" "left" "right"
-            "home" "end" "insert" "delete" "page-up" "page-down" "kp-enter" "kp-add"
-            "kp-subtract" "kp-multiply" "kp-divide" "kp-decimal" "shift-left"
-            "control-left" "alt-left" "super-left")))
+  (mapcar (lambda (key) (string-downcase (symbol-name key))) *input-keys*))
+
+(defparameter *control-keyboard-fixture-names*
+  (mapcar (lambda (name) (string-downcase (symbol-name name))) *input-keyboard-fixtures*))
+
+(defparameter *e2e-x11-chord-keys*
+  '((:shift :shift-left) (:control :control-left) (:alt :alt-left) (:super :super-left)
+    (:hyper :hyper-right) (:meta :meta-right)))
 
 (defun control-json-modifiers (mods)
   (control-json-array mods nil)
   (unless (= (length mods) (length (remove-duplicates mods :test #'equal)))
     (control-fail "Duplicate input modifier"))
-  (map nil (lambda (mod) (control-json-enum mod '("shift" "control" "alt" "super"))) mods))
+  (map nil (lambda (mod) (control-json-enum mod '("shift" "control" "alt" "super" "hyper" "meta"))) mods))
 
 (defun validate-control-action (action)
   (let ((kind (gethash "kind" (control-json-keys action '("kind")
-                                               '("key" "mods" "event" "text" "selection" "button" "at")))))
+                                               '("key" "mods" "event" "text" "selection" "button" "at" "locks" "name")))))
     (cond
       ((equal kind "press")
-       (control-json-keys action '("kind" "key" "mods" "event") nil)
+       (control-json-keys action '("kind" "key" "mods" "event") '("locks"))
        (control-json-enum (gethash "key" action) *control-key-names*)
        (control-json-enum (gethash "event" action) '("tap" "down" "up" "repeat"))
-       (control-json-modifiers (gethash "mods" action)))
+       (control-json-modifiers (gethash "mods" action))
+       (multiple-value-bind (locks present) (gethash "locks" action)
+         (when present
+           (control-json-array locks nil)
+           (unless (and (<= 1 (length locks) 2) (= (length locks) (length (remove-duplicates locks :test #'equal)))
+                        (equal "tap" (gethash "event" action)))
+             (control-fail "Invalid lock compound action"))
+           (map nil (lambda (lock) (control-json-enum lock '("caps-lock" "num-lock"))) locks))))
+      ((equal kind "keyboard-fixture")
+       (control-json-keys action '("kind" "name") nil)
+       (control-json-enum (gethash "name" action) *control-keyboard-fixture-names*))
       ((equal kind "paste")
        (control-json-keys action '("kind" "text" "selection") nil)
        (control-json-string (gethash "text" action))
@@ -113,7 +123,7 @@
   (control-json-keys object nil
                      '("focus" "path" "poster" "crop" "rgba_sha256" "sha256" "geometry_epoch"
                        "geometry" "pixels" "token" "offset" "bytes" "delivered" "input_source"
-                       "animation" "capture" "window" "released" "selection"))
+                       "animation" "capture" "window" "released" "selection" "stimulus" "delivery" "fixture"))
   (maphash
    (lambda (key value)
      (cond
@@ -157,11 +167,77 @@
                          ((equal field "region")
                           (map nil (lambda (n) (control-json-integer n 0 65535)) (control-json-array item 4)))
                          (t (control-json-integer item 0 most-positive-fixnum)))) value))
+       ((equal key "stimulus") (validate-control-stimulus value))
+       ((equal key "delivery") (validate-control-delivery value))
+       ((equal key "fixture") (validate-control-fixture value))
        ((equal key "window")
         (control-json-keys value '("pid" "id") nil)
         (control-json-integer (gethash "pid" value) 1 most-positive-fixnum)
         (control-json-integer (gethash "id" value) 1 most-positive-fixnum)))) object)
   object)
+
+(defun control-json-rows (value width limit validate)
+  (control-json-array value nil)
+  (unless (<= (length value) limit) (control-fail "Control row list too long"))
+  (let ((validators (if (listp validate) validate (make-list width :initial-element validate))))
+    (map nil (lambda (row)
+               (control-json-array row width)
+               (map nil (lambda (item check) (funcall check item)) row validators))
+         value))
+  value)
+
+(defun control-json-natural (value)
+  (control-json-integer value 0 (1- (expt 2 53))))
+
+(defun validate-control-stimulus (value)
+  (control-json-keys value '("instance" "ordinal" "keys" "events" "locks" "action_key") '("fixture"))
+  (control-json-string (gethash "instance" value) 256)
+  (control-json-natural (gethash "ordinal" value))
+  (control-json-enum (gethash "action_key" value) *control-key-names*)
+  (let ((fixture (gethash "fixture" value)))
+    (unless (member fixture '(nil null)) (control-json-enum fixture *control-keyboard-fixture-names*)))
+  (let ((keys (control-json-array (gethash "keys" value) nil)))
+    (unless (<= 1 (length keys) 16) (control-fail "Invalid stimulus key list"))
+    (map nil (lambda (row)
+               (control-json-array row 5)
+               (control-json-enum (aref row 0) '("key" "shift" "control" "alt" "super" "hyper" "meta" "caps-lock" "num-lock"))
+               (control-json-enum (aref row 1) *control-key-names*)
+               (control-json-integer (aref row 2) 8 255)
+               (control-json-natural (aref row 3))
+               (control-json-integer (aref row 4) 0 255))
+         keys))
+  (control-json-rows (gethash "events" value) 2 64
+                     (list (lambda (n) (control-json-integer n 8 255)) (lambda (n) (control-json-integer n 0 1))))
+  (control-json-rows (gethash "locks" value) 2 8 (lambda (n) (control-json-integer n 0 255)))
+  value)
+
+(defun validate-control-delivery (value)
+  (control-json-keys value '("window" "proved" "complete" "unexpected" "repeats" "repeat_deliveries" "events" "deliveries") nil)
+  (control-json-natural (gethash "window" value))
+  (dolist (key '("proved" "complete"))
+    (unless (member (gethash key value) '(t nil null)) (control-fail "Invalid delivery boolean")))
+  (dolist (key '("unexpected" "repeats" "repeat_deliveries")) (control-json-natural (gethash key value)))
+  (control-json-rows (gethash "events" value) 6 64
+                     (list (lambda (n) (control-json-integer n 8 255)) (lambda (n) (control-json-integer n 0 1))
+                           #'control-json-natural (lambda (n) (control-json-integer n 0 1))
+                           (lambda (n) (control-json-integer n 0 255)) (lambda (n) (control-json-integer n 0 3))))
+  (control-json-rows (gethash "deliveries" value) 7 256
+                     (list #'control-json-natural #'control-json-natural #'control-json-natural
+                           (lambda (n) (control-json-integer n 0 255)) (lambda (n) (control-json-integer n 0 3))
+                           (lambda (n) (control-json-integer n 0 2)) #'control-json-natural))
+  value)
+
+(defun validate-control-fixture (value)
+  (control-json-keys value '("name" "sha256" "baseline" "locked_group" "instance" "ordinal") '("repeat_keycode"))
+  (control-json-enum (gethash "name" value) *control-keyboard-fixture-names*)
+  (dolist (key '("sha256" "baseline"))
+    (unless (sha256-string-p (gethash key value)) (control-fail "Invalid fixture digest")))
+  (control-json-integer (gethash "locked_group" value) 0 3)
+  (control-json-string (gethash "instance" value) 256)
+  (control-json-natural (gethash "ordinal" value))
+  (let ((keycode (gethash "repeat_keycode" value)))
+    (unless (member keycode '(nil null)) (control-json-integer keycode 8 255)))
+  value)
 
 (defparameter *control-preflight-stages*
   '("geometry" "ascii" "ascii-result" "paste" "paste-result" "printer-mark" "printer-result" "resize-wide" "wide-result"
@@ -426,7 +502,8 @@
       (setf (gethash (control-wire-name key) object)
             (cond ((eq value t) t) ((null value) (unless (member key '(:focus :delivered :released)) 'null))
                   ((keywordp value) (control-enum-name value))
-                  ((and (listp value) (member key '(:action :observed :animation :capture :window))) (control-plist-json value))
+                  ((and (listp value) (member key '(:action :observed :animation :capture :window :stimulus :delivery :fixture)))
+                   (control-plist-json value))
                   ((listp value) (map 'vector (lambda (item) (if (listp item) (map 'vector (lambda (v) (if (null v) 'null v)) item) item)) value)) (t value))))
     object))
 
@@ -441,7 +518,7 @@
     (loop for (key value) on action by #'cddr do
       (unless (and (eq key :button) (null value))
         (setf (gethash (control-wire-name key) object)
-              (if (member key '(:mods :at))
+              (if (member key '(:mods :at :locks))
                   (map 'vector (lambda (v) (if (keywordp v) (control-enum-name v) v)) value)
                   (if (keywordp value) (control-enum-name value) value)))))
     object))

@@ -1,0 +1,44 @@
+default partial alphanumeric_keys modifier_keys
+xkb_symbols "hyper_meta" {
+    key  <ESC> { [ Escape ] };
+    key  <TAB> { [ Tab, ISO_Left_Tab ] };
+    key <CAPS> { [ Caps_Lock ] };
+    key <BKSP> { [ BackSpace, BackSpace ] };
+    key <BKSL> { [ backslash, bar ] };
+    key <RTRN> { [ Return ] };
+    key <LSGT> { [ less, greater ] };
+    key <SPCE> { [ space ] };
+    key <LFSH> { [ Shift_L ] };
+    key <RTSH> { [ Shift_R ] };
+    key <LCTL> { [ Control_L ] };
+    key <RCTL> { [ Control_R ] };
+    key <LALT> { [ Alt_L ] };
+    key <RALT> { [ Alt_R ] };
+    key <LWIN> { [ Super_L ] };
+    key <RWIN> { [ Hyper_R ] };
+    key <MENU> { [ Meta_R ] };
+    include "srvr_ctrl(fkey2vt)"
+    key <PRSC> { [ Print ] };
+    key <SCLK> { [ Scroll_Lock ] };
+    key <PAUS> { [ Pause ] };
+    key  <INS> { [ Insert ] };
+    key <DELE> { [ Delete ] };
+    key <HOME> { [ Home ] };
+    key  <END> { [ End ] };
+    key <PGUP> { [ Prior ] };
+    key <PGDN> { [ Next ] };
+    key   <UP> { [ Up ] };
+    key <DOWN> { [ Down ] };
+    key <LEFT> { [ Left ] };
+    key <RGHT> { [ Right ] };
+    key <NMLK> { [ Num_Lock ] };
+    include "keypad(x11)"
+    modifier_map Shift   { Shift_L, Shift_R };
+    modifier_map Lock    { Caps_Lock };
+    modifier_map Control { Control_L, Control_R };
+    modifier_map Mod1    { Alt_L, Alt_R };
+    modifier_map Mod2    { Num_Lock };
+    modifier_map Mod3    { Hyper_R };
+    modifier_map Mod4    { Super_L };
+    modifier_map Mod5    { Meta_R };
+};

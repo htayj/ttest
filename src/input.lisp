@@ -109,6 +109,7 @@
 (defun input-action-capability (action)
   (case (getf action :kind)
     (:press (if (eq (getf action :event) :repeat) :key-repeat :key))
+    (:keyboard-fixture :key)
     (:paste (ecase (getf action :selection) (:primary :paste-primary) (:clipboard :paste-clipboard)))
     (:mouse (if (eq (first (getf action :at)) :pixel) :mouse-pixel :mouse))
     (:focus :focus) (:resize :resize)))
@@ -129,6 +130,13 @@
        (list :status :unavailable :capability capability
              :reason (format nil "Library input capability ~S is unavailable" capability))))))
 
+(defun input-verified-key-ack (ack)
+  (let ((observed (getf ack :observed)))
+    (if (and (eq :ok (getf ack :status)) (getf observed :stimulus)
+             (not (and (eq t (getf observed :focus)) (eq t (getf (getf observed :delivery) :proved)))))
+        (list :status :unavailable :observed observed :reason "No passive delivery proof for the focused terminal")
+        ack)))
+
 (defun input-dispatch (transaction action)
   (let* ((session (input-transaction-session transaction))
          (controller (session-controller session))
@@ -141,6 +149,7 @@
          (:focus (control-request controller :focus (list :target (getf action :target))))
          (:resize (control-request controller :resize (list :rows (getf action :rows) :cols (getf action :cols))))
          ((:release-all :finish-input :finish-case) (control-request controller kind nil))
+         (:press (input-verified-key-ack (control-request controller :inject (list :action action))))
          (t (control-request controller :inject (list :action action)))))
       ((eq kind :finish-input) '(:status :ok :observed nil))
       (t (transport-inject (session-transport session) action)))))

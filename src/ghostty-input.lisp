@@ -424,6 +424,10 @@
   (let* ((kind (getf action :kind))
          (capability (case kind (:press :key) (:mouse :mouse) (:paste :paste)
                           (:focus :focus) (:resize :resize))))
+    (when (getf action :locks)
+      (return-from transport-inject
+        '(:status :unavailable :observed (:input-source :library-api)
+          :reason "Lock compound actions have no admitted library route")))
     (when (and capability (not (ghostty-input-available-p capability)))
       (return-from transport-inject
         (list :status :unavailable :observed (list :input-source :library-api)

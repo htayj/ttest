@@ -8,7 +8,12 @@
 
 (defun e2e-key-stimulus-problems (adapter cases)
   (loop for case in cases append
-    (loop for (key modifiers) in (getf case :extended-key-stimuli)
+    (loop for (key modifiers) in (remove-duplicates
+                                  (append (getf case :extended-key-stimuli)
+                                          (when (and (not (eq adapter :vt100))
+                                                     (eq :x11 (getf (gethash adapter *e2e-adapters*) :display)))
+                                            (loop for (key mods) in (getf case :key-stimuli) collect (list key mods))))
+                                  :test #'equal)
           unless (e2e-extended-key-mapped-p adapter key modifiers)
             collect (list :status :not-executed :case (getf case :id) :adapter adapter
                           :reason "no admitted stimulus on this adapter" :key key :modifiers modifiers))))

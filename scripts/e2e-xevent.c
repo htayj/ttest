@@ -89,9 +89,12 @@ int main(int argc, char **argv) {
         case KeyPress:
         case KeyRelease: {
             KeySym key = XLookupKeysym(&event.xkey, 0);
-            printf("(:key :event %s :keysym %lu :state %u :synthetic %s)\n",
+            unsigned int consumed;
+            KeySym level = NoSymbol;
+            if (!XkbLookupKeySym(display, event.xkey.keycode, event.xkey.state, &consumed, &level)) level = NoSymbol;
+            printf("(:key :event %s :keysym %lu :state %u :synthetic %s :keycode %u :level-keysym %lu :time %lu)\n",
                    event.type == KeyPress ? ":down" : ":up", key, event.xkey.state,
-                   event.xkey.send_event ? "t" : "nil");
+                   event.xkey.send_event ? "t" : "nil", event.xkey.keycode, level, event.xkey.time);
             if (event.type == KeyPress && !event.xkey.send_event &&
                 key == XK_Insert && (event.xkey.state & ShiftMask))
                 XConvertSelection(display, XA_PRIMARY, utf8, property, window, event.xkey.time);

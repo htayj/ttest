@@ -68,7 +68,20 @@ def compare(directory, keys):
         assert len(events) == 2
         ref, candidate = [e.splitlines() for e in events]
         assert keys and len(ref) == 2 * len(keys) + 2
-        for i, (a, b) in enumerate(zip(ref, candidate, strict=True)):
+        def comparable(rows):
+            previous = None
+            for row in rows:
+                if row.startswith('(:key '):
+                    match = re.fullmatch(r'(.+) :time (\d+)\)', row)
+                    assert match, row
+                    timestamp = int(match[2])
+                    assert 0 <= timestamp < 2**32
+                    assert previous is None or (timestamp - previous) % 2**32 < 2**31
+                    previous = timestamp
+                    row = match[1] + ')'
+                yield row
+
+        for i, (a, b) in enumerate(zip(comparable(ref), comparable(candidate), strict=True)):
             assert a == b, (i, a, b)
         sections = re.findall('FocusIn event(.*?)FocusOut event', trace.read_text(), re.S)
         assert len(sections) == 2
@@ -87,5 +100,5 @@ if __name__ == '__main__':
     assert int(os.environ['TTEST_E2E_DISPLAY_MIN']) <= display <= int(os.environ['TTEST_E2E_DISPLAY_MAX'])
     keys = subprocess.check_output(['sbcl', '--noinform', '--non-interactive', '--eval', '(require :asdf)',
                                     '--eval', '(asdf:load-asd (truename "ttest.asd"))', '--eval', '(asdf:load-system :ttest/e2e)',
-                                    '--eval', '(dolist (k ttest::*input-keys*) (format t "KEY ~A~%" (ttest::e2e-x11-key-name k)))'], text=True)
+                                    '--eval', '(dolist (k ttest::*original-input-keys*) (let ((d (ttest::e2e-x11-key-designation k))) (when d (format t "KEY ~A~%" (first d)))))'], text=True)
     compare(Path(sys.argv[1]), [line[4:] for line in keys.splitlines() if line.startswith('KEY ')])

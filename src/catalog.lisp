@@ -718,7 +718,9 @@
           return (format nil "~S comes before any assertion, so there is nothing to show"
                          step-form)))
 
-(defparameter *input-step-kinds* '(:press :paste :mouse :focus :resize :expect-input))
+(defparameter *input-step-kinds* '(:press :paste :mouse :focus :resize :keyboard-fixture :expect-input))
+
+(defparameter *input-keyboard-fixtures* '(:hyper-meta :second-group :autorepeat :multi-codepoint))
 
 (defparameter *original-input-keys*
   (append (loop for code from (char-code #\A) to (char-code #\Z)
@@ -781,9 +783,16 @@
     (unless
         (case (first form)
           (:press (and (member (first args) *input-keys*)
-                       (recognized-plist-p (rest args) '(:mods :event))
+                       (recognized-plist-p (rest args) '(:mods :event :locks))
                        (input-modifiers-p (getf (rest args) :mods) t)
-                       (member (getf (rest args) :event :tap) '(:tap :down :up :repeat))))
+                       (member (getf (rest args) :event :tap) '(:tap :down :up :repeat))
+                       (or (not (member :locks (rest args)))
+                           (let ((locks (getf (rest args) :locks)))
+                             (and (proper-list-p locks) (<= 1 (length locks) 2)
+                                  (subsetp locks '(:caps-lock :num-lock))
+                                  (= (length locks) (length (remove-duplicates locks)))
+                                  (eq :tap (getf (rest args) :event :tap)))))))
+          (:keyboard-fixture (and (= 1 (length args)) (member (first args) *input-keyboard-fixtures*)))
           (:paste (and (input-text-p (first args))
                        (recognized-plist-p (rest args) '(:selection))
                        (member (getf (rest args) :selection :primary) '(:primary :clipboard))))

@@ -2,11 +2,12 @@
 pkgs.runCommand "ttest-e2e-smoke" {
   nativeBuildInputs = [
     lisp pkgs.bash pkgs.coreutils pkgs.xvfb-run pkgs.xterm pkgs.xdotool
-    pkgs.xprop pkgs.xwininfo pkgs.xev pkgs.xclip pkgs.xset pkgs.setxkbmap
+    pkgs.xprop pkgs.xwininfo pkgs.xev pkgs.xclip pkgs.xset pkgs.setxkbmap pkgs.xkbcomp
     pkgs.imagemagick pkgs.fontconfig pkgs.dbus pkgs.xauth pkgs.util-linux pkgs.python3
     (pkgs.callPackage ./e2e-xgeometry.nix { })
     (pkgs.callPackage ./e2e-xinput.nix { })
     (pkgs.callPackage ./e2e-xevent.nix { })
+    (pkgs.callPackage ./e2e-xrecord.nix { })
   ];
   inherit src;
   TTEST_E2E_FONT_DIR = "${fonts}/fonts";

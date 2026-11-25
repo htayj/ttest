@@ -773,6 +773,15 @@
                               (intersection (getf (cddr action) :mods) '(:hyper :meta))))
                   collect (list (second action) (getf (cddr action) :mods)))))
 
+(defun case-key-stimuli (case)
+  (remove-duplicates
+   (loop for step in (append (ttest-case-setup case) (ttest-case-steps case))
+         when (eq :input (first step)) append
+           (loop for action in (rest step)
+                 when (eq :press (first action))
+                   collect (list (second action) (getf (cddr action) :mods) (getf (cddr action) :locks))))
+   :test #'equal :from-end t))
+
 (defun e2e-resolve-cases (catalog standard-id &key include-draft max-level subject selected)
   (let* ((entries (remove-if-not
                    (lambda (entry)
@@ -807,6 +816,7 @@
           for behaviour = (resolved-behaviour entry)
           append (loop for case in (resolved-tests entry)
                        for stimuli = (case-extended-key-stimuli case)
+                       for keys = (case-key-stimuli case)
                        collect (list* :id (ttest-case-id case) :behaviour (behaviour-id behaviour)
                                      :source-hash (e2e-case-source-hash entry case)
                                      :snapshots (loop for step in (append (ttest-case-setup case) (ttest-case-steps case))
@@ -815,7 +825,8 @@
                                      :assumes (loop for id in (behaviour-assumes behaviour)
                                                     append (or (gethash id by-behaviour)
                                                                (control-fail "Selected prerequisite ~A is unavailable" id)))
-                                     (when stimuli (list :extended-key-stimuli stimuli)))))))
+                                     (append (when stimuli (list :extended-key-stimuli stimuli))
+                                             (when keys (list :key-stimuli keys))))))))
 
 (defun assumption-skip-p (result)
   (and (eq :unobservable (result-outcome result))

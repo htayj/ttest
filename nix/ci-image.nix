@@ -4,11 +4,12 @@ let
   runtime = with pkgs; [
     core lisp bash coreutils diffutils findutils gawk gnugrep gnused gzip gnutar
     python3 xterm kitty mesa xvfb-run xauth util-linux dbus xdotool xclip
-    imagemagick fontconfig xev xprop xwininfo mesa-demos xset setxkbmap
+    imagemagick fontconfig xev xprop xwininfo mesa-demos xset setxkbmap xkbcomp
     (callPackage ./e2e-supervisor.nix { })
     (callPackage ./e2e-xevent.nix { })
     (callPackage ./e2e-xgeometry.nix { })
     (callPackage ./e2e-xinput.nix { })
+    (callPackage ./e2e-xrecord.nix { })
   ];
   entrypoint = pkgs.writeShellScript "ttest-ci-entrypoint" ''
     exec ${pkgs.coreutils}/bin/env -i \

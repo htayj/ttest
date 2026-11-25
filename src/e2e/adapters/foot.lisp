@@ -167,7 +167,11 @@
      (e2e-stop-process (e2e-context-value context :foot-focus-sink-process))
      (setf (e2e-context-value context :foot-focus-sink-process) nil)
      '(:status :ok :observed nil))
+    (:keyboard-fixture
+     '(:status :unavailable :observed nil :reason "Keyboard fixtures have no admitted Foot route"))
     (:press
+     (when (getf action :locks)
+       (return-from e2e-action '(:status :unavailable :observed nil :reason "Foot has no admitted compound lock action")))
      (foot-e2e-find-node context)
      (unless (gethash "focused" (foot-e2e-find-node context))
        (return-from e2e-action '(:status :error :observed nil :reason "Foot is not focused")))

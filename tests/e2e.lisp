@@ -960,10 +960,10 @@
   (loop for key in '(:kp-0 :kp-1 :kp-2 :kp-3 :kp-4 :kp-5 :kp-6 :kp-7 :kp-8 :kp-9)
         for expected in '("KP_Insert" "KP_End" "KP_Down" "KP_Next" "KP_Left"
                           "KP_Begin" "KP_Right" "KP_Home" "KP_Up" "KP_Prior")
-        do (is equal expected (t::e2e-x11-key-name key)))
-  (is equal "KP_Delete" (t::e2e-x11-key-name :kp-decimal))
-  (is equal "KP_Enter" (t::e2e-x11-key-name :kp-enter))
-  (is equal "KP_Add" (t::e2e-x11-key-name :kp-add)))
+        do (is equal expected (first (t::e2e-x11-key-designation key))))
+  (is equal "KP_Delete" (first (t::e2e-x11-key-designation :kp-decimal)))
+  (is equal "KP_Enter" (first (t::e2e-x11-key-designation :kp-enter)))
+  (is equal "KP_Add" (first (t::e2e-x11-key-designation :kp-add))))
 
 (define-test e2e-x11-lock-restoration
   :parent e2e-case-isolation
@@ -1098,11 +1098,11 @@
               (policy (t::e2e-build-x11-policy :xterm nil context))
               (pin (symbol-function 't::e2e-program-pin)))
          (unwind-protect
-              (progn
+              (dolist (changed '("ttest-e2e-xinput" "ttest-e2e-xrecord" "xkbcomp"))
                 (setf (symbol-function 't::e2e-program-pin)
                       (lambda (name)
                         (let ((data (funcall pin name)))
-                          (when (equal name "ttest-e2e-xinput")
+                          (when (equal name changed)
                             (setf (getf data :sha256) (make-string 64 :initial-element #\c)))
                           data)))
                 (fail (t::e2e-launch-spec :xterm nil context '("runner")) t::protocol-error)

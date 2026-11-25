@@ -961,8 +961,10 @@
 (defun input-step-action (step)
   (destructuring-bind (kind &rest arguments) step
     (ecase kind
-      (:press (destructuring-bind (key &key (mods '()) (event :tap)) arguments
-                (list :kind :press :key key :mods mods :event event)))
+      (:press (destructuring-bind (key &key (mods '()) (event :tap) (locks nil locks-p)) arguments
+                (append (list :kind :press :key key :mods mods :event event)
+                        (when locks-p (list :locks locks)))))
+      (:keyboard-fixture (list :kind :keyboard-fixture :name (first arguments)))
       (:paste (destructuring-bind (text &key (selection :primary)) arguments
                 (list :kind :paste :text text :selection selection)))
       (:mouse (destructuring-bind (event &key button at (mods '())) arguments

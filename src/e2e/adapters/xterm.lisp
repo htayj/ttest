@@ -278,37 +278,13 @@
     (e2e-validate-rectangle rect (list 0 0 (third g) (fourth g))
                             (first (getf probe :geometry)) (second (getf probe :geometry)))))
 
-(defun e2e-x11-key-name (key)
-  (or (cdr (assoc key '((:space . "space") (:tab . "Tab") (:enter . "Return") (:escape . "Escape")
-                       (:backspace . "BackSpace") (:up . "Up") (:down . "Down") (:left . "Left") (:right . "Right")
-                       (:home . "Home") (:end . "End") (:insert . "Insert") (:delete . "Delete")
-                       (:page-up . "Prior") (:page-down . "Next") (:kp-enter . "KP_Enter") (:kp-add . "KP_Add")
-                       (:kp-subtract . "KP_Subtract") (:kp-multiply . "KP_Multiply") (:kp-divide . "KP_Divide")
-                       (:kp-decimal . "KP_Delete") (:shift-left . "Shift_L") (:control-left . "Control_L")
-                       (:alt-left . "Alt_L") (:super-left . "Super_L"))))
-      (let ((name (string-downcase (symbol-name key))))
-        (cond ((and (= (length name) 1) (find (char name 0) "abcdefghijklmnopqrstuvwxyz")) name)
-              ((and (= (length name) 7) (string= name "digit-" :end1 6) (digit-char-p (char name 6)))
-               (subseq name 6))
-              ((and (= (length name) 4) (string= name "kp-" :end1 3) (digit-char-p (char name 3)))
-               (aref #("KP_Insert" "KP_End" "KP_Down" "KP_Next" "KP_Left"
-                       "KP_Begin" "KP_Right" "KP_Home" "KP_Up" "KP_Prior")
-                     (digit-char-p (char name 3))))
-              ((and (char= (char name 0) #\f) (ignore-errors (<= 1 (parse-integer name :start 1) 24)))
-               (string-upcase name))
-              (t (control-fail "Unknown X11 key"))))))
-
-(defun e2e-x11-modifier (modifier)
-  (or (cdr (assoc modifier '((:shift . "Shift_L") (:control . "Control_L") (:alt . "Alt_L") (:super . "Super_L"))))
-      (control-fail "Unknown X11 modifier")))
-
 (defun e2e-x11-device (context kind name down)
   (let* ((key (if (eq kind :key) :x11-held-keys :x11-held-buttons))
          (held (e2e-context-value context key)))
     (when down
       (pushnew name held :test #'equal)
       (setf (e2e-context-value context key) held))
-    (e2e-x11-mutate context (if (eq kind :key) "key" "button") (if down "down" "up") name)
+    (e2e-x11-mutate context (cond ((integerp name) "keycode") ((eq kind :key) "key") (t "button")) (if down "down" "up") name)
     (unless down
       (setf (e2e-context-value context key) (remove name held :test #'equal)))))
 
@@ -329,7 +305,9 @@
                  (e2e-x11-device context :key key nil)))))
   (dolist (button (copy-list (e2e-context-value context :x11-held-buttons)))
     (e2e-x11-device context :button button nil))
-  (e2e-x11-release-clipboard context))
+  (e2e-x11-release-clipboard context)
+  (when (e2e-context-value (e2e-x11-owner context) :x11-fixture)
+    (e2e-x11-restore-fixture context)))
 
 (defun e2e-x11-mouse-position (context at)
   (let* ((rect (e2e-context-value context :text-rectangle))
@@ -399,6 +377,8 @@
               (e2e-context-value context :x11-lock-restoration) (list :before before :after after))))))
 
 (defun e2e-x11-action (adapter context action)
+  (when (member (getf action :kind) '(:press :mouse :paste :focus :resize :keyboard-fixture))
+    (incf (e2e-context-value (e2e-x11-owner context) :x11-action-ordinal 0)))
   (handler-case
       (if (member (getf action :kind) '(:press :mouse :paste))
           (e2e-x11-call-with-preserved-locks context
@@ -418,6 +398,13 @@
           (:finish-input (e2e-x11-release-clipboard context))
           (:finish-case
            (e2e-x11-release-all context)
+           (e2e-x11-restore-fixture context)
+           (setf (e2e-context-value (e2e-x11-owner context) :x11-action-ordinal) 0)
+           (let ((baseline (e2e-context-value (e2e-x11-owner context) :x11-keyboard-baseline)))
+             (when baseline
+               (let ((state (e2e-x11-keyboard-state context)))
+                 (unless (equal state baseline)
+                   (control-fail "Keyboard state or locks were not restored after the case: ~S -> ~S" baseline state)))))
            (unless (equal (e2e-context-value context :geometry) (e2e-context-value context :startup-geometry))
              (apply #'e2e-x11-resize context (e2e-context-value context :startup-geometry)))
            (e2e-x11-mutate context "focus-set" (getf (e2e-context-value context :window) :id)))
@@ -431,19 +418,17 @@
                (control-fail "X11 focus did not change"))))
           (:resize (return-from e2e-x11-perform-action (list :status :ok :observed
                                                    (e2e-x11-resize context (getf action :rows) (getf action :cols)))))
+          (:keyboard-fixture
+           (return-from e2e-x11-perform-action (e2e-x11-install-fixture context (getf action :name))))
           ((:press :mouse :paste)
            (unless (e2e-x11-focused-p context) (control-fail "Input target is not focused"))
-           (when (eq (getf action :event) :repeat)
-             (return-from e2e-x11-perform-action '(:status :unavailable :observed nil :reason "Repeat has not been calibrated")))
-           (let ((mods (getf action :mods)))
+           (when (eq kind :press)
+             (return-from e2e-x11-perform-action (e2e-x11-press context action)))
+           (let ((mods (mapcar (lambda (mod) (e2e-x11-modifier-keycode context mod)) (getf action :mods))))
              (unwind-protect
                   (progn
-                    (dolist (mod mods) (e2e-x11-device context :key (e2e-x11-modifier mod) t))
+                    (dolist (mod mods) (e2e-x11-device context :key mod t))
                     (case kind
-                      (:press
-                       (let ((key (e2e-x11-key-name (getf action :key))) (event (getf action :event :tap)))
-                         (unless (eq event :up) (e2e-x11-device context :key key t))
-                         (unless (eq event :down) (e2e-x11-device context :key key nil))))
                       (:mouse
                        (e2e-x11-mouse-position context (getf action :at))
                        (let* ((event (getf action :event))
@@ -467,11 +452,13 @@
                              (progn (e2e-x11-mouse-position context '(:cell 2 4))
                                     (e2e-x11-device context :button "2" t)
                                     (e2e-x11-device context :button "2" nil))
-                             (progn (e2e-x11-device context :key "Shift_L" t)
-                                    (unwind-protect (progn (e2e-x11-device context :key "Insert" t)
-                                                           (e2e-x11-device context :key "Insert" nil))
-                                      (e2e-x11-device context :key "Shift_L" nil))))))))
-               (dolist (mod mods) (e2e-x11-device context :key (e2e-x11-modifier mod) nil)))))
+                             (let ((shift (e2e-x11-named-keycode context :shift-left))
+                                   (insert (e2e-x11-named-keycode context :insert)))
+                               (e2e-x11-device context :key shift t)
+                               (unwind-protect (progn (e2e-x11-device context :key insert t)
+                                                      (e2e-x11-device context :key insert nil))
+                                 (e2e-x11-device context :key shift nil))))))))
+               (dolist (mod mods) (e2e-x11-device context :key mod nil)))))
           (otherwise (return-from e2e-x11-perform-action '(:status :unavailable :observed nil :reason "Unknown X11 action"))))
         (list :status :ok :observed (list :focus (e2e-x11-focused-p context))))
     (error (condition)
@@ -586,7 +573,9 @@
         (destructuring-bind (slot operation) entry
           (dolist (name (e2e-context-value context slot))
             (attempt
-              (e2e-x11-command (list "xdotool" operation name))
+              (if (integerp name)
+                  (e2e-x11-release-keycodes (list name))
+                  (e2e-x11-command (list "xdotool" operation name)))
               (setf (e2e-context-value context slot) (remove name (e2e-context-value context slot) :test #'equal))))))
       (when locks
         (attempt
@@ -602,8 +591,11 @@
       (attempt
         (when (or (e2e-context-value context :xinput-failure) (and process (not (uiop:process-alive-p process))))
           (control-fail "Instance lost its X11 helper~@[: ~A~]" (e2e-context-value context :xinput-failure))))
+      (when (e2e-context-value context :x11-fixture)
+        (attempt (e2e-x11-restore-fixture context)))
       (attempt (e2e-x11-stop-helper context))
       (attempt (e2e-x11-release-at-stop context))
+      (attempt (e2e-x11-stop-record context))
       (dolist (key '(:xgeometry-process :x11-events :x11-focus-sink-process))
         (attempt (e2e-stop-process (e2e-context-value context key))
                  (setf (e2e-context-value context key) nil))))))
@@ -759,7 +751,11 @@
            (e2e-xgeometry-start receiver)
            (flet ((action (value)
                     (let ((ack (e2e-x11-action nil receiver value)))
-                      (unless (eq :ok (getf ack :status)) (control-fail "Receiver action failed: ~S" ack))))
+                      (unless (eq :ok (getf ack :status)) (control-fail "Receiver action failed: ~S" ack))
+                      (when (and (eq :press (getf value :kind))
+                                 (not (getf (getf (getf ack :observed) :delivery) :proved)))
+                        (control-fail "Receiver key delivery was not passively proved: ~S" ack))
+                      ack))
                   (observed (kind predicate)
                     (e2e-calibration-wait
                      (lambda () (find-if (lambda (event) (and (eq kind (first event))
@@ -767,10 +763,10 @@
                                                              (funcall predicate (rest event))))
                                         (e2e-xevent-records log))) 5)))
              (action '(:kind :focus :target :terminal))
-             (action '(:kind :press :key :a :mods () :event :tap))
-             (let ((down (observed :key (lambda (event) (and (eq :down (getf event :event)) (= 97 (getf event :keysym))))))
-                   (up (observed :key (lambda (event) (and (eq :up (getf event :event)) (= 97 (getf event :keysym)))))))
-               (setf (getf proofs :key) (list down up)))
+             (let* ((ack (action '(:kind :press :key :a :mods () :event :tap)))
+                    (down (observed :key (lambda (event) (and (eq :down (getf event :event)) (= 97 (getf event :keysym))))))
+                    (up (observed :key (lambda (event) (and (eq :up (getf event :event)) (= 97 (getf event :keysym)))))))
+               (setf (getf proofs :key) (list down up (list :delivery (getf (getf ack :observed) :delivery)))))
              (dolist (probe '((:kp-1 65436 nil) (:kp-enter 65421 nil) (:f6 65475 (:shift))))
                (destructuring-bind (key keysym mods) probe
                  (action (list :kind :press :key key :mods mods :event :tap))
@@ -807,7 +803,13 @@
                (action '(:kind :resize :rows 24 :cols 80))
                (setf (getf proofs :resize)
                      (list changed (observed :configure (lambda (event) (= 800 (getf event :width)))))))
-             (action '(:kind :focus :target :sink)))
+             (setf (getf proofs :key)
+                   (append (getf proofs :key)
+                           (list (list :calibration (e2e-x11-calibrate-case-keys receiver log)))))
+             (action '(:kind :focus :target :sink))
+             (setf (getf proofs :key)
+                   (append (getf proofs :key)
+                           (list (e2e-x11-delivery-proof context receiver #'action)))))
            (setf (e2e-context-value context :x11-focus-sink) (getf (e2e-context-value receiver :window) :id)
                  (e2e-context-value context :x11-focus-sink-process) process
                  process nil)
@@ -983,6 +985,8 @@
                  "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
                  "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
                  "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
+                 "src/e2e/x11-input.lisp" "scripts/e2e-xrecord.c" "scripts/xkb/symbols/ttest"
+                 "scripts/xkb/keymap/hyper-meta.xkb" "scripts/xkb/keymap/second-group.xkb"
                  "scripts/capture-animation.sh") :test #'equal)
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
 
@@ -990,7 +994,8 @@
   (mapcar #'e2e-program-pin
           '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
             "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
-            "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+            "ttest-e2e-xgeometry" "ttest-e2e-xinput" "ttest-e2e-xrecord" "xkbcomp" "setxkbmap"
+            "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
 
 (defun e2e-build-x11-policy (adapter subject context)
   (when (eq adapter :vt100) (return-from e2e-build-x11-policy (e2e-build-vt100-policy context)))

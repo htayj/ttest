@@ -47,8 +47,8 @@
               ./bin/ttest ./flake.lock ./flake.nix ./scripts/build-core.lisp ./goldens ./src ./standards ./subjects ./third_party/unicode ./ttest.asd
               ./scripts/e2e-matrix.py ./scripts/e2e-dispatch.py ./scripts/e2e-display.sh ./scripts/e2e-bus.sh
               ./scripts/e2e-child.sh ./scripts/e2e-printer.sh ./scripts/e2e-supervisor.c
-              ./scripts/e2e-xevent.c ./scripts/e2e-xgeometry.c ./scripts/e2e-xinput.c
-              ./scripts/capture-animation.sh
+              ./scripts/e2e-xevent.c ./scripts/e2e-xgeometry.c ./scripts/e2e-xinput.c ./scripts/e2e-xrecord.c
+              ./scripts/xkb ./scripts/capture-animation.sh
               ./scripts/ci/acquire.py ./scripts/ci/compare.py ./scripts/ci/entrypoint.sh
               ./scripts/ci/fixture.json ./scripts/ci/pair-records.lisp
             ];
@@ -67,6 +67,7 @@
             (pkgs.callPackage ./nix/e2e-xevent.nix { })
             (pkgs.callPackage ./nix/e2e-xgeometry.nix { })
             (pkgs.callPackage ./nix/e2e-xinput.nix { })
+            (pkgs.callPackage ./nix/e2e-xrecord.nix { })
             (pkgs.callPackage ./nix/e2e-wayland-receiver.nix { })
             pkgs.xterm
             pkgs.kitty
@@ -85,6 +86,7 @@
             pkgs.xev
             pkgs.xset
             pkgs.setxkbmap
+            pkgs.xkbcomp
             pkgs.dbus
             pkgs.mesa-demos
             pkgs.fontconfig

@@ -281,7 +281,8 @@
                                  (e2e-capabilities-from-records (e2e-capability-records proofs))))
                           (setf (e2e-context-value context :admitted-capabilities) (e2e-ready-capabilities context)
                                 (e2e-context-value context :environment) environment
-                                (e2e-context-value context :admitted) t)
+                                (e2e-context-value context :admitted) t
+                                (e2e-context-value context :x11-action-ordinal) 0)
                           (write-data-forms (list (list :plan-hash (e2e-data-hash plan) :environment environment
                                                        :admission (e2e-context-value context :admission)))
                                             (getf plan :admission-file) :if-exists :error)))))

@@ -37,7 +37,9 @@
                           "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/vt100-chart.lisp"
                           "goldens/vt100-chart/chart.lisp" "nix/terminal-simulator-flat.shader"
                           "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh" "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py"
-                          "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c")
+                          "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
+                          "src/e2e/x11-input.lisp" "scripts/e2e-xrecord.c" "scripts/xkb/symbols/ttest"
+                          "scripts/xkb/keymap/hyper-meta.xkb" "scripts/xkb/keymap/second-group.xkb")
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
 
 (defun e2e-vt100-render-policy (pin shader)
@@ -51,7 +53,8 @@
   (mapcar #'e2e-program-pin
           '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
             "xdotool" "xclip" "import" "magick" "ttest-e2e-xevent"
-            "ttest-e2e-xgeometry" "ttest-e2e-xinput" "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
+            "ttest-e2e-xgeometry" "ttest-e2e-xinput" "ttest-e2e-xrecord" "xkbcomp" "setxkbmap"
+            "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
 
 (defun e2e-build-vt100-policy (context)
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
@@ -158,10 +161,10 @@
 
 (defmethod e2e-action ((adapter (eql :vt100)) context action)
   (case (getf action :kind)
-    ((:mouse :paste :resize)
+    ((:mouse :paste :resize :keyboard-fixture)
      '(:status :unavailable :observed nil :reason "The VT100 simulator has no admitted route for this action"))
     (:press
-     (if (and (eq :tap (getf action :event :tap)) (null (getf action :mods)))
+     (if (and (eq :tap (getf action :event :tap)) (null (getf action :mods)) (null (getf action :locks)))
          (let* ((base (remove-plist-key action :event))
                 (down (e2e-x11-action adapter context (list* :event :down base))))
            (if (eq :ok (getf down :status))
