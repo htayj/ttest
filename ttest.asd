@@ -41,8 +41,13 @@
                              (:file "cli"))))
   :in-order-to ((test-op (test-op "ttest/tests"))))
 
+(defsystem "ttest/linux-pilot"
+  :description "Non-voting Linux VT gate discriminators"
+  :depends-on ("ttest")
+  :components ((:file "src/linux-pilot")))
+
 (defsystem "ttest/tests"
-  :depends-on ("ttest/e2e" "parachute")
+  :depends-on ("ttest/e2e" "ttest/linux-pilot" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -59,6 +64,7 @@
                              (:file "readback")
                              (:file "runner")
                              (:file "results")
+                             (:file "linux-pilot")
                              (:file "scorecard")
                              (:file "report")
                              (:file "pixels")
