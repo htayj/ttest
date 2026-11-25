@@ -1087,6 +1087,13 @@
     (when (eq *delivery-mutation* :witness-before-last-glyph) (glyph-scaled-flush-held session))
     (values :pass nil nil nil)))
 
+(register-observation-kind :expect-before-fence
+  (lambda (step) (when (rest step) (format nil "~S takes no arguments" step)))
+  (lambda (session arguments env)
+    (declare (ignore env))
+    (when arguments (step-fail ":expect-before-fence takes no arguments"))
+    (session-before-fence session)))
+
 (register-observation-kind :expect-no-reply
   (lambda (step) (when (rest step) (format nil "~S takes no arguments" step)))
   (lambda (session arguments env) (declare (ignore env)) (expect-no-reply session arguments)))
@@ -1602,14 +1609,24 @@
         (push result results)))
     (values (nreverse results) probe)))
 
-(defun subject-applicability-note (entry subject)
+(defun audited-keyboard-stack-capacity (subject version)
+  (cdr (assoc (list (subject-id subject) version)
+              '((("kitty" "0.50.0") . 8)
+                (("ghostty-vt" "0.1.0-unstable-2026-08-06") . 8)
+                (("alacritty" "0.17.0") . 4096))
+              :test #'equal)))
+
+(defun subject-applicability-note (entry subject &optional version)
   (when subject
     (let* ((behaviour (resolved-behaviour entry))
            (config (subject-config subject))
            (encoding (getf config :input-encoding))
            (identity (getf config :identity-standard))
            (scope (or (resolved-overridden-in entry) (behaviour-home behaviour))))
-      (cond ((and (eq (behaviour-encoding-axis behaviour) :8-bit) (eq encoding :utf-8))
+      (cond ((let ((capacity (getf (behaviour-requires-config behaviour) :keyboard-stack-capacity)))
+               (and capacity (not (eql capacity (audited-keyboard-stack-capacity subject version)))))
+             "fixture requires an independently audited matching keyboard stack capacity")
+            ((and (eq (behaviour-encoding-axis behaviour) :8-bit) (eq encoding :utf-8))
              "requires eight-bit input; subject is configured for UTF-8")
             ((and identity
                   (eq :resolved (getf (behaviour-requires-config behaviour) :identity-standard))
@@ -1622,7 +1639,7 @@
          (tests (resolved-tests entry))
          (required (behaviour-required behaviour))
          (detection (behaviour-detection behaviour))
-         (inapplicable (subject-applicability-note entry subject)))
+         (inapplicable (subject-applicability-note entry subject version)))
     (multiple-value-bind (results probe-after)
         (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
           (cond (inapplicable

@@ -483,7 +483,8 @@
 
 (defun human-observation (observed)
   (let ((kind (and (consp observed) (first observed))))
-    (cond ((eq kind :input) (human-input-observation observed))
+    (cond ((eq kind :ordered-replies) (escaped-input-octets (getf (rest observed) :bytes)))
+          ((eq kind :input) (human-input-observation observed))
           ((eq kind :cursor)
            (format nil "row ~D, column ~D" (second observed) (third observed)))
           ((and (eq kind :reply) (rest observed))

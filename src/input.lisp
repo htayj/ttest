@@ -1,8 +1,5 @@
 (in-package #:ttest)
 
-(defun input-parser-complete-p (parser)
-  (and (eq (reply-parser-state parser) :ground) (zerop (reply-parser-utf8-remaining parser))))
-
 (defun input-controls (octets)
   (let* ((parser (make-reply-parser)) (controls (feed-parser parser octets)))
     (when (and (input-parser-complete-p parser)

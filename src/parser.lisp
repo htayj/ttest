@@ -335,3 +335,6 @@
       (:esc (format nil "ESC ~A" header))
       (:c0 (symbol-name payload))
       (:text (prin1-to-string payload)))))
+
+(defun input-parser-complete-p (parser)
+  (and (eq (reply-parser-state parser) :ground) (zerop (reply-parser-utf8-remaining parser))))

@@ -389,7 +389,7 @@
          (:expect-grid '(:grid))
          (:expect-glyph (if (some #'glyph-scaled-clause-p (rest step-form)) '(:glyph-scaled) '(:glyph)))
          (:expect-cursor '(:cpr))
-         ((:expect-reply :expect-no-reply) '(:reply)))))
+         ((:expect-reply :expect-no-reply :expect-before-fence) '(:reply)))))
 
 (defparameter *low-level-report-routes* '(:decrqm :decrqss :decrqpsr))
 

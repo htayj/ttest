@@ -57,6 +57,28 @@
                                           (make-hash-table :test 'equal) nil subject))))
       (is eq :fail (t::result-outcome result)))))
 
+(define-test keyboard-stack-capacity-requires-audited-version
+  :parent runner
+  (let* ((behaviour (runner-behaviour "s/k/evict"))
+         (entry (runner-resolved behaviour (runner-case "s/k/evict#case" '((:send (:csi "?" #\u))))))
+         (note "independently audited matching keyboard stack capacity"))
+    (setf (t::behaviour-requires-config behaviour) '(:keyboard-stack-capacity 8))
+    (is eq nil (t::subject-applicability-note entry (t::make-subject :id "kitty") "0.50.0"))
+    (is eq nil (t::subject-applicability-note entry (t::make-subject :id "ghostty-vt") "0.1.0-unstable-2026-08-06"))
+    (dolist (case '(("kitty" "0.49.0") ("kitty" nil) ("alacritty" "0.17.0") ("ghostty" "0.1.0-unstable-2026-08-06")
+                    ("foot" "1.25.0")))
+      (true (search note (t::subject-applicability-note entry (t::make-subject :id (first case)) (second case)))))
+    (setf (t::behaviour-requires-config behaviour) '(:keyboard-stack-capacity 4096))
+    (is eq nil (t::subject-applicability-note entry (t::make-subject :id "alacritty") "0.17.0"))
+    (true (search note (t::subject-applicability-note entry (t::make-subject :id "kitty") "0.50.0")))
+    (setf (t::behaviour-requires-config behaviour) '(:keyboard-stack-capacity 8))
+    (let ((result (first (t::run-behaviour (make-fake-session) entry *runner-probe*
+                                          (make-hash-table :test 'equal) "0.17.0"
+                                          (t::make-subject :id "alacritty")))))
+      (is eq :not-applicable (t::result-outcome result))
+      (true (search note (t::result-note result)))
+      (is = 0 (length (t::result-transcript result))))))
+
 (define-test via-falls-back-only-after-unavailable-read-only-observation
   :parent runner
   (let ((session (make-reporting-session :status '(("m" 0 "")))))

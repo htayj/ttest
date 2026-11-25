@@ -273,3 +273,24 @@
     (when (<= 1 row (length rows))
       (string-right-trim " " (apply #'concatenate 'string
                                     (coerce (svref rows (1- row)) 'list))))))
+
+(defgeneric transport-read-chunk (transport timeout))
+
+(defmethod transport-read-chunk (transport timeout)
+  (transport-read transport timeout))
+
+(defmethod transport-read-chunk ((transport tty-transport) timeout)
+  (let ((buffer (make-array 4096 :element-type 'octet))
+        (fd (tty-open-fd transport))
+        (deadline (deadline-after timeout)))
+    (loop
+      (multiple-value-bind (count errno)
+          (sb-sys:with-pinned-objects (buffer)
+            (sb-unix:unix-read fd (sb-sys:vector-sap buffer) (length buffer)))
+        (cond ((and count (plusp count)) (return (subseq buffer 0 count)))
+              ((or count (member errno (list sb-posix:eagain sb-posix:eintr)))
+               (unless (and (plusp (seconds-until deadline))
+                            (sb-sys:wait-until-fd-usable fd :input (seconds-until deadline) nil))
+                 (return (empty-octets))))
+              (t (transport-failure "Read from ~A failed: ~A" (tty-transport-path transport)
+                                    (sb-int:strerror errno))))))))
