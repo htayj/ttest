@@ -720,7 +720,7 @@
 
 (defparameter *input-step-kinds* '(:press :paste :mouse :focus :resize :expect-input))
 
-(defparameter *input-keys*
+(defparameter *original-input-keys*
   (append (loop for code from (char-code #\A) to (char-code #\Z)
                 collect (intern (string (code-char code)) :keyword))
           (loop for n below 10 append
@@ -731,8 +731,13 @@
             :page-up :page-down :kp-enter :kp-add :kp-subtract :kp-multiply :kp-divide :kp-decimal
             :shift-left :control-left :alt-left :super-left)))
 
-(defun input-modifiers-p (mods)
-  (and (proper-list-p mods) (subsetp mods '(:shift :control :alt :super))
+(defparameter *input-keys*
+  (union *original-input-keys*
+         (append (mapcar #'first *kitty-functional-keys*) (mapcar #'first *kitty-us-text-keys*))))
+
+(defun input-modifiers-p (mods &optional extended-p)
+  (and (proper-list-p mods)
+       (subsetp mods (if extended-p '(:shift :control :alt :super :hyper :meta) '(:shift :control :alt :super)))
        (= (length mods) (length (remove-duplicates mods)))))
 
 (defun cell-region-p (region)
@@ -777,7 +782,7 @@
         (case (first form)
           (:press (and (member (first args) *input-keys*)
                        (recognized-plist-p (rest args) '(:mods :event))
-                       (input-modifiers-p (getf (rest args) :mods))
+                       (input-modifiers-p (getf (rest args) :mods) t)
                        (member (getf (rest args) :event :tap) '(:tap :down :up :repeat))))
           (:paste (and (input-text-p (first args))
                        (recognized-plist-p (rest args) '(:selection))

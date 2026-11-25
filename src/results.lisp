@@ -764,6 +764,15 @@
     (ironclad:byte-array-to-hex-string
      (ironclad:digest-sequence :sha256 (sb-ext:string-to-octets text :external-format :utf-8)))))
 
+(defun case-extended-key-stimuli (case)
+  (loop for step in (append (ttest-case-setup case) (ttest-case-steps case))
+        when (eq :input (first step)) append
+          (loop for action in (rest step)
+                when (and (eq :press (first action))
+                          (or (not (member (second action) *original-input-keys*))
+                              (intersection (getf (cddr action) :mods) '(:hyper :meta))))
+                  collect (list (second action) (getf (cddr action) :mods)))))
+
 (defun e2e-resolve-cases (catalog standard-id &key include-draft max-level subject selected)
   (let* ((entries (remove-if-not
                    (lambda (entry)
@@ -797,14 +806,16 @@
     (loop for entry in (order-by-assumptions entries)
           for behaviour = (resolved-behaviour entry)
           append (loop for case in (resolved-tests entry)
-                       collect (list :id (ttest-case-id case) :behaviour (behaviour-id behaviour)
+                       for stimuli = (case-extended-key-stimuli case)
+                       collect (list* :id (ttest-case-id case) :behaviour (behaviour-id behaviour)
                                      :source-hash (e2e-case-source-hash entry case)
                                      :snapshots (loop for step in (append (ttest-case-setup case) (ttest-case-steps case))
                                                       when (member (first step) '(:snapshot :expect-golden))
                                                         collect (or (getf (rest step) :name) "default"))
                                      :assumes (loop for id in (behaviour-assumes behaviour)
                                                     append (or (gethash id by-behaviour)
-                                                               (control-fail "Selected prerequisite ~A is unavailable" id))))))))
+                                                               (control-fail "Selected prerequisite ~A is unavailable" id)))
+                                     (when stimuli (list :extended-key-stimuli stimuli)))))))
 
 (defun assumption-skip-p (result)
   (and (eq :unobservable (result-outcome result))

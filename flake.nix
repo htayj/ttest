@@ -106,6 +106,13 @@
             pkgs.libghostty-vt
           ];
 
+          TTEST_TERMINFO_TPUT = "${pkgs.lib.getBin pkgs.ncurses}/bin/tput";
+          TTEST_TERMINFO_NCURSES = "${pkgs.ncurses}/share/terminfo";
+          TTEST_TERMINFO_KITTY = "${pkgs.kitty.terminfo}/share/terminfo";
+          TTEST_TERMINFO_ALACRITTY = "${pkgs.alacritty.terminfo}/share/terminfo";
+          TTEST_TERMINFO_GHOSTTY = "${pkgs.ghostty.terminfo}/share/terminfo";
+          TTEST_TERMINFO_FOOT = "${pkgs.foot.terminfo}/share/terminfo";
+          TTEST_TERMINFO_WEZTERM = "${pkgs.wezterm.terminfo}/share/terminfo";
           TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
           TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
           TTEST_E2E_FONTCONFIG = "${e2eFonts pkgs}/fonts.conf";
