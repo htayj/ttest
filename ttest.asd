@@ -60,7 +60,7 @@
   :depends-on ("ttest/e2e")
   :serial t
   :components ((:file "src/e2e/bell-fixture") (:file "src/e2e/bell-admission")
-               (:file "src/e2e/adapters/plan9port-9term")))
+               (:file "src/e2e/adapters/plan9port-9term") (:file "src/e2e/adapters/acme-win")))
 
 (defsystem "ttest/linux-pilot"
   :description "Non-voting Linux VT gate discriminators"
@@ -90,6 +90,7 @@
                              (:file "linux-vt-transport")
                              (:file "bell-admission")
                              (:file "bell-9term")
+                             (:file "bell-acme")
                              (:file "scorecard")
                              (:file "report")
                              (:file "pixels")
