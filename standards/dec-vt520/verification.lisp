@@ -65,7 +65,7 @@
               (:subject :xterm-520 :run "pairs/2026-11-22T211236Z-b63d/run" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-22T233538Z-edf7/run")
               (:subject :xterm-525 :run "pairs/2026-11-22T233538Z-edf7/run" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520" :historical-only "dec-vt520/level/decscl-sixty-five-selects-level-five#report: unobservable (assumes dec-vt320/reports/decrqss-reports-conformance-level, which came out unobservable); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
@@ -108,7 +108,7 @@
               (:subject :xterm-520 :run "pairs/2026-11-22T222500Z-479a/run" :outcome :pass :tier 2)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :refused-by-policy :tier 1 :superseded-by "pairs/2026-11-22T233538Z-edf7/run")
               (:subject :xterm-525 :run "pairs/2026-11-22T233538Z-edf7/run" :max-level 5 :outcome :refused-by-policy :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unsupported :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520" :historical-only "dec-vt520/modes/decncsm-keeps-screen-on-column-change#keeps-text: unsupported (detection: DECRQM says ?95 is not recognised (0)); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unsupported :tier 1))
   :status :verified-provisional
   :notes "Final-run review: removed private mode 40 mutations, relying on the reference subject's c132 permission instead. The fresh complete VT520 run passes this behaviour and the subsequent DECCOLM width/erase tests; the old cleanup disabled column switching and caused their failures. Source rule unchanged.")
@@ -167,7 +167,7 @@
               (:subject :xterm-520 :run "pairs/2026-11-22T211236Z-b63d/run" :max-level 5 :outcome :pass :tier 1)
               (:subject :xterm-525 :run "run-2026-11-15T221942Z" :max-level 5 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-22T233538Z-edf7/run")
               (:subject :xterm-525 :run "pairs/2026-11-22T233538Z-edf7/run" :max-level 5 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
+              (:subject :ghostty-vt :run "run-2026-11-15T222037Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520" :historical-only "dec-vt320/level/da1-keeps-level-three-after-decscl#vt100-mode: unobservable (assumes dec-vt220/level/decscl-performs-soft-reset, which came out fail); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 

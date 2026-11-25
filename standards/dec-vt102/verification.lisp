@@ -157,7 +157,7 @@
               (:subject :xterm-102 :run "pairs/2026-11-21T191124Z-f6db/run" :max-level 1 :outcome :pass :tier 1)
               (:subject :ghostty-vt :run "run-2026-11-15T221131Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
   (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :fail :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :fail :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-15T221107Z" :outcome :fail :tier 1 :historical-only "not-applicable by identity: subject identifies as dec-vt420 in dec-vt102 scope (history failed on the VT420 reply)"))
   :status :verified-provisional
   :notes "Record for the dec-vt102 override of the M0 behaviour (§5.5): stand-in pass only, so :verified-provisional. ghostty-vt answers a VT220-class DA1 and so fails the VT102 identity it claims; that is the subject's choice, not a doubt about the rule.")
 

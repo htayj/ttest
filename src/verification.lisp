@@ -39,7 +39,10 @@
   entry)
 
 (defun parse-reference-entry (entry file form)
-  (check-plist entry '(:subject :run :max-level :outcome :tier :notes :superseded-by :glyph-anchor) file form)
+  (check-plist entry '(:subject :run :max-level :outcome :tier :notes :superseded-by :glyph-anchor :historical-only) file form)
+  (multiple-value-bind (key reason) (get-properties entry '(:historical-only))
+    (when (and key (not (and (stringp reason) (plusp (length (string-trim '(#\Space #\Tab #\Newline #\Return) reason))))))
+      (data-fail file form ":historical-only needs a reviewed reason")))
   (let ((replacement (getf entry :superseded-by)))
     (when (and replacement
                (not (and (stringp replacement) (e2e-safe-relative-path-p replacement)
@@ -108,13 +111,16 @@
   (let ((subject (gethash subject-id (catalog-subjects catalog))))
     (and subject (equal "xterm" (subject-program subject)))))
 
+(defun active-reference-entry-p (entry)
+  (not (or (getf entry :superseded-by) (getf entry :historical-only))))
+
 (defun reference-outcomes (record subject-test)
   (loop for entry in (verification-record-reference record)
-        when (and (not (getf entry :superseded-by)) (funcall subject-test (getf entry :subject)))
+        when (and (active-reference-entry-p entry) (funcall subject-test (getf entry :subject)))
           collect entry))
 
 (defun passing-entry-p (entry &optional catalog record)
-  (and (not (getf entry :superseded-by)) (eq :pass (getf entry :outcome))
+  (and (active-reference-entry-p entry) (eq :pass (getf entry :outcome))
        (or (<= (getf entry :tier) 2)
            (and catalog record (getf entry :glyph-anchor)
                 (let* ((path (run-file-for (catalog-root catalog) entry))
@@ -384,11 +390,16 @@
 (defun run-level (run)
   (or (run-max-level run) (getf (run-probe run) :max-level)))
 
+(defun recorded-draft-scope (run)
+  (getf (getf (run-e2e run) :pins) :include-draft :unrecorded))
+
 (defun reference-replacement-covers-p (original replacement behaviour)
-  (let ((cases (reference-case-ids original behaviour)))
+  (let ((cases (reference-case-ids original behaviour))
+        (draft-scope (recorded-draft-scope original)))
     (and cases (equal (run-subject original) (run-subject replacement))
          (equal (run-standard-id original) (run-standard-id replacement))
          (equal (run-level original) (run-level replacement))
+         (or (eq :unrecorded draft-scope) (eql draft-scope (recorded-draft-scope replacement)))
          (subsetp cases (reference-case-ids replacement behaviour) :test #'equal))))
 
 (defun reference-replacement-problem (root file id entry entries read-reference hash-file)
@@ -405,6 +416,8 @@
           ((not replacement) (format nil "supersession of ~A run ~A lacks active replacement ~A"
                                      subject (getf entry :run) name))
           ((stale-reason root file id replacement read-reference hash-file))
+          ((getf replacement :historical-only)
+           (format nil "~A run ~A is historical-only and cannot supersede ~A" subject name (getf entry :run)))
           (t
            (let* ((new (funcall read-reference (run-file-for root replacement)))
                   (derived (second (assoc id (reference-entries-from-run new name) :test #'equal)))
@@ -442,7 +455,7 @@
 (defun stale-records (catalog root)
   (call-with-reference-readers root
     (lambda (read-reference hash-file)
-      (let ((stale nil) (historical nil))
+      (let ((stale nil) (historical nil) (disposed 0))
         (loop for record in (catalog-verifications catalog)
               for id = (verification-record-behaviour record)
               for file = (gethash id (catalog-locations catalog))
@@ -453,17 +466,24 @@
                          (reason (if replacement
                                      (reference-replacement-problem root file id entry entries read-reference hash-file)
                                      (stale-reason root file id entry read-reference hash-file)))
-                         (standard (verification-record-standard record)))
-                    (cond (reason (push (list id standard reason) stale))
+                         (standard (verification-record-standard record))
+                         (disposition (getf entry :historical-only)))
+                    (cond (disposition
+                           (incf disposed)
+                           (push (list id standard
+                                       (format nil "historical-only ~A run ~A: ~A~@[; stale gate: ~A~]"
+                                               (getf entry :subject) (getf entry :run) disposition reason))
+                                 stale))
+                          (reason (push (list id standard reason) stale))
                           (replacement
                            (push (list id standard (format nil "historical ~A run ~A; superseded by ~A"
                                                           (getf entry :subject) (getf entry :run) replacement))
                                  historical))))))
-        (values (nreverse stale) (nreverse historical))))
+        (values (nreverse stale) (nreverse historical) disposed)))
     catalog))
 
 (defun current-reference-p (root file id entry entries read-reference hash-file)
-  (and file (not (getf entry :superseded-by))
+  (and file (active-reference-entry-p entry)
        (not (stale-reason root file id entry read-reference hash-file))
        (let* ((name (getf entry :run))
               (run (funcall read-reference (run-file-for root entry)))
