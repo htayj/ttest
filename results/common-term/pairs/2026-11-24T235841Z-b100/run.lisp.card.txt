@@ -1,7 +1,8 @@
-ttest scorecard: common-term 0-unstable-2026-11-23-e824670 against ecma-48
-run 2026-11-24T001533Z-75b3  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog f0644bff94c0093958035dfa23dad1efd034c324
+ttest scorecard: common-term 0-unstable-2026-11-24-8bfc651 against ecma-48
+run 2026-11-24T235841Z-b100  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 4af067e57cbb1a76b4858ca12c7fd86385e5e3b1
+Scope: cross-check only. The same person owns and maintains ttest and common-term.
 probe: DA1 ?1;2c  DA2 >1;10;0c  XTVERSION nerimux lispterm/nerimux-0.4.0  geometry 24×80 (18t)
-wire claims (reported, not scored): DA1 ?1;2c (DEC Level 1)
+device attributes (reported, not scored): DA1 ?1;2c (DEC Level 1)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
 
 headline set (verified)

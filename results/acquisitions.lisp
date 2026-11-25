@@ -439,7 +439,7 @@
 ("alacritty/pairs/2026-11-17T102132Z-7840/run.lisp" :pair :cross-check)
 ("alacritty/pairs/2026-11-17T102158Z-8984/run.lisp" :pair :cross-check)
 ("alacritty/pairs/2026-11-17T102224Z-ea23/run.lisp" :pair :cross-check)
-("common-term/pairs/2026-11-24T001533Z-75b3/run.lisp" :pair :cross-check)
+("common-term/pairs/2026-11-24T235841Z-b100/run.lisp" :pair :cross-check)
 ("common-term/pairs/2026-11-24T024812Z-ecac/run.lisp" :pair :cross-check)
 ("common-term/pairs/2026-11-24T025919Z-0252/run.lisp" :pair :cross-check)
 ("common-term/pairs/2026-11-24T031755Z-ec7b/run.lisp" :pair :cross-check)
