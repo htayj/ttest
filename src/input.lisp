@@ -114,10 +114,17 @@
     (:mouse (if (eq (first (getf action :at)) :pixel) :mouse-pixel :mouse))
     (:focus :focus) (:resize :resize)))
 
+(defgeneric transport-action-unavailable-reason (transport action)
+  (:documentation "Why this transport cannot express ACTION before any input is sent, or NIL.")
+  (:method (transport action)
+    (declare (ignore transport action))
+    nil))
+
 (defun input-action-unavailable (session action)
-  (let ((controller (session-controller session))
-        (transport (session-transport session))
-        (capability (input-action-capability action)))
+  (let* ((controller (session-controller session))
+         (transport (session-transport session))
+         (capability (input-action-capability action))
+         (inexpressible (and (null controller) (transport-action-unavailable-reason transport action))))
     (cond
       ((and controller capability (not (control-capability-p controller capability)))
        (list :status :unavailable :capability capability
@@ -128,7 +135,8 @@
       ((and (null controller) capability
             (not (member capability (transport-input-capabilities transport))))
        (list :status :unavailable :capability capability
-             :reason (format nil "Library input capability ~S is unavailable" capability))))))
+             :reason (format nil "Library input capability ~S is unavailable" capability)))
+      (inexpressible (list :status :unavailable :capability capability :reason inexpressible)))))
 
 (defun input-verified-key-ack (ack)
   (let ((observed (getf ack :observed)))

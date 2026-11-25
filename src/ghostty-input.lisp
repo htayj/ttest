@@ -154,172 +154,201 @@
     (dolist (mod mods mask)
       (setf mask (logior mask (ecase mod (:shift 1) (:control 2) (:alt 4) (:super 8)))))))
 
-(defparameter *ghostty-key-codes*
-  '(
-    (:digit-0 . 6)
-    (:digit-1 . 7)
-    (:digit-2 . 8)
-    (:digit-3 . 9)
-    (:digit-4 . 10)
-    (:digit-5 . 11)
-    (:digit-6 . 12)
-    (:digit-7 . 13)
-    (:digit-8 . 14)
-    (:digit-9 . 15)
-    (:a . 20)
-    (:b . 21)
-    (:c . 22)
-    (:d . 23)
-    (:e . 24)
-    (:f . 25)
-    (:g . 26)
-    (:h . 27)
-    (:i . 28)
-    (:j . 29)
-    (:k . 30)
-    (:l . 31)
-    (:m . 32)
-    (:n . 33)
-    (:o . 34)
-    (:p . 35)
-    (:q . 36)
-    (:r . 37)
-    (:s . 38)
-    (:t . 39)
-    (:u . 40)
-    (:v . 41)
-    (:w . 42)
-    (:x . 43)
-    (:y . 44)
-    (:z . 45)
-    (:alt-left . 51)
-    (:backspace . 53)
-    (:control-left . 56)
-    (:enter . 58)
-    (:super-left . 59)
-    (:shift-left . 61)
-    (:space . 63)
-    (:tab . 64)
-    (:delete . 68)
-    (:end . 69)
-    (:home . 71)
-    (:insert . 72)
-    (:page-down . 73)
-    (:page-up . 74)
-    (:down . 75)
-    (:left . 76)
-    (:right . 77)
-    (:up . 78)
-    (:kp-0 . 80)
-    (:kp-1 . 81)
-    (:kp-2 . 82)
-    (:kp-3 . 83)
-    (:kp-4 . 84)
-    (:kp-5 . 85)
-    (:kp-6 . 86)
-    (:kp-7 . 87)
-    (:kp-8 . 88)
-    (:kp-9 . 89)
-    (:kp-add . 90)
-    (:kp-decimal . 95)
-    (:kp-divide . 96)
-    (:kp-enter . 97)
-    (:kp-multiply . 104)
-    (:kp-subtract . 107)
-    (:escape . 120)
-    (:f1 . 121)
-    (:f2 . 122)
-    (:f3 . 123)
-    (:f4 . 124)
-    (:f5 . 125)
-    (:f6 . 126)
-    (:f7 . 127)
-    (:f8 . 128)
-    (:f9 . 129)
-    (:f10 . 130)
-    (:f11 . 131)
-    (:f12 . 132)
-    (:f13 . 133)
-    (:f14 . 134)
-    (:f15 . 135)
-    (:f16 . 136)
-    (:f17 . 137)
-    (:f18 . 138)
-    (:f19 . 139)
-    (:f20 . 140)
-    (:f21 . 141)
-    (:f22 . 142)
-    (:f23 . 143)
-    (:f24 . 144)
-    (:f25 . 145)))
+(defparameter *ghostty-header-revision* "22d13172cde98a0a4dda05d3d6a3fcb0dd8ed018")
 
-(defun ghostty-key-text (key mods)
-  (let* ((name (symbol-name key))
-         (base (cond ((= (length name) 1) (char-downcase (char name 0)))
-                     ((and (= (length name) 7) (string= name "DIGIT-" :end1 6)) (char name 6))
-                     ((eq key :space) #\Space)
-                     ((and (= (length name) 4) (string= name "KP-" :end1 3)
-                           (digit-char-p (char name 3))) (char name 3))
-                     (t (case key (:kp-enter #\Return) (:kp-add #\+)
-                              (:kp-subtract #\-) (:kp-multiply #\*)
-                              (:kp-divide #\/) (:kp-decimal #\.))))))
-    (when base
-      (values (string (if (member :shift mods)
-                          (if (digit-char-p base)
-                              (char ")!@#$%^&*(" (digit-char-p base))
-                              (char-upcase base))
-                          base))
-              (char-code base)))))
+(defparameter *ghostty-key-enum*
+  '(:unidentified :backquote :backslash :bracket-left :bracket-right :comma
+    :digit-0 :digit-1 :digit-2 :digit-3 :digit-4 :digit-5 :digit-6 :digit-7 :digit-8 :digit-9
+    :equal :intl-backslash :intl-ro :intl-yen
+    :a :b :c :d :e :f :g :h :i :j :k :l :m :n :o :p :q :r :s :t :u :v :w :x :y :z
+    :minus :period :quote :semicolon :slash
+    :alt-left :alt-right :backspace :caps-lock :context-menu :control-left :control-right :enter
+    :meta-left :meta-right :shift-left :shift-right :space :tab :convert :kana-mode :non-convert
+    :delete :end :help :home :insert :page-down :page-up
+    :arrow-down :arrow-left :arrow-right :arrow-up
+    :num-lock :numpad-0 :numpad-1 :numpad-2 :numpad-3 :numpad-4 :numpad-5 :numpad-6 :numpad-7
+    :numpad-8 :numpad-9 :numpad-add :numpad-backspace :numpad-clear :numpad-clear-entry
+    :numpad-comma :numpad-decimal :numpad-divide :numpad-enter :numpad-equal :numpad-memory-add
+    :numpad-memory-clear :numpad-memory-recall :numpad-memory-store :numpad-memory-subtract
+    :numpad-multiply :numpad-paren-left :numpad-paren-right :numpad-subtract :numpad-separator
+    :numpad-up :numpad-down :numpad-right :numpad-left :numpad-begin :numpad-home :numpad-end
+    :numpad-insert :numpad-delete :numpad-page-up :numpad-page-down
+    :escape :f1 :f2 :f3 :f4 :f5 :f6 :f7 :f8 :f9 :f10 :f11 :f12 :f13 :f14 :f15 :f16 :f17 :f18
+    :f19 :f20 :f21 :f22 :f23 :f24 :f25 :fn :fn-lock :print-screen :scroll-lock :pause
+    :browser-back :browser-favorites :browser-forward :browser-home :browser-refresh
+    :browser-search :browser-stop :eject :launch-app-1 :launch-app-2 :launch-mail
+    :media-play-pause :media-select :media-stop :media-track-next :media-track-previous
+    :power :sleep :audio-volume-down :audio-volume-mute :audio-volume-up :wake-up
+    :copy :cut :paste))
+
+(defparameter *ghostty-key-map*
+  (append
+   (loop for char across "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+         for key = (intern (string char) :keyword) collect (cons key key))
+   (loop for n below 10
+         for digit = (intern (format nil "DIGIT-~D" n) :keyword)
+         collect (cons digit digit)
+         collect (cons (intern (format nil "KP-~D" n) :keyword) (intern (format nil "NUMPAD-~D" n) :keyword)))
+   (loop for n from 1 to 25 for key = (intern (format nil "F~D" n) :keyword) collect (cons key key))
+   '((:space . :space) (:tab . :tab) (:enter . :enter) (:escape . :escape) (:backspace . :backspace)
+     (:up . :arrow-up) (:down . :arrow-down) (:left . :arrow-left) (:right . :arrow-right)
+     (:home . :home) (:end . :end) (:insert . :insert) (:delete . :delete)
+     (:page-up . :page-up) (:page-down . :page-down)
+     (:kp-enter . :numpad-enter) (:kp-add . :numpad-add) (:kp-subtract . :numpad-subtract)
+     (:kp-multiply . :numpad-multiply) (:kp-divide . :numpad-divide) (:kp-decimal . :numpad-decimal)
+     (:kp-equal . :numpad-equal) (:kp-separator . :numpad-separator)
+     (:kp-left . :numpad-left) (:kp-right . :numpad-right) (:kp-up . :numpad-up) (:kp-down . :numpad-down)
+     (:kp-page-up . :numpad-page-up) (:kp-page-down . :numpad-page-down)
+     (:kp-home . :numpad-home) (:kp-end . :numpad-end) (:kp-insert . :numpad-insert)
+     (:kp-delete . :numpad-delete) (:kp-begin . :numpad-begin)
+     (:shift-left . :shift-left) (:shift-right . :shift-right)
+     (:control-left . :control-left) (:control-right . :control-right)
+     (:alt-left . :alt-left) (:alt-right . :alt-right)
+     (:super-left . :meta-left) (:super-right . :meta-right)
+     (:caps-lock . :caps-lock) (:num-lock . :num-lock) (:scroll-lock . :scroll-lock)
+     (:print-screen . :print-screen) (:pause . :pause) (:menu . :context-menu)
+     (:media-play-pause . :media-play-pause) (:media-stop . :media-stop)
+     (:media-track-next . :media-track-next) (:media-track-previous . :media-track-previous)
+     (:lower-volume . :audio-volume-down) (:raise-volume . :audio-volume-up)
+     (:mute-volume . :audio-volume-mute)
+     (:grave . :backquote) (:minus . :minus) (:equal . :equal) (:bracket-left . :bracket-left)
+     (:bracket-right . :bracket-right) (:backslash . :backslash) (:semicolon . :semicolon)
+     (:apostrophe . :quote) (:comma . :comma) (:period . :period) (:slash . :slash))))
+
+(defparameter *ghostty-inexpressible-keys*
+  (append (loop for n from 26 to 35 collect (intern (format nil "F~D" n) :keyword))
+          '(:media-play :media-pause :media-reverse :media-fast-forward :media-rewind :media-record
+            :hyper-left :hyper-right :meta-left :meta-right :iso-level3-shift :iso-level5-shift)))
+
+(defparameter *ghostty-key-codes*
+  (loop for (key . name) in *ghostty-key-map*
+        collect (cons key (or (position name *ghostty-key-enum*)
+                              (error "No GhosttyKey ~S for ~S" name key)))))
+
+(defparameter *ghostty-mod-bits*
+  '((:shift . 1) (:control . 2) (:alt . 4) (:super . 8) (:caps-lock . 16) (:num-lock . 32)))
+
+(defparameter *ghostty-mod-side-bits* '((:shift . 64) (:control . 128) (:alt . 256) (:super . 512)))
+
+(defparameter *ghostty-modifier-keys*
+  '((:shift-left :shift nil) (:shift-right :shift t) (:control-left :control nil)
+    (:control-right :control t) (:alt-left :alt nil) (:alt-right :alt t)
+    (:super-left :super nil) (:super-right :super t)))
+
+(defun ghostty-key-code (key)
+  (cdr (assoc key *ghostty-key-codes*)))
+
+(defun ghostty-action-inexpressible (action)
+  (case (getf action :kind)
+    (:keyboard-fixture
+     (format nil "The pinned libghostty-vt key API (~A) takes layout, keymap and repeat from its caller; no ~(~A~) fixture is defined on the library route"
+             (subseq *ghostty-header-revision* 0 8) (getf action :name)))
+    (:press
+     (let ((key (getf action :key))
+           (extra (remove-if-not (lambda (mod) (member mod '(:hyper :meta))) (getf action :mods))))
+       (cond ((not (ghostty-key-code key))
+              (format nil "No GhosttyKey for ~(~A~) in the pinned libghostty-vt header (~A)"
+                      key (subseq *ghostty-header-revision* 0 8)))
+             ((member key '(:caps-lock :num-lock))
+              (format nil "The library has no lock state outside the lock compound action; ~(~A~) is pressed only through :locks"
+                      key))
+             (extra
+              (format nil "GhosttyMods in the pinned libghostty-vt header (~A) has no ~{~(~A~)~^ or ~} bit"
+                      (subseq *ghostty-header-revision* 0 8) extra)))))))
+
+(defmethod transport-action-unavailable-reason ((transport ghostty-vt-transport) action)
+  (declare (ignore transport))
+  (ghostty-action-inexpressible action))
+
+(defun ghostty-mod-mask (mods)
+  (loop for (mod . bit) in *ghostty-mod-bits* when (member mod mods) sum bit))
+
+(defun ghostty-key-event-mods (transport key mods action locks)
+  (let ((sources (append (mapcar (lambda (mod) (cons mod nil)) mods)
+                         (loop for (held) in (ghostty-vt-held-keys transport)
+                               for row = (assoc held *ghostty-modifier-keys*)
+                               when row collect (cons (second row) (third row)))
+                         (let ((row (assoc key *ghostty-modifier-keys*)))
+                           (when (and row (/= action 0)) (list (cons (second row) (third row))))))))
+    (+ (ghostty-mod-mask (append (mapcar #'car sources) locks))
+       (loop for (mod . bit) in *ghostty-mod-side-bits*
+             for from = (remove mod sources :key #'car :test-not #'eq)
+             when (and from (every #'cdr from)) sum bit))))
+
+(defun ghostty-key-text (key shift caps)
+  (let ((row (assoc key *kitty-us-text-keys*))
+        (keypad (cdr (assoc key *kitty-keypad-equivalents*))))
+    (cond (row
+           (destructuring-bind (unshifted shifted) (rest row)
+             (let ((letter (alpha-char-p unshifted)))
+               (values (string (if (if letter (not (eq (not shift) (not caps))) shift) shifted unshifted))
+                       (char-code unshifted)
+                       (append (when (and shift (char/= unshifted shifted)) '(:shift))
+                               (when (and caps letter) '(:caps-lock)))))))
+          ((characterp keypad) (values (string keypad) (char-code keypad) nil)))))
 
 (defun ghostty-effective-modifiers (transport mods)
   (remove-duplicates
    (append mods
            (loop for (key) in (ghostty-vt-held-keys transport)
-                 for mod = (case key (:shift-left :shift) (:control-left :control)
-                                      (:alt-left :alt) (:super-left :super))
-                 when mod collect mod))))
+                 for row = (assoc key *ghostty-modifier-keys*)
+                 when row collect (second row)))))
 
-(defun ghostty-inject-key-event (transport key mods action)
-  (setf mods (ghostty-effective-modifiers transport mods))
-  (with-ghostty-handle (encoder %ghostty-key-encoder-new %ghostty-key-encoder-free
-                                "creating a key encoder")
-    (with-ghostty-handle (event %ghostty-key-event-new %ghostty-key-event-free
-                              "creating a key event")
-      (%ghostty-key-options encoder (ghostty-open-terminal transport))
-      (%ghostty-key-code event (or (cdr (assoc key *ghostty-key-codes*))
-                                  (transport-failure "Unknown library key ~S" key)))
-      (%ghostty-key-action event action)
-      (%ghostty-key-mods event (ghostty-modifiers mods))
-      (%ghostty-key-consumed-mods event 0)
-      (multiple-value-bind (text unshifted) (ghostty-key-text key mods)
-        (when text
-          (cffi:with-foreign-string (utf8 text :encoding :utf-8)
-            (%ghostty-key-utf8 event utf8 (length text))
-            (%ghostty-key-unshifted event unshifted)
-            (ghostty-queue-input transport
-                                 (lambda (buffer size written)
-                                   (%ghostty-key-encode encoder event buffer size written)))))
-        (unless text
-          (ghostty-queue-input transport
-                               (lambda (buffer size written)
-                                 (%ghostty-key-encode encoder event buffer size written))))))))
+(defun ghostty-inject-key-event (transport key mods action &optional locks explicit-text)
+  (let* ((code (or (ghostty-key-code key) (transport-failure "Unknown library key ~S" key)))
+         (mask (ghostty-key-event-mods transport key mods action locks)))
+    (multiple-value-bind (text unshifted consumed)
+        (if explicit-text
+            (values-list explicit-text)
+            (ghostty-key-text key (logbitp 0 mask) (member :caps-lock locks)))
+      (with-ghostty-handle (encoder %ghostty-key-encoder-new %ghostty-key-encoder-free
+                                    "creating a key encoder")
+        (with-ghostty-handle (event %ghostty-key-event-new %ghostty-key-event-free
+                                  "creating a key event")
+          (%ghostty-key-options encoder (ghostty-open-terminal transport))
+          (%ghostty-key-code event code)
+          (%ghostty-key-action event action)
+          (%ghostty-key-mods event mask)
+          (%ghostty-key-consumed-mods event (ghostty-mod-mask consumed))
+          (let ((octets (if text (sb-ext:string-to-octets text :external-format :utf-8)
+                            (make-array 0 :element-type '(unsigned-byte 8)))))
+            (cffi:with-foreign-object (utf8 :uint8 (max 1 (length octets)))
+              (dotimes (index (length octets))
+                (setf (cffi:mem-aref utf8 :uint8 index) (aref octets index)))
+              (when text (%ghostty-key-utf8 event utf8 (length octets)))
+              (when unshifted (%ghostty-key-unshifted event unshifted))
+              (ghostty-queue-input transport
+                                   (lambda (buffer size written)
+                                     (%ghostty-key-encode encoder event buffer size written))))))))))
 
 (defun ghostty-inject-key (transport action)
-  (let* ((key (getf action :key)) (mods (getf action :mods))
+  (let* ((key (getf action :key)) (mods (getf action :mods)) (locks (getf action :locks))
          (identity (list key mods)) (event (getf action :event :tap))
-         (held (member identity (ghostty-vt-held-keys transport) :test #'equal)))
+         (held (member identity (ghostty-vt-held-keys transport) :test #'equal))
+         (active nil))
     (when (or (and (member event '(:up :repeat)) (not held))
               (and (eq event :down) held))
       (transport-failure "Unmatched library key hold/release"))
-    (ecase event
-      (:tap (ghostty-inject-key-event transport key mods 1)
-            (ghostty-inject-key-event transport key mods 0))
-      (:down (ghostty-inject-key-event transport key mods 1)
-             (push identity (ghostty-vt-held-keys transport)))
-      (:up (ghostty-inject-key-event transport key mods 0)
-           (setf (ghostty-vt-held-keys transport)
-                 (remove identity (ghostty-vt-held-keys transport) :test #'equal)))
-      (:repeat (ghostty-inject-key-event transport key mods 2)))))
+    (when (and locks (not (eq event :tap)))
+      (transport-failure "Library lock compound actions are taps only"))
+    (flet ((tap-lock (lock)
+             (ghostty-inject-key-event transport lock nil 1 active)
+             (ghostty-inject-key-event transport lock nil 0 active)))
+      (dolist (lock locks)
+        (push lock active)
+        (tap-lock lock))
+      (ecase event
+        (:tap (ghostty-inject-key-event transport key mods 1 active)
+              (ghostty-inject-key-event transport key mods 0 active))
+        (:down (ghostty-inject-key-event transport key mods 1)
+               (push identity (ghostty-vt-held-keys transport)))
+        (:up (setf (ghostty-vt-held-keys transport)
+                   (remove identity (ghostty-vt-held-keys transport) :test #'equal :count 1))
+             (ghostty-inject-key-event transport key mods 0))
+        (:repeat (ghostty-inject-key-event transport key mods 2)))
+      (dolist (lock (reverse locks))
+        (setf active (remove lock active))
+        (tap-lock lock)))))
 
 (defun ghostty-mouse-encoder (transport)
   (or (ghostty-vt-mouse-encoder transport)
@@ -424,10 +453,10 @@
   (let* ((kind (getf action :kind))
          (capability (case kind (:press :key) (:mouse :mouse) (:paste :paste)
                           (:focus :focus) (:resize :resize))))
-    (when (getf action :locks)
-      (return-from transport-inject
-        '(:status :unavailable :observed (:input-source :library-api)
-          :reason "Lock compound actions have no admitted library route")))
+    (let ((reason (ghostty-action-inexpressible action)))
+      (when reason
+        (return-from transport-inject
+          (list :status :unavailable :observed '(:input-source :library-api) :reason reason))))
     (when (and capability (not (ghostty-input-available-p capability)))
       (return-from transport-inject
         (list :status :unavailable :observed (list :input-source :library-api)
@@ -457,8 +486,9 @@
                                              (ghostty-vt-cell-height transport)) "resizing the terminal")
                (transport-dimensions transport)))
             (:release-all
-             (dolist (identity (ghostty-vt-held-keys transport))
-               (ghostty-inject-key-event transport (first identity) (second identity) 0))
+             (loop while (ghostty-vt-held-keys transport)
+                   do (destructuring-bind (key mods) (pop (ghostty-vt-held-keys transport))
+                        (ghostty-inject-key-event transport key mods 0)))
              (dolist (button (ghostty-vt-held-buttons transport))
                (ghostty-inject-mouse-event transport '(:at (:cell 1 1)) 1 button))
              (setf (ghostty-vt-held-keys transport) nil (ghostty-vt-held-buttons transport) nil))

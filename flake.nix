@@ -355,6 +355,7 @@
               };
             } // ghosttyVtEnv pkgs // {
               TTEST_CATALOG_REV = self.rev or self.dirtyRev or "uncommitted";
+              TTEST_LIBGHOSTTY_VT_INCLUDE = "${pkgs.libghostty-vt.dev}/include";
               LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.libffi ];
             })
             ''
