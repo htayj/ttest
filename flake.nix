@@ -43,6 +43,10 @@
       ghosttyVtEnv = pkgs: pkgs.lib.optionalAttrs (hasGhosttyVt pkgs) {
         TTEST_LIBGHOSTTY_VT = ghosttyVtLibrary pkgs;
       };
+      bellEnv = pkgs: pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        TTEST_BELL_PLAN9PORT = "${pkgs.plan9port}";
+        TTEST_BELL_XRES = "${pkgs.libxres}/lib/libXRes.so.1";
+      };
     in
     {
       ciImage = commit:
@@ -118,6 +122,7 @@
             pkgs.poppler-utils
             pkgs.ocrmypdf
             pkgs.tesseract
+            pkgs.plan9port
           ] ++ pkgs.lib.optionals (hasGhosttyVt pkgs) [
             pkgs.libghostty-vt
           ] ++ pkgs.lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
@@ -131,7 +136,7 @@
           shellHook = ''
             export CL_SOURCE_REGISTRY="$PWD/"
           '';
-        } // ghosttyVtEnv pkgs // commonTermEngineEnv pkgs);
+        } // ghosttyVtEnv pkgs // commonTermEngineEnv pkgs // bellEnv pkgs);
       } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
         linux-vt-kernel = pkgs.mkShell {
           packages = with pkgs; [ bc bison flex gnumake gnutar gawk gzip jq perl pkg-config xz ];

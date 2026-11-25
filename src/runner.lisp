@@ -155,7 +155,7 @@
   forced-routes
   detection)
 
-(defparameter *runner-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
+(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
 
 (defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
 
@@ -167,6 +167,8 @@
     (or (null max-level) (>= max-level minimum))))
 
 (defun session-routes (session &optional (probe (session-probe-result session)))
+  (when (typep (session-transport session) 'transcript-transport)
+    (return-from session-routes (transcript-routes (session-transport session))))
   (append '(:cpr)
           (and (transport-grid (session-transport session)) '(:grid))
           (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
@@ -1260,6 +1262,7 @@
                  :probe probe
                  :routes (session-routes session probe)))
 
+(defvar *executing-case-id* nil)
 (defvar *case-evidence* nil)
 (defvar *case-visual* nil)
 
@@ -1453,7 +1456,7 @@
       (values probe (format nil "restore failed: ~A" (ttest-error-message condition)) t))))
 
 (defun run-case (session case probe &key (required t) context detection)
-  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil)
+  (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*executing-case-id* (ttest-case-id case))
         (*case-evidence* nil) (*case-visual* nil))
     (session-clear-transcript session)
     (clrhash (session-printer-marks session))

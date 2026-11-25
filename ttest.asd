@@ -29,6 +29,7 @@
                              (:file "glyph")
                              (:file "glyph-scaled")
                              (:file "runner")
+                             (:file "bell-observation")
                              (:file "results")
                              (:file "common-term-engine")
                              (:file "reference-trees")
@@ -55,13 +56,19 @@
   :depends-on ("ttest/linux-vt-admission")
   :components ((:file "src/e2e/linux-vt-transport")))
 
+(defsystem "ttest/bell-admission"
+  :depends-on ("ttest/e2e")
+  :serial t
+  :components ((:file "src/e2e/bell-fixture") (:file "src/e2e/bell-admission")
+               (:file "src/e2e/adapters/plan9port-9term")))
+
 (defsystem "ttest/linux-pilot"
   :description "Non-voting Linux VT gate discriminators"
   :depends-on ("ttest/linux-vt-identity")
   :components ((:file "src/linux-pilot")))
 
 (defsystem "ttest/tests"
-  :depends-on ("ttest/linux-vt" "ttest/linux-pilot" "parachute")
+  :depends-on ("ttest/linux-vt" "ttest/bell-admission" "ttest/linux-pilot" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -81,6 +88,8 @@
                              (:file "linux-pilot")
                              (:file "linux-vt-admission")
                              (:file "linux-vt-transport")
+                             (:file "bell-admission")
+                             (:file "bell-9term")
                              (:file "scorecard")
                              (:file "report")
                              (:file "pixels")
