@@ -317,7 +317,7 @@
       (true (search (format nil "<a id=\"in-dec-vt102\"></a>~%~%## In DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>") da1))
       (true (search "**Fixture VT102 identity**" da1))
       (true (search "*Caveat:* Fixture stand-in." da1))
-      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | summary |" standards))
+      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | how we know | summary |" standards))
       (true (search (format nil "| `ecma-48` | written standard | 0 | draft | [~D](README.md#ecma-48) |"
                             (length (t::own-behaviours catalog "ecma-48")))
                     standards))
@@ -343,6 +343,205 @@
                          collect (or (t::standard-tier (t::find-standard catalog id)) most-positive-fixnum))))
         (is equal (sort (copy-list tiers) #'<) tiers))
       (is equal pages (t::library-pages catalog root library)))))
+
+(defparameter *basis-page-behaviours*
+  '(("position" "Cursor position") ("seen" "Seen on the original") ("suite" "Suite convention")
+    ("nothing" "Unsupported rule") ("contested" "Contested rule") ("stale" "Stale witness")
+    ("unchecked" "Unchecked rule")))
+
+(defparameter *basis-page-doc*
+  '((:doc :vttest-src :where "§4" :states "Moves to the requested position.")))
+
+(defun basis-page-id (slug)
+  (format nil "original/cursor/~A" slug))
+
+(defun basis-page-record (slug &rest fields)
+  `(t::basis :of ,(basis-page-id slug) :audit ,*basis-audit* ,@fields))
+
+(defun basis-page-sidecars (root)
+  (t::write-data-forms
+   (list (basis-page-record "position" :basis :documented
+                            :evidence (append *basis-page-doc* (basis-original-evidence :original-sim "gone"))
+                            :notes "Stated in a later manual of the same family.")
+         (basis-page-record "seen" :basis :observed :evidence (basis-original-evidence))
+         (basis-page-record "suite" :basis :convention
+                            :evidence '((:suite :vttest :source :vttest-src :where "Test 1" :asserts "Rule")
+                                        (:capability "xenl" :source :ncurses-terminfo :entry "vt100")))
+         (basis-page-record "nothing" :finding :unsupported :owner "M5 C9" :ref "No passage found")
+         (basis-page-record "contested" :basis :documented :evidence *basis-page-doc*)
+         (basis-page-record "stale" :basis :observed :evidence (basis-original-evidence :original-sim "gone")))
+   (basis-fixture-file root))
+  (t::write-data-forms
+   (list (basis-page-record "position" :in :description :finding :disputed :owner "M5 C9" :ref "Two manuals differ"))
+   (basis-fixture-file root "description")))
+
+(defun basis-page-fixture (root)
+  (basis-fixture-data root)
+  (t::write-data-forms
+   (loop for (slug title) in *basis-page-behaviours*
+         collect `(t::behaviour :id ,(basis-page-id slug) :origin :original :status :draft :title ,title
+                                :tests ((t::test :slug :one :kind :cursor
+                                                 :steps ((:send (:csi "1;1" #\H)) (:expect-cursor 1 1))))))
+   (merge-pathnames "standards/original/behaviours/cursor.lisp" root))
+  (t::write-data-forms
+   `((t::verification :behaviour ,(basis-page-id "seen") :status :draft
+                      :reference ((:subject :original-sim :run "witness" :outcome :pass :tier 1)))
+     (t::verification :behaviour ,(basis-page-id "contested") :status :draft
+                      :source-audit (:date "2026-11-25" :result :contradicted)))
+   (merge-pathnames "standards/original/verification.lisp" root))
+  (let ((*basis-fixture-id* (basis-page-id "seen")))
+    (write-basis-fixture-run root))
+  (basis-page-sidecars root)
+  (t::load-catalog root))
+
+(defun basis-page (slug pages)
+  (report-page pages (format nil "~A/README.md" (basis-page-id slug))))
+
+(defun basis-occurrences (needle text)
+  (loop for start = (search needle text) then (search needle text :start2 (1+ start))
+        while start count t))
+
+(defun basis-block (heading sentence)
+  (format nil "~A How we know~%~%~A~%" heading sentence))
+
+(defparameter *basis-page-labels*
+  '("Documented:" "Observed:" "Convention:" "Reviewed;" "Evidence not current" "Audited"
+    "observed on the original" "test-suite convention" "no support found" "sources disagree"
+    "evidence not current"))
+
+(define-test basis-behaviour-pages
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (basis-page-fixture root))
+           (pages (t::library-pages catalog root (merge-pathnames "library/" root)))
+           (position (basis-page "position" pages)))
+      (loop for (slug sentence) in
+            '(("position" "Documented: written down in its manual or standard.")
+              ("seen" "Observed: seen on the original; not written down.")
+              ("suite" "Convention: relied on by programs and checked by a long-standing test suite; not written down.")
+              ("nothing" "Reviewed; no supporting source found.")
+              ("contested" "Reviewed; the sources disagree.")
+              ("stale" "Evidence not current: a basis was recorded, but the evidence it rests on no longer holds, so it is not counted as support.")
+              ("unchecked" "Not yet audited: nobody has checked whether a document, the original or a test suite supports this."))
+            for page = (basis-page slug pages)
+            do (true (search (basis-block "##" sentence) page) "~A lacks its basis block" slug)
+               (true (scorecard-before-p page "## How scored terminals did" (format nil "~%## How we know")))
+               (dolist (private '("M5 C9" "No passage found" "Two manuals differ"))
+                 (false (search private page) "~A shows the maintainer field ~S" slug private)))
+      (true (search (format nil "## How we know~%~%Documented: written down in its manual or standard.~%~%- [Suite](https://example.invalid/suite), 1 — §4: “Moves to the requested position.”~%~%Stated in a later manual of the same family.~%~%<sub>Audited 2026-11-25</sub>")
+                    position))
+      (let ((child (search "<a id=\"in-child\"></a>" position))
+            (description (search "<a id=\"in-description\"></a>" position))
+            (notes (search "<a id=\"in-notes-only\"></a>" position)))
+        (true (and child description notes))
+        (true (search (basis-block "###" "Not yet audited: nobody has checked whether a document, the original or a test suite supports this.")
+                      (subseq position child description)))
+        (true (search (basis-block "###" "Reviewed; the sources disagree.") (subseq position description notes)))
+        (false (search "Documented:" (subseq position child description))))
+      (true (search (format nil "- Reference run on the original: [original-sim, run witness](../../../../results/original-sim/original.card.md#original-cursor-seen)")
+                    (basis-page "seen" pages)))
+      (true (search (format nil "- vttest test suite: [Suite](https://example.invalid/suite), 1 — Test 1: “Rule”~%- Terminal capability `xenl` in entry `vt100`: [Terminfo](https://example.invalid/terminfo), 1")
+                    (basis-page "suite" pages)))
+      (dolist (slug '("nothing" "contested" "stale" "unchecked"))
+        (false (search "Audited" (basis-page slug pages)))
+        (false (search "Reference run" (basis-page slug pages))))
+      (is equal "run of 2026-11-15 23:55 UTC" (t::run-name-time "run-2026-11-15T235538Z"))
+      (is equal "run of 2026-11-23 17:38 UTC" (t::run-name-time "references/2026-11-23T173838Z-a173/run"))
+      (is equal "run witness" (t::run-name-time "witness")))))
+
+(define-test basis-witness-link-only-to-its-row
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (basis-page-fixture root))
+           (seen (t::find-behaviour catalog (basis-page-id "seen")))
+           (library (merge-pathnames "library/" root))
+           (card (first (t::current-scorecards catalog root)))
+           (row (cdr (assoc (basis-page-id "seen") (getf card :rows) :test #'equal)))
+           (other (list* :path (merge-pathnames "results/original-sim/other.lisp" root) (t::remove-plist-key row :path))))
+      (flet ((page (rows) (t::render-markdown (t::behaviour-document catalog seen rows library nil root)
+                                              (t::behaviour-location (basis-page-id "seen")))))
+        (true (search "Reference run on the original: [original-sim, run witness](" (page (list row))))
+        (true (search "Reference run on the original: original-sim, run witness" (page (list other))))
+        (true (search "Reference run on the original: original-sim, run witness" (page nil))))
+      (let* ((cards (t::current-scorecards catalog root))
+             (t::*site-root* root)
+             (t::*site-behaviour-ids* (mapcar #'t::behaviour-id (t::all-behaviours catalog)))
+             (t::*site-files* (make-hash-table :test 'equal))
+             (t::*site-media-names* (make-hash-table :test 'equal))
+             (site (t::site-library-pages catalog root library "fixture" cards))
+             (html (cdr (assoc "library/original/cursor/seen/index.html" site :test #'string=)))
+             (standards (cdr (assoc "library/standards.html" site :test #'string=))))
+        (true (search "<li>Reference run on the original: <a href=\"../../../../cards/original-sim/original.html#original-cursor-seen\">original-sim, run witness</a></li>" html))
+        (true (search "<a href=\"index.html#child\">1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 2 not yet audited</a>" standards))))))
+
+(define-test basis-library-standards-and-coverage
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (basis-page-fixture root))
+           (pages (t::library-pages catalog root (merge-pathnames "library/" root)))
+           (index (report-page pages "README.md"))
+           (standards (report-page pages "standards.md"))
+           (coverage (report-page pages "coverage.md")))
+      (loop for (slug label) in '(("position" " · documented") ("seen" " · observed on the original")
+                                  ("suite" " · test-suite convention") ("nothing" " · no support found")
+                                  ("contested" " · sources disagree") ("stale" "") ("unchecked" ""))
+            for title = (second (assoc slug *basis-page-behaviours* :test #'equal))
+            do (true (search (format nil "| [~A](~A/README.md) <sub>`~A` · draft~A</sub> |" title (basis-page-id slug)
+                                     (basis-page-id slug) label)
+                             index)
+                     "library list row of ~A" slug))
+      (true (search "(original/cursor/position/README.md#in-child) <sub>replaces “Cursor position” from original for this standard · `original/cursor/position` · draft</sub>" index))
+      (true (search "(original/cursor/position/README.md#in-description) <sub>replaces “Cursor position” from original for this standard · `original/cursor/position` · draft · sources disagree</sub>" index))
+      (false (search "not yet audited" index))
+      (false (search "evidence not current" index))
+      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | how we know | summary |" standards))
+      (true (search "| original | `original` | hardware terminal |  | draft | [7](README.md#original) | 7 | draft: 7 | [1 documented · 1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 1 not yet audited](README.md#original) |  |" standards))
+      (true (search "| child | `child` | hardware terminal |  | draft | [1](README.md#child) | 7 |  | [1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 2 not yet audited](README.md#child) |  |" standards))
+      (true (search "“Not yet audited” means nobody has checked yet, not that the behaviour lacks support." standards))
+      (true (search "How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 1 documented · 1 observed on the original · 1 test-suite convention · 1 no support found · 2 sources disagree · 1 evidence not current · 2 not yet audited." coverage))
+      (true (search (format nil "## Basis findings~%~%Rules reviewed without support, rules whose sources disagree, and recorded bases whose evidence no longer holds.") coverage))
+      (true (search (format nil "| behaviour | in | finding | owner | reference |~%|---|---|---|---|---|~%| [`original/cursor/nothing`](original/cursor/nothing/README.md) | home | no support found | M5 C9 | No passage found |~%| [`original/cursor/contested`](original/cursor/contested/README.md) | home | sources disagree | — | — |~%| [`original/cursor/stale`](original/cursor/stale/README.md) | home | evidence not current | — | — |~%| [`original/cursor/position`](original/cursor/position/README.md#in-description) | `description` | sources disagree | M5 C9 | Two manuals differ |~%")
+                    coverage)))))
+
+(define-test basis-pages-without-sidecars
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (basis-page-fixture root))
+           (with (mapcar (lambda (card) (t::scorecard-markdown (getf card :score)))
+                         (t::current-scorecards catalog root))))
+      (delete-file (basis-fixture-file root))
+      (delete-file (basis-fixture-file root "description"))
+      (let* ((catalog (t::load-catalog root))
+             (pages (t::library-pages catalog root (merge-pathnames "library/" root))))
+        (is equal with (mapcar (lambda (card) (t::scorecard-markdown (getf card :score)))
+                               (t::current-scorecards catalog root)))
+        (loop for (slug) in *basis-page-behaviours*
+              do (true (search (basis-block "##" "Not yet audited: nobody has checked whether a document, the original or a test suite supports this.")
+                               (basis-page slug pages))))
+        (is = 3 (basis-occurrences "### How we know" (basis-page "position" pages)))
+        (is = 4 (basis-occurrences "Not yet audited: nobody has checked" (basis-page "position" pages)))
+        (true (search "[7 not yet audited](README.md#original)" (report-page pages "standards.md")))
+        (true (search "[7 not yet audited](README.md#child)" (report-page pages "standards.md")))
+        (true (search "counted once): 9 not yet audited." (report-page pages "coverage.md")))
+        (false (search "## Basis findings" (report-page pages "coverage.md")))
+        (loop for (path . page) in pages
+              do (dolist (label *basis-page-labels*)
+                   (false (search label page) "~A prints ~S without a sidecar" path label))
+                 (is = (basis-occurrences "in a documented way" page) (basis-occurrences "documented" page)
+                     "~A prints “documented” without a sidecar" path))))))
+
+(define-test live-basis-labels-without-sidecars
+  :parent "report"
+  (let* ((root (t::system-root)) (catalog (t::load-catalog root)))
+    (when (zerop (hash-table-count (car (t::basis-catalog catalog))))
+      (let ((counts (t::basis-counts catalog root (t::catalogue-assertions catalog))))
+        (is = (length (t::catalogue-assertions catalog)) (cdr (assoc :unaudited counts)))
+        (is string= (format nil "~:D not yet audited" (length (t::catalogue-assertions catalog)))
+            (t::basis-counts-text counts)))
+      (dolist (id (t::catalog-standard-order catalog))
+        (let ((text (t::basis-counts-text (t::basis-counts catalog root (t::standard-assertions catalog id)))))
+          (true (or (string= text "") (search " not yet audited" text)))
+          (false (search "·" text)))))))
 
 (define-test write-library-reports-stale-pages
   :parent "report"

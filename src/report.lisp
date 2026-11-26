@@ -307,7 +307,128 @@
     (list (list :heading level (inlines "Sources"))
           (list :list (mapcar (lambda (citation) (citation-inlines catalog citation)) sources)))))
 
-(defun override-section-blocks (catalog behaviour override library-directory)
+(defparameter *basis-labels*
+  '((:documented "documented" "Documented: written down in its manual or standard.")
+    (:observed "observed on the original" "Observed: seen on the original; not written down.")
+    (:convention "test-suite convention"
+     "Convention: relied on by programs and checked by a long-standing test suite; not written down.")
+    (:unsupported "no support found" "Reviewed; no supporting source found.")
+    (:disputed "sources disagree" "Reviewed; the sources disagree.")
+    (:evidence-not-current "evidence not current"
+     "Evidence not current: a basis was recorded, but the evidence it rests on no longer holds, so it is not counted as support.")
+    (:unaudited "not yet audited"
+     "Not yet audited: nobody has checked whether a document, the original or a test suite supports this.")))
+
+(defparameter *affirmed-bases* '(:documented :observed :convention))
+
+(defparameter *library-list-bases* '(:documented :observed :convention :unsupported :disputed))
+
+(defun basis-label (state)
+  (second (assoc state *basis-labels*)))
+
+(defun basis-sentence (state)
+  (third (assoc state *basis-labels*)))
+
+(defun basis-small-print (catalog root behaviour-id &optional standard-id)
+  (let ((state (effective-basis catalog root behaviour-id standard-id)))
+    (when (member state *library-list-bases*)
+      (inlines " · " (basis-label state)))))
+
+(defun basis-counts (catalog root assertions)
+  (let ((counts (loop for (state) in *basis-labels* collect (cons state 0))))
+    (loop for (id . standard-id) in assertions
+          do (incf (cdr (assoc (effective-basis catalog root id standard-id) counts))))
+    counts))
+
+(defun basis-counts-text (counts)
+  (format nil "~{~A~^ · ~}"
+          (loop for (state . n) in counts
+                when (plusp n) collect (format nil "~:D ~A" n (basis-label state)))))
+
+(defun override-assertions (catalog standard-id)
+  (loop for override in (gethash standard-id (catalog-overrides catalog))
+        when (own-assertion-p override)
+          collect (cons (override-of override) standard-id)))
+
+(defun catalogue-assertions (catalog)
+  (append (loop for behaviour in (all-behaviours catalog)
+                collect (cons (behaviour-id behaviour) nil))
+          (loop for standard-id in (catalog-standard-order catalog)
+                append (override-assertions catalog standard-id))))
+
+(defun standard-assertions (catalog standard-id)
+  (if (eq :compatibility (standard-role catalog standard-id))
+      (handler-case (loop for entry in (effective-behaviours catalog standard-id)
+                          collect (cons (behaviour-id (resolved-behaviour entry)) standard-id))
+        (ttest-error () nil))
+      (append (loop for behaviour in (own-behaviours catalog standard-id)
+                    collect (cons (behaviour-id behaviour) nil))
+              (override-assertions catalog standard-id))))
+
+(defun run-name-time (name)
+  (let ((at (loop for index from 10 below (- (length name) 7)
+                  for date = (subseq name (- index 10) index)
+                  when (and (char= #\T (char name index))
+                            (char= #\Z (char name (+ index 7)))
+                            (every (lambda (character position)
+                                     (if (member position '(4 7)) (char= #\- character) (digit-char-p character)))
+                                   date '(0 1 2 3 4 5 6 7 8 9))
+                            (every #'digit-char-p (subseq name (1+ index) (+ index 7))))
+                    return (- index 10))))
+    (if at
+        (format nil "run of ~A ~A:~A UTC" (subseq name at (+ at 10))
+                (subseq name (+ at 11) (+ at 13)) (subseq name (+ at 13) (+ at 15)))
+        (format nil "run ~A" name))))
+
+(defun witness-row (root behaviour-id rows subject run)
+  (let ((path (and root (run-file-for root (list :subject subject :run run)))))
+    (when path
+      (find-if (lambda (scored)
+                 (and (equal subject (run-subject (getf scored :run)))
+                      (getf scored :path)
+                      (equal path (probe-file (getf scored :path)))
+                      (find behaviour-id (getf (getf scored :score) :behaviours)
+                            :key (lambda (entry) (getf entry :id)) :test #'equal)))
+               rows))))
+
+(defun basis-evidence-inlines (catalog root behaviour-id rows item)
+  (flet ((doc (id where) (citation-inlines catalog (list :doc id :where where)))
+         (said (text) (inlines ": " (quoted-text text))))
+    (destructuring-bind (kind &rest args) item
+      (ecase kind
+        (:doc (inlines (doc (first args) (getf (rest args) :where)) (said (getf (rest args) :states))))
+        (:hardware (inlines "Published observation of the hardware: "
+                            (doc (getf args :doc) (getf args :where)) (said (getf args :states))))
+        (:original
+         (let* ((subject (catalog-id (getf args :subject)))
+                (row (witness-row root behaviour-id rows subject (getf args :run)))
+                (text (format nil "~A, ~A" (subject-plain-name catalog subject) (run-name-time (getf args :run)))))
+           (inlines "Reference run on the original: "
+                    (if row (list :link (card-target row (behaviour-anchor behaviour-id)) text) text))))
+        (:suite (inlines (string-downcase (first args)) " test suite: "
+                         (doc (getf (rest args) :source) (getf (rest args) :where))
+                         (said (getf (rest args) :asserts))))
+        (:capability
+         (let ((source (catalog-id (getf (rest args) :source))))
+           (inlines "Terminal capability " (list :code (first args)) " in entry "
+                    (list :code (getf (rest args) :entry)) ": "
+                    (doc (if (equal source "user-caps") "ncurses-user-caps-doc" source) nil))))))))
+
+(defun basis-blocks (catalog root behaviour-id standard-id rows level)
+  (multiple-value-bind (state record supported) (effective-basis catalog root behaviour-id standard-id)
+    (append
+     (list (list :heading level (inlines "How we know"))
+           (list :paragraph (inlines (basis-sentence state))))
+     (when (member state *affirmed-bases*)
+       (append
+        (list (list :list (loop for item in supported
+                                collect (basis-evidence-inlines catalog root behaviour-id rows item))))
+        (when (basis-record-notes record)
+          (list (list :paragraph (inlines (basis-record-notes record)))))
+        (list (list :paragraph
+                    (inlines (list* :sub (verbatim "Audited ~A" (getf (basis-record-audit record) :date)))))))))))
+
+(defun override-section-blocks (catalog behaviour override library-directory root rows)
   (let* ((in (override-in override))
          (fields (plain-fields behaviour override))
          (title (getf fields :plain-title))
@@ -333,6 +454,7 @@
                       (read-exemplar-provenance library-directory (behaviour-id behaviour) in)
                       (format nil "~A as the original showed it" title)
                       (behaviour-id behaviour) in library-directory)
+     (basis-blocks catalog root (behaviour-id behaviour) in rows 3)
      (sources-blocks catalog (override-sources override) 3))))
 
 (defun behaviour-run-rows (behaviour-id runs)
@@ -419,7 +541,8 @@
   (list :paragraph
         (inlines "Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.")))
 
-(defun behaviour-document (catalog behaviour runs library-directory &optional acquisition-groups)
+(defun behaviour-document (catalog behaviour runs library-directory
+                           &optional acquisition-groups (root (catalog-root catalog)))
   (let* ((id (behaviour-id behaviour))
          (fields (plain-fields behaviour nil))
          (title (getf fields :plain-title)))
@@ -438,7 +561,7 @@
                        (read-exemplar-provenance library-directory id)
                        (format nil "~A as the original showed it" title) id nil library-directory)
       (loop for override in (overrides-of catalog id)
-            append (override-section-blocks catalog behaviour override library-directory))
+            append (override-section-blocks catalog behaviour override library-directory root runs))
       (run-rows-blocks catalog id runs)
       (when acquisition-groups
         (list (list :paragraph
@@ -446,6 +569,7 @@
                              (join-inlines (loop for group in (sort (copy-list acquisition-groups) #'string<)
                                                  collect (inlines (list :link (list :acquisition group) group))) ", ")
                              ". In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately."))))
+      (basis-blocks catalog root id nil runs 2)
       (sources-blocks catalog (behaviour-sources behaviour) 2)
       (list (verification-freshness-block)
             (list :paragraph (inlines '(:link (:library) "All behaviours") " · "
@@ -477,14 +601,15 @@
                                (subject-plain-name catalog system)
                                (exemplar-stand-in exemplar) captured))))))
 
-(defun standard-index-rows (catalog standard-id library-directory)
+(defun standard-index-rows (catalog standard-id library-directory &optional (root (catalog-root catalog)))
   (append
    (loop for behaviour in (own-behaviours catalog standard-id)
          for id = (behaviour-id behaviour)
          for fields = (plain-fields behaviour nil)
          collect (index-row catalog (getf fields :plain-title)
                             (list :behaviour id)
-                            (inlines (list :code id) " · " (behaviour-status-label catalog behaviour))
+                            (inlines (list :code id) " · " (behaviour-status-label catalog behaviour)
+                                     (basis-small-print catalog root id))
                             (getf fields :explain)
                             (getf fields :exemplar)
                             (read-exemplar-provenance library-directory id)))
@@ -496,12 +621,13 @@
                             (list :behaviour of (override-anchor standard-id))
                             (inlines "replaces " (quoted-text (getf (plain-fields behaviour nil) :plain-title))
                                      " from " (standard-display-name catalog (behaviour-home behaviour))
-                                     " for this standard · " (list :code of) " · " (behaviour-status-label catalog behaviour standard-id))
+                                     " for this standard · " (list :code of) " · " (behaviour-status-label catalog behaviour standard-id)
+                                     (basis-small-print catalog root of standard-id))
                             (getf fields :explain)
                             (getf fields :exemplar)
                             (read-exemplar-provenance library-directory of standard-id)))))
 
-(defun library-index-document (catalog library-directory)
+(defun library-index-document (catalog library-directory &optional (root (catalog-root catalog)))
   (make-document
    :title "Behaviour library"
    :blank-line-at-end t
@@ -515,7 +641,7 @@
           (list :paragraph (inlines "See also: " '(:link (:standards) "all standards") " · "
                                     '(:link (:overview) "overview"))))
     (loop for standard-id in (catalog-standard-order catalog)
-          for rows = (standard-index-rows catalog standard-id library-directory)
+          for rows = (standard-index-rows catalog standard-id library-directory root)
           when rows
             append (list (list :heading 2 (inlines (standard-display-name catalog standard-id) " "
                                                    (list :sub (list :code standard-id)))
@@ -571,9 +697,15 @@
     (:unclassified "Lineage and not yet classified"
      "Entries kept to record where things came from, and emulators whose sources have not been read yet. They appear in neither table on the overview.")))
 
-(defun standards-table (catalog standard-ids)
+(defun standard-basis-inlines (catalog root standard-id linked)
+  (let ((text (basis-counts-text (basis-counts catalog root (standard-assertions catalog standard-id)))))
+    (cond ((string= text "") (inlines "—"))
+          (linked (inlines (list :link (list :library standard-id) text)))
+          (t (inlines text)))))
+
+(defun standards-table (catalog standard-ids root)
   (list :table
-        (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "own behaviours by verification status (excluding overrides)" "summary"))
+        (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "own behaviours by verification status (excluding overrides)" "how we know" "summary"))
         (loop for standard-id in standard-ids
               for standard = (gethash standard-id (catalog-standards catalog))
               for overrides = (gethash standard-id (catalog-overrides catalog))
@@ -588,10 +720,11 @@
                                 (inlines "0"))
                             (verbatim "~:[—~;~:*~D~]" (effective-count catalog standard-id))
                             (inlines (status-summary catalog (own-behaviours catalog standard-id)))
+                            (standard-basis-inlines catalog root standard-id (or (plusp own) overrides))
                             (inlines (or (standard-summary standard) ""))))
-        :align '(:left :left :left :right :left :right :right :left :left)))
+        :align '(:left :left :left :right :left :right :right :left :left :left)))
 
-(defun standards-document (catalog)
+(defun standards-document (catalog &optional (root (catalog-root catalog)))
   (let ((order (tier-order catalog)))
     (make-document
      :title "Standards"
@@ -608,7 +741,9 @@
                       '(:em "Own")
                       " counts the behaviours that live in the standard plus those it changes for itself (overrides), as the scorecards' "
                       '(:em "(own)") " rows do; " '(:em "effective")
-                      " counts every behaviour it ends up with, including those it takes from the standards it includes."))
+                      " counts every behaviour it ends up with, including those it takes from the standards it includes. "
+                      '(:em "How we know")
+                      " says whether anyone has checked that a manual or standard, the original terminal or a long-standing test suite supports each behaviour. It counts a standard's own behaviours, and for a whole terminal everything it includes; a behaviour a standard changes for itself is counted as its own rule. “Not yet audited” means nobody has checked yet, not that the behaviour lacks support."))
        (list :paragraph (inlines "See also: " '(:link (:library) "behaviour library") " · "
                                  '(:link (:overview) "overview"))))
       (loop for (role heading explanation) in *standards-groups*
@@ -616,7 +751,7 @@
             when ids
               append (list (list :heading 2 (inlines heading))
                            (list :paragraph (inlines explanation))
-                           (standards-table catalog ids)))))))
+                           (standards-table catalog ids root)))))))
 
 (defun scored-run-key (path)
   (namestring (truename path)))
@@ -795,14 +930,14 @@
                  collect (list (format nil "~A/README.md" id)
                                (format nil "library/~A/index.html" id)
                                (behaviour-location id)
-                               (behaviour-document catalog behaviour runs library-directory (gethash id groups))
+                               (behaviour-document catalog behaviour runs library-directory (gethash id groups) root)
                                :library))))
     (sort (append (list (list "README.md" "library/index.html" '("library")
-                              (library-index-document catalog library-directory) :library)
+                              (library-index-document catalog library-directory root) :library)
                         (list "standards.md" "library/standards.html" '("library")
-                              (standards-document catalog) :standards)
+                              (standards-document catalog root) :standards)
                         (list "coverage.md" "library/coverage.html" '("library")
-                              (coverage-document catalog cards) :coverage))
+                              (coverage-document catalog cards root) :coverage))
                   documents)
           #'string< :key #'first)))
 
@@ -1314,7 +1449,23 @@
                                      group)
                              :align '(:left :left :right :right :right :right :left :left :left)))))
 
-(defun coverage-document (catalog runs)
+(defun basis-findings-blocks (catalog root)
+  (let ((rows (loop for (id . standard-id) in (catalogue-assertions catalog)
+                    for (state record) = (multiple-value-list (effective-basis catalog root id standard-id))
+                    when (member state '(:unsupported :disputed :evidence-not-current))
+                      collect (list (inlines (list :link (list :behaviour id (and standard-id (override-anchor standard-id)))
+                                                   (list :code id)))
+                                    (if standard-id (inlines (list :code standard-id)) (inlines "home"))
+                                    (inlines (basis-label state))
+                                    (inlines (or (and record (basis-record-owner record)) "—"))
+                                    (inlines (or (and record (basis-record-ref record)) "—"))))))
+    (when rows
+      (list (list :heading 2 (inlines "Basis findings"))
+            (list :paragraph
+                  (inlines "Rules reviewed without support, rules whose sources disagree, and recorded bases whose evidence no longer holds. The owner is the work lane that decides what happens to the rule; a finding changes no status and no score."))
+            (list :table (mapcar #'inlines '("behaviour" "in" "finding" "owner" "reference")) rows)))))
+
+(defun coverage-document (catalog runs &optional (root (catalog-root catalog)))
   (make-document
    :title "Test coverage"
    :blocks
@@ -1331,6 +1482,10 @@
                                     '(:link (:standards) "all standards")))
           (list :paragraph (inlines "Catalogue behaviours (each counted once): "
                                     (status-summary catalog (all-behaviours catalog)) "."))
+          (list :paragraph
+                (inlines "How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): "
+                         (basis-counts-text (basis-counts catalog root (catalogue-assertions catalog)))
+                         ". “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it."))
           (verification-freshness-block)
           (list :paragraph
                 (inlines "Each scorecard uses the newest result recorded for each behaviour on that terminal, whichever test run it came from."))
@@ -1345,7 +1500,8 @@
                          '(:em "Verified only") " repeats the measured and passed counts for verified behaviours alone.")))
     (if (null runs)
         (list (list :paragraph (inlines "No runs have been recorded yet.")))
-        (coverage-group-blocks catalog runs)))))
+        (coverage-group-blocks catalog runs))
+    (basis-findings-blocks catalog root))))
 
 (defun readme-text (catalog root &optional (cards (current-scorecards catalog root)))
   (render-markdown (overview-document catalog cards :repository t) '()))
