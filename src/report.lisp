@@ -251,7 +251,9 @@
       (return-from exemplar-blocks
         (list (list :paragraph (inlines "Stale exemplar: this demo requires verified animation; pending recapture. A still cannot establish blinking.")))))
     (append
-     (cond (provenance
+     (cond ((getf spec :gap)
+            (list (list :paragraph (inlines (getf spec :gap)))))
+           (provenance
             (append
              (exemplar-media-blocks provenance alt behaviour-id override-in library-directory)
              (list (list :paragraph

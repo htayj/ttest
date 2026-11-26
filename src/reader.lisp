@@ -256,7 +256,11 @@
     (unless (proper-list-p exemplar)
       (data-fail file form ":exemplar must be (:system SUBJECT-ID :caveat \"…\" :stand-in BOOLEAN), not ~S"
                  exemplar))
-    (check-plist exemplar '(:system :caveat :stand-in) file form)
+    (check-plist exemplar '(:system :caveat :stand-in :gap) file form)
+    (when (member :gap exemplar)
+      (unless (and (= (length exemplar) 2) (presentation-text exemplar :gap file form))
+        (data-fail file form ":exemplar :gap must be a non-empty reason with no capture system"))
+      (return-from parse-exemplar (list :gap (getf exemplar :gap))))
     (let ((system (getf exemplar :system))
           (caveat (getf exemplar :caveat)))
       (unless system

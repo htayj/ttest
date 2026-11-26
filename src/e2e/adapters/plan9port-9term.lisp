@@ -6,12 +6,12 @@
 (defparameter *bell-9term-origin* '(20 20))
 (defparameter *bell-9term-font* "fixed/unicode.6x13.font")
 (defparameter *bell-endpoint-limit* (* 1024 1024))
-(defparameter *bell-9term-helpers* '("python3" "bash" "sbcl" "stty" "Xvfb" "xvfb-run" "xauth" "ttest-e2e-supervisor"))
+(defparameter *bell-9term-helpers* '("python3" "bash" "sbcl" "stty" "Xvfb" "xvfb-run" "xauth" "magick" "ttest-e2e-supervisor"))
 (defparameter *bell-9term-sources*
   '("src/transport.lisp" "src/encoding.lisp" "src/session.lisp" "src/control.lisp" "src/bell-observation.lisp"
     "src/e2e/protocol.lisp" "src/e2e/adapter.lisp" "src/e2e/bell-fixture.lisp" "src/e2e/bell-admission.lisp"
     "src/e2e/adapters/plan9port-9term.lisp" "scripts/bell-9term.lisp" "scripts/bell-devdraw.sh"
-    "scripts/bell-x11-inventory.py" "scripts/e2e-dispatch.py" "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
+    "scripts/bell-output.lisp" "scripts/bell-x11-inventory.py" "scripts/e2e-dispatch.py" "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
     "scripts/e2e-supervisor.c"))
 (defparameter *bell-x11-display*
   '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil :authentication :private-cookie :reset nil :lease :exclusive))
@@ -353,7 +353,7 @@
   (and (eql 0 status) (eq t (getf cleanup :processes-gone)) (eq t (getf cleanup :endpoint-gone))
        (eq t (getf cleanup :control-gone)) (eql 0 (getf cleanup :inventory-exit))))
 
-(defun bell-9term-generation (work receipt)
+(defun bell-9term-generation (work receipt &key observe)
   (let* ((start (get-internal-real-time))
          (root (namestring (system-root)))
          (work (namestring (uiop:ensure-directory-pathname work)))
@@ -428,6 +428,7 @@
                                      (list :instance run :adapter :plan9port-9term :policy-sha256 fingerprint
                                            :admission-file (bell-join work "admission.lisp")))
                      (setf record (e2e-context-value context :admission) admitted-at (seconds))
+                     (when observe (funcall observe context))
                      (transport-close (e2e-context-value context :bell-transport))
                      (bell-wait 10 "9term exit"
                                 (lambda () (notany (lambda (identity) (bell-alive-p (first identity) (second identity)))

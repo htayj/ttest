@@ -1189,3 +1189,9 @@
   :edition "XTerm Patch #412 (2026-10-11); button.c SHA256 a14b0dd0b177d54a1a339b5be13050c346178b065295195bf1b9763f82d714ec; X11-style licence; research only"
   :retrieved "2026-11-15"
   :local "private-docs/refs/xterm-snapshots/button.c")
+
+(source :id :plan9port-bell-source
+  :title "Plan 9 from User Space: host text windows and libutf"
+  :url "https://github.com/9fans/plan9port/tree/f39a2407b6e6ace6af68e466bfa2f362b9a9dd36"
+  :edition "Pinned plan9port 0-unstable-2025-11-10"
+  :retrieved "2026-11-25")
