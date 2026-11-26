@@ -2,6 +2,16 @@
 
 (define-test bell-admission)
 
+(define-test bell-capture-command
+  :parent bell-admission
+  (flet ((capture-error (script seconds)
+           (handler-case (t::bell-capture-command (list "bash" "-c" script) (t::deadline-after seconds))
+             (t::protocol-error (condition) (princ-to-string condition)))))
+    (is equal nil (capture-error "exit 0" 2))
+    (is equal "Bell screenshot capture exited with status 11" (capture-error "exit 11" 2))
+    (is equal "Bell screenshot capture timed out" (capture-error "while :; do :; done" 1/10))
+    (is equal "Bell screenshot capture deadline expired before launch" (capture-error "exit 0" 0))))
+
 (defclass bell-model ()
   ((target :initarg :target :reader model-target) (buffer :initform #() :accessor model-buffer)
    (input :initform nil :accessor model-input)
@@ -366,6 +376,15 @@
                                 env)
                t::protocol-error))))))
 
+(define-test (bell-admission output-frame-evidence)
+  (with-results-directory (root)
+    (let ((path (merge-pathnames "output.png" root)))
+      (write-pixel-fixture path)
+      (true (t::bell-frame-size-p path '(4 4)))
+      (false (t::bell-frame-size-p path '(700 460)))
+      (report-write-octets path (report-octets 1 2 3))
+      (fail (t::bell-frame-size-p path '(4 4)) error))))
+
 (define-test (bell-admission output-receipt-evidence)
   (let* ((result (list :steps '((:expect-transcript (:bytes 65) :after-prefix ((:bytes 65) (:bytes 66))))
                        :outcome :pass :expected '(:expect-transcript :bytes #(65))
@@ -374,8 +393,10 @@
          (admission '(:challenge #(1))))
     (true (t::bell-output-observation-p result admission))
     (false (t::bell-output-observation-p result '(:challenge #(9))))
+    (false (t::bell-output-observation-p result '(:challenge #(1 2 65))))
     (dolist (change '((:bytes #(66)) (:opening #()) (:closing #(9)) (:snapshot #(1 2 65 2 3))
-                      (:boundary nil) (:boundary #(1 2 65 66))))
+                      (:snapshot #(1 99 2 65 3)) (:snapshot #(1 2 65 3 99))
+                      (:boundary nil) (:boundary #(1 2 65 66)) (:boundary #(1 99 2 65))))
       (let ((broken (copy-tree result)))
         (setf (getf (rest (getf broken :observed)) (first change)) (second change))
         (false (t::bell-output-observation-p broken admission))))
