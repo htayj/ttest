@@ -975,11 +975,35 @@
       (:focus (list :kind :focus :target (ecase (first arguments) (:in :terminal) (:out :sink))))
       (:resize (list :kind :resize :rows (first arguments) :cols (second arguments))))))
 
+(defun press-only-release-report-enabled-p (session)
+  (multiple-value-bind (replies fenced) (session-query session '((:csi "?" #\u)))
+    (unless fenced (control-fail "Unfenced keyboard flags reply"))
+    (let ((flags (remove-if-not (lambda (c) (match-reply '(:csi :private "?" :final #\u) c)) replies)))
+      (when flags
+        (let ((params (control-params (first flags))))
+          (unless (and (= 1 (length flags) (length params)) (typep (first params) 'unsigned-byte))
+            (control-fail "Ambiguous keyboard flags reply"))
+          (logbitp 1 (first params)))))))
+
+(defun press-only-release-step-p (step)
+  (and (eq :press (first step)) (member (getf (cddr step) :event) '(:up :repeat))))
+
 (defun perform-input-block (session steps env)
+  (let ((*press-only-observation*
+          (if (or (eq :requires-x-release *press-only-observation*)
+                  (and (eq :press *press-only-observation*) (some #'press-only-release-step-p steps)))
+              (if (press-only-release-report-enabled-p session) :claimed-release :requires-x-release)
+              *press-only-observation*)))
+    (if (eq :requires-x-release *press-only-observation*)
+        (let ((reason "The owned window does not select core KeyRelease events"))
+          (values :unobservable (list :input :outcome :unobservable :reason reason) (list :input) reason 1))
+        (perform-measured-input-block session steps env))))
+
+(defun perform-measured-input-block (session steps env)
   (declare (ignore env))
   (unless (or (session-controller session)
               (transport-input-capabilities (session-transport session)))
-    (return-from perform-input-block
+    (return-from perform-measured-input-block
       (values (if (typep (session-transport session) 'tty-transport) :needs-interaction :unobservable)
               '(:input :outcome :unobservable :reason "run through ttest e2e")
               (list :input) "run through ttest e2e" 1)))
@@ -988,7 +1012,7 @@
       (let* ((action (input-step-action step))
              (unavailable (input-action-unavailable session action)))
         (when unavailable
-          (return-from perform-input-block
+          (return-from perform-measured-input-block
             (values (if (getf unavailable :needs-interaction) :needs-interaction :unobservable)
                     (list :input :unavailable (getf unavailable :capability)
                           :action action :reason (getf unavailable :reason))
@@ -1757,6 +1781,14 @@
       (step-fail "selected case ~S must resolve exactly once, found ~D" case-id (length matches)))
     (first matches)))
 
+(defun press-only-observation (config behaviour claims-release)
+  (when (eq :core-press-only (getf (getf config :input-policy) :key-selection))
+    (cond (claims-release :claimed-release)
+          ((member behaviour '("kitty-keyboard-protocol/keyboard/release-event" "kitty-keyboard-protocol/keyboard/repeat-event")
+                   :test #'equal)
+           :requires-x-release)
+          (t :press))))
+
 (defun run-selected-case (catalog subject-id standard-id session case-id
                           &key include-draft no-probe max-level prerequisite-outcomes
                             (run-id (make-run-id))
@@ -1774,7 +1806,12 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((*glyph-environment* (glyph-capture-environment environment semantic-config))
+    (let* ((*press-only-observation*
+             (press-only-observation semantic-config (behaviour-id behaviour)
+                                     (and (eq :core-press-only (getf (getf semantic-config :input-policy) :key-selection))
+                                          (some (lambda (claim) (member "kitty-keyboard-protocol" (linearize catalog claim) :test #'equal))
+                                                (subject-declared-claims subject)))))
+           (*glyph-environment* (glyph-capture-environment environment semantic-config))
            (*glyph-context* (list :subject (subject-id subject)
                                   :goldens-directory (merge-pathnames "goldens/" (catalog-root catalog))))
            (unmet (find-if (lambda (id) (not (eq :pass (gethash id outcomes))))

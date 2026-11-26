@@ -138,12 +138,32 @@
              :reason (format nil "Library input capability ~S is unavailable" capability)))
       (inexpressible (list :status :unavailable :capability capability :reason inexpressible)))))
 
+(defvar *press-only-observation* nil)
+
+(defun input-press-only-events-p (observed)
+  (let* ((stimulus (getf observed :stimulus)) (delivery (getf observed :delivery))
+         (expected (getf stimulus :events)) (events (getf delivery :events))
+         (rows (getf delivery :deliveries)) (window (getf delivery :window)))
+    (and (eq t (getf observed :focus)) (eq t (getf delivery :complete)) (eql 0 (getf delivery :unexpected))
+         (plusp (length expected)) (= (length expected) (length events)) (typep window '(integer 1))
+         (= (length rows) (count 1 events :key (lambda (row) (aref row 1))))
+         (loop for want across expected for event across events for i from 0
+               for down = (aref event 1) for row = (find i rows :key (lambda (r) (aref r 0))) always
+               (and (= (aref want 0) (aref event 0)) (= (aref want 1) down (aref event 3))
+                    (if (= 1 down)
+                        (and row (= window (aref row 1) (aref row 2)) (= 0 (aref row 5))
+                             (= (aref event 2) (aref row 6)) (= (aref event 4) (aref row 3)) (= (aref event 5) (aref row 4)))
+                        (not row)))))))
+
 (defun input-verified-key-ack (ack)
   (let ((observed (getf ack :observed)))
-    (if (and (eq :ok (getf ack :status)) (getf observed :stimulus)
-             (not (and (eq t (getf observed :focus)) (eq t (getf (getf observed :delivery) :proved)))))
-        (list :status :unavailable :observed observed :reason "No passive delivery proof for the focused terminal")
-        ack)))
+    (cond ((or (not (eq :ok (getf ack :status))) (not (getf observed :stimulus))) ack)
+          ((and *press-only-observation* (input-press-only-events-p observed))
+           (if (eq :requires-x-release *press-only-observation*)
+               (list :status :unavailable :observed observed :reason "The owned window does not select core KeyRelease events")
+               ack))
+          ((and (eq t (getf observed :focus)) (eq t (getf (getf observed :delivery) :proved))) ack)
+          (t (list :status :unavailable :observed observed :reason "No passive delivery proof for the focused terminal")))))
 
 (defun input-dispatch (transaction action)
   (let* ((session (input-transaction-session transaction))

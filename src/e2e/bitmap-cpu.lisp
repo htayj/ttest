@@ -52,12 +52,12 @@
                                :display '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil
                                           :authentication :private-cookie :reset nil :lease :exclusive)
                                :bus '(:scope :private-session :activation nil :address :abstract))
-          :input-policy '(:paste :shift-insert :repeat nil :layout :us :caps-lock nil :num-lock nil)
+          :input-policy '(:key-selection :core-press-only :paste :shift-insert :repeat nil :layout :us :caps-lock nil :num-lock nil)
           :printer-policy '(:enabled nil) :printer-helper nil :helper-pins helpers)))
 
 (defun bitmap-cpu-expected-policy ()
   (multiple-value-bind (terminal font hash) (bitmap-cpu-package)
-    (let* ((sources (loop for path in '("src/e2e/bitmap-cpu.lisp" "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
+    (let* ((sources (loop for path in '("src/e2e/bitmap-cpu.lisp" "src/input.lisp" "src/runner.lisp" "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                                         "src/e2e/adapters/common-term.lisp"
                                         "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                                         "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/pixels.lisp"

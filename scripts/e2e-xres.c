@@ -7,7 +7,8 @@
 #include <string.h>
 
 int main(int argc, char **argv) {
-    if (argc != 2 || !*argv[1] || strlen(argv[1]) > 10 ||
+    int mask = argc == 3 && !strcmp(argv[2], "--all-event-masks");
+    if ((argc != 2 && !mask) || !*argv[1] || strlen(argv[1]) > 10 ||
         strspn(argv[1], "0123456789") != strlen(argv[1])) return 64;
     unsigned long long id = strtoull(argv[1], NULL, 10);
     if (!id || id > UINT32_MAX) return 64;
@@ -26,6 +27,7 @@ int main(int argc, char **argv) {
     xcb_get_window_attributes_reply_t *attributes =
         xcb_get_window_attributes_reply(connection, xcb_get_window_attributes(connection, (xcb_window_t)id), NULL);
     if (!attributes) return 70;
+    uint32_t all_event_masks = attributes->all_event_masks;
     free(attributes);
     if (!((uint32_t)id & ~xcb_get_setup(connection)->resource_id_mask)) return 70;
 
@@ -45,5 +47,5 @@ int main(int argc, char **argv) {
     free(reply);
     xcb_disconnect(connection);
     if (count != 1 || pid == 0 || pid > INT32_MAX) return 70;
-    return printf("%u\n", pid) < 0 || fflush(stdout) ? 74 : 0;
+    return printf("%u\n", mask ? all_event_masks : pid) < 0 || fflush(stdout) ? 74 : 0;
 }
