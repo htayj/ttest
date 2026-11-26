@@ -520,7 +520,9 @@
     (dolist (scope '(nil t))
       (let ((whole (t::run-standard (runner-catalog) "xterm-102" "dec-vt102" (make-fake-session)
                                     :include-draft scope :run-id "test" :catalog-rev "test" :nixpkgs nil)))
-        (is eq scope (t::recorded-draft-scope (t::parse-run-header (t::run-form whole) nil)))))
+        (is eq scope (t::recorded-draft-scope (t::parse-run-header (t::run-form whole) nil)))
+        (setf (t::run-e2e whole) (list :pins (list :include-draft (not scope))))
+        (is eq (not scope) (t::recorded-draft-scope (t::parse-run-header (t::run-form whole) nil)))))
     (fail (t::parse-run-header '(run :id "x" :subject :xterm :standard :a :include-draft :invalid) nil)
           't::data-error)
     (fail (t::parse-run-header '(run :id "x" :subject :xterm :standard :a :include-draft nil
