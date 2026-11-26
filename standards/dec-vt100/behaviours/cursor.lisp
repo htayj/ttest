@@ -527,7 +527,7 @@
                     (:send (:csi "10;1" #\H) (:text "saved with blinking on       -> ")
                            (:csi "10;34" #\H) (:csi "5" #\m) (:esc "7") (:csi "0" #\m) (:csi "20;1" #\H) (:esc "8")
                            (:text "BLINKING") (:csi "0" #\m) (:csi "12;1" #\H))
-                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (200 119 48 13)))))))
+                    (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region-cells (10 34 10 41)))))))
 
 (behaviour :id dec-vt100/cursor/decsc-saves-character-set :origin :dec-vt100
   :title "DECRC restores the character set designation saved by DECSC"

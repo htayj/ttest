@@ -880,6 +880,15 @@
         (is = 100 (getf animation :interval-ms))
         (is = 2000 (getf animation :period-ms))))))
 
+(define-test (catalog saved-rendition-animation-targets-blinking-word)
+  (let* ((rule (t::find-behaviour (t::load-catalog) "dec-vt100/cursor/decsc-saves-graphic-rendition"))
+         (demo (find :demo (t::behaviour-tests rule) :key #'t::ttest-case-slug))
+         (steps (t::ttest-case-steps demo))
+         (animation (getf (rest (car (last steps))) :animation)))
+    (is equal '(10 34 10 41) (getf animation :region-cells))
+    (false (getf animation :region))
+    (is equal '(41 100 2000) (loop for key in '(:frames :interval-ms :period-ms) collect (getf animation key)))))
+
 (define-test (catalog decstr-distinguishes-retained-locking-shift)
   (let ((rule (t::find-behaviour (t::load-catalog) "dec-vt220/reset/decstr-resets-character-sets")))
     (labels ((readings (slug retain-shift)
