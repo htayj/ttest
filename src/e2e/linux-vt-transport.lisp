@@ -115,6 +115,7 @@
    (pending :initform (empty-octets) :accessor linux-vt-pending)
    (data :initform '() :accessor linux-vt-data)
    (frames :initform '() :accessor linux-vt-frames-reversed)
+   (pixels :initform nil :accessor linux-vt-pixels)
    (state :initform :new :accessor linux-vt-state)))
 
 (defun linux-vt-frames (transport)
@@ -317,6 +318,8 @@
         (values (coerce (loop for i from offset by 2 repeat width collect (code-char (aref vcsa i))) 'string)
                 (loop for i from (1+ offset) by 2 repeat width collect (aref vcsa i)))))))
 
+(declaim (special *linux-vt-default-palette*))
+
 (defmethod transport-linux-vt-observation ((transport linux-vt-transport) kind arguments)
   (ecase kind
     (:paste-mode
@@ -335,6 +338,24 @@
        (when (linux-vt-data transport)
          (linux-vt-abort transport "unsolicited tty1 data before paste acknowledgement"))
        (values (coerce (linux-vt-collect-data transport 5 0.5) 'list) t)))
+    (:vcsa-glyph
+     (destructuring-bind (row col expected) arguments
+       (declare (ignore expected))
+       (values (char-code (char (linux-vt-visible-cells transport row col 1) 0)) t)))
+    (:palette
+     (let* ((slot (first arguments))
+            (map (copy-seq (linux-vt-check-size transport (linux-vt-request transport :cmap) 48 "cmap")))
+            (offset (* 3 slot))
+            (color (coerce (subseq map offset (+ offset 3)) 'list)))
+       (replace map *linux-vt-default-palette* :start1 offset :end1 (+ offset 3)
+                                               :start2 offset :end2 (+ offset 3))
+       (values (if (equalp map *linux-vt-default-palette*) color (list :other-entries-changed color)) t)))
+    (:pixel-cell
+     (if (linux-vt-pixels transport)
+         (apply (linux-vt-pixels transport) arguments)
+         (values nil nil "No admission-bound QMP pixel route")))
+    (:function-key
+     (values nil nil "No independent function-key delivery calibration on this guest profile"))
     (:vcsa-cells
      (destructuring-bind (row col text &optional attr) arguments
        (multiple-value-bind (actual attributes) (linux-vt-visible-cells transport row col (length text))
@@ -727,7 +748,7 @@
       (let ((*print-readably* nil) (*print-pretty* t) (*print-right-margin* 120))
         (prin1 receipt stream) (terpri stream)))))
 
-(defun linux-vt-diagnostic (&key script kernel initramfs work line release config-sha256 image-sha256 pilot
+(defun linux-vt-diagnostic (&key script kernel initramfs work line release config-sha256 image-sha256 pilot subject-case
                               (command-line *linux-vt-command-line*) (geometry '(48 128)) (row 2) (col 3)
                               (marker (linux-vt-random-marker)))
   (unless (and (linux-vt-release-p release) (equal line (subseq release 0 (position #\. release :from-end t)))
@@ -816,9 +837,9 @@
                     (bytes (linux-vt-collect-data transport 5 0.5)))
                (note :key (list :qmp key-ids :data bytes))
                (check :key-delivered (equalp #(97) bytes)))
-             (when pilot
-               (unless (every #'second checks) (control-fail "Pilot refused by VT diagnostic"))
-               (funcall pilot guest)))
+             (when (or pilot subject-case)
+               (unless (every #'second checks) (control-fail "Case refused by VT diagnostic"))
+               (funcall (or pilot subject-case) guest)))
         (let ((teardown (linux-vt-shutdown guest))
               (host-after (linux-vt-host-view)))
           (check :teardown (and (eql 0 (getf teardown :exit)) (not (getf teardown :alive))

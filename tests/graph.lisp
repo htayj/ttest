@@ -502,7 +502,16 @@
                            (or (uiop:string-prefix-p "dec-vt52/" id)
                                (string= id "dec-vt100/modes/deccolm-selects-column-count")))
                         (eff-ids catalog :dec-vt102))
-        (eff-ids catalog :linux-console :bindings '(:kernel "6.1")))))
+        (remove-if (lambda (id)
+                     (member id '("linux-console/reports/da1-identifies-vt102"
+                                  "linux-console/palette/osc-p-sets-palette-entry"
+                                  "linux-console/palette/osc-r-resets-palette"
+                                  "linux-console/cursor/softcursor-parameters"
+                                  "linux-console/keyboard/f1-f5-bracket-forms"
+                                  "linux-console/sgr/sgr-10-11-12-mapping"
+                                  "linux-console/setterm/csi-bracket-controls"
+                                  "linux-console/colour/rgb-quantised-to-palette") :test #'equal))
+                   (eff-ids catalog :linux-console :bindings '(:kernel "6.1"))))))
 
 (define-test (graph integrated-spine-exclusions)
   (let ((catalog (t::load-catalog))
@@ -589,6 +598,16 @@
                     "linux-console/alt-screen/1049-saves-and-restores-cursor#demo")
                    ("linux-console/colour/colon-rgb-foreground#demo"
                     "linux-console/colour/colon-rgb-background#demo")))
+         (private '("linux-console/reports/da1-identifies-vt102#demo"
+                    "linux-console/palette/osc-p-sets-palette-entry#demo"
+                    "linux-console/palette/osc-r-resets-palette#demo"
+                    "linux-console/cursor/softcursor-parameters#demo"
+                    "linux-console/keyboard/f1-f5-bracket-forms#demo"
+                    "linux-console/sgr/sgr-10-11-12-mapping#demo"
+                    "linux-console/setterm/csi-bracket-controls#underline-colour"
+                    "linux-console/setterm/csi-bracket-controls#half-intensity-colour"
+                    "linux-console/setterm/csi-bracket-controls#demo"
+                    "linux-console/colour/rgb-quantised-to-palette#demo"))
          (gated (apply #'append groups)))
     (loop for group in groups for name in '("?2004" "?1049" "SGR") do
       (dolist (id group)
@@ -601,7 +620,7 @@
           for count from 0
           for subject = (t::find-subject catalog (format nil "linux-console-~A" line))
           for bindings = (t::subject-claim-bindings subject :linux-console)
-          for expected = (apply #'append (subseq groups 0 count))
+          for expected = (append private (apply #'append (subseq groups 0 count)))
           for ids = (loop for entry in (t::effective-behaviours catalog :linux-console :bindings bindings)
                           append (mapcar #'t::ttest-case-id (t::resolved-tests entry)))
           do (is equal release (t::subject-version subject))
@@ -615,13 +634,17 @@
              (false (some (lambda (id) (or (uiop:string-prefix-p "bracketed-paste/" id)
                                          (uiop:string-prefix-p "xterm-alt-screen/" id)
                                          (uiop:string-prefix-p "itu-t416-sgr-color/" id))) ids))
-             (dolist (id gated)
+             (dolist (id (append private gated))
                (fail (t::selected-case-entry catalog :linux-console id :bindings bindings) 't::protocol-error)
                (if (member id expected :test #'equal)
                    (progn
-                     (is equal (list id) (mapcar (lambda (case) (getf case :id))
-                                                 (t::e2e-resolve-cases catalog :linux-console :subject subject
-                                                                      :include-draft t :selected id)))
+                     (is equal (if (uiop:string-prefix-p "linux-console/setterm/csi-bracket-controls#" id)
+                                   (sort (remove-if-not (lambda (x) (uiop:string-prefix-p "linux-console/setterm/" x))
+                                                        (copy-list private)) #'string<)
+                                   (list id))
+                         (sort (mapcar (lambda (case) (getf case :id))
+                                       (t::e2e-resolve-cases catalog :linux-console :subject subject
+                                                             :include-draft t :selected id)) #'string<))
                      (is equal id (t::ttest-case-id (first (t::resolved-tests
                                                           (t::selected-case-entry catalog :linux-console id
                                                                                   :include-draft t :bindings bindings))))))

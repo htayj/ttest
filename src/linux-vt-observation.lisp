@@ -10,24 +10,36 @@
   (and (stringp text) (plusp (length text))
        (every (lambda (ch) (<= 32 (char-code ch) 126)) text)))
 
+(defun linux-vt-cell-position-p (row col)
+  (and (typep row '(integer 1 48)) (typep col '(integer 1 128))))
+
+(defun linux-vt-rgb-p (rgb)
+  (and (well-formed-list-p rgb) (= 3 (length rgb))
+       (every (lambda (n) (typep n '(unsigned-byte 8))) rgb)))
+
 (defun linux-vt-observation-problem (step)
   (unless (and (= 2 (length step))
                (let ((clause (second step)))
                  (and (consp clause) (well-formed-list-p clause)
-                      (case (first clause)
-                        (:paste-mode
-                         (and (= 2 (length clause)) (member (second clause) '(0 1))))
-                        (:selection-paste
-                         (and (= 3 (length clause)) (linux-vt-printable-ascii-p (second clause))
-                              (= 8 (length (second clause)))
-                              (member (third clause) '(:wrapped :unwrapped))))
-                        (:vcsa-cells
-                         (and (<= 4 (length clause) 5)
-                              (typep (second clause) '(integer 1 255))
-                              (typep (third clause) '(integer 1 255))
-                              (linux-vt-printable-ascii-p (fourth clause))
-                              (or (= 4 (length clause)) (typep (fifth clause) '(unsigned-byte 8)))))))))
-    (format nil "~S needs (:paste-mode 0-or-1), (:selection-paste EIGHT-ASCII :wrapped-or-:unwrapped), or (:vcsa-cells ROW COL ASCII [ATTR])" step)))
+                      (destructuring-bind (kind &rest args) clause
+                        (destructuring-bind (&optional a b c d e) (subseq args 0 (min 5 (length args)))
+                          (case kind
+                            (:paste-mode (and (= 1 (length args)) (member a '(0 1))))
+                            (:selection-paste (and (= 2 (length args)) (linux-vt-printable-ascii-p a)
+                                                   (= 8 (length a)) (member b '(:wrapped :unwrapped))))
+                            (:vcsa-cells (and (<= 3 (length args) 4) (linux-vt-cell-position-p a b)
+                                              (linux-vt-printable-ascii-p c)
+                                              (or (= 3 (length args)) (typep d '(unsigned-byte 8)))))
+                            (:vcsa-glyph (and (= 3 (length args)) (linux-vt-cell-position-p a b)
+                                              (typep c '(unsigned-byte 8))))
+                            (:palette (and (= 2 (length args)) (typep a '(integer 0 15)) (linux-vt-rgb-p b)))
+                            (:pixel-cell (and (= 5 (length args)) (linux-vt-cell-position-p a b)
+                                              (linux-vt-printable-ascii-p c) (= 1 (length c))
+                                              (linux-vt-rgb-p d) (linux-vt-rgb-p e)))
+                            (:function-key (and (= 2 (length args)) (typep a '(integer 1 5))
+                                                (consp b) (well-formed-list-p b)
+                                                (every (lambda (n) (typep n '(unsigned-byte 8))) b)))))))))
+    (format nil "Malformed Linux VT observation ~S" step)))
 
 (defun expect-linux-vt-observation (session arguments env)
   (declare (ignore env))
@@ -36,6 +48,9 @@
   (destructuring-bind ((kind &rest operands)) arguments
     (let ((expected (ecase kind
                       (:paste-mode (first operands))
+                      (:vcsa-glyph (third operands))
+                      ((:palette :function-key) (second operands))
+                      (:pixel-cell :match)
                       (:selection-paste
                        (let ((sample (map 'list #'char-code (first operands))))
                          (if (eq :wrapped (second operands))

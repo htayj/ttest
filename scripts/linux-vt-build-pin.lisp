@@ -1,0 +1,10 @@
+(defun pinned-line (receipt pins-path)
+  (let ((pins (com.inuoe.jzon:parse
+               (uiop:run-program (list "nix-instantiate" "--eval" "--strict" "--json" (uiop:native-namestring pins-path))
+                                 :output :string))))
+    (loop for line being the hash-keys of pins using (hash-value pin)
+          when (and (equal (gethash "release" pin) (gethash "release" receipt))
+                    (equal (gethash "tag" pin) (gethash "tag" receipt))
+                    (equal (gethash "sha256" pin) (gethash "source_sha256" receipt)))
+            return (substitute #\. #\_ line)
+          finally (ttest::control-fail "Build receipt does not match a pinned kernel source"))))

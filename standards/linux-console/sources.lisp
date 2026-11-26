@@ -15,3 +15,9 @@
   :url "https://git.kernel.org/linus/fa4268cfe899"
   :edition "Linux mainline change fa4268cfe899"
   :retrieved "2026-11-25")
+
+(source :id :linux-vt-private
+  :title "Linux framebuffer console and default keyboard map"
+  :url "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/?h=v5.15.226"
+  :edition "v5.15.226; archive SHA-256 pinned in nix/linux-vt-kernel-pins.nix"
+  :retrieved "2026-11-25")
