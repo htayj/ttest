@@ -306,6 +306,43 @@
 (defmethod transport-grid ((transport linux-vt-transport))
   (linux-vt-grid transport (linux-vt-request transport :vcsa) (linux-vt-request transport :vcsu)))
 
+(defun linux-vt-visible-cells (transport row col width)
+  (let ((vcsa (linux-vt-request transport :vcsa)))
+    (when (< (length vcsa) 4) (linux-vt-abort transport "short vcsa snapshot"))
+    (let ((rows (aref vcsa 0)) (cols (aref vcsa 1)))
+      (linux-vt-check-size transport vcsa (+ 4 (* 2 rows cols)) "vcsa")
+      (unless (and (<= 1 row rows) (<= 1 col (+ col width -1) cols))
+        (linux-vt-abort transport "vcsa cell range is outside the grid"))
+      (let ((offset (+ 4 (* 2 (+ (* (1- row) cols) (1- col))))))
+        (values (coerce (loop for i from offset by 2 repeat width collect (code-char (aref vcsa i))) 'string)
+                (loop for i from (1+ offset) by 2 repeat width collect (aref vcsa i)))))))
+
+(defmethod transport-linux-vt-observation ((transport linux-vt-transport) kind arguments)
+  (ecase kind
+    (:paste-mode
+     (let* ((reply (linux-vt-check-size transport (linux-vt-request transport :linux-query #(18)) 10 "TIOCLINUX"))
+            (result (relay-u32 reply 1))
+            (errno (relay-u32 reply 6)))
+       (unless (= (aref reply 0) 18) (linux-vt-abort transport "wrong TIOCLINUX subcode"))
+       (if (zerop errno) (values result t)
+           (values nil nil (format nil "TIOCLINUX subcode 18 returned errno ~D" errno)))))
+    (:selection-paste
+     (let ((sample (first arguments)))
+       (unless (equal sample (linux-vt-visible-cells transport 1 1 (length sample)))
+         (linux-vt-abort transport "selection source does not match the visible tty1 cells"))
+       (linux-vt-request transport :select-sample)
+       (linux-vt-request transport :paste-selection)
+       (when (linux-vt-data transport)
+         (linux-vt-abort transport "unsolicited tty1 data before paste acknowledgement"))
+       (values (coerce (linux-vt-collect-data transport 5 0.5) 'list) t)))
+    (:vcsa-cells
+     (destructuring-bind (row col text &optional attr) arguments
+       (multiple-value-bind (actual attributes) (linux-vt-visible-cells transport row col (length text))
+         (values (if attr (list actual (if (every (lambda (a) (= (first attributes) a)) attributes)
+                                           (first attributes) attributes))
+                     actual)
+                 t))))))
+
 (defun linux-vt-decode-termios (payload)
   (list :iflag (relay-u32 payload 0) :oflag (relay-u32 payload 4) :cflag (relay-u32 payload 8)
         :lflag (relay-u32 payload 12) :line (aref payload 16) :cc (subseq payload 17)))

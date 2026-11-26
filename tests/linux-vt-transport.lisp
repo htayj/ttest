@@ -65,7 +65,7 @@
       (#x14 #(1 0))
       (t #()))))
 
-(defun fake-relay (&key (generation "gen-1") (preamble t) mutate (answer #'fixture-relay-answer) (echo t))
+(defun fake-relay (&key (generation "gen-1") (preamble t) mutate (answer #'fixture-relay-answer) (echo t) paste-data)
   (let ((seq 0))
     (flet ((frame (code ref payload &rest overrides)
              (let ((fields (list :code code :generation generation :seq seq :ref ref :payload payload :vt 1)))
@@ -86,7 +86,11 @@
                                              (when (and data (plusp (length data)))
                                                (frame #xa0 #xffffffff data :request #x02))))
                                           (t (let ((reply (funcall answer code payload)))
-                                               (when reply (frame (logior #x80 code) seq reply :request code)))))))))))
+                                               (when reply
+                                                 (append (frame (logior #x80 code) seq reply :request code)
+                                                         (when (= code #x1a)
+                                                           (loop for chunk in paste-data append
+                                                             (frame #xa0 #xffffffff chunk :request code))))))))))))))
 
 (defun open-fake-transport (channel &key (generation "gen-1") (reply-timeout 0.05))
   (let ((transport (make-instance 't::linux-vt-transport :channel channel :generation generation
@@ -508,3 +512,59 @@
                 :unicode-digest)))
   (fail (t::pilot-alt-state (open-fake-transport (fake-relay :answer (pilot-grid-fixture "MAIN" "MAIN" :unicode-cells 128))))
         t::protocol-error))
+
+(define-test (linux-vt-transport linux-catalogue-observations)
+  (let* ((channel (fake-relay :answer (lambda (code payload)
+                                       (case code
+                                         (#x18 (is equalp #(18) payload) #(18 1 0 0 0 18 0 0 0 0))
+                                         (#x13 (error "visible cell assertion asked for vcsu"))
+                                         (t (fixture-relay-answer code payload))))))
+         (transport (open-fake-transport channel))
+         (session (make-instance 't::session :transport transport))
+         (env (t::make-step-env :geometry '(2 4))))
+    (is eq :pass (t::perform-step session '(:expect-linux-vt (:paste-mode 1)) env))
+    (is eq :fail (t::perform-step session '(:expect-linux-vt (:paste-mode 0)) env))
+    (is eq :pass (t::perform-step session '(:expect-linux-vt (:vcsa-cells 1 1 "ab" 7)) env))
+    (is eq :fail (t::perform-step session '(:expect-linux-vt (:vcsa-cells 1 1 "ab" 10)) env))
+    (is eq :fail (t::perform-step session '(:expect-linux-vt (:vcsa-cells 1 1 "cd")) env))
+    (aborts-as-infrastructure (t::perform-step session '(:expect-linux-vt (:vcsa-cells 1 4 "ab")) env)
+                              transport "outside the grid")))
+
+(define-test (linux-vt-transport catalogue-paste-needs-fresh-delivery)
+  (let* ((sample "PASTEVT1")
+         (transport (open-fake-transport
+                     (fake-relay :answer (lambda (code payload)
+                                           (if (= code #x12) (fixture-relay-vcs 2 8 sample)
+                                               (fixture-relay-answer code payload))))))
+         (session (make-instance 't::session :transport transport)))
+    (t::transport-write transport (t::relay-octets sample))
+    (aborts-as-infrastructure
+     (t::perform-step session `(:expect-linux-vt (:selection-paste ,sample :unwrapped)) (t::make-step-env))
+     transport "before paste")))
+
+(define-test (linux-vt-transport catalogue-paste-exact-bytes)
+  (flet ((observe (chunks mode)
+           (let* ((channel (fake-relay :paste-data chunks
+                                       :answer (lambda (code payload)
+                                                 (if (= code #x12) (fixture-relay-vcs 2 8 "PASTEVT1")
+                                                     (fixture-relay-answer code payload)))))
+                  (session (make-instance 't::session :transport (open-fake-transport channel))))
+             (t::perform-step session `(:expect-linux-vt (:selection-paste "PASTEVT1" ,mode)) (t::make-step-env)))))
+    (is eq :pass (observe '(#(27 91 50 48 48 126) "PASTEVT1" #(27 91 50 48 49 126)) :wrapped))
+    (is eq :pass (observe '("PASTE" "VT1") :unwrapped))
+    (is eq :fail (observe '("PASTEVT1") :wrapped))
+    (is eq :fail (observe '("PASTEVT1" #(10)) :unwrapped))))
+
+(define-test (linux-vt-transport catalogue-needs-observation-route)
+  (flet ((observe (transport)
+           (t::perform-step (make-instance 't::session :transport transport)
+                            '(:expect-linux-vt (:paste-mode 0)) (t::make-step-env))))
+    (is eq :unobservable (observe nil))
+    (let* ((transport (open-fake-transport (fake-relay :answer (lambda (code payload)
+                                                                 (if (= code #x18) #(18 255 255 255 255 18 22 0 0 0)
+                                                                     (fixture-relay-answer code payload)))))))
+      (multiple-value-bind (outcome actual expected note) (observe transport)
+        (is eq :unobservable outcome)
+        (false actual)
+        (is equal '(:paste-mode 0) expected)
+        (true (search "errno 22" note))))))
