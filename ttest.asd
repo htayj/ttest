@@ -30,6 +30,7 @@
                              (:file "glyph-scaled")
                              (:file "runner")
                              (:file "bell-observation")
+                             (:file "linux-vt-observation")
                              (:file "results")
                              (:file "common-term-engine")
                              (:file "reference-trees")

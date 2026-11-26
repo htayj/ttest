@@ -335,7 +335,9 @@
           (error "Incomplete or mismatched controller animation evidence"))))
     item))
 
-(defun capture-screen (session capture stem video-ms &optional animation (settle :stable))
+(defgeneric capture-screen (session capture stem video-ms &optional animation settle))
+
+(defmethod capture-screen ((session session) capture stem video-ms &optional animation (settle :stable))
   (let ((grid (transport-grid (session-transport session)))
         (run-file (capture-run-file capture)))
     (cond ((session-controller session)
