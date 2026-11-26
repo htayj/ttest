@@ -911,7 +911,13 @@
                                      :assumes (loop for id in (behaviour-assumes behaviour)
                                                     append (or (gethash id by-behaviour)
                                                                (control-fail "Selected prerequisite ~A is unavailable" id)))
-                                     (append (when stimuli (list :extended-key-stimuli stimuli))
+                                     (append (when (loop for step in (ttest-case-steps case) thereis
+                                                   (and (eq (first step) :input)
+                                                        (loop for act in (rest step) thereis
+                                                          (and (eq :press (first act))
+                                                               (member (getf (cddr act) :event) '(:hold-on :hold-off))))))
+                                               (list :escape-hold t))
+                                             (when stimuli (list :extended-key-stimuli stimuli))
                                              (when keys (list :key-stimuli keys))))))))
 
 (defun assumption-skip-p (result)

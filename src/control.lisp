@@ -79,7 +79,10 @@
       ((equal kind "press")
        (control-json-keys action '("kind" "key" "mods" "event") '("locks"))
        (control-json-enum (gethash "key" action) *control-key-names*)
-       (control-json-enum (gethash "event" action) '("tap" "down" "up" "repeat"))
+       (let ((event (control-json-enum (gethash "event" action) '("tap" "down" "up" "repeat" "hold-on" "hold-off"))))
+         (when (and (member event '("hold-on" "hold-off") :test #'equal)
+                    (not (and (equal "escape" (gethash "key" action)) (zerop (length (gethash "mods" action))))))
+           (control-fail "Only unmodified Escape has a measured hold route")))
        (control-json-modifiers (gethash "mods" action))
        (multiple-value-bind (locks present) (gethash "locks" action)
          (when present
@@ -112,7 +115,7 @@
   action)
 
 (defparameter *control-capability-names*
-  '("key" "key-repeat" "paste" "paste-primary" "paste-clipboard" "mouse" "mouse-pixel"
+  '("key" "key-repeat" "escape-hold" "paste" "paste-primary" "paste-clipboard" "mouse" "mouse-pixel"
     "focus" "resize" "screenshot" "printer"))
 
 (defun control-relative-path-p (path)
@@ -212,7 +215,10 @@
   value)
 
 (defun validate-control-delivery (value)
-  (control-json-keys value '("window" "proved" "complete" "unexpected" "repeats" "repeat_deliveries" "events" "deliveries") nil)
+  (control-json-keys value '("window" "proved" "complete" "unexpected" "repeats" "repeat_deliveries" "events" "deliveries") '("request_times"))
+  (when (gethash "request_times" value)
+    (control-json-array (gethash "request_times" value) 2)
+    (map nil #'control-json-natural (gethash "request_times" value)))
   (control-json-natural (gethash "window" value))
   (dolist (key '("proved" "complete"))
     (unless (member (gethash key value) '(t nil null)) (control-fail "Invalid delivery boolean")))

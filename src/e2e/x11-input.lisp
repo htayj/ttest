@@ -365,6 +365,10 @@
         :action-key (control-enum-name (getf action :key))))
 
 (defun e2e-x11-press (context action)
+  (when (member (getf action :event) '(:hold-on :hold-off))
+    (return-from e2e-x11-press
+      (if (getf (e2e-ready-capabilities context) :escape-hold) (e2e-x11-held-escape context action)
+          '(:status :unavailable :observed nil :reason "No independent held Escape calibration"))))
   (when (eq (getf action :event) :repeat)
     (return-from e2e-x11-press '(:status :unavailable :observed nil :reason "Server repeats are observable during a verified hold; no terminal repeat action or PTY report has been admitted")))
   (multiple-value-bind (events roles) (e2e-x11-action-events context action)
@@ -513,6 +517,76 @@
         (setf (e2e-context-value owner :x11-fixture) nil)
         (push (list :fixture (first fixture) :restored t) (e2e-context-value owner :x11-fixture-log))))
     t))
+
+(defun e2e-x11-held-count (requests records code target repeatp paired)
+  (let* ((devices (loop for (kind . row) in records when (eq kind :device) collect row))
+         (delivered (loop for (kind . row) in records when (eq kind :delivered) collect row))
+         (count (- (length devices) 2)))
+    (when (and (= 2 (length requests)) (equal (mapcar #'second requests) '(:down :up))
+               (every (lambda (r) (= code (first r))) requests)
+               (<= 7/10 (/ (- (third (second requests)) (third (first requests))) internal-time-units-per-second) 2)
+               (= (length records) (+ (length devices) (length delivered)))
+               (if repeatp (<= 1 count 40) (zerop count))
+               (<= 700 (- (getf (car (last devices)) :time) (getf (first devices) :time)) 2000)
+               (loop for (row . tail) on devices always
+                 (and (or (null tail) (< (getf row :time) (getf (first tail) :time)))
+                      (eq (if tail :down :up) (getf row :event))))
+               (every (lambda (r) (and (= code (getf r :keycode)) (= 0 (getf r :state) (getf r :group))))
+                      (append devices delivered))
+               (every (lambda (d) (and (= target (getf d :top) (getf d :window))
+                                       (= (getf d :client) (getf d :owner-client))
+                                       (eq :core (getf d :route)) (not (getf d :synthetic)))) delivered)
+               (equal (loop for d in delivered collect (list (getf d :event) (getf d :time)))
+                      (loop for d in devices for i from 0 for time = (getf d :time)
+                            when (and paired (<= 1 i count)) collect (list :up time)
+                            collect (list (getf d :event) time))))
+      count)))
+
+(defun e2e-x11-held-escape (context action &key paired)
+  (let* ((repeatp (eq (getf action :event) :hold-on)) (window (e2e-x11-window-number context))
+         (baseline (e2e-context-value (e2e-x11-owner context) :x11-keyboard-baseline)) (fixture nil))
+    (unless (and baseline (equal baseline (e2e-x11-keyboard-state context)) (e2e-x11-focused-p context)
+                 (not (e2e-x11-active-fixture context)) (null (e2e-context-value context :x11-held-keys))
+                 (eq :escape (getf action :key)) (null (getf action :mods)) (null (getf action :locks)))
+      (control-fail "Held Escape requires the focused, calibrated baseline"))
+    (unwind-protect
+         (progn
+           (when repeatp
+             (let ((ack (e2e-x11-install-fixture context :autorepeat)))
+               (unless (eq :ok (getf ack :status)) (control-fail "Autorepeat fixture unavailable"))
+               (setf fixture (getf (getf ack :observed) :fixture))))
+           (multiple-value-bind (events roles) (e2e-x11-action-events context action)
+             (unless events (return-from e2e-x11-held-escape (list :status :unavailable :observed nil :reason roles)))
+             (let* ((mark (e2e-x11-record-mark context)) (code (getf (caar events) :keycode)) (requests nil))
+               (flet ((inject (direction)
+                        (push (list code direction (get-internal-real-time)) requests)
+                        (e2e-x11-keycode-device context code (eq direction :down))))
+                 (unwind-protect (progn (inject :down) (sleep 0.725)) (inject :up)))
+               (setf requests (nreverse requests))
+               (e2e-calibration-wait
+                (lambda () (let ((rows (subseq (e2e-x11-record-pump context) mark)))
+                             (and (find-if (lambda (r) (and (eq :device (first r)) (eq :up (getf (rest r) :event)))) rows)
+                                  (find-if (lambda (r) (and (eq :delivered (first r)) (eq :up (getf (rest r) :event))
+                                                            (= window (getf (rest r) :top)))) rows)))) 2)
+               (sleep 0.05)
+               (let* ((records (coerce (subseq (e2e-x11-record-pump context) mark) 'list))
+                      (count (e2e-x11-held-count requests records code window repeatp paired))
+                      (device (loop for (kind . r) in records when (eq kind :device) collect r))
+                      (delivered (loop for (kind . r) in records when (eq kind :delivered) collect r)))
+                 (unless (and count (e2e-x11-focused-p context))
+                   (control-fail "Held Escape delivery was not proved: ~S ~S" requests records))
+                 (list :status :ok :observed
+                       (append (when fixture (list :fixture fixture))
+                               (list :focus t :stimulus (e2e-x11-stimulus-record context action roles events nil)
+                                     :delivery (list :proved t :complete t :window window :unexpected 0
+                                                     :repeats count :repeat-deliveries count
+                                                     :request-times (map 'vector #'third requests)
+                                                     :events (map 'vector (lambda (r) (vector code (if (eq :down (getf r :event)) 1 0)
+                                                                                               (getf r :time) 1 0 0)) device)
+                                                     :deliveries (map 'vector (lambda (r) (vector (position (getf r :time) device
+                                                                                                            :key (lambda (d) (getf d :time)))
+                                                                                                  window window 0 0 0 (getf r :time))) delivered)))))))))
+      (when repeatp (e2e-x11-restore-fixture context)))))
 
 (defun e2e-x11-case-keys (context)
   (remove-duplicates

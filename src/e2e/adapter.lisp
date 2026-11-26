@@ -41,14 +41,15 @@
   '(:key :key-repeat :paste-primary :paste-clipboard :mouse :mouse-pixel :focus :resize :screenshot :printer))
 
 (defun e2e-capability-records (proofs)
-  (loop for capability in *e2e-admission-capabilities*
+  (loop for capability in (append *e2e-admission-capabilities* (when (getf proofs :escape-hold) '(:escape-hold)))
         for proof = (getf proofs capability)
         collect (list :capability capability :status (if proof :proved :unavailable)
                       :evidence proof :reason (unless proof "No independent calibration for this route"))))
 
 (defun e2e-capabilities-from-records (records)
   (unless (and (proper-list-p records)
-               (= (length records) (length *e2e-admission-capabilities*))
+               (= (length records) (+ (length *e2e-admission-capabilities*)
+                                       (if (find :escape-hold records :key (lambda (r) (getf r :capability))) 1 0)))
                (every (lambda (key) (= 1 (count key records :key (lambda (record) (getf record :capability)))))
                       *e2e-admission-capabilities*)
                (every (lambda (record)

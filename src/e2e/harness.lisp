@@ -387,6 +387,7 @@
                                    (format nil "Ttest~A~D~D" (subseq (e2e-data-hash (getf plan :run)) 0 16)
                                            (getf plan :replay) (getf plan :ordinal))
                                    :render-profile (getf job :render-profile)
+                                   :escape-hold (and (eq adapter :kitty) (getf case :escape-hold))
                                    :x11-case-stimuli (getf case :key-stimuli)
                                    :keyboard-baseline (merge-pathnames "keyboard-baseline.lisp" (getf job :work))))
          (options (getf job :options))

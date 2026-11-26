@@ -863,7 +863,7 @@
            (caveat (t::exemplar-caveat (t::behaviour-exemplar rule))))
       (true (search "origin is unverified" caveat :test #'char-equal)))
     (let ((rule (t::find-behaviour catalog "kitty-keyboard-protocol/keyboard/repeat-event")))
-      (true (search "does not currently provide" (t::behaviour-explain rule))))))
+      (true (search "does not measure a physical hold" (t::behaviour-explain rule))))))
 
 (define-test (catalog cursor-animation-targets-authored-cell)
   (let ((catalog (t::load-catalog)))

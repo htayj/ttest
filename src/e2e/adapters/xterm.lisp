@@ -807,6 +807,10 @@
              (setf (getf proofs :key)
                    (append (getf proofs :key)
                            (list (list :calibration (e2e-x11-calibrate-case-keys receiver log)))))
+             (when (e2e-context-value context :escape-hold)
+               (setf (getf proofs :escape-hold)
+                     (loop for event in '(:hold-off :hold-on) collect
+                       (e2e-x11-held-escape receiver (list :kind :press :key :escape :event event) :paired t))))
              (action '(:kind :focus :target :sink))
              (setf (getf proofs :key)
                    (append (getf proofs :key)

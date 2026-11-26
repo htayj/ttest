@@ -108,7 +108,7 @@
 
 (defun input-action-capability (action)
   (case (getf action :kind)
-    (:press (if (eq (getf action :event) :repeat) :key-repeat :key))
+    (:press (case (getf action :event) (:repeat :key-repeat) ((:hold-on :hold-off) :escape-hold) (otherwise :key)))
     (:keyboard-fixture :key)
     (:paste (ecase (getf action :selection) (:primary :paste-primary) (:clipboard :paste-clipboard)))
     (:mouse (if (eq (first (getf action :at)) :pixel) :mouse-pixel :mouse))
