@@ -273,3 +273,14 @@
                            (loop for suffix in suffixes collect (append prefix suffix))))))
     (list :allowed (remove-duplicates allowed :test #'equal) :absent (nreverse absent)
           :terminfo (nreverse capabilities))))
+
+(defun resolve-kitty-tap (expectation origin terminfo)
+  (destructuring-bind (kind key flags modifiers &optional cursor-mode) expectation
+    (declare (ignore kind))
+    (let* ((events (list (list key :modifiers modifiers)
+                         (list key :modifiers modifiers :event :release)))
+           (cell (kitty-key-expectation events :flags flags :cursor-mode cursor-mode
+                                       :origin origin :terminfo terminfo))
+           (forms (mapcar (lambda (bytes) (cons :bytes bytes)) (getf cell :allowed))))
+      (cond ((rest forms) (cons :one-of forms))
+            (forms (first forms))))))

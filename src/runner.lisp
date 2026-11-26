@@ -960,6 +960,8 @@
 
 (defvar *input-cleanup-leaked* nil)
 (defvar *record-row-checks* nil)
+(defvar *kitty-tap-origin* nil)
+(defvar *kitty-tap-terminfo* nil)
 
 (defun input-step-action (step)
   (destructuring-bind (kind &rest arguments) step
@@ -1027,7 +1029,10 @@
                (:expect-input
                 (destructuring-bind (expectation &key (timeout-ms 1000) (quiet-ms 100) (max-bytes 65536))
                     (rest step)
-                  (let ((observation (session-input-expect transaction expectation timeout-ms quiet-ms max-bytes)))
+                  (let* ((resolved (if (eq :kitty-tap (first expectation))
+                                       (resolve-kitty-tap expectation *kitty-tap-origin* *kitty-tap-terminfo*)
+                                       expectation))
+                         (observation (session-input-expect transaction resolved timeout-ms quiet-ms max-bytes)))
                     (when *record-row-checks*
                       (session-observe-io session :control :data
                                           (list :row-check expectation :actual (getf observation :actual)
@@ -1035,8 +1040,9 @@
                                                 :timeout-ms timeout-ms :max-bytes max-bytes) nil))
                     (setf outcome (getf observation :outcome)
                           observed (cons :input observation)
-                          expected (list :input expectation)
-                          note (getf observation :reason))
+                          expected (list :input resolved)
+                          note (if resolved (getf observation :reason)
+                                   "No pinned terminfo bytes for this key chord"))
                     (session-finish-geometry session)
                     (unless (eq :pass outcome) (return-from input)))))
                (t
@@ -1669,7 +1675,8 @@
          (tests (resolved-tests entry))
          (required (behaviour-required behaviour))
          (detection (behaviour-detection behaviour))
-         (inapplicable (subject-applicability-note entry subject version)))
+         (inapplicable (subject-applicability-note entry subject version))
+         (*kitty-tap-origin* (and subject (equal "kitty" (subject-id subject)))))
     (multiple-value-bind (results probe-after)
         (multiple-value-bind (assumed assumed-outcome) (unmet-assumption behaviour outcomes)
           (cond (inapplicable
@@ -1806,7 +1813,8 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((*press-only-observation*
+    (let* ((*kitty-tap-terminfo* (getf e2e :terminfo))
+           (*press-only-observation*
              (press-only-observation semantic-config (behaviour-id behaviour)
                                      (and (eq :core-press-only (getf (getf semantic-config :input-policy) :key-selection))
                                           (some (lambda (claim) (member "kitty-keyboard-protocol" (linearize catalog claim) :test #'equal))

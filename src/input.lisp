@@ -264,8 +264,9 @@
          (missing-pixels (and (eq (first expectation) :resize-report)
                              (eq (getf (cdddr expectation) :pixels) :measured) (null pixels)))
          (outcome (or (input-transaction-failure transaction)
-                      (if missing-pixels :unobservable
-                          (if (match-input expectation actual :pixels pixels) :pass :fail)))))
+                      (cond ((or missing-pixels (null expectation)) :unobservable)
+                            ((match-input expectation actual :pixels pixels) :pass)
+                            (t :fail)))))
     (declare (ignore reconciled))
     (setf (fill-pointer (input-transaction-buffer transaction)) 0
           (input-transaction-max-bytes transaction) 65536)

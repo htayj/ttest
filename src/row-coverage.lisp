@@ -85,16 +85,20 @@
         when (and (eq :control (getf chunk :direction)) (not (getf chunk :cleanup))
                   (consp data) (member (first data) '(:action :row-check))) collect data))
 
-(defun row-check-measured-p (step receipt)
+(defun row-check-measured-p (step receipt &key kitty-origin terminfo)
   (unless (recognized-plist-p receipt '(:row-check :actual :outcome :timeout-ms :quiet-ms :max-bytes))
     (return-from row-check-measured-p nil))
   (destructuring-bind (expectation &key (timeout-ms 1000) (quiet-ms 100) (max-bytes 65536)) (rest step)
-    (let ((actual (getf receipt :actual)))
-      (and (equal expectation (getf receipt :row-check)) (member (getf receipt :outcome) '(:pass :fail))
+    (let ((actual (getf receipt :actual))
+          (resolved (if (eq :kitty-tap (first expectation))
+                        (resolve-kitty-tap expectation kitty-origin terminfo)
+                        expectation)))
+      (and (equal expectation (getf receipt :row-check))
            (eql timeout-ms (getf receipt :timeout-ms)) (eql quiet-ms (getf receipt :quiet-ms))
            (eql max-bytes (getf receipt :max-bytes)) (vectorp actual) (<= (length actual) max-bytes)
            (every (lambda (x) (typep x 'octet)) actual)
-           (eq (getf receipt :outcome) (if (match-input expectation actual) :pass :fail))))))
+           resolved
+           (eq (getf receipt :outcome) (if (match-input resolved actual) :pass :fail))))))
 
 (defun required-row-evidence (behaviour case run)
   (let* ((id (ttest-case-id case))
@@ -106,7 +110,10 @@
       (let ((events (row-input-events result)))
         (loop for step in (row-input-plan case) for receipt = (pop events) do
           (cond ((eq :expect-input (first step))
-                 (unless (and receipt (row-check-measured-p step receipt)) (setf complete nil) (return))
+                 (unless (and receipt (row-check-measured-p step receipt
+                                                             :kitty-origin (equal "kitty" (run-subject run))
+                                                             :terminfo (getf (getf instance :e2e) :terminfo)))
+                   (setf complete nil) (return))
                  (unless (eq :pass (getf receipt :outcome)) (setf matched nil))
                  (push (getf receipt :actual) samples))
                 (t (unless (recognized-plist-p receipt '(:action :ack)) (setf complete nil) (return))
