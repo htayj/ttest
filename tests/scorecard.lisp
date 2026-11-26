@@ -625,6 +625,17 @@
                                           (t::document-blocks (t::scorecard-document score))))))
     (is eq :pass (t::result-outcome result))))
 
+(define-test animated-pass-label
+  :parent scorecard
+  (let* ((result (t::make-result :evidence '((:kind :gif :animation (:frames 5)))))
+         (entry (list :outcome :pass :visual :visual-unconfirmed :results (list result))))
+    (flet ((label () (t::render-markdown-inlines (t::entry-outcome-inlines entry) (constantly nil))))
+      (true (search "pass (animation not verified)" (label)))
+      (setf (getf entry :visual) :visual-match)
+      (false (search "not verified" (label)))
+      (setf (getf entry :visual) :visual-unconfirmed (t::result-evidence result) nil)
+      (false (search "animation" (label))))))
+
 (define-test e2e-two-axis-outcomes)
 
 (define-test score-conformance-visual-product

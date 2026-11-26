@@ -259,13 +259,18 @@
        (unless (<= (length bytes) 256) (control-fail "Preflight input overflow"))
        (map nil (lambda (n) (control-json-integer n 0 255)) bytes)))
     ((equal stage "palette")
-     (control-json-keys data nil '("palette"))
-     (when (nth-value 1 (gethash "palette" data))
-       (map nil (lambda (color)
-                  (unless (and (stringp color) (= 6 (length color))
-                               (every (lambda (c) (digit-char-p c 16)) color))
-                    (control-fail "Invalid preflight palette")))
-            (control-json-array (gethash "palette" data) 16))))
+     (flet ((palette (record)
+              (unless (every #'rgb24-string-p (control-json-array (gethash "palette" record) 16))
+                (control-fail "Invalid preflight palette"))))
+       (if (and (hash-table-p data) (nth-value 1 (gethash "wire_palette" data)))
+           (let ((wire (gethash "wire_palette" data)))
+             (control-json-keys data '("wire_palette") nil)
+             (control-json-keys wire '("palette" "foreground" "background") nil)
+             (unless (and (rgb24-string-p (gethash "foreground" wire)) (rgb24-string-p (gethash "background" wire)))
+               (control-fail "Invalid preflight wire defaults"))
+             (palette wire))
+           (progn (control-json-keys data nil '("palette"))
+                  (when (nth-value 1 (gethash "palette" data)) (palette data))))))
     (t (control-json-keys data nil nil)))
   data)
 
@@ -428,10 +433,49 @@
   (framer (make-control-framer)) (inbox nil) (busy-p nil) (closed-p nil)
   trace-path (phase-trace nil))
 
+(defconstant +clock-boottime+ 7)
+
+(defun boottime-ns ()
+  (multiple-value-bind (seconds nanoseconds) (sb-unix:clock-gettime +clock-boottime+)
+    (+ (* seconds 1000000000) nanoseconds)))
+
+(defun process-start-record (pid)
+  (ignore-errors
+    (let* ((stat (uiop:read-file-string (format nil "/proc/~D/stat" pid)))
+           (open (position #\( stat))
+           (close (position #\) stat :from-end t))
+           (fields (uiop:split-string (string-left-trim " " (subseq stat (1+ close))) :separator " "))
+           (hertz (sb-alien:alien-funcall
+                   (sb-alien:extern-alien "sysconf" (function sb-alien:long sb-alien:int)) 2)))
+      (list :pid pid :comm (subseq stat (1+ open) close) :ppid (parse-integer (nth 1 fields))
+            :start-ns (floor (* (parse-integer (nth 19 fields)) 1000000000) hertz)))))
+
+(defun process-ancestry (pid &optional (depth 8))
+  (loop repeat depth
+        for record = (process-start-record pid)
+        while record
+        collect record
+        do (setf pid (getf record :ppid))
+        until (<= pid 1)))
+
+(defvar *trace-marks* nil)
+
+(defmacro trace-mark (stage &rest data)
+  `(when *trace-marks*
+     (ignore-errors
+       (let ((marks (cons (list :stage ,stage :boottime-ns (boottime-ns) ,@data) (cdr *trace-marks*))))
+         (write-data-forms (reverse marks) (car *trace-marks*))
+         (setf (cdr *trace-marks*) marks)))
+     nil))
+
+(defmacro with-trace-marks ((path) &body body)
+  `(let ((*trace-marks* (list ,path)))
+     ,@body))
+
 (defun control-record-phase (controller phase event)
   (when controller
     (push (list :phase phase :event event :ticks (get-internal-real-time)
-                :ticks-per-second internal-time-units-per-second)
+                :ticks-per-second internal-time-units-per-second :boottime-ns (ignore-errors (boottime-ns)))
           (controller-phase-trace controller))
     (when (> (length (controller-phase-trace controller)) 256)
       (setf (cdr (nthcdr 255 (controller-phase-trace controller))) nil))

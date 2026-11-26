@@ -68,6 +68,15 @@
   (max 0 (/ (- deadline (get-internal-real-time))
             internal-time-units-per-second)))
 
+(defclass transcript-transport () ())
+
+(defgeneric transcript-admitted-p (transport))
+(defmethod transcript-admitted-p (transport) nil)
+(defgeneric transcript-routes (transport))
+(defmethod transcript-routes (transport) nil)
+(defgeneric transcript-fresh-case (transport))
+(defgeneric transcript-observe (transport kind arguments))
+
 (defclass tty-transport ()
   ((path :initarg :path :initform "/dev/tty" :reader tty-transport-path)
    (write-timeout :initarg :write-timeout :initform 5 :reader tty-transport-write-timeout)
@@ -259,6 +268,18 @@
 (defgeneric transport-grid (transport))
 
 (defmethod transport-grid (transport)
+  (declare (ignore transport))
+  nil)
+
+(defgeneric transport-grid-label (transport))
+
+(defmethod transport-grid-label (transport)
+  (declare (ignore transport))
+  nil)
+
+(defgeneric transport-provenance (transport))
+
+(defmethod transport-provenance (transport)
   (declare (ignore transport))
   nil)
 

@@ -111,6 +111,7 @@
   (id "" :type string)
   program
   nixpkgs-attr
+  (flake-attr nil :type (or null string))
   version
   (declared-claims '() :type list)
   config
@@ -131,7 +132,8 @@
 
 (defstruct versions
   nixpkgs
-  (attrs '() :type list))
+  (attrs '() :type list)
+  (flake '() :type list))
 
 (defstruct problem
   (severity :error :type (member :error :warning))

@@ -14,7 +14,7 @@ Scope: cross-check only; this terminal does not declare this claim.
 |---|---|---|
 | ❌ fail | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing. |
 | ❌ fail | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions. |
-| ✅ pass | [Hold keeps WAIT; explicit release shows DONE](#synchronized-output-2026-rendering-sync-holds-until-explicit-release) | A program can finish drawing a replacement picture before showing it. |
+| ✅ pass (animation not verified) | [Hold keeps WAIT; explicit release shows DONE](#synchronized-output-2026-rendering-sync-holds-until-explicit-release) | A program can finish drawing a replacement picture before showing it. |
 
 <a id="synchronized-output-2026-modes-sync-mode-is-stored"></a>
 
@@ -78,7 +78,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="synchronized-output-2026-rendering-sync-holds-until-explicit-release"></a>
 
-## ✅ Hold keeps WAIT; explicit release shows DONE
+## ✅ (animation not verified) Hold keeps WAIT; explicit release shows DONE
 
 A program can finish drawing a replacement picture before showing it. This demo replaces a red WAIT patch with green DONE while a short hold is active, then explicitly releases the hold.
 

@@ -197,7 +197,7 @@
         (e2e-x11-observe-events context))
     id))
 
-(defun e2e-x11-discover (context &key (observe-events t))
+(defun e2e-x11-discover (context &key (observe-events t) verify-owner)
   (let ((deadline (deadline-after 15))
         (pid (e2e-context-value context :pid))
         (name (or (e2e-context-value context :x11-class)
@@ -213,7 +213,8 @@
         (when ids
           (let* ((id (first ids)) (geometry (e2e-x11-window-geometry context id))
                  (window (list :pid pid :id id :class name :client (list 0 0 (third geometry) (fourth geometry))
-                               :global geometry :scale 1 :mapped t :evidence '(:identity :pid-and-class))))
+                               :global geometry :scale 1 :mapped t :evidence
+                               (if verify-owner (funcall verify-owner context id pid) '(:identity :pid-and-class)))))
             (setf (e2e-context-value context :window) window)
             (when observe-events
               (setf (e2e-context-value context :x11-event-buffer) ""
@@ -997,7 +998,7 @@
             "ttest-e2e-xgeometry" "ttest-e2e-xinput" "ttest-e2e-xrecord" "xkbcomp" "setxkbmap"
             "xev" "xprop" "xwininfo" "glxinfo" "bash" "python3")))
 
-(defun e2e-build-x11-policy (adapter subject context)
+(defmethod e2e-build-x11-policy (adapter subject context)
   (when (eq adapter :vt100) (return-from e2e-build-x11-policy (e2e-build-vt100-policy context)))
   (when (or (e2e-context-value context :launch-spec) (e2e-context-value context :render-policy))
     (control-fail "Render policy must be built exactly once before configuration"))
@@ -1045,7 +1046,7 @@
        (uiop:string-prefix-p "/nix/store/" (getf pin :store))
        (uiop:string-prefix-p (concatenate 'string (getf pin :store) "/") (getf pin :file))))
 
-(defun e2e-validate-x11-policy (adapter subject context)
+(defmethod e2e-validate-x11-policy (adapter subject context)
   (when (eq adapter :vt100) (return-from e2e-validate-x11-policy (e2e-validate-vt100-policy context)))
   (let* ((data (e2e-policy-data context))
          (render (getf data :render-policy))
@@ -1105,7 +1106,7 @@
   (destructuring-bind (rows cols) (e2e-policy-value context :geometry '(24 80))
     (format nil "~Dx~D" cols rows)))
 
-(defun e2e-observed-environment (adapter context)
+(defmethod e2e-observed-environment (adapter context)
   (when (eq adapter :vt100) (return-from e2e-observed-environment (e2e-vt100-observed-environment context)))
   (multiple-value-bind (fonts font-paths) (e2e-observed-fonts adapter context)
     (let* ((work (e2e-context-value context :work-directory))

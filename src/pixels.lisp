@@ -102,12 +102,25 @@
   (and (proper-list-p value) (= count (length value))
        (every (lambda (number) (typep number '(integer 1 65536))) value)))
 
+(defun rgb24-string-p (color)
+  (and (stringp color) (= 6 (length color)) (every (lambda (c) (digit-char-p c 16)) color)))
+
+(defun palette16-p (palette)
+  (and (proper-list-p palette) (= 16 (length palette)) (every #'rgb24-string-p palette)))
+
+(defun wire-palette-p (record)
+  (and (recognized-plist-p record '(:palette :foreground :background))
+       (palette16-p (getf record :palette))
+       (every (lambda (k) (rgb24-string-p (getf record k))) '(:foreground :background))))
+
 (defun environment-p (value)
-  (and (recognized-plist-p value (append *environment-fields* *glyph-environment-fields*))
+  (and (recognized-plist-p value (list* :wire-palette (append *environment-fields* *glyph-environment-fields*)))
        (let* ((glyph (eq :m4-glyph (getf value :render-profile)))
-              (fields (if glyph (append *environment-fields* *glyph-environment-fields*) *environment-fields*)))
+              (bitmap (eq :common-term (getf value :terminal)))
+              (fields (append *environment-fields* (when glyph *glyph-environment-fields*) (when bitmap '(:wire-palette)))))
          (and (= (length value) (* 2 (length fields)))
               (loop for (key nil) on value by #'cddr always (member key fields))
+              (or (not bitmap) (wire-palette-p (getf value :wire-palette)))
               (or (not glyph) (glyph-environment-p value))))
        (eql 1 (getf value :schema)) (keywordp (getf value :terminal))
        (every (lambda (key) (let ((text (getf value key)))
@@ -133,9 +146,7 @@
        (let ((palette (getf value :palette)))
          (if (eq :vt100 (getf value :terminal))
              (and (eq :m4-glyph (getf value :render-profile)) (null palette))
-             (and (proper-list-p palette) (= 16 (length palette))
-              (every (lambda (color) (and (stringp color) (= 6 (length color))
-                                         (every (lambda (c) (digit-char-p c 16)) color))) palette))))))
+             (palette16-p palette)))))
 
 (defun environment-fingerprint (environment)
   (unless (environment-p environment) (error "Incomplete or invalid capture environment"))

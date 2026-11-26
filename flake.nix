@@ -2,8 +2,9 @@
   description = "ttest - a terminal emulator conformance test suite in Common Lisp";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.common-term = { url = "github:htayj/common-term"; flake = false; };
 
-  outputs = { self, nixpkgs }:
+  outputs = { self, nixpkgs, common-term }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
@@ -15,6 +16,20 @@
         ps.pngload
         ps.ironclad
       ]);
+      lockFile = ./flake.lock;
+      lock = builtins.fromJSON (builtins.readFile lockFile);
+      commonTerm = pkgs: pkgs.callPackage ./nix/common-term.nix {
+        source = common-term;
+        locked = lock.nodes.${lock.nodes.${lock.root}.inputs.common-term}.locked;
+        inherit lockFile;
+      };
+      commonTermFasl = pkgs: (commonTerm pkgs).override { launchArtefact = "fasl"; };
+      commonTermEngine = pkgs: pkgs.callPackage ./nix/common-term-engine.nix {
+        commonTerm = commonTerm pkgs;
+      };
+      commonTermEngineEnv = pkgs: pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        TTEST_COMMON_TERM_ENGINE = "${commonTermEngine pkgs}";
+      };
       gatedSupervisor = pkgs: pkgs.runCommandCC "ttest-test-gated-supervisor" { } ''
         mkdir -p "$out/bin"
         $CC -std=c11 -O2 -Wall -Wextra -Werror ${./scripts/e2e-supervisor.c} \
@@ -27,6 +42,10 @@
         "${pkgs.libghostty-vt}/lib/libghostty-vt${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
       ghosttyVtEnv = pkgs: pkgs.lib.optionalAttrs (hasGhosttyVt pkgs) {
         TTEST_LIBGHOSTTY_VT = ghosttyVtLibrary pkgs;
+      };
+      bellEnv = pkgs: pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        TTEST_BELL_PLAN9PORT = "${pkgs.plan9port}";
+        TTEST_BELL_XRES = "${pkgs.libxres}/lib/libXRes.so.1";
       };
     in
     {
@@ -68,6 +87,7 @@
             (pkgs.callPackage ./nix/e2e-xgeometry.nix { })
             (pkgs.callPackage ./nix/e2e-xinput.nix { })
             (pkgs.callPackage ./nix/e2e-xrecord.nix { })
+            (pkgs.callPackage ./nix/e2e-xres.nix { })
             (pkgs.callPackage ./nix/e2e-wayland-receiver.nix { })
             pkgs.xterm
             pkgs.kitty
@@ -104,8 +124,11 @@
             pkgs.poppler-utils
             pkgs.ocrmypdf
             pkgs.tesseract
+            pkgs.plan9port
           ] ++ pkgs.lib.optionals (hasGhosttyVt pkgs) [
             pkgs.libghostty-vt
+          ] ++ pkgs.lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
+            (commonTerm pkgs)
           ];
 
           TTEST_TERMINFO_TPUT = "${pkgs.lib.getBin pkgs.ncurses}/bin/tput";
@@ -122,7 +145,14 @@
           shellHook = ''
             export CL_SOURCE_REGISTRY="$PWD/"
           '';
-        } // ghosttyVtEnv pkgs);
+        } // ghosttyVtEnv pkgs // commonTermEngineEnv pkgs // bellEnv pkgs);
+      } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        linux-vt-kernel = pkgs.mkShell {
+          packages = with pkgs; [ bc bison flex gnumake gnutar gawk gzip jq perl pkg-config xz ];
+          buildInputs = with pkgs; [ elfutils elfutils.dev ];
+          hardeningDisable = [ "all" ];
+          NIX_NO_SELF_RPATH = "1";
+        };
       });
 
       packages = forAllSystems (pkgs: {
@@ -147,7 +177,20 @@
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
         terminal-simulator-flat = pkgs.callPackage ./nix/terminal-simulator.nix { flat = true; };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
-      });
+      } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") ({
+        common-term = commonTerm pkgs;
+        common-term-fasl = commonTermFasl pkgs;
+        common-term-engine = commonTermEngine pkgs;
+        linux-vt-guest = pkgs.callPackage ./nix/linux-vt-guest.nix { };
+      } // nixpkgs.lib.mapAttrs' (line: pin:
+          let
+            version = nixpkgs.lib.removePrefix "v" pin.tag;
+            major = builtins.head (nixpkgs.lib.splitString "." version);
+          in nixpkgs.lib.nameValuePair "linux-vt-source-${line}" (pkgs.fetchurl {
+            url = "https://cdn.kernel.org/pub/linux/kernel/v${major}.x/linux-${version}.tar.xz";
+            inherit (pin) sha256;
+          })) (import ./nix/linux-vt-kernel-pins.nix)
+      ));
 
       checks = forAllSystems (pkgs: {
         unit =
@@ -240,6 +283,8 @@
                   ./subjects
                   ./third_party/unicode
                   ./scripts
+                  ./flake.lock
+                  ./nix/common-term-engine-child.lisp
                   (fileset.maybeMissing ./goldens)
                   (fileset.maybeMissing ./README.md)
                   (fileset.intersection (fileset.maybeMissing ./results) dataPagesAndMedia)
@@ -307,6 +352,8 @@
                   ./subjects
                   ./third_party/unicode
                   ./scripts
+                  ./flake.lock
+                  ./nix/common-term-engine-child.lisp
                   (fileset.maybeMissing ./goldens)
                   ./scripts/check-site.sh
                   (fileset.intersection (fileset.maybeMissing ./results) pagesMedia)
@@ -393,6 +440,61 @@
         }).overrideAttrs (old: {
           nativeBuildInputs = old.nativeBuildInputs ++ [ (pkgs.callPackage ./nix/e2e-supervisor.nix { }) ];
         });
+      } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+        common-term = pkgs.runCommand "ttest-common-term" {
+          nativeBuildInputs = [
+            pkgs.jq pkgs.ripgrep pkgs.python3 pkgs.strace pkgs.xvfb-run pkgs.xdotool
+            pkgs.xset pkgs.setxkbmap pkgs.imagemagick pkgs.dbus pkgs.xauth pkgs.util-linux
+            (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+          ];
+        } ''
+          bash ${./tests/common-term-package.sh} ${commonTerm pkgs} ${lockFile} ${./scripts/check-common-term-pin.sh} core
+          bash ${./tests/common-term-package.sh} ${commonTermFasl pkgs} ${lockFile} ${./scripts/check-common-term-pin.sh} fasl
+          cp ${./scripts/e2e-dispatch.py} e2e-dispatch.py
+          python3 -I e2e-dispatch.py --init
+          cp ${./scripts/e2e-display.sh} e2e-display.sh
+          cp ${./scripts/e2e-bus.sh} e2e-bus.sh
+          export XDG_CACHE_HOME="$TMPDIR/slot-cache"
+          live=${./tests/common-term-launch-live.py}
+          for package in ${commonTerm pkgs} ${commonTermFasl pkgs}; do
+            role=$(jq -er .runtime.launchArtefact "$package/share/common-term/provenance.json")
+            mkdir "$TMPDIR/$role"
+            python3 -I e2e-dispatch.py --runners 1 -- bash e2e-display.sh "$TMPDIR/display-$role" 310 319 ${e2eFonts pkgs}/fonts.conf -- \
+              python3 -I "$live" "$package/bin/common-term" "$TMPDIR/$role" 20 --trace-first > "$role.jsonl"
+          done
+          python3 -I "$live" --compare 20 core.jsonl fasl.jsonl
+          touch "$out"
+        '';
+        common-term-engine = pkgs.runCommand "ttest-common-term-engine"
+          {
+            nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep ];
+            src = pkgs.lib.fileset.toSource {
+              root = ./.;
+              fileset = pkgs.lib.fileset.unions [
+                ./ttest.asd
+                ./flake.lock
+                ./nix/common-term-engine-child.lisp
+                ./src
+                ./tests
+                ./standards
+                ./subjects
+                ./third_party/unicode
+                ./scripts
+              ];
+            };
+            TTEST_LIVE_COMMON_TERM_ENGINE = "${commonTermEngine pkgs}";
+          }
+          ''
+            export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
+            cp -r "$src" source
+            chmod -R u+w source
+            cd source
+            sbcl --noinform --non-interactive \
+              --eval '(require :asdf)' \
+              --eval '(asdf:load-asd (truename "ttest.asd"))' \
+              --eval '(asdf:test-system "ttest/common-term-engine/tests")'
+            touch "$out"
+          '';
       });
 
       apps = forAllSystems (pkgs: {
@@ -425,7 +527,8 @@
                     printf '%s("%s" . "%s")' "$separator" "$attr" "$version"
                     separator=$'\n                  '
                   done
-                  printf '))\n'
+                  version=$(nix eval --raw --no-write-lock-file .#packages.x86_64-linux.common-term.version)
+                  printf ')\n          :flake (("common-term" . "%s")))\n' "$version"
                 } > subjects/versions.lisp.tmp
                 mv subjects/versions.lisp.tmp subjects/versions.lisp
                 cat subjects/versions.lisp

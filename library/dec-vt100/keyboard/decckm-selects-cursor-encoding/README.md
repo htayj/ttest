@@ -46,7 +46,7 @@ Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [xte
 
 ## Sources
 
-- [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, Control Sequences, DECCKM; Tables 3-6, 3-7 and 3-8
+- [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, Control Sequences, DECCKM; Tables 3-6, 3-7 and 3-8; VT52 Compatible Mode, Enter ANSI Mode
 
 Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 

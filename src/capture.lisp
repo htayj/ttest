@@ -186,6 +186,7 @@
 (defparameter *svg-background* "#1d1f21")
 (defparameter *svg-foreground* "#e0e0e0")
 (defparameter *svg-font-family* "DejaVu Sans Mono, Menlo, Consolas, monospace")
+(defvar *grid-svg-label* nil)
 
 (defun svg-cell-x (column)
   (+ *svg-margin* (* (1- column) *svg-cell-width*)))
@@ -210,6 +211,8 @@
     (format stream "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"~D\" height=\"~D\" ~
                     viewBox=\"0 0 ~:*~:*~D ~D\" font-family=\"~A\" font-size=\"~D\">~%"
             width height (xml-escape *svg-font-family*) *svg-font-size*)
+    (when *grid-svg-label*
+      (format stream "<title>~A</title>~%" (xml-escape *grid-svg-label*)))
     (format stream "<desc>~D rows x ~D columns; cursor at row ~D, column ~D</desc>~%"
             rows columns (first (grid-cursor grid)) (second (grid-cursor grid)))
     (format stream "<rect width=\"~D\" height=\"~D\" fill=\"~A\"/>~%" width height *svg-background*)
@@ -347,7 +350,8 @@
                      (values (list (controller-capture-evidence observed animation settle)) nil)
                      (values nil (format nil "capture failed: ~A" (getf ack :reason)))))))
           (grid
-           (values (capture-grid grid run-file stem)
+           (values (let ((*grid-svg-label* (transport-grid-label (session-transport session))))
+                     (capture-grid grid run-file stem))
                    (cond (animation "No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.")
                          (video-ms "the backend records stills only; the video was captured as a still"))))
           ((capture-command capture)

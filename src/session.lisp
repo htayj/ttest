@@ -48,6 +48,9 @@
    (geometry-epoch :initarg :geometry-epoch :initform 0 :accessor session-geometry-epoch)))
 
 (defmethod initialize-instance :after ((session session) &key)
+  (unless (eq (typep (session-encoding session) 'plan9-cons-encoding)
+              (typep (session-transport session) 'transcript-transport))
+    (protocol-fail "Console transcript encoding requires the transcript transport exclusively"))
   (setf (session-decoder session) (make-decoder (session-encoding session))))
 
 (defgeneric session-printer-action (session operation arguments))
@@ -288,6 +291,10 @@
                                                (resolve-session-form session form)))
                                      forms))))
     (when (plusp (length octets))
+      (when (typep (session-encoding session) 'plan9-cons-encoding)
+        (transport-write (session-transport session) octets)
+        (record-transcript session :out octets)
+        (return-from session-send octets))
       (let ((intents (and (session-controller session) (decode-geometry-intents octets))))
         (when intents
           (when (session-geometry-token session)
@@ -517,6 +524,8 @@
           :level (when (integerp da1-pp) (da1-level da1-pp)))))
 
 (defun session-probe (session &key max-level)
+  (when (typep (session-encoding session) 'plan9-cons-encoding)
+    (return-from session-probe (setf (session-probe-result session) '(:geometry-source :proportional))))
   (let* ((identity (probe-identity session))
          (da2 (query-first-match session '(:csi ">" #\c) '(:csi :private ">" :final #\c)))
          (xtversion (nth-value 1 (query-first-match
@@ -568,6 +577,8 @@
               (format nil "DECRQSS r after the reset was ~S, expected ~S" payload expected)))))))
 
 (defun session-reset (session probe)
+  (when (typep (session-encoding session) 'plan9-cons-encoding)
+    (return-from session-reset (transcript-fresh-case (session-transport session))))
   (discard-pending session)
   (setf (session-unanswered session) '())
   (let ((pp (getf probe :da1-pp))

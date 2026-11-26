@@ -1,0 +1,32 @@
+(require :asdf)
+
+(let* ((arguments (rest sb-ext:*posix-argv*))
+       (mode (first arguments))
+       (root (uiop:pathname-parent-directory-pathname (uiop:pathname-directory-pathname *load-truename*)))
+       (log (when (and (equal mode "fixture") (= 5 (length arguments)))
+              (open (fifth arguments) :direction :output :if-exists :append :if-does-not-exist :create)))
+       (*standard-output* (or log *standard-output*))
+       (*error-output* (or log *error-output*))
+       (*trace-output* (or log *trace-output*))
+       (code 2))
+  (handler-case
+      (progn
+        (let ((*standard-output* (make-broadcast-stream)))
+          (asdf:load-asd (merge-pathnames "ttest.asd" root))
+          (asdf:load-system "ttest/bell-admission"))
+        (setf code
+              (cond ((and log (equal mode "fixture"))
+                     (uiop:symbol-call '#:ttest '#:bell-9term-fixture-main
+                                       (second arguments) (third arguments) (fourth arguments)))
+                    ((and (equal mode "admit") (= 3 (length arguments)))
+                     (uiop:symbol-call '#:ttest '#:bell-9term-generation (second arguments) (third arguments)))
+                    ((and (equal mode "compare") (>= (length arguments) 3))
+                     (uiop:symbol-call '#:ttest '#:bell-9term-compare (rest arguments)))
+                    (t (format *error-output* "usage: bell-9term.lisp fixture ADDRESS RUN NONCE LOG | admit WORK RECEIPT | compare RECEIPT...~%")
+                       64))))
+    (serious-condition (condition)
+      (format *error-output* "bell-9term: ~A~%" condition)))
+  (finish-output *standard-output*)
+  (finish-output *error-output*)
+  (when log (close log))
+  (sb-ext:exit :code code :abort t))

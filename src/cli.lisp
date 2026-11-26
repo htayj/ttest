@@ -4,8 +4,11 @@
 
 (defparameter *usage*
   "usage: ttest run --standard ID --subject ID [--include-draft] [--no-probe] [--out PATH]
-                 [--known PATH] [--backend tty|ghostty-vt] [--tty PATH] [--timeout SECONDS]
-                 [--max-level 1-5]
+                 [--known PATH] [--backend tty|ghostty-vt|common-term-engine] [--tty PATH]
+                 [--timeout SECONDS] [--max-level 1-5]
+       ttest dev common-term-engine [--standard ID ...] [--behaviour ID ...] [--source CHECKOUT]
+                 [--out NEW-SCRATCH-DIR] [--cache SCRATCH-DIR] [--timeout SECONDS]
+                 (engine-only development loop; writes only outside any git work tree)
        ttest e2e --terminal NAME --standard ID --out PATH [--subject ID] [--include-draft]
                  [--work-dir DIR] [--display-base N] [--repeat-captures 1|2] [--timeout SECONDS]
                  [--watchdog SECONDS] [--case ID ...] [--render-profile m3-static|m3-blink|m4-glyph]
@@ -146,6 +149,13 @@
     (load-quietly "ttest/ghostty-vt")
     (apply #'make-instance (find-class 'ghostty-vt-transport) (library-geometry-initargs subject))))
 
+(register-backend-transport :common-term-engine
+  (lambda (subject options)
+    (apply #'make-instance 'common-term-engine-transport :lock-root (getf options :lock-root)
+           (append (loop for key in '(:source :cache :log :dev)
+                         when (getf options key) append (list key (getf options key)))
+                   (library-geometry-initargs subject)))))
+
 (defun backend-entry-name (entry) (catalog-id (car entry)))
 
 (defun run-backend-entry (subject options)
@@ -164,7 +174,7 @@
 (defun backend-transport (catalog options)
   (let* ((subject (find-subject catalog (getf options :subject)))
          (entry (run-backend-entry subject options)))
-    (values (funcall (cdr entry) subject options) (car entry))))
+    (values (funcall (cdr entry) subject (list* :lock-root (catalog-root catalog) options)) (car entry))))
 
 (defun perform-run (catalog options run-id timeout out)
   (let* ((root (catalog-root catalog))
@@ -185,10 +195,12 @@
                                  :include-draft (getf options :include-draft)
                                  :no-probe (getf options :no-probe)
                                  :max-level (getf options :max-level)
+                                 :only-behaviours (getf options :only-behaviours)
                                  :run-id run-id
                                  :nixpkgs nixpkgs
                                  :catalog-rev catalog-rev)))
           (setf (run-backend run) backend
+                (run-engine run) (transport-provenance transport)
                 (run-capture-command run) (and (eq backend :tty)
                                                (provenance-capture-command (capture-command capture)
                                                                            root)))
@@ -242,6 +254,142 @@
                                                   (uiop:pathname-directory-pathname out)))
              (write-string card)
              0)))))))
+
+(defun nearest-existing-directory (pathname)
+  (loop for directory = (uiop:ensure-directory-pathname pathname)
+          then (uiop:pathname-parent-directory-pathname directory)
+        for existing = (probe-file directory)
+        when existing return existing
+        when (equal directory (uiop:pathname-parent-directory-pathname directory)) return nil))
+
+(defun git-marker-p (directory)
+  (let ((file (merge-pathnames ".git" directory)))
+    (or (probe-file (merge-pathnames ".git/HEAD" directory))
+        (and (probe-file file) (not (uiop:directory-exists-p file))
+             (uiop:string-prefix-p "gitdir:" (ignore-errors (uiop:read-file-line file)))))))
+
+(defun enclosing-work-tree (directory)
+  (loop for current = directory then (uiop:pathname-parent-directory-pathname current)
+        when (git-marker-p current) return (uiop:native-namestring current)
+        when (equal current (uiop:pathname-parent-directory-pathname current)) return nil))
+
+(defun check-dev-scratch-location (directory role)
+  (let* ((existing (nearest-existing-directory directory))
+         (work-tree (and existing (enclosing-work-tree existing))))
+    (when (or work-tree
+              (let ((root (probe-file (system-root))))
+                (and existing root (uiop:subpathp existing root))))
+      (usage-fail "ttest dev writes its ~A only outside git work trees, so it can never reach results/, the library or a publication; ~A is inside ~A"
+                  role (uiop:native-namestring directory) (or work-tree (system-root))))
+    directory))
+
+(defun dev-scratch-directory (namestring default role &key fresh)
+  (let ((directory (check-dev-scratch-location
+                    (uiop:ensure-directory-pathname (if namestring (user-pathname namestring) default))
+                    role)))
+    (cond (fresh
+           (when (probe-file directory)
+             (usage-fail "ttest dev writes each run's ~A into a new directory of its own; ~A already exists"
+                         role (uiop:native-namestring directory)))
+           (ensure-directories-exist (uiop:pathname-parent-directory-pathname directory))
+           (handler-case (sb-posix:mkdir (string-right-trim "/" (uiop:native-namestring directory)) #o700)
+             (sb-posix:syscall-error (condition)
+               (usage-fail "Cannot create the ~A directory ~A: ~A" role (uiop:native-namestring directory) condition)))
+           (check-dev-scratch-location (probe-file directory) role))
+          ((probe-file directory)
+           (check-owned-scratch-tree (check-dev-scratch-location (probe-file directory) role)))
+          (t directory))))
+
+(defun dev-behaviour-ids (catalog ids)
+  (dolist (id ids ids)
+    (unless (gethash id (catalog-behaviours catalog))
+      (usage-fail "unknown behaviour ~A" id))))
+
+(defun dev-standards (catalog options behaviours)
+  (let ((given (mapcar (lambda (id) (standard-id (find-standard catalog id))) (getf options :standard))))
+    (cond (given given)
+          (behaviours (remove-duplicates
+                       (mapcar (lambda (id) (behaviour-home (gethash id (catalog-behaviours catalog)))) behaviours)
+                       :test #'string= :from-end t))
+          (t (copy-list (catalog-standard-order catalog))))))
+
+(defun dev-selection (catalog standard-id behaviours)
+  (if behaviours
+      (let ((effective (mapcar (lambda (entry) (behaviour-id (resolved-behaviour entry)))
+                               (effective-behaviours catalog standard-id))))
+        (intersection behaviours effective :test #'string=))
+      t))
+
+(defun dev-outcome-counts (behaviours)
+  (loop for outcome in (append *tallied-outcomes* '(:not-applicable))
+        for count = (count outcome behaviours :key (lambda (entry) (getf entry :outcome)))
+        when (plusp count) collect (format nil "~D ~(~A~)" count outcome)))
+
+(defun dev-run-standard (catalog options standard-id selection out timeout)
+  (let* ((run-file (merge-pathnames (format nil "~A.lisp" standard-id) out))
+         (run (perform-run catalog
+                           (list* :standard standard-id :include-draft t
+                                  :only-behaviours (and (listp selection) selection)
+                                  :log (merge-pathnames (format nil "~A.engine-stderr.log" standard-id) out)
+                                  options)
+                           (make-run-id) timeout run-file))
+         (score (score-run run catalog)))
+    (write-run run run-file)
+    (write-text-file (sibling-pathname run-file ".card.txt") (scorecard-text score))
+    (write-text-file (sibling-pathname run-file ".card.md")
+                     (scorecard-markdown score :card-directory out))
+    (getf score :behaviours)))
+
+(defun command-dev (arguments)
+  (multiple-value-bind (positionals options)
+      (parse-arguments arguments :options '("source" "out" "cache" "timeout")
+                                 :repeated-options '("standard" "behaviour"))
+    (expect-positionals positionals 1 "dev")
+    (let* ((catalog (check-catalog (load-catalog)))
+           (subject-id (catalog-id (first positionals)))
+           (timeout (and (getf options :timeout) (parse-seconds (getf options :timeout))))
+           (behaviours (dev-behaviour-ids catalog (getf options :behaviour)))
+           (standards (progn
+                        (find-subject catalog subject-id)
+                        (unless (engine-only-subject-p catalog subject-id)
+                          (usage-fail "ttest dev runs only engine-only subjects, not ~A" subject-id))
+                        (dev-standards catalog options behaviours)))
+           (source (and (getf options :source)
+                        (namestring (uiop:ensure-directory-pathname (user-pathname (getf options :source))))))
+           (out (dev-scratch-directory (getf options :out)
+                                       (merge-pathnames (format nil "ttest-dev/~A-~A/" subject-id (make-run-id))
+                                                        (uiop:temporary-directory))
+                                       "results" :fresh t))
+           (cache (dev-scratch-directory (getf options :cache)
+                                         (uiop:xdg-cache-home "ttest-dev" subject-id)
+                                         "compile cache"))
+           (engine-options (list :subject subject-id :dev t :source source :cache (namestring cache)))
+           (ran 0) (failed 0))
+      (format t "ttest dev: ~A from ~:[the pinned engine~;~:*checkout ~A~]; drafts included; scratch ~A~%"
+              subject-id source (uiop:native-namestring out))
+      (format t "~A~%" *common-term-engine-disclosure*)
+      (dolist (standard-id standards)
+        (let ((selection (dev-selection catalog standard-id behaviours))
+              (encoding (standard-encoding (find-standard catalog standard-id))))
+          (when (and selection (not (ignore-errors (find-encoding encoding))))
+            (format t "~A: not run: ttest has no driver for the ~(~S~) encoding, for any subject~%"
+                    standard-id encoding)
+            (setf selection nil))
+          (when selection
+            (incf ran)
+            (handler-case
+                (let ((entries (dev-run-standard catalog engine-options standard-id selection out timeout)))
+                  (format t "~A: ~D behaviour~:P~:[~;: ~:*~{~A~^, ~}~]~%"
+                          standard-id (length entries) (dev-outcome-counts entries)))
+              (ttest-error (condition)
+                (incf failed)
+                (write-text-file (merge-pathnames (format nil "~A.error.txt" standard-id) out)
+                                 (format nil "~A~%" condition))
+                (format t "~A: error: ~A~%" standard-id condition))))))
+      (when (and behaviours (zerop ran))
+        (usage-fail "no selected standard ran the behaviour~P ~{~A~^, ~}" (length behaviours) behaviours))
+      (format t "scratch: ~A~%" (uiop:native-namestring out))
+      (if (zerop failed) 0 1))))
 
 (defun print-problem (problem stream)
   (format stream "~(~A~): ~@[~A: ~]~A~%"
@@ -326,7 +474,9 @@
 (defun command-known (arguments)
   (multiple-value-bind (positionals options) (parse-arguments arguments :options '("out"))
     (expect-positionals positionals 1 "known")
-    (let* ((run (read-run (user-pathname (first positionals))))
+    (let* ((run (let ((run (read-run (user-pathname (first positionals)))))
+                  (refuse-dev-run run (first positionals))
+                  run))
            (out (if (getf options :out)
                     (user-pathname (getf options :out))
                     (merge-pathnames (make-pathname :directory (list :relative "results"
@@ -694,6 +844,7 @@
            (format t "~A~%" *usage*)
            0)
           ((string= command "run") (command-run arguments))
+          ((string= command "dev") (command-dev arguments))
           ((string= command "e2e") (command-e2e arguments))
           ((string= command "validate") (command-validate arguments))
           ((string= command "index") (command-index arguments))
@@ -730,6 +881,12 @@
   (main argv))
 
 (defun command-e2e-child (options)
+  (with-trace-marks ((merge-pathnames "child-timing.lisp" (user-pathname (getf options :out))))
+    (trace-mark :entry :ancestry (process-ancestry (sb-posix:getpid)))
+    (handler-bind ((error (lambda (condition) (trace-mark :failure :reason (princ-to-string condition)))))
+      (command-e2e-child-traced options))))
+
+(defun command-e2e-child-traced (options)
   (let* ((path (user-pathname (getf options :e2e-plan)))
          (expected (uiop:getenv "TTEST_E2E_PLAN_SHA256")))
     (unless (and expected (equal expected (e2e-sha256-file path)))
@@ -738,20 +895,25 @@
            (catalog (load-catalog (getf plan :catalog-root)))
            (out (user-pathname (getf options :out)))
            (address (getf options :control)))
+      (trace-mark :catalog-loaded)
       (unless (uiop:string-prefix-p "unix:" address) (usage-fail "--control requires unix:PATH"))
       (when (getf options :max-level)
         (setf (getf options :max-level) (parse-max-level (getf options :max-level))))
       (let ((prerequisites (e2e-validate-case-plan plan catalog options))
             (controller nil))
+        (trace-mark :plan-validated)
         (unwind-protect
              (multiple-value-bind (unopened backend) (backend-transport catalog options)
                (unless (eq backend (getf (find-e2e-adapter (getf plan :adapter)) :backend))
                  (usage-fail "Selected-case transport does not match the adapter"))
                (when (eq (getf plan :adapter) :vt100) (setf (tty-transport-flow-control unopened) t))
                (with-transport (transport unopened)
+                 (trace-mark :transport-open :winsize (transport-dimensions transport))
                  (setf controller (open-control (subseq address 5) (getf plan :instance) '(24 80) :timeout 30
                                                 :preflight (lambda (connection)
+                                                             (trace-mark :preflight-start)
                                                              (e2e-preflight-child connection (getf plan :adapter) transport))))
+                 (trace-mark :ready)
                  (let* ((admission (e2e-read-object (getf plan :admission-file)))
                         (*golden-observation-context*
                           (list :environment (getf admission :environment) :subject (getf options :subject)
@@ -786,6 +948,7 @@
                                                          :geometry-source (if (member (getf plan :adapter) '(:st :vt100)) :cpr-and-winsize :18t))
                                           :replay (getf plan :replay) :source-hash (getf plan :source-hash))
                                                        (when terminfo (list :terminfo terminfo))))))
+                     (trace-mark :case-finished :note (result-note (first (run-results run))))
                      (write-run run out)
                      (e2e-write-completion out (run-id run) (mapcar #'result-test-id (run-results run))
                                            (e2e-run-files run out))

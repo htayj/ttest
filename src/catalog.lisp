@@ -31,6 +31,10 @@
   (or (gethash (catalog-id id) (catalog-subjects catalog))
       (catalog-fail id "unknown subject ~A" id)))
 
+(defun engine-only-subject-p (catalog id)
+  (let ((subject (gethash (catalog-id id) (catalog-subjects catalog))))
+    (and subject (eq :common-term-engine (getf (subject-config subject) :backend)))))
+
 (defun note-duplicate (catalog kind id)
   (push (list kind id) (catalog-duplicates catalog)))
 
@@ -157,9 +161,12 @@
         (versions (catalog-versions catalog)))
     (or (subject-version subject)
         (and versions
-             (subject-nixpkgs-attr subject)
-             (cdr (assoc (subject-nixpkgs-attr subject) (versions-attrs versions)
-                         :test #'string=))))))
+             (cond ((subject-flake-attr subject)
+                    (cdr (assoc (subject-flake-attr subject) (versions-flake versions)
+                                :test #'string=)))
+                   ((subject-nixpkgs-attr subject)
+                    (cdr (assoc (subject-nixpkgs-attr subject) (versions-attrs versions)
+                                :test #'string=))))))))
 
 (defun c3-merge (sequences where)
   (let ((sequences (remove nil sequences))
@@ -456,7 +463,7 @@
 
 (defun observation-kinds () (mapcar #'car *observation-kinds*))
 
-(defparameter *step-routes* '(:cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply
+(defparameter *step-routes* '(:transcript :child-input :cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply
     :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels :glyph :glyph-scaled))
 
 (defparameter *step-mode-states*
@@ -1335,6 +1342,8 @@
                       (standard (gethash standard-id (catalog-standards catalog))))
                  (when (and system (not (gethash system (catalog-subjects catalog))))
                    (error-at where ":exemplar :system ~A is not a subject in subjects/" system))
+                 (when (and system (engine-only-subject-p catalog system))
+                   (error-at where ":exemplar :system ~A is an engine-only subject; engine captures are never exemplars" system))
                  (when (and system standard
                             (getf (standard-reference-impl standard) :unavailable-reference)
                             (not (exemplar-stand-in exemplar)))

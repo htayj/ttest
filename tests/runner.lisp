@@ -1830,9 +1830,91 @@
                    (mapcar (lambda (entry) (getf entry :phase)) trace))
                (is equal '(:start :end :start :error) (mapcar (lambda (entry) (getf entry :event)) trace))
                (true (apply #'<= (mapcar (lambda (entry) (getf entry :ticks)) trace)))
+               (true (every (lambda (entry) (typep (getf entry :boottime-ns) '(integer 1))) trace))
+               (true (apply #'<= (mapcar (lambda (entry) (getf entry :boottime-ns)) trace)))
                (false (search (t::e2e-listener-nonce listener) (uiop:read-file-string path)))))
         (when peer (sb-bsd-sockets:socket-close peer))
         (t::close-e2e-listener listener)))))
+
+(define-test trace-marks-record-boottime-stages-and-ancestry
+  :parent runner
+  (with-capture-directory (directory)
+    (let ((path (merge-pathnames "timing.lisp" directory)))
+      (t::trace-mark :outside)
+      (false (probe-file path))
+      (t::with-trace-marks (path)
+        (t::trace-mark :entry :ancestry (t::process-ancestry (sb-posix:getpid)))
+        (t::trace-mark :second :note "x"))
+      (let* ((marks (t::read-data-file path))
+             (ancestry (getf (first marks) :ancestry))
+             (self (first ancestry)))
+        (is equal '(:entry :second) (mapcar (lambda (mark) (getf mark :stage)) marks))
+        (is equal "x" (getf (second marks) :note))
+        (true (<= (getf (first marks) :boottime-ns) (getf (second marks) :boottime-ns)))
+        (is = (sb-posix:getpid) (getf self :pid))
+        (is = (sb-posix:getppid) (getf self :ppid))
+        (true (<= 0 (getf self :start-ns) (getf (first marks) :boottime-ns)))
+        (true (every (lambda (child parent)
+                       (and (= (getf child :ppid) (getf parent :pid))
+                            (<= (getf parent :start-ns) (getf child :start-ns))))
+                     ancestry (rest ancestry)))
+        (true (or (rest ancestry) (<= (getf self :ppid) 1)))
+        (false (t::process-start-record 0))))))
+
+(define-test trace-observation-errors-do-not-escape
+  :parent runner
+  (with-capture-directory (directory)
+    (let ((path (merge-pathnames "timing.lisp" directory)) (observed nil))
+      (t::trace-mark :outside :value (setf observed t))
+      (false observed)
+      (t::with-trace-marks (path)
+        (t::trace-mark :transport-open :winsize (t::transport-dimensions (make-instance 't::tty-transport)))
+        (false (probe-file path))
+        (is equal "primary failure"
+            (phase-timeout-message
+             (lambda ()
+               (handler-bind ((error (lambda (condition)
+                                       (declare (ignore condition))
+                                       (t::trace-mark :failure :reason (error "secondary failure")))))
+                 (t::control-fail "primary failure")))))
+        (t::trace-mark :usable)
+        (is equal '(:usable) (mapcar (lambda (mark) (getf mark :stage)) (t::read-data-file path))))
+      (with-test-function (t::boottime-ns (lambda () (error "clock unavailable")))
+        (let ((controller (t::%make-controller)))
+          (is eq :ok (t::with-control-phase (controller "test") :ok))
+          (is equal '(:end :start) (mapcar (lambda (mark) (getf mark :event))
+                                            (t::controller-phase-trace controller))))))))
+
+(define-test preflight-child-failure-records-reason-and-wire-tail
+  :parent runner
+  (with-capture-directory (directory)
+    (let ((path (merge-pathnames "child-timing.lisp" directory)))
+      (with-test-function (t::e2e-preflight-child-exchange
+                           (lambda (controller adapter transport session)
+                             (declare (ignore controller adapter transport))
+                             (t::record-transcript session :out (coerce #(27 91 54 110) '(vector (unsigned-byte 8))))
+                             (t::record-transcript session :in (coerce #(27 91 63 49 99) '(vector (unsigned-byte 8))))
+                             (t::control-fail "Palette entry ~D was not observed" 3)))
+        (t::with-trace-marks (path)
+          (true (search "Palette entry 3 was not observed"
+                        (phase-timeout-message (lambda () (t::e2e-preflight-child nil :common-term nil)))))))
+      (let ((mark (first (t::read-data-file path))))
+        (is eq :preflight-failure (getf mark :stage))
+        (true (search "Palette entry 3" (getf mark :reason)))
+        (is equal '((:out (27 91 54 110)) (:in (27 91 63 49 99))) (getf mark :transcript-tail))))))
+
+(define-test preflight-geometry-failures-carry-observed-values
+  :parent runner
+  (with-test-function (t::probe-window-size (lambda (session) (declare (ignore session)) '(24 80)))
+    (with-test-function (t::transport-dimensions (lambda (transport) (declare (ignore transport)) '(:rows 30 :cols 100)))
+      (let ((message (phase-timeout-message
+                      (lambda () (t::e2e-preflight-measure :common-term
+                                                            (make-instance 't::session :transport nil))))))
+        (is equal "Preflight tty geometry disagrees with winsize (reply 24 80, winsize :ROWS 30 :COLS 100)" message))
+      (with-test-function (t::probe-window-size (lambda (session) (declare (ignore session)) nil))
+        (is equal "Preflight tty geometry disagrees with winsize (reply none, winsize :ROWS 30 :COLS 100)"
+            (phase-timeout-message
+             (lambda () (t::e2e-preflight-measure :common-term (make-instance 't::session :transport nil)))))))))
 
 (define-test preflight-and-request-timeout-traces
   :parent runner

@@ -38,7 +38,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | Tektronix 4014 / 4015 (with Enhanced Graphics Module) | `tek-4014` | hardware | 2 | stub | 0 | 0 |  |  |
 | Tektronix 4105 colour raster terminal (4100-series command language) | `tek-4105` | hardware | 2 | stub | 0 | 0 |  |  |
 | Tektronix 4107 / 4109 (segments, views, pixel operations) | `tek-4107` | hardware | 2 | stub | 0 | 0 |  |  |
-| XTerm extensions (xterm-originated control functions, modes and protocols) | `xterm` | emulator | 3 | draft | [7](README.md#xterm) | 70 | verified: 7 |  |
+| XTerm extensions (xterm-originated control functions, modes and protocols) | `xterm` | emulator | 3 | draft | [7](README.md#xterm) | 71 | verified: 7 |  |
 | Sun SunView shelltool / cmdtool (1986) | `sunview-shelltool` | emulator | 3 | stub | 0 | 0 |  | Origin node for XTWINOPS 1-8, 11, 13, 14, 18 and OSC I/l/L; holds no behaviours. |
 | CDE dtterm | `dtterm` | emulator | 3 | stub | 0 | 0 |  | Origin node for CSI 20/21 t and OSC 0/1/2 per the ctlseqs history; holds no behaviours. |
 | IBM AIX aixterm (and the HFT console) | `aixterm` | emulator | 3 | stub | 0 | 0 |  | Origin node for SGR 90-97 / 100-107; holds no behaviours. |
@@ -51,7 +51,7 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | PuTTY / pterm terminal emulation | `putty` | emulator | 3 | stub | 0 | 0 |  |  |
 | Tera Term control function set | `tera-term` | emulator | 3 | stub | 0 | 0 |  |  |
 | SecureCRT (VanDyke) emulations | `securecrt` | profile | 3 | stub | 0 | 0 |  |  |
-| kitty terminal protocol extensions | `kitty` | emulator | 3 | draft | [2](README.md#kitty) | 30 | verified: 2 |  |
+| kitty terminal protocol extensions | `kitty` | emulator | 3 | draft | [2](README.md#kitty) | 32 | verified: 2 |  |
 | Ghostty VT behaviour and own clarifications | `ghostty` | emulator | 3 | stub | 0 | 0 |  |  |
 | WezTerm own escape-sequence extensions | `wezterm` | emulator | 3 | stub | 0 | 0 |  |  |
 | iTerm2 proprietary escape codes | `iterm2` | emulator | 3 | stub | 0 | 0 |  |  |
@@ -82,12 +82,12 @@ See also: [behaviour library](README.md) · [overview](../README.md)
 | OSC 52 Manipulate Selection Data | `osc-52-clipboard` | protocol | 4 | draft | [1](README.md#osc-52-clipboard) | 1 | verified: 1 |  |
 | XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) | `xterm-color-control` | protocol | 4 | draft | [3](README.md#xterm-color-control) | 3 | verified: 3 |  |
 | Indexed (88/256) and direct-colour SGR 38/48 | `xterm-extended-sgr-color` | protocol | 4 | draft | [3](README.md#xterm-extended-sgr-color) | 3 | verified: 2; verified-provisional: 1 |  |
-| XTerm alternate screen buffer (47, 1046-1049, ED 3) | `xterm-alt-screen` | protocol | 4 | draft | [5](README.md#xterm-alt-screen) | 5 | verified: 5 |  |
+| XTerm alternate screen buffer (47, 1046-1049, ED 3) | `xterm-alt-screen` | protocol | 4 | draft | [6](README.md#xterm-alt-screen) | 6 | verified: 5; draft: 1 |  |
 | XTerm window and icon titles (OSC 0/1/2, title stack, title modes) | `xterm-title` | protocol | 4 | draft | [4](README.md#xterm-title) | 4 | verified: 2; verified-provisional: 2 |  |
 | XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) | `xterm-queries` | protocol | 4 | draft | [5](README.md#xterm-queries) | 5 | verified: 5 |  |
 | XTWINOPS window manipulation (CSI Ps;Ps;Ps t) | `xterm-winops` | protocol | 4 | draft | [4](README.md#xterm-winops) | 4 | Awaiting re-verification: 4 |  |
 | aixterm 16-colour SGR (90-97 / 100-107) | `aixterm-bright-colors` | protocol | 4 | stub | 0 | 0 |  |  |
-| kitty comprehensive keyboard protocol (CSI u progressive enhancement) | `kitty-keyboard-protocol` | protocol | 4 | draft | [20](README.md#kitty-keyboard-protocol) | 20 | verified: 19; draft: 1 |  |
+| kitty comprehensive keyboard protocol (CSI u progressive enhancement) | `kitty-keyboard-protocol` | protocol | 4 | draft | [22](README.md#kitty-keyboard-protocol) | 22 | verified: 19; draft: 3 |  |
 | kitty terminal graphics protocol (APC G) | `kitty-graphics-protocol` | protocol | 4 | draft | [8](README.md#kitty-graphics-protocol) | 8 | verified: 7; draft: 1 |  |
 | kitty text sizing protocol (OSC 66) | `kitty-text-sizing-osc66` | protocol | 4 | stub | 0 | 0 |  |  |
 | kitty desktop notifications (OSC 99) | `kitty-desktop-notifications-osc99` | protocol | 4 | stub | 0 | 0 |  |  |

@@ -12,7 +12,9 @@
   (let ((run (apply #'runner-run catalog fake-initargs)))
     (setf (t::run-id run) run-id
           (t::run-subject run) subject)
-    run))
+    (dolist (result (t::run-results run) run)
+      (setf (t::result-subject result) subject
+            (t::result-run-id result) run-id))))
 
 (defun report-run-path (root subject name)
   (merge-pathnames (format nil "results/~A/~A.lisp" subject name) root))
@@ -68,21 +70,20 @@
            (readme (t::readme-text catalog (report-fixture-root root catalog))))
       (true (search "# ttest" readme))
       (true (search "ttest is a terminal conformance suite" readme))
-      (true (search "| terminal | DEC VT102 (DEC Level 1) `dec-vt102` |" readme))
-      (true (search (format nil "| [xterm acting as a VT102](#terminal-xterm-102) <sub>`~A`</sub> | [✅ det 100% (10/10) · cov 100% (10/10)](results/xterm-102/dec-vt102.card.md) |"
-                            (t::subject-display-name catalog "xterm-102"))
-                    readme))
-      (true (search (format nil "| [tmux inside xterm](#terminal-tmux-in-xterm) <sub>`~A`</sub> | [❌ det — (6/9, n<10) · cov 90% (9/10)](results/tmux-in-xterm/dec-vt102.card.md) |"
-                            (t::subject-display-name catalog "tmux-in-xterm"))
-                    readme))
-      (true (scorecard-before-p readme "| [tmux inside xterm]" "| [xterm acting as a VT102]"))
-      (true (search "such as — (6/9, n<10), while fewer than 10 behaviours had a definite answer" readme))
+      (true (search "| terminal | VT102 |" readme))
+      (true (search "| [xterm VT102](#terminal-xterm-102) | [10/10](results/xterm-102/dec-vt102.card.md) |" readme))
+      (true (search "| [tmux in xterm](#terminal-tmux-in-xterm) | [6/9](results/tmux-in-xterm/dec-vt102.card.md) |" readme))
+      (true (scorecard-before-p readme "| [tmux in xterm]" "| [xterm VT102]"))
+      (true (search "Scores are **passed/total** for behaviours with a definite result, including those still being verified." readme))
+      (true (search "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that standard." readme))
+      (false (search "Hover a score" readme))
+      (true (search "[Test coverage](library/coverage.md)" readme))
       (true (search "## The terminals" readme))
       (true (search (format nil "<a id=\"terminal-xterm-102\"></a>~%~%**xterm acting as a VT102** <sub>`~A`</sub> — xterm, the long-standing"
                             (t::subject-display-name catalog "xterm-102"))
                     readme))
-      (false (search "headline:" readme))
-      (true (search "*det* (det-score) is the share" readme))
+      (dolist (jargon '("det " "det-score" "cov " "(coverage)" "headline" "n<10" "✅" "❌" "Catalogue behaviours"))
+        (false (search jargon readme) "the overview should not say ~S" jargon))
       (true (search "[Behaviour library](library/README.md)" readme))
       (true (search "[Standards](library/standards.md)" readme))
       (true (search "bin/ttest report" readme))
@@ -90,9 +91,73 @@
       (setf (t::standard-reference-impl (t::find-standard catalog "ecma-48")) '(:subjects (:xterm-102))
             (t::catalog-current-support catalog) nil
             (t::behaviour-status (t::find-behaviour catalog "ecma-48/cursor/cup")) :verified)
-      (true (search "<br>headline: det — (1/1, n<10) · cov 100% (1/1)" (t::readme-text catalog root)))))
+      (false (search "headline" (t::readme-text catalog root)))
+      (true (search "| 1 of 1 behaviour measured (100%); 1 of 1 passed (too few for a percentage) |"
+                    (t::render-markdown (t::coverage-document catalog (t::current-scorecards catalog root)) '("library"))))))
   (with-results-directory (root)
     (true (search "No runs have been recorded yet." (t::readme-text (report-catalog) root)))))
+
+(define-test overview-cell-scores
+  :parent "report"
+  (flet ((row (&rest outcomes)
+           (t::score-row "x" (mapcar (lambda (outcome) (list outcome t)) outcomes)))
+         (cell (row)
+           (t::render-html-inlines (t::matrix-cell (list :generation "card.html" :score (list :provisional (list row))))
+                                   (t::make-resolver :html '()))))
+    (let ((reliable (apply #'row (append (make-list 28 :initial-element :pass) '(:deviant :unsupported :unobservable))))
+          (small (row :pass :pass :fail :unobservable))
+          (unmeasured (row :unobservable :error)))
+      (is string= "<span class=\"score score-most\" title=\"93.3% passed\"><a href=\"card.html\">28/30</a></span>"
+          (cell reliable))
+      (is string= "<span class=\"score score-small\" title=\"Only 3 behaviours gave a definite answer, too few for a meaningful percentage\"><a href=\"card.html\">2/3</a></span>"
+          (cell small))
+      (is string= "<span class=\"score score-none\" title=\"Not measured yet: no definite result counts toward this score\"><a href=\"card.html\">—</a></span>"
+          (cell unmeasured))
+      (is string= "no behaviours in this score set" (t::coverage-text (row)))
+      (is string= "no behaviours apply" (t::coverage-text (row :not-applicable)))
+      (is string= "[28/30](card.html)"
+          (t::render-markdown-inlines (t::matrix-cell (list :generation "card.html" :score (list :provisional (list reliable))))
+                                      (t::make-resolver :markdown '())))
+      (is string= "all" (t::score-band (apply #'row (make-list 10 :initial-element :pass))))
+      (is string= "small" (t::score-band (row :pass)))
+      (is string= "none" (t::score-band unmeasured))
+      (is string= "some" (t::score-band (apply #'row (append (make-list 6 :initial-element :pass)
+                                                             (make-list 4 :initial-element :fail)))))
+      (is string= "low" (t::score-band (apply #'row (append (make-list 4 :initial-element :pass)
+                                                            (make-list 6 :initial-element :fail))))))))
+
+(define-test coverage-page-keeps-every-number
+  :parent "report"
+  (with-results-directory (root)
+    (let ((catalog (report-catalog)))
+      (report-fixture-root root catalog)
+      (setf (t::standard-reference-impl (t::find-standard catalog "ecma-48")) '(:subjects (:xterm-102))
+            (t::catalog-current-support catalog) nil
+            (t::behaviour-status (t::find-behaviour catalog "ecma-48/cursor/cup")) :verified)
+      (let* ((cards (t::current-scorecards catalog root))
+             (coverage (t::render-markdown (t::coverage-document catalog cards) '("library"))))
+        (true (search "use the “verified and still being verified” column, which includes draft tests" coverage))
+        (true (search "deviates in a documented way, or shows that a required feature is missing" coverage))
+        (true (search "Catalogue behaviours (each counted once): " coverage))
+        (true (search "a rule with this label counts toward neither score set" coverage))
+        (true (search "Each scorecard uses the newest result recorded for each behaviour on that terminal" coverage))
+        (true (search "| terminal | standard | verified and still being verified | verified only |" coverage))
+        (true (search "| xterm acting as a VT102 | [VT102](../results/xterm-102/dec-vt102.card.md) | 10 of 10 behaviours measured (100%); 10 of 10 passed (100%) |" coverage))
+        (dolist (scored cards)
+          (dolist (row (remove nil (list (t::provisional-row (getf scored :score))
+                                         (let ((headline (t::headline-row (getf scored :score))))
+                                           (and (plusp (getf headline :n)) headline)))))
+            (let ((applicable (- (getf row :n) (getf row :not-applicable))))
+              (true (search (if (plusp applicable)
+                                (format nil "~D of ~D behaviour~:P measured (~A); ~:[none passed or failed yet~;~:*~D of ~D passed~]"
+                                        (getf row :determinable) applicable
+                                        (t::format-percent (getf row :coverage))
+                                        (and (plusp (getf row :determinable)) (getf row :pass))
+                                        (getf row :determinable))
+                                (if (zerop (getf row :n)) "no behaviours in this score set" "no behaviours apply"))
+                            coverage)
+                    "coverage page lacks ~A on ~A" (t::format-coverage row)
+                    (t::run-subject (getf scored :run))))))))))
 
 (define-test library-pages
   :parent "report"
@@ -105,7 +170,8 @@
            (da1 (report-page pages "dec-vt100/reports/da1-vt100-parameters/README.md"))
            (standards (report-page pages "standards.md")))
       (is equal (sort (mapcar #'car pages) #'string<) (mapcar #'car pages))
-      (is = (+ 2 (length (t::all-behaviours catalog))) (length pages))
+      (is = (+ 3 (length (t::all-behaviours catalog))) (length pages))
+      (true (report-page pages "coverage.md"))
       (true (search "## ECMA-48 Control Functions" index))
       (true (search "<a id=\"ecma-48\"></a>" index))
       (true (search "| [Fixture cursor jump](ecma-48/cursor/cup/README.md) <sub>`ecma-48/cursor/cup` · verified-provisional</sub> | Moves the cursor. | xterm acting as a VT102 (not captured yet) |"
@@ -343,6 +409,7 @@
         (true (search "pages written" output))
         (true (probe-file (merge-pathnames "README.md" library)))
         (true (probe-file (merge-pathnames "standards.md" library)))
+        (true (probe-file (merge-pathnames "coverage.md" library)))
         (true (probe-file (merge-pathnames "ecma-48/cursor/cup/README.md" library))))
       (multiple-value-bind (code output) (scorecard-main "report" "--out" (namestring readme))
         (is = 0 code)

@@ -255,14 +255,38 @@ LISP
         mv "$out/result.lisp.tmp" "$out/result.lisp"
         exit 0 ;;
     adapter-admission)
-        [[ $out == /* && ! -e $out && $group =~ ^(classic|gpu|xterm)$ ]] || exit 64
+        [[ $out == /* && ! -e $out && $group =~ ^(classic|gpu|xterm|common-term)$ ]] || exit 64
         : "${TTEST_E2E_FONTCONFIG:?pinned font configuration required}"
         : "${XDG_CACHE_HOME:?task-specific cache required}"
         mkdir -p "$out"
         printf '%q ' "$0" --fixture "$fixture" --group "$group" --out "$out" > "$out/command.txt"
         printf '\n' >> "$out/command.txt"
         export TTEST_S_ROOT=$root TTEST_S_OUT=$out TTEST_S_GROUP=$group
-        cat > "$out/admission.lisp" <<'LISP'
+        if [[ $group == common-term ]]; then
+            cat > "$out/admission.lisp" <<'LISP'
+(require :asdf)
+(asdf:load-asd (merge-pathnames "ttest.asd" (uiop:ensure-directory-pathname (uiop:getenv "TTEST_S_ROOT"))))
+(asdf:load-system :ttest/e2e)
+(in-package :ttest)
+(let* ((root (uiop:ensure-directory-pathname (uiop:getenv "TTEST_S_OUT")))
+       (record (handler-case
+                   (let* ((production (e2e-admission-generation :common-term (merge-pathnames "common-term-production/" root)))
+                          (instances (getf production :instances)))
+                     (list :adapter :common-term :status :admitted :production production
+                           :semantic-mutations (mapcar #'e2e-semantic-mutation-checks instances)
+                           :fail-closed-checks (mapcar #'e2e-admission-negative-checks instances)))
+                 (error (condition)
+                   (format t "~&ADMISSION COMMON-TERM INCOMPLETE: ~A~%" condition)
+                   (list :adapter :common-term :status :partial :reason (princ-to-string condition))))))
+  (when (eq :admitted (getf record :status))
+    (format t "~&ADMISSION COMMON-TERM: two production selected-case preflights admitted~%"))
+  (write-data-forms (list (list :fixture :adapter-admission :route :production-selected-case
+                                :status (if (eq :admitted (getf record :status)) :done :partial) :adapters (list record)))
+                    (merge-pathnames "result.lisp" root) :if-exists :error)
+  (uiop:quit (if (eq :admitted (getf record :status)) 0 69)))
+LISP
+        else
+            cat > "$out/admission.lisp" <<'LISP'
 (require :asdf)
 (asdf:load-asd (merge-pathnames "ttest.asd" (uiop:ensure-directory-pathname (uiop:getenv "TTEST_S_ROOT"))))
 (asdf:load-system :ttest/e2e)
@@ -273,6 +297,7 @@ LISP
         ((string= "xterm" (uiop:getenv "TTEST_S_GROUP")) '(:xterm))
         (t '(:xterm :alacritty :urxvt :st)))))
 LISP
+        fi
         status=0
         bash "$root/scripts/e2e-display.sh" "$out/display" "${TTEST_E2E_DISPLAY_MIN:-180}" "${TTEST_E2E_DISPLAY_MAX:-189}" "$TTEST_E2E_FONTCONFIG" -- \
             sbcl --script "$TTEST_S_OUT/admission.lisp" > "$out/control.log" 2>&1 || status=$?
@@ -630,6 +655,8 @@ cat > "$out/server.lisp" <<'LISP'
                  (sb-posix:unsetenv "TTEST_CONTROL_NONCE")
                  (setf (e2e-context-value context :pid) (uiop:process-info-pid process))
                  (e2e-discover-window adapter context)
+                 (e2e-x11-start-record context)
+                 (e2e-x11-check-keyboard-baseline context)
                  (let* ((probe (list :geometry '(24 80))) (rect (e2e-text-rectangle adapter context probe)))
                    (setf (e2e-context-value context :text-rectangle) rect
                          (e2e-context-value context :geometry) '(24 80)
