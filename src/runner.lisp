@@ -35,6 +35,7 @@
   nixpkgs
   catalog-rev
   declaration-scopes
+  (include-draft :unrecorded)
   max-level
   routes
   (backend :tty)
@@ -1714,6 +1715,7 @@
               :nixpkgs nixpkgs
               :catalog-rev catalog-rev
               :declaration-scopes (declaration-scopes catalog subject (standard-id standard) entries)
+              :include-draft (not (null include-draft))
               :max-level max-level
               :routes (session-routes session initial-probe)
               :probe (remove-plist-key initial-probe :da1-control)

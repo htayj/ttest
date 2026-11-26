@@ -243,7 +243,7 @@
   :description "After CSI ! p, the character sets are the power-up defaults: ASCII in G0 invoked into GL, so a DEC special graphics designation or a locking shift made before the reset no longer applies."
   :plain-title "A soft reset brings back ordinary letters"
   :explain "Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. A soft reset must switch back to the ordinary alphabet, or a program that crashed while drawing boxes would leave every later letter turned into lines."
-  :you-should-see "The before-reset picture shows the letters lqqk as the top of a small box on row 6; rows 8 and 9 are still blank. In after-reset, row 6 still shows the box top, while rows 8 and 9 must end in the plain letters lqqk after a soft reset. A terminal that keeps the line-drawing alphabet draws box pieces on row 8 or row 9 instead."
+  :you-should-see "The before-reset picture shows the letters lqqk as the top of a small box on row 6; rows 8 and 9 are still blank. In after-reset, row 6 still shows the box top, while rows 8 and 9 must show the plain letters lqqk. Row 8 tries a soft reset after redefining the normal alphabet; row 9 tries another reset after switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 8 or row 9 instead."
   :exemplar (:system :xterm-220 :stand-in t
              :caveat "Stand-in: no VT220 emulator runs here without ROMs (MAME vt240 needs them), so this is xterm configured to identify as a VT220 (decTerminalID 220), not DEC VT220 firmware.")
   :sequences ((:csi "!" #\p :name "DECSTR") (:esc "(0" :name "SCS") (:c0 :so))
@@ -251,34 +251,50 @@
   :assumes (ecma-35/designation/scs-into-g0-takes-effect-at-once
             ecma-35/designation/locking-shifts-invoke-g0-and-g1)
   :sources ((:doc :dec-vt220-doc :where "Chapter 4, 4.18.1 Soft Terminal Reset (DECSTR), Table 4-10, Character Sets")
-            (:doc :dec-std-070 :where "Chapter 4, SOFT TERMINAL RESET DECSTR, In Use Table; Designated Sets")
+            (:doc :dec-std-070 :where "Chapter 3, 3.6.4 Default Designation and Invocation; Chapter 4, SOFT TERMINAL RESET DECSTR, In Use Table; Designated Sets")
             (:doc :dec-vt510-doc :where "DECSTR—Soft Terminal Reset, Table 5–9, All character sets"))
   :status :draft
-  :notes "Grid route only for numerical conformance: DECRQCRA reports the character code, not the glyph, so a checksum cannot tell a line-drawing q from a letter q. The pinned libghostty-vt ignores DECSTR; that failing route and both designation assumptions remain unchanged. Before-reset and after-reset pixel targets are diagnostic regression observations, not substitutes for the grid assertion or independent description review. Missing baselines and unmet glyph prerequisites remain explicit blockers; no promotion is implied. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
+  :notes "DECRQCRA reports the character code, not the glyph, so a checksum cannot tell a line-drawing q from a letter q. After the locking-shift reset both G0 and G1 normally contain ASCII. The probe designates graphics in G1 again without invoking it, so a retained shift cannot hide behind identical alphabets. The pinned libghostty-vt ignores DECSTR; that failing route and both designation assumptions remain unchanged. Before-reset and after-reset pixel targets are diagnostic regression observations, not substitutes for the grid assertion or independent description review. Missing baselines and unmet glyph prerequisites remain explicit blockers; no promotion is implied. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
   :tests ((test :slug :g0-designation :kind :grid
             :steps ((:send (:esc "(0") (:csi "!" #\p) (:csi "3;1" #\H) (:text "qx"))
                     (:via (:grid (:expect-grid (:row 3 "qx")))
                           (:glyph (:expect-glyph (:row 3 "qx" :versus ("─│") :about :visible :written-once t))))))
           (test :slug :locking-shift :kind :grid
-            :steps ((:send (:esc ")0") (:c0 :so) (:csi "!" #\p) (:csi "3;1" #\H) (:text "qx"))
+            :steps ((:send (:esc ")0") (:c0 :so) (:csi "!" #\p) (:esc ")0") (:csi "3;1" #\H) (:text "qx")
+                           (:c0 :si) (:esc ")B"))
                     (:via (:grid (:expect-grid (:row 3 "qx")))
                           (:glyph (:expect-glyph (:row 3 "qx" :versus ("─│") :about :visible :written-once t))))))
+          (test :slug :designation-and-shift :kind :grid
+            :steps ((:send (:csi "8;1" #\H)
+                           (:esc "(0") (:csi "!" #\p) (:text "lqqk")
+                           (:c0 :si) (:esc "(B")
+                           (:csi "9;1" #\H)
+                           (:esc ")0") (:c0 :so) (:csi "!" #\p) (:esc ")0") (:text "lqqk")
+                           (:c0 :si) (:esc "(B") (:esc ")B") (:csi "13;1" #\H))
+                    (:via (:grid (:expect-grid (:row 8 "lqqk")
+                                               (:row 9 "lqqk")))
+                          (:glyph (:expect-glyph
+                                   (:block ((:row 8 "lqqk")
+                                            (:row 9 "lqqk"))
+                                    :versus ((("┌──┐") ("lqqk"))
+                                             (("lqqk") ("┌──┐"))
+                                             (("┌──┐") ("┌──┐")))
+                                    :about :visible :written-once t))))))
           (test :slug :demo :kind :grid
             :steps ((:send (:c0 :si) (:esc "(B") (:esc ")B") (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "A soft reset brings back ordinary letters")
-                           (:csi "3;1" #\H)
-                           (:text "The line-drawing alphabet turns the letters lqqk into the top of a box:")
+                           (:csi "3;1" #\H) (:text "Before reset, the letters lqqk draw the top of a box.")
                            (:csi "6;1" #\H) (:text "Line drawing on:     ")
                            (:esc "(0") (:text "lqqk") (:esc "(B"))
                     (:expect-golden :name "before-reset" :region (:cells 6 1 6 30) :method :rgba-exact)
                     (:snapshot :name "before-reset")
-                    (:send (:csi "8;1" #\H) (:text "After a soft reset:  ")
-                           (:esc "(0") (:esc ")0") (:c0 :so) (:csi "!" #\p) (:text "lqqk")
-                           (:csi "9;1" #\H) (:text "Again, on row 9:     lqqk")
-                           (:csi "11;1" #\H)
-                           (:text "Rows 8 and 9 must end in the plain letters lqqk, not in box pieces."))
-                    (:via (:grid (:expect-grid (:row 8 "After a soft reset:  lqqk")
-                                               (:row 9 "Again, on row 9:     lqqk"))))
-                    (:send (:c0 :si) (:esc "(B") (:esc ")B") (:csi "13;1" #\H))
+                    (:send (:csi "11;1" #\H) (:text "After each reset, rows 8 and 9 should read lqqk, not draw a box.")
+                           (:csi "8;1" #\H)
+                           (:esc "(0") (:csi "!" #\p) (:text "lqqk")
+                           (:c0 :si) (:esc "(B")
+                           (:csi "9;1" #\H)
+                           (:esc ")0") (:c0 :so) (:csi "!" #\p) (:esc ")0") (:text "lqqk")
+                           (:c0 :si) (:esc "(B") (:esc ")B") (:csi "13;1" #\H))
+                    (:via (:grid (:expect-grid (:row 8 "lqqk") (:row 9 "lqqk"))))
                     (:expect-golden :name "after-reset" :region (:cells 6 1 9 40) :method :rgba-exact)
                     (:snapshot :name "after-reset")))))
