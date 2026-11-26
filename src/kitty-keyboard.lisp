@@ -274,13 +274,49 @@
     (list :allowed (remove-duplicates allowed :test #'equal) :absent (nreverse absent)
           :terminfo (nreverse capabilities))))
 
+(defparameter *kitty-chord-keys*
+  '((:shift :shift-left :shift-right) (:control :control-left :control-right)
+    (:alt :alt-left :alt-right) (:super :super-left :super-right)
+    (:hyper :hyper-right :hyper-left) (:meta :meta-right :meta-left)))
+
+(defun kitty-keypad-key-p (key)
+  (or (assoc key *kitty-keypad-equivalents*) (eq key :kp-begin)))
+
+(defun kitty-tap-events (key modifiers locks)
+  (let (active events)
+    (flet ((emit (name &optional (event :press))
+             (push (list name :modifiers active :event event) events)))
+      (dolist (lock locks)
+        (push lock active)
+        (emit lock)
+        (emit lock :release))
+      (dolist (modifier modifiers)
+        (push modifier active)
+        (emit (second (assoc modifier *kitty-chord-keys*))))
+      (let ((self (find-if (lambda (row) (member key (rest row))) *kitty-chord-keys*)))
+        (when self (push (first self) active))
+        (emit key)
+        (when self (setf active (remove (first self) active :count 1)))
+        (emit key :release))
+      (dolist (modifier (reverse modifiers))
+        (setf active (remove modifier active))
+        (emit (second (assoc modifier *kitty-chord-keys*)) :release))
+      (dolist (lock (reverse locks))
+        (setf active (remove lock active))
+        (emit lock)
+        (emit lock :release)))
+    (nreverse events)))
+
 (defun resolve-kitty-tap (expectation origin terminfo)
-  (destructuring-bind (kind key flags modifiers &optional cursor-mode) expectation
+  (destructuring-bind (kind key flags modifiers &optional cursor-mode fixture locks) expectation
     (declare (ignore kind))
-    (let* ((events (list (list key :modifiers modifiers)
-                         (list key :modifiers modifiers :event :release)))
-           (cell (kitty-key-expectation events :flags flags :cursor-mode cursor-mode
-                                       :origin origin :terminfo terminfo))
+    (let* ((events (kitty-tap-events key modifiers locks))
+           (cell (apply #'kitty-key-expectation events :flags flags :cursor-mode cursor-mode
+                        :origin origin :terminfo terminfo
+                        (cond ((eq fixture :second-group)
+                               (list :level :group-2 :layout-code (char-code #\z) :base-code (char-code #\y)))
+                              ((kitty-keypad-key-p key)
+                               (list :level (if (member :num-lock locks) :num-lock-on :num-lock-off))))))
            (forms (mapcar (lambda (bytes) (cons :bytes bytes)) (getf cell :allowed))))
       (cond ((rest forms) (cons :one-of forms))
             (forms (first forms))))))

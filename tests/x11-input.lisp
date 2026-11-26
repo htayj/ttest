@@ -198,10 +198,16 @@
                      (is = 0 mark)
                      (is equal '(0 2 2 18 18 19 19 19 18 18 2 2) (mapcar (lambda (i) (getf i :state)) injected))
                      (is equal '((0 2) (2 18) (18 2) (2 0)) proofs)
-                     (is = 0 locked)))
+                     (is = 0 locked))
+                   (let ((left (x11-record :control-left 37 4)) (right (x11-record :control-right 105 4)))
+                     (multiple-value-bind (mark injected)
+                         (t::e2e-x11-inject context `((,left :down :modifier) (,right :down :key)
+                                                      (,right :up :key) (,left :up :modifier)) :window 77)
+                       (is = 0 mark)
+                       (is equal '(0 4 4 4) (mapcar (lambda (i) (getf i :state)) injected)))))
               (setf (symbol-function 't::e2e-x11-record-pump) pump
                     (symbol-function 'uiop:process-alive-p) alive)))
-          (is = 12 (length requests))
+          (is = 16 (length requests))
           (true (funcall log)))))))
 
 (defun x11-state-reply (sha &key (locked 0) (group 0) (repeat "nil"))

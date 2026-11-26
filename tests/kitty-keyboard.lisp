@@ -145,3 +145,40 @@
   (is equal '(:bytes 13) (t::resolve-kitty-tap '(:kitty-tap :enter 3 ()) t nil))
   (is equal '(:bytes 27 91 49 51 117 27 91 49 51 59 49 58 51 117)
       (t::resolve-kitty-tap '(:kitty-tap :enter 10 ()) t nil)))
+
+(define-test kitty-tap-functional-and-alternate-keys
+  (is equal '(:bytes 27 91 49 55 126) (t::resolve-kitty-tap '(:kitty-tap :f6 1 ()) t nil))
+  (true (t::input-expectation-p '(:kitty-tap :f35 1 ())))
+  (false (t::input-expectation-p '(:kitty-tap :f35 0 ())))
+  (is equal '(:bytes 27 91 49 48 53 58 55 51 59 54 117)
+      (t::resolve-kitty-tap '(:kitty-tap :i 5 (:control :shift)) t nil))
+  (let* ((tap '(:kitty-tap :y 5 (:control) nil :second-group))
+         (press '(:press :y :mods (:control)))
+         (check (list :expect-input tap)))
+    (is equal '(:bytes 27 91 49 50 50 58 58 49 50 49 59 53 117)
+        (t::resolve-kitty-tap tap t nil))
+    (is equal nil (t::input-block-problem (list '(:keyboard-fixture :second-group) press check)))
+    (true (t::input-block-problem (list press check)))
+    (true (t::input-block-problem (list '(:keyboard-fixture :hyper-meta) press check)))
+    (false (t::input-expectation-p '(:kitty-tap :i 5 (:control) nil :second-group)))))
+
+(define-test kitty-tap-compound-gestures
+  (let* ((tap '(:kitty-tap :a 10 () nil nil (:caps-lock)))
+         (check (list :expect-input tap)))
+    (is equal nil (t::input-block-problem (list '(:press :a :locks (:caps-lock)) check)))
+    (true (t::input-block-problem (list '(:press :a :locks (:num-lock)) check)))
+    (true (t::input-block-problem (list '(:press :a) check)))
+    (is equal '((:caps-lock (:caps-lock) :press) (:caps-lock (:caps-lock) :release)
+                (:a (:caps-lock) :press) (:a (:caps-lock) :release)
+                (:caps-lock () :press) (:caps-lock () :release))
+        (mapcar (lambda (event) (list (first event) (getf (rest event) :modifiers) (getf (rest event) :event)))
+                (t::kitty-tap-events :a nil '(:caps-lock)))))
+  (is equal '(:bytes 49) (t::resolve-kitty-tap '(:kitty-tap :kp-1 1 () nil nil (:num-lock)) t nil))
+  (is equal '(:bytes 27 91 53 55 52 50 52 117) (t::resolve-kitty-tap '(:kitty-tap :kp-1 1 ()) t nil))
+  (is equal '(:bytes 27 91 53 55 52 52 52 59 57 117 27 91 57 55 59 57 117)
+      (t::resolve-kitty-tap '(:kitty-tap :a 8 (:super)) t nil))
+  (is equal '(:bytes 27 91 53 55 52 52 50 59 53 117
+                    27 91 53 55 52 52 56 59 53 117
+                    27 91 53 55 52 52 56 59 53 58 51 117
+                    27 91 53 55 52 52 50 59 49 58 51 117)
+      (t::resolve-kitty-tap '(:kitty-tap :control-right 10 (:control)) t nil)))
