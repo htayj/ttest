@@ -210,7 +210,7 @@
         (check-standard id (standard-named id)))
       (dolist (behaviour (all-behaviours catalog))
         (check-behaviour behaviour)))
-    (nreverse problems)))
+    (append (nreverse problems) (basis-problems catalog))))
 
 (defun when-string (form)
   (cond ((keywordp form) (format nil "~(~S~)" form))
