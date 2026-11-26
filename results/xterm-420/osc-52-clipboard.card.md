@@ -30,7 +30,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md)
 
-<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status verified · tests `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard` ✅, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary` ✅, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo` ✅</sub>
+<sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · status Awaiting re-verification (recorded: verified) · tests `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#clipboard` ✅, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#primary` ✅, `osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -59,8 +59,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc-52-clipboard | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| osc-52-clipboard (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc-52-clipboard | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc-52-clipboard (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -68,8 +68,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc-52-clipboard | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| osc-52-clipboard (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc-52-clipboard | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc-52-clipboard (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

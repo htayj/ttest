@@ -64,6 +64,10 @@ Captured on **Genuine VT100 firmware (emulated)**.
 
 Selected cold-run evidence: [alacritty--dec-vt102](../../../../results/matrix/alacritty--dec-vt102.md), [foot--dec-vt102](../../../../results/matrix/foot--dec-vt102.md), [ghostty--dec-vt102](../../../../results/matrix/ghostty--dec-vt102.md), [kitty--dec-vt102](../../../../results/matrix/kitty--dec-vt102.md), [st--st](../../../../results/matrix/st--st.md), [terminal-simulator-vt100--dec-vt100](../../../../results/matrix/terminal-simulator-vt100--dec-vt100.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [wezterm--dec-vt102](../../../../results/matrix/wezterm--dec-vt102.md), [xterm--dec-vt420](../../../../results/matrix/xterm--dec-vt420.md), [xterm-102--dec-vt100](../../../../results/matrix/xterm-102--dec-vt100.md), [xterm-102--dec-vt102](../../../../results/matrix/xterm-102--dec-vt102.md), [xterm-220--dec-vt220](../../../../results/matrix/xterm-220--dec-vt220.md), [xterm-220-8bit--dec-vt220](../../../../results/matrix/xterm-220-8bit--dec-vt220.md), [xterm-220-udk--dec-vt220](../../../../results/matrix/xterm-220-udk--dec-vt220.md), [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md), [xterm-420--dec-vt102](../../../../results/matrix/xterm-420--dec-vt102.md), [xterm-420--dec-vt220](../../../../results/matrix/xterm-420--dec-vt220.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.3, DECSC and DECRC (character set saved and restored)
@@ -73,4 +77,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · origin dec-vt100 · home `dec-vt100` · sequences `ESC 7NAMEDECSC`, `ESC 8NAMEDECRC`, `ESC (FNAMESCS`</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt100 · home `dec-vt100` · sequences `ESC 7NAMEDECSC`, `ESC 8NAMEDECRC`, `ESC (FNAMESCS`</sub>

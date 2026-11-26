@@ -31,6 +31,10 @@ Captured on **xterm acting as a VT520 (stand-in)**.
 
 Selected cold-run evidence: [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [VT510 Video Terminal Programmer Information EK-VT510-RM.B01](https://vt100.net/docs/vt510-rm/contents.html), EK-VT510-RM.B01 — DECNCSM—Set/Reset No Clearing Screen On Column Change
@@ -42,4 +46,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt520/modes/decncsm-keeps-screen-on-column-change` · status verified-provisional · origin dec-vt510 · home `dec-vt520` · sequences `DECNCSM: CSI ?95 h`, `DECCOLM: CSI ?3 h`</sub>
+<sub>`dec-vt520/modes/decncsm-keeps-screen-on-column-change` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt510 · home `dec-vt520` · sequences `DECNCSM: CSI ?95 h`, `DECCOLM: CSI ?3 h`</sub>

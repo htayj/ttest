@@ -126,7 +126,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys/README.md)
 
-<sub>`xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys` · status verified · tests `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#demo` 🚫</sub>
+<sub>`xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -154,7 +154,7 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 [Compare with the original](../../library/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md)
 
-<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status verified · tests `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported` ❔</sub>
+<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -183,8 +183,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-modified-keys | — (0/4, n<10) | 80% (4/5) | 5 | 0 | 3 | 0 | 1 | 1 | 0 | 0 |
-| xterm-modified-keys (own) | — (0/4, n<10) | 80% (4/5) | 5 | 0 | 3 | 0 | 1 | 1 | 0 | 0 |
+| xterm-modified-keys | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| xterm-modified-keys (own) | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -192,8 +192,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-modified-keys | — (0/4, n<10) | 80% (4/5) | 5 | 0 | 3 | 0 | 1 | 1 | 0 | 0 |
-| xterm-modified-keys (own) | — (0/4, n<10) | 80% (4/5) | 5 | 0 | 3 | 0 | 1 | 1 | 0 | 0 |
+| xterm-modified-keys | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| xterm-modified-keys (own) | — (0/3, n<10) | 100% (3/3) | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

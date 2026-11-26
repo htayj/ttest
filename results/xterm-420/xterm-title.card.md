@@ -33,7 +33,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-title/title/osc-two-sets-window-title/README.md)
 
-<sub>`xterm-title/title/osc-two-sets-window-title` · status verified-provisional · tests `xterm-title/title/osc-two-sets-window-title#reported` ✅, `xterm-title/title/osc-two-sets-window-title#demo` ✅</sub>
+<sub>`xterm-title/title/osc-two-sets-window-title` · status Awaiting re-verification (recorded: verified-provisional) · tests `xterm-title/title/osc-two-sets-window-title#reported` ✅, `xterm-title/title/osc-two-sets-window-title#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -60,7 +60,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-title/title/osc-zero-sets-title-and-icon-label/README.md)
 
-<sub>`xterm-title/title/osc-zero-sets-title-and-icon-label` · status verified-provisional · tests `xterm-title/title/osc-zero-sets-title-and-icon-label#icon-label` ✅, `xterm-title/title/osc-zero-sets-title-and-icon-label#window-title` ✅, `xterm-title/title/osc-zero-sets-title-and-icon-label#demo` ✅</sub>
+<sub>`xterm-title/title/osc-zero-sets-title-and-icon-label` · status Awaiting re-verification (recorded: verified-provisional) · tests `xterm-title/title/osc-zero-sets-title-and-icon-label#icon-label` ✅, `xterm-title/title/osc-zero-sets-title-and-icon-label#window-title` ✅, `xterm-title/title/osc-zero-sets-title-and-icon-label#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -87,7 +87,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-title/title/title-stack-push-and-pop/README.md)
 
-<sub>`xterm-title/title/title-stack-push-and-pop` · status verified · tests `xterm-title/title/title-stack-push-and-pop#pop-restores` ✅, `xterm-title/title/title-stack-push-and-pop#demo` ✅</sub>
+<sub>`xterm-title/title/title-stack-push-and-pop` · status Awaiting re-verification (recorded: verified) · tests `xterm-title/title/title-stack-push-and-pop#pop-restores` ✅, `xterm-title/title/title-stack-push-and-pop#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -114,7 +114,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-title/title/xtsmtitle-reports-title-in-hexadecimal/README.md)
 
-<sub>`xterm-title/title/xtsmtitle-reports-title-in-hexadecimal` · status verified · tests `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#hex-report` ✅, `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#status-report` ✅, `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#demo` ✅</sub>
+<sub>`xterm-title/title/xtsmtitle-reports-title-in-hexadecimal` · status Awaiting re-verification (recorded: verified) · tests `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#hex-report` ✅, `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#status-report` ✅, `xterm-title/title/xtsmtitle-reports-title-in-hexadecimal#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -143,8 +143,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-title | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-title (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-title | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-title (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -152,8 +152,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-title | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-title (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-title | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-title (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

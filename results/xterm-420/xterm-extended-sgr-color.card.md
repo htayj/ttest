@@ -32,7 +32,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour/README.md)
 
-<sub>`xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour` · status verified · tests `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#indexed-foreground` ✅, `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#indexed-background` ✅, `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#demo` ✅</sub>
+<sub>`xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour` · status Awaiting re-verification (recorded: verified) · tests `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#indexed-foreground` ✅, `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#indexed-background` ✅, `xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -59,7 +59,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour/README.md)
 
-<sub>`xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour` · status verified-provisional · tests `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#direct-foreground` ✅, `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#direct-background` ✅, `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#demo` ✅</sub>
+<sub>`xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour` · status Awaiting re-verification (recorded: verified-provisional) · tests `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#direct-foreground` ✅, `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#direct-background` ✅, `xterm-extended-sgr-color/colour/sgr-38-2-semicolon-direct-colour#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -86,7 +86,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours/README.md)
 
-<sub>`xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours` · status verified · tests `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#indexed-colon` ✅, `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#direct-empty-colour-space` ✅, `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#direct-colour-space-zero` ✅, `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#demo` ✅</sub>
+<sub>`xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours` · status Awaiting re-verification (recorded: verified) · tests `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#indexed-colon` ✅, `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#direct-empty-colour-space` ✅, `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#direct-colour-space-zero` ✅, `xterm-extended-sgr-color/colour/sgr-colon-forms-select-colours#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -115,8 +115,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-extended-sgr-color | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-extended-sgr-color (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-extended-sgr-color | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-extended-sgr-color (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -124,8 +124,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-extended-sgr-color | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-extended-sgr-color (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-extended-sgr-color | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-extended-sgr-color (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

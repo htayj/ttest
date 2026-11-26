@@ -37,6 +37,10 @@ No exemplar has been captured yet; it will come from **libghostty-vt, Ghostty's 
 
 Selected cold-run evidence: [alacritty--osc8-hyperlinks](../../../../results/matrix/alacritty--osc8-hyperlinks.md), [common-term--osc8-hyperlinks](../../../../results/matrix/common-term--osc8-hyperlinks.md), [foot--osc8-hyperlinks](../../../../results/matrix/foot--osc8-hyperlinks.md), [ghostty--osc8-hyperlinks](../../../../results/matrix/ghostty--osc8-hyperlinks.md), [kitty--osc8-hyperlinks](../../../../results/matrix/kitty--osc8-hyperlinks.md), [st--osc8-hyperlinks](../../../../results/matrix/st--osc8-hyperlinks.md), [urxvt--osc8-hyperlinks](../../../../results/matrix/urxvt--osc8-hyperlinks.md), [wezterm--osc8-hyperlinks](../../../../results/matrix/wezterm--osc8-hyperlinks.md), [xterm--osc8-hyperlinks](../../../../results/matrix/xterm--osc8-hyperlinks.md), [xterm-102--osc8-hyperlinks](../../../../results/matrix/xterm-102--osc8-hyperlinks.md), [xterm-220--osc8-hyperlinks](../../../../results/matrix/xterm-220--osc8-hyperlinks.md), [xterm-220-8bit--osc8-hyperlinks](../../../../results/matrix/xterm-220-8bit--osc8-hyperlinks.md), [xterm-220-udk--osc8-hyperlinks](../../../../results/matrix/xterm-220-udk--osc8-hyperlinks.md), [xterm-320--osc8-hyperlinks](../../../../results/matrix/xterm-320--osc8-hyperlinks.md), [xterm-420--osc8-hyperlinks](../../../../results/matrix/xterm-420--osc8-hyperlinks.md), [xterm-520--osc8-hyperlinks](../../../../results/matrix/xterm-520--osc8-hyperlinks.md), [xterm-525--osc8-hyperlinks](../../../../results/matrix/xterm-525--osc8-hyperlinks.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [Hyperlinks (a.k.a. HTML-like anchors) in terminal emulators](https://gist.githubusercontent.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda/raw/f3a87fa140772f2686f06d17f32cee383bcc3e50/Hyperlinks_in_Terminal_Emulators.md), f3a87fa140772f2686f06d17f32cee383bcc3e50; redistribution licence unconfirmed — The escape sequence, syntax and ST termination

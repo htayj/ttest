@@ -34,6 +34,10 @@ Captured on **xterm acting as a VT420**.
 
 Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md), [xterm-420--xterm](../../../../results/matrix/xterm-420--xterm.md), [xterm-420--xterm-title](../../../../results/matrix/xterm-420--xterm-title.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Operating System Commands, OSC Ps ; Pt ST, Ps = 2, Change Window Title to Pt
@@ -44,4 +48,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-title/title/osc-two-sets-window-title` · status verified-provisional · origin dtterm · home `xterm-title` · sequences `OSC 2;Pt ST`, `XTWINOPS: CSI 21 t`</sub>
+<sub>`xterm-title/title/osc-two-sets-window-title` · status Awaiting re-verification (recorded: verified-provisional) · origin dtterm · home `xterm-title` · sequences `OSC 2;Pt ST`, `XTWINOPS: CSI 21 t`</sub>

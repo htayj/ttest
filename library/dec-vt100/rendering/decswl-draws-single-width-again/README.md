@@ -27,6 +27,10 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT420**
 
 Selected cold-run evidence: [xterm--dec-vt100](../../../../results/matrix/xterm--dec-vt100.md), [xterm-102--dec-vt100](../../../../results/matrix/xterm-102--dec-vt100.md), [xterm-220--dec-vt100](../../../../results/matrix/xterm-220--dec-vt100.md), [xterm-220-udk--dec-vt100](../../../../results/matrix/xterm-220-udk--dec-vt100.md), [xterm-320--dec-vt100](../../../../results/matrix/xterm-320--dec-vt100.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md), [xterm-520--dec-vt100](../../../../results/matrix/xterm-520--dec-vt100.md), [xterm-525--dec-vt100](../../../../results/matrix/xterm-525--dec-vt100.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, Control Sequences, DECSWL and DECDWL
