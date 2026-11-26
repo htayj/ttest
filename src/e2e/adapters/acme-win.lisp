@@ -9,7 +9,7 @@
   '("src/transport.lisp" "src/encoding.lisp" "src/session.lisp" "src/control.lisp" "src/bell-observation.lisp"
     "src/e2e/protocol.lisp" "src/e2e/adapter.lisp" "src/e2e/bell-fixture.lisp" "src/e2e/bell-admission.lisp"
     "src/e2e/adapters/plan9port-9term.lisp" "src/e2e/adapters/acme-win.lisp" "scripts/bell-acme.lisp"
-    "scripts/bell-x11-inventory.py" "scripts/e2e-dispatch.py" "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
+    "scripts/bell-output.lisp" "scripts/bell-x11-inventory.py" "scripts/e2e-dispatch.py" "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
     "scripts/e2e-supervisor.c"))
 (defparameter *bell-acme-window-files* '("body" "tag"))
 (defparameter *bell-9p-msize* 8216)
@@ -393,7 +393,7 @@
        (eq t (getf cleanup :processes-gone)) (eq t (getf cleanup :endpoint-gone))
        (eq t (getf cleanup :control-gone)) (eql 0 (getf cleanup :inventory-exit))))
 
-(defun bell-acme-generation (work receipt)
+(defun bell-acme-generation (work receipt &key observe)
   (let* ((start (get-internal-real-time))
          (root (namestring (system-root)))
          (work (namestring (uiop:ensure-directory-pathname work)))
@@ -483,6 +483,7 @@
                                      (list :instance run :adapter :acme-win :policy-sha256 fingerprint
                                            :admission-file (bell-join work "admission.lisp")))
                      (setf record (e2e-context-value context :admission) admitted-at (seconds))
+                     (when observe (funcall observe context))
                      (transport-close (e2e-context-value context :bell-transport))
                      (bell-wait 10 "win exit"
                                 (lambda () (notany (lambda (identity) (bell-alive-p (first identity) (second identity)))

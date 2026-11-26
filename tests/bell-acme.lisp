@@ -646,7 +646,7 @@
 (define-test (bell-acme b4-subject-card)
   (let* ((acme (acme-subject "acme-win")) (term (acme-subject "plan9port-9term")) (explain (t::subject-explain acme)))
     (is equal "acme-win" (t::subject-id acme))
-    (is equal '("dumb") (t::subject-declared-claims acme))
+    (is equal '("dumb" "plan9port-win-text") (t::subject-declared-claims acme))
     (is eq :acme-win (getf (t::subject-config acme) :e2e-adapter))
     (is eq :bell (getf (t::subject-config acme) :backend))
     (is equal t::*bell-acme-pixels* (getf (t::subject-config acme) :pixels))

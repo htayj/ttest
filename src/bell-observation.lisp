@@ -6,6 +6,10 @@
          (:text (and (= 2 (length form)) (stringp (second form))))
          (:bytes (every (lambda (b) (typep b '(unsigned-byte 8))) (rest form))))))
 
+(defun bell-comparison-p (options)
+  (and (= 2 (length options)) (eq :comparison (first options))
+       (stringp (second options)) (plusp (length (string-trim " " (second options))))))
+
 (defun bell-step-problem (step)
   (destructuring-bind (kind &optional expected &rest options) step
     (unless (and (bell-byte-form-p expected)
@@ -13,6 +17,14 @@
                    (:expect-child-input (null options))
                    (:expect-transcript
                     (or (null options) (equal options '(:guard-crossing t))
+                        (bell-comparison-p options)
+                        (and (eq :after-prefix (first options))
+                             (or (= 2 (length options)) (bell-comparison-p (cddr options)))
+                             (let ((parts (second options)))
+                               (and (proper-list-p parts)
+                                    (or (= 2 (length parts)) (and (= 3 (length parts)) (getf options :comparison)))
+                                    (every #'bell-byte-form-p parts)
+                                    (every (lambda (f) (plusp (length (encode-form f)))) parts))))
                         (and (= 2 (length options)) (eq :across-reads (first options))
                              (let ((parts (second options)))
                                (and (proper-list-p parts) (= 4 (length parts))

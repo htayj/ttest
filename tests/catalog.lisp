@@ -755,6 +755,16 @@
          (caveat (t::exemplar-caveat exemplar)))
     (and name caveat (search name caveat :test #'char-equal))))
 
+(defun exemplar-presentation-p (exemplar)
+  (let ((gap (getf exemplar :gap)))
+    (if gap (and (null (t::exemplar-system exemplar)) (stringp gap) (plusp (length gap)))
+        (exemplar-system-mentioned-p exemplar))))
+
+(define-test (catalog exemplar-gap)
+  (is equal '(:gap "No native capture") (t::parse-exemplar '(:gap "No native capture") nil nil))
+  (dolist (form '((:gap "") (:gap :missing) (:gap "No native capture" :system :host)))
+    (fail (t::parse-exemplar form nil nil) t::data-error)))
+
 (define-test (catalog repository-presentation)
   (let ((catalog (t::load-catalog)))
     (dolist (behaviour (t::all-behaviours catalog))
@@ -766,7 +776,7 @@
         (true (t::behaviour-explain behaviour) "~A has no :explain" id)
         (true (t::behaviour-you-should-see behaviour) "~A has no :you-should-see" id)
         (when exemplar
-          (true (exemplar-system-mentioned-p exemplar) "~A's caveat does not name its capture system" id))
+          (true (exemplar-presentation-p exemplar) "~A needs a named capture system or an explicit gap" id))
         (dolist (name (t::sequence-names (t::behaviour-sequences behaviour)))
           (false (search name (t::behaviour-plain-title behaviour))
                  "~A's plain title uses the mnemonic ~A" id name))
@@ -775,7 +785,7 @@
         (true (some #'t::assertion-step-p steps))))
     (dolist (override (t::all-overrides catalog))
       (when (t::override-exemplar override)
-        (true (exemplar-system-mentioned-p (t::override-exemplar override)))))
+        (true (exemplar-presentation-p (t::override-exemplar override)))))
     (dolist (entry (t::effective-behaviours catalog :dec-vt102))
       (let* ((id (t::behaviour-id (t::resolved-behaviour entry)))
              (demo (find :demo (t::resolved-tests entry) :key #'t::ttest-case-slug))

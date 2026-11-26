@@ -1,6 +1,7 @@
 (standard :id :ecma-48 :kind :spec :tier 0 :status :draft
   :name "ECMA-48 Control Functions for Coded Character Sets (5th edition)"
   :summary "The control-function library every ANSI-style terminal selects from; equivalent to ISO/IEC 6429."
+  :parameters ((:text-fixture :type :enum :values ("plan9port")))
   :reference-impl (:subjects (:terminal-simulator-vt100) :cross-check (:ghostty-vt :xterm-420)
                    :notes "The VT100 is the first main implementer, not the standard; xterm and ghostty-vt are second voices.")
   :sources ((:doc :ecma-48-5)))
@@ -1065,7 +1066,7 @@
   :includes (:supdup)
   :sources ((:doc :aim-643)))
 
-(standard :id :dumb :kind :profile :tier 10 :status :stub
+(standard :id :dumb :kind :profile :tier 10 :status :draft
   :name "Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind)"
   :includes ((:ecma-48 :functions (BEL CR LF)))
   :sources ((:doc :ncurses-terminfo :where "dumb")))
@@ -1164,7 +1165,7 @@
   :summary "Lineage and oracle notes for the SUPDUP goldens; never scored, never an origin."
   :sources ((:doc :lispm-window-system)))
 
-(standard :id :plan9-utf :kind :spec :tier 10 :status :stub
+(standard :id :plan9-utf :kind :spec :tier 10 :status :draft
   :name "Plan 9 UTF (Thompson/Pike UTF-8 as in Plan 9 libc), by era"
   :parameters ((:era :type :enum :values ("early" "late")))
   :notes "Inferno is a profile of the late era (21-bit runes). Deviates from RFC 3629, which has no catalog id."
@@ -1188,13 +1189,29 @@
   :deviates (:plan9-cons)
   :sources ((:doc :9front-kbdfs-doc)))
 
-(standard :id :plan9-rio-text :kind :emulator :tier 10 :status :stub :encoding :plan9-cons
+(standard :id :plan9-rio-text :kind :emulator :tier 10 :status :draft :encoding :plan9-cons
   :name "8½/rio text-window semantics"
   :parameters ((:release :type :enum :values ("4e" "9front")))
   :includes (:plan9-cons)
   :deviates (:research-muxterm)
   :notes "Output-point behaviours carry :origin :research-muxterm; alternatives cover encoding, hold and line discipline."
   :sources ((:doc :plan9-rio-text-doc)))
+
+(standard :id :plan9port-rio-text :kind :profile :tier 10 :status :draft :encoding :plan9-cons
+  :name "Plan 9 from User Space: 9term text window"
+  :parameters ((:implementation :type :enum :values ("plan9port")))
+  :includes ((:dumb :except (ecma-48/controls/cr-moves-to-line-home
+                             ecma-48/controls/lf-moves-to-following-line))
+             (:plan9-rio-text :without (:plan9-cons))
+             :plan9-utf)
+  :notes "Host reimplementation only. Does not bind a native rio release or claim a /dev/consctl implementation. The transcript LF fixture does not establish column preservation."
+  :sources ((:doc :plan9port-bell-source :where "src/cmd/9term/9term.c and wind.c")))
+
+(standard :id :plan9port-win-text :kind :profile :tier 10 :status :draft :encoding :plan9-cons
+  :name "Plan 9 from User Space: acme win text-window subset"
+  :includes (:plan9port-rio-text)
+  :notes "Shared retained-text and late UTF observations only; win does not implement 9term's hold discipline. Backspace is a non-equivalent comparison."
+  :sources ((:doc :plan9port-bell-source :where "src/cmd/9term/win.c and rcstart.c")))
 
 (standard :id :inferno-keyboard :kind :spec :tier 10 :status :stub
   :name "Inferno special-key runes and compose"
