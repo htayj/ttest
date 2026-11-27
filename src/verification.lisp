@@ -588,6 +588,14 @@
 (defun behaviour-status-label (catalog behaviour &optional overridden-in)
   (multiple-value-call #'status-label (effective-status catalog behaviour overridden-in)))
 
+(defun unrecorded-verification-row (catalog behaviour standard)
+  (let ((id (behaviour-id behaviour)) (status (behaviour-status behaviour)))
+    (unless (or (eq status :stub)
+                (find standard (records-for catalog id) :key #'verification-record-standard :test #'string=))
+      (list :behaviour id :standard standard :status status
+            :effective (effective-claim status :draft) :supported :draft
+            :reasons (list "no verification record")))))
+
 (defun verification-rows (catalog)
   (append
    (loop for record in (catalog-verifications catalog)
@@ -601,13 +609,12 @@
                          :supported supported
                          :reasons reasons)))
    (loop for behaviour in (all-behaviours catalog)
-         unless (or (eq :stub (behaviour-status behaviour)) (home-record catalog behaviour))
-           collect (list :behaviour (behaviour-id behaviour)
-                         :standard (behaviour-home behaviour)
-                         :status (behaviour-status behaviour)
-                         :effective (effective-claim (behaviour-status behaviour) :draft)
-                         :supported :draft
-                         :reasons (list "no verification record")))))
+         for row = (unrecorded-verification-row catalog behaviour (behaviour-home behaviour))
+         when row collect row)
+   (loop for override in (all-overrides catalog)
+         for behaviour = (find-behaviour catalog (override-of override))
+         for row = (unrecorded-verification-row catalog behaviour (override-in override))
+         when row collect row)))
 
 (defun print-verification-rows (rows stream)
   (dolist (row rows)
