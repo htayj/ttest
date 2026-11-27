@@ -32,7 +32,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status verified-provisional · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ❔, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -62,7 +62,7 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status verified-provisional · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ❔, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -92,7 +92,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status verified-provisional · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ❔, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -122,7 +122,7 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status verified-provisional · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ❔, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ❔, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ❔, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ❔, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -162,8 +162,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-35 | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| ecma-35 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

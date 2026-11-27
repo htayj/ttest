@@ -325,7 +325,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-tracking-modes-are-stored/README.md)
 
-<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status verified · tests `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo` ✅</sub>
+<sub>`xterm-mouse/modes/mouse-tracking-modes-are-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-tracking-modes-are-stored#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -352,7 +352,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-protocols-are-mutually-exclusive/README.md)
 
-<sub>`xterm-mouse/modes/mouse-protocols-are-mutually-exclusive` · status verified · tests `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo` ✅</sub>
+<sub>`xterm-mouse/modes/mouse-protocols-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-protocols-are-mutually-exclusive#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -379,7 +379,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-mouse/modes/mouse-encodings-are-mutually-exclusive/README.md)
 
-<sub>`xterm-mouse/modes/mouse-encodings-are-mutually-exclusive` · status verified · tests `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo` ✅</sub>
+<sub>`xterm-mouse/modes/mouse-encodings-are-mutually-exclusive` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/mouse-encodings-are-mutually-exclusive#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -406,7 +406,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-mouse/modes/focus-event-mode-is-stored/README.md)
 
-<sub>`xterm-mouse/modes/focus-event-mode-is-stored` · status verified · tests `xterm-mouse/modes/focus-event-mode-is-stored#demo` ✅</sub>
+<sub>`xterm-mouse/modes/focus-event-mode-is-stored` · status Awaiting re-verification (recorded: verified) · tests `xterm-mouse/modes/focus-event-mode-is-stored#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -435,8 +435,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-mouse | — (5/5, n<10) | 38.5% (5/13) | 13 | 5 | 0 | 0 | 0 | 8 | 0 | 0 |
-| xterm-mouse (own) | — (5/5, n<10) | 38.5% (5/13) | 13 | 5 | 0 | 0 | 0 | 8 | 0 | 0 |
+| xterm-mouse | — (1/1, n<10) | 11.1% (1/9) | 9 | 1 | 0 | 0 | 0 | 8 | 0 | 0 |
+| xterm-mouse (own) | — (1/1, n<10) | 11.1% (1/9) | 9 | 1 | 0 | 0 | 0 | 8 | 0 | 0 |
 
 ### Provisional set
 
@@ -444,8 +444,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-mouse | — (5/5, n<10) | 38.5% (5/13) | 13 | 5 | 0 | 0 | 0 | 8 | 0 | 0 |
-| xterm-mouse (own) | — (5/5, n<10) | 38.5% (5/13) | 13 | 5 | 0 | 0 | 0 | 8 | 0 | 0 |
+| xterm-mouse | — (1/1, n<10) | 11.1% (1/9) | 9 | 1 | 0 | 0 | 0 | 8 | 0 | 0 |
+| xterm-mouse (own) | — (1/1, n<10) | 11.1% (1/9) | 9 | 1 | 0 | 0 | 0 | 8 | 0 | 0 |
 
 ### Where these results come from
 

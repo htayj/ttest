@@ -25,7 +25,7 @@ Captured on **xterm acting as a VT320 (stand-in)**.
 
 ## In DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub>
 
-`dec-vt420` replaces this behaviour's tests and description for this standard.<sub> Status: verified-provisional</sub>
+`dec-vt420` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **An older operating mode does not change the VT420's identity**
 
@@ -46,6 +46,10 @@ Captured on **xterm acting as a VT420 (stand-in)**.
 
 *Caveat:* xterm configured as a VT420, not DEC firmware or hardware.
 
+### How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ### Sources
 
 - [DEC STD 070 Video Systems Reference Manual](https://bitsavers.org/pdf/dec/standards/EL-SM070-00_DEC_STD_070_Video_Systems_Reference_Manual_Dec91.pdf), EL-SM070-00 (document A-MN-ELSM070-00-0000 Rev H), 3 December 1991 — Chapter 4, DA, p. 18: device code is the highest supported level, not current operation
@@ -56,7 +60,7 @@ Captured on **xterm acting as a VT420 (stand-in)**.
 
 ## In DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
 
-`dec-vt520` replaces this behaviour's tests and description for this standard.<sub> Status: verified-provisional</sub>
+`dec-vt520` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Still identifying as a VT520 after switching to an older mode**
 
@@ -76,6 +80,10 @@ Captured on **xterm acting as a VT520 (stand-in)**.
 </details>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.
+
+### How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
 
 ### Sources
 
@@ -101,6 +109,10 @@ Captured on **xterm acting as a VT520 (stand-in)**.
 
 Selected cold-run evidence: [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt420](../../../../results/matrix/xterm-520--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt420](../../../../results/matrix/xterm-525--dec-vt420.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [VT330/VT340 Text Programming EK-VT3XX-TP-002](https://bitsavers.org/pdf/dec/terminal/vt340/EK-VT3XX-TP-002_VT330_VT340_Text_Programming_198805.pdf), EK-VT3XX-TP-002, May 1988 — Chapter 12, VT300 Reports, Primary DA, Terminal Response, p. 197 (Psc is the maximum operating level, regardless of the current one)
@@ -112,4 +124,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt320/level/da1-keeps-level-three-after-decscl` · status verified-provisional · origin dec-vt320 · home `dec-vt320` · sequences `DECSCL: CSI 61" p`, `DA: CSI c`</sub>
+<sub>`dec-vt320/level/da1-keeps-level-three-after-decscl` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt320 · home `dec-vt320` · sequences `DECSCL: CSI 61" p`, `DA: CSI c`</sub>

@@ -78,7 +78,7 @@
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
   :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T225858Z-1110/run")
               (:subject :xterm-320 :run "pairs/2026-11-21T225858Z-1110/run" :max-level 3 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004320Z-ea33/dec-vt320")
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004320Z-ea33/dec-vt320" :historical-only "dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit: unobservable (assumes dec-vt220/level/decscl-performs-soft-reset, which came out fail); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004320Z-ea33/dec-vt320" :outcome :unobservable :tier 1))
   :status :verified-provisional
   :notes "ghostty-vt came out unobservable because the assumed dec-vt220/level/decscl-performs-soft-reset fails there; in run-2026-11-15T192459Z it answered DECRQSS \" p with an empty payload (selector not reported).")
@@ -215,8 +215,8 @@
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
   :reference ((:subject :xterm-320 :run "run-2026-11-16T012843Z" :outcome :pass :tier 1 :superseded-by "pairs/2026-11-21T235138Z-7aed/run")
               (:subject :xterm-320 :run "pairs/2026-11-21T235138Z-7aed/run" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-16T010753Z" :outcome :not-applicable :tier 1)
-              (:subject :xterm-520 :run "run-2026-11-16T011131Z" :outcome :not-applicable :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-16T010753Z" :outcome :not-applicable :tier 1 :historical-only "only entry (da1-keeps-level-three-after-decscl) is identity not-applicable on xterm-420; moot")
+              (:subject :xterm-520 :run "run-2026-11-16T011131Z" :outcome :not-applicable :tier 1 :historical-only "only entry (da1-keeps-level-three-after-decscl) is identity not-applicable on xterm-520; moot"))
   :status :verified-provisional
   :notes "Final-run review: the native VT320 assertion still passes with the fixed 63 expectation. Explicitly configured higher-model subjects do not have to identify as VT320 in ancestor-compatibility runs. Their native profiles now have model-specific overrides (VT420 and VT520), independently checked in fresh runs. The existing source wording disagreement remains recorded above.")
 
@@ -228,7 +228,7 @@
                 (:suite :libvterm :where "no DECSCL support" :agrees :not-covered))
   :reference ((:subject :xterm-320 :run "run-2026-11-15T221757Z" :max-level 3 :outcome :fail :tier 1 :superseded-by "pairs/2026-11-21T225858Z-1110/run")
               (:subject :xterm-320 :run "pairs/2026-11-21T225858Z-1110/run" :max-level 3 :outcome :fail :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004320Z-ea33/dec-vt320")
+              (:subject :ghostty-vt :run "run-2026-11-15T221839Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004320Z-ea33/dec-vt320" :historical-only "dec-vt320/level/decscl-sixty-one-drops-vt300-reports#decrqpsr: unobservable (assumes dec-vt220/level/decscl-performs-soft-reset, which came out fail); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004320Z-ea33/dec-vt320" :outcome :unobservable :tier 1))
   :status :draft
   :notes "Stays :draft: xterm-320 answers DEC-mode DECRQM at every decTerminalID (misc.c do_dec_rqm has no level gate) while gating DECRQPSR and ANSI DECRQM, so the stand-in fails the decrqm-dec test. Splitting the DEC-mode case out would let the other two reach provisional; not done, since the rule is one rule in the manuals and the split would only reward xterm's partial gate.")

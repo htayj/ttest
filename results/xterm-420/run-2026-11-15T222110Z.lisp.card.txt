@@ -6,15 +6,15 @@ routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowe
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-color-control          — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
-  xterm-color-control (own)    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-color-control          —                  —                    0     0     0     0     0     0     0     0
+  xterm-color-control (own)    —                  —                    0     0     0     0     0     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-color-control          — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
-  xterm-color-control (own)    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-color-control          —                  —                    0     0     0     0     0     0     0     0
+  xterm-color-control (own)    —                  —                    0     0     0     0     0     0     0     0
 
 behaviours
-  pass             xterm-color-control/colour/osc-four-reports-palette-colour verified
-  pass             xterm-color-control/colour/osc-four-sets-palette-colour verified
-  pass             xterm-color-control/colour/osc-ten-eleven-set-default-colours verified
+  pass             xterm-color-control/colour/osc-four-reports-palette-colour Awaiting re-verification (recorded: verified)
+  pass             xterm-color-control/colour/osc-four-sets-palette-colour Awaiting re-verification (recorded: verified)
+  pass             xterm-color-control/colour/osc-ten-eleven-set-default-colours Awaiting re-verification (recorded: verified)

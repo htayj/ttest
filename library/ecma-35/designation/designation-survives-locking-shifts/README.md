@@ -72,6 +72,10 @@ Captured on **Genuine VT100 firmware (emulated)**.
 
 Selected cold-run evidence: [alacritty--dec-vt102](../../../../results/matrix/alacritty--dec-vt102.md), [foot--dec-vt102](../../../../results/matrix/foot--dec-vt102.md), [ghostty--dec-vt102](../../../../results/matrix/ghostty--dec-vt102.md), [kitty--dec-vt102](../../../../results/matrix/kitty--dec-vt102.md), [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [wezterm--dec-vt102](../../../../results/matrix/wezterm--dec-vt102.md), [xterm--dec-vt420](../../../../results/matrix/xterm--dec-vt420.md), [xterm--xterm](../../../../results/matrix/xterm--xterm.md), [xterm-102--dec-vt100](../../../../results/matrix/xterm-102--dec-vt100.md), [xterm-102--dec-vt102](../../../../results/matrix/xterm-102--dec-vt102.md), [xterm-102--ecma-35](../../../../results/matrix/xterm-102--ecma-35.md), [xterm-220--dec-vt220](../../../../results/matrix/xterm-220--dec-vt220.md), [xterm-220-8bit--dec-vt220](../../../../results/matrix/xterm-220-8bit--dec-vt220.md), [xterm-220-udk--dec-vt220](../../../../results/matrix/xterm-220-udk--dec-vt220.md), [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md), [xterm-420--dec-vt102](../../../../results/matrix/xterm-420--dec-vt102.md), [xterm-420--dec-vt220](../../../../results/matrix/xterm-420--dec-vt220.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-420--ecma-35](../../../../results/matrix/xterm-420--ecma-35.md), [xterm-420--xterm](../../../../results/matrix/xterm-420--xterm.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [ECMA-35 Character Code Structure and Extension Techniques](https://ecma-international.org/wp-content/uploads/ECMA-35_6th_edition_december_1994.pdf), 6th edition, December 1994 — 9.3.4 Interactions of locking-shift functions (a designated set may be invoked repeatedly until a different set is designated), p. 23
@@ -81,4 +85,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status verified-provisional · origin ecma-35 · home `ecma-35` · sequences `ESC )0NAMESCS`, `ESC )BNAMESCS`, `SO`, `SI`</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · origin ecma-35 · home `ecma-35` · sequences `ESC )0NAMESCS`, `ESC )BNAMESCS`, `SO`, `SI`</sub>

@@ -1,0 +1,32 @@
+# Reading the Linux console identity
+
+The console answers the primary device-attributes request with the same identification as a VT102. This does not establish VT102 compatibility.
+
+## What you should see
+
+The report shows CSI ? 6 c.
+
+## The original
+
+No exemplar has been captured yet; it will come from **Linux 5.15.226 framebuffer console**.
+
+*Caveat:* Planned exemplar: linux-console with exact Linux 5.15.226 on tty1 under headless QEMU fbcon. No catalogue run recorded yet.
+
+## How scored terminals did
+
+No whole-standard score is shown for this behaviour.
+
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
+## Sources
+
+- [console\_codes(4)](https://man7.org/linux/man-pages/man4/console_codes.4.html), man-pages as rendered by man7.org — Linux console controls, ESC Z and CSI c
+- [Linux framebuffer console and default keyboard map](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/?h=v5.15.226), v5.15.226; archive SHA-256 pinned in nix/linux-vt-kernel-pins.nix — drivers/tty/vt/vt.c: respond\_ID
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`linux-console/reports/da1-identifies-vt102` · status draft · origin linux-console · home `linux-console` · sequences `DA: CSI 0 c`</sub>

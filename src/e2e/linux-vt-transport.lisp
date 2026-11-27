@@ -16,7 +16,7 @@
 (defparameter *relay-requests*
   '((:hello #x01 64) (:write #x02 0) (:mode #x03 1) (:identity #x10 1048576) (:winsize #x11 8)
     (:vcsa #x12 130054) (:vcsu #x13 260100) (:active-vt #x14 2) (:termios #x15 49) (:cmap #x16 48)
-    (:font #x17 65548) (:linux-query #x18 10)))
+    (:font #x17 65548) (:linux-query #x18 10) (:select-sample #x19 0) (:paste-selection #x1a 0)))
 
 (defun relay-request-code (kind)
   (or (second (assoc kind *relay-requests*)) (error "Unknown relay request ~S" kind)))
@@ -115,6 +115,7 @@
    (pending :initform (empty-octets) :accessor linux-vt-pending)
    (data :initform '() :accessor linux-vt-data)
    (frames :initform '() :accessor linux-vt-frames-reversed)
+   (pixels :initform nil :accessor linux-vt-pixels)
    (state :initform :new :accessor linux-vt-state)))
 
 (defun linux-vt-frames (transport)
@@ -305,6 +306,63 @@
 
 (defmethod transport-grid ((transport linux-vt-transport))
   (linux-vt-grid transport (linux-vt-request transport :vcsa) (linux-vt-request transport :vcsu)))
+
+(defun linux-vt-visible-cells (transport row col width)
+  (let ((vcsa (linux-vt-request transport :vcsa)))
+    (when (< (length vcsa) 4) (linux-vt-abort transport "short vcsa snapshot"))
+    (let ((rows (aref vcsa 0)) (cols (aref vcsa 1)))
+      (linux-vt-check-size transport vcsa (+ 4 (* 2 rows cols)) "vcsa")
+      (unless (and (<= 1 row rows) (<= 1 col (+ col width -1) cols))
+        (linux-vt-abort transport "vcsa cell range is outside the grid"))
+      (let ((offset (+ 4 (* 2 (+ (* (1- row) cols) (1- col))))))
+        (values (coerce (loop for i from offset by 2 repeat width collect (code-char (aref vcsa i))) 'string)
+                (loop for i from (1+ offset) by 2 repeat width collect (aref vcsa i)))))))
+
+(declaim (special *linux-vt-default-palette*))
+
+(defmethod transport-linux-vt-observation ((transport linux-vt-transport) kind arguments)
+  (ecase kind
+    (:paste-mode
+     (let* ((reply (linux-vt-check-size transport (linux-vt-request transport :linux-query #(18)) 10 "TIOCLINUX"))
+            (result (relay-u32 reply 1))
+            (errno (relay-u32 reply 6)))
+       (unless (= (aref reply 0) 18) (linux-vt-abort transport "wrong TIOCLINUX subcode"))
+       (if (zerop errno) (values result t)
+           (values nil nil (format nil "TIOCLINUX subcode 18 returned errno ~D" errno)))))
+    (:selection-paste
+     (let ((sample (first arguments)))
+       (unless (equal sample (linux-vt-visible-cells transport 1 1 (length sample)))
+         (linux-vt-abort transport "selection source does not match the visible tty1 cells"))
+       (linux-vt-request transport :select-sample)
+       (linux-vt-request transport :paste-selection)
+       (when (linux-vt-data transport)
+         (linux-vt-abort transport "unsolicited tty1 data before paste acknowledgement"))
+       (values (coerce (linux-vt-collect-data transport 5 0.5) 'list) t)))
+    (:vcsa-glyph
+     (destructuring-bind (row col expected) arguments
+       (declare (ignore expected))
+       (values (char-code (char (linux-vt-visible-cells transport row col 1) 0)) t)))
+    (:palette
+     (let* ((slot (first arguments))
+            (map (copy-seq (linux-vt-check-size transport (linux-vt-request transport :cmap) 48 "cmap")))
+            (offset (* 3 slot))
+            (color (coerce (subseq map offset (+ offset 3)) 'list)))
+       (replace map *linux-vt-default-palette* :start1 offset :end1 (+ offset 3)
+                                               :start2 offset :end2 (+ offset 3))
+       (values (if (equalp map *linux-vt-default-palette*) color (list :other-entries-changed color)) t)))
+    (:pixel-cell
+     (if (linux-vt-pixels transport)
+         (apply (linux-vt-pixels transport) arguments)
+         (values nil nil "No admission-bound QMP pixel route")))
+    (:function-key
+     (values nil nil "No independent function-key delivery calibration on this guest profile"))
+    (:vcsa-cells
+     (destructuring-bind (row col text &optional attr) arguments
+       (multiple-value-bind (actual attributes) (linux-vt-visible-cells transport row col (length text))
+         (values (if attr (list actual (if (every (lambda (a) (= (first attributes) a)) attributes)
+                                           (first attributes) attributes))
+                     actual)
+                 t))))))
 
 (defun linux-vt-decode-termios (payload)
   (list :iflag (relay-u32 payload 0) :oflag (relay-u32 payload 4) :cflag (relay-u32 payload 8)
@@ -690,7 +748,7 @@
       (let ((*print-readably* nil) (*print-pretty* t) (*print-right-margin* 120))
         (prin1 receipt stream) (terpri stream)))))
 
-(defun linux-vt-diagnostic (&key script kernel initramfs work line release config-sha256 image-sha256
+(defun linux-vt-diagnostic (&key script kernel initramfs work line release config-sha256 image-sha256 pilot subject-case
                               (command-line *linux-vt-command-line*) (geometry '(48 128)) (row 2) (col 3)
                               (marker (linux-vt-random-marker)))
   (unless (and (linux-vt-release-p release) (equal line (subseq release 0 (position #\. release :from-end t)))
@@ -778,7 +836,10 @@
              (let* ((key-ids (qmp-press-key (getf guest :qmp) "a" 20))
                     (bytes (linux-vt-collect-data transport 5 0.5)))
                (note :key (list :qmp key-ids :data bytes))
-               (check :key-delivered (equalp #(97) bytes))))
+               (check :key-delivered (equalp #(97) bytes)))
+             (when (or pilot subject-case)
+               (unless (every #'second checks) (control-fail "Case refused by VT diagnostic"))
+               (funcall (or pilot subject-case) guest)))
         (let ((teardown (linux-vt-shutdown guest))
               (host-after (linux-vt-host-view)))
           (check :teardown (and (eql 0 (getf teardown :exit)) (not (getf teardown :alive))

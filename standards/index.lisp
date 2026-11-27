@@ -721,17 +721,16 @@
   :deviates (:ecma-48 :ecma-tr-53)
   :sources ((:doc :terminal-wg-bidi-doc)))
 
-(standard :id :linux-console :kind :emulator :tier 6 :status :stub
+(standard :id :linux-console :kind :emulator :tier 6 :status :draft
   :name "Linux virtual console (VT / fbcon / vgacon, TERM=linux)"
   :parameters ((:kernel :type :version))
   :includes ((:dec-vt102 :without (:dec-vt52)
-              :except (dec-vt100/modes/deccolm-selects-column-count))
-             (:itu-t416-sgr-color :functions (SGR) :when (>= :kernel "7.1")))
+              :except (dec-vt100/modes/deccolm-selects-column-count)))
   :adopts (:xterm-mouse
            (:xterm-alt-screen :when (>= :kernel "6.18"))
            (:bracketed-paste :when (>= :kernel "6.16")))
-  :deviates (:xterm :dec-vt102)
-  :notes "Kernel gates are from code reading, not git tags; 1049 may be 7.0 per ncurses. DECCOLM column-count selection requires an external resizecons-style hardware change; clearing and homing remain selected."
+  :deviates (:xterm :dec-vt102 :xterm-alt-screen :bracketed-paste :ecma-48)
+  :notes "The L2 linux-gates ledger pairs upstream ancestry with cold fbcon receipts: 2004 from v6.16 (80fa7a033785; cold-6_15/6_16 bracketed-paste), visible 1049 from v6.18 (23743ba64709; cold-6_17/6_18 alternate-screen), and the tested colon RGB forms from v7.1 (fa4268cfe899; cold-7_0/7_1 colon-colour). The pinned v6.18 restores visible cells, not the Unicode shadow (5eb608319bb5; review-6_18/7_0 alternate-screen). There are no 47/1047/1048 or DECRQM claims, and the Linux extension to ECMA-48 SGR maps RGB operands to palette attributes, not a claim of T.416 conformance. DECCOLM column-count selection requires an external resizecons-style hardware change; clearing and homing remain selected."
   :sources ((:doc :console-codes-4 :where "DEC Private Mode (DECSET/DECRST), ESC [ ? 3 h; resizecons prerequisite")))
 
 (standard :id :kmscon :kind :emulator :tier 6 :status :stub

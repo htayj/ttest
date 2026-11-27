@@ -14,9 +14,9 @@
    1 :superseded-by "pairs/2026-11-20T191011Z-358f/run.lisp.repeat")
   (:subject :ghostty :run "pairs/2026-11-20T191011Z-358f/run" :outcome :pass :tier 1)
   (:subject :ghostty :run "pairs/2026-11-20T191011Z-358f/run.lisp.repeat" :outcome :pass :tier 1)
-  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1 :historical-only "mode 2027 unrecognised by kitty; source changed; deliberate mode gate prevents measuring the authored cases on the pinned kitty.")
   (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
-   :tier 1))
+   :tier 1 :historical-only "mode 2027 unrecognised by kitty; source changed; deliberate mode gate prevents measuring the authored cases on the pinned kitty."))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
 
@@ -95,9 +95,9 @@
    1 :superseded-by "pairs/2026-11-20T191011Z-358f/run.lisp.repeat")
   (:subject :ghostty :run "pairs/2026-11-20T191011Z-358f/run" :outcome :fail :tier 1)
   (:subject :ghostty :run "pairs/2026-11-20T191011Z-358f/run.lisp.repeat" :outcome :fail :tier 1)
-  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1 :historical-only "mode 2027 unrecognised by kitty; source changed; deliberate mode gate prevents measuring the authored cases on the pinned kitty.")
   (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
-   :tier 1))
+   :tier 1 :historical-only "mode 2027 unrecognised by kitty; source changed; deliberate mode gate prevents measuring the authored cases on the pinned kitty."))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
 
@@ -117,9 +117,9 @@
    1 :superseded-by "pairs/2026-11-20T191011Z-358f/run.lisp.repeat")
   (:subject :ghostty :run "pairs/2026-11-20T191011Z-358f/run" :outcome :pass :tier 1)
   (:subject :ghostty :run "pairs/2026-11-20T191011Z-358f/run.lisp.repeat" :outcome :pass :tier 1)
-  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1 :historical-only "mode 2027 unrecognised by kitty; source changed; deliberate mode gate prevents measuring the authored cases on the pinned kitty.")
   (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
-   :tier 1))
+   :tier 1 :historical-only "mode 2027 unrecognised by kitty; source changed; deliberate mode gate prevents measuring the authored cases on the pinned kitty."))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")
 
@@ -139,8 +139,8 @@
    1 :superseded-by "pairs/2026-11-20T191011Z-358f/run.lisp.repeat")
   (:subject :ghostty :run "pairs/2026-11-20T191011Z-358f/run" :outcome :pass :tier 1)
   (:subject :ghostty :run "pairs/2026-11-20T191011Z-358f/run.lisp.repeat" :outcome :pass :tier 1)
-  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1)
+  (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final" :outcome :unsupported :tier 1 :historical-only "mode 2027 unrecognised by kitty; source changed; deliberate mode gate prevents measuring the authored cases on the pinned kitty.")
   (:subject :kitty :run "references/2026-11-16T172615Z-6ce9/kitty-core-final.lisp.repeat" :outcome :unsupported
-   :tier 1))
+   :tier 1 :historical-only "mode 2027 unrecognised by kitty; source changed; deliberate mode gate prevents measuring the authored cases on the pinned kitty."))
  :status :draft :notes
  "Contour origin is unavailable. All recorded terminal/library runs are cross-checks only, not original exemplars or grounds for promotion. Full cell readback is mandatory for overwrite. VS15 failure is preserved. Fresh references were emitted with bin/ttest verify --from-runs; evidence and capture blockers are recorded in private-docs/m3-jobs/m3b-V5.org. Runs remain scratch-only pending M3c import.")

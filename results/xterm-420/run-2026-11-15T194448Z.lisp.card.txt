@@ -6,14 +6,14 @@ routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowe
 
 headline set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-modified-keys          — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
-  xterm-modified-keys (own)    — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  xterm-modified-keys          —                  —                    0     0     0     0     0     0     0     0
+  xterm-modified-keys (own)    —                  —                    0     0     0     0     0     0     0     0
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-modified-keys          — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
-  xterm-modified-keys (own)    — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  xterm-modified-keys          —                  —                    0     0     0     0     0     0     0     0
+  xterm-modified-keys (own)    —                  —                    0     0     0     0     0     0     0     0
 
 behaviours
-  pass             xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys verified
-  pass             xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss verified
+  pass             xterm-modified-keys/modes/xtmodkeys-sets-modify-other-keys Awaiting re-verification (recorded: verified)
+  pass             xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss Awaiting re-verification (recorded: verified)

@@ -32,6 +32,10 @@ Captured on **xterm acting as a VT420**.
 
 Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md), [xterm-420--xterm](../../../../results/matrix/xterm-420--xterm.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm s, Save DEC Private Mode Values (XTSAVE)
@@ -41,4 +45,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm/modes/xtsave-xtrestore-private-modes` · status verified · origin xterm · home `xterm` · sequences `XTSAVE: CSI ?Pm s`, `XTRESTORE: CSI ?Pm r`</sub>
+<sub>`xterm/modes/xtsave-xtrestore-private-modes` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm` · sequences `XTSAVE: CSI ?Pm s`, `XTRESTORE: CSI ?Pm r`</sub>

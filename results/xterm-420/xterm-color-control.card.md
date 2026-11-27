@@ -32,7 +32,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-color-control/colour/osc-four-reports-palette-colour/README.md)
 
-<sub>`xterm-color-control/colour/osc-four-reports-palette-colour` · status verified · tests `xterm-color-control/colour/osc-four-reports-palette-colour#colour-one` ✅, `xterm-color-control/colour/osc-four-reports-palette-colour#bel-terminator` ✅, `xterm-color-control/colour/osc-four-reports-palette-colour#colour-two-hundred` ✅, `xterm-color-control/colour/osc-four-reports-palette-colour#demo` ✅</sub>
+<sub>`xterm-color-control/colour/osc-four-reports-palette-colour` · status Awaiting re-verification (recorded: verified) · tests `xterm-color-control/colour/osc-four-reports-palette-colour#colour-one` ✅, `xterm-color-control/colour/osc-four-reports-palette-colour#bel-terminator` ✅, `xterm-color-control/colour/osc-four-reports-palette-colour#colour-two-hundred` ✅, `xterm-color-control/colour/osc-four-reports-palette-colour#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -59,7 +59,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-color-control/colour/osc-four-sets-palette-colour/README.md)
 
-<sub>`xterm-color-control/colour/osc-four-sets-palette-colour` · status verified · tests `xterm-color-control/colour/osc-four-sets-palette-colour#hash-form` ✅, `xterm-color-control/colour/osc-four-sets-palette-colour#rgb-form` ✅, `xterm-color-control/colour/osc-four-sets-palette-colour#demo` ✅</sub>
+<sub>`xterm-color-control/colour/osc-four-sets-palette-colour` · status Awaiting re-verification (recorded: verified) · tests `xterm-color-control/colour/osc-four-sets-palette-colour#hash-form` ✅, `xterm-color-control/colour/osc-four-sets-palette-colour#rgb-form` ✅, `xterm-color-control/colour/osc-four-sets-palette-colour#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -86,7 +86,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-color-control/colour/osc-ten-eleven-set-default-colours/README.md)
 
-<sub>`xterm-color-control/colour/osc-ten-eleven-set-default-colours` · status verified · tests `xterm-color-control/colour/osc-ten-eleven-set-default-colours#foreground` ✅, `xterm-color-control/colour/osc-ten-eleven-set-default-colours#background` ✅, `xterm-color-control/colour/osc-ten-eleven-set-default-colours#demo` ✅</sub>
+<sub>`xterm-color-control/colour/osc-ten-eleven-set-default-colours` · status Awaiting re-verification (recorded: verified) · tests `xterm-color-control/colour/osc-ten-eleven-set-default-colours#foreground` ✅, `xterm-color-control/colour/osc-ten-eleven-set-default-colours#background` ✅, `xterm-color-control/colour/osc-ten-eleven-set-default-colours#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -115,8 +115,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-color-control | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-color-control (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-color-control | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-color-control (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -124,8 +124,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-color-control | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-color-control (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-color-control | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-color-control (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

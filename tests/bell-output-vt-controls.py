@@ -73,16 +73,24 @@ def probe(directory):
     magick = pin('magick')
     cases = [('neutral', b'AB', 3), ('left-control', b'B', 2), ('erase-control', b' B', 3),
              ('colour-control', b'A\x1b[38;2;204;0;0mB', 3), ('left', b'A\x1b[1DB', 2),
-             ('erase', b'A\x1b[2JB', 3), ('colour', b'A\x1b[31mB', 3)]
-    pixels = {name: frame(directory / (name + '.png'), stimulus, f'\x1b[1;{col}R'.encode(), owner, window, magick)
+             ('erase', b'A\x1b[2JB', 3), ('colour', b'A\x1b[31mB', 3),
+             ('left-wrong', b'A\x1b[1CB', 4), ('erase-wrong', b'A\x1b[0JB', 3),
+             ('erase-line-only', b'A\x1b[2KB', 3), ('colour-wrong', b'A\x1b[38;2;0;204;0mB', 3)]
+    setup = dict.fromkeys(('erase', 'erase-wrong', 'erase-line-only'), b'\x1b[2;1HKEEP\x1b[H')
+    pixels = {name: frame(directory / (name + '.png'), setup.get(name, b'') + stimulus, f'\x1b[1;{col}R'.encode(), owner, window, magick)
               for name, stimulus, col in cases}
     for name in ['left', 'erase', 'colour']:
-        if pixels[name] != pixels[name + '-control'] or pixels[name] == pixels['neutral']:
+        if pixels[name] != pixels[name + '-control'] or pixels[name] in (pixels['neutral'], pixels[name + '-wrong']):
             raise ValueError(f'could not distinguish the expected {name} effect')
+    if pixels['erase-line-only'] in (pixels['erase'], pixels['neutral']):
+        raise ValueError('could not distinguish line erase from display erase')
+    if not any(pixels['neutral'][i:i+3] == b'\x00\x00\x00' and pixels['colour'][i:i+3] == b'\xcc\x00\x00'
+               and pixels['colour-wrong'][i:i+3] == b'\x00\xcc\x00' for i in range(0, len(pixels['neutral']), 3)):
+        raise ValueError('no common ink pixel changed from black to the pinned red and green')
     if len(set(pixels[name] for name in ['neutral', 'left', 'erase', 'colour'])) != 4:
         raise ValueError('effects not independent')
     (directory / 'result.json').write_text(json.dumps(dict(xterm=pin('xterm'), executable=str(executable), magick=magick, window=window,
-        frames=[dict(name=n, stimulus=s.hex(), cpr_column=c, rgb_sha256=hashlib.sha256(pixels[n]).hexdigest())
+        frames=[dict(name=n, setup=setup.get(n, b'').hex(), stimulus=s.hex(), cpr_column=c, rgb_sha256=hashlib.sha256(pixels[n]).hexdigest())
                 for n, s, c in cases]), indent=2) + '\n')
 
 
