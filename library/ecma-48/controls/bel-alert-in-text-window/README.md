@@ -4,11 +4,11 @@ The retained text and any audible or visual alert are separate outputs. Only a c
 
 ## What you should see
 
-The comparison records whether the bell byte remains between A and B. No alert is claimed from that record.
+The comparison records whether the bell byte remains between A and B. The separate alert measurement needs a working X bell control before and after the stimulus.
 
 ## The original
 
-No calibrated alert route or origin capture for this fixture.
+No ECMA origin capture for this host fixture.
 
 ## How scored terminals did
 

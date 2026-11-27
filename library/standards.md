@@ -80,9 +80,9 @@ Hardware terminals and software terminals described as a whole. On the overview 
 | TI Explorer VT100 emulator (Telnet-based VT100 frame) | `ti-explorer-vt100` | software terminal | 9 | stub | 0 | 73 |  | 73 not yet audited |  |
 | LMI Lambda+ Unix-processor console window (H19-style escapes) | `lmi-lambda-unix-console` | software terminal | 9 | stub | 0 | 10 |  | 10 not yet audited |  |
 | Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) | `dumb` | software terminal | 10 | draft | [2](README.md#dumb) | 4 | draft: 2 | [4 not yet audited](README.md#dumb) |  |
-| 8½/rio text-window semantics | `plan9-rio-text` | a terminal described as a whole | 10 | draft | [3](README.md#plan9-rio-text) | 3 | draft: 3 | [3 not yet audited](README.md#plan9-rio-text) |  |
-| Plan 9 from User Space: 9term text window | `plan9port-rio-text` | software terminal | 10 | draft | 0 | 5 |  | 5 not yet audited |  |
-| Plan 9 from User Space: acme win text-window subset | `plan9port-win-text` | software terminal | 10 | draft | [1](README.md#plan9port-win-text) | 5 |  | [5 not yet audited](README.md#plan9port-win-text) |  |
+| 8½/rio text-window semantics | `plan9-rio-text` | a terminal described as a whole | 10 | draft | [6](README.md#plan9-rio-text) | 6 | draft: 6 | [6 not yet audited](README.md#plan9-rio-text) |  |
+| Plan 9 from User Space: 9term text window | `plan9port-rio-text` | software terminal | 10 | draft | 0 | 8 |  | 8 not yet audited |  |
+| Plan 9 from User Space: acme win text-window subset | `plan9port-win-text` | software terminal | 10 | draft | [1](README.md#plan9port-win-text) | 7 |  | [7 not yet audited](README.md#plan9port-win-text) |  |
 | Bell Labs Blit stand-alone ROM terminal ('rob Sep 82') | `blit-rom-term` | hardware terminal | 10 | stub | 0 | 0 |  | — |  |
 | Teletype/AT&amp;T DMD 5620 resident terminal (vitty) | `dmd-5620-native` | hardware terminal | 10 | stub | 0 | 30 |  | 30 not yet audited |  |
 | DMD 5620 layersys windowproc under AT&amp;T layers | `dmd-5620-layer-window` | software terminal | 10 | stub | 0 | 30 |  | 30 not yet audited |  |

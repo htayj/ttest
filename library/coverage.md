@@ -4,9 +4,9 @@ For people working on ttest. A behaviour is *measured* when it passes, fails, de
 
 See also: [overview](../README.md) · [behaviour library](README.md) · [all standards](standards.md)
 
-Catalogue behaviours (each counted once): verified: 44; verified-provisional: 3; Awaiting re-verification: 236; draft: 120; disputed: 1.
+Catalogue behaviours (each counted once): verified: 44; verified-provisional: 3; Awaiting re-verification: 236; draft: 123; disputed: 1.
 
-How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 412 not yet audited. “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it.
+How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 415 not yet audited. “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it.
 
 Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
