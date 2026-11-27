@@ -569,6 +569,8 @@
                              (join-inlines (loop for group in (sort (copy-list acquisition-groups) #'string<)
                                                  collect (inlines (list :link (list :acquisition group) group))) ", ")
                              ". In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately."))))
+      (let* ((record (home-record catalog behaviour)) (reason (and record (verification-record-draft-reason record))))
+        (when reason (list (list :paragraph (inlines (list :strong "Why this rule is still a draft:") " " reason)))))
       (basis-blocks catalog root id nil runs 2)
       (sources-blocks catalog (behaviour-sources behaviour) 2)
       (list (verification-freshness-block)

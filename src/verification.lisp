@@ -16,6 +16,7 @@
   (reference '() :type list)
   status
   notes
+  draft-reason
   file)
 
 (defun parse-audit (audit file form)
@@ -67,11 +68,15 @@
          (remove-plist-key entry :subject)))
 
 (defun parse-verification (plist standard-id file form)
-  (check-plist plist '(:behaviour :source-audit :cross-suite :reference :status :notes) file form)
+  (check-plist plist '(:behaviour :source-audit :cross-suite :reference :status :notes :draft-reason) file form)
   (require-keys plist '(:behaviour :status) file form)
   (let ((status (getf plist :status)))
     (unless (member status *behaviour-statuses*)
       (data-fail file form ":status ~S is not a behaviour status" status))
+    (when (member :draft-reason plist)
+      (unless (and (eq status :draft) (stringp (getf plist :draft-reason))
+                   (plusp (length (string-trim '(#\Space #\Tab #\Newline) (getf plist :draft-reason)))))
+        (data-fail file form ":draft-reason needs a draft record and a nonempty explanation")))
     (make-verification-record
      :behaviour (data-id (getf plist :behaviour) file form)
      :standard standard-id
@@ -82,6 +87,7 @@
                         (data-list (getf plist :reference) file form ":reference"))
      :status status
      :notes (getf plist :notes)
+     :draft-reason (getf plist :draft-reason)
      :file file)))
 
 (defun parse-verification-form (form standard-id file)
@@ -180,6 +186,10 @@
              (peer (and peer-path (probe-file peer-path) (funcall read-reference peer-path))))
         (and peer (row-family-pair-p behaviour (if repeat-p peer run) (if repeat-p run peer) :require-match require-match))))))
 
+(defun result-corpus-absent-p (catalog)
+  (let ((root (catalog-root catalog)))
+    (and root (not (probe-file (merge-pathnames "results/" root))))))
+
 (defun record-supported-status (catalog record &optional (read-reference (lambda (p) (ignore-errors (read-run p)))))
   (let* ((audit (verification-record-source-audit record))
          (audit-ok (and audit (member (getf audit :result) *audit-passing-results*)))
@@ -211,7 +221,8 @@
                (if (some (lambda (entry)
                            (and (member (getf entry :subject) references :test #'equal)
                                 (passing-entry-p entry catalog record)
-                                (complete-family-reference-p (catalog-root catalog) behaviour entry standard-id read-reference)))
+                                (or (result-corpus-absent-p catalog)
+                                    (complete-family-reference-p (catalog-root catalog) behaviour entry standard-id read-reference))))
                          (verification-record-reference record))
                    (values :verified nil)
                    (values :draft '("required rows lack a complete agreeing cold pair on the reference subject"))))

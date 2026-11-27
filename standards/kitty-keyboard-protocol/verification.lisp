@@ -229,6 +229,7 @@
   (:subject :ghostty-vt :run "references/2026-11-19T004344Z-16bc/kitty-keyboard-protocol" :outcome :pass :tier 1)
               (:subject :kitty :run "pairs/2026-11-20T215255Z-34ef/run" :outcome :unobservable :tier 1)
               (:subject :kitty :run "pairs/2026-11-20T215255Z-34ef/run.lisp.repeat" :outcome :unobservable :tier 1))
+  :draft-reason "The scored runs cannot film the screen while Escape is held: the test harness records a moving picture only after a key action has finished. A separate recording and the library’s explicit repeat events are not evidence from the scored runs."
   :status :draft
   :notes "The listed Kitty runs predate the held-key route and did not inject a hold. KB4 separately witnessed one press and one release with repeats between them, and the same hold with repeat turned off. Its animated witness is not part of the listed runs. The library checks encoding of explicitly supplied events; it cannot witness a held key. Keep the native draft pending a current admitted reference and its animated evidence.")
 
@@ -262,113 +263,137 @@
 (verification :behaviour kitty-keyboard-protocol/keyboard/base-layout-alternate-key
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Key codes and Report alternate keys (151–182, 395–407): the active layout supplies the main code; the standard PC-101 position supplies the third field. With no shifted alternate, leave the second field empty.")
-  :status :draft
+  :reference ((:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run" :outcome :pass :tier 1)
+              (:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run.lisp.repeat" :outcome :pass :tier 1))
+  :status :verified
   :notes "The owned X11 second-group tap is origin evidence; a library encoder given the alternate is not proof of a physical layout switch.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/detect-before-da1
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Detection of support for this protocol (441–456): ask for the current settings before asking for the primary device identity; an identity without settings is a negative. Zero is a settings reply. The quiet tail is a fixture bound, not a requirement on terminals.")
+  :draft-reason "Both cold Kitty runs matched. This round promoted only rules with a complete list of required rows, and this rule has no such list."
   :status :draft
   :notes "Kitty answered in order in KB1. The libghostty-vt reply is a separate cross-check and cannot establish the native route.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/disambiguated-ascii-chords
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Disambiguate escape codes (344–376): Escape and the listed ASCII modifier classes get explicit reports; Enter, Tab and Backspace retain their legacy exception. Legacy text keys and Legacy functional keys supply the flag-zero controls.")
-  :status :draft
+  :reference ((:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run" :outcome :pass :tier 1)
+              (:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run.lisp.repeat" :outcome :pass :tier 1))
+  :status :verified
   :notes "Kitty shortcuts can intercept some gestures before the application sees them; an intercepted chord does not pass.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/editing-key-release-gated
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Report event types and Report all keys as escape codes (378–426): Enter, Tab and Backspace do not report release with event reporting alone. Reporting all keys removes that exception; both features together allow release.")
-  :status :draft
+  :reference ((:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run" :outcome :pass :tier 1)
+              (:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run.lisp.repeat" :outcome :pass :tier 1))
+  :status :verified
   :notes "A delivered press is not proof of the corresponding release. Foot stimuli that the fixture withheld remain unobservable.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/functional-key-codes
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Functional key definitions (591–671) and Disambiguate escape codes (344–376): use the listed punctuation or numeric forms, retaining the enumerated alternates. The table names keys, not guarantees that a host layout exposes them.")
+  :draft-reason "The keyboard map does not provide every key in the table. Results for the available keys cannot establish the whole table."
   :status :draft
   :notes "Fixture gaps leave required rows unobserved. Do not extrapolate from the verified F3 example.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/keypad-distinct-identity
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Functional key definitions (591–671) gives distinct keypad digits and navigation codes; Disambiguate escape codes (344–376) separates non-text keypad keys from their equivalents. Modifiers (186–221) also applies to Num Lock presses in the gesture.")
+  :draft-reason "Kitty reports the previous Num Lock state on the lock press. Some keypad gestures also cannot be produced on the test layout."
   :status :draft
   :notes "Kitty reports the previous Num Lock state on the lock press itself, a conformance failure even when the following keypad key uses the new state.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/legacy-c0-keys
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Legacy functional keys (472–550), C0 table: Enter sends carriage return, Escape sends escape, Tab sends horizontal tab unless shifted, and the table distinguishes Backspace and Space chords. The kbs entry can identify the permitted Backspace swap.")
+  :draft-reason "Kitty used shipped shortcuts for some of these keys. For example, Ctrl+Shift+Backspace reset the font size instead of sending the expected bytes."
   :status :draft
   :notes "Kitty reset_font_size consumes Ctrl+Shift+Backspace. It is not a pass.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Legacy ctrl mapping of ASCII keys (675–709) lists the mapped byte values; Legacy text keys (553–586) puts Ctrl+Shift outside the traditional text combinations. A shifted US symbol is not an unshifted Ctrl gesture.")
+  :draft-reason "Some shortcuts went to Kitty instead of the program. For other shifted keys, the written rule and Kitty’s encoding differ."
   :status :draft
   :notes "For shifted US symbols the origin column records the Kitty encoder reading; comparison rows use the written chord rule. Shipped bindings are not passes.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Legacy functional keys (472–522): use the cursor-key-mode alternate only for an unmodified key; modified reports use the cursor report with a modifier value. Compare to each terminal’s own terminfo, not another terminal’s table.")
+  :draft-reason "Kitty kept every Ctrl+Shift arrow, Home and End chord for its own shortcuts, for example scroll_line_up for Ctrl+Shift+Up. The application received nothing for those chords."
   :status :draft
   :notes "Kitty scroll_line_up consumes Ctrl+Shift+Up. The delivered chord produced no application bytes; it does not pass.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/legacy-functional-cursor-keys
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Legacy functional keys (472–522): normal-mode unmodified cursor keys have the plain forms; the modified form includes the leading 1 and modifier value. The Kitty column is not a terminfo requirement for other terminals.")
+  :draft-reason "Kitty kept every Ctrl+Shift arrow, Home and End chord for its own shortcuts, for example scroll_line_up for Ctrl+Shift+Up. The application received nothing for those chords."
   :status :draft
   :notes "Kitty scroll_line_up consumes Ctrl+Shift+Up. The delivered chord produced no application bytes; it does not pass.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Legacy functional keys (472–522): Insert, Delete, Page Up, Page Down and Menu use the tilde form in the Kitty table, with no modifier field for a plain press. Other terminals are checked against their own terminfo.")
+  :draft-reason "Some editing-key shortcuts are used by the terminal itself. The completed cases do not establish all five required keys."
   :status :draft
   :notes "A missing terminfo capability is not a matching report.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Legacy functional keys (472–522): Kitty’s plain F1–F4 use SS3, while its F5–F12 use the separately listed tilde numbers. This is the flag-zero table, not the enhanced functional-key table.")
+  :draft-reason "Kitty kept eight Ctrl+Shift function-key chords for its own shortcuts instead of sending them to the program. The F2, F4, F9 and F12 runs also lacked proof that the key reached the window."
   :status :draft
   :notes "The rejected inconsistent Kitty F2 acquisition is not used as evidence; the independently agreeing generation is used in the private closeout.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Legacy functional keys (472–550): the default encoding treats keypad keys as their non-keypad counterparts; requesting disambiguation is the way to distinguish them. This does not say those counterpart reports are identical between different terminals.")
+  :draft-reason "The keyboard map could not produce every required keypad key. A matching subset cannot establish the missing key."
   :status :draft
   :notes "Missing keypad levels stay unobservable, not equivalent by inference.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Legacy text keys (553–586): send an escape prefix for Alt, apply the Ctrl table when applicable, otherwise use the shifted or plain character. Outside the enumerated legacy combinations, use a key report.")
+  :draft-reason "Kitty kept most Ctrl+Shift letter, digit and punctuation chords for its own shortcuts, and four of them stopped the run. For some shifted characters it also encoded the legacy control character rather than the report in the written rule."
   :status :draft
   :notes "Kitty sometimes uses the shifted character’s legacy Ctrl mapping instead of the written Ctrl+Shift report. This distinction and named binding interceptions are not evidence of universal agreement.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/lock-modifier-bits
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Modifiers (186–221): Caps Lock and Num Lock contribute 64 and 128 to the mask before the offset of one. A lock key’s own event must include that event’s effect. Disambiguate escape codes and Report all keys explain the text exceptions.")
+  :draft-reason "Kitty reported the old Caps Lock or Num Lock state on the lock key itself. The next letter reported the new state, but that does not make the lock press correct."
   :status :draft
   :notes "Kitty uses the previous lock state on the lock event itself. The following A uses the new state; that does not rescue the failing lock event. Foot lock cases were withheld before launch.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/modifier-as-key
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Report all keys (409–426) enables modifier key reports. Modifiers (186–221) uses the state after the event, so releasing one of two held Control keys leaves the bit set. Functional key definitions lists Scroll Lock as 57359, with no corresponding lock bit.")
+  :draft-reason "Not every required modifier key could be sent to Kitty. Separately, WezTerm received Scroll Lock at flag 8 but sent no bytes."
   :status :draft
   :notes "The WezTerm keyboard variant delivered Scroll Lock but sent no bytes at flag 8. That is a failure, not a measurement of Scroll Lock rollover. Foot was withheld; Ghostty had no passive delivery proof.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/shifted-alternate-key
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Key codes (151–182): the main code stays unshifted; a shifted alternate uses the current layout and is permitted only when Shift is active. Report alternate keys (395–407) changes the form of existing reports, not which keys generate them.")
-  :status :draft
+  :reference ((:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run" :outcome :pass :tier 1)
+              (:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run.lisp.repeat" :outcome :pass :tier 1))
+  :status :verified
   :notes "The fixture’s single US I row is not a test of every layout.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/stack-full-evicts-oldest
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Progressive enhancement (282–342): pushing on a full stack drops the oldest setting, but the protocol does not give a capacity. The eight-slot case is restricted to the capacity independently confirmed in pinned Kitty and libghostty-vt source.")
+  :draft-reason "Both cold Kitty runs matched. This round promoted only rules with a complete list of required rows, and this rule has no such list."
   :status :draft
   :notes "Kitty is the origin. The library’s same capacity makes it a useful cross-check but does not give it an origin vote.")
 
 (verification :behaviour kitty-keyboard-protocol/keyboard/super-hyper-meta-mask
   :source-audit (:date "2026-11-27" :agent "KV independent source audit" :result :confirmed
                  :notes "Pinned protocol fa1d1b40. Modifiers (186–221) gives Super, Hyper and Meta distinct bits 8, 16 and 32; the wire field adds one. Report all keys (409–426) allows the listener to see the modifier keys themselves.")
-  :status :draft
+  :reference ((:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run" :outcome :pass :tier 1)
+              (:subject :kitty :run "pairs/2026-11-27T193718Z-e0bf/run.lisp.repeat" :outcome :pass :tier 1))
+  :status :verified
   :notes "Missing calibrated Hyper or Meta keys remain unobservable; aliases to another modifier cannot fill the required rows.")

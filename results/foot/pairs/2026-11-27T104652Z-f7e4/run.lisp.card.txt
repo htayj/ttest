@@ -1,0 +1,21 @@
+ttest scorecard: foot 1.28.0 against kitty-keyboard-protocol
+run 2026-11-27T104652Z-f7e4  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 57a3047647b684b1bea7e24c7fd7c645c4951ec7
+probe: DA1 ?62;4;22;28;52c  DA2 >1;012800;0c  XTVERSION foot(1.28.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;4;22;28;52c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-keyboard-protocol      —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-keyboard-protocol      — (0/1, n<10)      50% (1/2)            2     0     1     0     0     1     0     0
+  kitty-keyboard-protocol (own) — (0/1, n<10)      50% (1/2)            2     0     1     0     0     1     0     0
+
+behaviours
+  fail             kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys draft
+    Rows expected: 5. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
+  unobservable     kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12 draft
+    Rows expected: 12. Stimuli admitted: 0. Stimuli proven delivered: 0. Rows matched: 0.
