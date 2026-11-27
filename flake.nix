@@ -406,6 +406,7 @@
                   ./scripts
                   ./results/ghostty-vt/known-dec-vt102.lisp
                   ./results/ghostty-vt/known-ecma-48.lisp
+                  ./results/kitty/pairs/2026-11-27T193718Z-e0bf
                 ];
               };
             } // ghosttyVtEnv pkgs // {
