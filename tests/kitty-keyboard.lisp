@@ -182,3 +182,15 @@
                     27 91 53 55 52 52 56 59 53 58 51 117
                     27 91 53 55 52 52 50 59 49 58 51 117)
       (t::resolve-kitty-tap '(:kitty-tap :control-right 10 (:control)) t nil)))
+
+(define-test kitty-shipped-scroll-binding-is-not-a-byte-match
+  (let* ((tap '(:kitty-tap :up 0 (:control :shift)))
+         (step (list :expect-input tap))
+         (receipt (list :row-check tap :actual #() :outcome :fail
+                        :timeout-ms 1000 :quiet-ms 100 :max-bytes 65536)))
+    (is equal '(:bytes 27 91 49 59 54 65) (t::resolve-kitty-tap tap t nil))
+    (true (t::row-check-measured-p step receipt :kitty-origin t))
+    (setf (getf receipt :outcome) :pass)
+    (false (t::row-check-measured-p step receipt :kitty-origin t))
+    (setf (getf receipt :actual) #(27 91 49 59 54 65))
+    (true (t::row-check-measured-p step receipt :kitty-origin t))))
