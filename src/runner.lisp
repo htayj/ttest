@@ -35,6 +35,7 @@
   nixpkgs
   catalog-rev
   declaration-scopes
+  (include-draft :unrecorded)
   max-level
   routes
   (backend :tty)
@@ -1288,6 +1289,8 @@
 (defun report-observation-text (observed)
   (when (consp observed)
     (case (first observed)
+      (:paste-mode (format nil "~A" (second observed)))
+      (:selection-paste (escaped-input-octets (coerce (second observed) 'vector)))
       (:printer (if (getf (rest observed) :available)
                     (format nil "printer bytes ~A" (escaped-input-octets (getf (rest observed) :bytes)))
                     (format nil "printer not observed: ~A" (getf (rest observed) :reason))))
@@ -1814,6 +1817,7 @@
               :nixpkgs nixpkgs
               :catalog-rev catalog-rev
               :declaration-scopes (declaration-scopes catalog subject (standard-id standard) entries)
+              :include-draft (not (null include-draft))
               :max-level max-level
               :routes (session-routes session initial-probe)
               :probe (remove-plist-key initial-probe :da1-control)

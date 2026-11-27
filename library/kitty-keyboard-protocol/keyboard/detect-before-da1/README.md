@@ -16,6 +16,10 @@ No exemplar has been captured yet; it will come from **kitty in an isolated X11 
 
 No whole-standard score is shown for this behaviour.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Detection of support for this protocol

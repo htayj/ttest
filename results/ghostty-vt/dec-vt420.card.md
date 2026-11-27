@@ -1038,7 +1038,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/edit/ich-inserts-blank-characters/README.md)
 
-<sub>`ecma-48/edit/ich-inserts-blank-characters` · status verified-provisional · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ✅, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ✅, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ✅, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ✅, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1104,7 +1104,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
-<sub>`ecma-48/edit/dch-deletes-characters` · status verified-provisional · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1170,7 +1170,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
-<sub>`ecma-48/edit/il-inserts-blank-lines` · status verified-provisional · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅</sub>
+<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1233,7 +1233,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
-<sub>`ecma-48/edit/dl-deletes-lines` · status verified-provisional · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅</sub>
+<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1296,7 +1296,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
-<sub>`ecma-48/edit/irm-inserts-written-characters` · status verified-provisional · tests `ecma-48/edit/irm-inserts-written-characters#insert` ✅, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ✅, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1362,7 +1362,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status verified-provisional · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1425,7 +1425,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status verified-provisional · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1488,7 +1488,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
-<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status verified-provisional · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1551,7 +1551,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
-<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status verified-provisional · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1614,7 +1614,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
-<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status verified-provisional · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1677,7 +1677,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
-<sub>`ecma-48/erase/el-two-erases-whole-line` · status verified-provisional · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1740,7 +1740,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/erase/ech-erases-characters-at-cursor/README.md)
 
-<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status verified-provisional · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
+<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1992,7 +1992,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/scroll/su-moves-content-up/README.md)
 
-<sub>`ecma-48/scroll/su-moves-content-up` · status verified-provisional · tests `ecma-48/scroll/su-moves-content-up#by-count` ✅, `ecma-48/scroll/su-moves-content-up#no-parameter` ✅, `ecma-48/scroll/su-moves-content-up#demo` ✅</sub>
+<sub>`ecma-48/scroll/su-moves-content-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-moves-content-up#by-count` ✅, `ecma-48/scroll/su-moves-content-up#no-parameter` ✅, `ecma-48/scroll/su-moves-content-up#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2055,7 +2055,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/scroll/sd-moves-content-down/README.md)
 
-<sub>`ecma-48/scroll/sd-moves-content-down` · status verified-provisional · tests `ecma-48/scroll/sd-moves-content-down#by-count` ✅, `ecma-48/scroll/sd-moves-content-down#no-parameter` ✅, `ecma-48/scroll/sd-moves-content-down#demo` ✅</sub>
+<sub>`ecma-48/scroll/sd-moves-content-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/sd-moves-content-down#by-count` ✅, `ecma-48/scroll/sd-moves-content-down#no-parameter` ✅, `ecma-48/scroll/sd-moves-content-down#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2118,7 +2118,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/scroll/su-sd-leave-cursor-in-place/README.md)
 
-<sub>`ecma-48/scroll/su-sd-leave-cursor-in-place` · status verified-provisional · tests `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` ✅, `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` ✅, `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` ✅</sub>
+<sub>`ecma-48/scroll/su-sd-leave-cursor-in-place` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` ✅, `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` ✅, `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2307,7 +2307,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
-<sub>`ecma-48/sgr/sgr-one-selects-bold` · status verified-provisional · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅, `ecma-48/sgr/sgr-one-selects-bold#demo` ✅</sub>
+<sub>`ecma-48/sgr/sgr-one-selects-bold` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-one-selects-bold#sets-bold` ✅, `ecma-48/sgr/sgr-one-selects-bold#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2372,7 +2372,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
-<sub>`ecma-48/sgr/sgr-four-selects-underline` · status verified-provisional · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅, `ecma-48/sgr/sgr-four-selects-underline#demo` ✅</sub>
+<sub>`ecma-48/sgr/sgr-four-selects-underline` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-four-selects-underline#sets-underline` ✅, `ecma-48/sgr/sgr-four-selects-underline#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2439,7 +2439,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
-<sub>`ecma-48/sgr/sgr-five-selects-blink` · status verified-provisional · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ✅, `ecma-48/sgr/sgr-five-selects-blink#demo` ✅</sub>
+<sub>`ecma-48/sgr/sgr-five-selects-blink` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-five-selects-blink#sets-blink` ✅, `ecma-48/sgr/sgr-five-selects-blink#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2504,7 +2504,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
-<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status verified-provisional · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅</sub>
+<sub>`ecma-48/sgr/sgr-seven-selects-negative-image` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image` ✅, `ecma-48/sgr/sgr-seven-selects-negative-image#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2571,7 +2571,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
-<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status verified-provisional · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅</sub>
+<sub>`ecma-48/sgr/sgr-zero-cancels-all-renditions` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter` ✅, `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2639,7 +2639,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
-<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status verified-provisional · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ✅</sub>
+<sub>`ecma-48/sgr/sgr-cancel-codes-clear-one-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27` ✅, `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2962,7 +2962,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
-<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status verified-provisional · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again` ✅, `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3027,7 +3027,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
-<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status verified-provisional · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
+<sub>`ecma-35/designation/scs-into-g1-waits-for-shift-out` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so` ✅, `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3092,7 +3092,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
-<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status verified-provisional · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
+<sub>`ecma-35/designation/locking-shifts-invoke-g0-and-g1` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts` ✅, `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3157,7 +3157,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
-<sub>`ecma-35/designation/designation-survives-locking-shifts` · status verified-provisional · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
+<sub>`ecma-35/designation/designation-survives-locking-shifts` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts` ✅, `ecma-35/designation/designation-survives-locking-shifts#until-redesignated` ✅, `ecma-35/designation/designation-survives-locking-shifts#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -5143,7 +5143,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -6051,7 +6051,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/modes/decscnm-is-a-mode/README.md)
 
-<sub>`dec-vt100/modes/decscnm-is-a-mode` · status verified-provisional · tests `dec-vt100/modes/decscnm-is-a-mode#set` ✅, `dec-vt100/modes/decscnm-is-a-mode#reset` ✅, `dec-vt100/modes/decscnm-is-a-mode#demo` ✅</sub>
+<sub>`dec-vt100/modes/decscnm-is-a-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/modes/decscnm-is-a-mode#set` ✅, `dec-vt100/modes/decscnm-is-a-mode#reset` ✅, `dec-vt100/modes/decscnm-is-a-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -6569,7 +6569,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt420)
 
-<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified-provisional · overridden in dec-vt420 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status Awaiting re-verification (recorded: verified-provisional) · overridden in dec-vt420 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌, `dec-vt100/reports/da1-vt100-parameters#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -6701,7 +6701,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/reset/ris-resets-margins-and-origin-mode/README.md)
 
-<sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status verified-provisional · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ✅</sub>
+<sub>`dec-vt100/reset/ris-resets-margins-and-origin-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears` ✅, `dec-vt100/reset/ris-resets-margins-and-origin-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -6764,7 +6764,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/reset/decaln-fills-screen-with-e/README.md)
 
-<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status verified-provisional · tests `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
+<sub>`dec-vt100/reset/decaln-fills-screen-with-e` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/reset/decaln-fills-screen-with-e#homes` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#fills` ✅, `dec-vt100/reset/decaln-fills-screen-with-e#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7205,7 +7205,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7331,7 +7331,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7462,7 +7462,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7531,7 +7531,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7600,7 +7600,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7980,7 +7980,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/dch-clamps-at-line-end/README.md)
 
-<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status verified · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ✅, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-clamps-at-line-end` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-clamps-at-line-end#past-line-end` ✅, `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge` ✅, `dec-vt102/edit/dch-clamps-at-line-end#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8046,7 +8046,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/dch-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status verified · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt102/edit/dch-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#past-line-end` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#last-column` ✅, `dec-vt102/edit/dch-leaves-cursor-in-place#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8243,7 +8243,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8306,7 +8306,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status verified · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8369,7 +8369,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/il-dl-ignored-outside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status verified · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-dl-ignored-outside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` ✅, `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8432,7 +8432,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/irm-drops-characters-past-right-edge/README.md)
 
-<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status verified · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-drops-characters-past-right-edge` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line` ✅, `dec-vt102/edit/irm-drops-characters-past-right-edge#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8498,7 +8498,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/edit/irm-cursor-advances-as-in-replace/README.md)
 
-<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status verified · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
+<sub>`dec-vt102/edit/irm-cursor-advances-as-in-replace` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column` ✅, `dec-vt102/edit/irm-cursor-advances-as-in-replace#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8913,7 +8913,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 
-<sub>`dec-vt102/reset/ris-resets-insert-mode` · status verified · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
+<sub>`dec-vt102/reset/ris-resets-insert-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset` ✅, `dec-vt102/reset/ris-resets-insert-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8977,7 +8977,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/edit/ich-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/edit/ich-leaves-cursor-in-place` · status verified · tests `dec-vt220/edit/ich-leaves-cursor-in-place#cursor` ✅, `dec-vt220/edit/ich-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/edit/ich-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/edit/ich-leaves-cursor-in-place#cursor` ✅, `dec-vt220/edit/ich-leaves-cursor-in-place#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9040,7 +9040,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/edit/ich-zero-parameter-inserts-one/README.md)
 
-<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status verified · tests `dec-vt220/edit/ich-zero-parameter-inserts-one#zero` ✅, `dec-vt220/edit/ich-zero-parameter-inserts-one#demo` ✅</sub>
+<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/edit/ich-zero-parameter-inserts-one#zero` ✅, `dec-vt220/edit/ich-zero-parameter-inserts-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9105,7 +9105,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/erase/decsed-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status verified · tests `dec-vt220/erase/decsed-skips-protected-cells#below` ✅, `dec-vt220/erase/decsed-skips-protected-cells#above` ✅, `dec-vt220/erase/decsed-skips-protected-cells#all` ✅, `dec-vt220/erase/decsed-skips-protected-cells#demo` ✅</sub>
+<sub>`dec-vt220/erase/decsed-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsed-skips-protected-cells#below` ✅, `dec-vt220/erase/decsed-skips-protected-cells#above` ✅, `dec-vt220/erase/decsed-skips-protected-cells#all` ✅, `dec-vt220/erase/decsed-skips-protected-cells#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9172,7 +9172,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/erase/decsel-skips-protected-cells/README.md)
 
-<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status verified · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ✅, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ✅, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ✅, `dec-vt220/erase/decsel-skips-protected-cells#demo` ✅</sub>
+<sub>`dec-vt220/erase/decsel-skips-protected-cells` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsel-skips-protected-cells#to-end` ✅, `dec-vt220/erase/decsel-skips-protected-cells#from-start` ✅, `dec-vt220/erase/decsel-skips-protected-cells#whole-line` ✅, `dec-vt220/erase/decsel-skips-protected-cells#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9239,7 +9239,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/erase/ed-and-el-ignore-protection/README.md)
 
-<sub>`dec-vt220/erase/ed-and-el-ignore-protection` · status verified · tests `dec-vt220/erase/ed-and-el-ignore-protection#el` ✅, `dec-vt220/erase/ed-and-el-ignore-protection#ed` ✅, `dec-vt220/erase/ed-and-el-ignore-protection#demo` ✅</sub>
+<sub>`dec-vt220/erase/ed-and-el-ignore-protection` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ed-and-el-ignore-protection#el` ✅, `dec-vt220/erase/ed-and-el-ignore-protection#ed` ✅, `dec-vt220/erase/ed-and-el-ignore-protection#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9302,7 +9302,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/erase/decsc-saves-protection-state/README.md)
 
-<sub>`dec-vt220/erase/decsc-saves-protection-state` · status verified · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ✅, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ✅, `dec-vt220/erase/decsc-saves-protection-state#demo` ✅</sub>
+<sub>`dec-vt220/erase/decsc-saves-protection-state` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ✅, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ✅, `dec-vt220/erase/decsc-saves-protection-state#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9367,7 +9367,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/erase/selective-erase-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/erase/selective-erase-leaves-cursor-in-place` · status verified · tests `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsed` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsel` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/erase/selective-erase-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsed` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#decsel` ✅, `dec-vt220/erase/selective-erase-leaves-cursor-in-place#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9430,7 +9430,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/erase/ech-leaves-cursor-in-place/README.md)
 
-<sub>`dec-vt220/erase/ech-leaves-cursor-in-place` · status verified · tests `dec-vt220/erase/ech-leaves-cursor-in-place#cursor` ✅, `dec-vt220/erase/ech-leaves-cursor-in-place#demo` ✅</sub>
+<sub>`dec-vt220/erase/ech-leaves-cursor-in-place` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-leaves-cursor-in-place#cursor` ✅, `dec-vt220/erase/ech-leaves-cursor-in-place#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9493,7 +9493,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/erase/ech-zero-parameter-erases-one/README.md)
 
-<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status verified · tests `dec-vt220/erase/ech-zero-parameter-erases-one#zero` ✅, `dec-vt220/erase/ech-zero-parameter-erases-one#demo` ✅</sub>
+<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-zero-parameter-erases-one#zero` ✅, `dec-vt220/erase/ech-zero-parameter-erases-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9628,7 +9628,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/decscl-performs-soft-reset/README.md)
 
-<sub>`dec-vt220/level/decscl-performs-soft-reset` · status verified-provisional · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ❌, `dec-vt220/level/decscl-performs-soft-reset#margins` ❌, `dec-vt220/level/decscl-performs-soft-reset#demo` ❌</sub>
+<sub>`dec-vt220/level/decscl-performs-soft-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-performs-soft-reset#origin-mode` ❌, `dec-vt220/level/decscl-performs-soft-reset#margins` ❌, `dec-vt220/level/decscl-performs-soft-reset#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9700,7 +9700,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/decscl-ignores-unsupported-level/README.md)
 
-<sub>`dec-vt220/level/decscl-ignores-unsupported-level` · status verified-provisional · tests `dec-vt220/level/decscl-ignores-unsupported-level#keeps-origin-mode` ❔, `dec-vt220/level/decscl-ignores-unsupported-level#demo` ❔</sub>
+<sub>`dec-vt220/level/decscl-ignores-unsupported-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-ignores-unsupported-level#keeps-origin-mode` ❔, `dec-vt220/level/decscl-ignores-unsupported-level#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9838,7 +9838,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/c1-csi-byte-starts-control-sequence/README.md)
 
-<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status verified-provisional · tests `dec-vt220/level/c1-csi-byte-starts-control-sequence#cup` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#cuf` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo` ❌</sub>
+<sub>`dec-vt220/level/c1-csi-byte-starts-control-sequence` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/c1-csi-byte-starts-control-sequence#cup` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#cuf` ❌, `dec-vt220/level/c1-csi-byte-starts-control-sequence#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9907,7 +9907,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/s7c1t-selects-seven-bit-replies/README.md)
 
-<sub>`dec-vt220/level/s7c1t-selects-seven-bit-replies` · status verified-provisional · tests `dec-vt220/level/s7c1t-selects-seven-bit-replies#reply-prefix` ❔, `dec-vt220/level/s7c1t-selects-seven-bit-replies#demo` ❔</sub>
+<sub>`dec-vt220/level/s7c1t-selects-seven-bit-replies` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/s7c1t-selects-seven-bit-replies#reply-prefix` ❔, `dec-vt220/level/s7c1t-selects-seven-bit-replies#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -9974,7 +9974,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/s8c1t-selects-eight-bit-replies/README.md)
 
-<sub>`dec-vt220/level/s8c1t-selects-eight-bit-replies` · status verified-provisional · tests `dec-vt220/level/s8c1t-selects-eight-bit-replies#reply-prefix` ❌, `dec-vt220/level/s8c1t-selects-eight-bit-replies#demo` ❌</sub>
+<sub>`dec-vt220/level/s8c1t-selects-eight-bit-replies` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/s8c1t-selects-eight-bit-replies#reply-prefix` ❌, `dec-vt220/level/s8c1t-selects-eight-bit-replies#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -10044,7 +10044,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/decscl-pc-selects-reply-form/README.md)
 
-<sub>`dec-vt220/level/decscl-pc-selects-reply-form` · status verified-provisional · tests `dec-vt220/level/decscl-pc-selects-reply-form#pc-1` ✅, `dec-vt220/level/decscl-pc-selects-reply-form#pc-0` ❌, `dec-vt220/level/decscl-pc-selects-reply-form#pc-2` ❌, `dec-vt220/level/decscl-pc-selects-reply-form#pc-omitted` ❌, `dec-vt220/level/decscl-pc-selects-reply-form#demo` ❌</sub>
+<sub>`dec-vt220/level/decscl-pc-selects-reply-form` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/level/decscl-pc-selects-reply-form#pc-1` ✅, `dec-vt220/level/decscl-pc-selects-reply-form#pc-0` ❌, `dec-vt220/level/decscl-pc-selects-reply-form#pc-2` ❌, `dec-vt220/level/decscl-pc-selects-reply-form#pc-omitted` ❌, `dec-vt220/level/decscl-pc-selects-reply-form#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -10112,7 +10112,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/modes/dectcem-is-a-mode/README.md)
 
-<sub>`dec-vt220/modes/dectcem-is-a-mode` · status verified · tests `dec-vt220/modes/dectcem-is-a-mode#round-trip` ✅, `dec-vt220/modes/dectcem-is-a-mode#demo` ✅</sub>
+<sub>`dec-vt220/modes/dectcem-is-a-mode` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/modes/dectcem-is-a-mode#round-trip` ✅, `dec-vt220/modes/dectcem-is-a-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -10457,7 +10457,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt220/reports/da2-reply-shape/README.md)
 
-<sub>`dec-vt220/reports/da2-reply-shape` · status verified · tests `dec-vt220/reports/da2-reply-shape#no-parameter` ✅, `dec-vt220/reports/da2-reply-shape#zero-parameter` ✅, `dec-vt220/reports/da2-reply-shape#demo` ✅</sub>
+<sub>`dec-vt220/reports/da2-reply-shape` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/reports/da2-reply-shape#no-parameter` ✅, `dec-vt220/reports/da2-reply-shape#zero-parameter` ✅, `dec-vt220/reports/da2-reply-shape#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -10523,7 +10523,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-printer-status-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-printer-status-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-printer-status-answered#answered` 🚫, `dec-vt220/reports/dsr-printer-status-answered#demo` 🚫</sub>
+<sub>`dec-vt220/reports/dsr-printer-status-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-printer-status-answered#answered` 🚫, `dec-vt220/reports/dsr-printer-status-answered#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -10591,7 +10591,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-udk-status-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-udk-status-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-udk-status-answered#answered` 🚫, `dec-vt220/reports/dsr-udk-status-answered#demo` 🚫</sub>
+<sub>`dec-vt220/reports/dsr-udk-status-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-udk-status-answered#answered` 🚫, `dec-vt220/reports/dsr-udk-status-answered#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -10659,7 +10659,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/reports/dsr-keyboard-language-answered/README.md)
 
-<sub>`dec-vt220/reports/dsr-keyboard-language-answered` · status verified-provisional · tests `dec-vt220/reports/dsr-keyboard-language-answered#answered` 🚫, `dec-vt220/reports/dsr-keyboard-language-answered#demo` 🚫</sub>
+<sub>`dec-vt220/reports/dsr-keyboard-language-answered` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt220/reports/dsr-keyboard-language-answered#answered` 🚫, `dec-vt220/reports/dsr-keyboard-language-answered#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11084,7 +11084,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. A soft reset must switch back to the ordinary alphabet, or a program that crashed while drawing boxes would leave every later letter turned into lines.
 
-**What you should see:** The before-reset picture shows the letters lqqk as the top of a small box on row 6; rows 8 and 9 are still blank. In after-reset, row 6 still shows the box top, while rows 8 and 9 must end in the plain letters lqqk after a soft reset. A terminal that keeps the line-drawing alphabet draws box pieces on row 8 or row 9 instead.
+**What you should see:** The before-reset picture shows the letters lqqk as the top of a small box on row 6; rows 8 and 9 are still blank. In after-reset, row 6 still shows the box top, while rows 8 and 9 must show the plain letters lqqk. Row 8 tries a soft reset after redefining the normal alphabet; row 9 tries another reset after switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 8 or row 9 instead.
 
 ![A soft reset brings back ordinary letters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt220/reset/decstr-resets-character-sets--demo-before-reset.svg)
 
@@ -11315,7 +11315,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420)
 
-<sub>`dec-vt320/level/da1-keeps-level-three-after-decscl` · status verified-provisional · overridden in dec-vt420 · tests `dec-vt320/level/da1-keeps-level-three-after-decscl#vt100-mode` ❔, `dec-vt320/level/da1-keeps-level-three-after-decscl#back-to-level-three` ❔, `dec-vt320/level/da1-keeps-level-three-after-decscl#demo` ❔</sub>
+<sub>`dec-vt320/level/da1-keeps-level-three-after-decscl` · status Awaiting re-verification (recorded: verified-provisional) · overridden in dec-vt420 · tests `dec-vt320/level/da1-keeps-level-three-after-decscl#vt100-mode` ❔, `dec-vt320/level/da1-keeps-level-three-after-decscl#back-to-level-three` ❔, `dec-vt320/level/da1-keeps-level-three-after-decscl#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11455,7 +11455,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset/README.md)
 
-<sub>`dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset` · status verified-provisional · tests `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#irm` ❔, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#lnm` ❔, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#irm` ❔, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#lnm` ❔, `dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11521,7 +11521,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset/README.md)
 
-<sub>`dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset` · status verified-provisional · tests `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decom` ✅, `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decawm` ✅, `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#demo` ✅</sub>
+<sub>`dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decom` ✅, `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#decawm` ✅, `dec-vt320/reports/decrqm-dec-mode-reports-set-or-reset#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11589,7 +11589,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-unknown-mode-answers-zero/README.md)
 
-<sub>`dec-vt320/reports/decrqm-unknown-mode-answers-zero` · status verified-provisional · tests `dec-vt320/reports/decrqm-unknown-mode-answers-zero#ansi` ❔, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#dec` ✅, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-unknown-mode-answers-zero` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-unknown-mode-answers-zero#ansi` ❔, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#dec` ✅, `dec-vt320/reports/decrqm-unknown-mode-answers-zero#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11660,7 +11660,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqm-hem-answers-permanently-reset/README.md)
 
-<sub>`dec-vt320/reports/decrqm-hem-answers-permanently-reset` · status verified-provisional · tests `dec-vt320/reports/decrqm-hem-answers-permanently-reset#asked` ❔, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#after-set` ❔, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqm-hem-answers-permanently-reset` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqm-hem-answers-permanently-reset#asked` ❔, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#after-set` ❔, `dec-vt320/reports/decrqm-hem-answers-permanently-reset#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11726,7 +11726,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-top-and-bottom-margins/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-top-and-bottom-margins` · status verified-provisional · tests `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#three-to-ten` ✅, `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#five-to-twenty` ✅, `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#demo` ✅</sub>
+<sub>`dec-vt320/reports/decrqss-reports-top-and-bottom-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#three-to-ten` ✅, `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#five-to-twenty` ✅, `dec-vt320/reports/decrqss-reports-top-and-bottom-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11789,7 +11789,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-graphic-rendition/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-graphic-rendition` · status verified-provisional · tests `dec-vt320/reports/decrqss-reports-graphic-rendition#bold-underline-reverse` ✅, `dec-vt320/reports/decrqss-reports-graphic-rendition#blink` ✅, `dec-vt320/reports/decrqss-reports-graphic-rendition#normal` ✅, `dec-vt320/reports/decrqss-reports-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt320/reports/decrqss-reports-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-graphic-rendition#bold-underline-reverse` ✅, `dec-vt320/reports/decrqss-reports-graphic-rendition#blink` ✅, `dec-vt320/reports/decrqss-reports-graphic-rendition#normal` ✅, `dec-vt320/reports/decrqss-reports-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11858,7 +11858,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-conformance-level/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status verified-provisional · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ❔, `dec-vt320/reports/decrqss-reports-conformance-level#demo` ❔</sub>
+<sub>`dec-vt320/reports/decrqss-reports-conformance-level` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-conformance-level#level-three-seven-bit` ❔, `dec-vt320/reports/decrqss-reports-conformance-level#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11926,7 +11926,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-reports-character-protection/README.md)
 
-<sub>`dec-vt320/reports/decrqss-reports-character-protection` · status verified-provisional · tests `dec-vt320/reports/decrqss-reports-character-protection#on` 🚫, `dec-vt320/reports/decrqss-reports-character-protection#off` 🚫, `dec-vt320/reports/decrqss-reports-character-protection#demo` 🚫</sub>
+<sub>`dec-vt320/reports/decrqss-reports-character-protection` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-reports-character-protection#on` 🚫, `dec-vt320/reports/decrqss-reports-character-protection#off` 🚫, `dec-vt320/reports/decrqss-reports-character-protection#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -11992,7 +11992,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt320/reports/decrqss-unknown-request-has-no-data/README.md)
 
-<sub>`dec-vt320/reports/decrqss-unknown-request-has-no-data` · status verified-provisional · tests `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final` ✅, `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo` ✅</sub>
+<sub>`dec-vt320/reports/decrqss-unknown-request-has-no-data` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrqss-unknown-request-has-no-data#unknown-final` ✅, `dec-vt320/reports/decrqss-unknown-request-has-no-data#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12128,7 +12128,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-cursor-position/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-cursor-position` · status verified-provisional · tests `dec-vt320/reports/deccir-reports-cursor-position#mid-screen` ❔, `dec-vt320/reports/deccir-reports-cursor-position#bottom-right` ❔, `dec-vt320/reports/deccir-reports-cursor-position#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-cursor-position` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-cursor-position#mid-screen` ❔, `dec-vt320/reports/deccir-reports-cursor-position#bottom-right` ❔, `dec-vt320/reports/deccir-reports-cursor-position#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12202,7 +12202,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-origin-and-wrap-flags/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-origin-and-wrap-flags` · status verified-provisional · tests `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-origin-and-wrap-flags` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss2` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-ss3` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#pending-wrap` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#origin` ❔, `dec-vt320/reports/deccir-reports-origin-and-wrap-flags#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12277,7 +12277,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-graphic-rendition/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-graphic-rendition` · status verified-provisional · tests `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#normal` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-graphic-rendition#bold-underline` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#blink-reverse` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#normal` ❔, `dec-vt320/reports/deccir-reports-graphic-rendition#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12349,7 +12349,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/deccir-reports-character-sets/README.md)
 
-<sub>`dec-vt320/reports/deccir-reports-character-sets` · status verified-provisional · tests `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing` ❔, `dec-vt320/reports/deccir-reports-character-sets#demo` ❔</sub>
+<sub>`dec-vt320/reports/deccir-reports-character-sets` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/deccir-reports-character-sets#g1-line-drawing` ❔, `dec-vt320/reports/deccir-reports-character-sets#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12420,7 +12420,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/dectabsr-lists-tab-stops/README.md)
 
-<sub>`dec-vt320/reports/dectabsr-lists-tab-stops` · status verified-provisional · tests `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops` ❔, `dec-vt320/reports/dectabsr-lists-tab-stops#none` ❔, `dec-vt320/reports/dectabsr-lists-tab-stops#demo` ❔</sub>
+<sub>`dec-vt320/reports/dectabsr-lists-tab-stops` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/dectabsr-lists-tab-stops#three-stops` ❔, `dec-vt320/reports/dectabsr-lists-tab-stops#none` ❔, `dec-vt320/reports/dectabsr-lists-tab-stops#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12493,7 +12493,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/reports/decrsps-restores-tab-stops/README.md)
 
-<sub>`dec-vt320/reports/decrsps-restores-tab-stops` · status verified-provisional · tests `dec-vt320/reports/decrsps-restores-tab-stops#tab-walk` ❌, `dec-vt320/reports/decrsps-restores-tab-stops#reported` ❔, `dec-vt320/reports/decrsps-restores-tab-stops#demo` ❌</sub>
+<sub>`dec-vt320/reports/decrsps-restores-tab-stops` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt320/reports/decrsps-restores-tab-stops#tab-walk` ❌, `dec-vt320/reports/decrsps-restores-tab-stops#reported` ❔, `dec-vt320/reports/decrsps-restores-tab-stops#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12700,7 +12700,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-echoes-request-id/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-echoes-request-id` · status verified-provisional · tests `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape` ❔, `dec-vt420/checksum/decrqcra-echoes-request-id#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-echoes-request-id` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-echoes-request-id#reply-shape` ❔, `dec-vt420/checksum/decrqcra-echoes-request-id#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12771,7 +12771,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-same-text-same-sum/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-same-text-same-sum` · status verified-provisional · tests `dec-vt420/checksum/decrqcra-same-text-same-sum#equal` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-same-text-same-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-same-text-same-sum#equal` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#equal-with-offset` ❔, `dec-vt420/checksum/decrqcra-same-text-same-sum#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12843,7 +12843,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/checksum/decrqcra-one-cell-changes-sum/README.md)
 
-<sub>`dec-vt420/checksum/decrqcra-one-cell-changes-sum` · status verified-provisional · tests `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo` ❔</sub>
+<sub>`dec-vt420/checksum/decrqcra-one-cell-changes-sum` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#differs-by-blank` ❔, `dec-vt420/checksum/decrqcra-one-cell-changes-sum#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12913,7 +12913,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/edit/decic-inserts-columns/README.md)
 
-<sub>`dec-vt420/edit/decic-inserts-columns` · status verified-provisional · tests `dec-vt420/edit/decic-inserts-columns#insert` ❌, `dec-vt420/edit/decic-inserts-columns#within-top-bottom-margins` ❌, `dec-vt420/edit/decic-inserts-columns#outside-margins-ignored` ✅, `dec-vt420/edit/decic-inserts-columns#demo` ❌</sub>
+<sub>`dec-vt420/edit/decic-inserts-columns` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/edit/decic-inserts-columns#insert` ❌, `dec-vt420/edit/decic-inserts-columns#within-top-bottom-margins` ❌, `dec-vt420/edit/decic-inserts-columns#outside-margins-ignored` ✅, `dec-vt420/edit/decic-inserts-columns#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -12980,7 +12980,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/edit/decdc-deletes-columns/README.md)
 
-<sub>`dec-vt420/edit/decdc-deletes-columns` · status verified-provisional · tests `dec-vt420/edit/decdc-deletes-columns#delete` ❌, `dec-vt420/edit/decdc-deletes-columns#within-top-bottom-margins` ❌, `dec-vt420/edit/decdc-deletes-columns#outside-margins-ignored` ✅, `dec-vt420/edit/decdc-deletes-columns#demo` ❌</sub>
+<sub>`dec-vt420/edit/decdc-deletes-columns` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/edit/decdc-deletes-columns#delete` ❌, `dec-vt420/edit/decdc-deletes-columns#within-top-bottom-margins` ❌, `dec-vt420/edit/decdc-deletes-columns#outside-margins-ignored` ✅, `dec-vt420/edit/decdc-deletes-columns#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13046,7 +13046,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/geometry/decscpp-selects-132-columns/README.md)
 
-<sub>`dec-vt420/geometry/decscpp-selects-132-columns` · status verified-provisional · tests `dec-vt420/geometry/decscpp-selects-132-columns#wide` ❌, `dec-vt420/geometry/decscpp-selects-132-columns#default-is-80` ✅, `dec-vt420/geometry/decscpp-selects-132-columns#demo` ❌</sub>
+<sub>`dec-vt420/geometry/decscpp-selects-132-columns` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/geometry/decscpp-selects-132-columns#wide` ❌, `dec-vt420/geometry/decscpp-selects-132-columns#default-is-80` ✅, `dec-vt420/geometry/decscpp-selects-132-columns#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13112,7 +13112,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/geometry/decslpp-sets-lines-per-page/README.md)
 
-<sub>`dec-vt420/geometry/decslpp-sets-lines-per-page` · status verified-provisional · tests `dec-vt420/geometry/decslpp-sets-lines-per-page#thirty-six` ❌, `dec-vt420/geometry/decslpp-sets-lines-per-page#demo` ❌</sub>
+<sub>`dec-vt420/geometry/decslpp-sets-lines-per-page` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/geometry/decslpp-sets-lines-per-page#thirty-six` ❌, `dec-vt420/geometry/decslpp-sets-lines-per-page#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13181,7 +13181,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md)
 
-<sub>`dec-vt420/geometry/decsnls-sets-lines-per-screen` · status verified-provisional · tests `dec-vt420/geometry/decsnls-sets-lines-per-screen#twenty-four-then-thirty-six` ❔, `dec-vt420/geometry/decsnls-sets-lines-per-screen#demo` ❔</sub>
+<sub>`dec-vt420/geometry/decsnls-sets-lines-per-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/geometry/decsnls-sets-lines-per-screen#twenty-four-then-thirty-six` ❔, `dec-vt420/geometry/decsnls-sets-lines-per-screen#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13314,7 +13314,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/level/decscl-sixty-four-selects-level-four/README.md)
 
-<sub>`dec-vt420/level/decscl-sixty-four-selects-level-four` · status verified-provisional · tests `dec-vt420/level/decscl-sixty-four-selects-level-four#level-four` ❔, `dec-vt420/level/decscl-sixty-four-selects-level-four#demo` ❔</sub>
+<sub>`dec-vt420/level/decscl-sixty-four-selects-level-four` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/level/decscl-sixty-four-selects-level-four#level-four` ❔, `dec-vt420/level/decscl-sixty-four-selects-level-four#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13378,7 +13378,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/declrmm-gates-left-right-margins/README.md)
 
-<sub>`dec-vt420/margins/declrmm-gates-left-right-margins` · status verified-provisional · tests `dec-vt420/margins/declrmm-gates-left-right-margins#ignored-while-off` ✅, `dec-vt420/margins/declrmm-gates-left-right-margins#switching-off-clears` ✅, `dec-vt420/margins/declrmm-gates-left-right-margins#demo` ✅</sub>
+<sub>`dec-vt420/margins/declrmm-gates-left-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/declrmm-gates-left-right-margins#ignored-while-off` ✅, `dec-vt420/margins/declrmm-gates-left-right-margins#switching-off-clears` ✅, `dec-vt420/margins/declrmm-gates-left-right-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13441,7 +13441,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/decslrm-sets-left-and-right-margins/README.md)
 
-<sub>`dec-vt420/margins/decslrm-sets-left-and-right-margins` · status verified-provisional · tests `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins` ✅, `dec-vt420/margins/decslrm-sets-left-and-right-margins#clamped-by-right-margin` ✅, `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo` ✅</sub>
+<sub>`dec-vt420/margins/decslrm-sets-left-and-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins` ✅, `dec-vt420/margins/decslrm-sets-left-and-right-margins#clamped-by-right-margin` ✅, `dec-vt420/margins/decslrm-sets-left-and-right-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13505,7 +13505,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/decslrm-homes-cursor/README.md)
 
-<sub>`dec-vt420/margins/decslrm-homes-cursor` · status verified-provisional · tests `dec-vt420/margins/decslrm-homes-cursor#with-margins` ✅, `dec-vt420/margins/decslrm-homes-cursor#defaulted` ✅, `dec-vt420/margins/decslrm-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt420/margins/decslrm-homes-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decslrm-homes-cursor#with-margins` ✅, `dec-vt420/margins/decslrm-homes-cursor#defaulted` ✅, `dec-vt420/margins/decslrm-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13568,7 +13568,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/decslrm-ignores-invalid-margins/README.md)
 
-<sub>`dec-vt420/margins/decslrm-ignores-invalid-margins` · status verified-provisional · tests `dec-vt420/margins/decslrm-ignores-invalid-margins#reversed` ✅, `dec-vt420/margins/decslrm-ignores-invalid-margins#single-column` ✅, `dec-vt420/margins/decslrm-ignores-invalid-margins#wrap-unchanged` ✅, `dec-vt420/margins/decslrm-ignores-invalid-margins#demo` ✅</sub>
+<sub>`dec-vt420/margins/decslrm-ignores-invalid-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decslrm-ignores-invalid-margins#reversed` ✅, `dec-vt420/margins/decslrm-ignores-invalid-margins#single-column` ✅, `dec-vt420/margins/decslrm-ignores-invalid-margins#wrap-unchanged` ✅, `dec-vt420/margins/decslrm-ignores-invalid-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13633,7 +13633,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/cup-honours-left-right-margins/README.md)
 
-<sub>`dec-vt420/margins/cup-honours-left-right-margins` · status verified-provisional · tests `dec-vt420/margins/cup-honours-left-right-margins#clamped-at-right-margin` ✅, `dec-vt420/margins/cup-honours-left-right-margins#counts-from-margins` ✅, `dec-vt420/margins/cup-honours-left-right-margins#demo` ✅</sub>
+<sub>`dec-vt420/margins/cup-honours-left-right-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/cup-honours-left-right-margins#clamped-at-right-margin` ✅, `dec-vt420/margins/cup-honours-left-right-margins#counts-from-margins` ✅, `dec-vt420/margins/cup-honours-left-right-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13696,7 +13696,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/decawm-wraps-at-right-margin/README.md)
 
-<sub>`dec-vt420/margins/decawm-wraps-at-right-margin` · status verified-provisional · tests `dec-vt420/margins/decawm-wraps-at-right-margin#wraps` ✅, `dec-vt420/margins/decawm-wraps-at-right-margin#demo` ✅</sub>
+<sub>`dec-vt420/margins/decawm-wraps-at-right-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/decawm-wraps-at-right-margin#wraps` ✅, `dec-vt420/margins/decawm-wraps-at-right-margin#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13759,7 +13759,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/cr-returns-to-left-margin/README.md)
 
-<sub>`dec-vt420/margins/cr-returns-to-left-margin` · status verified-provisional · tests `dec-vt420/margins/cr-returns-to-left-margin#inside-margins` ✅, `dec-vt420/margins/cr-returns-to-left-margin#left-of-margin` ✅, `dec-vt420/margins/cr-returns-to-left-margin#demo` ✅</sub>
+<sub>`dec-vt420/margins/cr-returns-to-left-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/cr-returns-to-left-margin#inside-margins` ✅, `dec-vt420/margins/cr-returns-to-left-margin#left-of-margin` ✅, `dec-vt420/margins/cr-returns-to-left-margin#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13822,7 +13822,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/ind-scrolls-only-margin-box/README.md)
 
-<sub>`dec-vt420/margins/ind-scrolls-only-margin-box` · status verified-provisional · tests `dec-vt420/margins/ind-scrolls-only-margin-box#index` ✅, `dec-vt420/margins/ind-scrolls-only-margin-box#line-feed` ✅, `dec-vt420/margins/ind-scrolls-only-margin-box#demo` ✅</sub>
+<sub>`dec-vt420/margins/ind-scrolls-only-margin-box` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/ind-scrolls-only-margin-box#index` ✅, `dec-vt420/margins/ind-scrolls-only-margin-box#line-feed` ✅, `dec-vt420/margins/ind-scrolls-only-margin-box#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13885,7 +13885,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/ich-dch-stay-inside-margins/README.md)
 
-<sub>`dec-vt420/margins/ich-dch-stay-inside-margins` · status verified-provisional · tests `dec-vt420/margins/ich-dch-stay-inside-margins#insert` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#delete` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#outside-ignored` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#demo` ✅</sub>
+<sub>`dec-vt420/margins/ich-dch-stay-inside-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/ich-dch-stay-inside-margins#insert` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#delete` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#outside-ignored` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -13948,7 +13948,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/margins/il-dl-stay-inside-margins/README.md)
 
-<sub>`dec-vt420/margins/il-dl-stay-inside-margins` · status verified-provisional · tests `dec-vt420/margins/il-dl-stay-inside-margins#insert` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#delete` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#outside-ignored` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#demo` ✅</sub>
+<sub>`dec-vt420/margins/il-dl-stay-inside-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/il-dl-stay-inside-margins#insert` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#delete` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#outside-ignored` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14148,7 +14148,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccra-copies-rectangle/README.md)
 
-<sub>`dec-vt420/rectangles/deccra-copies-rectangle` · status verified-provisional · tests `dec-vt420/rectangles/deccra-copies-rectangle#copy` ❌, `dec-vt420/rectangles/deccra-copies-rectangle#demo` ❌</sub>
+<sub>`dec-vt420/rectangles/deccra-copies-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/deccra-copies-rectangle#copy` ❌, `dec-vt420/rectangles/deccra-copies-rectangle#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14214,7 +14214,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decfra-fills-rectangle/README.md)
 
-<sub>`dec-vt420/rectangles/decfra-fills-rectangle` · status verified-provisional · tests `dec-vt420/rectangles/decfra-fills-rectangle#fill` ❌, `dec-vt420/rectangles/decfra-fills-rectangle#demo` ❌</sub>
+<sub>`dec-vt420/rectangles/decfra-fills-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decfra-fills-rectangle#fill` ❌, `dec-vt420/rectangles/decfra-fills-rectangle#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14280,7 +14280,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decera-erases-rectangle/README.md)
 
-<sub>`dec-vt420/rectangles/decera-erases-rectangle` · status verified-provisional · tests `dec-vt420/rectangles/decera-erases-rectangle#erase` ❌, `dec-vt420/rectangles/decera-erases-rectangle#demo` ❌</sub>
+<sub>`dec-vt420/rectangles/decera-erases-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decera-erases-rectangle#erase` ❌, `dec-vt420/rectangles/decera-erases-rectangle#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14346,7 +14346,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decsera-skips-protected-cells/README.md)
 
-<sub>`dec-vt420/rectangles/decsera-skips-protected-cells` · status verified-provisional · tests `dec-vt420/rectangles/decsera-skips-protected-cells#selective` ❌, `dec-vt420/rectangles/decsera-skips-protected-cells#demo` ❌</sub>
+<sub>`dec-vt420/rectangles/decsera-skips-protected-cells` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decsera-skips-protected-cells#selective` ❌, `dec-vt420/rectangles/decsera-skips-protected-cells#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14420,7 +14420,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❔, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❔, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14495,7 +14495,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status verified-provisional · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14567,7 +14567,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decsace-selects-rectangle-or-stream/README.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14636,7 +14636,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/reports/decrqde-reports-displayed-extent/README.md)
 
-<sub>`dec-vt420/reports/decrqde-reports-displayed-extent` · status verified-provisional · tests `dec-vt420/reports/decrqde-reports-displayed-extent#extent` 🚫, `dec-vt420/reports/decrqde-reports-displayed-extent#demo` 🚫</sub>
+<sub>`dec-vt420/reports/decrqde-reports-displayed-extent` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/reports/decrqde-reports-displayed-extent#extent` 🚫, `dec-vt420/reports/decrqde-reports-displayed-extent#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14704,7 +14704,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/reports/decxcpr-reports-page/README.md)
 
-<sub>`dec-vt420/reports/decxcpr-reports-page` · status verified-provisional · tests `dec-vt420/reports/decxcpr-reports-page#position-and-page` 🚫, `dec-vt420/reports/decxcpr-reports-page#demo` 🚫</sub>
+<sub>`dec-vt420/reports/decxcpr-reports-page` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/reports/decxcpr-reports-page#position-and-page` 🚫, `dec-vt420/reports/decxcpr-reports-page#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14769,7 +14769,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt420/reports/da3-reports-unit-id/README.md)
 
-<sub>`dec-vt420/reports/da3-reports-unit-id` · status verified-provisional · tests `dec-vt420/reports/da3-reports-unit-id#unit-id` ✅, `dec-vt420/reports/da3-reports-unit-id#explicit-zero` ✅, `dec-vt420/reports/da3-reports-unit-id#demo` ✅</sub>
+<sub>`dec-vt420/reports/da3-reports-unit-id` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/reports/da3-reports-unit-id#unit-id` ✅, `dec-vt420/reports/da3-reports-unit-id#explicit-zero` ✅, `dec-vt420/reports/da3-reports-unit-id#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14836,7 +14836,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/scroll/decfi-scrolls-left-at-right-margin/README.md)
 
-<sub>`dec-vt420/scroll/decfi-scrolls-left-at-right-margin` · status verified-provisional · tests `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#moves-right` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#scrolls-at-right-margin` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo` ❌</sub>
+<sub>`dec-vt420/scroll/decfi-scrolls-left-at-right-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#moves-right` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#scrolls-at-right-margin` ❌, `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14903,7 +14903,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/scroll/decbi-scrolls-right-at-left-margin/README.md)
 
-<sub>`dec-vt420/scroll/decbi-scrolls-right-at-left-margin` · status verified-provisional · tests `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#moves-left` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#scrolls-at-left-margin` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo` ❌</sub>
+<sub>`dec-vt420/scroll/decbi-scrolls-right-at-left-margin` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#moves-left` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#scrolls-at-left-margin` ❌, `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -14934,20 +14934,18 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 100% (19/19) | 100% (19/19) | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt420 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt420 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt220 (own) | 100% (11/11) | 100% (11/11) | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt102 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Headline set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
-| L2 dec-vt220 | 100% (11/11) | 100% (11/11) | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L2 dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L4 dec-vt420 (not claimed on the wire) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L4 | 100% (19/19) | 100% (19/19) | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cumulative L1–L4 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -14955,25 +14953,24 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 68.8% (75/109) | 74.1% (109/147) | 147 | 75 | 27 | 0 | 7 | 38 | 0 | 0 |
-| dec-vt420 (own) | 48% (12/25) | 69.4% (25/36) | 36 | 12 | 11 | 0 | 2 | 11 | 0 | 0 |
-| dec-vt320 (own) | — (4/8, n<10) | 42.1% (8/19) | 19 | 4 | 2 | 0 | 2 | 11 | 0 | 0 |
-| dec-vt220 (own) | 45.8% (11/24) | 82.8% (24/29) | 29 | 11 | 10 | 0 | 3 | 5 | 0 | 0 |
-| dec-vt102 (own) | 90% (9/10) | 66.7% (10/15) | 15 | 9 | 1 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | 90.9% (10/11) | 64.7% (11/17) | 17 | 10 | 1 | 0 | 0 | 6 | 0 | 0 |
-| ecma-48 (own) | 100% (21/21) | 100% (21/21) | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt420 | 45.5% (10/22) | 59.5% (22/37) | 37 | 10 | 11 | 0 | 1 | 15 | 0 | 0 |
+| dec-vt420 (own) | — (1/1, n<10) | 33.3% (1/3) | 3 | 1 | 0 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt320 (own) | — (0/2, n<10) | 50% (2/4) | 4 | 0 | 1 | 0 | 1 | 2 | 0 | 0 |
+| dec-vt220 (own) | — (0/6, n<10) | 66.7% (6/9) | 9 | 0 | 6 | 0 | 0 | 3 | 0 | 0 |
+| dec-vt102 (own) | — (1/2, n<10) | 28.6% (2/7) | 7 | 1 | 1 | 0 | 0 | 5 | 0 | 0 |
+| dec-vt100 (own) | — (4/5, n<10) | 62.5% (5/8) | 8 | 4 | 1 | 0 | 0 | 3 | 0 | 0 |
+| ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 
 **Provisional set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 89.4% (42/47) | 81.0% (47/58) | 58 | 42 | 5 | 0 | 0 | 11 | 0 | 0 |
-| L2 dec-vt220 | 51.9% (14/27) | 84.4% (27/32) | 32 | 14 | 10 | 0 | 3 | 5 | 0 | 0 |
-| L3 dec-vt320 (not claimed on the wire) | — (4/8, n<10) | 40% (8/20) | 20 | 4 | 2 | 0 | 2 | 12 | 0 | 0 |
-| L4 dec-vt420 (not claimed on the wire) | 55.6% (15/27) | 73.0% (27/37) | 37 | 15 | 10 | 0 | 2 | 10 | 0 | 0 |
-| cumulative L1–L4 | 68.8% (75/109) | 74.1% (109/147) | 147 | 75 | 27 | 0 | 7 | 38 | 0 | 0 |
+| L1 dec-vt102 | 69.2% (9/13) | 61.9% (13/21) | 21 | 9 | 4 | 0 | 0 | 8 | 0 | 0 |
+| L2 dec-vt220 | — (0/6, n<10) | 66.7% (6/9) | 9 | 0 | 6 | 0 | 0 | 3 | 0 | 0 |
+| L3 dec-vt320 (not claimed on the wire) | — (0/2, n<10) | 50% (2/4) | 4 | 0 | 1 | 0 | 1 | 2 | 0 | 0 |
+| L4 dec-vt420 (not claimed on the wire) | — (1/1, n<10) | 33.3% (1/3) | 3 | 1 | 0 | 0 | 0 | 2 | 0 | 0 |
+| cumulative L1–L4 | 45.5% (10/22) | 59.5% (22/37) | 37 | 10 | 11 | 0 | 1 | 15 | 0 | 0 |
 
 ### Where these results come from
 

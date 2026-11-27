@@ -34,6 +34,10 @@ Captured on **xterm acting as a VT420 (stand-in)**.
 
 Selected cold-run evidence: [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [VT420 Programmer Reference Manual EK-VT420-RM.002](https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf), EK-VT420-RM.002, second edition, February 1992 — Chapter 12, Tertiary DA (VT400 Mode Only), p. 233 to 234
@@ -44,4 +48,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt420/reports/da3-reports-unit-id` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `DA3: CSI = c`</sub>
+<sub>`dec-vt420/reports/da3-reports-unit-id` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt420 · home `dec-vt420` · sequences `DA3: CSI = c`</sub>

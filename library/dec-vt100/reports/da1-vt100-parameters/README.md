@@ -25,7 +25,7 @@ Captured on **Genuine VT100 firmware (emulated)**.
 
 ## In DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>
 
-`dec-vt102` replaces this behaviour's tests and description for this standard.<sub> Status: verified-provisional</sub>
+`dec-vt102` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT102**
 
@@ -46,6 +46,10 @@ Captured on **xterm acting as a VT102 (stand-in)**.
 
 *Caveat:* Stand-in: no VT102 emulator is available, so this is xterm configured to identify as a VT102 (decTerminalID 102), not DEC VT102 firmware.
 
+### How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ### Sources
 
 - [VT102 Video Terminal User Guide](https://vt100.net/docs/vt102-ug/), EK-VT102-UG-003 — Chapter 5, 5.5.2.26 Reports, DA
@@ -55,7 +59,7 @@ Captured on **xterm acting as a VT102 (stand-in)**.
 
 ## In DEC VT220 (DEC Level 2) <sub>`dec-vt220`</sub>
 
-`dec-vt220` replaces this behaviour's tests and description for this standard.<sub> Status: verified-provisional</sub>
+`dec-vt220` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT220**
 
@@ -76,6 +80,10 @@ Captured on **xterm acting as a VT220 (stand-in)**.
 
 *Caveat:* xterm configured as a VT220, not DEC firmware or hardware.
 
+### How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ### Sources
 
 - [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — VT220 Reference Manual 4.17.1 Device Attributes, primary DA exchange
@@ -85,7 +93,7 @@ Captured on **xterm acting as a VT220 (stand-in)**.
 
 ## In DEC VT320 (DEC Level 3) <sub>`dec-vt320`</sub>
 
-`dec-vt320` replaces this behaviour's tests and description for this standard.<sub> Status: verified-provisional</sub>
+`dec-vt320` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT300-series terminal**
 
@@ -106,6 +114,10 @@ Captured on **xterm acting as a VT320 (stand-in)**.
 
 *Caveat:* Stand-in: no VT320 emulator is available, so this is xterm configured to identify as a VT320 (decTerminalID 320), not DEC VT320 firmware.
 
+### How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ### Sources
 
 - [Installing and Using the VT320 Video Terminal EK-VT320-UU-001](https://vt100.net/docs/vt320-uu/), EK-VT320-UU-001 — Appendix E, VT320 Programming Summary, 11 Reports, Primary Device Attributes
@@ -117,7 +129,7 @@ Captured on **xterm acting as a VT320 (stand-in)**.
 
 ## In DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub>
 
-`dec-vt420` replaces this behaviour's tests and description for this standard.<sub> Status: verified-provisional</sub>
+`dec-vt420` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT420**
 
@@ -138,6 +150,10 @@ Captured on **xterm acting as a VT420 (stand-in)**.
 
 *Caveat:* xterm configured as a VT420, not DEC firmware or hardware.
 
+### How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ### Sources
 
 - [VT420 Programmer Reference Manual EK-VT420-RM.002](https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf), EK-VT420-RM.002, second edition, February 1992 — Chapter 12, Primary DA, pp. 229-230
@@ -148,7 +164,7 @@ Captured on **xterm acting as a VT420 (stand-in)**.
 
 ## In DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
 
-`dec-vt520` replaces this behaviour's tests and description for this standard.<sub> Status: verified-provisional</sub>
+`dec-vt520` replaces this behaviour's tests and description for this standard.<sub> Status: Awaiting re-verification (recorded: verified-provisional)</sub>
 
 **Identifying as a VT520**
 
@@ -168,6 +184,10 @@ Captured on **xterm acting as a VT520 (stand-in)**.
 </details>
 
 *Caveat:* Stand-in: no VT520 emulator is available, so this is xterm 412 configured to identify as a VT520 (decTerminalID 520), not DEC VT520 firmware.
+
+### How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
 
 ### Sources
 
@@ -211,6 +231,10 @@ Captured on **xterm acting as a VT520 (stand-in)**.
 | [xterm acting as a colour VT525](../../../../results/xterm-525/dec-vt520.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-18T194635Z-20d7](../../../../results/xterm-525/pairs/2026-11-18T194635Z-20d7/run.lisp.card.md), [2026-11-18T194610Z-4b17](../../../../results/xterm-525/pairs/2026-11-18T194610Z-4b17/run.lisp.card.md), [2026-11-16T001917Z-a7db](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-16T001211Z-c888](../../../../results/xterm-525/run-2026-11-16T001210Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T221942Z-ea3b](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-525/dec-vt520.card.md#dec-vt100-reports-da1-vt100-parameters"><img src="../../../../results/xterm-525/pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/461/captures/dec-vt100-reports-da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 
 Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm-102--dec-vt100](../../../../results/matrix/xterm-102--dec-vt100.md), [xterm-102--dec-vt102](../../../../results/matrix/xterm-102--dec-vt102.md), [xterm-220--dec-vt220](../../../../results/matrix/xterm-220--dec-vt220.md), [xterm-220-8bit--dec-vt220](../../../../results/matrix/xterm-220-8bit--dec-vt220.md), [xterm-220-udk--dec-vt220](../../../../results/matrix/xterm-220-udk--dec-vt220.md), [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md), [xterm-420--dec-vt102](../../../../results/matrix/xterm-420--dec-vt102.md), [xterm-420--dec-vt220](../../../../results/matrix/xterm-420--dec-vt220.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
 
 ## Sources
 

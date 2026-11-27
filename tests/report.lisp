@@ -75,7 +75,9 @@
       (true (search "| [tmux in xterm](#terminal-tmux-in-xterm) | [6/9](results/tmux-in-xterm/dec-vt102.card.md) |" readme))
       (true (scorecard-before-p readme "| [tmux in xterm]" "| [xterm VT102]"))
       (true (search "Scores are **passed/total** for behaviours with a definite result, including those still being verified." readme))
-      (true (search "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that standard." readme))
+      (true (search "### Can it stand in for these terminals?" readme))
+      (true (search "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that terminal." readme))
+      (false (search "### Which standards does it follow?" readme))
       (false (search "Hover a score" readme))
       (true (search "[Test coverage](library/coverage.md)" readme))
       (true (search "## The terminals" readme))
@@ -92,7 +94,7 @@
             (t::catalog-current-support catalog) nil
             (t::behaviour-status (t::find-behaviour catalog "ecma-48/cursor/cup")) :verified)
       (false (search "headline" (t::readme-text catalog root)))
-      (true (search "| 1 of 1 behaviour measured (100%); 1 of 1 passed (too few for a percentage) |"
+      (true (search "| measured 1 of 1 (100%); 1 of 1 passed (too few for a percentage) |"
                     (t::render-markdown (t::coverage-document catalog (t::current-scorecards catalog root)) '("library"))))))
   (with-results-directory (root)
     (true (search "No runs have been recorded yet." (t::readme-text (report-catalog) root)))))
@@ -113,8 +115,6 @@
           (cell small))
       (is string= "<span class=\"score score-none\" title=\"Not measured yet: no definite result counts toward this score\"><a href=\"card.html\">—</a></span>"
           (cell unmeasured))
-      (is string= "no behaviours in this score set" (t::coverage-text (row)))
-      (is string= "no behaviours apply" (t::coverage-text (row :not-applicable)))
       (is string= "[28/30](card.html)"
           (t::render-markdown-inlines (t::matrix-cell (list :generation "card.html" :score (list :provisional (list reliable))))
                                       (t::make-resolver :markdown '())))
@@ -126,6 +126,79 @@
       (is string= "low" (t::score-band (apply #'row (append (make-list 4 :initial-element :pass)
                                                             (make-list 6 :initial-element :fail))))))))
 
+(define-test overview-own-row-cell
+  :parent "report"
+  (let* ((bundle (t::score-row "xterm" (mapcar (lambda (o) (list o t)) '(:pass :pass :pass :fail))))
+         (own (t::score-row "xterm (own)" (mapcar (lambda (o) (list o t)) '(:pass :fail))))
+         (scored (list :run (t::make-run :subject "s" :standard-id "xterm") :card "results/s/xterm.card.md"
+                       :score (list :standard "xterm" :provisional (list bundle own)))))
+    (is string= "[3/4](results/s/xterm.card.md)"
+        (t::render-markdown-inlines (t::matrix-cell scored) (t::make-resolver :markdown '())))
+    (is string= "[1/2](results/s/xterm.card.md#provisional-set)"
+        (t::render-markdown-inlines (t::matrix-cell scored :own) (t::make-resolver :markdown '())))
+    (is string= "<span class=\"score score-small\" title=\"Only 2 behaviours gave a definite answer, too few for a meaningful percentage\"><a href=\"cards/s/xterm.html#provisional-own\">1/2</a></span>"
+        (t::render-html-inlines (t::matrix-cell scored :own) (t::make-resolver :html '())))
+    (is string= "xterm own" (t::standard-short-name "xterm"))
+    (is string= "kitty own" (t::standard-short-name "kitty"))))
+
+(define-test suppressed-own-cell
+  :parent "report"
+  (let* ((row (append (t::score-row "xterm (own)" (append (make-list 2 :initial-element '(:pass t))
+                                                           (make-list 11 :initial-element '(:fail t))))
+                      '(:hide-ratios t)))
+         (score (list :standard "xterm" :provisional (list nil row)))
+         (cell (t::matrix-cell (list :score score :generation "card.html") :own))
+         (html (t::render-html-inlines cell (t::make-resolver :html nil))))
+    (is string= "[2 pass, 11 fail](card.html)" (t::render-markdown-inlines cell (t::make-resolver :markdown nil)))
+    (true (search "2 pass, 11 fail</a>" html))
+    (false (search "%" html))
+    (false (search "score-low" html))))
+
+(defun report-standard-run (root catalog subject standard run-id name)
+  (let ((run (report-run catalog subject run-id)))
+    (setf (t::run-standard-id run) standard)
+    (report-save-run root run name :card t)))
+
+(define-test overview-two-tables
+  :parent "report"
+  (with-results-directory (root)
+    (let ((catalog (report-catalog)))
+      (report-fixture-root root catalog)
+      (report-standard-run root catalog "xterm-102" "ecma-48" "2026-11-15T130000Z-dddd" "run-e")
+      (report-standard-run root catalog "ghostty-vt" "ecma-48" "2026-11-15T130000Z-eeee" "run-g")
+      (let* ((cards (t::current-scorecards catalog root))
+             (readme (t::readme-text catalog root cards))
+             (compatibility (search "### Can it stand in for these terminals?" readme))
+             (standards (search "### Which standards does it follow?" readme))
+             (vt102 (search "| terminal | VT102 |" readme))
+             (ecma (search "| terminal | ECMA-48 |" readme)))
+        (true (and compatibility standards vt102 ecma))
+        (true (< compatibility vt102 standards ecma))
+        (false (search "| terminal | ECMA-48 | VT102 |" readme))
+        (true (search "Each column is a whole terminal: its own behaviour and what it takes from older terminals and standards." readme))
+        (true (search "xterm and kitty have no column here yet. For xterm, see VT420 in this table and “xterm own” below." readme))
+        (true (search "Each column is one document or protocol, and counts only what that document defines." readme))
+        (let ((terminal-legend (search "a blank cell means it has not been run against that terminal." readme))
+              (standard-legend (search "a blank cell means it has not been run against that standard." readme)))
+          (true (and terminal-legend standard-legend))
+          (true (< vt102 terminal-legend standards ecma standard-legend)))
+        (false (search "(#terminal-ghostty-vt)" (subseq readme vt102 standards)))
+        (true (search "(#terminal-ghostty-vt)" (subseq readme ecma)))
+        (true (search "[xterm VT102](#terminal-xterm-102) | [" (subseq readme ecma)))
+        (true (search "(results/xterm-102/ecma-48.card.md)" readme))
+        (dolist (absent '("verified only" "never run" "could not be decided" "do not apply"))
+          (false (search absent readme) "the overview should not carry the coverage column ~S" absent))
+        (let ((cells (loop for scored in cards
+                           for run = (getf scored :run)
+                           collect (list (t::run-subject run) (t::run-standard-id run)))))
+          (is = 4 (length cells))
+          (dolist (cell cells)
+            (true (search (format nil "(results/~A/~A.card.md)" (first cell) (second cell)) readme)))
+          (let ((coverage (t::render-markdown (t::coverage-document catalog cards) '("library"))))
+            (true (scorecard-before-p coverage "## Compatibility targets" "## Standards"))
+            (true (scorecard-before-p coverage "## Standards" "[ECMA-48](../results/xterm-102/ecma-48.card.md)"))
+            (true (scorecard-before-p coverage "[VT102](../results/xterm-102/dec-vt102.card.md)" "## Standards"))))))))
+
 (define-test coverage-page-keeps-every-number
   :parent "report"
   (with-results-directory (root)
@@ -136,28 +209,67 @@
             (t::behaviour-status (t::find-behaviour catalog "ecma-48/cursor/cup")) :verified)
       (let* ((cards (t::current-scorecards catalog root))
              (coverage (t::render-markdown (t::coverage-document catalog cards) '("library"))))
-        (true (search "use the “verified and still being verified” column, which includes draft tests" coverage))
+        (true (search "are the *passed* column, which includes behaviours still being verified and draft tests" coverage))
         (true (search "deviates in a documented way, or shows that a required feature is missing" coverage))
         (true (search "Catalogue behaviours (each counted once): " coverage))
         (true (search "a rule with this label counts toward neither score set" coverage))
         (true (search "Each scorecard uses the newest result recorded for each behaviour on that terminal" coverage))
-        (true (search "| terminal | standard | verified and still being verified | verified only |" coverage))
-        (true (search "| xterm acting as a VT102 | [VT102](../results/xterm-102/dec-vt102.card.md) | 10 of 10 behaviours measured (100%); 10 of 10 passed (100%) |" coverage))
+        (true (search "## Compatibility targets" coverage))
+        (false (search "## Standards" coverage))
+        (true (search "| terminal | scorecard | selected | do not apply | never run | could not be decided | measured | passed | verified only |" coverage))
         (dolist (scored cards)
-          (dolist (row (remove nil (list (t::provisional-row (getf scored :score))
-                                         (let ((headline (t::headline-row (getf scored :score))))
-                                           (and (plusp (getf headline :n)) headline)))))
-            (let ((applicable (- (getf row :n) (getf row :not-applicable))))
-              (true (search (if (plusp applicable)
-                                (format nil "~D of ~D behaviour~:P measured (~A); ~:[none passed or failed yet~;~:*~D of ~D passed~]"
-                                        (getf row :determinable) applicable
-                                        (t::format-percent (getf row :coverage))
-                                        (and (plusp (getf row :determinable)) (getf row :pass))
-                                        (getf row :determinable))
-                                (if (zerop (getf row :n)) "no behaviours in this score set" "no behaviours apply"))
-                            coverage)
-                    "coverage page lacks ~A on ~A" (t::format-coverage row)
-                    (t::run-subject (getf scored :run))))))))))
+          (loop for (set nil statuses) in t::*score-sets*
+                for row = (t::projected-score-row (getf scored :score) set :closure)
+                for counts = (t::target-accounting catalog (t::find-subject catalog (t::run-subject (getf scored :run)))
+                                                   (t::run-standard-id (getf scored :run)) :closure statuses
+                                                   (getf (getf scored :score) :behaviours))
+                do (when (eq set :provisional)
+                     (true (search (format nil "| ~D | ~D | ~D | ~D |" (getf counts :selected) (getf counts :not-applicable)
+                                           (getf counts :never-run) (getf counts :indeterminate))
+                                   coverage)
+                           "coverage page lacks the accounting of ~A" (t::run-subject (getf scored :run))))
+                   (true (search (t::coverage-passed-text row) coverage))
+                   (true (search (t::coverage-measured-text counts row) coverage))))))))
+
+(define-test live-coverage-own-rows
+  :parent "report"
+  (let ((root (t::system-root)))
+    (when (probe-file (merge-pathnames "results/" root))
+      (let* ((catalog (t::load-catalog root))
+             (coverage (t::render-markdown (t::coverage-document catalog (t::current-scorecards catalog root))
+                                           '("library"))))
+        (loop for (subject standard counts measured passed)
+                in '(("xterm" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
+                     ("xterm-420" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
+                     ("xterm-520" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
+                     ("xterm-525" "xterm" "7 | 0 | 5 | 0" "2 of 7 (28.6%)" "2 of 2")
+                     ("ghostty-vt" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "4 of 7")
+                     ("kitty" "kitty" "2 | 0 | 0 | 0" "2 of 2 (100%)" "2 of 2")
+                     ("ghostty-vt" "kitty" "2 | 0 | 0 | 0" "2 of 2 (100%)" "0 of 2"))
+              do (true (search (format nil "| [~A own](../results/~A/~A.card.md#provisional-set) | ~A | ~A | ~A passed (too few for a percentage) |"
+                                       standard subject standard counts measured passed)
+                               coverage)
+                           "coverage lacks the own row of ~A on ~A" subject standard))
+        (true (scorecard-before-p coverage "## Compatibility targets" "## Standards"))))))
+
+(define-test coverage-accounting-text
+  :parent "report"
+  (let ((sparse '(:selected 200 :not-applicable 1 :never-run 198 :indeterminate 0 :definite 1 :pass 1
+                  :outside-target 0))
+        (row (t::score-row "a" '((:pass t) (:not-applicable t)))))
+    (is string= "1 of 199 (0.5%)" (t::coverage-measured-text sparse row))
+    (false (search "100%" (t::coverage-measured-text sparse row)))
+    (is string= "1 of 199" (t::coverage-measured-text sparse (list* :hide-ratios t row)))
+    (is string= "nothing selected" (t::coverage-measured-text '(:selected 0 :not-applicable 0 :definite 0) row))
+    (is string= "none apply" (t::coverage-measured-text '(:selected 2 :not-applicable 2 :definite 0) row))
+    (is string= "1 of 1 passed (too few for a percentage)" (t::coverage-passed-text row))
+    (is string= "1 of 1 passed" (t::coverage-passed-text (list* :hide-ratios t row)))
+    (is string= "none passed or failed yet" (t::coverage-passed-text (t::score-row "a" '((:error t)))))
+    (false (t::coverage-outside-text sparse))
+    (is string= "The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns."
+        (t::coverage-outside-text '(:outside-target 1)))
+    (is string= "The score also counts 2 results for behaviours this target no longer selects; they are not in the other columns."
+        (t::coverage-outside-text '(:outside-target 2)))))
 
 (define-test library-pages
   :parent "report"
@@ -205,8 +317,8 @@
       (true (search (format nil "<a id=\"in-dec-vt102\"></a>~%~%## In DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>") da1))
       (true (search "**Fixture VT102 identity**" da1))
       (true (search "*Caveat:* Fixture stand-in." da1))
-      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | summary |" standards))
-      (true (search (format nil "| `ecma-48` | spec | 0 | draft | [~D](README.md#ecma-48) |"
+      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | how we know | summary |" standards))
+      (true (search (format nil "| `ecma-48` | written standard | 0 | draft | [~D](README.md#ecma-48) |"
                             (length (t::own-behaviours catalog "ecma-48")))
                     standards))
       (true (search "| `dec-vt102` |" standards))
@@ -214,11 +326,222 @@
                             (+ (length (t::own-behaviours catalog "dec-vt102"))
                                (length (gethash "dec-vt102" (t::catalog-overrides catalog)))))
                     standards))
-      (true (scorecard-before-p standards "| `ecma-48` |" "| `dec-vt102` |"))
+      (true (search "| `dec-vt102` | hardware terminal |" standards))
+      (true (search "| `xterm` | a terminal's own extension set |" standards))
+      (true (search "| `hpterm` | emulator lineage, not yet classified |" standards))
+      (true (scorecard-before-p standards "## Whole terminals" "| `dec-vt102` |"))
+      (true (scorecard-before-p standards "| `dec-vt102` |" "## Standards, protocols and extension sets"))
+      (true (scorecard-before-p standards "## Standards, protocols and extension sets" "| `ecma-48` |"))
+      (true (scorecard-before-p standards "| `ecma-48` |" "## Lineage and not yet classified"))
+      (true (scorecard-before-p standards "## Lineage and not yet classified" "| `hpterm` |"))
+      (dolist (group '(:compatibility :standards :unclassified))
+        (let* ((ids (remove-if-not (lambda (id) (eq group (t::standard-role catalog id))) (t::tier-order catalog)))
+               (positions (mapcar (lambda (id) (search (format nil "| `~A` |" id) standards)) ids)))
+          (true ids)
+          (is equal (sort (copy-list positions) #'<) positions)))
       (let ((tiers (loop for id in (t::tier-order catalog)
                          collect (or (t::standard-tier (t::find-standard catalog id)) most-positive-fixnum))))
         (is equal (sort (copy-list tiers) #'<) tiers))
       (is equal pages (t::library-pages catalog root library)))))
+
+(defparameter *basis-page-behaviours*
+  '(("position" "Cursor position") ("seen" "Seen on the original") ("suite" "Suite convention")
+    ("nothing" "Unsupported rule") ("contested" "Contested rule") ("stale" "Stale witness")
+    ("unchecked" "Unchecked rule")))
+
+(defparameter *basis-page-doc*
+  '((:doc :vttest-src :where "§4" :states "Moves to the requested position.")))
+
+(defun basis-page-id (slug)
+  (format nil "original/cursor/~A" slug))
+
+(defun basis-page-record (slug &rest fields)
+  `(t::basis :of ,(basis-page-id slug) :audit ,*basis-audit* ,@fields))
+
+(defun basis-page-sidecars (root)
+  (t::write-data-forms
+   (list (basis-page-record "position" :basis :documented
+                            :evidence (append *basis-page-doc* (basis-original-evidence :original-sim "gone"))
+                            :notes "Stated in a later manual of the same family.")
+         (basis-page-record "seen" :basis :observed :evidence (basis-original-evidence))
+         (basis-page-record "suite" :basis :convention
+                            :evidence '((:suite :vttest :source :vttest-src :where "Test 1" :asserts "Rule")
+                                        (:capability "xenl" :source :ncurses-terminfo :entry "vt100")))
+         (basis-page-record "nothing" :finding :unsupported :owner "M5 C9" :ref "No passage found")
+         (basis-page-record "contested" :basis :documented :evidence *basis-page-doc*)
+         (basis-page-record "stale" :basis :observed :evidence (basis-original-evidence :original-sim "gone")))
+   (basis-fixture-file root))
+  (t::write-data-forms
+   (list (basis-page-record "position" :in :description :finding :disputed :owner "M5 C9" :ref "Two manuals differ"))
+   (basis-fixture-file root "description")))
+
+(defun basis-page-fixture (root)
+  (basis-fixture-data root)
+  (t::write-data-forms
+   (loop for (slug title) in *basis-page-behaviours*
+         collect `(t::behaviour :id ,(basis-page-id slug) :origin :original :status :draft :title ,title
+                                :tests ((t::test :slug :one :kind :cursor
+                                                 :steps ((:send (:csi "1;1" #\H)) (:expect-cursor 1 1))))))
+   (merge-pathnames "standards/original/behaviours/cursor.lisp" root))
+  (t::write-data-forms
+   `((t::verification :behaviour ,(basis-page-id "seen") :status :draft
+                      :reference ((:subject :original-sim :run "witness" :outcome :pass :tier 1)))
+     (t::verification :behaviour ,(basis-page-id "contested") :status :draft
+                      :source-audit (:date "2026-11-25" :result :contradicted)))
+   (merge-pathnames "standards/original/verification.lisp" root))
+  (let ((*basis-fixture-id* (basis-page-id "seen")))
+    (write-basis-fixture-run root))
+  (basis-page-sidecars root)
+  (t::load-catalog root))
+
+(defun basis-page (slug pages)
+  (report-page pages (format nil "~A/README.md" (basis-page-id slug))))
+
+(defun basis-occurrences (needle text)
+  (loop for start = (search needle text) then (search needle text :start2 (1+ start))
+        while start count t))
+
+(defun basis-block (heading sentence)
+  (format nil "~A How we know~%~%~A~%" heading sentence))
+
+(defparameter *basis-page-labels*
+  '("Documented:" "Observed:" "Convention:" "Reviewed;" "Evidence not current" "Audited"
+    "observed on the original" "test-suite convention" "no support found" "sources disagree"
+    "evidence not current"))
+
+(define-test basis-behaviour-pages
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (basis-page-fixture root))
+           (pages (t::library-pages catalog root (merge-pathnames "library/" root)))
+           (position (basis-page "position" pages)))
+      (loop for (slug sentence) in
+            '(("position" "Documented: written down in its manual or standard.")
+              ("seen" "Observed: seen on the original; not written down.")
+              ("suite" "Convention: relied on by programs and checked by a long-standing test suite; not written down.")
+              ("nothing" "Reviewed; no supporting source found.")
+              ("contested" "Reviewed; the sources disagree.")
+              ("stale" "Evidence not current: a basis was recorded, but the evidence it rests on no longer holds, so it is not counted as support.")
+              ("unchecked" "Not yet audited: nobody has checked whether a document, the original or a test suite supports this."))
+            for page = (basis-page slug pages)
+            do (true (search (basis-block "##" sentence) page) "~A lacks its basis block" slug)
+               (true (scorecard-before-p page "## How scored terminals did" (format nil "~%## How we know")))
+               (dolist (private '("M5 C9" "No passage found" "Two manuals differ"))
+                 (false (search private page) "~A shows the maintainer field ~S" slug private)))
+      (true (search (format nil "## How we know~%~%Documented: written down in its manual or standard.~%~%- [Suite](https://example.invalid/suite), 1 — §4: “Moves to the requested position.”~%~%Stated in a later manual of the same family.~%~%<sub>Audited 2026-11-25</sub>")
+                    position))
+      (let ((child (search "<a id=\"in-child\"></a>" position))
+            (description (search "<a id=\"in-description\"></a>" position))
+            (notes (search "<a id=\"in-notes-only\"></a>" position)))
+        (true (and child description notes))
+        (true (search (basis-block "###" "Not yet audited: nobody has checked whether a document, the original or a test suite supports this.")
+                      (subseq position child description)))
+        (true (search (basis-block "###" "Reviewed; the sources disagree.") (subseq position description notes)))
+        (false (search "Documented:" (subseq position child description))))
+      (true (search (format nil "- Reference run on the original: [original-sim, run witness](../../../../results/original-sim/original.card.md#original-cursor-seen)")
+                    (basis-page "seen" pages)))
+      (true (search (format nil "- vttest test suite: [Suite](https://example.invalid/suite), 1 — Test 1: “Rule”~%- Terminal capability `xenl` in entry `vt100`: [Terminfo](https://example.invalid/terminfo), 1")
+                    (basis-page "suite" pages)))
+      (dolist (slug '("nothing" "contested" "stale" "unchecked"))
+        (false (search "Audited" (basis-page slug pages)))
+        (false (search "Reference run" (basis-page slug pages))))
+      (is equal "run of 2026-11-15 23:55 UTC" (t::run-name-time "run-2026-11-15T235538Z"))
+      (is equal "run of 2026-11-23 17:38 UTC" (t::run-name-time "references/2026-11-23T173838Z-a173/run"))
+      (is equal "run witness" (t::run-name-time "witness")))))
+
+(define-test basis-witness-link-only-to-its-row
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (basis-page-fixture root))
+           (seen (t::find-behaviour catalog (basis-page-id "seen")))
+           (library (merge-pathnames "library/" root))
+           (card (first (t::current-scorecards catalog root)))
+           (row (cdr (assoc (basis-page-id "seen") (getf card :rows) :test #'equal)))
+           (other (list* :path (merge-pathnames "results/original-sim/other.lisp" root) (t::remove-plist-key row :path))))
+      (flet ((page (rows) (t::render-markdown (t::behaviour-document catalog seen rows library nil root)
+                                              (t::behaviour-location (basis-page-id "seen")))))
+        (true (search "Reference run on the original: [original-sim, run witness](" (page (list row))))
+        (true (search "Reference run on the original: original-sim, run witness" (page (list other))))
+        (true (search "Reference run on the original: original-sim, run witness" (page nil))))
+      (let* ((cards (t::current-scorecards catalog root))
+             (t::*site-root* root)
+             (t::*site-behaviour-ids* (mapcar #'t::behaviour-id (t::all-behaviours catalog)))
+             (t::*site-files* (make-hash-table :test 'equal))
+             (t::*site-media-names* (make-hash-table :test 'equal))
+             (site (t::site-library-pages catalog root library "fixture" cards))
+             (html (cdr (assoc "library/original/cursor/seen/index.html" site :test #'string=)))
+             (standards (cdr (assoc "library/standards.html" site :test #'string=))))
+        (true (search "<li>Reference run on the original: <a href=\"../../../../cards/original-sim/original.html#original-cursor-seen\">original-sim, run witness</a></li>" html))
+        (true (search "<a href=\"index.html#child\">1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 2 not yet audited</a>" standards))))))
+
+(define-test basis-library-standards-and-coverage
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (basis-page-fixture root))
+           (pages (t::library-pages catalog root (merge-pathnames "library/" root)))
+           (index (report-page pages "README.md"))
+           (standards (report-page pages "standards.md"))
+           (coverage (report-page pages "coverage.md")))
+      (loop for (slug label) in '(("position" " · documented") ("seen" " · observed on the original")
+                                  ("suite" " · test-suite convention") ("nothing" " · no support found")
+                                  ("contested" " · sources disagree") ("stale" "") ("unchecked" ""))
+            for title = (second (assoc slug *basis-page-behaviours* :test #'equal))
+            do (true (search (format nil "| [~A](~A/README.md) <sub>`~A` · draft~A</sub> |" title (basis-page-id slug)
+                                     (basis-page-id slug) label)
+                             index)
+                     "library list row of ~A" slug))
+      (true (search "(original/cursor/position/README.md#in-child) <sub>replaces “Cursor position” from original for this standard · `original/cursor/position` · draft</sub>" index))
+      (true (search "(original/cursor/position/README.md#in-description) <sub>replaces “Cursor position” from original for this standard · `original/cursor/position` · draft · sources disagree</sub>" index))
+      (false (search "not yet audited" index))
+      (false (search "evidence not current" index))
+      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | how we know | summary |" standards))
+      (true (search "| original | `original` | hardware terminal |  | draft | [7](README.md#original) | 7 | draft: 7 | [1 documented · 1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 1 not yet audited](README.md#original) |  |" standards))
+      (true (search "| child | `child` | hardware terminal |  | draft | [1](README.md#child) | 7 |  | [1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 2 not yet audited](README.md#child) |  |" standards))
+      (true (search "“Not yet audited” means nobody has checked yet, not that the behaviour lacks support." standards))
+      (true (search "How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 1 documented · 1 observed on the original · 1 test-suite convention · 1 no support found · 2 sources disagree · 1 evidence not current · 2 not yet audited." coverage))
+      (true (search (format nil "## Basis findings~%~%Rules reviewed without support, rules whose sources disagree, and recorded bases whose evidence no longer holds.") coverage))
+      (true (search (format nil "| behaviour | in | finding | owner | reference |~%|---|---|---|---|---|~%| [`original/cursor/nothing`](original/cursor/nothing/README.md) | home | no support found | M5 C9 | No passage found |~%| [`original/cursor/contested`](original/cursor/contested/README.md) | home | sources disagree | — | — |~%| [`original/cursor/stale`](original/cursor/stale/README.md) | home | evidence not current | — | — |~%| [`original/cursor/position`](original/cursor/position/README.md#in-description) | `description` | sources disagree | M5 C9 | Two manuals differ |~%")
+                    coverage)))))
+
+(define-test basis-pages-without-sidecars
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (basis-page-fixture root))
+           (with (mapcar (lambda (card) (t::scorecard-markdown (getf card :score)))
+                         (t::current-scorecards catalog root))))
+      (delete-file (basis-fixture-file root))
+      (delete-file (basis-fixture-file root "description"))
+      (let* ((catalog (t::load-catalog root))
+             (pages (t::library-pages catalog root (merge-pathnames "library/" root))))
+        (is equal with (mapcar (lambda (card) (t::scorecard-markdown (getf card :score)))
+                               (t::current-scorecards catalog root)))
+        (loop for (slug) in *basis-page-behaviours*
+              do (true (search (basis-block "##" "Not yet audited: nobody has checked whether a document, the original or a test suite supports this.")
+                               (basis-page slug pages))))
+        (is = 3 (basis-occurrences "### How we know" (basis-page "position" pages)))
+        (is = 4 (basis-occurrences "Not yet audited: nobody has checked" (basis-page "position" pages)))
+        (true (search "[7 not yet audited](README.md#original)" (report-page pages "standards.md")))
+        (true (search "[7 not yet audited](README.md#child)" (report-page pages "standards.md")))
+        (true (search "counted once): 9 not yet audited." (report-page pages "coverage.md")))
+        (false (search "## Basis findings" (report-page pages "coverage.md")))
+        (loop for (path . page) in pages
+              do (dolist (label *basis-page-labels*)
+                   (false (search label page) "~A prints ~S without a sidecar" path label))
+                 (is = (basis-occurrences "in a documented way" page) (basis-occurrences "documented" page)
+                     "~A prints “documented” without a sidecar" path))))))
+
+(define-test live-basis-labels-without-sidecars
+  :parent "report"
+  (let* ((root (t::system-root)) (catalog (t::load-catalog root)))
+    (when (zerop (hash-table-count (car (t::basis-catalog catalog))))
+      (let ((counts (t::basis-counts catalog root (t::catalogue-assertions catalog))))
+        (is = (length (t::catalogue-assertions catalog)) (cdr (assoc :unaudited counts)))
+        (is string= (format nil "~:D not yet audited" (length (t::catalogue-assertions catalog)))
+            (t::basis-counts-text counts)))
+      (dolist (id (t::catalog-standard-order catalog))
+        (let ((text (t::basis-counts-text (t::basis-counts catalog root (t::standard-assertions catalog id)))))
+          (true (or (string= text "") (search " not yet audited" text)))
+          (false (search "·" text)))))))
 
 (define-test write-library-reports-stale-pages
   :parent "report"
@@ -399,19 +722,25 @@
       (report-write-octets (merge-pathnames "ecma-48/cursor/cup/exemplar.png" library) (report-octets 1))
       (is equal '() (t::missing-exemplar-evidence catalog library)))))
 
+(defun page-fixture-main (&rest args)
+  (let ((t::*core-source-root* (fixture-root))
+        (*standard-output* (make-string-output-stream))
+        (*error-output* (make-string-output-stream)))
+    (values (t:main args) (get-output-stream-string *standard-output*) (get-output-stream-string *error-output*))))
+
 (define-test report-cli
   :parent "report"
   (with-results-directory (directory)
     (let ((library (merge-pathnames "out/library/" directory))
           (readme (merge-pathnames "out/README.md" directory)))
-      (multiple-value-bind (code output) (scorecard-main "library" "--out" (namestring library))
+      (multiple-value-bind (code output) (page-fixture-main "library" "--out" (namestring library))
         (is = 0 code)
         (true (search "pages written" output))
         (true (probe-file (merge-pathnames "README.md" library)))
         (true (probe-file (merge-pathnames "standards.md" library)))
         (true (probe-file (merge-pathnames "coverage.md" library)))
         (true (probe-file (merge-pathnames "ecma-48/cursor/cup/README.md" library))))
-      (multiple-value-bind (code output) (scorecard-main "report" "--out" (namestring readme))
+      (multiple-value-bind (code output) (page-fixture-main "report" "--out" (namestring readme))
         (is = 0 code)
         (true (search "written" output))
         (true (search "rewritten" output))
@@ -420,13 +749,13 @@
             (link (merge-pathnames "link" directory)))
         (ensure-directories-exist real)
         (sb-posix:symlink (uiop:native-namestring real) (uiop:native-namestring link))
-        (multiple-value-bind (code output) (scorecard-main "library" "--out" (uiop:native-namestring link))
+        (multiple-value-bind (code output) (page-fixture-main "library" "--out" (uiop:native-namestring link))
           (is = 0 code)
           (true (search "pages written" output))
           (true (probe-file (merge-pathnames "README.md" real)))))
       (dolist (argv '(("library" "extra") ("library" "--colour") ("report" "--out")
                       ("library" "--import-exemplars" "/nonexistent/run.lisp")))
-        (multiple-value-bind (code output error-text) (apply #'scorecard-main argv)
+        (multiple-value-bind (code output error-text) (apply #'page-fixture-main argv)
           (declare (ignore output))
           (is = 2 code "exit code for ~S" argv)
           (true (search "ttest: " error-text)))))))

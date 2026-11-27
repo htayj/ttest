@@ -51,7 +51,7 @@
                                              (t io))) results))
     (t::make-run :id id :subject "s" :backend :coverage-fixture :standard-id "a" :results (nreverse results)
                  :e2e (list* :schema 2 :cleanup :verified :instances (nreverse instances)
-                             :pins (list :catalog (list (list "family.lisp" (make-string 64 :initial-element #\a))))
+                             :pins (list :include-draft t :catalog (list (list "family.lisp" (make-string 64 :initial-element #\a))))
                              (if (= role 2) (list :paired-run primary)
                                  (list :admitted t :replays 2 :replay-instances
                                        (loop for n from 1 to (length rows) collect (format nil "new-repeat-~D" n))))))))

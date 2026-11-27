@@ -750,12 +750,12 @@
   :cross-suite ((:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :esctest2 :where "esctest/tests cursor, erase, DECSET, DECSTBM, save/restore and reset modules" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100")
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100" :historical-only "dec-vt100/lines/erase-restores-single-width#ed-two: unobservable (assumes dec-vt100/lines/decdwl-halves-line-width, which came out fail); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004305Z-f995/dec-vt100" :outcome :unobservable :tier 1)
               (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :pass :tier 1)
-              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :unobservable :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1))
+              (:subject :xterm-102 :run "run-2026-11-15T221353Z" :outcome :unobservable :tier 1 :historical-only "every case assumption-skipped (assumes dec-vt100/lines/decdwl-halves-line-width, which came out fail); no execution evidence")
+              (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :unobservable :tier 1 :historical-only "only remaining entry (erase-restores-single-width) is assumption-skipped on this profile; other 67 superseded in round 2")
+              (:subject :xterm-420 :run "run-2026-11-15T221322Z" :max-level 1 :outcome :unobservable :tier 1 :historical-only "every case assumption-skipped (dec-vt100/lines/decdwl-halves-line-width fails); no observation, no I/O, 0 ms, so case-execution-evidence-p is false"))
   :status :verified
   :notes "M2c-1: refreshed references from current behaviour files; retained the independent source audit and cross-suite checks.")
 
@@ -779,7 +779,7 @@
   :cross-suite ((:suite :esctest2 :where "esctest/tests/decset.py test_DECSET_DECCOLM" :agrees t)
                 (:suite :vttest :where "main.c tst_movements/tst_screen, charsets.c, vt52.c and reports.c" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite.")
                 (:suite :libvterm :where "t/11state_movecursor, 12state_scroll, 13state_edit, 14state_encoding, 20state_wrapping, 22state_save, 26state_query, 27state_reset, 28state_dbl_wh and 30state_pen" :agrees :not-covered :notes "No matching independent assertion identified in the inspected sections; this is not a claim of exhaustive absence from the entire suite."))
-  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100")
+  :reference ((:subject :ghostty-vt :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100" :historical-only "dec-vt100/modes/deccolm-clears-screen-and-homes#homes-cursor: unobservable (assumes dec-vt100/modes/deccolm-selects-column-count, which came out fail); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004305Z-f995/dec-vt100" :outcome :unobservable :tier 1)
               (:subject :terminal-simulator-vt100 :run "run-m2c1-lnm-final-2026-11-15T222100Z" :outcome :unobservable :tier 1)
               (:subject :xterm-420 :run "run-2026-11-15T222125Z" :outcome :pass :tier 2 :superseded-by "pairs/2026-11-21T091504Z-a134/run")
@@ -856,7 +856,7 @@
   :reference ((:subject :ghostty-vt :run "run-2026-11-16T011123Z" :outcome :fail :tier 1 :superseded-by "references/2026-11-19T004305Z-f995/dec-vt100")
   (:subject :ghostty-vt :run "references/2026-11-19T004305Z-f995/dec-vt100" :outcome :fail :tier 1)
               (:subject :terminal-simulator-vt100 :run "run-2026-11-16T010750Z" :outcome :pass :tier 1)
-              (:subject :xterm-420 :run "run-2026-11-16T011128Z" :max-level 1 :outcome :not-applicable :tier 1))
+              (:subject :xterm-420 :run "run-2026-11-16T011128Z" :max-level 1 :outcome :not-applicable :tier 1 :historical-only "not-applicable by identity: subject identifies as dec-vt420 in dec-vt100 scope"))
   :status :verified
   :notes "Final-run review: fixed expectations remain unchanged. Explicitly configured non-VT100 identities are inapplicable to the native VT100 assertion, rather than failures of compatibility. The fresh firmware reference still passes; the unconfigured ghostty cross-check retains the strict mismatch.")
 

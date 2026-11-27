@@ -50,6 +50,10 @@ Captured on **xterm acting as a VT420**.
 
 Selected cold-run evidence: [alacritty--bracketed-paste](../../../../results/matrix/alacritty--bracketed-paste.md), [common-term--bracketed-paste](../../../../results/matrix/common-term--bracketed-paste.md), [foot--bracketed-paste](../../../../results/matrix/foot--bracketed-paste.md), [ghostty--bracketed-paste](../../../../results/matrix/ghostty--bracketed-paste.md), [kitty--bracketed-paste](../../../../results/matrix/kitty--bracketed-paste.md), [st--bracketed-paste](../../../../results/matrix/st--bracketed-paste.md), [urxvt--bracketed-paste](../../../../results/matrix/urxvt--bracketed-paste.md), [wezterm--bracketed-paste](../../../../results/matrix/wezterm--bracketed-paste.md), [xterm--bracketed-paste](../../../../results/matrix/xterm--bracketed-paste.md), [xterm--xterm](../../../../results/matrix/xterm--xterm.md), [xterm-102--bracketed-paste](../../../../results/matrix/xterm-102--bracketed-paste.md), [xterm-220--bracketed-paste](../../../../results/matrix/xterm-220--bracketed-paste.md), [xterm-220-8bit--bracketed-paste](../../../../results/matrix/xterm-220-8bit--bracketed-paste.md), [xterm-220-udk--bracketed-paste](../../../../results/matrix/xterm-220-udk--bracketed-paste.md), [xterm-320--bracketed-paste](../../../../results/matrix/xterm-320--bracketed-paste.md), [xterm-420--bracketed-paste](../../../../results/matrix/xterm-420--bracketed-paste.md), [xterm-420--xterm](../../../../results/matrix/xterm-420--xterm.md), [xterm-520--bracketed-paste](../../../../results/matrix/xterm-520--bracketed-paste.md), [xterm-525--bracketed-paste](../../../../results/matrix/xterm-525--bracketed-paste.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Functions using CSI, CSI ? Pm h, DECSET, Ps = 2 0 0 4, Set bracketed paste mode
@@ -59,4 +63,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`bracketed-paste/modes/bracketed-paste-mode-is-stored` · status verified · origin xterm · home `bracketed-paste` · sequences `?2004: CSI ?2004 h`</sub>
+<sub>`bracketed-paste/modes/bracketed-paste-mode-is-stored` · status Awaiting re-verification (recorded: verified) · origin xterm · home `bracketed-paste` · sequences `?2004: CSI ?2004 h`</sub>

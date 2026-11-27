@@ -1378,16 +1378,20 @@
                (setf (symbol-function 't::e2e-program-pin)
                      (lambda (program) (list :program program :store store)))
                (dolist (directory (list outside work))
-                 (let* ((process (sb-ext:run-program (namestring binary) '("-c" "read -r") :input :stream :directory directory
+                 (let* ((process (sb-ext:run-program (namestring binary) '("-c" "echo ready; read -r")
+                                                     :input :stream :output :stream :directory directory
                                                      :environment env :wait nil))
                         (context (t::make-e2e-context :pid (sb-ext:process-pid process) :work-directory work
                                                       :launch-prefix '("rio"))))
                    (unwind-protect
-                        (if (equal directory work)
-                            (is equal (namestring (truename binary)) (t::e2e-check-confined-terminal context))
-                            (progn
-                              (fail (t::e2e-check-confined-terminal context) t::protocol-error)
-                              (false (t::e2e-context-value context :confined-environment))))
+                        (progn
+                          (sb-ext:with-timeout 5
+                            (is equal "ready" (read-line (sb-ext:process-output process) nil nil)))
+                          (if (equal directory work)
+                              (is equal (namestring (truename binary)) (t::e2e-check-confined-terminal context))
+                              (progn
+                                (fail (t::e2e-check-confined-terminal context) t::protocol-error)
+                                (false (t::e2e-context-value context :confined-environment)))))
                      (sb-ext:process-kill process sb-posix:sigterm)
                      (sb-ext:process-wait process)
                      (sb-ext:process-close process)))))

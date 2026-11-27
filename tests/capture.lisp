@@ -21,6 +21,21 @@
     (true (t::evidence-item-p '(:kind :png :path "legacy.png")))
     (false (t::evidence-item-p '(:kind :png :path "a.png" :kind :png)))))
 
+(define-test animation-region-uses-captured-cell-pitch
+  :parent capture
+  (let ((dimensions '(:rows 24 :cols 80 :pixel-width 800 :pixel-height 240))
+        (flat '(:terminal :vt100 :reference-encoding :dec-vt100 :geometry (24 80)
+                :cell-size (10 20) :crop (5 5 800 480)))
+        (region '(:cells 10 34 10 41)))
+    (is equal '(330 180 80 20) (t::cell-region-pixels region (t::animation-cell-size dimensions flat)))
+    (is equal '(330 171 80 19)
+        (t::cell-region-pixels region (t::animation-cell-size '(:rows 24 :cols 80 :pixel-width 800 :pixel-height 456) nil)))
+    (dolist (mutation '((:crop (5 5 800 240)) (:geometry (25 80)) (:cell-size (10 10)) (:terminal :xterm)))
+      (let ((changed (copy-list flat)))
+        (setf (getf changed (first mutation)) (second mutation))
+        (fail (t::animation-cell-size dimensions changed))))
+    (fail (t::animation-cell-size '(:rows 24 :cols 80 :pixel-width 799 :pixel-height 240) flat))))
+
 (define-test controller-animation-wire-roundtrip
   :parent capture
   (let* ((options '(:frames 5 :interval-ms 20 :period-ms 40 :region (0 0 40 20)))

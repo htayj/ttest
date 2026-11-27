@@ -30,7 +30,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/bracketed-paste/modes/bracketed-paste-mode-is-stored/README.md)
 
-<sub>`bracketed-paste/modes/bracketed-paste-mode-is-stored` · status verified · tests `bracketed-paste/modes/bracketed-paste-mode-is-stored#demo` ✅</sub>
+<sub>`bracketed-paste/modes/bracketed-paste-mode-is-stored` · status Awaiting re-verification (recorded: verified) · tests `bracketed-paste/modes/bracketed-paste-mode-is-stored#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -59,8 +59,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| bracketed-paste | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| bracketed-paste (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -68,8 +68,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| bracketed-paste | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| bracketed-paste (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

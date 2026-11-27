@@ -30,6 +30,10 @@ Captured on **kitty in an isolated X11 window**.
 
 Selected cold-run evidence: [kitty--kitty](../../../../results/matrix/kitty--kitty.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [kitty miscellaneous protocol extensions](https://sw.kovidgoyal.net/kitty/misc-protocol/), Unversioned upstream page, retrieved 2026-11-16; Independent control of bold and faint SGR properties — Independent control of bold and faint SGR properties; SGR 221 and 222

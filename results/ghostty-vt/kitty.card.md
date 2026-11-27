@@ -29,7 +29,7 @@ The newest results recorded outcomes for 30 behaviours: 26 pass, 2 fail, 1 unsup
 | ✅ pass | [Saving settings with a temporary empty mask](#kitty-keyboard-protocol-keyboard-push-default-zero) | A program can save the current keyboard settings and temporarily turn all extra features off. |
 | ✅ pass | [Reading the current keyboard settings](#kitty-keyboard-protocol-keyboard-query-current-flags) | Programs can ask which keyboard features are enabled without changing them. |
 | ✅ pass | [Reporting when Escape is released](#kitty-keyboard-protocol-keyboard-release-event) | A program can ask when a key is released, not just when it is pressed. |
-| ✅ pass | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | A program can distinguish a held key repeating from its first press. |
+| ✅ pass | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | Holding Escape sends a first press, then repeats, then a release. |
 | ✅ pass | [Replacing keyboard settings](#kitty-keyboard-protocol-keyboard-replace-flags) | A program can replace its keyboard settings instead of adding to them. |
 | ✅ pass | [Resetting settings after popping past saved levels](#kitty-keyboard-protocol-keyboard-stack-underflow) | Restoring more saved keyboard settings than exist should turn all extra features off. |
 | ❔ unobservable | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
@@ -1252,9 +1252,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 ## ✅ Distinguishing a repeated key from its first press
 
-A program can distinguish a held key repeating from its first press. The demo requests one Escape repeat followed by release; the expected event numbers are 2 and 3. This requires a repeat injection route, which the real Kitty adapter does not currently provide.
+Holding Escape sends a first press, then repeats, then a release. With event types enabled a program can tell them apart. The library cross-check encodes explicit events; it does not measure a physical hold.
 
-**What you should see:** The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. On an unavailable repeat route the observation must say unavailable; on the library route the final displayed bytes include both the repeat and the release.
+**What you should see:** The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
 ![Distinguishing a repeated key from its first press on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T203015Z-675e/run.lisp.evidence/kitty-keyboard-protocol/keyboard/repeat-event--demo.svg)
 

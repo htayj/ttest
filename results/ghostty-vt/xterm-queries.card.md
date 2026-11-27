@@ -71,7 +71,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-queries/checksum/xtchecksum-bit-one-stops-negation/README.md)
 
-<sub>`xterm-queries/checksum/xtchecksum-bit-one-stops-negation` · status verified · tests `xterm-queries/checksum/xtchecksum-bit-one-stops-negation#plain-total` 🚫, `xterm-queries/checksum/xtchecksum-bit-one-stops-negation#demo` 🚫</sub>
+<sub>`xterm-queries/checksum/xtchecksum-bit-one-stops-negation` · status Awaiting re-verification (recorded: verified) · tests `xterm-queries/checksum/xtchecksum-bit-one-stops-negation#plain-total` 🚫, `xterm-queries/checksum/xtchecksum-bit-one-stops-negation#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -136,7 +136,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/xterm-queries/queries/xtversion-reports-name-and-version/README.md)
 
-<sub>`xterm-queries/queries/xtversion-reports-name-and-version` · status verified · tests `xterm-queries/queries/xtversion-reports-name-and-version#no-parameter` ✅, `xterm-queries/queries/xtversion-reports-name-and-version#zero-parameter` ✅, `xterm-queries/queries/xtversion-reports-name-and-version#demo` ✅</sub>
+<sub>`xterm-queries/queries/xtversion-reports-name-and-version` · status Awaiting re-verification (recorded: verified) · tests `xterm-queries/queries/xtversion-reports-name-and-version#no-parameter` ✅, `xterm-queries/queries/xtversion-reports-name-and-version#zero-parameter` ✅, `xterm-queries/queries/xtversion-reports-name-and-version#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -203,7 +203,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-queries/queries/xtgettcap-answers-known-capability/README.md)
 
-<sub>`xterm-queries/queries/xtgettcap-answers-known-capability` · status verified · tests `xterm-queries/queries/xtgettcap-answers-known-capability#colours` 🚫, `xterm-queries/queries/xtgettcap-answers-known-capability#terminal-name` 🚫, `xterm-queries/queries/xtgettcap-answers-known-capability#demo` 🚫</sub>
+<sub>`xterm-queries/queries/xtgettcap-answers-known-capability` · status Awaiting re-verification (recorded: verified) · tests `xterm-queries/queries/xtgettcap-answers-known-capability#colours` 🚫, `xterm-queries/queries/xtgettcap-answers-known-capability#terminal-name` 🚫, `xterm-queries/queries/xtgettcap-answers-known-capability#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -272,7 +272,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-queries/queries/xtgettcap-rejects-unknown-capability/README.md)
 
-<sub>`xterm-queries/queries/xtgettcap-rejects-unknown-capability` · status verified · tests `xterm-queries/queries/xtgettcap-rejects-unknown-capability#unknown-name` 🚫, `xterm-queries/queries/xtgettcap-rejects-unknown-capability#demo` 🚫</sub>
+<sub>`xterm-queries/queries/xtgettcap-rejects-unknown-capability` · status Awaiting re-verification (recorded: verified) · tests `xterm-queries/queries/xtgettcap-rejects-unknown-capability#unknown-name` 🚫, `xterm-queries/queries/xtgettcap-rejects-unknown-capability#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -341,7 +341,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-queries/queries/xtreportsgr-reports-common-attributes/README.md)
 
-<sub>`xterm-queries/queries/xtreportsgr-reports-common-attributes` · status verified · tests `xterm-queries/queries/xtreportsgr-reports-common-attributes#shared-attributes` 🚫, `xterm-queries/queries/xtreportsgr-reports-common-attributes#nothing-in-common` 🚫, `xterm-queries/queries/xtreportsgr-reports-common-attributes#demo` 🚫</sub>
+<sub>`xterm-queries/queries/xtreportsgr-reports-common-attributes` · status Awaiting re-verification (recorded: verified) · tests `xterm-queries/queries/xtreportsgr-reports-common-attributes#shared-attributes` 🚫, `xterm-queries/queries/xtreportsgr-reports-common-attributes#nothing-in-common` 🚫, `xterm-queries/queries/xtreportsgr-reports-common-attributes#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -373,8 +373,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-queries | — (1/5, n<10) | 100% (5/5) | 5 | 1 | 0 | 0 | 4 | 0 | 0 | 0 |
-| xterm-queries (own) | — (1/5, n<10) | 100% (5/5) | 5 | 1 | 0 | 0 | 4 | 0 | 0 | 0 |
+| xterm-queries | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-queries (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Provisional set
 
@@ -382,8 +382,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-queries | — (1/5, n<10) | 100% (5/5) | 5 | 1 | 0 | 0 | 4 | 0 | 0 | 0 |
-| xterm-queries (own) | — (1/5, n<10) | 100% (5/5) | 5 | 1 | 0 | 0 | 4 | 0 | 0 | 0 |
+| xterm-queries | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-queries (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

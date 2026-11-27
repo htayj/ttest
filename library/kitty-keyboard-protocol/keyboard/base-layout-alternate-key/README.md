@@ -1,0 +1,32 @@
+# A shortcut can report its US key position
+
+Changing the active layout changes which letter the key produces. The demo holds Ctrl and taps the US Y position while German is active. The report gives both letters, even though Shift is not held.
+
+## What you should see
+
+The first byte line shows Kitty's expected report: 122 names lowercase Z and 121 names lowercase Y. The empty slot between the two colons means there is no shifted letter. The second line shows what the terminal actually sent. ESC names the escape byte.
+
+## The original
+
+No exemplar has been captured yet; it will come from **kitty in an isolated X11 window**.
+
+*Caveat:* Kitty uses an owned virtual display with German in the second keyboard group, not physical hardware.
+
+## How scored terminals did
+
+No whole-standard score is shown for this behaviour.
+
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
+## Sources
+
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Report alternate keys
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Key codes
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`kitty-keyboard-protocol/keyboard/base-layout-alternate-key` · status draft · origin kitty · home `kitty-keyboard-protocol` · sequences `KITTY-KEYBOARD-FLAGS: CSI =flags;mode u`</sub>

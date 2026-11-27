@@ -90,7 +90,7 @@
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-22T032414Z-44f2/run")
               (:subject :xterm-420 :run "pairs/2026-11-22T032414Z-44f2/run" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420" :historical-only "dec-vt420/geometry/decsnls-sets-lines-per-screen#twenty-four-then-thirty-six: unobservable (assumes dec-vt420/reports/decrqde-reports-displayed-extent, which came out unsupported); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
@@ -102,7 +102,7 @@
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
   :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :pass :tier 1 :superseded-by "pairs/2026-11-22T032414Z-44f2/run")
               (:subject :xterm-420 :run "pairs/2026-11-22T032414Z-44f2/run" :max-level 4 :outcome :pass :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420" :historical-only "dec-vt420/level/decscl-sixty-four-selects-level-four#level-four: unobservable (assumes dec-vt320/reports/decrqss-reports-conformance-level, which came out unobservable); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :verified-provisional)
 
@@ -232,8 +232,8 @@
   :cross-suite ((:suite :esctest2 :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :not-applicable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :not-applicable :tier 1 :historical-only "not-applicable before any byte: DECRQM says ?64 is permanently reset (4); original-hardware page coverage is a separate C8 gap, not an xterm successor.")
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420" :historical-only "dec-vt420/pages/np-moves-to-home-of-next-page#home-of-next-page: unobservable (assumes dec-vt420/reports/decxcpr-reports-page, which came out unsupported); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :draft)
 
@@ -243,8 +243,8 @@
   :cross-suite ((:suite :esctest2 :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :vttest :where "No direct matching assertion found in the inspected suite" :agrees :not-covered)
                 (:suite :libvterm :where "No direct matching assertion found in the inspected suite" :agrees :not-covered))
-  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :not-applicable :tier 1)
-              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420")
+  :reference ((:subject :xterm-420 :run "run-2026-11-15T220017Z" :max-level 4 :outcome :not-applicable :tier 1 :historical-only "not-applicable before any byte: DECRQM says ?64 is permanently reset (4); original-hardware page coverage is a separate C8 gap, not an xterm successor.")
+              (:subject :ghostty-vt :run "run-2026-11-15T220109Z" :outcome :unobservable :tier 1 :superseded-by "references/2026-11-19T004326Z-c3a7/dec-vt420" :historical-only "dec-vt420/pages/pp-moves-to-home-of-preceding-page#home-of-preceding-page: unobservable (assumes dec-vt420/reports/decxcpr-reports-page, which came out unsupported); unchanged pinned library prerequisite/detection blocks the authored cases. Reopen only with a demonstrated observer error or an independently reviewed scope change.")
   (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :unobservable :tier 1))
   :status :draft)
 
@@ -314,7 +314,7 @@
   (:subject :ghostty-vt :run "references/2026-11-19T004326Z-c3a7/dec-vt420" :outcome :fail :tier 2)
               (:subject :xterm-520 :run "run-2026-11-16T001530Z" :max-level 5 :outcome :pass :tier 2 :superseded-by "pairs/2026-11-22T211236Z-b63d/run")
               (:subject :xterm-520 :run "pairs/2026-11-22T211236Z-b63d/run" :max-level 5 :outcome :pass :tier 2)
-              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :unobservable :tier 1)
+              (:subject :xterm-525 :run "run-2026-11-16T001917Z" :max-level 5 :outcome :unobservable :tier 1 :historical-only "every case assumption-skipped (dec-vt220/erase/decsed-skips-protected-cells refused-by-policy (DECRQCRA)); no observation, no I/O, 0 ms, so case-execution-evidence-p is false")
               (:subject :ghostty-vt :run "run-2026-11-16T002256Z" :outcome :fail :tier 2 :superseded-by "references/2026-11-19T004334Z-19fd/dec-vt520")
   (:subject :ghostty-vt :run "references/2026-11-19T004334Z-19fd/dec-vt520" :outcome :fail :tier 2))
   :status :verified-provisional)

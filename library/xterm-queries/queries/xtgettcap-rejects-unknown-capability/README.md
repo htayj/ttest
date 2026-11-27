@@ -34,6 +34,10 @@ Captured on **xterm acting as a VT420**.
 
 Selected cold-run evidence: [xterm--xterm](../../../../results/matrix/xterm--xterm.md), [xterm-420--xterm](../../../../results/matrix/xterm-420--xterm.md), [xterm-420--xterm-queries](../../../../results/matrix/xterm-420--xterm-queries.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
 ## Sources
 
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — Device-Control functions, DCS + q Pt ST, Request Termcap/Terminfo String (XTGETTCAP), "DCS 0 + r ST for invalid requests"
@@ -42,4 +46,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`xterm-queries/queries/xtgettcap-rejects-unknown-capability` · status verified · origin xterm · home `xterm-queries` · sequences `DCS +qPt ST`</sub>
+<sub>`xterm-queries/queries/xtgettcap-rejects-unknown-capability` · status Awaiting re-verification (recorded: verified) · origin xterm · home `xterm-queries` · sequences `DCS +qPt ST`</sub>

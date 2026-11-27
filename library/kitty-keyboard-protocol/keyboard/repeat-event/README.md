@@ -1,10 +1,10 @@
 # Distinguishing a repeated key from its first press
 
-A program can distinguish a held key repeating from its first press. The demo requests one Escape repeat followed by release; the expected event numbers are 2 and 3. This requires a repeat injection route, which the real Kitty adapter does not currently provide.
+Holding Escape sends a first press, then repeats, then a release. With event types enabled a program can tell them apart. The library cross-check encodes explicit events; it does not measure a physical hold.
 
 ## What you should see
 
-The Gesture line names the injected key action. Expected escaped bytes spells out the invisible input; Observed escaped bytes must show the captured input, not a PASS word. On an unavailable repeat route the observation must say unavailable; on the library route the final displayed bytes include both the repeat and the release.
+The Gesture line says to hold Escape once. The observed bytes start with ESC \[ 27 u (or an explicit first press), followed by one or more reports ending in :2u and a final :3u. The number of repeats can vary. On the repeat-off control there are none.
 
 ## The original
 
@@ -38,6 +38,10 @@ No exemplar has been captured yet; it will come from **kitty in an isolated X11 
 | [xterm acting as a colour VT525](../../../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event)<br><sub>Earlier runs: [2026-11-18T202146Z-c855](../../../../results/xterm-525/pairs/2026-11-18T202146Z-c855/run.lisp.card.md)</sub> | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ❔ unobservable | <a href="../../../../results/xterm-525/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-repeat-event"><img src="../../../../results/xterm-525/pairs/2026-11-18T202211Z-5768/run.lisp.evidence/2026-11-18T202211Z-5768/1/1/captures/kitty-keyboard-protocol-keyboard-repeat-event--demo.png" alt="screenshot demo" width="240"></a> |
 
 Selected cold-run evidence: [alacritty--kitty-keyboard-protocol](../../../../results/matrix/alacritty--kitty-keyboard-protocol.md), [common-term--kitty-keyboard-protocol](../../../../results/matrix/common-term--kitty-keyboard-protocol.md), [foot--kitty-keyboard-protocol](../../../../results/matrix/foot--kitty-keyboard-protocol.md), [ghostty--kitty-keyboard-protocol](../../../../results/matrix/ghostty--kitty-keyboard-protocol.md), [kitty--kitty](../../../../results/matrix/kitty--kitty.md), [kitty--kitty-keyboard-protocol](../../../../results/matrix/kitty--kitty-keyboard-protocol.md), [st--kitty-keyboard-protocol](../../../../results/matrix/st--kitty-keyboard-protocol.md), [urxvt--kitty-keyboard-protocol](../../../../results/matrix/urxvt--kitty-keyboard-protocol.md), [wezterm--kitty-keyboard-protocol](../../../../results/matrix/wezterm--kitty-keyboard-protocol.md), [xterm--kitty-keyboard-protocol](../../../../results/matrix/xterm--kitty-keyboard-protocol.md), [xterm-102--kitty-keyboard-protocol](../../../../results/matrix/xterm-102--kitty-keyboard-protocol.md), [xterm-220--kitty-keyboard-protocol](../../../../results/matrix/xterm-220--kitty-keyboard-protocol.md), [xterm-220-8bit--kitty-keyboard-protocol](../../../../results/matrix/xterm-220-8bit--kitty-keyboard-protocol.md), [xterm-220-udk--kitty-keyboard-protocol](../../../../results/matrix/xterm-220-udk--kitty-keyboard-protocol.md), [xterm-320--kitty-keyboard-protocol](../../../../results/matrix/xterm-320--kitty-keyboard-protocol.md), [xterm-420--kitty-keyboard-protocol](../../../../results/matrix/xterm-420--kitty-keyboard-protocol.md), [xterm-520--kitty-keyboard-protocol](../../../../results/matrix/xterm-520--kitty-keyboard-protocol.md), [xterm-525--kitty-keyboard-protocol](../../../../results/matrix/xterm-525--kitty-keyboard-protocol.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
 
 ## Sources
 

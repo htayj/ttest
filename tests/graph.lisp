@@ -502,7 +502,16 @@
                            (or (uiop:string-prefix-p "dec-vt52/" id)
                                (string= id "dec-vt100/modes/deccolm-selects-column-count")))
                         (eff-ids catalog :dec-vt102))
-        (eff-ids catalog :linux-console :bindings '(:kernel "6.1")))))
+        (remove-if (lambda (id)
+                     (member id '("linux-console/reports/da1-identifies-vt102"
+                                  "linux-console/palette/osc-p-sets-palette-entry"
+                                  "linux-console/palette/osc-r-resets-palette"
+                                  "linux-console/cursor/softcursor-parameters"
+                                  "linux-console/keyboard/f1-f5-bracket-forms"
+                                  "linux-console/sgr/sgr-10-11-12-mapping"
+                                  "linux-console/setterm/csi-bracket-controls"
+                                  "linux-console/colour/rgb-quantised-to-palette") :test #'equal))
+                   (eff-ids catalog :linux-console :bindings '(:kernel "6.1"))))))
 
 (define-test (graph integrated-spine-exclusions)
   (let ((catalog (t::load-catalog))
@@ -578,3 +587,120 @@
                     "DECDLDA" "DECECM" "DECFWM" "DECHWUM" "DECPS" "DECRPL"
                     "DECSEST" "DECSIN" "DECSPMA" "DECSZS" "DECSSL"))
       (false (t::registry-entry catalog name)))))
+
+(define-test (graph linux-console-subject-gates)
+  (let* ((catalog (t::load-catalog))
+         (groups '(("linux-console/paste/mode-2004-is-stored#demo"
+                    "linux-console/paste/paste-wrapped-when-enabled#demo"
+                    "linux-console/paste/paste-unwrapped-when-disabled#demo")
+                   ("linux-console/alt-screen/1049-clears-alternate-screen-on-entry#demo"
+                    "linux-console/alt-screen/1049-restores-visible-screen-on-exit#demo"
+                    "linux-console/alt-screen/1049-saves-and-restores-cursor#demo")
+                   ("linux-console/colour/colon-rgb-foreground#demo"
+                    "linux-console/colour/colon-rgb-background#demo")))
+         (private '("linux-console/reports/da1-identifies-vt102#demo"
+                    "linux-console/palette/osc-p-sets-palette-entry#demo"
+                    "linux-console/palette/osc-r-resets-palette#demo"
+                    "linux-console/cursor/softcursor-parameters#demo"
+                    "linux-console/keyboard/f1-f5-bracket-forms#demo"
+                    "linux-console/sgr/sgr-10-11-12-mapping#demo"
+                    "linux-console/setterm/csi-bracket-controls#underline-colour"
+                    "linux-console/setterm/csi-bracket-controls#half-intensity-colour"
+                    "linux-console/setterm/csi-bracket-controls#demo"
+                    "linux-console/colour/rgb-quantised-to-palette#demo"))
+         (gated (apply #'append groups)))
+    (loop for group in groups for name in '("?2004" "?1049" "SGR") do
+      (dolist (id group)
+        (is equal (list name) (t::behaviour-function-names (t::find-behaviour catalog (subseq id 0 (position #\# id)))))))
+    (is equal '("linux-console-5.15" "linux-console-6.16" "linux-console-6.18" "linux-console-7.1")
+        (sort (loop for subject being the hash-values of (t::catalog-subjects catalog)
+                    when (member "linux-console" (t::subject-declared-claims subject) :test #'equal)
+                      collect (t::subject-id subject)) #'string<))
+    (loop for (line release) in '(("5.15" "5.15.226") ("6.16" "6.16.0") ("6.18" "6.18.0") ("7.1" "7.1.0"))
+          for count from 0
+          for subject = (t::find-subject catalog (format nil "linux-console-~A" line))
+          for bindings = (t::subject-claim-bindings subject :linux-console)
+          for expected = (append private (apply #'append (subseq groups 0 count)))
+          for ids = (loop for entry in (t::effective-behaviours catalog :linux-console :bindings bindings)
+                          append (mapcar #'t::ttest-case-id (t::resolved-tests entry)))
+          do (is equal release (t::subject-version subject))
+             (is equal (list :kernel line) bindings)
+             (is eq :linux-vt (getf (t::subject-config subject) :backend))
+             (is eq :fbcon (getf (t::subject-config subject) :render-profile))
+             (is equal '(48 128) (getf (t::subject-config subject) :geometry))
+             (is equal (sort (copy-list expected) #'string<)
+                 (sort (loop for id in ids
+                             when (uiop:string-prefix-p "linux-console/" id) collect id) #'string<))
+             (false (some (lambda (id) (or (uiop:string-prefix-p "bracketed-paste/" id)
+                                         (uiop:string-prefix-p "xterm-alt-screen/" id)
+                                         (uiop:string-prefix-p "itu-t416-sgr-color/" id))) ids))
+             (dolist (id (append private gated))
+               (fail (t::selected-case-entry catalog :linux-console id :bindings bindings) 't::protocol-error)
+               (if (member id expected :test #'equal)
+                   (progn
+                     (is equal (if (uiop:string-prefix-p "linux-console/setterm/csi-bracket-controls#" id)
+                                   (sort (remove-if-not (lambda (x) (uiop:string-prefix-p "linux-console/setterm/" x))
+                                                        (copy-list private)) #'string<)
+                                   (list id))
+                         (sort (mapcar (lambda (case) (getf case :id))
+                                       (t::e2e-resolve-cases catalog :linux-console :subject subject
+                                                             :include-draft t :selected id)) #'string<))
+                     (is equal id (t::ttest-case-id (first (t::resolved-tests
+                                                          (t::selected-case-entry catalog :linux-console id
+                                                                                  :include-draft t :bindings bindings))))))
+                   (progn
+                     (fail (t::e2e-resolve-cases catalog :linux-console :subject subject :include-draft t :selected id)
+                           't::protocol-error)
+                     (fail (t::selected-case-entry catalog :linux-console id :include-draft t :bindings bindings)
+                           't::protocol-error)))))))
+
+(define-test (graph bell-output-selection)
+  (let* ((catalog (t::load-catalog))
+         (cr "ecma-48/controls/cr-moves-to-line-home")
+         (lf "ecma-48/controls/lf-moves-to-following-line")
+         (narrow-lf "ecma-48/controls/lf-ends-retained-line")
+         (bs "plan9-rio-text/output/backspace-deletes-preceding-rune")
+         (wrap "dumb/output/auto-margin-wraps")
+         (unknown "dumb/output/unknown-controls-have-no-effect"))
+    (is equal (list wrap unknown) (mapcar #'t::behaviour-id (t::own-behaviours catalog "dumb")))
+    (dolist (standard '(:dumb :telnet-nvt))
+      (let ((ids (eff-ids catalog standard)))
+        (dolist (id (list wrap unknown cr lf)) (true (member id ids :test #'equal)))
+        (false (member narrow-lf ids :test #'equal))))
+    (dolist (release '("4e" "9front"))
+      (let ((ids (eff-ids catalog :plan9-rio-text :bindings (list :release release))))
+        (true (member bs ids :test #'equal))
+        (false (member wrap ids :test #'equal))
+        (false (some (lambda (id) (uiop:string-prefix-p "plan9-utf/" id)) ids))))
+    (is = 0 (length (eff-ids catalog :plan9-utf :bindings '(:era "early"))))
+    (is = 4 (length (eff-ids catalog :plan9-utf :bindings '(:era "late"))))
+    (loop for (subject profile slugs) in
+          '((:plan9port-9term :plan9port-rio-text (:demo :multibyte :bare-at-start))
+            (:acme-win :plan9port-win-text (:demo :win-multibyte))) do
+      (let* ((record (t::find-subject catalog subject))
+             (bindings (t::subject-claim-bindings record profile))
+             (entries (t::effective-behaviours catalog profile :bindings bindings))
+             (ids (eff-ids catalog profile :bindings bindings))
+             (row (find bs entries :test #'equal :key (lambda (entry) (t::behaviour-id (t::resolved-behaviour entry))))))
+        (is equal '("plan9port" "late" "plan9port")
+            (mapcar (lambda (key) (getf bindings key)) '(:implementation :era :text-fixture)))
+        (false (getf bindings :release))
+        (dolist (id (list wrap unknown narrow-lf)) (true (member id ids :test #'equal)))
+        (dolist (id (list cr lf)) (false (member id ids :test #'equal)))
+        (is = 4 (count-if (lambda (id) (uiop:string-prefix-p "plan9-utf/" id)) ids))
+        (is equal slugs (mapcar #'t::ttest-case-slug (t::resolved-tests row)))
+        (is equal "research-muxterm" (t::behaviour-origin (t::resolved-behaviour row)))
+        (false (t::exemplar-system (t::resolved-exemplar row)))
+        (true (t::selected-case-entry catalog profile (concatenate 'string narrow-lf "#demo")
+                                      :include-draft t :bindings bindings))))
+    (dolist (id (list cr lf narrow-lf "ecma-48/controls/bel-alert-in-text-window"))
+      (is equal "ecma-48" (t::behaviour-origin (t::find-behaviour catalog id))))
+    (maphash (lambda (id subject)
+               (unless (member id '("plan9port-9term" "acme-win") :test #'equal)
+                 (dolist (claim (t::subject-declared-claims subject))
+                   (let ((ids (eff-ids catalog claim :bindings (t::subject-claim-bindings subject claim))))
+                     (false (some (lambda (id)
+                                    (or (member id (list wrap unknown narrow-lf) :test #'equal)
+                                        (uiop:string-prefix-p "plan9-utf/" id)
+                                        (uiop:string-prefix-p "plan9-rio-text/" id))) ids))))))
+             (t::catalog-subjects catalog))))
