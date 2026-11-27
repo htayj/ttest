@@ -165,8 +165,9 @@
            (loop for (id . outcome) in outcomes
                  for behaviour = (gethash id (catalog-behaviours catalog))
                  for overridden-in = (cdr (assoc id overridden :test #'string=))
+                 for source = (cdr (assoc id sources :test #'equal))
                  for coverage = (when (and behaviour (behaviour-required-rows behaviour))
-                                  (row-family-coverage behaviour (or (getf (cdr (assoc id sources :test #'equal)) :run) run)))
+                                  (row-family-coverage behaviour (or (getf source :run) run)))
                  for (status recorded) = (when behaviour (multiple-value-list (effective-status catalog behaviour overridden-in)))
                  collect (list* :id id
                                 :home (and behaviour (behaviour-home behaviour))
@@ -182,6 +183,8 @@
                                          (loop for result in (behaviour-results run id)
                                                append (result-visual result)))
                                 :row-coverage coverage
+                                :partial-family (and coverage (member id (getf source :incomplete-families) :test #'equal))
+                                :row-notes (and coverage (getf source :row-notes))
                                 :results (behaviour-results run id)
                                 :unmet-assumptions (recorded-unmet-assumptions catalog behaviour (behaviour-results run id)
                                                                       prerequisite-outcomes overridden)
@@ -272,7 +275,8 @@
                      probe))))
 
 (defun counted-scorecard-entries (behaviours)
-  (remove-if (lambda (entry) (every #'uncounted-scaled-result-p (getf entry :results))) behaviours))
+  (remove-if (lambda (entry) (or (getf entry :partial-family)
+                                 (every #'uncounted-scaled-result-p (getf entry :results)))) behaviours))
 
 (defun score-run (run catalog &key sources)
   (check-run-backend run catalog)
@@ -1267,7 +1271,13 @@
        (list (list :paragraph (inlines '(:strong "What you should see:") " " (getf entry :you-should-see)))))
      (evidence-blocks results (format nil "~A on ~A" (entry-title entry) subject-title)
                       card-directory directory (drawn-evidence-caption info))
+     (let ((notes (loop for result in results
+                        for note = (cdr (assoc (result-test-id result) (getf entry :row-notes) :test #'equal))
+                        when note collect (list result (inlines note)))))
+       (when notes (list (test-lines-block notes))))
      (problem-blocks entry)
+     (when (getf entry :partial-family)
+       (list (list :paragraph (inlines "The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score."))))
      (when (getf entry :row-coverage)
        (list (list :paragraph (inlines (row-coverage-text (getf entry :row-coverage))))))
      (glyph-card-blocks results)

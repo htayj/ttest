@@ -1,0 +1,21 @@
+ttest scorecard: contour 0.8.0.9335 against kitty-keyboard-protocol
+run 2026-11-27T050623Z-1138  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?65;1;3;4;7;9;18;21;22;29;52;314c  DA2 >65;800;0c  XTVERSION contour 0.8.0  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;1;3;4;7;9;18;21;22;29;52;314c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("1200;DejaVu Sans Mono;auto;auto;auto;emoji"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-keyboard-protocol      —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-keyboard-protocol      — (0/1, n<10)      50% (1/2)            2     0     1     0     0     1     0     0
+  kitty-keyboard-protocol (own) — (0/1, n<10)      50% (1/2)            2     0     1     0     0     1     0     0
+
+behaviours
+  unobservable     kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence draft
+    Rows expected: 18. Stimuli admitted: 8. Stimuli proven delivered: 8. Rows matched: 2.
+  fail             kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix draft
+    Rows expected: 47. Stimuli admitted: 64. Stimuli proven delivered: 64. Rows matched: 0.

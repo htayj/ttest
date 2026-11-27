@@ -1,0 +1,1 @@
+(:status :error :case "kitty-keyboard-protocol/keyboard/legacy-functional-editing-keys#delete" :instance "2026-11-27T092817Z-714f/1/1" :reason "Selected-case input or cleanup failed; scheduler aborted")

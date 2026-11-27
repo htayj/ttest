@@ -221,6 +221,20 @@
 (defun generation-target (path root run)
   (list :generation (root-relative path root) (run-subject run) (run-id run)))
 
+(defun keyboard-roster-blocks (catalog rows)
+  (when rows
+    (list (list :heading 2 (inlines "What happened to each selected keyboard case"))
+          (list :paragraph (inlines "A case can match twice without testing every key in its rule. A shortcut used by the terminal is not an encoding pass. Tests that could not send or observe the gesture have no byte verdict. The family result describes that pair."))
+          (list :table (mapcar #'inlines '("Rule and case" "Case result" "Why" "Family in this pair"))
+                (loop for row in rows for case = (getf row :case) for split = (position #\# case)
+                      for id = (subseq case 0 split) for behaviour = (find-behaviour catalog id)
+                      collect (list (inlines (list :link (list :behaviour id) (behaviour-plain-title behaviour)) " · " (subseq case (1+ split)))
+                                    (inlines (ecase (getf row :disposition) (:pass "Passed") (:fail "Failed") (:abort "Run stopped")
+                                                    (:consumed-by-shipped-binding "Used by a shortcut") (:non-voting "No verdict") (:unobservable "Not observable")))
+                                    (inlines (getf row :reason))
+                                    (inlines (case (getf row :family) (:matched "Every required row matched") (:measured "Complete, with a mismatch")
+                                                   (:incomplete "Not fully measured") (:no-manifest "No required-row list") (otherwise "No pair")))))))))
+
 (defun acquisition-documents (catalog root)
   (let ((overrides (make-id-table)) (groups (make-hash-table :test 'equal)) (widths (make-hash-table :test 'equal))
         (lost-coverage (make-hash-table :test 'equal)))
@@ -260,7 +274,9 @@
                                                 (inlines " Repeat: " (acquisition-media rr path root))))
                                      (inlines (list :link card (run-id run))))
                                (gethash group groups)))))))
-    (let ((keys (sort (loop for k being the hash-keys of groups collect k) #'string<)))
+    (let* ((rosters (loop for path in (directory (merge-pathnames "results/keyboard-rosters/*.sexp" root))
+                          collect (cons (format nil "~A--kitty-keyboard-protocol" (pathname-name path)) (read-data-file path))))
+           (keys (sort (union (mapcar #'car rosters) (loop for k being the hash-keys of groups collect k) :test #'equal) #'string<)))
       (when keys
         (cons (cons "index" (make-document :title "Cold-run matrix"
                                            :blocks (list* (list :heading 1 (inlines "Cold-run matrix"))
@@ -273,7 +289,8 @@
                                                    :blocks (list* (list :heading 1 (inlines k))
                                                                   (verification-freshness-block)
                                                                   (list :paragraph (inlines "Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run."))
-                                                                  (append (loop for sections in (reverse (gethash k lost-coverage)) append sections)
+                                                                  (append (keyboard-roster-blocks catalog (cdr (assoc k rosters :test #'equal)))
+                                                                          (loop for sections in (reverse (gethash k lost-coverage)) append sections)
                                                                           (acquisition-width-blocks (gethash k widths) catalog)
                                                                           (acquisition-tables (gethash k groups))))))))))))
 

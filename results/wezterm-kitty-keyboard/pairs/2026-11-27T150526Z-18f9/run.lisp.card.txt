@@ -1,0 +1,21 @@
+ttest scorecard: wezterm-kitty-keyboard 0-unstable-2026-11-08 against kitty-keyboard-protocol
+run 2026-11-27T150526Z-18f9  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog uncommitted
+probe: DA1 ?65;4;6;18;22;52c  DA2 >1;277;0c  XTVERSION WezTerm 0-unstable-2026-11-08  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;4;6;18;22;52c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-keyboard-protocol      —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-keyboard-protocol      — (0/2, n<10)      100% (2/2)           2     0     2     0     0     0     0     0
+  kitty-keyboard-protocol (own) — (0/2, n<10)      100% (2/2)           2     0     2     0     0     0     0     0
+
+behaviours
+  fail             kitty-keyboard-protocol/keyboard/functional-key-codes draft
+    Rows expected: 65. Stimuli admitted: 6. Stimuli proven delivered: 6. Rows matched: 0.
+  fail             kitty-keyboard-protocol/keyboard/keypad-distinct-identity draft
+    Rows expected: 18. Stimuli admitted: 5. Stimuli proven delivered: 5. Rows matched: 0.

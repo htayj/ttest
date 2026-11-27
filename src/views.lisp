@@ -45,7 +45,8 @@
           (let ((entry (gethash (behaviour-id behaviour) by-id)))
             (when entry
               (remhash (behaviour-id behaviour) by-id)
-              (push (list (if (every #'uncounted-scaled-result-p (getf entry :results))
+              (push (list (if (or (getf entry :partial-family)
+                                  (every #'uncounted-scaled-result-p (getf entry :results)))
                               :unobservable (getf entry :outcome))
                           (behaviour-required behaviour)) measured))))))
     (let* ((row (score-row id measured))
@@ -53,6 +54,7 @@
            (outside (loop for entry being the hash-values of by-id
                           count (and (member (getf entry :status) statuses)
                                      (or (not (eq projection :own)) (equal id (getf entry :row)))
+                                     (not (getf entry :partial-family))
                                      (notevery #'uncounted-scaled-result-p (getf entry :results))))))
       (list :selected selected :not-applicable na :never-run (- selected n)
             :indeterminate (- n na definite) :definite definite :pass (getf row :pass)

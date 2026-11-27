@@ -10,7 +10,7 @@
   :sources ((:doc :kitty-keyboard-protocol-doc :where "Disambiguate escape codes")
             (:doc :kitty-keyboard-protocol-doc :where "Legacy text keys")
             (:doc :kitty-keyboard-protocol-doc :where "Legacy functional keys"))
-  :status :draft
+  :status :verified
   :required-rows (:escape :i :semicolon :digit-3 :space :enter :tab :backspace)
   :tests ((test :slug :escape :kind :input
           :setup ((:send (:csi "?1" #\l) (:csi "=0" #\u)))

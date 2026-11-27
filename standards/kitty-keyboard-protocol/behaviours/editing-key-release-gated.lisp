@@ -9,7 +9,7 @@
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-keyboard-protocol-doc :where "Report event types")
             (:doc :kitty-keyboard-protocol-doc :where "Report all keys as escape codes"))
-  :status :draft
+  :status :verified
   :required-rows (:enter :tab :backspace)
   :tests ((test :slug :enter :kind :input
           :setup ((:send (:csi "?1" #\l) (:csi "=0" #\u)))

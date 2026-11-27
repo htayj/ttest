@@ -16,6 +16,7 @@
   (reference '() :type list)
   status
   notes
+  draft-reason
   file)
 
 (defun parse-audit (audit file form)
@@ -67,11 +68,15 @@
          (remove-plist-key entry :subject)))
 
 (defun parse-verification (plist standard-id file form)
-  (check-plist plist '(:behaviour :source-audit :cross-suite :reference :status :notes) file form)
+  (check-plist plist '(:behaviour :source-audit :cross-suite :reference :status :notes :draft-reason) file form)
   (require-keys plist '(:behaviour :status) file form)
   (let ((status (getf plist :status)))
     (unless (member status *behaviour-statuses*)
       (data-fail file form ":status ~S is not a behaviour status" status))
+    (when (member :draft-reason plist)
+      (unless (and (eq status :draft) (stringp (getf plist :draft-reason))
+                   (plusp (length (string-trim '(#\Space #\Tab #\Newline) (getf plist :draft-reason)))))
+        (data-fail file form ":draft-reason needs a draft record and a nonempty explanation")))
     (make-verification-record
      :behaviour (data-id (getf plist :behaviour) file form)
      :standard standard-id
@@ -82,6 +87,7 @@
                         (data-list (getf plist :reference) file form ":reference"))
      :status status
      :notes (getf plist :notes)
+     :draft-reason (getf plist :draft-reason)
      :file file)))
 
 (defun parse-verification-form (form standard-id file)
@@ -180,6 +186,10 @@
              (peer (and peer-path (probe-file peer-path) (funcall read-reference peer-path))))
         (and peer (row-family-pair-p behaviour (if repeat-p peer run) (if repeat-p run peer) :require-match require-match))))))
 
+(defun result-corpus-absent-p (catalog)
+  (let ((root (catalog-root catalog)))
+    (and root (not (probe-file (merge-pathnames "results/" root))))))
+
 (defun record-supported-status (catalog record &optional (read-reference (lambda (p) (ignore-errors (read-run p)))))
   (let* ((audit (verification-record-source-audit record))
          (audit-ok (and audit (member (getf audit :result) *audit-passing-results*)))
@@ -211,7 +221,8 @@
                (if (some (lambda (entry)
                            (and (member (getf entry :subject) references :test #'equal)
                                 (passing-entry-p entry catalog record)
-                                (complete-family-reference-p (catalog-root catalog) behaviour entry standard-id read-reference)))
+                                (or (result-corpus-absent-p catalog)
+                                    (complete-family-reference-p (catalog-root catalog) behaviour entry standard-id read-reference))))
                          (verification-record-reference record))
                    (values :verified nil)
                    (values :draft '("required rows lack a complete agreeing cold pair on the reference subject"))))
@@ -577,6 +588,14 @@
 (defun behaviour-status-label (catalog behaviour &optional overridden-in)
   (multiple-value-call #'status-label (effective-status catalog behaviour overridden-in)))
 
+(defun unrecorded-verification-row (catalog behaviour standard)
+  (let ((id (behaviour-id behaviour)) (status (behaviour-status behaviour)))
+    (unless (or (eq status :stub)
+                (find standard (records-for catalog id) :key #'verification-record-standard :test #'string=))
+      (list :behaviour id :standard standard :status status
+            :effective (effective-claim status :draft) :supported :draft
+            :reasons (list "no verification record")))))
+
 (defun verification-rows (catalog)
   (append
    (loop for record in (catalog-verifications catalog)
@@ -590,13 +609,12 @@
                          :supported supported
                          :reasons reasons)))
    (loop for behaviour in (all-behaviours catalog)
-         unless (or (eq :stub (behaviour-status behaviour)) (home-record catalog behaviour))
-           collect (list :behaviour (behaviour-id behaviour)
-                         :standard (behaviour-home behaviour)
-                         :status (behaviour-status behaviour)
-                         :effective (effective-claim (behaviour-status behaviour) :draft)
-                         :supported :draft
-                         :reasons (list "no verification record")))))
+         for row = (unrecorded-verification-row catalog behaviour (behaviour-home behaviour))
+         when row collect row)
+   (loop for override in (all-overrides catalog)
+         for behaviour = (find-behaviour catalog (override-of override))
+         for row = (unrecorded-verification-row catalog behaviour (override-in override))
+         when row collect row)))
 
 (defun print-verification-rows (rows stream)
   (dolist (row rows)

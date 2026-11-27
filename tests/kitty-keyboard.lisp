@@ -213,3 +213,18 @@
     (false (t::row-check-measured-p step receipt :kitty-origin t))
     (setf (getf receipt :actual) #(27 91 49 59 54 65))
     (true (t::row-check-measured-p step receipt :kitty-origin t))))
+
+(define-test kitty-keyboard-source-bases
+  (let* ((root (t::system-root)) (catalog (t::load-catalog root)))
+    (dolist (name '(base-layout-alternate-key detect-before-da1 disambiguated-ascii-chords
+                    editing-key-release-gated functional-key-codes keypad-distinct-identity
+                    legacy-c0-keys legacy-ctrl-ascii-map legacy-cursor-key-mode
+                    legacy-functional-cursor-keys legacy-functional-editing-keys
+                    legacy-functional-f1-f12 legacy-keypad-equivalence legacy-text-modifier-matrix
+                    lock-modifier-bits modifier-as-key repeat-event shifted-alternate-key
+                    stack-full-evicts-oldest super-hyper-meta-mask))
+      (let ((id (format nil "kitty-keyboard-protocol/keyboard/~(~A~)" name)))
+        (multiple-value-bind (state record) (t::effective-basis catalog root id)
+          (is eq (if (member name '(legacy-ctrl-ascii-map legacy-text-modifier-matrix))
+                     :disputed :documented) state "~A" id)
+          (true (and record (assoc :doc (t::basis-record-evidence record))) "~A" id))))))

@@ -14,11 +14,24 @@ No exemplar has been captured yet; it will come from **kitty in an isolated X11 
 
 ## How scored terminals did
 
-No whole-standard score is shown for this behaviour.
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [Alacritty in an isolated X11 window](../../../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ✅ pass | <a href="../../../../results/alacritty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key"><img src="../../../../results/alacritty/pairs/2026-11-27T145613Z-4548/run.lisp.evidence/2026-11-27T145613Z-4548/1/3/captures/kitty-keyboard-protocol-keyboard-shifted-alternate-key--demo.png" alt="screenshot demo" width="240"></a> |
+| [Contour in an isolated X11 window](../../../../results/contour/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key)<br><sub>Earlier runs: [2026-11-27T053942Z-21df](../../../../results/contour/pairs/2026-11-27T053942Z-21df/run.lisp.card.md)</sub> | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ✅ pass |  |
+| [foot on an isolated Wayland display](../../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ❔ unobservable | <a href="../../../../results/foot/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key"><img src="../../../../results/foot/pairs/2026-11-27T143256Z-fe56/run.lisp.evidence/2026-11-27T143256Z-fe56/1/10/captures/kitty-keyboard-protocol-keyboard-shifted-alternate-key--demo.png" alt="screenshot demo" width="240"></a> |
+| [kitty in an isolated X11 window](../../../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key)<br><sub>Earlier runs: [2026-11-27T192637Z-eef0](../../../../results/kitty/pairs/2026-11-27T192637Z-eef0/run.lisp.card.md), [2026-11-27T141344Z-7959](../../../../results/kitty/pairs/2026-11-27T141344Z-7959/run.lisp.card.md)</sub> | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ✅ pass | <a href="../../../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key"><img src="../../../../results/kitty/pairs/2026-11-27T193718Z-e0bf/run.lisp.evidence/2026-11-27T193718Z-e0bf/1/17/captures/kitty-keyboard-protocol-keyboard-shifted-alternate-key--demo.png" alt="screenshot demo" width="240"></a> |
+| [Rio in an isolated X11 window](../../../../results/rio/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key)<br><sub>Earlier runs: [2026-11-27T041424Z-4998](../../../../results/rio/pairs/2026-11-27T041424Z-4998/run.lisp.card.md)</sub> | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ✅ pass |  |
+| [WezTerm with the kitty keyboard protocol turned on](../../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key) | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ✅ pass | <a href="../../../../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-shifted-alternate-key"><img src="../../../../results/wezterm-kitty-keyboard/pairs/2026-11-27T151856Z-92d9/run.lisp.evidence/2026-11-27T151856Z-92d9/1/3/captures/kitty-keyboard-protocol-keyboard-shifted-alternate-key--demo.png" alt="screenshot demo" width="240"></a> |
+
+Selected cold-run evidence: [alacritty--kitty-keyboard-protocol](../../../../results/matrix/alacritty--kitty-keyboard-protocol.md), [contour--kitty-keyboard-protocol](../../../../results/matrix/contour--kitty-keyboard-protocol.md), [foot--kitty-keyboard-protocol](../../../../results/matrix/foot--kitty-keyboard-protocol.md), [kitty--kitty-keyboard-protocol](../../../../results/matrix/kitty--kitty-keyboard-protocol.md), [rio--kitty-keyboard-protocol](../../../../results/matrix/rio--kitty-keyboard-protocol.md), [wezterm-kitty-keyboard--kitty-keyboard-protocol](../../../../results/matrix/wezterm-kitty-keyboard--kitty-keyboard-protocol.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: written down in its manual or standard.
+
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Key codes, lines 154–169; Report alternate keys: “The main code stays unshifted. An optional second code can identify the shifted character, but only when Shift is down.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 
@@ -29,4 +42,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`kitty-keyboard-protocol/keyboard/shifted-alternate-key` · status draft · origin kitty · home `kitty-keyboard-protocol` · sequences `KITTY-KEYBOARD-FLAGS: CSI =flags;mode u`</sub>
+<sub>`kitty-keyboard-protocol/keyboard/shifted-alternate-key` · status verified · origin kitty · home `kitty-keyboard-protocol` · sequences `KITTY-KEYBOARD-FLAGS: CSI =flags;mode u`</sub>

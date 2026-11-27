@@ -614,6 +614,18 @@
               collect (list id (t::run-id (getf row :run))))
         #'string< :key #'first))
 
+(define-test indexed-pairs-always-count
+  :parent "site"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (entry (report-save-pair root (report-keep-behaviours (report-run catalog "xterm-102" "2026-11-21T000000Z-eeee")
+                                                                 "ecma-48/cursor/cup")))
+           (index (merge-pathnames "results/acquisitions.lisp" root)))
+      (t::write-data-forms (list entry) index)
+      (is = 1 (length (t::result-candidates root)))
+      (t::write-data-forms (list (list (first entry) :pair :historical-comparison)) index)
+      (fail (t::result-candidates root)))))
+
 (define-test current-scorecards-use-every-run
   :parent "site"
   (with-results-directory (root)

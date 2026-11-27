@@ -272,7 +272,7 @@
           let
             fileset = pkgs.lib.fileset;
             dataPagesAndMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "md" "png" "svg" "gif" "mp4" "txt" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" ]) ./.;
           in
           pkgs.runCommand "ttest-report"
             {
@@ -313,6 +313,10 @@
                 exit 1
               }
               sbcl --script bin/ttest report --out "$generated/README.md" > /dev/null
+              sbcl --script bin/ttest validate > "$TMPDIR/validate.txt" || {
+                cat "$TMPDIR/validate.txt" >&2
+                exit 1
+              }
               stale=()
               while IFS= read -r page; do
                 cmp -s "$generated/$page" "$page" || stale+=("$page")
@@ -341,7 +345,7 @@
           let
             fileset = pkgs.lib.fileset;
             pagesMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "md" "png" "svg" "gif" "mp4" "txt" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" ]) ./.;
           in
           pkgs.runCommand "ttest-site"
             {
@@ -402,6 +406,7 @@
                   ./scripts
                   ./results/ghostty-vt/known-dec-vt102.lisp
                   ./results/ghostty-vt/known-ecma-48.lisp
+                  ./results/kitty/pairs/2026-11-27T193718Z-e0bf
                 ];
               };
             } // ghosttyVtEnv pkgs // {

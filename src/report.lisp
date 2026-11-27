@@ -569,6 +569,8 @@
                              (join-inlines (loop for group in (sort (copy-list acquisition-groups) #'string<)
                                                  collect (inlines (list :link (list :acquisition group) group))) ", ")
                              ". In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately."))))
+      (let* ((record (home-record catalog behaviour)) (reason (and record (verification-record-draft-reason record))))
+        (when reason (list (list :paragraph (inlines (list :strong "Why this rule is still a draft:") " " reason)))))
       (basis-blocks catalog root id nil runs 2)
       (sources-blocks catalog (behaviour-sources behaviour) 2)
       (list (verification-freshness-block)
@@ -792,6 +794,15 @@
               :probe (and max-level (list :max-level max-level))
               :e2e (and paired (list :paired-run paired)))))
 
+(defun captured-row-notes (run known)
+  (when (and known (equal (known-subject known) (run-subject run))
+             (equal (known-version known) (run-version run)))
+    (loop for result in (run-results run)
+          for entry = (find-known-entry known (result-test-id result))
+          when (and entry (known-entry-note entry) (equal (known-entry-since entry) (run-id run))
+                    (eq (known-entry-outcome entry) (result-conformance-outcome result)))
+            collect (cons (result-test-id result) (known-entry-note entry)))))
+
 (defun result-candidate (root run path &key indexed catalog repeat)
   (refuse-dev-run run path)
   (let* ((card (sibling-pathname path ".card.md"))
@@ -803,6 +814,12 @@
                    when (and behaviour (behaviour-required-rows behaviour)
                              (not (and (or repeat (setf repeat (ignore-errors (read-run (sibling-pathname path ".repeat.lisp")))))
                                        (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))
+           :row-notes
+           (when (and catalog (some (lambda (r)
+                                     (let ((b (gethash (result-behaviour-id r) (catalog-behaviours catalog))))
+                                       (and b (behaviour-required-rows b)))) (run-results run)))
+             (let ((path (probe-file (known-pathname-for root (run-subject run) (run-standard-id run)))))
+               (when path (captured-row-notes run (read-known path)))))
            :run (run-stub run) :path path :key (scored-run-key path)
            :directory (root-relative (uiop:pathname-directory-pathname path) root)
            :card card

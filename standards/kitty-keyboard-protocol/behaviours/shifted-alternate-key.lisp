@@ -9,7 +9,7 @@
   :area :keyboard :observability (:input) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-keyboard-protocol-doc :where "Report alternate keys")
             (:doc :kitty-keyboard-protocol-doc :where "Key codes"))
-  :status :draft
+  :status :verified
   :required-rows (:i)
   :tests ((test :slug :i :kind :input
           :setup ((:send (:csi "?1" #\l) (:csi "=0" #\u)))
