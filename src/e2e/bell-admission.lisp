@@ -42,6 +42,20 @@
       (control-fail "Bell endpoint or drawable ownership changed"))
     (first targets)))
 
+(defun bell-capture-command (command deadline)
+  (unless (plusp (seconds-until deadline)) (control-fail "Bell screenshot capture deadline expired before launch"))
+  (let ((process (uiop:launch-program command :input nil :output :interactive :error-output :interactive)))
+    (unwind-protect
+         (progn
+           (loop while (uiop:process-alive-p process)
+                 do (let ((left (seconds-until deadline)))
+                      (unless (plusp left) (control-fail "Bell screenshot capture timed out"))
+                      (sleep (min 1/100 left))))
+           (unless (plusp (seconds-until deadline)) (control-fail "Bell screenshot capture timed out"))
+           (let ((status (uiop:wait-process process)))
+             (unless (eql 0 status) (control-fail "Bell screenshot capture exited with status ~D" status))))
+      (e2e-stop-process process :grace 0))))
+
 (define-condition bell-unstable (protocol-error) ())
 
 (defun bell-stable (reader predicate deadline)
@@ -198,6 +212,26 @@
        (equal '("plan9port" "late" "plan9port")
               (mapcar (lambda (key) (getf bindings key)) '(:implementation :era :text-fixture)))))
 
+(defun bell-frame-size-p (path pixels)
+  (let ((image (load-pixel-image path)))
+    (equal pixels (list (pixel-image-width image) (pixel-image-height image)))))
+
+(defun bell-output-policy-p (policy digest subject capture)
+  (and (eq subject (getf policy :terminal)) (equal digest (semantic-config-fingerprint policy))
+       (or (null capture)
+           (let ((pins (remove-if-not (lambda (pin) (equal "magick" (getf pin :program))) (getf policy :helper-pins))))
+             (and (= 1 (length pins)) (equal (first pins) (canonical-data (getf capture :program))))))))
+
+(defun bell-output-sends-p (result)
+  (let ((writes (loop for (kind . forms) in (getf result :steps) when (eq kind :send)
+                      append (let ((bytes (encode-forms forms))) (when (plusp (length bytes)) (list bytes)))))
+        (io (getf result :io)) (transcript (getf result :transcript)))
+    (and (bell-octets-p transcript) (equalp transcript (join-octets writes))
+         (= (length io) (length writes))
+         (every (lambda (entry bytes)
+                  (and (eq :tx (getf entry :direction)) (not (getf entry :cleanup))
+                       (bell-octets-p (getf entry :octets)) (equalp bytes (getf entry :octets)))) io writes))))
+
 (defun bell-output-observation-p (result admission)
   (let* ((step (find :expect-transcript (getf result :steps) :key #'first))
          (expected (and step (encode-form (second step)))) (options (cddr step))
@@ -207,7 +241,7 @@
          (proof (or fallback (rest observed))) (bytes (getf proof :bytes))
          (snapshot (getf proof :snapshot)) (opening (getf proof :opening)) (closing (getf proof :closing))
          (challenge (getf admission :challenge)) (boundary (getf proof :boundary)))
-    (and step
+    (and step (bell-output-sends-p result)
          (if (null observed)
              (and (eq outcome :unobservable) (or (getf options :guard-crossing) (getf options :after-prefix))
                   (stringp (getf result :note)) (plusp (length (getf result :note))))
@@ -215,6 +249,8 @@
                   (every #'bell-octets-p (list bytes opening closing challenge))
                   (every #'plusp (mapcar #'length (list opening closing challenge)))
                   (bell-octets-p snapshot (* 1024 1024)) (eql 0 (bell-unique-position challenge snapshot))
+                  (eql (length challenge) (bell-unique-position opening snapshot))
+                  (= (length snapshot) (+ (length challenge) (length opening) (length bytes) (length closing)))
                   (equalp bytes (bell-between snapshot opening closing))
                   (cond (fallback (and split (eq outcome :unobservable) (null (getf (rest observed) :witnessed))
                                        (equal (fourth split) (getf fallback :test-id))
@@ -231,7 +267,7 @@
                                          (let* ((form (if (and (not split) (= 3 (length parts))) (second parts) (first parts)))
                                                 (prefix (join-octets (list opening (encode-form form))))
                                                 (pos (bell-unique-position prefix boundary)))
-                                           (and pos (= (+ pos (length prefix)) (length boundary)))))
+                                           (and (eql pos (length challenge)) (= (+ pos (length prefix)) (length boundary)))))
                                     (null boundary))))))))))
 
 (defun bell-inventory (adapter context target deadline)
