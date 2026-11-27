@@ -6,12 +6,13 @@
 (defparameter *bell-9term-origin* '(20 20))
 (defparameter *bell-9term-font* "fixed/unicode.6x13.font")
 (defparameter *bell-endpoint-limit* (* 1024 1024))
-(defparameter *bell-9term-helpers* '("python3" "bash" "sbcl" "stty" "Xvfb" "xvfb-run" "xauth" "magick" "ttest-e2e-supervisor"))
+(defparameter *bell-9term-helpers* '("python3" "bash" "sbcl" "stty" "ttest-e2e-xinput" "ttest-e2e-xrecord" "Xvfb" "xvfb-run" "xauth" "magick" "ttest-e2e-supervisor"))
 (defparameter *bell-9term-sources*
   '("src/transport.lisp" "src/encoding.lisp" "src/session.lisp" "src/control.lisp" "src/bell-observation.lisp"
     "src/e2e/protocol.lisp" "src/e2e/adapter.lisp" "src/e2e/bell-fixture.lisp" "src/e2e/bell-admission.lisp"
     "src/e2e/adapters/plan9port-9term.lisp" "scripts/bell-9term.lisp" "scripts/bell-devdraw.sh"
-    "scripts/bell-output.lisp" "scripts/bell-x11-inventory.py" "scripts/e2e-dispatch.py" "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
+    "scripts/bell-interactive.lisp" "src/e2e/bell-input.lisp" "src/e2e/bell-layout.lisp" "src/e2e/bell-alert.lisp" "src/e2e/bell-hold.lisp" "scripts/e2e-xinput.c" "scripts/e2e-xrecord.c"
+    "src/e2e/x11-input.lisp" "src/e2e/adapters/xterm.lisp" "scripts/bell-output.lisp" "scripts/bell-x11-inventory.py" "scripts/e2e-dispatch.py" "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
     "scripts/e2e-supervisor.c"))
 (defparameter *bell-x11-display*
   '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil :authentication :private-cookie :reset nil :lease :exclusive))
@@ -55,7 +56,7 @@
       (list "-f" (bell-join plan9 "font/" *bell-9term-font*) "-W" (format nil "~Dx~D@~D,~D" width height x y)))))
 
 (defun bell-9term-policy (&key (root (namestring (system-root))) (plan9 (bell-plan9-directory)) (xres (bell-xres-library))
-                            (pin #'bell-store-pin) (helpers (mapcar #'e2e-program-pin *bell-9term-helpers*)))
+                            typed (pin #'bell-store-pin) (helpers (mapcar #'e2e-program-pin *bell-9term-helpers*)))
   (let* ((sources (loop for relative in *bell-9term-sources*
                         collect (list relative (media-sha256 (bell-join root relative)))))
          (revision (canonical-fingerprint sources)))
@@ -65,7 +66,7 @@
            :geometry (list :pixels (copy-list *bell-9term-pixels*) :origin (copy-list *bell-9term-origin*))
            :locale "C.UTF-8" :keyboard-layout "us" :render-profile :bell-transcript
            :terminal-flags (bell-9term-flags plan9)
-           :input-policy '(:key nil :paste nil :repeat nil)
+           :input-policy (list :key (and typed :passive-x11) :paste nil :repeat nil)
            :render-policy (list :sources sources
                                 :launcher (funcall pin "9" (bell-join plan9 "bin/9"))
                                 :terminal-package (funcall pin "9term" (bell-join plan9 "bin/9term"))
@@ -288,8 +289,7 @@
       (values (bell-read-text-endpoint (getf endpoint :path) endpoint (first (getf target :owner)) deadline) target t))))
 
 (defmethod bell-deliver-marker ((source bell-9term-source) context capability marker deadline)
-  (declare (ignore context capability marker deadline))
-  (control-fail "9term has no calibrated passive input route"))
+  (bell-deliver-keys source context :plan9port-9term capability marker deadline))
 
 (defun bell-9term-fixture-main (address run nonce)
   (let ((controller (bell-connect-fixture address run nonce)))
@@ -353,19 +353,19 @@
   (and (eql 0 status) (eq t (getf cleanup :processes-gone)) (eq t (getf cleanup :endpoint-gone))
        (eq t (getf cleanup :control-gone)) (eql 0 (getf cleanup :inventory-exit))))
 
-(defun bell-9term-generation (work receipt &key observe)
+(defun bell-9term-generation (work receipt &key observe typed)
   (let* ((start (get-internal-real-time))
          (root (namestring (system-root)))
          (work (namestring (uiop:ensure-directory-pathname work)))
          (plan9 (bell-plan9-directory))
          (environment (bell-check-owned-environment root))
          (run (make-run-id))
-         (policy (bell-9term-policy :root root :plan9 plan9))
+         (policy (bell-9term-policy :root root :plan9 plan9 :typed typed))
          (fingerprint (semantic-config-fingerprint policy))
          (context (make-e2e-context :run-id run :work-directory (pathname work)
                                     :render-policy (%make-e2e-render-policy policy fingerprint)
                                     :bell-home (getf environment :home) :bell-namespace (getf environment :namespace)
-                                    :bell-input nil))
+                                    :bell-input (when typed '(:key))))
          (listener nil) (process nil) (inventory nil) (controller nil) (owner nil) (devdraw nil) (fixture nil)
          (endpoint nil) (record nil) (failure nil) (admitted-at nil) (removed nil) (gone nil))
     (when (probe-file work) (control-fail "Bell generation directory already exists"))
@@ -386,7 +386,7 @@
                    (write-data-forms (list (list :argv (substitute "<nonce>" (e2e-listener-nonce listener) argv :test #'equal)
                                                  :env (getf spec :env)))
                                      (bell-join work "launch.lisp") :if-exists :error)
-                   (bell-9term-validate-policy context (bell-9term-policy :root root :plan9 plan9))
+                   (bell-9term-validate-policy context (bell-9term-policy :root root :plan9 plan9 :typed typed))
                    (setf process (sb-ext:run-program (first argv) (rest argv) :environment (getf spec :env) :search nil
                                                      :wait nil :input nil :output (bell-join work "9term.log")
                                                      :if-output-exists :error :error :output)))
@@ -435,6 +435,7 @@
                                                    (list fixture devdraw owner))))
                      (bell-wait 10 "launcher exit" (lambda () (not (sb-ext:process-alive-p process)))))))
              (error (condition) (setf failure (princ-to-string condition))))
+        (when typed (e2e-x11-stop-helper context) (e2e-x11-stop-record context))
         (when controller (close-control controller))
         (when listener (close-e2e-listener listener))
         (when inventory
@@ -473,7 +474,7 @@
            receipt :if-exists :error))))
     (if (and record (not failure)) 0 1)))
 
-(defun bell-9term-compare (receipts)
+(defun bell-9term-compare (receipts &key typed)
   (let ((forms (mapcar (lambda (path) (let ((records (read-data-file path)))
                                  (unless (= 1 (length records)) (control-fail "Expected one receipt"))
                                  (first records))) receipts)))
@@ -489,7 +490,7 @@
                       (equal (getf record :instance) (getf form :run))
                       (equal (getf record :policy-sha256) (getf form :policy-sha256))
                       (equal (getf record :snapshot-sha256) (sha256-octets snapshot))
-                      (equal (getf record :capabilities) (e2e-capability-records nil))
+                      (if typed (bell-typed-record-p record) (equal (getf record :capabilities) (e2e-capability-records nil)))
                       (equal (getf (getf record :target) :pixels) *bell-9term-pixels*)
                       (bell-target-p (getf record :target) :plan9port-9term
                                      (make-e2e-context :run-id (getf form :run) :bell-owner (getf form :owner)

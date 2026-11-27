@@ -43,3 +43,14 @@
           (if (transcript-admitted-p transport)
               (transcript-observe transport operation arguments)
               (values :unobservable nil nil "Requires an admitted console transcript fixture")))))))
+
+(register-observation-kind :expect-bell-input
+  (lambda (step)
+    (unless (and (= 2 (length step)) (member (second step) '(:output-point :submitted-once :hold)))
+      "Expected a named Bell input observation"))
+  (lambda (session arguments env)
+    (declare (ignore env))
+    (let ((transport (session-transport session)))
+      (if (and (transcript-admitted-p transport) (member :child-input (transcript-routes transport)))
+          (transcript-observe transport :expect-bell-input arguments)
+          (values :unobservable nil nil "No typed delivery proof for this text window")))))

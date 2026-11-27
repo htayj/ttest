@@ -656,7 +656,7 @@
                       "CR LF into LF" "removes backspaces" "drops NUL" "lone CR" "source expectations, not measured results"
                       "not native Plan 9 or 9front"))
       (true (search phrase explain)))
-    (dolist (phrase '("event, addr, data or ctl" "$winid" "No typed input is admitted yet"))
+    (dolist (phrase '("event, addr, data or ctl" "$winid" "no change in another body or tag"))
       (true (search phrase (t::subject-notes acme))))
     (let ((catalog (report-catalog)))
       (setf (gethash "acme-win" (t::catalog-subjects catalog)) acme
