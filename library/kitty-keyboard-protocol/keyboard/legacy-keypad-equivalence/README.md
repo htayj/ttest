@@ -14,11 +14,19 @@ No exemplar has been captured yet; it will come from **kitty in an isolated X11 
 
 ## How scored terminals did
 
-No whole-standard score is shown for this behaviour.
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [kitty in an isolated X11 window](../../../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ❔ unobservable | <a href="../../../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence"><img src="../../../../results/kitty/pairs/2026-11-27T140808Z-4186/run.lisp.evidence/2026-11-27T140808Z-4186/1/7/captures/kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence--demo.png" alt="screenshot demo" width="240"></a> |
+
+Selected cold-run evidence: [kitty--kitty-keyboard-protocol](../../../../results/matrix/kitty--kitty-keyboard-protocol.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: written down in its manual or standard.
+
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Legacy functional keys, lines 542–543: “Without disambiguation a keypad key reports like its non-keypad counterpart. It need not match another terminal’s encoding.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

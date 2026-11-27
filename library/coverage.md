@@ -6,7 +6,7 @@ See also: [overview](../README.md) · [behaviour library](README.md) · [all sta
 
 Catalogue behaviours (each counted once): verified: 44; verified-provisional: 3; Awaiting re-verification: 236; draft: 120; disputed: 1.
 
-How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 412 not yet audited. “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it.
+How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 18 documented · 2 sources disagree · 392 not yet audited. “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it.
 
 Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
 
@@ -140,7 +140,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | kitty in an isolated X11 window | [xterm keys](../results/kitty/xterm-modified-keys.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | measured 3 of 3 (100%); 0 of 3 passed (too few for a percentage) |
 | kitty in an isolated X11 window | [bracketed paste](../results/kitty/bracketed-paste.card.md) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 2 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 2 of 2 passed (too few for a percentage) |
 | kitty in an isolated X11 window | [kitty own](../results/kitty/kitty.card.md#provisional-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 2 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 2 of 2 passed (too few for a percentage) |
-| kitty in an isolated X11 window | [kitty keyboard](../results/kitty/kitty-keyboard-protocol.card.md) | 39 | 0 | 19 | 1 | 19 of 39 (48.7%) | 19 of 19 passed (100%) | measured 19 of 19 (100%); 19 of 19 passed (100%) |
+| kitty in an isolated X11 window | [kitty keyboard](../results/kitty/kitty-keyboard-protocol.card.md) | 39 | 0 | 10 | 7 | 22 of 39 (56.4%) | 22 of 22 passed (100%) | measured 19 of 19 (100%); 19 of 19 passed (100%) |
 | kitty in an isolated X11 window | [kitty graphics](../results/kitty/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 1 | 7 of 8 (87.5%) | 7 of 7 passed (too few for a percentage) | measured 7 of 7 (100%); 7 of 7 passed (too few for a percentage) |
 | kitty in an isolated X11 window | [sync output](../results/kitty/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | kitty in an isolated X11 window | [in-band resize](../results/kitty/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
@@ -180,6 +180,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | WezTerm in an isolated X11 window | [hyperlinks](../results/wezterm/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 5 | 0 of 5 (0%) | none passed or failed yet | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [wcwidth](../results/wezterm/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 10 of 12 passed (83.3%) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [Unicode core](../results/wezterm/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
+| WezTerm with the kitty keyboard protocol turned on | [kitty keyboard](../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md) | 39 | 0 | 38 | 1 | 0 of 39 (0%) | none passed or failed yet | measured 0 of 19 (0%); none passed or failed yet |
 | Native xterm in an isolated X11 window | [ECMA-48](../results/xterm/ecma-48.card.md) | 0 | 0 | 0 | 0 | nothing selected | none passed or failed yet | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [ECMA-35](../results/xterm/ecma-35.card.md) | 4 | 0 | 0 | 4 | 0 of 4 (0%) | none passed or failed yet | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [xterm own](../results/xterm/xterm.card.md#provisional-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 2 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 2 of 2 passed (too few for a percentage) |
@@ -292,3 +293,12 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | xterm acting as a colour VT525 | [hyperlinks](../results/xterm-525/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 5 | 0 of 5 (0%) | none passed or failed yet | no verified behaviours yet |
 | xterm acting as a colour VT525 | [wcwidth](../results/xterm-525/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 8 of 12 passed (66.7%) | no verified behaviours yet |
 | xterm acting as a colour VT525 | [Unicode core](../results/xterm-525/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
+
+## Basis findings
+
+Rules reviewed without support, rules whose sources disagree, and recorded bases whose evidence no longer holds. The owner is the work lane that decides what happens to the rule; a finding changes no status and no score.
+
+| behaviour | in | finding | owner | reference |
+|---|---|---|---|---|
+| [`kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map`](kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md) | home | sources disagree | Kitty keyboard protocol | KB0 origin and comparison columns |
+| [`kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix`](kitty-keyboard-protocol/keyboard/legacy-text-modifier-matrix/README.md) | home | sources disagree | Kitty keyboard protocol | KB0 origin and comparison columns |

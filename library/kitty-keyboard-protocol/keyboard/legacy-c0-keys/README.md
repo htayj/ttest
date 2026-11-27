@@ -18,7 +18,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: written down in its manual or standard.
+
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Legacy functional keys, lines 525–540: “The table specifies what Enter, Escape, Backspace, Tab and Space send alone and with the listed modifiers. The terminal’s Backspace entry identifies the permitted Backspace swap.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

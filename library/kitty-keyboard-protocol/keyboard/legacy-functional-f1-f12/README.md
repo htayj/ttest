@@ -18,7 +18,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: written down in its manual or standard.
+
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Legacy functional keys, lines 475–523: “In Kitty, F1 through F4 use a short letter code without modifiers. F5 through F12 use numbered codes ending in a tilde. Other terminals use their own terminal descriptions.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

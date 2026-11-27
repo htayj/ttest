@@ -14,11 +14,19 @@ No exemplar has been captured yet; it will come from **kitty in an isolated X11 
 
 ## How scored terminals did
 
-No whole-standard score is shown for this behaviour.
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [kitty in an isolated X11 window](../../../../results/kitty/kitty-keyboard-protocol.card.md#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | kitty comprehensive keyboard protocol (CSI u progressive enhancement) | ❌ fail |  |
+
+Selected cold-run evidence: [kitty--kitty-keyboard-protocol](../../../../results/matrix/kitty--kitty-keyboard-protocol.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: written down in its manual or standard.
+
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Legacy functional keys, lines 475–510: “In Kitty’s normal mode the arrows, Home and End send a short cursor command. A modifier adds a number. Other terminals use the codes in their own terminal descriptions.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

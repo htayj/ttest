@@ -5643,3 +5643,8 @@
 ("xterm-520/pairs/2026-11-24T075620Z-6324/run.lisp" :pair :cross-check)
 ("xterm-525/pairs/2026-11-24T075731Z-8320/run.lisp" :pair :cross-check)
 ("xterm-525/pairs/2026-11-24T075941Z-d23a/run.lisp" :pair :cross-check)
+("kitty/pairs/2026-11-27T115051Z-1bd0/kitty.lisp" :pair :declared-diagnostic)
+("kitty/pairs/2026-11-27T140229Z-7e54/run.lisp" :pair :declared-diagnostic)
+("kitty/pairs/2026-11-27T140808Z-4186/run.lisp" :pair :ratchet)
+("kitty/pairs/2026-11-27T141344Z-7959/run.lisp" :pair :declared-diagnostic)
+("wezterm-kitty-keyboard/pairs/2026-11-27T140210Z-574a/run.lisp" :pair :cross-check)

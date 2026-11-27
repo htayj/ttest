@@ -18,7 +18,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: written down in its manual or standard.
+
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Disambiguate escape codes; Functional key definitions: “Keypad keys have their own identities in enhanced reports, including separate numbers for digit and navigation keys. The lock key’s own report must also account for its change of state.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

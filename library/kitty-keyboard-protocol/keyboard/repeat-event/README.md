@@ -41,7 +41,11 @@ Selected cold-run evidence: [alacritty--kitty-keyboard-protocol](../../../../res
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: written down in its manual or standard.
+
+- [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Event types; Report event types: “With event reporting, a first press, a repeat and a release use types 1, 2 and 3. Without it, a repeat looks like another press. The number of repeats is not fixed.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 
