@@ -32,12 +32,12 @@
   :title "BEL requests an alert; retaining BEL as text is not an alert."
   :plain-title "Requesting a bell from a text window"
   :explain "The retained text and any audible or visual alert are separate outputs. Only a calibrated alert observer can test the bell."
-  :you-should-see "The comparison records whether the bell byte remains between A and B. No alert is claimed from that record."
-  :exemplar (:gap "No calibrated alert route or origin capture for this fixture.")
+  :you-should-see "The comparison records whether the bell byte remains between A and B. The separate alert measurement needs a working X bell control before and after the stimulus."
+  :exemplar (:gap "No ECMA origin capture for this host fixture.")
   :when (= :text-fixture "plan9port") :status :draft
   :sequences ((:c0 :bel :name "BEL")) :area :output :observability (:transcript)
   :sources ((:doc :ecma-48-5 :where "8.3.3 BEL - BELL"))
   :tests ((test :slug :demo :kind :transcript
             :steps ((:send (:bytes 65 7 66))
-                    (:expect-transcript (:bytes 65 7 66) :comparison "Retained bytes only; no calibrated alert route")
+                    (:expect-transcript (:bytes 65 7 66) :comparison "Retained bytes only; the separate X bell observation decides the alert result")
                     (:snapshot)))))

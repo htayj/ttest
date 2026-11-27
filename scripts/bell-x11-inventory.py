@@ -89,17 +89,65 @@ def inventory(x, display):
     return dict(complete=not ERRORS and len(set(ids)) == len(ids), windows=windows)
 
 
+class BellEvent(C.Structure):
+    _fields_ = [('type', C.c_int), ('serial', C.c_ulong), ('synthetic', C.c_int), ('display', C.c_void_p),
+                ('time', C.c_ulong), ('kind', C.c_int), ('device', C.c_int), ('percent', C.c_int),
+                ('pitch', C.c_int), ('duration', C.c_int), ('klass', C.c_int), ('id', C.c_int),
+                ('name', C.c_ulong), ('window', C.c_ulong), ('only', C.c_int)]
+
+
+class Bells:
+    def __init__(self, path, display):
+        lib = C.CDLL(path)
+        self.display = display
+        ptr, word, integer = C.c_void_p, C.c_ulong, C.c_int
+        ip = C.POINTER(integer)
+        query = api(lib, 'XkbQueryExtension', integer, ptr, ip, ip, ip, ip, ip)
+        select = api(lib, 'XkbSelectEvents', integer, ptr, C.c_uint, C.c_uint, C.c_uint)
+        self.ring = api(lib, 'XkbBell', integer, ptr, word, integer, word)
+        self.atom = api(lib, 'XInternAtom', word, ptr, C.c_char_p, integer)
+        self.sync = api(lib, 'XSync', integer, ptr, integer)
+        self.pending = api(lib, 'XPending', integer, ptr)
+        self.next = api(lib, 'XNextEvent', integer, ptr, ptr)
+        op, self.base, error, major, minor = [integer(v) for v in (0, 0, 0, 1, 0)]
+        self.active = bool(query(display, *map(C.byref, (op, self.base, error, major, minor)))
+                           and select(display, 0x100, 1 << 8, 1 << 8))
+
+    def sample(self, window, positive):
+        if not self.active:
+            return dict(active=False, events=[], atom=0)
+        atom = self.atom(self.display, b'TTEST_B5_ROUTE_CONTROL', 0) if positive else 0
+        if positive and not self.ring(self.display, window, 0, atom):
+            return dict(active=False, events=[], atom=atom)
+        self.sync(self.display, 0)
+        events = []
+        while self.pending(self.display):
+            buf = (C.c_long * 24)()
+            self.next(self.display, C.byref(buf))
+            ev = BellEvent.from_buffer(buf)
+            if ev.type == self.base.value and ev.kind == 8:
+                events.append([ev.window, ev.name, ev.synthetic, ev.only, ev.time])
+        return dict(active=True, events=events, atom=atom)
+
+
 def main():
     x = bind(sys.argv[1])
     x['handler'](C.cast(HANDLER, C.c_void_p))
     display = x['open'](None)
     if not display:
         sys.exit('cannot open the owned X display')
+    bells = None
     for line in sys.stdin:
         words = line.split()
-        if len(words) != 2 or words[0] != 'inventory' or not words[1].isdecimal():
+        if len(words) == 2 and words[0] == 'inventory' and words[1].isdecimal():
+            reply = inventory(x, display)
+        elif len(words) == 3 and words[0] in ('bell-control', 'bell-sample') and all(w.isdecimal() for w in words[1:]):
+            if bells is None:
+                bells = Bells(sys.argv[1], display)
+            reply = bells.sample(int(words[2]), words[0] == 'bell-control')
+        else:
             sys.exit('unknown inventory request')
-        sys.stdout.write(json.dumps(dict(inventory(x, display), sequence=int(words[1]))) + '\n')
+        sys.stdout.write(json.dumps(dict(reply, sequence=int(words[1]))) + '\n')
         sys.stdout.flush()
 
 

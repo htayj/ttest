@@ -1208,8 +1208,8 @@
 
 (standard :id :plan9port-win-text :kind :profile :tier 10 :status :draft :encoding :plan9-cons
   :name "Plan 9 from User Space: acme win text-window subset"
-  :includes (:plan9port-rio-text)
-  :notes "Shared retained-text and late UTF observations only; win does not implement 9term's hold discipline. Backspace is a non-equivalent comparison."
+  :includes ((:plan9port-rio-text :except (plan9-rio-text/input/hold-defers-delivery)))
+  :notes "Shared retained-text, submitted-line and late UTF observations; win does not implement 9term's hold discipline. Backspace is a non-equivalent comparison."
   :sources ((:doc :plan9port-bell-source :where "src/cmd/9term/win.c and rcstart.c")))
 
 (standard :id :inferno-keyboard :kind :spec :tier 10 :status :stub
