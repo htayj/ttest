@@ -13,7 +13,7 @@
   :status :draft
   :required-rows (:both-control-keys :shift-left :shift-right :control-left :control-right
                   :alt-left :alt-right :super-left :super-right :hyper-left :hyper-right
-                  :meta-left :meta-right :iso-level3-shift :iso-level5-shift)
+                  :meta-left :meta-right :iso-level3-shift :iso-level5-shift :scroll-lock)
   :tests ((test :slug :both-control-keys :kind :input
           :setup ((:send (:csi "=0" #\u)))
           :steps ((:send (:csi "=10" #\u))
@@ -231,6 +231,15 @@
                   (:send (:csi "=10" #\u))
                   (:input (:press :iso-level5-shift :mods ())
                     (:expect-input (:kitty-tap :iso-level5-shift 10 ()))))
+          :restore ((:send (:csi "?1" #\l) (:csi "=0" #\u))))
+          (test :slug :scroll-lock :kind :input
+          :setup ((:send (:csi "?1" #\l) (:csi "=0" #\u)))
+          :steps ((:send (:csi "=8" #\u))
+                  (:input (:press :scroll-lock :mods ())
+                    (:expect-input (:kitty-tap :scroll-lock 8 ())))
+                  (:send (:csi "=10" #\u))
+                  (:input (:press :scroll-lock :mods ())
+                    (:expect-input (:kitty-tap :scroll-lock 10 ()))))
           :restore ((:send (:csi "?1" #\l) (:csi "=0" #\u))))
           (test :slug :demo :kind :input
           :setup ((:send (:csi "?1" #\l) (:csi "=0" #\u)))

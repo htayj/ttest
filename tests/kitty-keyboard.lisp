@@ -183,6 +183,25 @@
                     27 91 53 55 52 52 50 59 49 58 51 117)
       (t::resolve-kitty-tap '(:kitty-tap :control-right 10 (:control)) t nil)))
 
+(define-test kitty-lock-reports-include-the-current-event
+  (dolist (row '((:caps-lock "[57358u" "[57358;65u" "[97;65u")
+                 (:num-lock "[57360u" "[57360;129u" "[97;129u")))
+    (destructuring-bind (lock off on main) row
+      (flet ((wire (&rest events) (coerce (mapcan #'t::kitty-escape-bytes events) 'vector)))
+        (let* ((tap (list :kitty-tap :a 8 nil nil nil (list lock)))
+               (step (list :expect-input tap))
+               (receipt (list :row-check tap :outcome :fail :actual (wire off main on)
+                              :timeout-ms 1000 :quiet-ms 100 :max-bytes 65536)))
+          (true (t::row-check-measured-p step receipt :kitty-origin t))
+          (setf (getf receipt :outcome) :pass)
+          (false (t::row-check-measured-p step receipt :kitty-origin t))
+          (setf (getf receipt :actual) (wire main))
+          (false (t::row-check-measured-p step receipt :kitty-origin t))
+          (setf (getf receipt :actual) (wire on main off))
+          (true (t::row-check-measured-p step receipt :kitty-origin t))))))
+  (is equal (cons :bytes (t::kitty-escape-bytes "[57359u"))
+      (t::resolve-kitty-tap '(:kitty-tap :scroll-lock 8 ()) t nil)))
+
 (define-test kitty-shipped-scroll-binding-is-not-a-byte-match
   (let* ((tap '(:kitty-tap :up 0 (:control :shift)))
          (step (list :expect-input tap))
