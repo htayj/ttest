@@ -231,26 +231,25 @@
                    (true (search (t::coverage-passed-text row) coverage))
                    (true (search (t::coverage-measured-text counts row) coverage))))))))
 
-(define-test live-coverage-own-rows
+(define-test coverage-own-rows
   :parent "report"
-  (let ((root (t::system-root)))
-    (when (probe-file (merge-pathnames "results/" root))
-      (let* ((catalog (t::load-catalog root))
-             (coverage (t::render-markdown (t::coverage-document catalog (t::current-scorecards catalog root))
-                                           '("library"))))
-        (loop for (subject standard counts measured passed)
-                in '(("xterm" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
-                     ("xterm-420" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
-                     ("xterm-520" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
-                     ("xterm-525" "xterm" "7 | 0 | 5 | 0" "2 of 7 (28.6%)" "2 of 2")
-                     ("ghostty-vt" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "4 of 7")
-                     ("kitty" "kitty" "2 | 0 | 0 | 0" "2 of 2 (100%)" "2 of 2")
-                     ("ghostty-vt" "kitty" "2 | 0 | 0 | 0" "2 of 2 (100%)" "0 of 2"))
-              do (true (search (format nil "| [~A own](../results/~A/~A.card.md#provisional-set) | ~A | ~A | ~A passed (too few for a percentage) |"
-                                       standard subject standard counts measured passed)
-                               coverage)
-                           "coverage lacks the own row of ~A on ~A" subject standard))
-        (true (scorecard-before-p coverage "## Compatibility targets" "## Standards"))))))
+  (with-results-directory (root)
+    (let* ((catalog (scorecard-view-fixture root))
+           (coverage (t::render-markdown (t::coverage-document catalog (t::current-scorecards catalog root))
+                                         '("library"))))
+      (loop for (subject standard counts measured passed)
+              in '(("xterm" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
+                   ("xterm-420" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
+                   ("xterm-520" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "7 of 7")
+                   ("xterm-525" "xterm" "7 | 0 | 5 | 0" "2 of 7 (28.6%)" "2 of 2")
+                   ("ghostty-vt" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "4 of 7")
+                   ("kitty" "kitty" "2 | 0 | 0 | 0" "2 of 2 (100%)" "2 of 2")
+                   ("ghostty-vt" "kitty" "2 | 0 | 0 | 0" "2 of 2 (100%)" "0 of 2"))
+            do (true (search (format nil "| [~A own](../results/~A/~A.card.md#provisional-set) | ~A | ~A | ~A passed (too few for a percentage) |"
+                                     standard subject standard counts measured passed)
+                             coverage)
+                         "coverage lacks the own row of ~A on ~A" subject standard))
+      (true (scorecard-before-p coverage "## Compatibility targets" "## Standards")))))
 
 (define-test coverage-accounting-text
   :parent "report"
