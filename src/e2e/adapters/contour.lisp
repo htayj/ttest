@@ -1,0 +1,59 @@
+(in-package #:ttest)
+
+(register-e2e-adapter :contour)
+
+(defparameter *contour-e2e-colour-names*
+  '("black" "red" "green" "yellow" "blue" "magenta" "cyan" "white"))
+
+(defun contour-e2e-config (context)
+  (destructuring-bind (rows cols) (e2e-policy-value context :geometry '(24 80))
+    (let ((palette (e2e-policy-value context :palette *e2e-x11-palette*)))
+      (with-output-to-string (out)
+        (format out "platform_plugin: xcb~%renderer:~%    backend: OpenGL~%early_exit_threshold: 0~%")
+        (format out "spawn_new_process: false~%live_config: false~%gui_config_locked: true~%")
+        (format out "remember_window_position: false~%snap_to_rows: false~%tab_bar_visibility: Never~%")
+        (format out "folding:~%    show_markers: false~%gutter:~%    exit_status: false~%    user_marks: false~%")
+        (format out "default_profile: main~%profiles:~%    main:~%")
+        (format out "        show_title_bar: true~%        size_indicator_on_resize: false~%")
+        (format out "        bell:~%            sound: \"off\"~%            alert: false~%")
+        (format out "        terminal_size:~%            columns: ~D~%            lines: ~D~%" cols rows)
+        (format out "        margins:~%            horizontal: 1~%            vertical: 1~%")
+        (format out "        history:~%            limit: 0~%")
+        (format out "        scrollbar:~%            position: Hidden~%")
+        (format out "        sticky_header:~%            mode: never~%            show_evicted: false~%")
+        (format out "        font:~%            size: ~D~%            regular:~%                family: \"DejaVu Sans Mono\"~%"
+                (e2e-policy-value context :font-size 12))
+        (format out "        blink_style: classic~%        screen_transition: classic~%")
+        (format out "        cursor_motion_animation_duration: 0~%        smooth_scrolling: false~%        momentum_scrolling: false~%")
+        (format out "        cursor:~%            shape: block~%            blinking: false~%")
+        (format out "        status_line:~%            display: none~%")
+        (format out "        colors: ttest~%color_schemes:~%    ttest:~%        default:~%")
+        (format out "            background: '#~A'~%            foreground: '#~A'~%"
+                (e2e-policy-value context :background "000000") (e2e-policy-value context :foreground "ffffff"))
+        (loop for section in '("normal" "bright") for offset in '(0 8) do
+          (format out "        ~A:~%" section)
+          (loop for name in *contour-e2e-colour-names* for color in (subseq palette offset (+ offset 8))
+                do (format out "            ~A: '#~A'~%" name color)))))))
+
+(defun contour-e2e-environment (context)
+  (let ((terminfo (e2e-package-terminfo "TTEST_TERMINFO_CONTOUR")))
+    (append (e2e-confined-environment context)
+            (list (cons "QT_QPA_PLATFORM" "xcb") (cons "TERMINFO" terminfo) (cons "TERMINFO_DIRS" terminfo)))))
+
+(defmethod e2e-launch-spec ((adapter (eql :contour)) subject context runner-argv)
+  (declare (ignore subject))
+  (let* ((file (e2e-x11-config-file context "contour.yml" (contour-e2e-config context)))
+         (spec (e2e-x11-spec adapter context
+                             (append (list "contour" "terminal" "config" (namestring file)
+                                           "class" (e2e-x11-safe-name (e2e-context-value context :window-class)))
+                                     runner-argv)
+                             :files (list file) :inset 1 :paste :middle)))
+    (setf (getf spec :env) (contour-e2e-environment context)
+          (getf spec :working-directory) (e2e-context-value context :work-directory))
+    spec))
+
+(defmethod e2e-discover-window ((adapter (eql :contour)) context)
+  (prog1 (e2e-x11-discover context) (e2e-check-confined-terminal context)))
+(defmethod e2e-text-rectangle ((adapter (eql :contour)) context probe) (e2e-x11-text-rectangle context probe))
+(defmethod e2e-action ((adapter (eql :contour)) context action) (e2e-x11-action adapter context action))
+(defmethod e2e-capture ((adapter (eql :contour)) context request) (e2e-x11-capture context request))

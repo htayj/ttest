@@ -432,6 +432,7 @@
                                            (loop for (key . value) in (getf spec :env) collect (format nil "~A=~A" key value))
                                            (getf spec :argv))))
                       (if (eq adapter :foot) (e2e-wayland-command context command) command))
+                    :directory (getf spec :working-directory)
                     :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work))))
            (write-data-forms (list (e2e-context-value context :pid)) (merge-pathnames "terminal.pid" work))
            (trace-mark :pid-admitted :terminal (process-start-record (e2e-context-value context :pid)))

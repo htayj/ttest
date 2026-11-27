@@ -1,0 +1,6 @@
+(subject :id :contour :program "contour" :nixpkgs-attr "contour"
+  :declared-claims (:contour)
+  :config (:backend :tty :e2e-adapter :contour :input-encoding :utf-8 :render-profile :m3-static)
+  :plain-title "Contour in an isolated X11 window"
+  :explain "Contour running on a private display with a fixed font and a fresh configuration, with its tab bar, status line, scrollbar and animations turned off. Screenshots show this application's own output; they are not borrowed from another terminal."
+  :notes "M5 lane K (KR, U9). Own-profile selection only. Adapter capabilities require admission and are not inferred from this declared claim; no Contour-origin behaviour gains an exemplar or a vote from this subject until a later decision says so. Contour's default key bindings are kept, so chords it binds itself (for example Shift with the arrow keys) are handled by Contour and can be withheld from the application. The launch confines Contour's home, temporary, configuration, data, state and runtime directories to the instance work directory and refuses the run otherwise, the same rule as the C8 page diagnostic. Contour's own terminfo output is the only terminfo it can find. Kitty keyboard protocol cases are observations, not votes for the protocol's origin.")

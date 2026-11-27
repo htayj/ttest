@@ -107,12 +107,13 @@
       (write-string text out))
     path))
 
-(defun e2e-x11-spec (adapter context argv &key files (inset 0) (spare 0) (paste :middle))
+(defun e2e-x11-spec (adapter context argv &key files (inset 0) (spare 0) (top 0) (paste :middle))
   (let ((name (e2e-x11-safe-name (e2e-context-value context :window-class))))
     (setf (e2e-context-value context :x11-inset) inset
           (e2e-context-value context :x11-spare) spare
+          (e2e-context-value context :x11-top) top
           (e2e-context-value context :x11-paste) paste
-          (e2e-context-value context :insets) (list inset inset (+ inset spare) (+ inset spare))
+          (e2e-context-value context :insets) (list inset (+ inset top) (+ inset spare) (+ inset spare))
           (e2e-context-value context :measure-geometry) #'e2e-x11-measure-geometry
           (e2e-context-value context :observe-geometry-events) #'e2e-x11-observe-events
           (e2e-context-value context :x11-render-settings)
@@ -122,6 +123,8 @@
                 :foreground "ffffff" :background "000000" :geometry '(24 80)
                 :inset inset :spare spare :paste paste
                 :render-profile (e2e-context-value context :render-profile :m3-static)))
+    (unless (eql 0 top)
+      (setf (getf (e2e-context-value context :x11-render-settings) :top) top))
     (list :argv argv :env (e2e-owned-environment context) :config-files files
           :discovery (list :pid :owned-process :class (or (e2e-context-value context :x11-class) name))
           :capabilities (e2e-ready-capabilities context))))
@@ -232,13 +235,14 @@
          (rows (first (or geometry (e2e-context-value context :geometry) '(24 80))))
          (cols (second (or geometry (e2e-context-value context :geometry) '(24 80))))
          (text-width (- width (* 2 inset) spare))
-         (text-height (- height (* 2 inset) spare))
+         (top (e2e-context-value context :x11-top 0))
+         (text-height (- height (* 2 inset) spare top))
          (cw (if old (getf old :cell-width) (/ text-width cols)))
          (ch (if old (getf old :cell-height) (/ text-height rows))))
     (unless (and (integerp cw) (integerp ch) (plusp cw) (plusp ch)
                  (zerop (mod text-width cw)) (zerop (mod text-height ch)))
       (control-fail "Nonintegral X11 text grid"))
-    (list :x inset :y inset :width text-width :height text-height :cell-width cw :cell-height ch)))
+    (list :x inset :y (+ inset top) :width text-width :height text-height :cell-width cw :cell-height ch)))
 
 (defun e2e-x11-size-observation (context width height)
   (let* ((rect (e2e-x11-rectangle context width height))
@@ -333,7 +337,7 @@
          (inset (e2e-context-value context :x11-inset 0))
          (spare (e2e-context-value context :x11-spare 0))
          (width (+ (* cols (getf rect :cell-width)) (* 2 inset) spare))
-         (height (+ (* rows (getf rect :cell-height)) (* 2 inset) spare))
+         (height (+ (* rows (getf rect :cell-height)) (* 2 inset) spare (e2e-context-value context :x11-top 0)))
          (token (getf (e2e-geometry-begin context "external-resize"
                                           (e2e-context-value context :geometry-epoch 0)
                                           (list (list rows cols))) :token))
@@ -853,7 +857,8 @@
   (let ((argv (copy-list (e2e-context-value context :launch-prefix)))
         (class-options (cdr (assoc adapter '((:xterm "-class" "-name") (:urxvt "-name" "-title")
                                             (:st "-c" "-T") (:kitty "--class" "--name")
-                                            (:alacritty "--class" "--title") (:wezterm "--class")))))
+                                            (:alacritty "--class" "--title") (:wezterm "--class")
+                                            (:rio "--app-id") (:contour "class")))))
         (result nil))
     (loop while argv for arg = (pop argv) do
       (cond
@@ -861,7 +866,8 @@
          (unless (equal (pop argv) (e2e-context-value context :window-class))
            (control-fail "Unexpected identity field"))
          (push (list arg :window-class) result))
-        ((member arg '("--config-file" "--config") :test #'equal)
+        ((or (member arg '("--config-file" "--config") :test #'equal)
+             (and (eq adapter :contour) (equal arg "config")))
          (push (list arg :generated-config (file-namestring (pop argv))) result))
         ((uiop:string-prefix-p "--config-file=" arg)
          (push (list "--config-file" :generated-config (file-namestring (subseq arg 14))) result))
@@ -923,10 +929,92 @@
                 :checksum-report t :confirm-close nil :single-instance nil :resize-overlay nil :scrollbar nil :cursor :steady))
     (:wezterm (append '(:tab-bar nil :decorations :none :wayland nil :front-end :opengl :updates nil
                         :always-new-process t :padding (0 0 0 0) :cursor :steady)
-                      (wezterm-config-options subject)))))
+                      (wezterm-config-options subject)))
+    (:rio '(:confirm-quit nil :shell-integration nil :scroll-bar nil :history 0 :margin 0 :panel (0 0 0) :top-padding 2 :origin (0 0) :decorations :disabled
+            :navigation :plain :backend :vulkan :audio-bell nil :cursor :steady
+            :terminfo :package-output :confined-state t))
+    (:contour '(:platform :xcb :backend :opengl :early-exit 0 :live-config nil :gui-config-locked t :tab-bar nil
+                :title-bar :native :status-line nil :scrollbar nil :history 0 :margins (1 1) :inset 1 :gutter nil
+                :transitions nil :blink :classic :bell nil :cursor :steady
+                :terminfo :package-output :confined-state t))))
+
+(defun e2e-x11-renderer-policy (adapter)
+  (case adapter
+    ((:kitty :ghostty :wezterm :alacritty :contour) '(:api :opengl :software t :driver :llvmpipe))
+    (:rio '(:api :vulkan :software t :driver :lavapipe))
+    (otherwise '(:api :xft))))
+
+(defun e2e-x11-paste-policy (adapter)
+  (if (member adapter '(:xterm :urxvt :st :contour)) :middle :shift-insert))
+
+(defparameter *e2e-confined-homes*
+  '("HOME" "TMPDIR" "XDG_CONFIG_HOME" "XDG_DATA_HOME" "XDG_STATE_HOME" "XDG_RUNTIME_DIR"))
+
+(defun e2e-confined-environment (context)
+  (let* ((work (uiop:ensure-directory-pathname (e2e-context-value context :work-directory)))
+         (owned (e2e-owned-environment context))
+         (extra (loop for (name directory) in '(("XDG_DATA_HOME" "data/") ("XDG_STATE_HOME" "state/")
+                                                 ("TMPDIR" "runtime/"))
+                      for path = (merge-pathnames directory work)
+                      do (ensure-directories-exist path)
+                      collect (cons name (namestring path)))))
+    (append owned extra)))
+
+(defun e2e-package-terminfo (variable)
+  (let* ((root (uiop:getenv variable))
+         (resolved (and root (uiop:string-prefix-p "/nix/store/" root)
+                        (probe-file (uiop:ensure-directory-pathname root)))))
+    (unless (and resolved (uiop:subpathp resolved #p"/nix/store/")
+                 (not (equal resolved #p"/nix/store/")))
+      (control-fail "Pinned terminfo output ~A is missing" variable))
+    (string-right-trim "/" (namestring resolved))))
+
+(defun e2e-environ-pairs (bytes)
+  (loop with start = 0
+        for end = (position 0 bytes :start start)
+        while end
+        for entry = (sb-ext:octets-to-string bytes :start start :end end :external-format :latin-1)
+        for equals = (position #\= entry)
+        when equals collect (cons (subseq entry 0 equals) (subseq entry (1+ equals)))
+        do (setf start (1+ end))))
+
+(defun e2e-unconfined-homes (pairs work)
+  (let ((root (truename (uiop:ensure-directory-pathname work))))
+    (loop for name in *e2e-confined-homes*
+          for value = (cdr (assoc name pairs :test #'string=))
+          for resolved = (and value (plusp (length value)) (char= #\/ (char value 0))
+                              (probe-file (uiop:ensure-directory-pathname value)))
+          unless (and resolved (uiop:subpathp resolved root)) collect name)))
+
+(defun e2e-confined-executable-p (pin exe)
+  (let ((leaf (cdr (assoc (getf pin :program) '(("rio" . "/bin/rio") ("contour" . "/bin/.contour-wrapped"))
+                          :test #'equal))))
+    (and leaf (equal exe (concatenate 'string (getf pin :store) leaf)))))
+
+(defun e2e-check-confined-terminal (context)
+  (let* ((pid (e2e-context-value context :pid))
+         (pin (e2e-program-pin (first (e2e-context-value context :launch-prefix))))
+         (exe (namestring (truename (format nil "/proc/~D/exe" pid))))
+         (environ (with-open-file (in (format nil "/proc/~D/environ" pid) :element-type '(unsigned-byte 8))
+                    (let ((bytes (make-array 65536 :element-type '(unsigned-byte 8) :fill-pointer 0 :adjustable t)))
+                      (loop for byte = (read-byte in nil nil) while byte do (vector-push-extend byte bytes))
+                      (coerce bytes '(simple-array (unsigned-byte 8) (*))))))
+         (leaked (e2e-unconfined-homes (e2e-environ-pairs environ) (e2e-context-value context :work-directory))))
+    (unless (e2e-confined-executable-p pin exe)
+      (control-fail "Owned process ~D is not the pinned terminal: ~A" pid exe))
+    (when leaked
+      (control-fail "Terminal may write outside its work directory through ~{~A~^, ~}" leaked))
+    (unless (equal (truename (format nil "/proc/~D/cwd/" pid)) (truename (e2e-context-value context :work-directory)))
+      (control-fail "Terminal working directory is not its instance directory"))
+    (setf (e2e-context-value context :confined-environment)
+          (list :executable exe :working-directory :instance :checked *e2e-confined-homes*))
+    exe))
 
 (defun e2e-x11-render-profile-p (adapter profile)
-  (or (member profile '(:m3-static :m4-glyph)) (and (eq adapter :xterm) (eq profile :m3-blink))))
+  (case profile
+    (:m3-static t)
+    (:m4-glyph (not (member adapter '(:rio :contour))))
+    (:m3-blink (eq adapter :xterm))))
 
 (defun e2e-glyph-profile-p (context)
   (eq :m4-glyph (e2e-context-value context :render-profile)))
@@ -1023,13 +1111,11 @@
                        :terminal-flags (e2e-x11-template-policy adapter subject)
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources
                                             :terminal-package (e2e-program-pin (string-downcase (symbol-name adapter)))
-                                            :renderer (if (member adapter '(:kitty :ghostty :wezterm :alacritty))
-                                                          '(:api :opengl :software t :driver :llvmpipe)
-                                                          '(:api :xft))
+                                            :renderer (e2e-x11-renderer-policy adapter)
                                             :display '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil
                                                        :authentication :private-cookie :reset nil :lease :exclusive)
                                             :bus '(:scope :private-session :activation nil :address :abstract))
-                       :input-policy (list :paste (if (member adapter '(:xterm :urxvt :st)) :middle :shift-insert)
+                       :input-policy (list :paste (e2e-x11-paste-policy adapter)
                                            :repeat nil :layout :us :caps-lock nil :num-lock nil)
                        :printer-policy (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil))
                        :printer-helper (when (eq adapter :xterm)
@@ -1070,7 +1156,7 @@
                  (equal (getf data :font-features)
                         (if (member adapter '(:kitty :ghostty :wezterm)) '(:ligatures nil) '(:package-defaults t)))
                  (equal (getf data :input-policy)
-                        (list :paste (if (member adapter '(:xterm :urxvt :st)) :middle :shift-insert)
+                        (list :paste (e2e-x11-paste-policy adapter)
                               :repeat nil :layout :us :caps-lock nil :num-lock nil))
                  (recognized-plist-p render '(:font-family :sources :terminal-package :renderer :display :bus))
                  (equal "DejaVu Sans Mono" (getf render :font-family))
@@ -1081,9 +1167,7 @@
                  (e2e-policy-pin-p (getf render :terminal-package))
                  (let ((pins (getf data :helper-pins)))
                    (and (equal pins (e2e-x11-helper-pins)) (every #'e2e-policy-pin-p pins)))
-                 (equal (getf render :renderer)
-                        (if (member adapter '(:kitty :ghostty :wezterm :alacritty))
-                            '(:api :opengl :software t :driver :llvmpipe) '(:api :xft)))
+                 (equal (getf render :renderer) (e2e-x11-renderer-policy adapter))
                  (equal (getf render :display) '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil
                                                 :authentication :private-cookie :reset nil :lease :exclusive))
                  (equal (getf render :bus) '(:scope :private-session :activation nil :address :abstract))
@@ -1118,15 +1202,19 @@
            (terminal (e2e-program-pin (first (e2e-context-value context :launch-prefix))))
            (wayland (eq adapter :foot))
            (server (e2e-program-pin (if wayland "sway" "Xvfb")))
-           (gpu (member adapter '(:kitty :ghostty :wezterm :alacritty)))
-           (render-library (unless gpu (e2e-mapped-render-library context (if wayland "libpixman-1.so" "libXft.so"))))
+           (api (getf (e2e-x11-renderer-policy adapter) :api))
+           (gpu (eq api :opengl))
+           (render-library (unless gpu (e2e-mapped-render-library context (cond (wayland "libpixman-1.so")
+                                                                                ((eq api :vulkan) "libvulkan_lvp.so")
+                                                                                (t "libXft.so")))))
            (renderer (if gpu
                          (format nil "~{~A~^; ~}"
                                  (remove-if-not (lambda (line)
                                                   (or (uiop:string-prefix-p "OpenGL renderer string:" line)
                                                       (uiop:string-prefix-p "OpenGL version string:" line)))
                                                 (e2e-x11-lines (e2e-x11-command '("glxinfo" "-B")))))
-                         (format nil "~A; mapped ~A; sha256 ~A" (if wayland "CPU pixman" "X11 Xft")
+                         (format nil "~A; mapped ~A; sha256 ~A"
+                                 (cond (wayland "CPU pixman") ((eq api :vulkan) "Vulkan lavapipe") (t "X11 Xft"))
                                  (getf render-library :file) (getf render-library :sha256))))
            (driver (if gpu (namestring (truename "/run/opengl-driver/"))
                        (subseq (getf render-library :file) 0 (position #\/ (getf render-library :file) :start 11))))
@@ -1174,9 +1262,11 @@
           (control-fail "Observed fonts or palette disagree with pre-render policy")))
       (unless (environment-p environment) (control-fail "Observed environment is incomplete"))
       (write-data-forms (list (e2e-context-value context :launch-prefix)) raw-launch :if-exists :error)
-      (write-data-forms (list (list :terminal terminal :display server :sources sources :font-paths font-paths
-                                   :renderer-probe renderer :driver driver
-                                   :process-executable (namestring (truename (format nil "/proc/~D/exe" (e2e-context-value context :pid))))))
+      (write-data-forms (list (append (list :terminal terminal :display server :sources sources :font-paths font-paths
+                                           :renderer-probe renderer :driver driver
+                                           :process-executable (namestring (truename (format nil "/proc/~D/exe" (e2e-context-value context :pid)))))
+                                     (let ((confined (e2e-context-value context :confined-environment)))
+                                       (when confined (list :confinement confined)))))
                         (merge-pathnames "observations.lisp" work) :if-exists :error)
       (write-data-forms (list (canonical-semantic-config semantic)) (merge-pathnames "semantic-config.lisp" work) :if-exists :error)
       (values environment (canonical-semantic-config semantic)

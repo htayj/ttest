@@ -29,7 +29,8 @@
 (defparameter *e2e-keyboard-terminfo*
   '((:kitty "xterm-kitty") (:alacritty "alacritty" "alacritty-direct")
     (:ghostty "xterm-ghostty" (:ncurses "xterm-256color"))
-    (:foot "foot" "foot-direct") (:wezterm (:ncurses "xterm-256color") "wezterm")))
+    (:foot "foot" "foot-direct") (:wezterm (:ncurses "xterm-256color") "wezterm")
+    (:rio "xterm-rio" "rio") (:contour "contour")))
 
 (defun e2e-terminfo-capability-names ()
   (remove-duplicates
@@ -77,5 +78,5 @@
 (defun e2e-keyboard-terminfo-receipt (adapter case-id)
   (when (and (assoc adapter *e2e-keyboard-terminfo*) (uiop:string-prefix-p "kitty-keyboard-protocol/" case-id))
     (e2e-read-keyboard-terminfo adapter (uiop:getenv "TERM") (uiop:getenv "TTEST_TERMINFO_TPUT")
-                               (loop for provider in '(:kitty :alacritty :ghostty :foot :wezterm :ncurses)
+                               (loop for provider in '(:kitty :alacritty :ghostty :foot :wezterm :rio :contour :ncurses)
                                      collect (cons provider (uiop:getenv (format nil "TTEST_TERMINFO_~A" provider)))))))

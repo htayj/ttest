@@ -94,6 +94,8 @@
             pkgs.ghostty
             pkgs.alacritty
             pkgs.wezterm
+            pkgs.rio
+            pkgs.contour
             pkgs.rxvt-unicode
             pkgs.st
             pkgs.foot
@@ -138,6 +140,8 @@
           TTEST_TERMINFO_GHOSTTY = "${pkgs.ghostty.terminfo}/share/terminfo";
           TTEST_TERMINFO_FOOT = "${pkgs.foot.terminfo}/share/terminfo";
           TTEST_TERMINFO_WEZTERM = "${pkgs.wezterm.terminfo}/share/terminfo";
+          TTEST_TERMINFO_RIO = "${pkgs.rio.terminfo}/share/terminfo";
+          TTEST_TERMINFO_CONTOUR = "${pkgs.contour.terminfo}/share/terminfo";
           TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
           TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
           TTEST_E2E_FONTCONFIG = "${e2eFonts pkgs}/fonts.conf";

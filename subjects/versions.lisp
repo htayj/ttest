@@ -1,9 +1,11 @@
 (versions :nixpkgs "d5cc6833999746cffdfe0598f7bc801a57b887a9"
           :attrs (("alacritty" . "0.17.0")
+                  ("contour" . "0.8.0.9335")
                   ("foot" . "1.28.0")
                   ("ghostty" . "1.4.0")
                   ("kitty" . "0.50.0")
                   ("libghostty-vt" . "0.1.0-unstable-2026-08-06")
+                  ("rio" . "0.5.28")
                   ("rxvt-unicode" . "9.31")
                   ("st" . "0.9.3")
                   ("tmux" . "3.8")
