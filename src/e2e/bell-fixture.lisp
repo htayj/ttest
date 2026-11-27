@@ -88,6 +88,39 @@
               (t (control-fail "Fixture PTY closed while reading input")))))
     (join-octets (nreverse chunks))))
 
+(defun bell-thread-reading-p (thread fd)
+  (let ((tid (sb-thread:thread-os-tid thread)))
+    (when (and (typep tid '(integer 1)) (sb-thread:thread-alive-p thread))
+      (let ((fields (uiop:split-string (uiop:read-file-line (format nil "/proc/self/task/~D/syscall" tid)) :separator " ")))
+        (and (equal (first fields) "0") (uiop:string-prefix-p "0x" (second fields))
+             (= fd (parse-integer (second fields) :start 2 :radix 16)))))))
+
+(defun bell-blocking-line (controller tty phase deadline)
+  (let* ((fd (sb-posix:open (tty-transport-path tty) (logior sb-posix:o-rdonly sb-posix:o-noctty)))
+         (socket (sb-bsd-sockets:socket-file-descriptor (controller-socket controller)))
+         (buffer (make-array 4096 :element-type '(unsigned-byte 8)))
+         (thread (sb-thread:make-thread
+                  (lambda ()
+                    (multiple-value-bind (size errno) (sb-sys:with-pinned-objects (buffer)
+                                                        (sb-unix:unix-read fd (sb-sys:vector-sap buffer) (length buffer)))
+                      (unless (and size (plusp size)) (control-fail "Blocked fixture read failed: ~S" errno))
+                      (subseq buffer 0 size))))))
+    (unwind-protect
+         (let* ((tid (bell-wait 2 "fixture thread blocked in its own cooked read"
+                                (lambda () (when (bell-thread-reading-p thread fd) (sb-thread:thread-os-tid thread)))))
+                (descriptor (utf8-octets (format nil "~D ~D" tid fd))))
+           (bell-send-frame controller 64 phase descriptor deadline)
+           (loop while (sb-thread:thread-alive-p thread) do
+             (unless (plusp (seconds-until deadline)) (control-fail "Blocking line read expired"))
+             (when (sb-sys:wait-until-fd-usable socket :input 1/100 nil)
+               (multiple-value-bind (bytes op) (bell-receive-frame controller phase deadline)
+                 (unless (and (= 65 op) (zerop (length bytes)) (bell-thread-reading-p thread fd))
+                   (control-fail "No pending line-read witness"))
+                 (bell-send-frame controller 66 phase descriptor deadline))))
+           (sb-thread:join-thread thread))
+      (when (sb-thread:thread-alive-p thread) (sb-thread:terminate-thread thread))
+      (sb-posix:close fd))))
+
 (defun bell-fixture-phase (controller tty phase deadline &key admission)
   (multiple-value-bind (payload op) (bell-receive-frame controller phase deadline)
     (when (and admission (/= 1 op)) (control-fail "Missing fixture admission write"))
@@ -97,6 +130,8 @@
               (2 (unless (zerop (length payload)) (control-fail "Unexpected input-read payload"))
                  (bell-read-interval tty 1/4))
               (3 (unless (zerop (length payload)) (control-fail "Unexpected stop payload")) #())
+              (4 (unless (zerop (length payload)) (control-fail "Unexpected blocking-read payload"))
+                 (bell-blocking-line controller tty phase deadline))
               (t (control-fail "Unknown Bell fixture operation")))))
       (bell-send-frame controller (+ 128 op) phase reply deadline)
       (/= 3 op))))

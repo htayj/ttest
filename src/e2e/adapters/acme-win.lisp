@@ -9,7 +9,8 @@
   '("src/transport.lisp" "src/encoding.lisp" "src/session.lisp" "src/control.lisp" "src/bell-observation.lisp"
     "src/e2e/protocol.lisp" "src/e2e/adapter.lisp" "src/e2e/bell-fixture.lisp" "src/e2e/bell-admission.lisp"
     "src/e2e/adapters/plan9port-9term.lisp" "src/e2e/adapters/acme-win.lisp" "scripts/bell-acme.lisp"
-    "scripts/bell-output.lisp" "scripts/bell-x11-inventory.py" "scripts/e2e-dispatch.py" "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
+    "scripts/bell-interactive.lisp" "src/e2e/bell-input.lisp" "src/e2e/bell-layout.lisp" "src/e2e/bell-alert.lisp" "src/e2e/bell-hold.lisp" "scripts/e2e-xinput.c" "scripts/e2e-xrecord.c"
+    "src/e2e/x11-input.lisp" "src/e2e/adapters/xterm.lisp" "scripts/bell-output.lisp" "scripts/bell-x11-inventory.py" "scripts/e2e-dispatch.py" "scripts/e2e-display.sh" "scripts/e2e-bus.sh"
     "scripts/e2e-supervisor.c"))
 (defparameter *bell-acme-window-files* '("body" "tag"))
 (defparameter *bell-9p-msize* 8216)
@@ -21,7 +22,7 @@
         (list "-c" "1" "-f" font "-F" font "-W" (format nil "~Dx~D@~D,~D" width height x y))))))
 
 (defun bell-acme-policy (&key (root (namestring (system-root))) (plan9 (bell-plan9-directory)) (xres (bell-xres-library))
-                           (pin #'bell-store-pin) (helpers (mapcar #'e2e-program-pin *bell-9term-helpers*)))
+                           typed (pin #'bell-store-pin) (helpers (mapcar #'e2e-program-pin *bell-9term-helpers*)))
   (let* ((sources (loop for relative in *bell-acme-sources*
                         collect (list relative (media-sha256 (bell-join root relative)))))
          (revision (canonical-fingerprint sources)))
@@ -31,7 +32,7 @@
            :geometry (list :pixels (copy-list *bell-acme-pixels*) :origin (copy-list *bell-acme-origin*))
            :locale "C.UTF-8" :keyboard-layout "us" :render-profile :bell-transcript
            :terminal-flags (bell-acme-flags plan9)
-           :input-policy '(:key nil :paste nil :repeat nil)
+           :input-policy (list :key (and typed :passive-x11) :paste nil :repeat nil)
            :render-policy (list :sources sources
                                 :launcher (funcall pin "9" (bell-join plan9 "bin/9"))
                                 :terminal-package (funcall pin "acme" (bell-join plan9 "bin/acme"))
@@ -323,8 +324,7 @@
                 ids target)))))
 
 (defmethod bell-deliver-marker ((source bell-acme-source) context capability marker deadline)
-  (declare (ignore context capability marker deadline))
-  (control-fail "acme win has no calibrated passive input route"))
+  (bell-deliver-keys source context :acme-win capability marker deadline))
 
 (defun bell-acme-fixture-main (address run nonce)
   (let ((controller (bell-connect-fixture address run nonce)))
@@ -393,7 +393,7 @@
        (eq t (getf cleanup :processes-gone)) (eq t (getf cleanup :endpoint-gone))
        (eq t (getf cleanup :control-gone)) (eql 0 (getf cleanup :inventory-exit))))
 
-(defun bell-acme-generation (work receipt &key observe)
+(defun bell-acme-generation (work receipt &key observe typed)
   (let* ((start (get-internal-real-time))
          (root (namestring (system-root)))
          (work (namestring (uiop:ensure-directory-pathname work)))
@@ -402,13 +402,13 @@
          (namespace (getf environment :namespace))
          (run (make-run-id))
          (label (format nil "ttest-~A" (subseq (e2e-random-nonce) 0 16)))
-         (policy (bell-acme-policy :root root :plan9 plan9))
+         (policy (bell-acme-policy :root root :plan9 plan9 :typed typed))
          (render (getf policy :render-policy))
          (fingerprint (semantic-config-fingerprint policy))
          (context (make-e2e-context :run-id run :work-directory (pathname work)
                                     :render-policy (%make-e2e-render-policy policy fingerprint)
                                     :bell-home (getf environment :home) :bell-namespace namespace
-                                    :bell-input nil))
+                                    :bell-input (when typed '(:key))))
          (listener nil) (acme nil) (win nil) (inventory nil) (controller nil) (owner nil) (client nil) (server nil)
          (devdraw nil) (fixture nil) (startup nil) (winid nil) (endpoint nil) (record nil) (failure nil)
          (admitted-at nil) (terminated nil) (removed nil) (gone nil))
@@ -436,7 +436,7 @@
                                                                                (getf win-spec :argv) :test #'equal)
                                                              (rest (rest win-spec)))))
                                      (bell-join work "launch.lisp") :if-exists :error)
-                   (bell-acme-validate-policy context (bell-acme-policy :root root :plan9 plan9))
+                   (bell-acme-validate-policy context (bell-acme-policy :root root :plan9 plan9 :typed typed))
                    (multiple-value-bind (process spawned) (bell-acme-spawn acme-spec (bell-join work "acme.log"))
                      (setf acme process
                            owner (bell-wait 15 "acme to start" (lambda () (bell-acme-exec-identity spawned (file :terminal-package))))))
@@ -494,6 +494,7 @@
                                 (lambda () (notany (lambda (identity) (and identity (bell-alive-p (first identity) (second identity))))
                                                    (list owner devdraw server)))))))
              (error (condition) (setf failure (princ-to-string condition))))
+        (when typed (e2e-x11-stop-helper context) (e2e-x11-stop-record context))
         (when controller (close-control controller))
         (when listener (close-e2e-listener listener))
         (when inventory
@@ -537,7 +538,7 @@
              receipt :if-exists :error)))))
     (if (and record (not failure)) 0 1)))
 
-(defun bell-acme-compare (receipts)
+(defun bell-acme-compare (receipts &key typed)
   (let ((forms (mapcar (lambda (path) (let ((records (read-data-file path)))
                                         (unless (= 1 (length records)) (control-fail "Expected one receipt"))
                                         (first records))) receipts)))
@@ -554,7 +555,7 @@
                       (equal (getf record :instance) (getf form :run))
                       (equal (getf record :policy-sha256) (getf form :policy-sha256))
                       (equal (getf record :snapshot-sha256) (sha256-octets snapshot))
-                      (equal (getf record :capabilities) (e2e-capability-records nil))
+                      (if typed (bell-typed-record-p record) (equal (getf record :capabilities) (e2e-capability-records nil)))
                       (equal (getf (getf record :target) :pixels) *bell-acme-pixels*)
                       (bell-target-p (getf record :target) :acme-win
                                      (make-e2e-context :run-id (getf form :run) :bell-owner (getf form :owner)

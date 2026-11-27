@@ -635,6 +635,9 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 | behaviour | what it is | exemplar |
 |---|---|---|
+| [Keeping unfinished typing after new output](plan9-rio-text/output/output-point-precedes-unread-typing/README.md) <sub>`plan9-rio-text/output/output-point-precedes-unread-typing` · draft</sub> | A program prints some text. | — |
+| [Sending a line without sending the program's output back to it](plan9-rio-text/input/submitted-line-delivered-once/README.md) <sub>`plan9-rio-text/input/submitted-line-delivered-once` · draft</sub> | A program prints text before and during typing. | — |
+| [Holding a completed line before the program receives it](plan9-rio-text/input/hold-defers-delivery/README.md) <sub>`plan9-rio-text/input/hold-defers-delivery` · draft</sub> | With a program already waiting to read, a complete line is typed and Enter is pressed. | — |
 | [Erasing the previous character with a backspace](plan9-rio-text/output/backspace-deletes-preceding-rune/README.md) <sub>`plan9-rio-text/output/backspace-deletes-preceding-rune` · draft</sub> | A text window can delete the previous character instead of moving a cursor over it. | — |
 | [Dropping a zero byte in output](plan9-rio-text/output/nul-dropped/README.md) <sub>`plan9-rio-text/output/nul-dropped` · draft</sub> | A zero byte between two characters does not appear in the retained text. | — |
 | [Keeping an uninterpreted control in retained text](plan9-rio-text/output/control-retained-as-rune/README.md) <sub>`plan9-rio-text/output/control-retained-as-rune` · draft</sub> | The test reads a C0 control back from the text buffer. | — |
