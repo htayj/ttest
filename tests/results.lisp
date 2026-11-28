@@ -618,3 +618,9 @@
     (let ((result (t::make-result :outcome outcome :observed observed :expected expected :note note)))
       (is eq :unobservable outcome)
       (is eq :no-report-route (first (getf (cdr (t::result-form result)) :unobservable-reason))))))
+
+(define-test "Ghostty VT printer observations are unavailable by design" :parent "results"
+  (let ((result (t::make-result :behaviour-id "dec-vt102/printer/mc-zero-prints-screen"
+                                :outcome :unobservable :note "printer byte observation is unavailable")))
+    (is eq :by-design (first (t::effective-unobservable-reason result "ghostty-vt")))
+    (is eq :no-report-route (first (t::effective-unobservable-reason result "st")))))

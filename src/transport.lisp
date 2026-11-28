@@ -263,7 +263,8 @@
 
 (defstruct grid
   (rows #() :type simple-vector)
-  cursor)
+  cursor
+  attributes)
 
 (defgeneric transport-grid (transport))
 

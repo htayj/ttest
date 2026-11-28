@@ -1141,6 +1141,23 @@
       (is equal "attribute expectations skipped: the grid backend reports no attributes"
           (t::result-note result)))))
 
+(define-test rectangle-toggle-requires-clearing-the-original-cell
+  :parent runner
+  (let* ((entry (t::selected-case-entry (t::load-catalog) "dec-vt520"
+                                        "dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink"
+                                        :include-draft t))
+         (steps (remove-if-not (lambda (step) (eq :via (first step)))
+                               (t::ttest-case-steps (first (t::resolved-tests entry)))))
+         (grid (grid-from-lines '("" "" "" "" "         AB") '(5 12)))
+         (cells (make-array 11 :initial-element nil))
+         (session (make-gridded-session grid)))
+    (setf (t::grid-attributes grid) (vector #() #() #() #() cells)
+          (svref cells 10) '(:blink))
+    (is = 1 (length steps))
+    (is eq :pass (t::result-outcome (run-steps session steps '(:geometry (24 80)))))
+    (setf (svref cells 9) '(:blink))
+    (is eq :fail (t::result-outcome (run-steps session steps '(:geometry (24 80)))))))
+
 (define-test expect-grid-route-choice
   :parent runner
   (let ((session (make-fake-session))

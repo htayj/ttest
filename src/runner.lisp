@@ -157,7 +157,7 @@
   forced-routes
   detection)
 
-(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
+(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
 
 (defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
 
@@ -172,7 +172,8 @@
   (when (typep (session-transport session) 'transcript-transport)
     (return-from session-routes (transcript-routes (session-transport session))))
   (append '(:cpr)
-          (and (transport-grid (session-transport session)) '(:grid))
+          (let ((grid (transport-grid (session-transport session))))
+            (when grid (if (grid-attributes grid) '(:grid :grid-attributes) '(:grid))))
           (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
           (loop for route in *report-route-keys*
                 when (and (eq :answered (getf probe route)) (probe-level-allows-p probe 3))
@@ -371,9 +372,11 @@
     (flet ((checksum-or-reason ()
              (let ((reason (checksum-unreadable-note clauses (decrqcra-calibration (env-probe env)))))
                (if reason (values nil reason) :checksum))))
-      (cond ((member :grid forced) :grid)
+      (cond ((member :grid-attributes forced) :grid-attributes)
+            ((member :grid forced) :grid)
             ((member :checksum forced) (checksum-or-reason))
             (forced (if (member :grid routes) :grid nil))
+            ((and (member :grid-attributes routes) (some #'clause-attributes-tail-p clauses)) :grid-attributes)
             ((member :grid routes) :grid)
             ((member :checksum routes) (checksum-or-reason))
             ((route-refused-p :checksum (env-probe env))
@@ -395,6 +398,18 @@
                   observed)))
           clauses))
 
+(defun grid-attribute-clauses (grid clauses)
+  (let ((rows (grid-attributes grid)))
+    (unless rows (return-from grid-attribute-clauses nil))
+    (loop for clause in clauses
+          when (clause-attributes-tail-p clause)
+            collect (let* ((row (second clause)) (col (third clause))
+                           (cells (and (<= 1 row (length rows)) (svref rows (1- row)))))
+                      (unless (and cells (<= 1 col (length cells)))
+                        (return-from grid-attribute-clauses nil))
+                      (cons (list row col) (svref cells (1- col)))) into styles
+          finally (return (checksum-observed-clauses grid styles clauses)))))
+
 (defun expect-grid (session arguments env)
   (unless (and arguments (every #'runner-grid-clause-p arguments))
     (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
@@ -409,6 +424,14 @@
             ((notevery #'grid-clause-resolved-p clauses)
              (values :unobservable nil (cons :grid arguments)
                      "the probe found no geometry to resolve the expected positions"))
+            ((eq route :grid-attributes)
+             (let* ((grid (transport-grid (session-transport session)))
+                    (observed (and grid (grid-attribute-clauses grid clauses))))
+               (if observed
+                   (values (if (equal observed clauses) :pass :fail)
+                           (cons :grid observed) (cons :grid clauses) nil 2)
+                   (values :unobservable nil (cons :grid clauses)
+                           "the grid backend has no attributes for the requested cells"))))
             ((eq route :grid)
              (let* ((grid (transport-grid (session-transport session)))
                     (plain (mapcar #'clause-without-attributes clauses))

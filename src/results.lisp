@@ -311,6 +311,9 @@
             (visual '(:no-approved-comparison "No approved picture comparison determined the outcome."))
             ((some #'unavailable-input-diagnostic-p parts) (list :stimulus-undelivered note))
             ((recorded "cell hyperlink metadata is unavailable") (list :no-link-readback note))
+            ((and (equal subject "ghostty-vt") (uiop:string-prefix-p "dec-vt102/printer/" id)
+                  (recorded "printer byte observation is unavailable"))
+             '(:by-design "This library does not expose a printer or implement Media Copy."))
             ((recorded "printer byte observation is unavailable") '(:no-report-route "printer byte observation is unavailable"))
             ((or (glyph-result-observation result) (recorded "(:route :glyph)")
                  (and (glyph-check-p) (or (recorded "no route: needs one of :grid")
@@ -320,7 +323,9 @@
                   (eq :checksum (first (result-expected result))))
              (list :no-report-route note))
             ((or (recorded "attribute expectations skipped: the grid backend reports no attributes"
-                           "no route: needs one of :decrqss, :checksum" "no route: needs one of :checksum")
+                           "no route: needs one of :decrqss, :checksum" "no route: needs one of :checksum"
+                           "no route: needs one of :checksum, :grid-attributes"
+                           "the grid backend has no attributes for the requested cells")
                  (some (lambda (part) (and (uiop:string-prefix-p "checksum route cannot read the " part)
                                            (uiop:string-suffix-p part " attribute on this terminal"))) parts))
              (list :no-attribute-readback note))
