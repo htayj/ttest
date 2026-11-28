@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
 import socket
@@ -16,6 +17,10 @@ import time
 ROOT = Path(f'/tmp/ttest-e2e-displays-{os.getuid()}')
 LOCK = ROOT / 'acquisition.lock'
 ORIGIN = ROOT / 'acquisition.origin'
+LOADAVG = Path('/proc/loadavg')
+CPU_PRESSURE = Path('/proc/pressure/cpu')
+IO_PRESSURE = Path('/proc/pressure/io')
+IO_PRESSURE_BOUND = 8.0
 NETNS_HELPER = 'ttest-e2e-netns'
 NS_GET_PARENT = 0xb702
 NS_GET_OWNER_UID = 0xb704
@@ -266,6 +271,24 @@ def supervised(command, lease):
     return status if status >= 0 else 128 - status
 
 
+def io_pressure():
+    try:
+        text = IO_PRESSURE.read_text()
+    except FileNotFoundError:
+        return None
+    lines = [line.split() for line in text.splitlines() if line.startswith('some ')]
+    if len(lines) != 1:
+        raise ValueError(f'malformed {IO_PRESSURE}: expected exactly one "some" line')
+    try:
+        fields = dict(word.split('=') for word in lines[0][1:])
+        values = tuple(float(fields[key]) for key in ('avg10', 'avg60'))
+    except (KeyError, ValueError):
+        raise ValueError(f'malformed {IO_PRESSURE}: unreadable "some" averages')
+    if not all(math.isfinite(value) and 0 <= value <= 100 for value in values):
+        raise ValueError(f'malformed {IO_PRESSURE}: averages outside 0-100')
+    return values
+
+
 def run(command, nonblocking):
     if not command or command[0] != '--' or len(command) < 2:
         raise ValueError('expected -- COMMAND [ARGS...]')
@@ -282,13 +305,20 @@ def run(command, nonblocking):
             else:
                 if not os.path.samestat(identity(), info):
                     raise ValueError('acquisition inode replaced')
-                load = float(Path('/proc/loadavg').read_text().split()[0])
-                some = next(line for line in Path('/proc/pressure/cpu').read_text().splitlines() if line.startswith('some '))
+                load = float(LOADAVG.read_text().split()[0])
+                some = next(line for line in CPU_PRESSURE.read_text().splitlines() if line.startswith('some '))
                 psi = float(dict(word.split('=') for word in some.split()[1:])['avg10'])
-                if load < 4 and psi < 10:
-                    print(f'dispatch: load1={load:.2f} cpu.some.avg10={psi:.2f}', file=sys.stderr, flush=True)
+                io = io_pressure()
+                measured = f'load1={load:.2f} cpu.some.avg10={psi:.2f}'
+                measured += (' io.some=absent' if io is None else
+                             f' io.some.avg10={io[0]:.2f} io.some.avg60={io[1]:.2f}')
+                if io is not None and max(io) >= IO_PRESSURE_BOUND:
+                    reason = f'io gate (bound {IO_PRESSURE_BOUND:g}): {measured}'
+                elif load < 4 and psi < 10:
+                    print(f'dispatch: {measured}', file=sys.stderr, flush=True)
                     return supervised(command[1:], lease)
-                reason = f'load gate: load1={load:.2f} cpu.some.avg10={psi:.2f}'
+                else:
+                    reason = f'load gate: {measured}'
         print('dispatch: ' + reason, file=sys.stderr, flush=True)
         if nonblocking:
             return 75

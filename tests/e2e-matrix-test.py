@@ -80,8 +80,9 @@ class DispatchTests(unittest.TestCase):
             raise InterruptedError
 
         real = pathlib.Path.read_text
-        for load, psi in [('4', '0'), ('0', '10')]:
-            gauges = {'/proc/loadavg': load, '/proc/pressure/cpu': f'some avg10={psi}'}
+        for load, psi, io in [('4', '0', '0'), ('0', '10', '0'), ('0', '0', '8')]:
+            gauges = {'/proc/loadavg': load, '/proc/pressure/cpu': f'some avg10={psi}',
+                      '/proc/pressure/io': f'some avg10={io} avg60=0'}
             def gauge(path, *args, gauges=gauges):
                 return gauges.get(str(path)) or real(path, *args)
             with mock.patch.object(pathlib.Path, 'read_text', autospec=True, side_effect=gauge), \
