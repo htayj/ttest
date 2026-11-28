@@ -20,7 +20,7 @@
        ttest validate
        ttest index ID | --graph ID | --snapshot [--file PATH] | --diff [--file PATH] | --reference ID
        ttest functions [NAME] | --check-deltas | --behaviours NAME
-       ttest verify [--standard ID] | --stale | --from-runs RUN-PATH…
+       ttest verify [--standard ID] | --stale | --unobservable | --from-runs RUN-PATH…
        ttest score RUN-PATH [--known PATH] [--format text|markdown]
        ttest known RUN-PATH [--out PATH]
        ttest library [--out DIR] [--import-exemplars RUN-PATH --site DIR]
@@ -764,9 +764,15 @@
 
 (defun command-verify (arguments)
   (multiple-value-bind (positionals options)
-      (parse-arguments arguments :flags '("stale" "from-runs") :options '("standard"))
+      (parse-arguments arguments :flags '("stale" "from-runs" "unobservable") :options '("standard"))
     (let ((root (system-root)))
-      (cond ((getf options :from-runs)
+      (cond ((getf options :unobservable)
+             (expect-positionals positionals 0 "verify --unobservable")
+             (when (or (getf options :stale) (getf options :from-runs) (getf options :standard))
+               (usage-fail "--unobservable cannot be combined with other verify options"))
+             (write-unobservable-census (current-scorecards (load-catalog root) root)
+                                        root *standard-output* *error-output*))
+            ((getf options :from-runs)
              (when (null positionals)
                (usage-fail "--from-runs needs one or more run files"))
              (print-reference-entries (mapcar #'user-pathname positionals) *standard-output*)

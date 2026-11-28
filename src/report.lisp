@@ -952,6 +952,61 @@
                    (standard-rank catalog (run-standard-id right-run)))
                 (string< (run-subject left-run) (run-subject right-run)))))))
 
+(defun unobservable-entry-reasons (entry subject)
+  (let ((coverage (getf entry :row-coverage)))
+    (or (loop for result in (getf entry :results)
+              when (unobservable-result-p result)
+                collect (cons (result-test-id result)
+                              (or (effective-unobservable-reason result subject)
+                                  (list nil (or (result-note result) "No reason recorded.")))))
+        (list (cons nil (if (and coverage (< (getf coverage :matched) (getf coverage :expected)))
+                            (list :rows-incomplete
+                                  (format nil "~D of ~D required rows observed."
+                                          (getf coverage :matched) (getf coverage :expected)))
+                            '(nil "No unobservable case or incomplete family found.")))))))
+
+(defun unobservable-class (reason)
+  (if (and (eq (first reason) :no-report-route)
+           (equal (second reason) "printer byte observation is unavailable"))
+      :printer
+      (cdr (assoc (first reason) *unobservable-classes*))))
+
+(defun census-field (value)
+  (substitute-if #\Space (lambda (char) (member char '(#\Tab #\Newline #\Return)))
+                 (if value (princ-to-string value) "")))
+
+(defun write-unobservable-census (cards root stream diagnostics)
+  (let ((pairs (make-hash-table :test #'equal)) (unclassified 0) (scopes 0))
+    (format stream "~{~A~^~C~}~%" (list "subject" #\Tab "behaviour" #\Tab "standard" #\Tab
+                                         "effective_level" #\Tab "run" #\Tab "case" #\Tab
+                                         "class" #\Tab "reason" #\Tab "detail"))
+    (dolist (card cards)
+      (dolist (entry (getf (getf card :score) :behaviours))
+        (when (eq (getf entry :outcome) :unobservable)
+          (let* ((source (getf entry :source)) (run (getf source :run))
+                 (subject (run-subject run)) (id (getf entry :id)))
+            (incf scopes)
+            (setf (gethash (cons subject id) pairs) t)
+            (dolist (case-reason (unobservable-entry-reasons entry subject))
+              (let* ((reason (cdr case-reason)) (class (unobservable-class reason))
+                     (detail (second reason)))
+                (unless class (incf unclassified))
+                (format stream "~{~A~^~C~}~%"
+                        (loop for field in (list subject id (run-standard-id run)
+                                                (or (run-level run) (wire-level (run-probe run)))
+                                                (root-relative (getf source :path) root) (car case-reason)
+                                                (string-upcase (symbol-name (or class :unclassified)))
+                                                (and (first reason) (string-downcase (symbol-name (first reason))))
+                                                (if (consp detail)
+                                                    (format nil "~A=~(~A~)" (car detail) (cdr detail))
+                                                    detail))
+                              for separator = nil then #\Tab
+                              when separator collect separator
+                              collect (census-field field)))))))))
+    (format diagnostics "~D current pairs; ~D card scopes; ~D unclassified rows~%"
+            (hash-table-count pairs) scopes unclassified)
+    (if (zerop unclassified) 0 1)))
+
 (defun library-documents (catalog root library-directory
                           &key site (cards (current-scorecards catalog root :history (not site))))
   (let* ((groups (if site (make-hash-table :test 'equal) (behaviour-acquisition-groups root)))

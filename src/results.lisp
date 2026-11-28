@@ -251,8 +251,103 @@
         ,@(and (run-e2e run) (list :e2e (run-e2e run)))
         :standard ,(data-keyword (run-standard-id run))))
 
+(defparameter *unobservable-classes*
+  '((:no-screen-readback . :grid) (:no-attribute-readback . :attr)
+    (:no-glyph-observer . :glyph) (:no-report-route . :mode) (:no-link-readback . :link)
+    (:stimulus-undelivered . :key) (:rows-incomplete . :rows)
+    (:no-approved-comparison . :visual) (:reply-silent . :silent)
+    (:blocked-by-prerequisite . :prereq) (:by-design . :design)))
+
+(defun unobservable-result-p (result)
+  (or (eq (result-conformance-outcome result) :unobservable)
+      (member (result-outcome result) '(:unobservable :visual-unconfirmed))))
+
+(defparameter *blocking-outcomes* (cons :not-run (remove :pass (cons :not-applicable *outcome-severity*))))
+
+(defun valid-unobservable-reason-p (reason)
+  (and (listp reason) (consp (cdr reason)) (null (cddr reason))
+       (assoc (first reason) *unobservable-classes*)
+       (if (eq (first reason) :blocked-by-prerequisite)
+           (let ((upstream (second reason)))
+             (and (consp upstream) (nonempty-string-p (car upstream))
+                  (member (cdr upstream) *blocking-outcomes*)))
+           (nonempty-string-p (second reason)))))
+
+(defun legacy-blocked-reason (note)
+  (let ((end (search ", which " note)))
+    (when (and end (assumption-note-p note) (> end (length *assumption-note-prefix*)))
+      (let* ((id (subseq note (length *assumption-note-prefix*) end))
+             (stop (or (position #\; note :start end) (length note)))
+             (text (subseq note 0 stop))
+             (outcome (find text *blocking-outcomes* :test #'string=
+                            :key (lambda (outcome) (assumption-note id (unless (eq outcome :not-run) outcome))))))
+        (when outcome (list :blocked-by-prerequisite (cons id outcome)))))))
+
+(defun unavailable-input-diagnostic-p (part)
+  (or (member part '("No pinned terminfo bytes for this key chord"
+                     "No pinned terminfo entry for the terminal's TERM"
+                     "No passive delivery proof for the focused terminal"
+                     "Keyboard fixtures have no admitted Foot route" "Foot has no admitted compound lock action"
+                     "input injection is unavailable") :test #'equal)
+      (and (or (uiop:string-prefix-p "Controller action capability :" part)
+               (uiop:string-prefix-p "Library input capability :" part))
+           (uiop:string-suffix-p part " is unavailable"))))
+
+(defun legacy-unobservable-reason (result &optional (subject (result-subject result)))
+  (let* ((note (or (result-note result) ""))
+         (parts (note-parts note))
+         (id (result-behaviour-id result))
+         (visual (eq (result-outcome result) :visual-unconfirmed)))
+    (flet ((recorded (&rest messages) (intersection messages parts :test #'string=))
+           (glyph-check-p () (or (uiop:string-prefix-p "ecma-35/" id) (search "/charset/" id)
+                                 (search "character-set" id))))
+      (or (legacy-blocked-reason note)
+          (cond
+            ((and visual (equal subject "ghostty-vt"))
+             '(:by-design "This library does not render the terminal display."))
+            ((and (equal subject "terminal-simulator-vt100")
+                  (equal id "dec-vt100/modes/decscnm-is-a-mode") (recorded "no route: needs one of :decrqm"))
+             '(:by-design "The VT100 firmware has no mode status report for this check."))
+            (visual '(:no-approved-comparison "No approved picture comparison determined the outcome."))
+            ((some #'unavailable-input-diagnostic-p parts) (list :stimulus-undelivered note))
+            ((recorded "cell hyperlink metadata is unavailable") (list :no-link-readback note))
+            ((recorded "printer byte observation is unavailable") '(:no-report-route "printer byte observation is unavailable"))
+            ((or (glyph-result-observation result) (recorded "(:route :glyph)")
+                 (and (glyph-check-p) (or (recorded "no route: needs one of :grid")
+                                          (uiop:string-prefix-p "checksum route cannot read U+" note))))
+             (list :no-glyph-observer (if (plusp (length note)) note "The glyph observation did not determine the outcome.")))
+            ((and (recorded "no route: needs one of :checksum") (consp (result-expected result))
+                  (eq :checksum (first (result-expected result))))
+             (list :no-report-route note))
+            ((or (recorded "attribute expectations skipped: the grid backend reports no attributes"
+                           "no route: needs one of :decrqss, :checksum" "no route: needs one of :checksum")
+                 (some (lambda (part) (and (uiop:string-prefix-p "checksum route cannot read the " part)
+                                           (uiop:string-suffix-p part " attribute on this terminal"))) parts))
+             (list :no-attribute-readback note))
+            ((or (recorded "no route: needs one of :grid" "no route: needs one of :grid, :checksum"
+                           "no route: needs one of :grid, :decrqm" *relative-cursor-note*)
+                 (some (lambda (part) (uiop:string-prefix-p "grid assertions skipped: no route: needs one of :grid, :checksum (" part)) parts))
+             (list :no-screen-readback note))
+            ((recorded "no route: needs one of :decrqm" "no route: needs one of :decrqss" "no route: needs one of :decrqpsr")
+             (list :no-report-route note))
+            ((recorded "DECRQM not answered" "DECRQSS not answered" "DECRQPSR not answered" "DECRQCRA not answered"
+                       "sample ending CPR missing" "no CPR reply" "the sentinel was not answered")
+             (list :reply-silent note))
+            ((glyph-scaled-result-observation result)
+             '(:no-approved-comparison "The scaled glyph observation did not determine the outcome.")))))))
+
+(defun effective-unobservable-reason (result &optional (subject (result-subject result)))
+  (or (result-unobservable-reason result) (legacy-unobservable-reason result subject)))
+
+(defun validate-result-reason (result file form)
+  (let ((reason (result-unobservable-reason result)))
+    (when (and reason (not (and (unobservable-result-p result) (valid-unobservable-reason-p reason))))
+      (data-fail file form "invalid unobservable reason ~S" reason)))
+  result)
+
 (defun result-form (result)
   (validate-result-axes result nil nil)
+  (validate-result-reason result nil nil)
   `(result :test ,(result-test-id result)
            :behaviour ,(result-behaviour-id result)
            :subject ,(data-keyword (result-subject result))
@@ -269,6 +364,8 @@
            ,@(and (result-visual result) (list :visual (result-visual result)))
            ,@(and (result-io result) (list :io (result-io result)))
            ,@(and (result-evidence result) (list :evidence (result-evidence result)))
+           ,@(let ((reason (and (unobservable-result-p result) (effective-unobservable-reason result))))
+               (when reason (list :unobservable-reason reason)))
            ,@(and (result-note result) (list :note (result-note result)))
            ,@(and (result-leaked result) (list :leaked t))))
 
@@ -587,11 +684,14 @@
 (defun parse-result (form file)
   (let ((plist (data-form-plist form "RESULT" file)))
     (check-plist plist '(:test :behaviour :subject :run :outcome :tier :observed :expected
-                         :transcript :ms :judge :evidence :note :leaked :io :conformance :visual)
+                         :transcript :ms :judge :evidence :note :leaked :io :conformance :visual :unobservable-reason)
                  file form)
     (require-keys plist '(:test :behaviour :outcome) file form)
-    (validate-result-axes
-     (make-result :test-id (getf plist :test)
+    (when (null (getf plist :unobservable-reason :absent))
+      (data-fail file form ":unobservable-reason cannot be empty"))
+    (validate-result-reason
+     (validate-result-axes
+      (make-result :test-id (getf plist :test)
                  :behaviour-id (getf plist :behaviour)
                  :subject (optional-data-id (getf plist :subject) file form)
                  :run-id (getf plist :run)
@@ -603,11 +703,13 @@
                  :ms (getf plist :ms 0)
                  :judge (getf plist :judge)
                  :note (getf plist :note)
+                 :unobservable-reason (getf plist :unobservable-reason)
                  :leaked (and (getf plist :leaked) t)
                  :conformance (getf plist :conformance :legacy)
                  :visual (getf plist :visual)
                  :io (getf plist :io)
                  :evidence (parse-evidence (getf plist :evidence) file form))
+      file form)
      file form)))
 
 (defun e2e-sha256-file (path)

@@ -1099,3 +1099,40 @@
           (setf scope "h")
           (t::write-text-file file "changed fixture rule")
           (is eq :awaiting-reverification (status :verified pass)))))))
+
+(define-test "unobservable census distinguishes scopes and rejects unknown reasons" :parent "report"
+  (let* ((root #P"/fixture/")
+         (result (t::make-result :test-id "ecma-48/edit/ich#fixture" :outcome :unobservable
+                                 :note "no route: needs one of :grid"))
+         (entry (list :id "ecma-48/edit/ich" :outcome :unobservable :results (list result)))
+         (cards (loop for (standard level) in '(("ecma-48" 1) ("dec-vt220" 2))
+                      for source = (list :run (t::make-run :subject "fixture" :standard-id standard :max-level level)
+                                         :path (merge-pathnames "results/fixture/run.lisp" root))
+                      collect (list :score (list :behaviours (list (list* :source source entry)))))))
+    (let ((output (make-string-output-stream)) (summary (make-string-output-stream)))
+      (is = 0 (t::write-unobservable-census cards root output summary))
+      (let ((text (get-output-stream-string output)))
+        (true (search (format nil "ecma-48~C1" #\Tab) text))
+        (true (search (format nil "dec-vt220~C2" #\Tab) text))
+        (true (search (format nil "GRID~Cno-screen-readback" #\Tab) text)))
+      (true (search "1 current pairs; 2 card scopes; 0 unclassified rows" (get-output-stream-string summary))))
+    (setf (t::result-note result) "unknown observation failure")
+    (let ((output (make-string-output-stream)) (summary (make-string-output-stream)))
+      (is = 1 (t::write-unobservable-census cards root output summary))
+      (true (search "unknown observation failure" (get-output-stream-string output)))
+      (true (search "2 unclassified rows" (get-output-stream-string summary))))))
+
+(define-test "legacy diagnostics do not manufacture a reason from a substring" :parent "report"
+  (dolist (note '("no route: needs one of :gridiron" "terminfo loaded; observation failure unknown"
+                  "ASCII control start CPR missing or not at anchor"))
+    (false (t::effective-unobservable-reason (t::make-result :outcome :unobservable :note note))))
+  (is eq :reply-silent (first (t::effective-unobservable-reason
+                               (t::make-result :outcome :unobservable :note "sample ending CPR missing")))))
+
+(define-test "blocked demo diagnostics stay out of the public explanation" :parent "report"
+  (let* ((entry '(:unmet-assumptions ((:id "upstream" :plain-title "upstream" :outcome :fail))))
+         (result (t::make-result :test-id "example#demo" :outcome :unobservable
+                                 :note "assumes upstream, which came out fail; no route: needs one of :grid"))
+         (blocks (prin1-to-string (t::unscored-blocks entry (list result)))))
+    (true (search "upstream" blocks))
+    (false (search "no route" blocks))))

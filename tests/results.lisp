@@ -588,3 +588,33 @@
           (declare (ignore ignore))
           (dolist (reason (append unselected-new unselected-legacy))
             (true (search "behaviour no longer selected" reason))))))))
+
+(define-test "unobservable result reason schema" :parent "results"
+  (let* ((reason '(:blocked-by-prerequisite ("ecma-48/edit/ich" . :fail)))
+         (form `(t::result :test "test" :behaviour "behaviour" :outcome :unobservable
+                           :unobservable-reason ,reason))
+         (result (t::parse-result form nil)))
+    (is equal reason (t::result-unobservable-reason result))
+    (is equal reason (getf (rest (t::result-form result)) :unobservable-reason))
+    (fail (t::parse-result '(t::result :test "test" :behaviour "behaviour" :outcome :unobservable
+                                      :unobservable-reason (:unlisted "Some reason.")) nil)
+          't::data-error)
+    (fail (t::parse-result '(t::result :test "test" :behaviour "behaviour" :outcome :unobservable
+                                      :unobservable-reason (:blocked-by-prerequisite "No upstream.")) nil)
+          't::data-error)
+    (fail (t::parse-result '(t::result :test "test" :behaviour "behaviour" :outcome :pass
+                                      :unobservable-reason (:by-design "No renderer.")) nil)
+          't::data-error)))
+
+(define-test "only a blocking outcome can explain a skipped check" :parent "results"
+  (dolist (reason '(nil (:blocked-by-prerequisite ("upstream" . :pass))))
+    (fail (t::parse-result `(t::result :test "case" :behaviour "behaviour" :outcome :unobservable
+                                      :unobservable-reason ,reason) nil) 't::data-error))
+  (false (t::legacy-blocked-reason "assumes upstream, which came out pass")))
+
+(define-test "a capped checksum report is not an unreadable attribute" :parent "results"
+  (multiple-value-bind (outcome observed expected note)
+      (t::expect-checksum nil '((3 1 3 12) :reply-shape t) (t::make-step-env :probe '(:max-level 2)))
+    (let ((result (t::make-result :outcome outcome :observed observed :expected expected :note note)))
+      (is eq :unobservable outcome)
+      (is eq :no-report-route (first (getf (cdr (t::result-form result)) :unobservable-reason))))))

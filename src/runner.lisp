@@ -22,6 +22,7 @@
   (ms 0)
   judge
   note
+  unobservable-reason
   leaked
   (evidence '() :type list)
   (conformance :legacy)
@@ -1586,12 +1587,12 @@
                              :evidence evidence))
                 probe-after)))))
 
-(defun skipped-results (tests outcome note)
+(defun skipped-results (tests outcome note &optional unobservable-reason)
   (mapcar (lambda (case)
             (make-result :test-id (ttest-case-id case)
                          :behaviour-id (case-behaviour-id case)
                          :outcome outcome
-                         :note note))
+                         :note note :unobservable-reason unobservable-reason))
           tests))
 
 (defun reset-then-run-case (session case probe required context &optional detection)
@@ -1642,18 +1643,24 @@
 (defun demo-case-p (case)
   (snapshot-ahead-p (append (ttest-case-setup case) (ttest-case-steps case))))
 
-(defun picture-only-result (result note)
+(defun blocked-reason (assumed outcome)
+  (list :blocked-by-prerequisite (cons assumed (or outcome :not-run))))
+
+(defun picture-only-result (result note reason)
   (setf (result-outcome result) :unobservable
         (result-conformance result) '(:outcome :unobservable :tier 1)
         (result-tier result) 1
+        (result-unobservable-reason result) reason
         (result-observed result) nil
         (result-expected result) nil
         (result-note result) (join-notes (list note "the demo ran only to capture the screen"
                                                (result-note result))))
   result)
 
-(defun run-unobservable-behaviour (session entry probe note)
+(defun run-unobservable-behaviour (session entry probe assumed outcome)
   (let ((behaviour (resolved-behaviour entry))
+        (note (assumption-note assumed outcome))
+        (reason (blocked-reason assumed outcome))
         (results '()))
     (dolist (case (resolved-tests entry))
       (if (demo-case-p case)
@@ -1661,8 +1668,8 @@
               (reset-then-run-case session case probe (behaviour-required behaviour)
                                    (resolved-context entry))
             (setf probe probe-after)
-            (push (picture-only-result result note) results))
-          (push (first (skipped-results (list case) :unobservable note)) results)))
+            (push (picture-only-result result note reason) results))
+          (push (first (skipped-results (list case) :unobservable note reason)) results)))
     (values (nreverse results) probe)))
 
 (defparameter *assumption-note-prefix* "assumes ")
@@ -1730,7 +1737,7 @@
           (cond (inapplicable
                  (values (skipped-results tests :not-applicable inapplicable) probe))
                 (assumed
-                 (run-unobservable-behaviour session entry probe (assumption-note assumed assumed-outcome)))
+                 (run-unobservable-behaviour session entry probe assumed assumed-outcome))
                 ((below-min-version-p behaviour version)
                  (values (skipped-results tests :not-applicable
                                           (format nil "subject version ~A is below :min-version ~A"
@@ -1875,7 +1882,8 @@
                           (behaviour-assumes behaviour)))
            (results (if unmet
                         (skipped-results (resolved-tests entry) :unobservable
-                                         (assumption-note unmet (gethash unmet outcomes)))
+                                         (assumption-note unmet (gethash unmet outcomes))
+                                         (blocked-reason unmet (gethash unmet outcomes)))
                         (run-behaviour session entry probe outcomes
                                        (resolve-subject-version catalog subject) subject))))
       (dolist (result results)
