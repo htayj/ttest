@@ -4,59 +4,31 @@ Awaiting re-verification means the available test runs do not back up the record
 
 Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run.
 
-2026-11-16T211226Z-b873 (mismatches: 0) · prerequisite-blocked: 24. These cases did not execute; they are neither passes nor measured terminal failures.
+2026-11-16T211226Z-b873 (mismatches: 14) · prerequisite-blocked: 10. These cases did not execute; they are neither passes nor measured terminal failures.
 
 | Case not executed | Blocked by |
 |---|---|
-| `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#relative-line` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#demo` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#demo` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
 
-2026-11-16T211226Z-b873-repeat (mismatches: 0) · prerequisite-blocked: 24. These cases did not execute; they are neither passes nor measured terminal failures.
+2026-11-16T211226Z-b873-repeat (mismatches: 14) · prerequisite-blocked: 10. These cases did not execute; they are neither passes nor measured terminal failures.
 
 | Case not executed | Blocked by |
 |---|---|
-| `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#relative-line` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#demo` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#demo` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
@@ -146,11 +118,11 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 
 | Case | Outcomes | Observation | Evidence | Source generation |
 |---|---|---|---|---|
-| [The British character set shows a pound sign for #](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md) · pound <sub>verified-provisional</sub> | unobservable ×2 | no route: needs one of :grid |  | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
-| demo <sub>verified-provisional</sub> | unobservable · visual-unconfirmed ×2 | no route: needs one of :grid | <img src="../st/pairs/2026-11-16T211226Z-b873/run.lisp.evidence/2026-11-16T211226Z-b873/1/47/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo.png" alt="Captured terminal output" width="240"> | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
-| [Drawing boxes with the line-drawing characters](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md) · line-pieces <sub>verified-provisional</sub> | unobservable ×2 | no route: needs one of :grid |  | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
-| ascii-unaffected <sub>verified-provisional</sub> | unobservable ×2 | no route: needs one of :grid |  | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
-| demo <sub>verified-provisional</sub> | pass · visual-unconfirmed ×2 | grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback) | <img src="../st/pairs/2026-11-16T211226Z-b873/run.lisp.evidence/2026-11-16T211226Z-b873/1/45/captures/dec-vt100-charset-special-graphics-draws-lines--demo.png" alt="Captured terminal output" width="240"> | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
+| [The British character set shows a pound sign for #](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md) · pound <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | unobservable ×2 | no route: needs one of :grid |  | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
+| demo <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | unobservable · visual-unconfirmed ×2 | no route: needs one of :grid | <img src="../st/pairs/2026-11-16T211226Z-b873/run.lisp.evidence/2026-11-16T211226Z-b873/1/47/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo.png" alt="Captured terminal output" width="240"> | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
+| [Drawing boxes with the line-drawing characters](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md) · line-pieces <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | unobservable ×2 | no route: needs one of :grid |  | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
+| ascii-unaffected <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | unobservable ×2 | no route: needs one of :grid |  | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
+| demo <sub>Awaiting re-verification (recorded: verified-provisional)</sub> | pass · visual-unconfirmed ×2 | grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback) | <img src="../st/pairs/2026-11-16T211226Z-b873/run.lisp.evidence/2026-11-16T211226Z-b873/1/45/captures/dec-vt100-charset-special-graphics-draws-lines--demo.png" alt="Captured terminal output" width="240"> | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
 | [Backspace in the first column stays put](../../library/dec-vt100/cursor/bs-stops-at-left-margin/README.md) · at-column-one <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
 | several-past-the-edge <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |
 | demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass · visual-unconfirmed ×2 | grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback) | <img src="../st/pairs/2026-11-16T211226Z-b873/run.lisp.evidence/2026-11-16T211226Z-b873/1/83/captures/dec-vt100-cursor-bs-stops-at-left-margin--demo.png" alt="Captured terminal output" width="240"> | [2026-11-16T211226Z-b873](../st/pairs/2026-11-16T211226Z-b873/run.lisp) |

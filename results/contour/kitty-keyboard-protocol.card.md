@@ -629,7 +629,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 **Why this could not be scored**
 
-- Test *end*: this could not be checked
+- Test *end*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -721,17 +721,17 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **Why this could not be scored**
 
-- Test *f1*: this could not be checked
-- Test *f2*: this could not be checked
-- Test *f4*: this could not be checked
-- Test *f5*: this could not be checked
-- Test *f6*: this could not be checked
-- Test *f7*: this could not be checked
-- Test *f8*: this could not be checked
-- Test *f9*: this could not be checked
-- Test *f10*: this could not be checked
-- Test *f11*: this could not be checked
-- Test *f12*: this could not be checked
+- Test *f1*: the test could not confirm delivery of the input this check needs
+- Test *f2*: the test could not confirm delivery of the input this check needs
+- Test *f4*: the test could not confirm delivery of the input this check needs
+- Test *f5*: the test could not confirm delivery of the input this check needs
+- Test *f6*: the test could not confirm delivery of the input this check needs
+- Test *f7*: the test could not confirm delivery of the input this check needs
+- Test *f8*: the test could not confirm delivery of the input this check needs
+- Test *f9*: the test could not confirm delivery of the input this check needs
+- Test *f10*: the test could not confirm delivery of the input this check needs
+- Test *f11*: the test could not confirm delivery of the input this check needs
+- Test *f12*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -1167,8 +1167,8 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not send this terminal the input this check needs
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *scored*: the test could not confirm delivery of the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 

@@ -637,7 +637,7 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **Why this could not be scored**
 
-- Test *f2*: this could not be checked
+- Test *f2*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -1025,8 +1025,8 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not send this terminal the input this check needs
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *scored*: the test could not confirm delivery of the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 

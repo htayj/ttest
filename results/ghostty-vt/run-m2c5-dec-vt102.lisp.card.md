@@ -2732,8 +2732,6 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: this could not be checked
-
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
 
 <sub>`dec-vt52/cursor/esc-y-ignores-out-of-range-values` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range` ❔, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range` ❔, `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo` ❔</sub>
@@ -2998,8 +2996,6 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: this could not be checked
-
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
 
 <sub>`dec-vt52/modes/esc-less-than-returns-to-ansi-mode` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works` ❔, `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo` ❔</sub>
@@ -3191,7 +3187,7 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3209,7 +3205,7 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
 
-**What you should see:** Row 6 reads "Price: £5" followed by "(ABC unchanged)": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads "Price: #5".
+**What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
 ![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](run-m2c5-dec-vt102.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
 
@@ -3251,7 +3247,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -4006,8 +4002,8 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **Why this could not be scored**
 
-- Test *restores-reverse*: the test could not read the screen to check this
-- Test *restores-plain*: the test could not read the screen to check this
+- Test *restores-reverse*: the test could not read the screen attributes this check needs
+- Test *restores-plain*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
@@ -5681,8 +5677,8 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **Why this could not be scored**
 
-- Test *one-sgr*: the test could not read the screen to check this
-- Test *separate-sgrs*: the test could not read the screen to check this
+- Test *one-sgr*: the test could not read the screen attributes this check needs
+- Test *separate-sgrs*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
@@ -5747,8 +5743,8 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **Why this could not be scored**
 
-- Test *after-cup*: the test could not read the screen to check this
-- Test *after-cr-lf*: the test could not read the screen to check this
+- Test *after-cup*: the test could not read the screen attributes this check needs
+- Test *after-cr-lf*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
@@ -5813,8 +5809,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: the test could not read the screen to check this
-- Test *ed*: the test could not read the screen to check this
+- Test *el*: the test could not read the screen attributes this check needs
+- Test *ed*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
@@ -6755,17 +6751,16 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | — (3/6, n<10) | 100% (6/6) | 6 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt102 | — (1/4, n<10) | 100% (4/4) | 4 | 1 | 3 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 
 **Provisional set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (3/6, n<10) | 100% (6/6) | 6 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1 | — (3/6, n<10) | 100% (6/6) | 6 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| L1 dec-vt102 | — (1/4, n<10) | 100% (4/4) | 4 | 1 | 3 | 0 | 0 | 0 | 0 | 0 |
+| cumulative L1 | — (1/4, n<10) | 100% (4/4) | 4 | 1 | 3 | 0 | 0 | 0 | 0 | 0 |
 
 ### Probe
 
@@ -6802,6 +6797,15 @@ Statuses counted: verified, verified-provisional, draft.
 
 The ratchet compares recorded outcomes, not just terminal defects. An unobservable case can differ from its expected outcome because a prerequisite failed; a missing case was not in this selection. Neither is a measured change in terminal behaviour.
 
-No mismatches.
+| test | expected | got |
+|---|---|---|
+| `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` | pass | unobservable |
+| `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` | pass | unobservable |
+| `dec-vt100/sgr/sgr-attributes-combine#one-sgr` | pass | unobservable |
+| `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` | pass | unobservable |
+| `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` | pass | unobservable |
+| `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` | pass | unobservable |
+| `dec-vt100/sgr/erase-leaves-cells-unattributed#el` | pass | unobservable |
+| `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` | pass | unobservable |
 
 Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

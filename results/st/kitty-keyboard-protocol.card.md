@@ -522,7 +522,7 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 **Why this could not be scored**
 
-- Test *scored*: the test could not send this terminal the input this check needs
+- Test *scored*: the test could not confirm delivery of the input this check needs
 
 [Compare with the original](../../library/kitty-keyboard-protocol/keyboard/repeat-event/README.md)
 
