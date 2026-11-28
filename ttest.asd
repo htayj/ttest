@@ -72,8 +72,13 @@
   :depends-on ("ttest/linux-vt-identity")
   :components ((:file "src/linux-pilot")))
 
+(defsystem "ttest/e2e-route-fixtures"
+  :description "Fake non-VT chat, serial and dial-in routes for the selected-case path"
+  :depends-on ("ttest/e2e")
+  :components ((:file "tests/e2e-route-fixtures")))
+
 (defsystem "ttest/tests"
-  :depends-on ("ttest/linux-vt" "ttest/bell-admission" "ttest/linux-pilot" "parachute")
+  :depends-on ("ttest/linux-vt" "ttest/bell-admission" "ttest/linux-pilot" "ttest/e2e-route-fixtures" "parachute")
   :serial t
   :components ((:module "tests"
                 :serial t
@@ -108,6 +113,7 @@
                              (:file "glyph-scaled")
                              (:file "control")
                              (:file "e2e")
+                             (:file "e2e-routes")
                              (:file "x11-input")
                              (:file "kitty-keyboard")
                              (:file "bitmap-cpu")

@@ -167,7 +167,9 @@
   (let ((max-level (getf probe :max-level)))
     (or (null max-level) (>= max-level minimum))))
 
-(defun session-routes (session &optional (probe (session-probe-result session)))
+(defgeneric session-routes (session &optional probe))
+
+(defmethod session-routes ((session session) &optional (probe (session-probe-result session)))
   (when (typep (session-transport session) 'transcript-transport)
     (return-from session-routes (transcript-routes (session-transport session))))
   (append '(:cpr)
@@ -179,6 +181,10 @@
           '(:reply)
           (when (glyph-calibration) '(:glyph))
           (when (glyph-scaled-calibration) '(:glyph-scaled))))
+
+(defmethod session-routes ((session no-report-session) &optional probe)
+  (declare (ignore probe))
+  nil)
 
 (defun route-spec-routes (spec)
   (if (listp spec) spec (list spec)))
@@ -930,7 +936,13 @@
                   (match-reply '(:csi :intermediate "\"" :final #\p) control)))
             (feed-parser (make-reply-parser) (encode-form form)))))
 
-(defun resync-after-reset (session)
+(defgeneric resync-after-reset (session))
+
+(defmethod resync-after-reset ((session no-report-session))
+  (unless (nth-value 1 (session-collect-sentinel session nil))
+    (step-fail "terminal did not resynchronize after reset")))
+
+(defmethod resync-after-reset ((session session))
   (let ((deadline (deadline-after *reset-resync-timeout*)))
     (loop while (plusp (seconds-until deadline))
           do (multiple-value-bind (replies seen)

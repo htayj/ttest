@@ -335,6 +335,42 @@
       (control-fail "Child shard does not match its immutable plan"))
     run))
 
+(defgeneric e2e-build-route-policy (display adapter subject context job))
+
+(defmethod e2e-build-route-policy ((display (eql :x11)) adapter subject context job)
+  (declare (ignore job))
+  (e2e-build-x11-policy adapter subject context))
+
+(defmethod e2e-build-route-policy ((display (eql :wayland)) adapter subject context job)
+  (declare (ignore adapter subject))
+  (setf (e2e-context-value context :fontconfig) (getf job :fontconfig))
+  (e2e-start-wayland context))
+
+(defmethod e2e-build-route-policy (display adapter subject context job)
+  (declare (ignore subject context job))
+  (control-fail "No route policy builder for ~S on display ~S" adapter display))
+
+(defun e2e-descendant-p (pid ancestor)
+  (loop for identity = (e2e-process-identity pid) then (e2e-process-identity (getf identity :parent))
+        repeat 64
+        while (and identity (> (getf identity :pid) 1))
+        when (and (/= (getf identity :pid) pid) (= (getf identity :pid) ancestor)) return t))
+
+(defun e2e-route-owned-window (adapter context candidates)
+  (let ((launched (e2e-context-value context :pid))
+        (rule (getf (e2e-route (e2e-adapter-route adapter)) :window-owner)))
+    (unless (and (typep launched '(integer 2)) (proper-list-p candidates)
+                 (every (lambda (candidate)
+                          (let ((owner (getf candidate :pid)))
+                            (and (typep owner '(integer 2))
+                                 (ecase rule
+                                   (:launched (= owner launched))
+                                   (:launcher-descendant (e2e-descendant-p owner launched))))))
+                        candidates))
+      (control-fail "A candidate window is not owned by the launched route"))
+    (unless (= 1 (length candidates)) (control-fail "Expected exactly one owned window, found ~D" (length candidates)))
+    (first candidates)))
+
 (defgeneric e2e-prepare-instance (adapter subject context))
 
 (defmethod e2e-prepare-instance (adapter subject context)
@@ -380,6 +416,7 @@
 
 (defun e2e-execute-instance (job case plan)
   (let* ((adapter (getf job :adapter))
+         (display (getf (find-e2e-adapter adapter) :display))
          (work (merge-pathnames (format nil "instances/~D/~D/" (getf plan :replay) (getf plan :ordinal))
                                (getf job :work)))
          (context (make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
@@ -401,11 +438,7 @@
     (trace-mark :instance-start)
     (unwind-protect
          (progn
-           (if (eq :x11 (getf (find-e2e-adapter adapter) :display))
-               (e2e-build-x11-policy adapter subject context)
-               (progn
-                 (setf (e2e-context-value context :fontconfig) (getf job :fontconfig))
-                 (e2e-start-wayland context)))
+           (e2e-build-route-policy display adapter subject context job)
            (let* ((argv (append (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
                                      (namestring (merge-pathnames "exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"
                                      (namestring (merge-pathnames "bin/ttest" (system-root))) "run"
@@ -431,7 +464,7 @@
                                                  (format nil "TTEST_E2E_PLAN_SHA256=~A" (e2e-sha256-file plan-path)))
                                            (loop for (key . value) in (getf spec :env) collect (format nil "~A=~A" key value))
                                            (getf spec :argv))))
-                      (if (eq adapter :foot) (e2e-wayland-command context command) command))
+                      (if (eq display :wayland) (e2e-wayland-command context command) command))
                     :directory (getf spec :working-directory)
                     :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work))))
            (write-data-forms (list (e2e-context-value context :pid)) (merge-pathnames "terminal.pid" work))
@@ -482,7 +515,7 @@
                                            :cleanup-scope '(:processes :windows :mounts :devices :selections)))
                                (merge-pathnames "cleanup.lisp" work) :if-exists :error))
         (unwind-protect
-             (when (eq adapter :foot) (e2e-stop-wayland context))
+             (when (eq display :wayland) (e2e-stop-wayland context))
           (close-e2e-listener listener))))
     (setf (getf receipt :cleanup) :verified)
     (dolist (result (run-results shard))

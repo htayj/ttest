@@ -370,6 +370,15 @@
     (fail (t::e2e-admit-geometry :st context '(:geometry (24 80) :geometry-source :cpr)
                                 '(:rows 25 :cols 80) rectangle '(0 0 804 460)) t::protocol-error)))
 
+(define-test e2e-route-policy-validators
+  :parent e2e
+  (let ((context (t::make-e2e-context)))
+    (is eq :wayland (getf (t::find-e2e-adapter :foot) :display))
+    (false (t::e2e-validate-route-policy :wayland :foot nil context))
+    (fail (t::e2e-validate-route-policy :none :xterm nil context) t::protocol-error)
+    (fail (t::e2e-validate-route-policy :tty :xterm nil context) t::protocol-error)
+    (fail (t::e2e-build-route-policy :none :xterm nil context nil) t::protocol-error)))
+
 (defun launch-containment-fixture (scenario)
   (let* ((resistant "(trap '' HUP TERM; echo $BASHPID; exec sleep 60) &")
          (script (ecase scenario

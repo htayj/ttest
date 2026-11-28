@@ -1090,15 +1090,17 @@
     (if (or (find #\/ name) (find #\\ name)) "recorded renderer" name)))
 
 (defun capture-environment-text (environment)
-  (if environment
-      (format nil "Capture: ~A; ~A; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
-              (getf environment :terminal)
-              (if (eq :common-term (getf environment :terminal))
-                  (format nil "~{~A~^ × ~} pixel bitmap cells" (getf environment :cell-size))
-                  (format nil "~A pt" (getf environment :font-size)))
-              (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
-              (getf environment :crop) (environment-fingerprint environment))
-      "Legacy capture: rendering environment unpinned."))
+  (cond ((null environment) "Legacy capture: rendering environment unpinned.")
+        ((pixel-less-environment-p environment)
+         (format nil "Capture: ~A; no window, so no picture was taken; grid ~{~A~^ × ~}; environment ~A."
+                 (getf environment :terminal) (getf environment :geometry) (environment-fingerprint environment)))
+        (t (format nil "Capture: ~A; ~A; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
+                   (getf environment :terminal)
+                   (if (eq :common-term (getf environment :terminal))
+                       (format nil "~{~A~^ × ~} pixel bitmap cells" (getf environment :cell-size))
+                       (format nil "~A pt" (getf environment :font-size)))
+                   (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
+                   (getf environment :crop) (environment-fingerprint environment)))))
 
 (defun run-kind-text (info directory)
   (let ((paired (getf (getf info :e2e) :paired-run)))
