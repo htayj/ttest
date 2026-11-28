@@ -80,20 +80,22 @@
                    ":transport :PIGEON is not one of"
                    "declares parameter KERNEL more than once")))
 
-(define-test (graph adopts-only-protocols)
+(define-test (graph adopts-protocols-and-conventions)
   (let ((catalog (graph-catalog (kind-form :mouse :protocol)
                                 (kind-form :vt100 :hardware)
                                 (kind-form :term :emulator
                                            :adopts '(:mouse :vt100 :ghost :term :mouse)))))
     (expect-errors catalog
-                   "adopts vt100, which is :kind :hardware; only :protocol standards are adopted"
+                   "adopts vt100, which is :kind :hardware; only :protocol or :de-facto standards are adopted"
                    "adopts unknown standard ghost"
                    "adopts itself"
                    "adopts mouse more than once")
     (false (has-error-p catalog "adopts mouse,"))
     (fail (t::check-catalog catalog) 't::catalog-error))
   (is equal '() (error-messages (graph-catalog (kind-form :mouse :protocol)
-                                               (kind-form :term :emulator :adopts '(:mouse))))))
+                                               (kind-form :conventions :de-facto)
+                                               (kind-form :term :emulator
+                                                          :adopts '(:mouse :conventions))))))
 
 (define-test (graph emulates-deviates-conflicts-targets)
   (let ((catalog (graph-catalog (kind-form :mouse :protocol)
@@ -301,6 +303,83 @@
                                 (behaviour-form "lineage/g/one"))))
     (expect-errors catalog "is :stub but has 1 behaviour")))
 
+(define-test (graph de-facto-is-not-a-terminal-or-a-home)
+  (let ((catalog (graph-catalog
+                  '(standard :id :conventions :kind :de-facto :status :draft)
+                  (behaviour-form "conventions/cursor/cup")
+                  (kind-form :term :profile :emulates '(:conventions)))))
+    (expect-errors catalog "a :de-facto standard may not yet home behaviours"
+                   "emulates conventions, a :de-facto standard")
+    (fail (t::check-catalog catalog) 't::catalog-error)))
+
+(define-test (graph profile-excludes-alternatives)
+  (flet ((with-profile (kind includes &rest extra)
+           (apply #'graph-catalog
+                  (standard-form :original)
+                  (behaviour-form "original/reports/da" :name "DA")
+                  (standard-form :alternative)
+                  (behaviour-form "alternative/reports/da" :name "DA"
+                                  :alternative-to "original/reports/da")
+                  (kind-form :term kind :includes includes
+                             :parameters '((:release :type :enum :values ("1" "2"))))
+                  extra)))
+    (let ((bad (with-profile :profile '(:original :alternative))))
+      (expect-errors bad "admits both alternative/reports/da and its :alternative-to original/reports/da")
+      (fail (t::check-catalog bad) 't::catalog-error))
+    (let ((good (with-profile :profile '((:original :except (original/reports/da)) :alternative))))
+      (is equal '() (error-messages good))
+      (is equal '("alternative/reports/da") (eff-ids good :term)))
+    (is equal '() (error-messages (with-profile :emulator '(:original :alternative))))
+    (is equal '() (error-messages (with-profile :profile '(:original (:alternative :when (= :release "1"))))))
+    (expect-errors (with-profile :profile '(:original (:alternative :when (= :release "1")))
+                     '(subject :id :term-on :config (:claim-bindings ((:term :release "1")))))
+                   "with bindings")))
+
+(define-test (graph profile-override-precedence)
+  (flet ((diamond (left-includes &rest extra)
+           (apply #'graph-catalog
+                  (standard-form :base)
+                  (behaviour-form "base/reports/da" :name "DA")
+                  (standard-form :left :includes left-includes
+                                 :parameters '((:release :type :enum :values ("1" "2"))))
+                  (standard-form :right :includes '(:base))
+                  (kind-form :term :profile :includes '(:left :right))
+                  (override-form "base/reports/da" :left :from-left)
+                  (override-form "base/reports/da" :right :from-right)
+                  extra)))
+    (let ((bad (diamond '(:base))))
+      (expect-errors bad "base/reports/da has incomparable overrides in left and right")
+      (fail (t::check-catalog bad) 't::catalog-error))
+    (let ((good (diamond '(:base) (override-form "base/reports/da" :term :from-profile))))
+      (is equal '() (error-messages good))
+      (is equal "term" (t::resolved-overridden-in (first (t::effective-behaviours good :term)))))
+    (is equal '() (error-messages (diamond '(:right))))
+    (expect-errors (diamond '((:right :when (= :release "1")) :base))
+                   "base/reports/da has incomparable overrides in left and right")))
+
+(define-test (graph profile-override-must-resolve-the-inherited-field)
+  (flet ((profile (parents resolution)
+           (let ((of "base/reports/da"))
+             (graph-catalog (standard-form :base) (behaviour-form of)
+                            (standard-form :left :includes '(:base)) (override-form of :left :left)
+                            (standard-form :right :includes '(:base)) (override-form of :right :right)
+                            (kind-form :term :profile :includes parents) resolution))))
+    (dolist (parents '((:left :right) (:right :left)))
+      (let* ((of "base/reports/da")
+             (bad (profile parents `(override :of ,of :in :term :notes "Editorial note")))
+             (good (profile parents (override-form of :term :selected))))
+        (expect-errors bad "for :tests")
+        (fail (t::check-catalog bad) 't::catalog-error)
+        (is equal '() (error-messages good))
+        (is equal '("base/reports/da#selected")
+            (mapcar #'t::ttest-case-id (t::resolved-tests (resolved-entry good :term of))))))))
+
+(define-test (graph profile-include-cycle)
+  (let ((catalog (graph-catalog (kind-form :a :profile :includes '(:b))
+                                (kind-form :b :profile :includes '(:a)))))
+    (expect-errors catalog "includes cycle through")
+    (fail (t::check-catalog catalog) 't::catalog-error)))
+
 (define-test (graph c3-for-every-standard)
   (let ((catalog (graph-catalog (kind-form :a :spec)
                                 (kind-form :b :spec :includes '(:a))
@@ -460,6 +539,11 @@
          (standards (loop for id in (t::catalog-standard-order catalog)
                           collect (t::find-standard catalog id))))
     (is equal '() (non-delta-problems (t::validate-catalog catalog)))
+    (let ((conventions (t::find-standard catalog :terminal-conventions)))
+      (is eq :de-facto (t::standard-kind conventions))
+      (is eq :stub (t::standard-status conventions))
+      (false (t::standard-reference-impl conventions))
+      (false (t::effective-behaviours catalog :terminal-conventions)))
     (dolist (standard standards)
       (true (member (t::standard-kind standard) t::*standard-kinds*))
       (true (member (t::standard-status standard) t::*standard-statuses*))
@@ -467,7 +551,8 @@
       (true (t::standard-name standard))
       (true (t::linearize catalog (t::standard-id standard)))
       (dolist (adoption (t::standard-adopts standard))
-        (is eq :protocol (t::standard-kind (t::find-standard catalog (t::adoption-target adoption)))))
+        (true (member (t::standard-kind (t::find-standard catalog (t::adoption-target adoption)))
+                      '(:protocol :de-facto))))
       (when (eq :stub (t::standard-status standard))
         (false (t::own-behaviours catalog (t::standard-id standard)))))
     (is equal '("DCH" "IL" "DL" "IRM" "MC" "KAM" "SRM")

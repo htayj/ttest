@@ -1310,3 +1310,7 @@
   :name "HP 2621 (needed by the V8 in-layer hp emulator)"
   :includes (:hp-264x)
   :sources ((:doc :research-term-9)))
+
+(standard :id :terminal-conventions :kind :de-facto :tier 5 :status :stub
+  :name "Unwritten conventions shared by terminals"
+  :summary "Behaviour no standard states but the major terminals agree on. Each rule names the terminals observed agreeing.")
