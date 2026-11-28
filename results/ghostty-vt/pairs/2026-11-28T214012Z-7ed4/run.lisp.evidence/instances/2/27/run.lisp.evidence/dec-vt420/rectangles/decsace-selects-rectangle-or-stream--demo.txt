@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 22, column 1
++--------------------------------------------------------------------------------+
+|Highlighting a rectangle or a run of text                                       |
+|                                                                                |
+|The same highlight request, from the 6th letter of the top row to the           |
+|15th of the bottom row, went to each block: left as a rectangle, right          |
+|as a run of text.                                                               |
+|                                                                                |
+|    abcdefghijklmnopqrst                                                        |
+|    abcdefghijklmnopqrst                                                        |
+|    abcdefghijklmnopqrst                                                        |
+|                                                                                |
+|                                            abcdefghijklmnopqrst                |
+|                                            abcdefghijklmnopqrst                |
+|                                            abcdefghijklmnopqrst                |
+|                                                                                |
+|Left: a reversed rectangle. Right: reversed from mid top row to mid bottom.     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "683be73039b14f1a86a8a81130d056de" :results ("dec-vt100/sgr/sgr-attributes-combine#one-sgr") :files ((:path "admission.json" :size 9772 :sha256 "3dd12eef54c90139bcca27f4467bb460f810084958eb5991599b79e306ca2254") (:path "run.lisp" :size 4723 :sha256 "22b26bcbd72ce2d9ecee80a5e67e0617a11ee8d6ff98b180c7d0e8b98903ed4f")))

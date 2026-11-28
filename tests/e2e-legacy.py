@@ -209,5 +209,80 @@ class Policy(unittest.TestCase):
             legacy.verify_file(*args)
 
 
+class Roster(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+
+    def args(self, **changes):
+        values = dict(route='ghostty-vt', work=self.base / 'work', standard='dec-vt520', case=['root'],
+                      out=self.base / 'pair/run.lisp', inside=False, roster=True)
+        values.update(changes)
+        return legacy.argparse.Namespace(**values)
+
+    def plan(self, cases):
+        def answer(argv, **kwargs):
+            if argv[3] == 'plan':
+                Path(argv[4] + '.json').write_text(json.dumps(dict(run='r', route=argv[5], standard=argv[6], cases=cases)))
+            self.calls.append(argv[3])
+        return answer
+
+    def acquire(self, cases, **changes):
+        self.calls, launched = [], []
+        with mock.patch.object(legacy, 'pinned', lambda path: '/nix/store/sbcl'), \
+             mock.patch.object(legacy.shutil, 'which', lambda name: name), \
+             mock.patch.object(legacy.subprocess, 'run', self.plan(cases)), \
+             mock.patch.object(legacy, 'run', lambda args: launched.append(args)):
+            legacy.roster(self.args(**changes))
+        return launched
+
+    def test_prerequisites_first_in_each_replay(self):
+        cases = [dict(id='cpr#a', assumes=[]), dict(id='cpr#b', assumes=[]), dict(id='root', assumes=['cpr#b', 'cpr#a'])]
+        launched = self.acquire(cases)
+        self.assertEqual(self.calls, ['plan', 'publish'])
+        self.assertEqual([(args.case, args.position[1:3]) for args in launched],
+                         [(case['id'], [str(replay), str(ordinal)]) for replay in (1, 2)
+                          for ordinal, case in enumerate(cases, 1)])
+        for replay, args in ((1, launched[2]), (2, launched[5])):
+            instances = self.base / 'work/instances' / str(replay)
+            self.assertEqual(args.position[3:], [str(instances / '2/selected'), str(instances / '1/selected')])
+            self.assertEqual(args.work, instances / '3')
+
+    def test_refusals(self):
+        cases = [dict(id='root', assumes=['cpr#a']), dict(id='cpr#a', assumes=[])]
+        for name, change, plan in [('multiplexer route', dict(route='tmux-in-xterm'), []),
+                                   ('relative output', dict(out=Path('pair/run.lisp')), []),
+                                   ('missing output', dict(out=None), []),
+                                   ('dependent before its prerequisite', {}, cases),
+                                   ('plan without the root', {}, [dict(id='other', assumes=[])]),
+                                   ('plan for another standard', dict(standard='dec-vt420'), None)]:
+            with self.subTest(name):
+                shutil.rmtree(self.base / 'work', ignore_errors=True)
+                with self.assertRaises(ValueError):
+                    if plan is None:
+                        self.calls = []
+                        with mock.patch.object(legacy, 'pinned', lambda path: '/nix/store/sbcl'), \
+                             mock.patch.object(legacy.shutil, 'which', lambda name: name), \
+                             mock.patch.object(legacy.subprocess, 'run',
+                                               lambda argv, **kwargs: Path(argv[4] + '.json').write_text(json.dumps(
+                                                   dict(run='r', route='ghostty-vt', standard='dec-vt520',
+                                                        cases=[dict(id='root', assumes=[])])))), \
+                             mock.patch.object(legacy, 'run', lambda args: None):
+                            legacy.roster(self.args(**change))
+                    else:
+                        self.acquire(plan, **change)
+
+    def test_standalone_selects_one_case(self):
+        for argv in (['ghostty-vt', str(self.base / 'w'), 'dec-vt520', 'a', 'b'],
+                     ['--out', str(self.base / 'p/run.lisp'), 'ghostty-vt', str(self.base / 'w'), 'dec-vt520', 'a']):
+            with self.subTest(argv=argv):
+                with mock.patch.object(legacy.sys, 'argv', ['e2e-legacy.py', *argv]), \
+                     mock.patch.object(legacy.subprocess, 'run', lambda *a, **k: None), \
+                     mock.patch.object(legacy.os, 'chdir', lambda path: None), \
+                     mock.patch.object(legacy, 'run', lambda args: self.fail('launched')):
+                    with self.assertRaises(ValueError):
+                        legacy.main()
+
 if __name__ == '__main__':
     unittest.main()
