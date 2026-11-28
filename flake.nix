@@ -272,7 +272,7 @@
           let
             fileset = pkgs.lib.fileset;
             dataPagesAndMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" "json" "ack" ]) ./.;
           in
           pkgs.runCommand "ttest-report"
             {
@@ -345,7 +345,7 @@
           let
             fileset = pkgs.lib.fileset;
             pagesMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" "json" "ack" ]) ./.;
           in
           pkgs.runCommand "ttest-site"
             {
