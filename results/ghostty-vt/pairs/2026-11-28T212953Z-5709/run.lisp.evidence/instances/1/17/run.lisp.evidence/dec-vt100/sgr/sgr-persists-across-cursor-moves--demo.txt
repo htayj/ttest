@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|A text style stays on when the cursor moves                                     |
+|                                                                                |
+|Reverse video was switched on once, before "one". The cursor then jumped        |
+|to row 8 for "two" and started a new line for "three". All three words          |
+|should be in reverse video.                                                     |
+|                                                                                |
+|                   one                                                          |
+|                   two                                                          |
+|three                                                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

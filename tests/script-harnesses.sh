@@ -217,6 +217,18 @@ export TTEST_TERMINAL_SIMULATOR="$work/custom-crt"
 [ "$(bash "$root/scripts/run-vt100" --print-path)" = "$work/custom-crt" ]
 [ "$(bash "$root/scripts/run-vt100" --render-profile m4-glyph -- probe 'one argument')" = \
   "$(printf '%s\n' "$work/sim-flat/bin/vt100" -- probe 'one argument')" ]
+mkdir "$work/legacy-mocks"
+cat >"$work/legacy-mocks/python3" <<'SH'
+#!/usr/bin/env bash
+[ "$1" = -I ] && [ "$2" = scripts/e2e-legacy.py ] && [ "$3" = verify ] || exit 64
+printf '%s\n' "${*:4}" >>"$LEGACY_VERIFY_LOG"
+SH
+chmod +x "$work/legacy-mocks/python3"
+if [ ! -x /usr/bin/env ]; then
+  sed -i "1s|^#!/usr/bin/env bash|#!$(command -v bash)|" "$work/legacy-mocks/python3"
+fi
+(cd "$root" && PATH="$work/legacy-mocks:$PATH" LEGACY_VERIFY_LOG="$work/legacy-verify.log" \
+  LEGACY_ROSTER_SCRATCH="$work/legacy-roster/" sbcl --script tests/legacy-roster.lisp)
 
 dev_root="$work/dev env root"
 mkdir -p "$dev_root/scripts" "$dev_root/nix" "$dev_root/tests" "$dev_root/results" "$work/dev-env-bin"
