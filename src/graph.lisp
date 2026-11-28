@@ -1,6 +1,6 @@
 (in-package #:ttest)
 
-(defparameter *standard-kinds* '(:hardware :spec :emulator :protocol :profile :reference))
+(defparameter *standard-kinds* '(:hardware :spec :emulator :protocol :profile :reference :de-facto))
 
 (defparameter *encodings*
   '(:ecma-48 :supdup :dm2500 :tek :att-xt :research-mux :blit-mpx :plan9-cons))
@@ -9,7 +9,7 @@
 
 (defparameter *when-operators* '("AND" "OR" "NOT" "=" "/=" "<" "<=" ">" ">="))
 
-(defparameter *unemulatable-kinds* '(:protocol :reference))
+(defparameter *unemulatable-kinds* '(:protocol :reference :de-facto))
 
 (defun when-form-problem (form parameter-names)
   (cond ((keywordp form)
@@ -83,6 +83,46 @@
 (defun origin-ids (origin)
   (cond ((stringp origin) (list origin))
         ((consp origin) (rest origin))))
+
+(defun profile-override-conflict (catalog of order edge-holds-p)
+  (let ((overrides (applicable-overrides catalog of order)))
+    (when (rest overrides)
+      (let ((ancestors (make-id-table)))
+        (dolist (override overrides)
+          (let ((id (override-in override)))
+            (setf (gethash id ancestors) (rest (linearize catalog id :edge-holds-p edge-holds-p)))))
+        (loop for (aspect . reader) in (list (cons nil #'identity) (cons :tests #'override-tests)
+                                             (cons :plain-title #'override-plain-title)
+                                             (cons :explain #'override-explain)
+                                             (cons :you-should-see #'override-you-should-see)
+                                             (cons :exemplar #'override-exemplar)
+                                             (cons :assertion #'own-assertion-p))
+              for sources = (loop for override in overrides when (funcall reader override)
+                                  collect (override-in override))
+              for nearest = (remove-if (lambda (id)
+                                         (some (lambda (other) (member id (gethash other ancestors)
+                                                                       :test #'string=))
+                                               sources))
+                                       sources)
+              when (rest nearest) return (values nearest aspect))))))
+
+(defun check-profile-composition (catalog id bindings report)
+  (let* ((edge-holds-p (lambda (edge) (when-holds-p (edge-when edge) bindings)))
+         (order (linearize catalog id :edge-holds-p edge-holds-p))
+         (behaviours (mapcar #'resolved-behaviour (effective-behaviours catalog id :bindings bindings)))
+         (admitted (make-id-table)))
+    (dolist (behaviour behaviours)
+      (setf (gethash (behaviour-id behaviour) admitted) t))
+    (dolist (behaviour behaviours)
+      (let* ((of (behaviour-id behaviour))
+             (alternative (behaviour-alternative-to behaviour)))
+        (when (and alternative (gethash alternative admitted))
+          (funcall report id "admits both ~A and its :alternative-to ~A~@[ with bindings ~S~]; exclude one"
+                   of alternative bindings))
+        (multiple-value-bind (sources aspect) (profile-override-conflict catalog of order edge-holds-p)
+          (when sources
+            (funcall report id "~A has incomparable overrides in ~{~A~^ and ~}~@[ for ~(~S~)~]~@[ with bindings ~S~]; resolve the conflict in ~A"
+                     of sources aspect bindings id)))))))
 
 (defun graph-problems (catalog)
   (let ((problems '()))
@@ -165,8 +205,8 @@
                  (dolist (adoption (standard-adopts standard))
                    (let ((target (adoption-target adoption)))
                      (when (and (check-target id id target "adopts")
-                                (not (eq :protocol (kind-of target))))
-                       (error-at id "adopts ~A, which is :kind ~(~S~); only :protocol standards are adopted"
+                                (not (member (kind-of target) '(:protocol :de-facto))))
+                       (error-at id "adopts ~A, which is :kind ~(~S~); only :protocol or :de-facto standards are adopted"
                                  target (kind-of target)))
                      (check-when id (adoption-when adoption) (standard-parameters standard))))
                  (check-duplicates id "emulates" (standard-emulates standard))
@@ -209,7 +249,20 @@
       (dolist (id (catalog-standard-order catalog))
         (check-standard id (standard-named id)))
       (dolist (behaviour (all-behaviours catalog))
-        (check-behaviour behaviour)))
+        (check-behaviour behaviour))
+      (unless problems
+        (let ((subjects (loop for subject being the hash-values of (catalog-subjects catalog)
+                              unless (subject-bindings-problem catalog subject) collect subject)))
+          (dolist (id (catalog-standard-order catalog))
+            (when (and (eq :profile (kind-of id))
+                       (handler-case (linearize catalog id) (catalog-error () nil)))
+              (dolist (bindings (remove-duplicates
+                                 (cons nil (mapcar (lambda (subject) (subject-claim-bindings subject id))
+                                                   subjects))
+                                 :test #'equal :from-end t))
+                (handler-case (check-profile-composition catalog id bindings #'error-at)
+                  (catalog-error (condition)
+                    (error-at id "~A" (ttest-error-message condition))))))))))
     (append (nreverse problems) (basis-problems catalog))))
 
 (defun when-string (form)
