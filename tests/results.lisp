@@ -624,3 +624,79 @@
                                 :outcome :unobservable :note "printer byte observation is unavailable")))
     (is eq :by-design (first (t::effective-unobservable-reason result "ghostty-vt")))
     (is eq :no-report-route (first (t::effective-unobservable-reason result "st")))))
+
+(define-test "reviewed selector silence requires this scope and an authored fence" :parent "results"
+  (let* ((run (t::make-run :id "r" :subject "ghostty" :backend :tty :version "1.4.0"
+                           :standard-id "xterm-modified-keys" :probe '(:level 2 :da1 "?62;22;52c")
+                           :nixpkgs "d5cc6833999746cffdfe0598f7bc801a57b887a9"))
+         (io (loop for (dir form) in '((:tx (:dcs "$q>4m")) (:tx (:csi "" #\c)) (:rx (:csi "?62;22;52" #\c)))
+                   collect (list :direction dir :octets (t::encode-form form) :cleanup nil)))
+         (result (t::make-result :behaviour-id "xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss"
+                                 :run-id "r" :subject "ghostty" :outcome :unobservable :note "DECRQSS not answered"
+                                 :expected '(:status ">4m" :params (4 2)) :io io)))
+    (flet ((reason () (t::reviewed-silence-reason run result)))
+      (is eq :by-design (first (reason)))
+      (setf (t::run-standard-id run) "xterm") (false (reason))
+      (setf (t::run-standard-id run) "xterm-modified-keys" (t::run-max-level run) 1) (false (reason))
+      (setf (t::run-max-level run) nil (t::run-version run) "other") (false (reason))
+      (setf (t::run-version run) "1.4.0" (t::result-io result) (butlast io)) (false (reason))
+      (setf (t::result-io result) io (getf (third io) :cleanup) t) (false (reason))
+      (setf (getf (third io) :cleanup) nil (t::result-outcome result) :pass) (false (reason)))))
+
+(define-test "post-release bytes do not prove an in-hold reply" :parent "results"
+  (let* ((io (loop for (dir . forms) in '((:tx (:csi "?2026" #\h)) (:tx (:csi "?2026$" #\p))
+                                          (:tx (:csi "" #\c)) (:tx (:csi "?2026" #\l))
+                                          (:rx (:csi "?2026;2$" #\y) (:csi "?65;4;6;18;22;52" #\c)))
+                   collect (list :direction dir :octets (t::encode-forms forms) :cleanup nil)))
+         (result (t::make-result :io io)))
+    (true (t::held-report-deferred-p result))
+    (setf (t::result-io result) (append (subseq io 0 3) (last io) (nthcdr 3 io)))
+    (false (t::held-report-deferred-p result))
+    (setf (t::result-io result) (append (butlast io) (list (second io)) (last io)))
+    (false (t::held-report-deferred-p result))
+    (setf (t::result-io result) (butlast io)) (false (t::held-report-deferred-p result))
+    (setf (t::result-io result) io (getf (fourth io) :cleanup) t) (false (t::held-report-deferred-p result))))
+
+(define-test "reviewed library silence requires its own fence, route and claim" :parent "results"
+  (let* ((run (t::make-run :id "r" :subject "ghostty-vt" :backend :ghostty-vt :version "0.1.0-unstable-2026-08-06"
+                           :standard-id "dec-vt320" :probe (list :level 2 :da1 "?62;22c" :decrqcra :unanswered)
+                           :nixpkgs "d5cc6833999746cffdfe0598f7bc801a57b887a9"))
+         (io (loop for (dir form) in '((:tx (:csi "4$" #\p)) (:tx (:csi "" #\c)) (:rx (:csi "?62;22" #\c)))
+                   collect (list :direction dir :octets (t::encode-form form) :cleanup nil)))
+         (result (t::make-result :behaviour-id "dec-vt320/reports/decrqm-ansi-mode-reports-set-or-reset"
+                                 :run-id "r" :subject "ghostty-vt" :outcome :unobservable :note "DECRQM not answered"
+                                 :expected '(:mode (:ansi 4) :set) :io io)))
+    (flet ((reason () (first (t::reviewed-silence-reason run result))))
+      (is eq :by-design (reason))
+      (setf (t::result-expected result) '(:mode (:dec 4) :set)) (false (reason))
+      (setf (t::result-expected result) '(:mode (:ansi 20) :set)) (false (reason))
+      (setf (t::result-expected result) '(:mode (:ansi 4) :set) (t::result-io result) (list (first io) (third io)))
+      (false (reason))
+      (setf (t::result-io result) io (t::run-max-level run) 2) (false (reason))
+      (setf (t::run-max-level run) nil (t::run-standard-id run) "dec-vt220") (false (reason))
+      (setf (t::run-standard-id run) "dec-vt420"
+            (t::result-behaviour-id result) "dec-vt420/checksum/decrqcra-echoes-request-id"
+            (t::result-note result) "DECRQCRA not answered" (t::result-expected result) '(:checksum (3 1 3 12) :pid 11))
+      (is eq :no-report-route (reason))
+      (setf (getf (t::run-probe run) :decrqcra) :answered) (false (reason)))))
+
+(define-test "reviewed eight-bit width silence requires the decoded identification reply" :parent "results"
+  (let* ((run (t::make-run :id "r" :subject "xterm-220-8bit" :backend :tty :version "412" :standard-id "wcwidth-spec"
+                           :max-level 2 :probe '(:level 2) :nixpkgs "d5cc6833999746cffdfe0598f7bc801a57b887a9"))
+         (da '(:csi "?62;1;2;6;9;15;16;22;28;29" #\c))
+         (io (list (list :direction :tx :octets (t::encode-form '(:bytes #xe2 #x8c #x9a #xef #xb8 #x8e)) :cleanup nil)
+                   (list :direction :tx :octets (t::encode-form t::*cpr-request*) :cleanup nil)
+                   (list :direction :tx :octets (t::encode-form t::*da1-request*) :cleanup nil)
+                   (list :direction :rx :octets (t::encode-forms (list da '(:csi "10;13" #\R) da)) :cleanup nil)))
+         (result (t::make-result :behaviour-id "wcwidth-spec/width/vs15" :run-id "r" :subject "xterm-220-8bit"
+                                 :outcome :unobservable :note "sample ending CPR missing"
+                                 :expected '(:width :sample :u00231a-00fe0e :advance 1 :profile :wcwidth-spec) :io io)))
+    (flet ((reason () (first (t::reviewed-silence-reason run result))))
+      (is eq :by-design (reason))
+      (setf (t::result-io result)
+            (append (butlast io)
+                    (list (list :direction :rx :octets (t::encode-forms (list '(:csi "10;13" #\R) da)) :cleanup nil))))
+      (false (reason))
+      (setf (t::result-io result) io (t::run-max-level run) nil) (false (reason))
+      (setf (t::run-max-level run) 2 (t::result-expected result) '(:width :sample :u00263a-00fe0e :advance 1))
+      (false (reason)))))

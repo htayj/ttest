@@ -48,6 +48,14 @@
       (is = 0 (length (t::result-transcript result))))
     (setf (t::subject-config subject) '(:identity-standard :new :input-encoding :8-bit))
     (is eq nil (t::subject-applicability-note entry subject))
+    (setf (t::behaviour-encoding-axis behaviour) :utf-8)
+    (let ((result (first (t::run-behaviour (make-fake-session) entry *runner-probe*
+                                          (make-hash-table :test 'equal) nil subject))))
+      (is eq :not-applicable (t::result-outcome result))
+      (true (search "requires UTF-8" (t::result-note result)))
+      (is = 0 (length (t::result-transcript result))))
+    (setf (t::behaviour-encoding-axis behaviour) :any)
+    (is eq nil (t::subject-applicability-note entry subject))
     (is eq nil (t::subject-applicability-note entry nil))
     (setf (t::resolved-tests entry)
           (list (runner-case "s/g/identity#case"

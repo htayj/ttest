@@ -1742,6 +1742,8 @@
              "fixture requires an independently audited matching keyboard stack capacity")
             ((and (eq (behaviour-encoding-axis behaviour) :8-bit) (eq encoding :utf-8))
              "requires eight-bit input; subject is configured for UTF-8")
+            ((and (eq (behaviour-encoding-axis behaviour) :utf-8) (eq encoding :8-bit))
+             "requires UTF-8 input; subject is configured for eight-bit input")
             ((and identity
                   (eq :resolved (getf (behaviour-requires-config behaviour) :identity-standard))
                   (not (string= (catalog-id identity) scope)))

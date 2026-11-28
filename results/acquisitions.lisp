@@ -5783,3 +5783,6 @@
 ("xterm-420/pairs/2026-11-28T054759Z-a96d/run.lisp" :pair :cross-check)
 ("xterm-520/pairs/2026-11-28T054029Z-fab3/run.lisp" :pair :cross-check)
 ("xterm-525/pairs/2026-11-28T054203Z-e233/run.lisp" :pair :cross-check)
+("ghostty/pairs/2026-11-28T075835Z-8294/run.lisp" :pair :cross-check)
+("xterm-220-8bit/pairs/2026-11-28T075939Z-f714/run.lisp" :pair :cross-check)
+("wezterm/pairs/2026-11-28T081608Z-26f3/run.lisp" :pair :cross-check)
