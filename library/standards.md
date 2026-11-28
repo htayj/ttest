@@ -162,6 +162,7 @@ Written standards, published protocols and a terminal's own extension set. On th
 | wcwidth specification (python-wcwidth, measured by ucs-detect) | `wcwidth-spec` | published protocol or extension | 5 | draft | [12](README.md#wcwidth-spec) | 12 | draft: 12 | [12 not yet audited](README.md#wcwidth-spec) |  |
 | Terminal Unicode Core (DEC mode 2027 grapheme clustering) | `terminal-unicode-core` | published protocol or extension; first defined by `contour` | 5 | draft | [7](README.md#terminal-unicode-core) | 7 | draft: 7 | [7 not yet audited](README.md#terminal-unicode-core) |  |
 | Terminal-WG BiDi in Terminal Emulators (ECMA-48 BDSM/SCP profile) | `terminal-wg-bidi` | published protocol or extension | 5 | stub | 0 | 0 |  | — |  |
+| Unwritten conventions shared by terminals | `terminal-conventions` | unwritten convention shared by terminals | 5 | stub | 0 | 0 |  | — | Behaviour no standard states but the major terminals agree on. Each rule names the terminals observed agreeing. |
 | Windows Pseudoconsole (ConPTY) host-terminal protocol | `windows-conpty` | published protocol or extension | 6 | stub | 0 | 0 |  | — |  |
 | ANSI art rendering (CP437, iCE colours, SAUCE, 80-column immediate wrap) | `ansi-art` | published protocol or extension | 6 | stub | 0 | 0 |  | — |  |
 | AVATAR / AVT/0+ BBS terminal protocol (FSC-0025, FSC-0037) | `avatar` | published protocol or extension | 6 | stub | 0 | 0 |  | — |  |
