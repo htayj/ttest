@@ -73,12 +73,17 @@ for launcher in run-xterm run-tmux reference-runs exemplars; do
   env -u TTEST_DISPATCH_PID "$work/scripts/$launcher.sh" dec-vt520 >"$work/unleased.log" 2>&1 || status=$?
   [ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
 done
-status=0
-env -u TTEST_DISPATCH_PID "$work/scripts/run-mame.sh" vt52 >"$work/unleased.log" 2>&1 || status=$?
-[ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
+for stage in "" --inside; do
+  status=0
+  env -u TTEST_DISPATCH_PID "$work/scripts/run-mame.sh" $stage vt52 >"$work/unleased.log" 2>&1 || status=$?
+  [ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
+done
 [ ! -e "$HARNESS_LOG" ] || exit 1
 [ ! -e "$TTEST_LOG" ] || exit 1
 mv "$work/scripts/e2e-dispatch.stub" "$work/scripts/e2e-dispatch.py"
+status=0
+TTEST_MAME_ROMPATH=/nonexistent "$work/scripts/run-mame.sh" --inside vt52 >"$work/inside.log" 2>&1 || status=$?
+[ "$status" = 1 ] && [ ! -s "$work/inside.log" ] || { cat "$work/inside.log" >&2; exit 1; }
 for launcher in run-xterm run-tmux; do
   status=0
   DISPLAY=:0 "$work/scripts/$launcher.sh" >"$work/foreign.log" 2>&1 || status=$?

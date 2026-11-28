@@ -82,6 +82,7 @@
             pkgs.rlwrap
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+            (pkgs.callPackage ./nix/e2e-netns.nix { })
             (gatedSupervisor pkgs)
             (pkgs.callPackage ./nix/e2e-xevent.nix { })
             (pkgs.callPackage ./nix/e2e-xgeometry.nix { })

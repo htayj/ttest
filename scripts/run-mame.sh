@@ -2,7 +2,14 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/run-common.sh"
 cd "$root"
-require_acquisition_lease
+inside=
+if [ "${1:-}" = --inside ]; then
+  shift
+  inside=1
+  python3 -I "$root/scripts/e2e-dispatch.py" --check-netns
+else
+  require_acquisition_lease
+fi
 
 usage="usage: run-mame.sh DRIVER [STANDARD]   (DRIVER: vt52 or vt240; needs TTEST_MAME_ROMPATH and an X display)"
 driver=${1:?$usage}
@@ -49,28 +56,39 @@ refuse() {
   exit 3
 }
 
-if [ -z "${TTEST_MAME_ROMPATH:-}" ]; then
-  refuse "TTEST_MAME_ROMPATH is not set; point it at a directory of ROM sets you own (never inside this repository)" \
-         "$(mame_package)"
-fi
-if [ ! -d "$TTEST_MAME_ROMPATH" ]; then
-  refuse "TTEST_MAME_ROMPATH=$TTEST_MAME_ROMPATH is not a directory" "$(mame_package)"
-fi
-case "$(realpath "$TTEST_MAME_ROMPATH")/" in
-  "$root"/*) refuse "TTEST_MAME_ROMPATH is inside the repository; keep ROMs outside it" "$(mame_package)" ;;
-esac
+check_roms() {
+  if [ -z "${TTEST_MAME_ROMPATH:-}" ]; then
+    refuse "TTEST_MAME_ROMPATH is not set; point it at a directory of ROM sets you own (never inside this repository)" \
+           "$(mame_package)"
+  fi
+  if [ ! -d "$TTEST_MAME_ROMPATH" ]; then
+    refuse "TTEST_MAME_ROMPATH=$TTEST_MAME_ROMPATH is not a directory" "$(mame_package)"
+  fi
+  case "$(realpath "$TTEST_MAME_ROMPATH")/" in
+    "$root"/*) refuse "TTEST_MAME_ROMPATH is inside the repository; keep ROMs outside it" "$(mame_package)" ;;
+  esac
 
-package=$(mame_package --build)
-mame=$package/bin/mame-ttest
-if ! verify=$("$mame" -rompath "$TTEST_MAME_ROMPATH" -verifyroms "$driver" 2>&1); then
-  echo "$verify" >&2
-  refuse "the $driver ROM set in $TTEST_MAME_ROMPATH does not verify" "$package"
+  package=$(mame_package "$@")
+  mame=$package/bin/mame-ttest
+  if ! verify=$("$mame" -rompath "$TTEST_MAME_ROMPATH" -verifyroms "$driver" 2>&1); then
+    echo "$verify" >&2
+    refuse "the $driver ROM set in $TTEST_MAME_ROMPATH does not verify" "$package"
+  fi
+
+  require_owned_display
+}
+
+if [ -z "$inside" ]; then
+  check_roms --build
+  socat=${TTEST_SOCAT:-$(command -v socat || echo "$(nix build --inputs-from "$root" nixpkgs#socat --no-link --print-out-paths)/bin/socat")}
+  exec ttest-e2e-netns -- env TTEST_MAME="$mame" TTEST_SOCAT="$socat" \
+    bash "$root/scripts/run-mame.sh" --inside "$driver" "$standard"
 fi
 
-require_owned_display
-
-socat=${TTEST_SOCAT:-$(command -v socat || echo "$(nix build --inputs-from "$root" nixpkgs#socat --no-link --print-out-paths)/bin/socat")}
-work=$(mktemp -d "${TMPDIR:-/tmp}/ttest-mame-$driver.XXXXXX")
+: "${TTEST_MAME:?}"
+check_roms
+socat=${TTEST_SOCAT:?}
+work=$(mktemp -d "${TTEST_VAULT:?}/ttest-mame-$driver.XXXXXX")
 port=${TTEST_MAME_PORT:-$((20000 + RANDOM % 40000))}
 pids=()
 cleanup() {
@@ -101,7 +119,7 @@ for _ in $(seq 1 50); do
   [ -e "$work/pty" ] && break
   sleep 0.1
 done
-[ -e "$work/pty" ] || { echo "run-mame.sh: socat made no pty (see $work/socat.stderr)" >&2; exit 2; }
+[ -e "$work/pty" ] || { echo "run-mame.sh: socat made no pty" >&2; cat "$work/socat.stderr" >&2; exit 2; }
 
 (cd "$work" && exec "$mame" "$driver" \
    -rompath "$TTEST_MAME_ROMPATH" -inipath "$package/share/mame/ini" \
@@ -117,7 +135,8 @@ for _ in $(seq 1 200); do
   sleep 0.1
 done
 if [ -z "$window" ]; then
-  echo "run-mame.sh: no MAME window appeared (see $work/mame.stderr)" >&2
+  echo "run-mame.sh: no MAME window appeared" >&2
+  cat "$work/mame.stderr" >&2
   exit 2
 fi
 export TTEST_CAPTURE_WINDOW=$window

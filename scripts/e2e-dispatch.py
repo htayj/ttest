@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 import argparse
 import fcntl
+import json
 import os
 from pathlib import Path
+import socket
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -13,6 +16,9 @@ import time
 ROOT = Path(f'/tmp/ttest-e2e-displays-{os.getuid()}')
 LOCK = ROOT / 'acquisition.lock'
 ORIGIN = ROOT / 'acquisition.origin'
+NETNS_HELPER = 'ttest-e2e-netns'
+NS_GET_PARENT = 0xb702
+NS_GET_OWNER_UID = 0xb704
 
 
 def check_root():
@@ -90,9 +96,149 @@ def check_owner():
                     not os.path.samestat(namespace.lstat(), Path(f'/proc/{pid}/fd/{fd}').stat()) or
                     os.environ.get('TTEST_QMP_SOCKET') != str(namespace / 'qmp.sock')):
                 raise ValueError('launch does not own this socket namespace')
-            return
+            return pid
         pid = parent_of(pid)
     raise ValueError('launch requires the ancestor dispatcher holding the acquisition lock')
+
+
+def check_unix(paths):
+    namespace = Path(os.environ['NAMESPACE'])
+    for path in map(Path, paths):
+        if (not path.is_absolute() or path.name in ('', '.', '..') or len(os.fsencode(path)) >= 108 or
+                path.is_symlink()):
+            raise ValueError(f'unsafe socket path {path}')
+        if (namespace not in path.parents or Path(os.path.realpath(path.parent)) !=
+                Path(os.path.realpath(namespace)) / path.parent.relative_to(namespace)):
+            raise ValueError(f'socket path {path} is outside this lease namespace')
+
+
+def namespace_of(pid, kind):
+    info = os.stat(f'/proc/{pid}/ns/{kind}')
+    return info.st_dev, info.st_ino
+
+
+def task_namespaces(pid, kind):
+    spaces = set()
+    try:
+        tasks = list(Path(f'/proc/{pid}/task').iterdir())
+    except FileNotFoundError:
+        return spaces
+    for task in tasks:
+        try:
+            info = (task / 'ns' / kind).stat()
+        except FileNotFoundError:
+            continue
+        spaces.add((info.st_dev, info.st_ino))
+    return spaces
+
+
+def descendants(root):
+    parents = {}
+    for entry in Path('/proc').iterdir():
+        if entry.name.isdecimal():
+            try:
+                parents[int(entry.name)] = parent_of(entry.name)
+            except FileNotFoundError:
+                pass
+    found, frontier = {root}, {root}
+    while frontier:
+        frontier = {pid for pid, parent in parents.items() if parent in frontier} - found
+        found |= frontier
+    return found
+
+
+def netns_helper_p(pid):
+    return Path(f'/proc/{pid}/comm').read_text() == NETNS_HELPER + '\n'
+
+
+def peer_of(connection):
+    pid, uid, _ = struct.unpack('3i', connection.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+    return pid, uid
+
+
+def receive(connection):
+    data = b''
+    while chunk := connection.recv(65536):
+        data += chunk
+        if len(data) > 65536:
+            raise ValueError('oversized namespace request')
+    return data
+
+
+def check_netns(paths):
+    chain = []
+    pid = os.getppid()
+    while pid > 0:
+        chain.append(pid)
+        pid = parent_of(pid)
+    helpers = [pid for pid in chain if netns_helper_p(pid)]
+    if len(helpers) != 1:
+        raise ValueError('launch requires exactly one network namespace helper among its ancestors')
+    path = Path(os.environ.get('NAMESPACE', '/nonexistent')) / f'netns-{helpers[0]}.sock'
+    with socket.socket(socket.AF_UNIX) as connection:
+        connection.settimeout(30)
+        try:
+            connection.connect(str(path))
+        except OSError as error:
+            raise ValueError(f'cannot reach the network namespace helper at {path}: {error}')
+        if peer_of(connection) != (helpers[0], os.getuid()):
+            raise ValueError('the namespace verifier is not the ancestor helper')
+        connection.sendall(json.dumps({'unix': paths}).encode())
+        connection.shutdown(socket.SHUT_WR)
+        reply = receive(connection).decode()
+    if reply != 'ok\n':
+        raise ValueError(reply.strip() or 'the network namespace helper gave no answer')
+
+
+def verify_netns_peer(inner, peer, paths):
+    holder = check_owner()
+    helper = os.getppid()
+    if not netns_helper_p(helper) or parent_of(inner) != helper:
+        raise ValueError('the verifier does not belong to the namespace helper')
+    chain = [peer]
+    while chain[-1] != holder:
+        if chain[-1] <= 1:
+            raise ValueError('the caller is not below the dispatcher')
+        chain.append(parent_of(chain[-1]))
+    if inner not in chain or [pid for pid in chain if netns_helper_p(pid)] != [helper]:
+        raise ValueError('the caller is not below this lease network namespace helper')
+    private, outer = namespace_of(inner, 'net'), namespace_of(holder, 'net')
+    if namespace_of(peer, 'net') != private or private == outer or namespace_of(helper, 'net') != outer:
+        raise ValueError('the caller is not in the lease private network namespace')
+    if any(namespace_of(peer, kind) != namespace_of(inner, kind) for kind in ('user', 'mnt')):
+        raise ValueError('the caller is not in the lease private user and mount namespaces')
+    if set().union(*(task_namespaces(pid, 'net') for pid in descendants(holder))) != {private, outer}:
+        raise ValueError('the lease holds a network namespace other than its private one')
+    user = namespace_of(holder, 'user')
+    if any(namespace_of(pid, 'user') != user for pid in chain[chain.index(helper):]):
+        raise ValueError('the namespace helper is not in the dispatcher user namespace')
+    with open(f'/proc/{inner}/ns/user', 'rb') as space:
+        parent = fcntl.ioctl(space, NS_GET_PARENT)
+        try:
+            parent_identity = os.fstat(parent)
+        finally:
+            os.close(parent)
+        owner = bytearray(4)
+        fcntl.ioctl(space, NS_GET_OWNER_UID, owner, True)
+    if (parent_identity.st_dev, parent_identity.st_ino) != user:
+        raise ValueError('the private user namespace is not a child of the dispatcher user namespace')
+    if int.from_bytes(owner, sys.byteorder) != os.getuid():
+        raise ValueError('the private user namespace has a different owner')
+    check_unix(paths)
+
+
+def verify_netns(inner):
+    with socket.socket(fileno=os.dup(0)) as connection:
+        connection.settimeout(10)
+        try:
+            peer, uid = peer_of(connection)
+            if uid != os.getuid():
+                raise ValueError('the caller runs as a different user')
+            verify_netns_peer(inner, peer, json.loads(receive(connection))['unix'])
+            reply = 'ok\n'
+        except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
+            reply = f'refused: {error}\n'
+        connection.sendall(reply.encode())
 
 
 def supervised(command, lease):
@@ -154,15 +300,27 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--init', action='store_true', help='initialize an isolated lock domain or join a cut-over inode')
     group.add_argument('--check', action='store_true', help='require the active ancestor dispatcher')
+    group.add_argument('--check-netns', action='store_true',
+                       help='also require the lease private network namespace made by ttest-e2e-netns')
+    group.add_argument('--verify-netns', type=int, metavar='INNER', help=argparse.SUPPRESS)
     group.add_argument('--runners', type=int, choices=[1])
     parser.add_argument('--bridge', type=Path)
     parser.add_argument('--try-lock', action='store_true', help='exit 75 rather than wait for the lock or load gate')
+    parser.add_argument('--unix', action='append', default=[], metavar='PATH',
+                        help='with --check or --check-netns, require a Unix socket path inside the lease namespace')
     parser.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.unix and not (args.check or args.check_netns):
+        parser.error('socket paths are checked only with --check or --check-netns')
     if args.init:
         initialize(args.bridge)
     elif args.check:
         check_owner()
+        check_unix(args.unix)
+    elif args.check_netns:
+        check_netns(args.unix)
+    elif args.verify_netns:
+        verify_netns(args.verify_netns)
     else:
         if args.bridge:
             parser.error('select the bridge once, at initialization')
