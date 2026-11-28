@@ -202,7 +202,7 @@
             {
               TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
               TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
-              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 pkgs.fontconfig
+              nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 pkgs.fontconfig pkgs.util-linux
                 (pkgs.callPackage ./nix/e2e-glyph-raster.nix { }) ]
                 ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
                   (pkgs.callPackage ./nix/e2e-supervisor.nix { })
