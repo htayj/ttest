@@ -357,3 +357,8 @@
                            (and (member state '(:unsupported :disputed))
                                 (eq state (t::basis-record-finding record))
                                 (t::basis-text-p (t::basis-record-owner record))))))))))
+
+(define-test (basis vt220-mode-dispositions)
+  (let* ((root (t::system-root)) (catalog (t::load-catalog root)))
+    (is eq :documented (t::effective-basis catalog root "dec-vt220/modes/dectcem-is-a-mode"))
+    (is eq :disputed (t::effective-basis catalog root "dec-vt220/modes/decnrcm-is-a-mode"))))

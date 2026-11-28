@@ -31,10 +31,10 @@
   :audit (:date "2026-11-27" :by "V5 Astra review"))
 
 (basis :of dec-vt220/modes/decnrcm-is-a-mode
-  :basis :documented
-  :evidence ((:doc :dec-vt220-doc :where "§4.6.19 Character Set Mode" :states "Private mode 42 selects national replacement sets when set and the multinational set when reset."))
-  :notes "The VT320 Programming Summary, Appendix E §11 table 3, supplies the later query, not a VT220 reply. DEC STD 070 DECNRCM note 3 allows keyboard-dependent exceptions."
-  :audit (:date "2026-11-27" :by "V5 Astra review"))
+  :finding :disputed
+  :owner "M5 C9"
+  :ref "VT220 RM §4.6.19 describes mode 42 selection. DEC STD 070 p. 5-126, note 3, specifies that the sequence is ignored for North American and Dutch keyboard dialects. The scored round trip requires both state changes without selecting a dialect. The later VT320 query cannot remove that exception."
+  :audit (:date "2026-11-27" :by "V5 Astra completion review"))
 
 (basis :of dec-vt220/modes/dectcem-is-a-mode
   :basis :documented
