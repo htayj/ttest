@@ -494,8 +494,24 @@
   value)
 
 (defun glyph-result-observation (result)
-  (let ((observed (result-observed result)))
-    (when (and (consp observed) (eq (first observed) :glyph)) (rest observed))))
+  (glyph-observed-record (result-observed result)))
+
+(defun glyph-demo-scene-item (result)
+  (let ((scene (glyph-scene-capture (glyph-result-observation result)))
+        (id (result-test-id result)))
+    (when (and scene (stringp id) (position #\# id)
+               (string= "demo" id :start2 (1+ (position #\# id))))
+      (find (getf scene :path) (result-evidence result) :key (lambda (item) (getf item :path)) :test #'equal))))
+
+(defun presentation-evidence (result)
+  (let ((observation (glyph-result-observation result)))
+    (if observation
+        (let ((scene (glyph-scene-capture observation))
+              (stem (file-name-safe (evidence-stem (result-test-id result) nil))))
+          (if scene
+              (remove (getf scene :path) (result-evidence result) :key (lambda (item) (getf item :path)) :test-not #'equal)
+              (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal)))
+        (result-evidence result))))
 
 (defun glyph-gates-p (gates allowed)
   (and (recognized-plist-p gates allowed)

@@ -470,7 +470,7 @@
         for label = (format nil "~A ~A"
                             (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
                             (test-slug-text (result-test-id result)))
-        unless (glyph-frame-item-p (glyph-result-observation result) item)
+        unless (glyph-hidden-frame-p result item)
         collect (cond ((member (getf item :kind) *picture-evidence-kinds*)
                        (inlines (list :thumbnail target label (card-target scored (behaviour-anchor (getf entry :id))))))
                       ((member (getf item :kind) '(:txt :mp4))
@@ -1098,7 +1098,7 @@
       run-id))
 
 (defun demo-result (results)
-  (let ((captured (remove-if-not #'result-evidence results)))
+  (let ((captured (remove-if-not #'presentation-evidence results)))
     (or (find "demo" captured :key (lambda (result) (test-slug-text (result-test-id result)))
                               :test #'string=)
         (first captured))))
@@ -1122,7 +1122,7 @@
   (let* ((directory (merge-pathnames (uiop:parse-unix-namestring
                                       (exemplar-subdirectory behaviour-id override-in))
                                      library-directory))
-         (items (result-evidence result))
+         (items (presentation-evidence result))
          (sources (mapcar (lambda (item)
                             (probe-file (merge-pathnames (uiop:parse-unix-namestring (getf item :path))
                                                          run-directory)))

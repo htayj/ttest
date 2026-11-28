@@ -875,7 +875,10 @@
 
 (defun evidence-items (results)
   (loop for result in results
-        append (stable-sort (loop for item in (result-evidence result)
+        for scene = (glyph-demo-scene-item result)
+        append (stable-sort (loop for item in (if scene
+                                                  (cons scene (remove scene (result-evidence result)))
+                                                  (result-evidence result))
                                   collect (cons result item))
                             #'< :key #'evidence-kind-rank)))
 
@@ -900,6 +903,9 @@
 (defun evidence-target (directory item)
   (list :evidence directory (getf item :path)))
 
+(defparameter *glyph-scene-caption*
+  "The screen as the demo left it, captured just before ttest added its reference characters for the comparison.")
+
 (defun evidence-blocks (results alt card-directory directory &optional (caption *drawn-evidence-caption*))
   (let ((items (evidence-items results)))
     (append
@@ -914,8 +920,11 @@
            for target = (evidence-target directory item)
            for slug = (test-slug-text (result-test-id result))
            for observation = (glyph-result-observation result)
-           unless (glyph-frame-item-p observation item)
+           unless (glyph-hidden-frame-p result item)
            collect (cond
+                     ((eq item (glyph-demo-scene-item result))
+                      (list :image target (format nil "~A (test ~A)" alt slug)
+                            :caption (inlines *glyph-scene-caption*)))
                      ((and observation (equal (getf item :path) (getf observation :strip)))
                       (list :image target (format nil "~A, enlarged (test ~A)" alt slug)
                             :caption (inlines (glyph-strip-caption observation))))
@@ -945,6 +954,10 @@
 (defun glyph-frame-item-p (observation item)
   (and observation (find (getf item :path) (getf observation :captures)
                          :key (lambda (capture) (getf capture :path)) :test #'equal)))
+
+(defun glyph-hidden-frame-p (result item)
+  (and (glyph-frame-item-p (glyph-result-observation result) item)
+       (not (eq item (glyph-demo-scene-item result)))))
 
 (defun glyph-strip-caption (observation)
   (format nil "Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot~:[~;, and the pinned font's drawing of the expected characters~]~:[~;. Red outlines mark pixels that differ from the cells the test wrote~]."

@@ -54,14 +54,14 @@
   :description "With the United Kingdom set designated (ESC ( A) and invoked, the character code for # is shown as £; every other character is the same as in ASCII."
   :plain-title "The British character set shows a pound sign for #"
   :explain "The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right."
-  :you-should-see "Row 6 reads \"Price: £5\" followed by \"(ABC unchanged)\": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads \"Price: #5\"."
+  :you-should-see "Row 6 reads \"£1ABC\": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads \"#1ABC\"."
   :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
   :sequences ((:esc "(A" :name "SCS"))
   :area :charset :observability (:grid :glyph) :encoding-axis :any :detection :none :level 1
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, SCS (ESC ( A: United Kingdom Set)")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.16 Character Sets and Selection"))
-  :notes "Glyph-level: the grid route only (a checksum reads the code of #). The VT100 User Guide's Table 3-9 heading treats the US and UK sets as differing only in the # position. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
+  :notes "Glyph-level: the grid route only (a checksum reads the code of #). The VT100 User Guide's Table 3-9 heading treats the US and UK sets as differing only in the # position. For the scored and demo tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents. The demo's trial line has no spaces and uses only characters in the reviewed pinned-font atlas (# 1 A B C £), because a glyph row is compared as one unbroken run of cells against both this terminal's drawing and the pinned font; its picture is the capture the glyph route takes of the authored screen before it adds any comparison rows."
   :status :verified-provisional
   :tests ((test :slug :pound :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:esc "(A") (:text "#1#") (:esc "(B"))
@@ -72,10 +72,10 @@
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "The British character set shows a pound sign for #")
                            (:csi "3;1" #\H) (:text "The next line was written with the British (United Kingdom) set selected,")
-                           (:csi "4;1" #\H) (:text "using # for the pound sign. It should read: Price: (pound sign)5")
-                           (:csi "6;1" #\H) (:esc "(A") (:text "Price: #5   (ABC unchanged)") (:esc "(B")
+                           (:csi "4;1" #\H) (:text "using # for the pound sign. It should read: (pound sign)1ABC")
+                           (:csi "6;1" #\H) (:esc "(A") (:text "#1ABC") (:esc "(B")
                            (:csi "9;1" #\H))
                     (:expect-cursor 9 1)
-                    (:via (:grid (:expect-grid (:cell 6 8 "£") (:cell 6 13 "("))))
-                    (:snapshot))
+                    (:via (:grid (:expect-grid (:row 6 "£1ABC")))
+                          (:glyph (:expect-glyph (:row 6 "£1ABC" :versus ("#1ABC") :about :visible :written-once t)))))
             :restore ((:send (:esc "(B"))))))

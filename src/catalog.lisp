@@ -703,8 +703,30 @@
 (defun case-steps (test)
   (append (ttest-case-setup test) (ttest-case-steps test)))
 
+(defun glyph-via-step-p (step-form)
+  (and (consp step-form) (eq :via (first step-form)) (proper-list-p step-form)
+       (glyph-case-group (list step-form))))
+
+(defun glyph-demo-test-p (test)
+  (let ((steps (case-steps test)))
+    (and (eq :demo (ttest-case-slug test))
+         (notany #'snapshot-step-p steps)
+         (let ((last (car (last steps))))
+           (and (glyph-via-step-p last)
+                (eq :glyph (first (car (last last)))))))))
+
 (defun demo-test-p (test)
-  (some #'snapshot-step-p (case-steps test)))
+  (or (some #'snapshot-step-p (case-steps test))
+      (glyph-demo-test-p test)))
+
+(defun demo-presentation-problem (test)
+  (let ((steps (case-steps test)))
+    (cond ((glyph-demo-test-p test) nil)
+          ((loop for (step . later) on steps
+                 thereis (and (glyph-via-step-p step) (some #'snapshot-step-p later)))
+           "its final picture is taken after the glyph observer painted its comparison rows")
+          ((snapshot-step-p (car (last steps))) nil)
+          (t "it ends neither with a snapshot nor with a glyph observation of the authored scene"))))
 
 (defun snapshot-names (test)
   (loop for step-form in (case-steps test)
@@ -1419,7 +1441,7 @@
                                       key))
                  (let ((demos (remove-if-not #'demo-test-p tests)))
                    (if (null demos)
-                       (error-at where "no demo test: no test has a (:snapshot …) step")
+                       (error-at where "no demo test: no test has a (:snapshot …) step or ends in a :glyph observation as its :demo")
                        (dolist (demo demos)
                          (unless (some #'assertion-step-p (case-steps demo))
                            (error-at (ttest-case-id demo)

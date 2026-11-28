@@ -1387,55 +1387,60 @@
                       (env (default-step-env session geometry required (list :geometry geometry))))
   (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes
         conformance-p visual decided shown (routes '()))
-    (loop for (test-step . later) on steps
-          for kind = (and (consp test-step) (first test-step))
-          do (cond ((eq kind :show-observation)
-                    (show-observation session (rest test-step) shown geometry))
-                   ((eq kind :snapshot)
-                    (multiple-value-bind (items capture-note)
-                        (perform-snapshot session (rest test-step) case)
-                      (setf evidence (append evidence items))
-                      (push (list :snapshot (or (getf (rest test-step) :name) "default")
-                                  :outcome :visual-unconfirmed :tier 4
-                                  :reason (or capture-note "capture has no reviewed regression comparison"))
-                            visual)
-                      (when capture-note
-                        (push capture-note capture-notes))))
-                   ((eq kind :expect-golden)
-                    (multiple-value-bind (observation items)
-                        (handler-case (observe-golden session case (rest test-step))
-                          (ttest-error (condition)
-                            (values (list :snapshot (getf (rest test-step) :name)
-                                          :outcome :visual-unconfirmed :tier 4
-                                          :reason (ttest-error-message condition)) nil)))
-                      (push observation visual)
-                      (setf evidence (append evidence items))))
-                   ((not decided)
-                    (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
-                        (perform-step session test-step env)
-                      (when (or step-expected (not (eq :pass step-outcome)))
-                        (setf conformance-p t))
-                      (when route
-                        (pushnew route routes :test #'equal))
-                      (cond ((skip-outcome-p step-outcome)
-                             (setf skipped step-note
-                                   skipped-outcome (worse-skip-outcome skipped-outcome step-outcome)))
-                            (t
-                             (when step-expected
-                               (setf observed step-observed
-                                     expected step-expected
-                                     shown step-observed)
-                               (when (member step-outcome '(:pass :fail))
-                                 (setf tier (max tier (or step-tier 1)))))
-                             (unless (eq step-outcome :pass)
-                               (setf outcome step-outcome
-                                     note step-note
-                                     decided t))))))
-                   ((eq kind :send)
-                    (perform-step session test-step env))
-                   (t (setf shown :not-checked)))
-             (setf *case-evidence* evidence *case-visual* (reverse visual))
-          until (and decided (not (snapshot-ahead-p later))))
+    (flet ((snapshot (arguments)
+             (multiple-value-bind (items capture-note)
+                 (perform-snapshot session arguments case)
+               (setf evidence (append evidence items))
+               (push (list :snapshot (or (getf arguments :name) "default")
+                           :outcome :visual-unconfirmed :tier 4
+                           :reason (or capture-note "capture has no reviewed regression comparison"))
+                     visual)
+               (when capture-note
+                 (push capture-note capture-notes)))))
+      (loop for (test-step . later) on steps
+            for kind = (and (consp test-step) (first test-step))
+            do (cond ((eq kind :show-observation)
+                      (show-observation session (rest test-step) shown geometry))
+                     ((eq kind :snapshot)
+                      (snapshot (rest test-step)))
+                     ((eq kind :expect-golden)
+                      (multiple-value-bind (observation items)
+                          (handler-case (observe-golden session case (rest test-step))
+                            (ttest-error (condition)
+                              (values (list :snapshot (getf (rest test-step) :name)
+                                            :outcome :visual-unconfirmed :tier 4
+                                            :reason (ttest-error-message condition)) nil)))
+                        (push observation visual)
+                        (setf evidence (append evidence items))))
+                     ((not decided)
+                      (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
+                          (perform-step session test-step env)
+                        (when (or step-expected (not (eq :pass step-outcome)))
+                          (setf conformance-p t))
+                        (when route
+                          (pushnew route routes :test #'equal))
+                        (cond ((skip-outcome-p step-outcome)
+                               (setf skipped step-note
+                                     skipped-outcome (worse-skip-outcome skipped-outcome step-outcome)))
+                              (t
+                               (when step-expected
+                                 (setf observed step-observed
+                                       expected step-expected
+                                       shown step-observed)
+                                 (when (member step-outcome '(:pass :fail))
+                                   (setf tier (max tier (or step-tier 1)))))
+                               (unless (eq step-outcome :pass)
+                                 (setf outcome step-outcome
+                                       note step-note
+                                       decided t))))))
+                     ((eq kind :send)
+                      (perform-step session test-step env))
+                     (t (setf shown :not-checked)))
+               (setf *case-evidence* evidence *case-visual* (reverse visual))
+            until (and decided (not (snapshot-ahead-p later))))
+      (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
+        (snapshot nil)
+        (setf *case-evidence* evidence *case-visual* (reverse visual))))
     (setf evidence (append evidence *glyph-case-evidence*))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
@@ -1664,13 +1669,26 @@
     (and minimum version (minusp (version-compare version minimum)))))
 
 (defun demo-case-p (case)
-  (snapshot-ahead-p (append (ttest-case-setup case) (ttest-case-steps case))))
+  (or (snapshot-ahead-p (append (ttest-case-setup case) (ttest-case-steps case)))
+      (glyph-demo-test-p case)))
+
+(declaim (ftype function presentation-evidence))
+
+(defun check-glyph-demo-picture (case result)
+  (unless (or (not (glyph-demo-test-p case))
+              (and (eq :legacy (result-conformance result))
+                   (member (result-outcome result) '(:not-applicable :unsupported :unobservable :refused-by-policy))
+                   (null (result-visual result)))
+              (presentation-evidence result))
+    (control-fail "Selected glyph demo ~A did not acquire a picture of its authored scene" (ttest-case-id case)))
+  result)
 
 (defun blocked-reason (assumed outcome)
   (list :blocked-by-prerequisite (cons assumed (or outcome :not-run))))
 
 (defun picture-only-result (result note reason)
-  (setf (result-outcome result) :unobservable
+  (setf (result-evidence result) (presentation-evidence result)
+        (result-outcome result) :unobservable
         (result-conformance result) '(:outcome :unobservable :tier 1)
         (result-tier result) 1
         (result-unobservable-reason result) reason
@@ -1914,6 +1932,10 @@
       (dolist (result results)
         (setf (result-subject result) (subject-id subject)
               (result-run-id result) run-id))
+      (when e2e
+        (loop for case in (resolved-tests entry)
+              for result = (find (ttest-case-id case) results :key #'result-test-id :test #'equal)
+              when result do (check-glyph-demo-picture case result)))
       (make-run :id run-id :subject (subject-id subject)
                 :version (resolve-subject-version catalog subject)
                 :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level
