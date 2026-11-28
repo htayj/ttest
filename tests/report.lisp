@@ -281,7 +281,7 @@
            (da1 (report-page pages "dec-vt100/reports/da1-vt100-parameters/README.md"))
            (standards (report-page pages "standards.md")))
       (is equal (sort (mapcar #'car pages) #'string<) (mapcar #'car pages))
-      (is = (+ 3 (length (t::all-behaviours catalog))) (length pages))
+      (is = (+ 4 (length (t::all-behaviours catalog))) (length pages))
       (true (report-page pages "coverage.md"))
       (true (search "## ECMA-48 Control Functions" index))
       (true (search "<a id=\"ecma-48\"></a>" index))
@@ -1101,3 +1101,125 @@
           (setf scope "h")
           (t::write-text-file file "changed fixture rule")
           (is eq :awaiting-reverification (status :verified pass)))))))
+
+(defparameter *made-of-term-section*
+  "<a id=\"term\"></a>
+
+## Fixture terminal
+
+<sub>`term` · software terminal · draft</sub>
+
+4 behaviours in all, none of its own: all are taken in through the 5 standards below.
+
+ttest runs it as: term-one. This profile includes left, base, alt and extra.
+
+Can also be set to act as: [left](standards.md#standard-left) (term-two).
+
+Fixture limit sentence.
+
+| part | adds | already admitted above |
+|---|--:|--:|
+| [its own behaviours](standards.md#standard-term) | 0 |  |
+| ↳ [left](standards.md#standard-left)<br><sub>leaves out [base/reports/da](base/reports/da/README.md), replaced by [alt/reports/da](alt/reports/da/README.md) from alt</sub> | 0 |  |
+|  ↳ [base](README.md#base)<br><sub>takes only CUP, DA</sub> | 1 |  |
+|  ↳ [mode52](README.md#mode52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 1 |  |
+| ↳ [base](README.md#base)<br><sub>takes only CUP, ED</sub> | 1 | 1 |
+| ↳ [alt](README.md#alt) | 1 |  |
+| ↳ [extra](README.md#extra)<br><sub>only when (&gt;= :release \"2\"); not counted in this table</sub> | — |  |
+
+The table uses no version or configuration settings. With the settings recorded for each configuration, the catalogue contains:
+
+- term-one: 4 behaviours
+- term-two: 5 behaviours
+
+Related, not counted above: its documents say it can emulate left.
+")
+
+(defparameter *made-of-dec-vt220-section*
+  "<a id=\"dec-vt220\"></a>
+
+## DEC VT220 (DEC Level 2)
+
+<sub>`dec-vt220` · hardware terminal · draft</sub>
+
+162 behaviours in all: 32 of its own and 130 taken in through the 5 other standards below.
+
+| part | adds | already admitted above |
+|---|--:|--:|
+| [its own behaviours](README.md#dec-vt220) | 32 |  |
+| ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
+|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
+|   ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
+|   ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
+|   ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
+|  ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 7 functions: DCH, IL, DL, IRM, MC, KAM, SRM</sub> | 4 |  |
+| ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 5 functions: ICH, ECH, DCS, ST, SGR</sub> | 3 | 5 |
+| ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: LS2, LS3, LS1R, LS2R, LS3R</sub> | 0 | 2 |
+")
+
+(defun made-of-page-catalog ()
+  (catalog-of (standard-form :base)
+              (behaviour-form "base/cursor/cup" :name "CUP")
+              (behaviour-form "base/erase/ed" :name "ED")
+              (behaviour-form "base/reports/da" :name "DA")
+              (standard-form :alt)
+              (behaviour-form "alt/reports/da" :name "DA" :alternative-to "base/reports/da")
+              (standard-form :mode52)
+              (behaviour-form "mode52/cursor/home" :name "HOME")
+              (standard-form :extra)
+              (behaviour-form "extra/g/new" :name "NEW")
+              (standard-form :left :includes '((:base :functions (CUP DA))
+                                               (:mode52 :under (:mode :decanm :reset)
+                                                :enter (:csi "?2" #\l) :exit (:esc #\<))))
+              '(standard :id :term :kind :profile :status :draft :name "Fixture terminal"
+                :parameters ((:release :type :version))
+                :includes ((:left :except (base/reports/da)) (:base :functions (CUP ED)) :alt
+                           (:extra :when (>= :release "2")))
+                :emulates (:left))
+              '(standard :id :wo :kind :hardware :status :draft :name "Fixture without"
+                :includes ((:left :without (:mode52))))
+              '(subject :id :term-one :config (:claim-bindings ((:term :release "1"))))
+              '(subject :id :term-two :config (:claim-bindings ((:term :release "2"))))))
+
+(defun made-of-section (markdown id)
+  (let* ((start (search (format nil "<a id=\"~A\"></a>" id) markdown))
+         (end (search (format nil "~%<a id=\"") markdown :start2 (1+ start))))
+    (subseq markdown start end)))
+
+(define-test made-of-page
+  :parent "report"
+  (let* ((catalog (made-of-page-catalog))
+         (t::*persona-subjects* '(("term" :default ("term-one") :configured (("term-two" . "left"))
+                                   :limit "Fixture limit sentence.")))
+         (document (t::made-of-document catalog '()))
+         (markdown (t::render-markdown document '("library")))
+         (html (t::site-page document '("library") "abc1234" :current :terminals)))
+    (is string= "Terminals" (t::document-title document))
+    (is string= *made-of-term-section* (made-of-section markdown "term"))
+    (true (search "| [Fixture without](#wo) | 2 |" markdown))
+    (true (search "<sub>leaves out whatever comes through mode52</sub> | 0 |" markdown))
+    (true (search "<a href=\"made-of.html\" aria-current=\"page\">Terminals</a>" html))
+    (true (search "<table class=\"matrix\">" html))
+    (true (search "<span class=\"col-label\" title=\"base\">base</span>" html))
+    (true (search "href=\"standards.html#standard-left\"" html))
+    (let ((standards (t::standards-document catalog)))
+      (true (search "id=\"standard-left\"" (t::render-html-body standards '("library"))))
+      (true (search "id=\"standard-left\"" (t::render-markdown standards '("library")))))
+    (let ((ids (loop for start = (search " id=\"" html) then (search " id=\"" html :start2 (1+ start))
+                     while start
+                     collect (subseq html (+ start 5) (position #\" html :start (+ start 5))))))
+      (loop for start = (search "href=\"#" html) then (search "href=\"#" html :start2 (1+ start))
+            while start
+            do (let ((fragment (subseq html (+ start 7) (position #\" html :start (+ start 7)))))
+                 (true (member fragment ids :test #'string=) "#~A has no target" fragment))))))
+
+(define-test made-of-live-dec-vt220
+  :parent "report"
+  (let* ((catalog (t::load-catalog))
+         (markdown (t::render-markdown (t::made-of-document catalog '()) '("library"))))
+    (is string= *made-of-dec-vt220-section* (made-of-section markdown "dec-vt220"))
+    (let ((linux (made-of-section markdown "linux-console")))
+      (dolist (line '("linux-console-5.15: 124 behaviours" "linux-console-6.16: 127 behaviours"
+                      "linux-console-6.18: 130 behaviours" "linux-console-7.1: 132 behaviours"))
+        (true (search line linux) "~A" line)))
+    (false (search "each scored on its own" (made-of-section markdown "linux-console")))))

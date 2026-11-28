@@ -116,6 +116,8 @@
          (values (if markdown "library/standards.md" "library/standards.html") (first arguments)))
         (:coverage
          (values (if markdown "library/coverage.md" "library/coverage.html") (first arguments)))
+        (:made-of
+         (values (if markdown "library/made-of.md" "library/made-of.html") (first arguments)))
         (:behaviour
          (destructuring-bind (id &optional anchor) arguments
            (values (format nil "library/~A/~:[index.html~;README.md~]" id markdown) anchor)))
@@ -155,6 +157,7 @@
                 (:code (write-string (markdown-code (first arguments)) stream))
                 (:sub (format stream "<sub>~A</sub>" (inner arguments)))
                 (:span (write-string (inner (rest arguments)) stream))
+                (:anchor (format stream "<a id=\"~A\"></a>" (html-escape (first arguments))))
                 (:br (write-string "<br>" stream))
                 (:marker (write-string (outcome-marker (first arguments)) stream))
                 (:outcome (write-string (markdown-outcome (first arguments)) stream))
@@ -276,6 +279,7 @@
                          (format stream "<span~@[ class=\"~A\"~]~@[ title=\"~A\"~]>~A</span>"
                                  (and class (html-escape class)) (and title (html-escape title))
                                  (inner content))))
+                (:anchor (format stream "<a id=\"~A\"></a>" (html-escape (first arguments))))
                 (:br (write-string "<br>" stream))
                 ((:marker :outcome) (write-string (html-outcome-badge (first arguments)) stream))
                 (:thumbnail (destructuring-bind (target alt &optional link) arguments

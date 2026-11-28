@@ -705,6 +705,9 @@
           (linked (inlines (list :link (list :library standard-id) text)))
           (t (inlines text)))))
 
+(defun standard-row-anchor (id)
+  (format nil "standard-~A" id))
+
 (defun standards-table (catalog standard-ids root)
   (list :table
         (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "own behaviours by verification status (excluding overrides)" "how we know" "summary"))
@@ -712,7 +715,8 @@
               for standard = (gethash standard-id (catalog-standards catalog))
               for overrides = (gethash standard-id (catalog-overrides catalog))
               for own = (+ (length (own-behaviours catalog standard-id)) (length overrides))
-              collect (list (inlines (or (standard-name standard) standard-id))
+              collect (list (inlines (when (zerop own) (list :anchor (standard-row-anchor standard-id)))
+                                     (or (standard-name standard) standard-id))
                             (inlines (list :code standard-id))
                             (standard-kind-inlines catalog standard)
                             (verbatim "~@[~A~]" (standard-tier standard))
@@ -747,6 +751,7 @@
                       '(:em "How we know")
                       " says whether anyone has checked that a manual or standard, the original terminal or a long-standing test suite supports each behaviour. It counts a standard's own behaviours, and for a whole terminal everything it includes; a behaviour a standard changes for itself is counted as its own rule. “Not yet audited” means nobody has checked yet, not that the behaviour lacks support."))
        (list :paragraph (inlines "See also: " '(:link (:library) "behaviour library") " · "
+                                 '(:link (:made-of) "what each terminal is made of") " · "
                                  '(:link (:overview) "overview"))))
       (loop for (role heading explanation) in *standards-groups*
             for ids = (remove-if-not (lambda (id) (eq role (standard-role catalog id))) order)
@@ -754,6 +759,248 @@
               append (list (list :heading 2 (inlines heading))
                            (list :paragraph (inlines explanation))
                            (standards-table catalog ids root)))))))
+
+(defparameter *made-of-indent* (string (code-char #x2003)))
+
+(defun made-of-name (catalog standard-id)
+  (or (known-short-name standard-id) (standard-display-name catalog standard-id)))
+
+(defun and-inlines (items)
+  (loop for (item . more) on items
+        append (inlines item (cond ((null more) nil) ((rest more) ", ") (t " and ")))))
+
+(defun made-of-names (catalog ids)
+  (and-inlines (mapcar (lambda (id) (inlines (made-of-name catalog id))) ids)))
+
+(defun made-of-link (catalog standard-id sections text)
+  (cond ((member standard-id sections :test #'string=) (list :link (format nil "#~A" standard-id) text))
+        ((or (own-behaviours catalog standard-id) (gethash standard-id (catalog-overrides catalog)))
+         (list :link (list :library standard-id) text))
+        (t (list :link (list :standards (standard-row-anchor standard-id)) text))))
+
+(defun made-of-behaviour-link (catalog behaviour-id)
+  (let ((behaviour (gethash behaviour-id (catalog-behaviours catalog))))
+    (if behaviour
+        (list :link (list :behaviour behaviour-id) (or (getf (plain-fields behaviour nil) :plain-title) behaviour-id))
+        (list :code behaviour-id))))
+
+(defun made-of-mode-text (edge)
+  (let ((under (edge-under edge)))
+    (format nil "only ~A~@[, entered with ~A~]~@[ and left with ~A~]"
+            (if (and (eq :mode (first under)) (= 3 (length under)))
+                (format nil "while ~:@(~A~) is ~(~A~)" (second under) (third under))
+                (format nil "under ~(~S~)" under))
+            (and (edge-enter edge) (sequence-text (edge-enter edge)))
+            (and (edge-exit edge) (sequence-text (edge-exit edge))))))
+
+(defun made-of-part-notes (catalog part entries)
+  (let ((edge (part-edge part)))
+    (remove nil
+            (list
+             (when (edge-functions edge)
+               (let ((functions (edge-functions edge)))
+                 (inlines (if (> (length functions) 3)
+                              (format nil "takes only these ~D functions: ~{~A~^, ~}" (length functions) functions)
+                              (format nil "takes only ~{~A~^, ~}" functions)))))
+             (when (edge-except edge)
+               (inlines "leaves out "
+                        (join-inlines
+                         (loop for of in (edge-except edge)
+                               for replacement = (find of entries :test #'equal
+                                                          :key (lambda (entry)
+                                                                 (behaviour-alternative-to (resolved-behaviour entry))))
+                               collect (inlines (made-of-behaviour-link catalog of)
+                                                (when replacement
+                                                  (let ((behaviour (resolved-behaviour replacement)))
+                                                    (inlines ", replaced by "
+                                                             (made-of-behaviour-link catalog (behaviour-id behaviour))
+                                                             " from " (made-of-name catalog (behaviour-home behaviour)))))))
+                         "; ")))
+             (when (edge-without edge)
+               (inlines "leaves out whatever comes through " (made-of-names catalog (edge-without edge))))
+             (when (edge-under edge)
+               (inlines (made-of-mode-text edge)))
+             (when (edge-when edge)
+               (inlines (format nil "only when ~A~:[; not counted in this table~;~]"
+                                (when-string (edge-when edge)) (part-active part))))
+             (when (plusp (part-later part))
+               (inlines (format nil "~D more come in through a later line" (part-later part))))
+             (when (plusp (part-unreached part))
+               (inlines (format nil "~D more reach this line but are not admitted: the line above takes them through another path first and filters them out"
+                                (part-unreached part))))))))
+
+(defun made-of-rows (catalog tree sections entries)
+  (loop for part in (part-nodes tree)
+        for depth = (1- (length (part-path part)))
+        for notes = (and (part-edge part) (made-of-part-notes catalog part entries))
+        collect (list (if (zerop depth)
+                          (inlines (made-of-link catalog (part-standard part) '() "its own behaviours"))
+                          (inlines (format nil "~{~A~}↳ " (make-list (1- depth) :initial-element *made-of-indent*))
+                                   (made-of-link catalog (part-standard part) sections
+                                                 (standard-display-name catalog (part-standard part)))
+                                   (when notes
+                                     (inlines '(:br) (list* :sub (join-inlines notes "; "))))))
+                      (if (part-active part) (verbatim "~D" (part-adds part)) (inlines "—"))
+                      (if (plusp (part-above part)) (verbatim "~D" (part-above part)) (inlines "")))))
+
+(defun made-of-persona-blocks (catalog standard-id sections)
+  (let ((persona (persona-subjects standard-id))
+        (standard (find-standard catalog standard-id)))
+    (when persona
+      (let ((groups '()))
+        (loop for (subject . target) in (getf persona :configured)
+              do (let ((cell (assoc target groups :test #'string=)))
+                   (if cell (push subject (cdr cell)) (push (list target subject) groups))))
+        (remove nil
+                (list
+                 (list :paragraph
+                       (inlines "ttest runs it as: "
+                                (join-inlines (mapcar (lambda (id) (inlines (subject-plain-name catalog id)))
+                                                      (getf persona :default))
+                                              "; ")
+                                ". This profile includes "
+                                (made-of-names catalog (mapcar #'edge-target (standard-includes standard)))
+                                "."))
+                 (when groups
+                   (list :paragraph
+                         (inlines "Can also be set to act as: "
+                                  (join-inlines
+                                   (loop for (target . subjects) in (nreverse groups)
+                                         collect (inlines (made-of-link catalog target sections (made-of-name catalog target))
+                                                          " ("
+                                                          (join-inlines (mapcar (lambda (id) (inlines (subject-short-name id)))
+                                                                                (reverse subjects))
+                                                                        ", ")
+                                                          ")"))
+                                   "; ")
+                                  ".")))
+                 (when (getf persona :limit)
+                   (list :paragraph (inlines (getf persona :limit))))))))))
+
+(defun made-of-related-block (catalog standard)
+  (let ((parts (remove nil
+                       (list (when (standard-emulates standard)
+                               (inlines "its documents say it can emulate "
+                                        (made-of-names catalog (standard-emulates standard))))
+                             (when (standard-adopts standard)
+                               (inlines "it adopts "
+                                        (join-inlines (loop for adoption in (standard-adopts standard)
+                                                            collect (inlines (made-of-name catalog (adoption-target adoption))
+                                                                             (when (adoption-when adoption)
+                                                                               (format nil " when ~A" (when-string (adoption-when adoption))))))
+                                                      "; ")))
+                             (when (standard-deviates standard)
+                               (inlines "it deliberately differs from "
+                                        (made-of-names catalog (standard-deviates standard))))))))
+    (when parts
+      (list :paragraph (inlines "Related, not counted above: " (join-inlines parts "; ") ".")))))
+
+(defun made-of-conditional-blocks (catalog standard-id)
+  (let ((seen '()))
+    (loop for subject in (sort (loop for subject being the hash-values of (catalog-subjects catalog) collect subject)
+                               #'string< :key #'subject-id)
+          for bindings = (subject-claim-bindings subject standard-id)
+          when bindings
+            do (let ((cell (assoc bindings seen :test #'equal)))
+                 (if cell (push (subject-id subject) (cdr cell)) (push (list bindings (subject-id subject)) seen))))
+    (when seen
+      (list (list :paragraph (inlines "The table uses no version or configuration settings. With the settings recorded for each configuration, the catalogue contains:"))
+            (list :list (loop for (bindings . subjects) in (nreverse seen)
+                              collect (inlines (join-inlines (mapcar (lambda (id) (inlines (subject-short-name id)))
+                                                                     (reverse subjects))
+                                                             ", ")
+                                               (format nil ": ~D behaviour~:P"
+                                                       (length (effective-behaviours catalog standard-id :bindings bindings))))))))))
+
+(defun made-of-section-blocks (catalog standard-id sections)
+  (multiple-value-bind (tree total) (made-of-tree catalog standard-id)
+    (unless (= total (part-total tree))
+      (error "Made-of numbers for ~A add up to ~D, not ~D" standard-id (part-total tree) total))
+    (let* ((standard (find-standard catalog standard-id))
+           (entries (effective-behaviours catalog standard-id))
+           (own (part-adds tree))
+           (others (length (remove-duplicates (mapcar #'part-standard (rest (part-nodes tree))) :test #'string=))))
+      (append
+       (list (list :heading 2 (inlines (standard-display-name catalog standard-id)) :id standard-id)
+             (list :paragraph (inlines (list* :sub (inlines (list :code standard-id) " · "
+                                                            (standard-kind-inlines catalog standard) " · "
+                                                            (format nil "~(~A~)" (standard-status standard)))))))
+       (when (standard-summary standard)
+         (list (list :paragraph (inlines (standard-summary standard)))))
+       (list (list :paragraph
+                   (inlines (cond ((zerop total) "Nothing is described for it yet.")
+                                  ((zerop others) (format nil "~D behaviour~:P, all its own." total))
+                                  ((zerop own) (format nil "~D behaviour~:P in all, none of its own: all are taken in through the ~D standard~:P below."
+                                                       total others))
+                                  (t (format nil "~D behaviour~:P in all: ~D of its own and ~D taken in through the ~D other standard~:P below."
+                                             total own (- total own) others))))))
+       (made-of-persona-blocks catalog standard-id sections)
+       (list (list :table (mapcar #'inlines '("part" "adds" "already admitted above"))
+                   (made-of-rows catalog tree sections entries)
+                   :align '(:left :right :right) :class "made-of"))
+       (or (made-of-conditional-blocks catalog standard-id)
+           (when (conditional-part-p tree)
+             (list (list :paragraph (inlines "No configuration settings are recorded for this terminal.")))))
+       (let ((related (made-of-related-block catalog standard)))
+         (and related (list related)))))))
+
+(defun made-of-matrix-block (catalog sections)
+  (let* ((trees (mapcar (lambda (id) (made-of-tree catalog id)) sections))
+         (counts (mapcar #'part-counts trees))
+         (columns (remove-if-not (lambda (id) (some (lambda (row) (assoc id row :test #'string=)) counts))
+                                 (catalog-standard-order catalog))))
+    (flet ((cell (n title)
+             (inlines (list :span (list :class "count" :title title) (format nil "~D" n)))))
+      (list :table
+            (list* (inlines "terminal")
+                   (inlines (list :span (list :class "col-label") "in all"))
+                   (mapcar (lambda (id)
+                             (inlines (list :span (list :class "col-label" :title (standard-display-name catalog id))
+                                            (made-of-name catalog id))))
+                           columns))
+            (loop for id in sections
+                  for tree in trees
+                  for row in counts
+                  for name = (made-of-name catalog id)
+                  collect (list* (inlines (list :span (list :title (standard-display-name catalog id))
+                                                (list :link (format nil "#~A" id) name)))
+                                 (cell (part-total tree) (format nil "~A: ~D behaviours in all" name (part-total tree)))
+                                 (mapcar (lambda (column)
+                                           (let ((n (cdr (assoc column row :test #'string=))))
+                                             (and n (cell n (if (string= column id)
+                                                                    (format nil "~A: ~D of its own" name n)
+                                                                    (format nil "~A takes ~D from ~A" name n
+                                                                            (made-of-name catalog column)))))))
+                                         columns)))
+            :class "matrix" :row-headers t))))
+
+(defun made-of-document (catalog cards)
+  (let ((sections (made-of-sections catalog (remove-duplicates
+                                             (mapcar (lambda (card) (run-standard-id (getf card :run))) cards)
+                                             :test #'string=))))
+    (make-document
+     :title "Terminals"
+     :blocks
+     (append
+      (list (list :heading 1 (inlines "What each terminal is made of"))
+            (list :paragraph
+                  (inlines "Each whole terminal in the catalog is built from parts: the behaviours it defines itself, and what it takes in from older terminals and from written standards. This page counts behaviours in the catalogue, not tests passed. The overview shows which of them have results."))
+            (list :paragraph
+                  (inlines "How to read a section: a part listed under another is taken in through it. "
+                           '(:em "Adds") " is how many behaviours reach the terminal through that line for the first time. A standard can be reached more than once, for example ECMA-48 through each DEC terminal in a chain, and each time it may take a different selection, so every path gets its own line and its own count. "
+                           '(:em "Already admitted above")
+                           " counts behaviours that a line would bring but that an earlier line brought in already. The adds of a section add up to its total."))
+            (list :paragraph
+                  (inlines "The small print under a part shows which functions it includes, which behaviours it leaves out, or when it applies. For example, a VT100 uses its VT52 controls only in VT52 mode."))
+            (list :paragraph (inlines "See also: " '(:link (:overview) "overview") " · "
+                                      '(:link (:standards) "all standards") " · "
+                                      '(:link (:library) "behaviour library")))
+            (list :heading 2 (inlines "At a glance") :id "at-a-glance")
+            (list :paragraph
+                  (inlines "One row per terminal, one column per part it is built from. A number is how many of the terminal's behaviours come from that part, over all its paths; a blank means none. Counts use no version or configuration settings. Open a terminal's name to see the details, including counts for specific settings where available."))
+            (made-of-matrix-block catalog sections))
+      (loop for id in sections
+            append (made-of-section-blocks catalog id sections))))))
 
 (defun scored-run-key (path)
   (namestring (truename path)))
@@ -971,6 +1218,8 @@
                               (library-index-document catalog library-directory root) :library)
                         (list "standards.md" "library/standards.html" '("library")
                               (standards-document catalog root) :standards)
+                        (list "made-of.md" "library/made-of.html" '("library")
+                          (made-of-document catalog cards) :terminals)
                         (list "coverage.md" "library/coverage.html" '("library")
                               (coverage-document catalog cards root) :coverage))
                   documents)
@@ -1192,13 +1441,19 @@
     ("xterm-extended-sgr-color" . "256/true colour") ("xterm-alt-screen" . "alt screen")
     ("xterm-title" . "titles") ("xterm-queries" . "xterm queries") ("xterm-winops" . "window ops")
     ("rxvt-unicode" . "urxvt") ("st" . "st") ("kitty" . "kitty own")
+    ("xterm-terminal" . "xterm, the terminal") ("kitty-terminal" . "kitty, the terminal")
+    ("linux-console" . "Linux console") ("dumb" . "dumb terminal") ("plan9-rio-text" . "rio text window")
+    ("plan9port-rio-text" . "9term") ("plan9port-win-text" . "acme win")
     ("kitty-keyboard-protocol" . "kitty keyboard") ("kitty-graphics-protocol" . "kitty graphics")
     ("synchronized-output-2026" . "sync output") ("in-band-resize-2048" . "in-band resize")
     ("osc8-hyperlinks" . "hyperlinks") ("wcwidth-spec" . "wcwidth")
     ("terminal-unicode-core" . "Unicode core")))
 
+(defun known-short-name (standard-id)
+  (cdr (assoc standard-id *standard-short-names* :test #'string=)))
+
 (defun standard-short-name (standard-id)
-  (or (cdr (assoc standard-id *standard-short-names* :test #'string=)) standard-id))
+  (or (known-short-name standard-id) standard-id))
 
 (defparameter *subject-short-names*
   '(("alacritty" . "Alacritty") ("ghostty" . "Ghostty") ("ghostty-vt" . "libghostty-vt")

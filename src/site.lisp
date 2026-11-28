@@ -7,7 +7,8 @@
 (defparameter *site-navigation*
   '((:overview "Overview" (:overview))
     (:library "Library" (:library))
-    (:standards "Standards" (:standards))))
+    (:standards "Standards" (:standards))
+    (:terminals "Terminals" (:made-of))))
 
 (defparameter *site-css* "
 :root {
@@ -251,6 +252,9 @@ table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-s
 .score-low { background: var(--fail-bg); color: var(--fail-fg); }
 .score-small { background: var(--other-bg); color: var(--other-fg); }
 .score-none { color: var(--muted); }
+.matrix .count { display: block; min-width: 2.5rem; padding: 0.3rem 0.4rem; font-variant-numeric: tabular-nums; }
+table.made-of th.num { white-space: normal; width: 4.5rem; }
+table.made-of td:first-child { min-width: 10rem; }
 
 @media (max-width: 40rem) {
   .matrix tbody th { min-width: 7rem; max-width: 8.5rem; font-size: 0.85rem; }
