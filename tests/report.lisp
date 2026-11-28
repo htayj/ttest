@@ -1113,7 +1113,7 @@
 
 ttest runs it as: term-one. This profile includes left, base, alt and extra.
 
-Can also be set to act as: [left](standards.md#standard-left) (term-two).
+Can also be set to act as other terminals. ttest runs these settings: [left](standards.md#standard-left) (term-two).
 
 Fixture limit sentence.
 
@@ -1125,9 +1125,9 @@ Fixture limit sentence.
 |  ↳ [mode52](README.md#mode52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 1 |  |
 | ↳ [base](README.md#base)<br><sub>takes only CUP, ED</sub> | 1 | 1 |
 | ↳ [alt](README.md#alt) | 1 |  |
-| ↳ [extra](README.md#extra)<br><sub>only when (&gt;= :release \"2\"); not counted in this table</sub> | — |  |
+| ↳ [extra](README.md#extra)<br><sub>only with release 2 or later; not counted in this table</sub> | — |  |
 
-The table uses no version or configuration settings. With the settings recorded for each configuration, the catalogue contains:
+The table leaves out behaviours that apply only to some versions or settings. Counting those, each configuration ttest runs has:
 
 - term-one: 4 behaviours
 - term-two: 5 behaviours
@@ -1222,4 +1222,32 @@ Related, not counted above: its documents say it can emulate left.
       (dolist (line '("linux-console-5.15: 124 behaviours" "linux-console-6.16: 127 behaviours"
                       "linux-console-6.18: 130 behaviours" "linux-console-7.1: 132 behaviours"))
         (true (search line linux) "~A" line)))
-    (false (search "each scored on its own" (made-of-section markdown "linux-console")))))
+    (false (search "each scored on its own" (made-of-section markdown "linux-console")))
+    (true (search "it adopts xterm mouse, alt screen (with kernel 6.18 or later) and bracketed paste (with kernel 6.16 or later); it deliberately differs from"
+                  (made-of-section markdown "linux-console")))
+    (true (search "6 behaviours, all its own; the 3 standards below add nothing."
+                  (made-of-section markdown "plan9-rio-text")))
+    (let ((xterm (made-of-section markdown "xterm-terminal")))
+      (true (search "Can also be set to act as other terminals. ttest runs these settings: [VT102](#dec-vt102) (xterm VT102); [VT220](#dec-vt220) (xterm VT220, xterm VT220 (8-bit), xterm VT220 (German), xterm VT220 (UDK)); [VT320](#dec-vt320) (xterm VT320); [VT520](#dec-vt520) (xterm VT520, xterm VT525)."
+                    xterm))
+      (true (search "its documents say it can emulate VT52, VT100, VT102," xterm))
+      (true (search "replaced by [Three numbers in xterm's model and version answer](xterm/queries/da2-has-three-parameters/README.md) from xterm own"
+                    xterm)))
+    (true (search "its VT base, is not yet audited" (made-of-section markdown "kitty-terminal")))
+    (dolist (raw '("(&gt;" "(>" ":kernel" "(= "))
+      (false (search raw markdown) "~A" raw))))
+
+(define-test made-of-condition-text
+  :parent "report"
+  (is string= "with kernel 6.18 or later" (t::made-of-condition-text '(>= :kernel "6.18")))
+  (is string= "with kernel earlier than 6.16" (t::made-of-condition-text '(< :kernel "6.16")))
+  (is string= "with kernel later than 6" (t::made-of-condition-text '(> :kernel 6)))
+  (is string= "with kernel 7.1 or earlier" (t::made-of-condition-text '(<= :kernel "7.1")))
+  (is string= "with text fixture plan9port" (t::made-of-condition-text '(= :text-fixture "plan9port")))
+  (is string= "with era other than late" (t::made-of-condition-text '(/= :era "late")))
+  (is string= "with kernel 6.16 or later and with kernel earlier than 7.1"
+      (t::made-of-condition-text '(and (>= :kernel "6.16") (< :kernel "7.1"))))
+  (is string= "with era early or with kernel 7.1 or later"
+      (t::made-of-condition-text '(or (= :era "early") (>= :kernel "7.1"))))
+  (is string= "when (not (= :era \"late\"))" (t::made-of-condition-text '(not (= :era "late"))))
+  (is string= "when (< :low :kernel :high)" (t::made-of-condition-text '(< :low :kernel :high))))

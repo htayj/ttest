@@ -793,6 +793,24 @@
             (and (edge-enter edge) (sequence-text (edge-enter edge)))
             (and (edge-exit edge) (sequence-text (edge-exit edge))))))
 
+(defun made-of-condition-text (form)
+  (flet ((word (item)
+           (if (keywordp item)
+               (substitute #\Space #\- (string-downcase (symbol-name item)))
+               (princ-to-string item))))
+    (let* ((operator (and (consp form) (symbolp (first form)) (symbol-name (first form))))
+           (phrase (cdr (assoc operator '((">=" . "with ~A ~A or later") (">" . "with ~A later than ~A")
+                                          ("<=" . "with ~A ~A or earlier") ("<" . "with ~A earlier than ~A")
+                                          ("=" . "with ~A ~A") ("/=" . "with ~A other than ~A"))
+                               :test #'equal))))
+      (cond ((and phrase (= 3 (length form)) (keywordp (second form))
+                  (atom (third form)) (not (keywordp (third form))))
+             (format nil phrase (word (second form)) (word (third form))))
+            ((and (member operator '("AND" "OR") :test #'equal) (rest form))
+             (format nil (if (string= operator "AND") "~{~A~^ and ~}" "~{~A~^ or ~}")
+                     (mapcar #'made-of-condition-text (rest form))))
+            (t (format nil "when ~A" (when-string form)))))))
+
 (defun made-of-part-notes (catalog part entries)
   (let ((edge (part-edge part)))
     (remove nil
@@ -821,8 +839,8 @@
              (when (edge-under edge)
                (inlines (made-of-mode-text edge)))
              (when (edge-when edge)
-               (inlines (format nil "only when ~A~:[; not counted in this table~;~]"
-                                (when-string (edge-when edge)) (part-active part))))
+               (inlines (format nil "only ~A~:[; not counted in this table~;~]"
+                                (made-of-condition-text (edge-when edge)) (part-active part))))
              (when (plusp (part-later part))
                (inlines (format nil "~D more come in through a later line" (part-later part))))
              (when (plusp (part-unreached part))
@@ -863,7 +881,7 @@
                                 "."))
                  (when groups
                    (list :paragraph
-                         (inlines "Can also be set to act as: "
+                         (inlines "Can also be set to act as other terminals. ttest runs these settings: "
                                   (join-inlines
                                    (loop for (target . subjects) in (nreverse groups)
                                          collect (inlines (made-of-link catalog target sections (made-of-name catalog target))
@@ -884,11 +902,10 @@
                                         (made-of-names catalog (standard-emulates standard))))
                              (when (standard-adopts standard)
                                (inlines "it adopts "
-                                        (join-inlines (loop for adoption in (standard-adopts standard)
-                                                            collect (inlines (made-of-name catalog (adoption-target adoption))
-                                                                             (when (adoption-when adoption)
-                                                                               (format nil " when ~A" (when-string (adoption-when adoption))))))
-                                                      "; ")))
+                                        (and-inlines (loop for adoption in (standard-adopts standard)
+                                                           collect (inlines (made-of-name catalog (adoption-target adoption))
+                                                                            (when (adoption-when adoption)
+                                                                              (format nil " (~A)" (made-of-condition-text (adoption-when adoption)))))))))
                              (when (standard-deviates standard)
                                (inlines "it deliberately differs from "
                                         (made-of-names catalog (standard-deviates standard))))))))
@@ -904,7 +921,7 @@
             do (let ((cell (assoc bindings seen :test #'equal)))
                  (if cell (push (subject-id subject) (cdr cell)) (push (list bindings (subject-id subject)) seen))))
     (when seen
-      (list (list :paragraph (inlines "The table uses no version or configuration settings. With the settings recorded for each configuration, the catalogue contains:"))
+      (list (list :paragraph (inlines "The table leaves out behaviours that apply only to some versions or settings. Counting those, each configuration ttest runs has:"))
             (list :list (loop for (bindings . subjects) in (nreverse seen)
                               collect (inlines (join-inlines (mapcar (lambda (id) (inlines (subject-short-name id)))
                                                                      (reverse subjects))
@@ -932,6 +949,8 @@
                                   ((zerop others) (format nil "~D behaviour~:P, all its own." total))
                                   ((zerop own) (format nil "~D behaviour~:P in all, none of its own: all are taken in through the ~D standard~:P below."
                                                        total others))
+                                  ((= own total) (format nil "~D behaviour~:P, all its own; the ~D standard~:P below add~:[~;s~] nothing."
+                                                         total others (= 1 others)))
                                   (t (format nil "~D behaviour~:P in all: ~D of its own and ~D taken in through the ~D other standard~:P below."
                                              total own (- total own) others))))))
        (made-of-persona-blocks catalog standard-id sections)
@@ -997,7 +1016,7 @@
                                       '(:link (:library) "behaviour library")))
             (list :heading 2 (inlines "At a glance") :id "at-a-glance")
             (list :paragraph
-                  (inlines "One row per terminal, one column per part it is built from. A number is how many of the terminal's behaviours come from that part, over all its paths; a blank means none. Counts use no version or configuration settings. Open a terminal's name to see the details, including counts for specific settings where available."))
+                  (inlines "One row per terminal, one column per part it is built from. A number is how many of the terminal's behaviours come from that part, over all its paths; a blank means none. Behaviours that apply only to some versions or settings are left out here. Open a terminal's name for the details, including the count for each configuration ttest runs."))
             (made-of-matrix-block catalog sections))
       (loop for id in sections
             append (made-of-section-blocks catalog id sections))))))
