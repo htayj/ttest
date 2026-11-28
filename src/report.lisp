@@ -1398,7 +1398,14 @@
                            " to remove them and their sidecars. Verification references, exemplar provenance and the latest run per terminal and standard are kept."))
             (list :paragraph
                   (inlines '(:code "nix flake check") " (check " '(:code "report")
-                           ") fails while they are out of date.")))))))
+                           ") fails while they are out of date."))
+            (list :paragraph
+                  (inlines "For tests and iteration, " '(:code "scripts/dev-env -- COMMAND")
+                           " runs a command in the development shell's environment without copying the repository into the Nix store. The environment is cached under "
+                           '(:code "${XDG_CACHE_HOME:-~/.cache}/ttest-dev-env")
+                           " and rebuilt only when flake.nix, flake.lock or a file the shell reads changes; "
+                           '(:code "--refresh") " rebuilds it and " '(:code "--print-key")
+                           " prints the current key.")))))))
 
 (defun coverage-passed-text (row)
   (let ((determinable (getf row :determinable)) (pass (getf row :pass)))
