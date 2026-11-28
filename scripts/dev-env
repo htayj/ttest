@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+dev_env_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+dev_env_cache=${XDG_CACHE_HOME:-}
+[[ $dev_env_cache == /* ]] || dev_env_cache=$HOME/.cache
+dev_env_cache=$dev_env_cache/ttest-dev-env
+dev_env_token=@ttest-dev-env-outputs@
+
+shell_inputs() {
+  (
+    cd "$dev_env_root"
+    printf '%s\n' flake.nix flake.lock
+    printf '%s\n' tests/supervisor-stop-barrier.c scripts/check-common-term-pin.sh
+    ls scripts/*.c
+    find nix -type f
+  ) | LC_ALL=C sort -u
+}
+
+compute_key() {
+  {
+    uname -sm
+    cd "$dev_env_root"
+    shell_inputs | while IFS= read -r file; do
+      printf '%s %s\n' "$file" "$(sha256sum <"$file" | cut -d' ' -f1)"
+    done
+  } | sha256sum | cut -d' ' -f1
+}
+
+env_is_valid() {
+  local dir=$1
+  [ -e "$dir/profile" ] && [ -s "$dir/env.sh" ] && [ -s "$dir/env.sh.sha256" ] &&
+    [ "$(sha256sum <"$dir/env.sh" | cut -d' ' -f1)" = "$(cat "$dir/env.sh.sha256")" ]
+}
+
+path_url() {
+  local path=$1 url='' char i
+  for ((i = 0; i < ${#path}; i++)); do
+    char=${path:i:1}
+    case "$char" in
+      [A-Za-z0-9/._~-]) url+=$char ;;
+      *) url+=$(printf '%%%02X' "'$char") ;;
+    esac
+  done
+  printf 'path:%s' "$url"
+}
+
+build_env() {
+  local dir=$1 minimal flake cwd raw current link
+  minimal=$(mktemp -d "$dir/build.XXXXXX")
+  trap "rm -rf $(printf %q "$minimal")" EXIT
+  (
+    cd "$dev_env_root"
+    shell_inputs | while IFS= read -r file; do
+      mkdir -p "$minimal/flake/$(dirname "$file")"
+      cp "$file" "$minimal/flake/$file"
+    done
+  )
+  mkdir "$minimal/cwd"
+  cwd=$(cd "$minimal/cwd" && pwd -P)
+  flake=$(export LC_ALL=C; path_url "$minimal/flake")
+  (cd "$cwd" && nix print-dev-env --offline --profile "$dir/profile" "$flake#default") >"$minimal/raw.sh"
+  raw=$(<"$minimal/raw.sh")
+  printf '%s\n' "${raw//"$cwd/outputs"/"$dev_env_token"}" >"$minimal/env.sh"
+  sha256sum <"$minimal/env.sh" | cut -d' ' -f1 >"$minimal/env.sh.sha256"
+  mv "$minimal/env.sh" "$dir/env.sh"
+  mv "$minimal/env.sh.sha256" "$dir/env.sh.sha256"
+  current=$(readlink "$dir/profile")
+  for link in "$dir"/profile-*-link; do
+    [ "${link##*/}" = "${current##*/}" ] || rm -f "$link"
+  done
+}
+
+ensure_env() {
+  local dir=$1
+  mkdir -p "$dir"
+  env_is_valid "$dir" && return 0
+  (
+    flock 9
+    env_is_valid "$dir" || build_env "$dir"
+  ) 9>"$dir.lock"
+}
+
+usage() {
+  echo "usage: dev-env -- COMMAND [ARG...] | --print-key | --refresh" >&2
+  exit 64
+}
+
+[ "$#" -ge 1 ] || usage
+case "$1" in
+  --print-key)
+    compute_key
+    ;;
+  --refresh)
+    dev_env_dir=$dev_env_cache/$(compute_key)
+    mkdir -p "$dev_env_dir"
+    (
+      flock 9
+      build_env "$dev_env_dir"
+    ) 9>"$dev_env_dir.lock"
+    ;;
+  --)
+    shift
+    [ "$#" -ge 1 ] || usage
+    dev_env_dir=$dev_env_cache/$(compute_key)
+    ensure_env "$dev_env_dir"
+    dev_env_script=$(<"$dev_env_dir/env.sh")
+    dev_env_outputs=$(pwd -P)/outputs
+    dev_env_outputs=${dev_env_outputs//"'"/"'\\''"}
+    NIX_GCROOT=$(readlink -f "$dev_env_dir/profile")
+    export NIX_GCROOT
+    set +euo pipefail
+    eval "${dev_env_script//"$dev_env_token"/"$dev_env_outputs"}"
+    exec "$@"
+    ;;
+  *)
+    usage
+    ;;
+esac

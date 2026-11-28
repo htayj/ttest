@@ -217,3 +217,113 @@ export TTEST_TERMINAL_SIMULATOR="$work/custom-crt"
 [ "$(bash "$root/scripts/run-vt100" --print-path)" = "$work/custom-crt" ]
 [ "$(bash "$root/scripts/run-vt100" --render-profile m4-glyph -- probe 'one argument')" = \
   "$(printf '%s\n' "$work/sim-flat/bin/vt100" -- probe 'one argument')" ]
+
+dev_root="$work/dev env root"
+mkdir -p "$dev_root/scripts" "$dev_root/nix" "$dev_root/tests" "$dev_root/results" "$work/dev-env-bin"
+cp "$root/scripts/dev-env" "$dev_root/scripts/dev-env"
+printf '{ }\n' >"$dev_root/flake.nix"
+printf '{}\n' >"$dev_root/flake.lock"
+printf '{ }\n' >"$dev_root/nix/one.nix"
+printf 'int main(void){return 0;}\n' >"$dev_root/scripts/e2e-xinput.c"
+printf '#!/bin/sh\n' >"$dev_root/scripts/check-common-term-pin.sh"
+printf 'int x;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
+printf 'large\n' >"$dev_root/results/run.lisp"
+printf 'store\n' >"$work/dev-env-store-path"
+cat >"$work/dev-env-bin/nix" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\n' "$*" >>"$DEV_ENV_NIX_LOG"
+[ "$1" = print-dev-env ] && [ "$2" = --offline ] && [ "$3" = --profile ] && [ "$#" -eq 5 ] || exit 64
+profile=$4
+case "$5" in path:*'#default') ;; *) exit 65 ;; esac
+url=${5#path:}
+url=${url%#default}
+case "$url" in *[!A-Za-z0-9/._~%-]*) exit 67 ;; esac
+flake=$(printf '%b' "${url//%/\\x}")
+[ -f "$flake/flake.nix" ] && [ -f "$flake/nix/one.nix" ] && [ ! -e "$flake/results" ] || exit 66
+[ -z "${DEV_ENV_NIX_FAIL:-}" ] || exit 9
+generation=1
+for link in "$profile"-*-link; do
+  [ -L "$link" ] || continue
+  number=${link%-link}
+  number=${number##*-}
+  [ "$number" -lt "$generation" ] || generation=$((number + 1))
+done
+ln -s "$DEV_ENV_STORE_PATH" "$profile-$generation-link"
+ln -sfn "${profile##*/}-$generation-link" "$profile"
+sleep 1
+printf 'DEV_ENV_MARK=from-cache\nexport DEV_ENV_MARK\n'
+printf "out='%s/outputs/out'\nexport out\n" "$(pwd -P)"
+SH
+chmod +x "$work/dev-env-bin/nix"
+if [ ! -x /usr/bin/env ]; then
+  sed -i "1s|^#!/usr/bin/env bash|#!$(command -v bash)|" "$work/dev-env-bin/nix"
+fi
+export DEV_ENV_NIX_LOG="$work/dev-env-nix.log"
+export DEV_ENV_STORE_PATH="$work/dev-env-store-path"
+export XDG_CACHE_HOME="$work/dev env cache's"
+dev_env() { PATH="$work/dev-env-bin:$PATH" bash "$dev_root/scripts/dev-env" "$@"; }
+nix_calls() { wc -l <"$DEV_ENV_NIX_LOG"; }
+: >"$DEV_ENV_NIX_LOG"
+dev_env -- bash -c 'echo one' >"$work/dev-env-a.out" &
+first=$!
+dev_env -- bash -c 'echo two' >"$work/dev-env-b.out" &
+second=$!
+wait "$first" "$second"
+[ "$(nix_calls)" -eq 1 ]
+[ "$(cat "$work/dev-env-a.out")" = one ]
+[ "$(cat "$work/dev-env-b.out")" = two ]
+key=$(dev_env --print-key)
+cache="$XDG_CACHE_HOME/ttest-dev-env/$key"
+[ "$(dev_env -- bash -c 'printf %s "$DEV_ENV_MARK"')" = from-cache ]
+[ "$(nix_calls)" -eq 1 ]
+other="$work/other dir's"
+mkdir -p "$other"
+[ "$(cd "$other" && dev_env -- bash -c 'printf %s "$out"')" = "$(cd "$other" && pwd -P)/outputs/out" ]
+status=0
+dev_env -- bash -c 'exit 3' || status=$?
+[ "$status" -eq 3 ]
+[ "$(dev_env -- printf '%s|' 'a b' "it's" '"q"' '' '$HOME' '*')" = "a b|it's|\"q\"||\$HOME|*|" ]
+[ "$(printf 'piped\n' | dev_env -- cat)" = piped ]
+[ "$(root=mine dir=mine dev_env -- bash -c 'printf %s "$root/$dir"')" = mine/mine ]
+[ "$(dev_env -- printenv NIX_GCROOT)" = "$(readlink -f "$DEV_ENV_STORE_PATH")" ]
+[ "$(nix_calls)" -eq 1 ]
+printf '{"nodes":{}}\n' >"$dev_root/flake.lock"
+[ "$(dev_env --print-key)" != "$key" ]
+printf '{}\n' >"$dev_root/flake.lock"
+[ "$(dev_env --print-key)" = "$key" ]
+printf '{ x = 1; }\n' >"$dev_root/nix/one.nix"
+[ "$(dev_env --print-key)" != "$key" ]
+printf '{ }\n' >"$dev_root/nix/one.nix"
+printf '{ }\n' >"$dev_root/nix/two.nix"
+[ "$(dev_env --print-key)" != "$key" ]
+rm "$dev_root/nix/two.nix"
+printf 'int y;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
+[ "$(dev_env --print-key)" != "$key" ]
+printf 'int x;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
+printf 'changed\n' >"$dev_root/results/run.lisp"
+[ "$(dev_env --print-key)" = "$key" ]
+printf 'garbage\n' >"$cache/env.sh"
+[ "$(dev_env -- bash -c 'printf %s "$DEV_ENV_MARK"')" = from-cache ]
+[ "$(nix_calls)" -eq 2 ]
+rm "$cache/profile"
+[ "$(dev_env -- bash -c 'printf %s "$DEV_ENV_MARK"')" = from-cache ]
+[ "$(nix_calls)" -eq 3 ]
+[ "$(readlink "$cache/profile")" = profile-3-link ]
+[ ! -L "$cache/profile-2-link" ]
+dev_env --refresh
+[ "$(nix_calls)" -eq 4 ]
+[ "$(readlink "$cache/profile")" = profile-4-link ]
+[ ! -L "$cache/profile-3-link" ]
+[ "$(dev_env -- bash -c 'printf %s "$DEV_ENV_MARK"')" = from-cache ]
+[ "$(nix_calls)" -eq 4 ]
+[ "$(cd "$work" && HOME="$work/home" XDG_CACHE_HOME=relative dev_env -- bash -c 'printf %s "$DEV_ENV_MARK"')" = from-cache ]
+[ -L "$work/home/.cache/ttest-dev-env/$key/profile" ]
+[ ! -e "$work/relative" ]
+printf 'garbage\n' >"$cache/env.sh"
+status=0
+DEV_ENV_NIX_FAIL=1 dev_env -- true 2>/dev/null || status=$?
+[ "$status" -eq 9 ]
+[ "$(cat "$cache/env.sh")" = garbage ]
+leftovers=("$cache"/build.*)
+[ ! -e "${leftovers[0]}" ]
