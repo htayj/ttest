@@ -238,3 +238,86 @@
          (override (basis-override catalog id order))
          (record (gethash (cons id (when override (override-in override))) (car (basis-catalog catalog)))))
     (if record (basis-record-state catalog root behaviour record) (values :unaudited nil))))
+
+(defparameter *home-documents*
+  '(("dec-vt05" :dec-vt05-doc) ("dec-vt52" :dec-vt52-doc)
+    ("dec-vt55" :dec-vt55-doc) ("dec-vt61" :dec-vt61-doc)
+    ("dec-vt100" :vt100-ug :vt100-tm) ("dec-vt102" :vt102-ug)
+    ("dec-vt125" :dec-vt125-doc) ("dec-vt131" :dec-vt131-doc)
+    ("dec-vt220" :dec-vt220-doc) ("dec-vt240" :dec-vt240-doc)
+    ("dec-vt320" :dec-vt320-doc) ("dec-vt330-vt340" :dec-vt330-vt340-doc :vt3xx-gp)
+    ("dec-vt382" :dec-vt382-doc) ("dec-vt420" :dec-vt420-doc)
+    ("dec-vt510" :dec-vt510-doc :vt510-dectme) ("dec-vt520" :dec-vt520-doc)))
+
+(defparameter *basis-implementation-sources*
+  '(:blit-mpx-protocol-doc :blit-mpxterm-window-doc :blit-rom-term-doc
+    :bsd-wscons-vt100-doc :cadr-supdup-source :dmd-5620-vitty :dmd-5620-windowproc
+    :dvtm-doc :emacs-term-doc :freebsd-teken-doc :illumos-tem-doc :its-tv-source :konsole-doc :linux-vt-2004 :linux-vt-1049 :linux-vt-colon-rgb
+    :lmi-lamtty :medley-dmchat :medley-vtchat :medley-tek4010chat
+    :mosh-doc :ms-dos-source :st-doc :ucs-detect-method-doc :xterm-button-source
+    :plan9-keyboard-runes-doc :plan9port-bell-source :research-muxterm-v8-window
+    :research-mux-v8-proto :windows-conpty-doc :vttest-src :esctest2-src))
+
+(defun basis-audit-code-citation-p (citation)
+  (and (consp citation) (eq (first citation) :doc)
+       (let ((id (second citation)) (where (getf (cddr citation) :where)))
+         (or (member id *basis-implementation-sources* :test #'string-equal)
+             (and (string-equal id :linux-vt-private) where
+                  (search "drivers/tty/vt/" where :test #'char-equal))))))
+
+(defun basis-audit-silence-p (&rest texts)
+  (some (lambda (text)
+          (and text
+               (some (lambda (phrase) (search phrase text :test #'char-equal))
+                     '("does not say" "silent" "undocumented" "not documented" "vttest" "terminfo"))))
+        texts))
+
+(defun basis-audit-originals (catalog standard verification)
+  (let ((plan (reference-plan standard))
+        (originals (reference-subject-ids standard)))
+    (unless (or (getf plan :stand-in) (getf plan :unavailable-reference))
+      (loop for entry in (and verification (verification-record-reference verification))
+            for id = (getf entry :subject)
+            for subject = (gethash id (catalog-subjects catalog))
+            when (and (eq :pass (getf entry :outcome)) (active-reference-entry-p entry)
+                      subject (subject-reference subject) (not (engine-only-subject-p catalog id))
+                      (member id originals :test #'equal))
+              collect (list :original :subject id :run (getf entry :run))))))
+
+(defun basis-audit-row (catalog behaviour override)
+  (let* ((id (behaviour-id behaviour))
+         (in (when override (override-in override)))
+         (standard-id (or in (behaviour-home behaviour)))
+         (manuals (assoc standard-id *home-documents* :test #'equal))
+         (citations (if override (override-sources override) (behaviour-sources behaviour)))
+         (sources (doc-citation-ids citations))
+         (verification (find standard-id (records-for catalog id)
+                             :key #'verification-record-standard :test #'equal))
+         (r0 (null sources))
+         (r1 (and manuals (not (intersection sources (cdr manuals) :test #'string-equal))))
+         (r4 (and verification (member (getf (verification-record-source-audit verification) :result)
+                                       '(:not-in-source :contradicted))))
+         (originals (basis-audit-originals catalog (find-standard catalog standard-id) verification))
+         (rules (remove nil
+                        (list (when r0 :r0)
+                              (when r1 :r1)
+                              (when (and manuals (intersection sources '(:ctlseqs :xterm-man :xterm-button-source) :test #'string-equal)) :r2)
+                              (when (some #'basis-audit-code-citation-p citations) :r3)
+                              (when r4 :r4)
+                              (when (and (or r0 r1 r4) verification
+                                         (some (lambda (check) (eq t (getf check :agrees)))
+                                               (verification-record-cross-suite verification))) :r5)
+                              (when (if override
+                                        (basis-audit-silence-p (override-notes override) (override-description override))
+                                        (basis-audit-silence-p (behaviour-notes behaviour) (behaviour-description behaviour))) :r6)
+                              (when originals :r7)))))
+    (when rules
+      (list :of id :in in :rules rules :originals originals))))
+
+(defun basis-audit-rows (catalog)
+  (remove nil
+          (append (loop for behaviour in (all-behaviours catalog)
+                        collect (basis-audit-row catalog behaviour nil))
+                  (loop for override in (all-overrides catalog)
+                        when (own-assertion-p override)
+                          collect (basis-audit-row catalog (find-behaviour catalog (override-of override)) override)))))

@@ -308,11 +308,11 @@
           (list :list (mapcar (lambda (citation) (citation-inlines catalog citation)) sources)))))
 
 (defparameter *basis-labels*
-  '((:documented "documented" "Documented: written down in its manual or standard.")
+  '((:documented "documented" "Documented: a cited passage states the rule.")
     (:observed "observed on the original" "Observed: seen on the original; not written down.")
     (:convention "test-suite convention"
      "Convention: relied on by programs and checked by a long-standing test suite; not written down.")
-    (:unsupported "no support found" "Reviewed; no supporting source found.")
+    (:unsupported "no support found" "Reviewed; no qualifying evidence was found for the whole rule.")
     (:disputed "sources disagree" "Reviewed; the sources disagree.")
     (:evidence-not-current "evidence not current"
      "Evidence not current: a basis was recorded, but the evidence it rests on no longer holds, so it is not counted as support.")
@@ -1500,6 +1500,33 @@
                   (inlines "Rules reviewed without support, rules whose sources disagree, and recorded bases whose evidence no longer holds. The owner is the work lane that decides what happens to the rule; a finding changes no status and no score."))
             (list :table (mapcar #'inlines '("behaviour" "in" "finding" "owner" "reference")) rows)))))
 
+(defparameter *basis-audit-rule-labels*
+  '((:r0 . "R0: no citation") (:r1 . "R1: no manual for this DEC model")
+    (:r2 . "R2: cites xterm for a DEC model") (:r3 . "R3: cites implementation code")
+    (:r4 . "R4: adverse source audit") (:r5 . "R5: suite agreement without clear documentary support")
+    (:r6 . "R6: text mentions missing documentation or a suite/capability")
+    (:r7 . "R7: active pass recorded on the planned original")))
+
+(defun basis-audit-blocks (catalog root)
+  (let ((rows
+          (loop for row in (basis-audit-rows catalog)
+                for id = (getf row :of)
+                for in = (getf row :in)
+                for record = (gethash (cons id in) (car (basis-catalog catalog)))
+                for state = (if record
+                                (basis-record-state catalog root (find-behaviour catalog id) record)
+                                :unaudited)
+                collect (list (inlines (list :link (list :behaviour id (and in (override-anchor in)))
+                                             (list :code id)))
+                              (if in (inlines (list :code in)) (inlines "home"))
+                              (join-inlines (mapcar (lambda (rule) (inlines (cdr (assoc rule *basis-audit-rule-labels*))))
+                                                    (getf row :rules)) "; ")
+                              (inlines (basis-label state))))))
+    (when rows
+      (list (list :heading 2 (inlines "Basis audit worklist"))
+            (list :paragraph (inlines "These checks flag assertions to read, not verdicts. A recorded pass is a lead; only a current witness covering the assertion can support an observation. A row stays on the list after review so the reason it was checked remains visible."))
+            (list :table (mapcar #'inlines '("behaviour" "in" "why flagged" "review state")) rows)))))
+
 (defun coverage-document (catalog runs &optional (root (catalog-root catalog)))
   (make-document
    :title "Test coverage"
@@ -1536,6 +1563,7 @@
     (if (null runs)
         (list (list :paragraph (inlines "No runs have been recorded yet.")))
         (coverage-group-blocks catalog runs))
+    (basis-audit-blocks catalog root)
     (basis-findings-blocks catalog root))))
 
 (defun readme-text (catalog root &optional (cards (current-scorecards catalog root)))

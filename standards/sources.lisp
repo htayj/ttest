@@ -1195,3 +1195,23 @@
   :url "https://github.com/9fans/plan9port/tree/f39a2407b6e6ace6af68e466bfa2f362b9a9dd36"
   :edition "Pinned plan9port 0-unstable-2025-11-10"
   :retrieved "2026-11-25")
+
+(source :id :vttest-src
+  :title "vttest terminal test suite"
+  :url "https://invisible-island.net/archives/vttest/vttest-20251205.tgz"
+  :edition "2.7 (2025-12-05 snapshot)"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/vttest-snapshots/")
+
+(source :id :esctest2-src
+  :title "esctest2 terminal test suite"
+  :url "https://github.com/ThomasDickey/esctest2/tree/2798f12149a19c3295e9b4853ab2da4b2eff1b2b"
+  :edition "2798f12149a19c3295e9b4853ab2da4b2eff1b2b"
+  :retrieved "2026-11-15"
+  :local "private-docs/refs/esctest2/")
+
+(source :id :9front-rune-manual
+  :title "9front manual: UTF encoding and rune conversion"
+  :url "https://github.com/9front/9front/tree/d7e009b7866219fa6b2302941b939759ef2c2b68/sys/man"
+  :edition "d7e009b7866219fa6b2302941b939759ef2c2b68, utf(6) and rune(2)"
+  :retrieved "2026-11-27")
