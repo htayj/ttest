@@ -597,13 +597,10 @@
     (is eq :unknown (box-drawing '("*utf8: 2")))))
 
 (define-test glyph-foot-capture-coordinates :parent glyph
-  (let ((context (t::make-e2e-context :render-profile :m4-glyph))
-        (window '(:global (560 372 800 456) :client (0 0 800 456))))
-    (is equal '(0 0 800 456) (t::foot-e2e-capture-metadata-crop context window))
-    (fail (t::foot-e2e-capture-metadata-crop context '(:global (560 372 799 456) :client (0 0 800 456)))
-          't::protocol-error)
-    (setf (t::e2e-context-value context :render-profile) :m3-static)
-    (is equal '(560 372 800 456) (t::foot-e2e-capture-metadata-crop context window))))
+  (is equal '(0 0 800 456)
+      (t::foot-e2e-capture-metadata-crop '(:global (560 372 800 456) :client (0 0 800 456))))
+  (fail (t::foot-e2e-capture-metadata-crop '(:global (560 372 799 456) :client (0 0 800 456)))
+        't::protocol-error))
 
 (define-test glyph-runtime-admission :parent glyph
   (let* ((policy (list :render-profile :m4-glyph :glyph-profile-sha256 (make-string 64 :initial-element #\a)

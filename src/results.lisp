@@ -532,13 +532,16 @@
 
 (defun presentation-evidence (result)
   (let ((observation (glyph-result-observation result)))
-    (if observation
-        (let ((scene (glyph-scene-capture observation))
-              (stem (file-name-safe (evidence-stem (result-test-id result) nil))))
-          (if scene
-              (remove (getf scene :path) (result-evidence result) :key (lambda (item) (getf item :path)) :test-not #'equal)
-              (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal)))
-        (result-evidence result))))
+    (cond (observation
+           (let ((scene (glyph-scene-capture observation))
+                 (stem (file-name-safe (evidence-stem (result-test-id result) nil))))
+             (if scene
+                 (remove (getf scene :path) (result-evidence result) :key (lambda (item) (getf item :path)) :test-not #'equal)
+                 (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal))))
+          ((rgb-placement-result-p result)
+           (let ((stem (file-name-safe (evidence-stem (result-test-id result) "rgb-blocks"))))
+             (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal)))
+          (t (result-evidence result)))))
 
 (defun glyph-gates-p (gates allowed)
   (and (recognized-plist-p gates allowed)
@@ -1155,8 +1158,9 @@
                        collect (list* :id (ttest-case-id case) :behaviour (behaviour-id behaviour)
                                      :source-hash (e2e-case-source-hash entry case)
                                      :snapshots (loop for step in (append (ttest-case-setup case) (ttest-case-steps case))
-                                                      when (member (first step) '(:snapshot :expect-golden))
-                                                        collect (or (getf (rest step) :name) "default"))
+                                                      when (member (first step) '(:snapshot :expect-golden :expect-rgb-placement))
+                                                        collect (if (eq (first step) :expect-rgb-placement) "rgb-blocks"
+                                                                    (or (getf (rest step) :name) "default")))
                                      :assumes (loop for id in (behaviour-assumes behaviour)
                                                     append (or (gethash id by-behaviour)
                                                                (control-fail "Selected prerequisite ~A is unavailable" id)))

@@ -412,3 +412,62 @@
 (defun load-pbm (path)
   (with-open-file (stream path :element-type 'octet)
     (read-pbm-mask stream)))
+
+(defun pixel-rgba (image x y)
+  (let ((offset (* 4 (+ x (* y (pixel-image-width image))))))
+    (loop for index from offset below (+ offset 4) collect (aref (pixel-image-rgba image) index))))
+
+(defun rgb-placement-boxes (cell-size)
+  (loop for column in '(10 20 30)
+        for color in '(#(255 0 0 255) #(0 255 0 255) #(0 0 255 255))
+        collect (list (list (* (1- column) (first cell-size)) (* 11 (second cell-size)) 16 16) color)))
+
+(defun rgb-placement-marker-bits (nonce)
+  (list* nil t (loop for bit from 63 downto 0 collect (logbitp bit nonce))))
+
+(defun rgb-placement-marker-region (cell-size)
+  (cell-region-pixels '(:cells 18 1 18 66) cell-size))
+
+(defun rgb-placement-marker-colors (image cell-size nonce)
+  (destructuring-bind (cw ch) cell-size
+    (let* ((y (* 17 ch)) (background (pixel-rgba image 0 y)) (foreground (pixel-rgba image cw y)))
+      (unless (and (= 255 (fourth background) (fourth foreground)) (not (equalp background foreground))
+                   (loop for bit in (rgb-placement-marker-bits nonce) for x from 0 by cw
+                         always (background-only-p image (if bit foreground background) (list x y cw ch))))
+        (error "RGB placement frame marker is missing, stale or not aligned to the measured grid"))
+      (values background foreground))))
+
+(defun pixel-in-rectangle-p (x y rectangle)
+  (destructuring-bind (left top width height) rectangle
+    (and (<= left x) (< x (+ left width)) (<= top y) (< y (+ top height)))))
+
+(defun compare-rgb-placement (reference actual cell-size background)
+  (let* ((boxes (rgb-placement-boxes cell-size)) (marker (rgb-placement-marker-region cell-size))
+         (a (pixel-image-rgba reference)) (b (pixel-image-rgba actual))
+         (inside (list 0 0 0)) (outside 0) (changed 0))
+    (unless (and (pixel-image-size-equal-p reference actual)
+                 (loop for (region color) in boxes
+                       always (and (not (equal background (coerce color 'list))) (background-only-p reference background region))))
+      (error "RGB placement reference is not clean or its dimensions or colors are ambiguous"))
+    (loop for y below (pixel-image-height actual) do
+      (loop for x below (pixel-image-width actual)
+            for offset = (* 4 (+ x (* y (pixel-image-width actual))))
+            unless (pixel-in-rectangle-p x y marker) do
+              (let ((box (position-if (lambda (entry) (pixel-in-rectangle-p x y (first entry))) boxes))
+                    (same (rgba-at-equal-p a b offset)))
+                (unless same (incf changed))
+                (if box
+                    (unless (rgba-at-equal-p b (second (nth box boxes)) offset 0)
+                      (incf (nth box inside)))
+                    (unless same (incf outside))))))
+    (values inside outside changed)))
+
+(defun rgb-placement-presentation-p (proof presentation size background)
+  (let ((marker (rgb-placement-marker-region size))
+        (a (pixel-image-rgba proof)) (b (pixel-image-rgba presentation)))
+    (and (pixel-image-size-equal-p proof presentation)
+         (background-only-p presentation background marker)
+         (loop for y below (pixel-image-height proof)
+               always (loop for x below (pixel-image-width proof)
+                            for offset = (* 4 (+ x (* y (pixel-image-width proof))))
+                            always (or (pixel-in-rectangle-p x y marker) (rgba-at-equal-p a b offset)))))))

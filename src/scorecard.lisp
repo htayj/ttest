@@ -826,11 +826,29 @@
            "The row looks exactly like the pinned font at normal width, pixel for pixel, after it was seen double width in the same terminal, and not like the row left double width. Not scored: this comparison is observational until it is admitted.")
           (t "The rows together look exactly like the pinned font drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This does not check how the rows were drawn, which row drew which half, or how many columns the rows accept. Not scored: this comparison is observational until it is admitted."))))
 
+(defun rgb-placement-result-text (result)
+  (let ((observed (rest (result-observed result))))
+    (case (result-outcome result)
+      (:fail (destructuring-bind (red green blue) (getf observed :wrong-pixels-per-block)
+               (format nil "the three squares were not drawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen"
+                       red green blue (getf observed :outside-changes))))
+      ((:unsupported :not-applicable)
+       "the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this")
+      (t (case (getf observed :query)
+           (:fenced-silence "the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew")
+           (:unexpected "the terminal's answer to the graphics question was not the expected one, so the squares were not scored")
+           (t (if (eq :reply-silent (first (effective-unobservable-reason result)))
+                  "the terminal did not answer a question the test needed to check this"
+                  "the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked")))))))
+
 (defun result-problem-inlines (result)
   (when (glyph-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-result-text result))))
   (when (glyph-scaled-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-scaled-result-text result))))
+  (when (and (rgb-placement-expected-p result)
+             (member (result-outcome result) '(:fail :unsupported :not-applicable :unobservable)))
+    (return-from result-problem-inlines (inlines (rgb-placement-result-text result))))
   (case (result-outcome result)
     ((:visual-match :visual-mismatch)
      (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))
@@ -1274,6 +1292,10 @@
       (list (test-lines-block (mapcar (lambda (result) (list result (inlines (glyph-scaled-result-text result))))
                                       passes))))))
 
+(defun rgb-placement-card-blocks (results)
+  (when (some (lambda (result) (and (rgb-placement-expected-p result) (eq :pass (result-outcome result)))) results)
+    (list (list :paragraph (inlines "ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.")))))
+
 (defun scaled-class-label (entry)
   (let ((outcome (getf entry :scaled-class)))
     (when outcome
@@ -1307,8 +1329,11 @@
        (list (list :paragraph (inlines (row-coverage-text (getf entry :row-coverage))))))
      (glyph-card-blocks results)
      (glyph-scaled-card-blocks results)
+     (rgb-placement-card-blocks results)
      (visual-regression-blocks entry)
-     (when (and (eq :pass (getf entry :outcome)) (getf entry :visual) (notany #'glyph-family-observation results))
+     (when (and (eq :pass (getf entry :outcome)) (getf entry :visual)
+                (notany (lambda (result) (or (glyph-family-observation result) (rgb-placement-expected-p result)))
+                        results))
        (list (list :paragraph (inlines "This pass checks what the terminal stored and reported, not how the screen looks."))))
      (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
                                        (result-evidence result))) results)

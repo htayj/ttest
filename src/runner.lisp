@@ -1498,6 +1498,13 @@
 (defvar *executing-case-id* nil)
 (defvar *case-evidence* nil)
 (defvar *case-visual* nil)
+(defvar *rgb-placement-environment* nil)
+(defvar *rgb-placement-reference* nil)
+(defvar *rgb-placement-evidence* nil)
+(defvar *rgb-placement-presentation* nil)
+(defvar *rgb-placement-unobservable-reason* nil)
+
+(declaim (ftype function rgb-placement-case-p rgb-placement-scope))
 
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
@@ -1557,7 +1564,8 @@
       (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
-    (setf evidence (append evidence *glyph-case-evidence*))
+    (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
+    (setf evidence (append evidence *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
@@ -1695,7 +1703,9 @@
 
 (defun run-case (session case probe &key (required t) context detection)
   (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*executing-case-id* (ttest-case-id case))
-        (*case-evidence* nil) (*case-visual* nil))
+        (*case-evidence* nil) (*case-visual* nil)
+        (*rgb-placement-reference* nil) (*rgb-placement-evidence* nil)
+        (*rgb-placement-presentation* nil) (*rgb-placement-unobservable-reason* nil))
     (session-clear-transcript session)
     (clrhash (session-printer-marks session))
     (let ((problem (glyph-scaled-case-problem case)))
@@ -1728,6 +1738,9 @@
                                               (list :outcome :error :tier tier) conformance)
                              :visual visual
                              :io (session-ordered-io session)
+                             :unobservable-reason (and (eq outcome :unobservable)
+                                                       (not (or restore-failed *input-cleanup-leaked*))
+                                                       *rgb-placement-unobservable-reason*)
                              :evidence evidence))
                 probe-after)))))
 
@@ -2028,7 +2041,9 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)
+    (let* ((*rgb-placement-environment* (and (rgb-placement-case-p case-id)
+                                               (rgb-placement-scope run-id session environment semantic-config e2e)))
+           (*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)
                                                             (behaviour-id behaviour) max-level probe environment semantic-config))
            (*selected-link-session* (and *selected-link-observer* session))
            (*selected-link-grid* (and (native-link-observer-p)

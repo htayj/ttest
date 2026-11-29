@@ -726,7 +726,9 @@
                  thereis (and (glyph-via-step-p step) (some #'snapshot-step-p later)))
            "its final picture is taken after the glyph observer painted its comparison rows")
           ((snapshot-step-p (car (last steps))) nil)
-          (t "it ends neither with a snapshot nor with a glyph observation of the authored scene"))))
+          ((and (equal "kitty-graphics-protocol/graphics/opaque-rgb-placement#demo" (ttest-case-id test))
+                (equal '(:expect-rgb-placement) (car (last steps)))) nil)
+          (t "it ends neither with a snapshot nor with an observation of the authored scene"))))
 
 (defun snapshot-names (test)
   (loop for step-form in (case-steps test)

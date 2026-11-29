@@ -1,18 +1,18 @@
 (behaviour :id kitty-graphics-protocol/graphics/opaque-rgb-placement :origin :kitty
   :title "Direct RGB placements draw opaque unscaled blocks at the cursor"
-  :description "Three constant 16x16 RGB images are displayed at fixed text-cell anchors. Red uses combined transmit/display a=T; green and blue use a=t followed by a=p. Replies are suppressed with q=2 so acceptance cannot produce a conformance pass for this visual-only claim."
+  :description "Three constant 16x16 RGB images are displayed at fixed text-cell anchors. Red uses combined transmit/display a=T; green and blue use a=t followed by a=p. Placement replies are suppressed with q=2. A separate invisible graphics query distinguishes a supported route from fenced silence; only pixels can pass the placement check."
   :plain-title "Red, green and blue squares at the labelled positions"
   :explain "Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files."
-  :you-should-see "In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The bottom line warns that replies alone do not prove these squares appeared. The earlier placement-checkpoint capture is preparation evidence: the squares may not have appeared yet, and the bottom warning is not written until afterward."
+  :you-should-see "In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet."
   :exemplar (:system :kitty
-             :caveat "kitty is the protocol's originating terminal, running on an isolated X11 display with fixed fonts. The independently inspected images remain diagnostic: no approved regression baseline or automated pixel-conformance verdict is implied.")
+             :caveat "kitty is the protocol's originating terminal, running on an isolated X11 display with fixed fonts. The final frame is checked against the three exact RGB rectangles; the preparation frame is not scored.")
   :sequences ((:apc "G" :name "KITTY-GRAPHICS"))
   :area :graphics :observability (:pixels) :encoding-axis :any :detection :none
   :sources ((:doc :kitty-graphics-protocol-doc :where "RGB and RGBA data, f=24")
             (:doc :kitty-graphics-protocol-doc :where "Display images on screen; Controlling displayed image layout")
             (:doc :kitty-graphics-protocol-doc :where "Control data reference, keys a, q, s, v, c, r and C"))
   :status :draft
-  :notes "Pixel-only claim remains draft. Reply assertions were removed after independent runs showed they produced a tier-1 conformance pass unrelated to rendering. The separate transmission and placement rules check acknowledgements with q=0; this rule uses q=2 and has no byte-conformance assertion. The scored case requests an exact-colour regression comparison; without an independently reviewed baseline its visual outcome remains unconfirmed. An explicit snapshot with the comparison name follows the comparison, so acquisition is complete even without a baseline. An unscored placement-checkpoint capture drains the parser before the footer write and final capture. In independent kitty runs a single end-of-batch capture omitted the accepted images; a subsequent text write after this checkpoint made them visible. No immediate-rendering or timing requirement is inferred. Compare or import only the final rgb-blocks capture, not the preparation checkpoint. Both cases delete their three image ids before and after use."
+  :notes "The selected-case observer measures the background and cell alignment in a clean reference frame. It checks three exact opaque rectangles against that reference, and rejects changes anywhere else except in the per-capture freshness strip. The parser checkpoint and footer rewrite remain in place because a single end-of-batch capture previously omitted accepted images. No immediate-rendering or timing requirement is inferred."
   :tests ((test :slug :scored :kind :screen
             :steps ((:send (:apc "Ga=d,d=I,i=41200,q=2") (:apc "Ga=d,d=I,i=41201,q=2") (:apc "Ga=d,d=I,i=41202,q=2"))
                     (:send (:csi "2" #\J)
@@ -28,6 +28,10 @@
                            (:text "GREEN")
                            (:csi "10;30" #\H)
                            (:text "BLUE"))
+                    (:send (:csi "?25" #\l) (:csi "16;1" #\H)
+                           (:text "Replies confirm acceptance only; inspect all three coloured squares."))
+                    (:rgb-placement-reference)
+                    (:send (:csi "18;1" #\H) (:csi "2" #\K))
                     (:send (:csi "12;10" #\H) (:apc "Ga=T,t=d,f=24,s=16,v=16,i=41200,q=2,p=43200,C=1;/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA"))
                     (:send (:apc "Ga=t,t=d,f=24,s=16,v=16,i=41201,q=2;AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A"))
                     (:send (:csi "12;20" #\H) (:apc "Ga=p,i=41201,p=43201,C=1,q=2"))
@@ -36,9 +40,8 @@
                     (:snapshot :name "placement-checkpoint")
                     (:send (:csi "16;1" #\H)
                            (:text "Replies confirm acceptance only; inspect all three coloured squares."))
-                    (:expect-golden :name "rgb-blocks" :region (:cells 12 10 13 31) :method :rgba-exact)
-                    (:snapshot :name "rgb-blocks"))
-            :restore ((:send (:apc "Ga=d,d=I,i=41200,q=2") (:apc "Ga=d,d=I,i=41201,q=2") (:apc "Ga=d,d=I,i=41202,q=2"))))
+                    (:expect-rgb-placement))
+            :restore ((:send (:csi "?25" #\h) (:apc "Ga=d,d=I,i=41200,q=2") (:apc "Ga=d,d=I,i=41201,q=2") (:apc "Ga=d,d=I,i=41202,q=2"))))
           (test :slug :demo :kind :screen
             :steps ((:send (:apc "Ga=d,d=I,i=41300,q=2") (:apc "Ga=d,d=I,i=41301,q=2") (:apc "Ga=d,d=I,i=41302,q=2"))
                     (:send (:csi "2" #\J)
@@ -54,6 +57,10 @@
                            (:text "GREEN")
                            (:csi "10;30" #\H)
                            (:text "BLUE"))
+                    (:send (:csi "?25" #\l) (:csi "16;1" #\H)
+                           (:text "Replies confirm acceptance only; inspect all three coloured squares."))
+                    (:rgb-placement-reference)
+                    (:send (:csi "18;1" #\H) (:csi "2" #\K))
                     (:send (:csi "12;10" #\H) (:apc "Ga=T,t=d,f=24,s=16,v=16,i=41300,q=2,p=43300,C=1;/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA/wAA"))
                     (:send (:apc "Ga=t,t=d,f=24,s=16,v=16,i=41301,q=2;AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A"))
                     (:send (:csi "12;20" #\H) (:apc "Ga=p,i=41301,p=43301,C=1,q=2"))
@@ -62,6 +69,5 @@
                     (:snapshot :name "placement-checkpoint")
                     (:send (:csi "16;1" #\H)
                            (:text "Replies confirm acceptance only; inspect all three coloured squares."))
-                    (:expect-golden :name "rgb-blocks" :region (:cells 12 10 13 31) :method :rgba-exact)
-                    (:snapshot :name "rgb-blocks"))
-            :restore ((:send (:apc "Ga=d,d=I,i=41300,q=2") (:apc "Ga=d,d=I,i=41301,q=2") (:apc "Ga=d,d=I,i=41302,q=2"))))))
+                    (:expect-rgb-placement))
+            :restore ((:send (:csi "?25" #\h) (:apc "Ga=d,d=I,i=41300,q=2") (:apc "Ga=d,d=I,i=41301,q=2") (:apc "Ga=d,d=I,i=41302,q=2"))))))

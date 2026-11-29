@@ -60,7 +60,7 @@
     (let* ((sources (loop for path in '("src/e2e/bitmap-cpu.lisp" "src/input.lisp" "src/runner.lisp" "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                                         "src/e2e/adapters/common-term.lisp" "src/link-readback.lisp"
                                         "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
-                                        "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/pixels.lisp"
+                                        "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/pixels.lisp" "src/rgb-placement.lisp"
                                         "src/common-term-engine.lisp"
                                         "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh"
                                         "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py" "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c"
