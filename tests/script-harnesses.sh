@@ -244,6 +244,7 @@ printf '{}\n' >"$dev_root/flake.lock"
 printf '{ }\n' >"$dev_root/nix/one.nix"
 printf 'int main(void){return 0;}\n' >"$dev_root/scripts/e2e-xinput.c"
 printf '#!/bin/sh\n' >"$dev_root/scripts/check-common-term-pin.sh"
+printf 'pass\n' >"$dev_root/scripts/e2e-dispatch.py"
 printf 'int x;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
 printf 'large\n' >"$dev_root/results/run.lisp"
 printf 'store\n' >"$work/dev-env-store-path"
@@ -258,7 +259,8 @@ url=${5#path:}
 url=${url%#default}
 case "$url" in *[!A-Za-z0-9/._~%-]*) exit 67 ;; esac
 flake=$(printf '%b' "${url//%/\\x}")
-[ -f "$flake/flake.nix" ] && [ -f "$flake/nix/one.nix" ] && [ ! -e "$flake/results" ] || exit 66
+[ -f "$flake/flake.nix" ] && [ -f "$flake/nix/one.nix" ] && [ -f "$flake/scripts/e2e-dispatch.py" ] &&
+  [ ! -e "$flake/results" ] || exit 66
 [ -z "${DEV_ENV_NIX_FAIL:-}" ] || exit 9
 generation=1
 for link in "$profile"-*-link; do
@@ -319,6 +321,9 @@ rm "$dev_root/nix/two.nix"
 printf 'int y;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
 [ "$(dev_env --print-key)" != "$key" ]
 printf 'int x;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
+printf 'fail\n' >"$dev_root/scripts/e2e-dispatch.py"
+[ "$(dev_env --print-key)" != "$key" ]
+printf 'pass\n' >"$dev_root/scripts/e2e-dispatch.py"
 printf 'changed\n' >"$dev_root/results/run.lisp"
 [ "$(dev_env --print-key)" = "$key" ]
 printf 'garbage\n' >"$cache/env.sh"

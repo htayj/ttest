@@ -692,8 +692,10 @@
       (setf (e2e-context-value context :xterm-printer) sink)
       (push (format nil "*printerCommand: bash ~A ~A" (uiop:escape-sh-token (namestring helper))
                     (uiop:escape-sh-token (namestring sink))) resources)
-      (push "*printAttributes: 0" resources)
-      (push "*printerFormFeed: false" resources))
+      (push "*printAttributes: 1" resources)
+      (push "*printerFormFeed: false" resources)
+      (push "*printerExtent: true" resources)
+      (push "*printRawChars: true" resources))
     (glyph-scaled-launch-resources
      (append resources (when (eq profile :m4-glyph) (list "*forceBoxChars: false" "*fontDoublesize: true"))
              subject-resources))))
@@ -914,6 +916,9 @@
     (unless (= 1 (length paths)) (control-fail "Renderer library ~A not uniquely observed" name))
     (list :file (first paths) :sha256 (media-sha256 (first paths)))))
 
+(defparameter *e2e-xterm-printer-policy*
+  '(:enabled t :attributes 1 :form-feed nil :extent t :raw-chars t))
+
 (defun e2e-x11-template-policy (adapter subject)
   (ecase adapter
     (:xterm (list :identity (or (and subject (getf (subject-config subject) :identity-standard)) :dec-vt420)
@@ -1117,7 +1122,7 @@
                                             :bus '(:scope :private-session :activation nil :address :abstract))
                        :input-policy (list :paste (e2e-x11-paste-policy adapter)
                                            :repeat nil :layout :us :caps-lock nil :num-lock nil)
-                       :printer-policy (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil))
+                       :printer-policy (if (eq adapter :xterm) *e2e-xterm-printer-policy* '(:enabled nil))
                        :printer-helper (when (eq adapter :xterm)
                                          (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
                        :helper-pins helpers)))
@@ -1171,7 +1176,7 @@
                  (equal (getf render :display) '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil
                                                 :authentication :private-cookie :reset nil :lease :exclusive))
                  (equal (getf render :bus) '(:scope :private-session :activation nil :address :abstract))
-                 (equal printer (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil)))
+                 (equal printer (if (eq adapter :xterm) *e2e-xterm-printer-policy* '(:enabled nil)))
                  (if (eq adapter :xterm) (sha256-string-p (getf data :printer-helper)) (null (getf data :printer-helper))))
       (control-fail "Unsupported or incomplete typed X11 policy"))
     (let ((palette (getf data :palette)) (fonts (getf data :font-files)))
@@ -1238,7 +1243,7 @@
                            :render-policy (list :files (e2e-semantic-files adapter context)
                                                 :insets (e2e-context-value context :insets))
                            :input-policy (list :paste (if wayland :shift-insert (e2e-context-value context :x11-paste)) :repeat nil)
-                           :printer-policy (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil))
+                           :printer-policy (if (eq adapter :xterm) *e2e-xterm-printer-policy* '(:enabled nil))
                            :printer-helper (when (eq adapter :xterm) (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
                            :helper-pins helpers :window-class (e2e-context-value context :window-class)
                            :work-root (namestring work))))
@@ -1408,7 +1413,7 @@
       (let ((changed (copy-tree original)) (mutated (copy-tree environment)))
         (setf (getf changed field)
               (ecase field (:font-size 13) (:palette (cons "010101" (rest (getf original :palette))))
-                     (:printer-policy '(:enabled t :attributes 1 :form-feed t))))
+                     (:printer-policy '(:enabled t :attributes 0 :form-feed t :extent nil :raw-chars nil))))
         (setf (getf mutated :semantic-config-sha256) (semantic-config-fingerprint changed))
         (assert (not (equal (environment-fingerprint environment) (environment-fingerprint mutated))))
         (list :field field :fingerprint (environment-fingerprint mutated))))))

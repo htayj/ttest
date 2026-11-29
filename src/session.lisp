@@ -37,6 +37,7 @@
    (capture :initarg :capture :initform nil :accessor session-capture)
    (controller :initarg :controller :initform nil :accessor session-controller)
    (printer-marks :initform (make-hash-table) :accessor session-printer-marks)
+   (print-entries :initform '() :accessor session-print-entries)
    (input-transaction :initarg :input-transaction :initform nil :accessor session-input-transaction)
    (input-fault :initform nil :accessor session-input-fault)
    (observation-count :initform 0 :accessor session-observation-count)
@@ -93,6 +94,7 @@
 
 (defun session-clear-transcript (session)
   (setf (session-transcript session) (make-transcript)
+        (session-print-entries session) '()
         (session-io session) '()
         (session-io-start session) (get-internal-real-time)))
 
@@ -553,7 +555,7 @@
           (append probe (probe-routes session probe) (list :max-level max-level)))))
 
 (defparameter *reprobed-keys*
-  '(:da1 :da1-control :da1-pp :level :decrqm :decrqss :decrqpsr :policy :decrqcra :error))
+  '(:da1 :da1-control :da1-pp :level :decrqm :decrqss :decrqpsr :policy :decrqcra :print :error))
 
 (defgeneric session-reprobe (session probe))
 

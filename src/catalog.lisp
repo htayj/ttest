@@ -463,7 +463,7 @@
 
 (defun observation-kinds () (mapcar #'car *observation-kinds*))
 
-(defparameter *step-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :decrqm :decrqss :decrqpsr :reply
+(defparameter *step-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :print :decrqm :decrqss :decrqpsr :reply
     :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels :glyph :glyph-scaled))
 
 (defparameter *step-mode-states*

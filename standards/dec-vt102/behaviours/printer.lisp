@@ -3,31 +3,31 @@
   :description "The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. The printer sink should receive the displayed text and line endings."
   :plain-title "Printing the displayed page"
   :explain "The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. The printer sink should receive the displayed text and line endings."
-  :you-should-see "SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows SCREEN followed by 24 line feeds from the xterm sink. Those line feeds are distinct from the raw carriage-return/line-feed pair in printer-controller mode."
+  :you-should-see "SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows."
   :exemplar (:system :xterm-102 :stand-in t
              :caveat "Xterm stand-in on an owned display, not DEC firmware. Diagnostic evidence does not establish hardware conformance.")
   :sequences ((:csi "0" #\i :name "MC"))
   :area :printer :observability (:printer) :encoding-axis :any :detection :none
   :sources ((:doc :vt102-ug :where "Chapter 5, §§5.5.2.23 Printing, 5.5.2.24 Printer Extent, 5.5.2.25 Print Termination Character") (:doc :dec-std-070 :where "Chapter 7, DECPEX p. 7-38; DECPFF p. 7-37") (:doc :xterm-man :where "VT100 Widget Resources: printAttributes, printerExtent, printerFormFeed and printerNewLine"))
   :status :draft
-  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. The VT102 User Guide specifies CR LF for screen printing. This fixture instead checks the xterm stand-in: printAttributes=0 suppresses the CR used in attributed output, printerNewLine=true (the pinned xterm default) terminates the last row, DECPEX selects the full page and DECPFF is reset. The private sink must contain the exact LF-only translation, not normalized or credited as DEC firmware evidence."
+  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. Two readings of the bytes disagree. The VT102 User Guide (Printing) sends the printable text of each line, drops trailing spaces and ends every line with CR LF, with no control sequences. The xterm stand-in is launched with printAttributes=1 so the same print can serve as the screen print readback route: every row that holds drawn cells starts with ESC # 5 (or the row's line size) and ESC [ 0 m, cells with attributes get their own SGR, and the row ends with ESC [ 0 m then CR LF; rows with no drawn cells are a bare CR LF. With printAttributes=0 (the earlier adapter) the same page was LF-only text. This fixture checks the stand-in's attributed bytes exactly, DECPEX set and DECPFF reset; it is not DEC firmware evidence."
   :tests ((test :slug :scored :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
                     (:send (:csi "?18" #\l) (:csi "?19" #\h) (:csi "1;1" #\H) (:text "SCREEN"))
                     (:printer-mark :start)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 83 67 82 69 69 78 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10) :since :start :timeout-ms 1000))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 83 67 82 69 69 78 27 91 48 109 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10) :since :start :timeout-ms 1000))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))
           (test :slug :demo :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
                     (:send (:csi "?18" #\l) (:csi "?19" #\h) (:csi "1;1" #\H) (:text "SCREEN"))
                     (:printer-mark :start)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 83 67 82 69 69 78 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10) :since :start :timeout-ms 1000)
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 83 67 82 69 69 78 27 91 48 109 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10) :since :start :timeout-ms 1000)
                     (:send (:csi "" #\r) (:csi "10;1" #\H) (:text "Printing the displayed page") (:csi "12;1" #\H) (:text "Printer sink bytes are captured separately; this is not printer hardware."))
                     (:show-observation :at (14 1) :label "Observed escaped bytes: ")
                     (:snapshot))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))))
 
 (behaviour :id dec-vt102/printer/mc-five-routes-to-printer :origin :dec-vt102 :level 1
   :title "Sending raw text to the printer"
@@ -47,7 +47,7 @@
                     (:printer-mark :start)
                     (:send (:csi "5" #\i) (:bytes 82 65 87 13 10) (:csi "4" #\i))
                     (:expect-printer (:bytes 82 65 87 13 10) :since :start :timeout-ms 1000))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))
           (test :slug :demo :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
                     (:printer-mark :start)
@@ -56,7 +56,7 @@
                     (:send (:csi "" #\r) (:csi "10;1" #\H) (:text "Sending raw text to the printer") (:csi "12;1" #\H) (:text "Printer sink bytes are captured separately; this is not printer hardware."))
                     (:show-observation :at (14 1) :label "Observed escaped bytes: ")
                     (:snapshot))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))))
 
 (behaviour :id dec-vt102/printer/mc-four-resumes-display :origin :dec-vt102 :level 1
   :title "Returning from the printer to the screen"
@@ -83,7 +83,7 @@
                     (:expect-printer (:bytes 82 65 87 13 10) :since :start :timeout-ms 1000)
                     (:via (:grid (:expect-grid (:row 1 "DISPLAY") (:row 2 "")))
                           (:checksum (:expect-grid (:row 1 "DISPLAY") (:row 2 "")))))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))
           (test :slug :demo :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H) (:text "EARLIER") (:csi "1;1" #\H))
                     (:via (:grid (:expect-grid (:row 1 "EARLIER") (:row 2 "")))
@@ -99,7 +99,7 @@
                           (:checksum (:expect-grid (:row 1 "DISPLAY") (:row 2 ""))))
                     (:send (:csi "" #\r) (:csi "10;1" #\H) (:text "Returning from the printer to the screen") (:csi "12;1" #\H) (:text "Printer sink bytes are captured separately; this is not printer hardware."))
                     (:snapshot))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))))
 
 (behaviour :id dec-vt102/printer/decpex-selects-print-extent :origin :dec-vt102 :level 1
   :title "Printing the margin region or the whole page"
@@ -113,68 +113,68 @@
   :area :printer :observability (:printer) :encoding-axis :any :detection :none
   :sources ((:doc :vt102-ug :where "Chapter 5, §§5.5.2.23 Printing, 5.5.2.24 Printer Extent, 5.5.2.25 Print Termination Character") (:doc :dec-std-070 :where "Chapter 7, DECPEX p. 7-38; DECPFF p. 7-37") (:doc :xterm-man :where "VT100 Widget Resources: printAttributes, printerExtent, printerFormFeed and printerNewLine"))
   :status :draft
-  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. Paired reset/set effects; LF is the xterm screen-copy convention, not raw controller CR LF. If xterm ignores the mode or margins the draft remains failed/unobservable. Margins are rows 2–3, with IN on row 2 and row 3 blank."
+  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. Paired reset/set effects. The bytes are the xterm stand-in's attributed screen-copy form (printAttributes=1: ESC # 5 and ESC [ 0 m around each drawn row, CR LF line ends, bare CR LF for empty rows); the VT102 User Guide sends plain text and CR LF only. If xterm ignores the mode or margins the draft remains failed/unobservable. Margins are rows 2–3, with IN on row 2 and row 3 blank. The adapter launches xterm with printerExtent=true, so the restore sets DECPEX back to that launched state."
   :tests ((test :slug :scored :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
                     (:send (:csi "?18" #\l) (:csi "1;1" #\H) (:text "OUT") (:csi "2;1" #\H) (:text "IN") (:csi "2;3" #\r) (:csi "?19" #\l))
                     (:printer-mark :region)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 73 78 10 10) :since :region :timeout-ms 1000)
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 73 78 27 91 48 109 13 10 13 10) :since :region :timeout-ms 1000)
                     (:send (:csi "?19" #\h))
                     (:printer-mark :page)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 79 85 84 10 73 78 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10) :since :page :timeout-ms 1000))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 79 85 84 27 91 48 109 13 10 27 35 53 27 91 48 109 73 78 27 91 48 109 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10) :since :page :timeout-ms 1000))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))
           (test :slug :demo :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
                     (:send (:csi "?18" #\l) (:csi "1;1" #\H) (:text "OUT") (:csi "2;1" #\H) (:text "IN") (:csi "2;3" #\r) (:csi "?19" #\l))
                     (:printer-mark :region)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 73 78 10 10) :since :region :timeout-ms 1000)
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 73 78 27 91 48 109 13 10 13 10) :since :region :timeout-ms 1000)
                     (:send (:csi "?19" #\h))
                     (:printer-mark :page)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 79 85 84 10 73 78 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10) :since :page :timeout-ms 1000)
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 79 85 84 27 91 48 109 13 10 27 35 53 27 91 48 109 73 78 27 91 48 109 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10) :since :page :timeout-ms 1000)
                     (:send (:csi "" #\r) (:csi "10;1" #\H) (:text "Printing the margin region or the whole page") (:csi "12;1" #\H) (:text "Printer sink bytes are captured separately; this is not printer hardware."))
                     (:show-observation :at (14 1) :label "Observed escaped bytes: ")
                     (:snapshot))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))))
 
 (behaviour :id dec-vt102/printer/decpff-controls-form-feed :origin :dec-vt102 :level 1
   :title "Ending a printed page with form feed"
   :description "The same page is printed twice. Form-feed mode is off for the first print and on for the second. Only the second print should end with byte 12."
   :plain-title "Ending a printed page with form feed"
   :explain "The same page is printed twice. Form-feed mode is off for the first print and on for the second. Only the second print should end with byte 12."
-  :you-should-see "FORM remains at the top of the screen. The final printer observation ends in 0x0C after the line feeds; the earlier scored print has no 0x0C."
+  :you-should-see "FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C."
   :exemplar (:system :xterm-102 :stand-in t
              :caveat "Xterm stand-in on an owned display, not DEC firmware. Diagnostic evidence does not establish hardware conformance.")
   :sequences ((:csi "?18" #\h :name "DECPFF"))
   :area :printer :observability (:printer) :encoding-axis :any :detection :none
   :sources ((:doc :vt102-ug :where "Chapter 5, §§5.5.2.23 Printing, 5.5.2.24 Printer Extent, 5.5.2.25 Print Termination Character") (:doc :dec-std-070 :where "Chapter 7, DECPEX p. 7-38; DECPFF p. 7-37") (:doc :xterm-man :where "VT100 Widget Resources: printAttributes, printerExtent, printerFormFeed and printerNewLine"))
   :status :draft
-  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. Xterm documents printerFormFeed, default false. The current adapter supplies printFormFeed instead, so explicit pinning of the initial resource still needs an adapter correction. This tests whether DEC mode 18 changes the actual sink, not whether a mode-report bit is stored. Failure or missing observation cannot be replaced by a mode report."
+  :notes "Optional xterm private printer sink only; missing sink elsewhere is unobservable. Base MC is ECMA-48; concrete DEC printer routing/extent rules are homed here. Xterm documents printerFormFeed, default false; the adapter pins printerFormFeed=false and printAttributes=1, so each print is the attributed screen-copy form (ESC # 5 and ESC [ 0 m around the drawn row, CR LF line ends). This tests whether DEC mode 18 changes the actual sink, not whether a mode-report bit is stored. Failure or missing observation cannot be replaced by a mode report."
   :tests ((test :slug :scored :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
                     (:send (:csi "?19" #\h) (:csi "?18" #\l) (:csi "1;1" #\H) (:text "FORM"))
                     (:printer-mark :noff)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 70 79 82 77 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10) :since :noff :timeout-ms 1000)
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 70 79 82 77 27 91 48 109 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10) :since :noff :timeout-ms 1000)
                     (:send (:csi "?18" #\h))
                     (:printer-mark :ff)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 70 79 82 77 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 12) :since :ff :timeout-ms 1000))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 70 79 82 77 27 91 48 109 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 12) :since :ff :timeout-ms 1000))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))
           (test :slug :demo :kind :printer :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "1;1" #\H))
                     (:send (:csi "?19" #\h) (:csi "?18" #\l) (:csi "1;1" #\H) (:text "FORM"))
                     (:printer-mark :noff)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 70 79 82 77 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10) :since :noff :timeout-ms 1000)
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 70 79 82 77 27 91 48 109 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10) :since :noff :timeout-ms 1000)
                     (:send (:csi "?18" #\h))
                     (:printer-mark :ff)
                     (:send (:csi "0" #\i))
-                    (:expect-printer (:bytes 70 79 82 77 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 12) :since :ff :timeout-ms 1000)
+                    (:expect-printer (:bytes 27 35 53 27 91 48 109 70 79 82 77 27 91 48 109 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 13 10 12) :since :ff :timeout-ms 1000)
                     (:send (:csi "" #\r) (:csi "10;1" #\H) (:text "Ending a printed page with form feed") (:csi "12;1" #\H) (:text "Printer sink bytes are captured separately; this is not printer hardware."))
                     (:show-observation :at (14 1) :label "Observed escaped bytes: ")
                     (:snapshot))
-            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\l) (:csi "" #\r))))))
+            :restore ((:send (:csi "4" #\i) (:csi "?18" #\l) (:csi "?19" #\h) (:csi "" #\r))))))

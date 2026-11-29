@@ -543,7 +543,24 @@
         (true (search "**How ttest looked at the terminal**" plain))
         (true (search "- The terminal answers cursor position reports (CPR), so cursor checks were read back directly." plain))
         (false (search "DECRQM" plain))
+        (false (search "prints its screen" plain))
+        (false (search "private print file" plain))
         (false (search "cannot read characters above code 255" plain)))
+      (let ((printed (markdown-with :decrqcra :unanswered
+                                    :print '(:calibrated :format :attributed
+                                             :attributes (:bold :underline :blink :reverse :invisible)
+                                             :rows 24 :dumps ("aa" "bb")))))
+        (true (search "- The terminal does not answer DECRQCRA checksums" printed))
+        (true (search "- The terminal prints its screen into a private file when asked (Media Copy)." printed))
+        (true (search "were read from such prints, with bold, underline, blink, reverse and invisible." printed))
+        (true (search "| screen print (Media Copy) | `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps (\"aa\" \"bb\"))` |"
+                      printed)))
+      (let ((text-only (markdown-with :print '(:calibrated :format :text :attributes nil :rows 24 :dumps ("aa" "bb")))))
+        (true (search "were read from such prints. A print shows printable ASCII only" text-only))
+        (false (search "with bold, underline" text-only)))
+      (let ((failed (markdown-with :print '(:uncalibrated :reason "the calibration print did not reproduce the drawn cells"))))
+        (true (search "- The terminal has a private print file, but its screen print did not reproduce a known screen on this instance" failed))
+        (false (search "prints its screen" failed)))
       (let ((full (markdown-with :decrqm :answered :decrqss :unanswered
                                  :decrqcra '(:calibrated :negated t :erased 0 :space 32))))
         (true (search "- The terminal answers DECRQM, so mode checks were read back directly." full))

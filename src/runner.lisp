@@ -157,7 +157,7 @@
   forced-routes
   detection)
 
-(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
+(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :print :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
 
 (defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
 
@@ -177,6 +177,7 @@
           (let ((grid (transport-grid (session-transport session))))
             (when grid (if (grid-attributes grid) '(:grid :grid-attributes) '(:grid))))
           (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
+          (and (print-calibration probe) '(:print))
           (loop for route in *report-route-keys*
                 when (and (eq :answered (getf probe route)) (probe-level-allows-p probe 3))
                   collect route)
@@ -372,22 +373,32 @@
                (not (probe-level-allows-p probe 4))
                (getf probe :max-level))))
 
-(defun grid-step-route (clauses env)
+(defun print-route-reason (session clauses env)
+  (or (print-route-refusal session)
+      (print-unreadable-note session clauses (print-calibration (env-probe env)))))
+
+(defun grid-step-route (session clauses env)
   (let ((routes (env-routes env))
         (forced (env-forced-routes env)))
     (flet ((checksum-or-reason ()
              (let ((reason (checksum-unreadable-note clauses (decrqcra-calibration (env-probe env)))))
-               (if reason (values nil reason) :checksum))))
+               (if reason (values nil reason) :checksum)))
+           (print-or-reason ()
+             (let ((reason (print-route-reason session clauses env)))
+               (if reason (values nil reason) :print))))
       (cond ((member :grid-attributes forced) :grid-attributes)
             ((member :grid forced) :grid)
             ((member :checksum forced) (checksum-or-reason))
+            ((member :print forced) (print-or-reason))
             (forced (if (member :grid routes) :grid nil))
             ((and (member :grid-attributes routes) (some #'clause-attributes-tail-p clauses)) :grid-attributes)
             ((member :grid routes) :grid)
             ((member :checksum routes) (checksum-or-reason))
+            ((and (member :print routes) (null (print-route-reason session clauses env))) :print)
             ((route-refused-p :checksum (env-probe env))
              (values nil "grid assertions skipped: the terminal's policy refuses DECRQCRA"
                      :refused-by-policy))
+            ((member :print routes) (print-or-reason))
             (t nil)))))
 
 (defun grid-observed-clauses (grid clauses)
@@ -421,8 +432,8 @@
     (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
                arguments))
   (let ((clauses (mapcar (lambda (clause) (resolve-grid-clause clause (env-geometry env))) arguments)))
-    (multiple-value-bind (route reason skip-outcome) (grid-step-route clauses env)
-      (cond ((and (null route) (intersection '(:grid :checksum) (env-forced-routes env)))
+    (multiple-value-bind (route reason skip-outcome) (grid-step-route session clauses env)
+      (cond ((and (null route) (intersection '(:grid :checksum :print) (env-forced-routes env)))
              (values :unobservable nil (cons :grid clauses) reason))
             ((null route)
              (values (if (eq skip-outcome :refused-by-policy) :no-grid-refused :no-grid)
@@ -449,6 +460,7 @@
                        2
                        (and (some #'clause-attributes-tail-p clauses)
                             "attribute expectations skipped: the grid backend reports no attributes"))))
+            ((eq route :print) (expect-print-grid session clauses env))
             (t (expect-checksum-grid session clauses env))))))
 
 (defparameter *relative-cursor-note*
@@ -481,6 +493,25 @@
                         (and (eq outcome :fail) alternatives
                              (join-notes (mapcar #'checksum-alternative-text alternatives)))
                         2 notes)))))))
+
+(defun expect-print-grid (session clauses env)
+  (let* ((cursor-readable (or (notany #'cursor-clause-p clauses)
+                              (if (member :decrqm (env-routes env))
+                                  (origin-mode-reset-p session env)
+                                  (not (print-origin-set-p session)))))
+         (queried (if cursor-readable clauses (remove-if #'cursor-clause-p clauses)))
+         (notes (join-notes (list (route-note :print) (unless cursor-readable *print-relative-cursor-note*)))))
+    (if (null queried)
+        (if (env-forced-routes env)
+            (values :unobservable nil (cons :grid clauses) *print-relative-cursor-note*)
+            (values :no-grid nil nil *print-relative-cursor-note*))
+        (multiple-value-bind (observed problem)
+            (print-grid session queried (print-calibration (env-probe env)) (first (env-geometry env)))
+          (cond ((and problem (env-forced-routes env))
+                 (values :unobservable nil (cons :grid queried) problem nil notes))
+                (problem (values :no-grid nil nil problem nil notes))
+                (t (values (if (equal observed queried) :pass :fail)
+                           (cons :grid observed) (cons :grid queried) nil 2 notes)))))))
 
 (defparameter *mode-state-codes*
   '((0 . :not-recognised) (1 . :set) (2 . :reset) (3 . :permanently-set) (4 . :permanently-reset)))
@@ -858,6 +889,29 @@
   (and (subsetp (route-spec-routes (first group)) (env-routes env))
        (checksum-group-readable-p group env)))
 
+(defun print-substitute-group-p (group env)
+  (and (member :print (env-routes env))
+       (not (member :print (route-spec-routes (first group))))
+       (subsetp (route-spec-routes (first group)) '(:grid :grid-attributes :checksum))
+       (rest group)
+       (every (lambda (test-step) (and (consp test-step) (eq :expect-grid (first test-step))))
+              (rest group))))
+
+(defun perform-print-substitute (session group env unavailable)
+  (let ((inner (copy-step-env env)))
+    (setf (env-forced-routes inner) '(:print))
+    (let* ((result (perform-step-list session (rest group) inner))
+           (note (format nil "~A read through the screen print route" (route-note (first group)))))
+      (values (step-result-outcome result)
+              (step-result-observed result)
+              (step-result-expected result)
+              (join-notes (append (reverse unavailable) (list note (step-result-note result))))
+              (step-result-tier result)
+              (join-notes (remove-duplicates
+                           (append (reverse unavailable) (list note (route-note :print))
+                                   (step-result-routes result))
+                           :test #'equal :from-end t))))))
+
 (defun perform-via (session groups env)
   (unless (and groups (every #'via-group-p groups))
     (step-fail ":via takes (ROUTE-SPEC STEP…) groups with routes among ~{~(~S~)~^ ~} and no nested :via, :snapshot, :show-observation or :detect, not ~S"
@@ -891,6 +945,14 @@
                                                (list (route-note (first group)))
                                                (step-result-routes result))
                                        :test #'equal :from-end t)))))))))
+    (let* ((candidates (remove-if-not (lambda (group) (and (not (via-group-available-p group env))
+                                                           (print-substitute-group-p group env)))
+                                      groups))
+           (substitute (or (find-if (lambda (group) (member :grid-attributes (route-spec-routes (first group))))
+                                    candidates)
+                           (first candidates))))
+      (when substitute
+        (return-from perform-via (perform-print-substitute session substitute env unavailable))))
     (when (and (equal specs '(:glyph-scaled)) (null unavailable))
       (let ((record (glyph-scaled-fixture-mark
                      (or *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled is not advertised")))))

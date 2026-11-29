@@ -1366,7 +1366,7 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
-(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :policy :max-level))
+(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1408,6 +1408,13 @@
         ((eq decrqcra :unanswered)
          "The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.")))
 
+(defun print-route-sentence (print)
+  (cond ((calibrated-p print)
+         (format nil "The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints~:[~;, with bold, underline, blink, reverse and invisible~]. A print shows printable ASCII only; blank cells, colour and protection do not appear in it."
+                 (getf (rest print) :attributes)))
+        ((and (consp print) (eq (first print) :uncalibrated))
+         "The terminal has a private print file, but its screen print did not reproduce a known screen on this instance, so screen contents were not read from prints.")))
+
 (defun glyph-route-sentence (score)
   (let ((results (loop for entry in (getf score :behaviours)
                        append (remove-if-not #'glyph-result-observation (getf entry :results)))))
@@ -1434,6 +1441,7 @@
              (loop for (key mnemonic checks level) in *report-routes*
                    collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
              (list (checksum-route-sentence (getf probe :decrqcra) max-level)
+                   (print-route-sentence (getf probe :print))
                    (glyph-route-sentence score)
                    (and max-level
                         (format nil "This run was limited to what a genuine DEC Level ~D terminal can answer (--max-level ~D), whatever this terminal answers beyond that."
@@ -1469,6 +1477,7 @@
     (:decrqss . "setting report (DECRQSS)")
     (:decrqpsr . "cursor and tab-stop report (DECRQPSR)")
     (:decrqcra . "screen checksum (DECRQCRA)")
+    (:print . "screen print (Media Copy)")
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 

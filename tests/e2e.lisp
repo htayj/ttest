@@ -946,9 +946,11 @@
                  (push (t::e2e-render-policy-fingerprint policy) fingerprints)
                  (is equal (list (if (eq profile :m3-static) "*cursorBlink: false" "*cursorBlink: true"))
                      (remove-if-not (lambda (r) (uiop:string-prefix-p "*cursorBlink:" r)) resources))
-                 (true (member "*printerFormFeed: false" resources :test #'equal))
+                 (dolist (resource '("*printerFormFeed: false" "*printAttributes: 1" "*printerExtent: true"
+                                     "*printRawChars: true"))
+                   (true (member resource resources :test #'equal)))
                  (false (member "*printFormFeed: false" resources :test #'equal))
-                 (is equal '(:enabled t :attributes 0 :form-feed nil)
+                 (is equal '(:enabled t :attributes 1 :form-feed nil :extent t :raw-chars t)
                      (getf (t::e2e-policy-data context) :printer-policy))
                  (dolist (resource (remove "*cursorBlink: true" (getf (t::subject-config subject) :xrm) :test #'equal))
                    (true (member resource resources :test #'equal)))
@@ -961,6 +963,7 @@
   (dolist (resources '(("*keyboardType: unknown") ("*keyboardType: 220") ("*modifyKeyboard: 4")
                        ("*keyboardDialect: C") ("*keyboardDialect: AA") ("*utf8: true")
                        ("*cursorBlink: 7") ("*allowSendEvents: true") ("*printerFormFeed: true")
+                       ("*printAttributes: 0") ("*printerExtent: false") ("*printRawChars: false")
                        ("*keyboardType: vt220" "*keyboardType: vt220") ("*cursorBlink: false\n*allowSendEvents: true")))
     (fail (t::e2e-xterm-subject-resources (list :xrm resources)) t::protocol-error)))
 

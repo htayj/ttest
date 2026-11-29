@@ -480,6 +480,335 @@
            ((policy-refuses-checksum-p policy) :refused)
            (t :unanswered)))))
 
+(declaim (ftype function attribute-set clause-attributes clause-attributes-tail-p sha256-octets))
+
+(defparameter *print-attribute-codes*
+  '(("1" . :bold) ("4" . :underline) ("5" . :blink) ("7" . :reverse) ("8" . :invisible)))
+
+(defparameter *print-calibration-cells*
+  '(("A" nil) ("B" "1") ("C" nil) ("D" "4") ("E" "5") ("F" "7") ("G" "8") ("H" "1;4;5;7") ("I" nil)))
+
+(defparameter *print-relative-cursor-note*
+  "cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins")
+
+(defun print-calibration (probe)
+  (let ((value (getf probe :print)))
+    (when (and (consp value) (eq (first value) :calibrated))
+      (rest value))))
+
+(defun print-nonce ()
+  (format nil "~(~{~2,'0X~}~)" (coerce (ironclad:random-data 8) 'list)))
+
+(defun print-bracket-octets (kind nonce)
+  (utf8-octets (format nil "ttest-print-~(~A~) ~A~C~C" kind nonce #\Return #\Newline)))
+
+(defun print-route-send (session &rest forms)
+  (apply #'session-send session forms)
+  (push (1- (length (session-transcript session))) (session-print-entries session)))
+
+(defun print-case-controls (session)
+  (let ((parser (make-reply-parser)) (entries (session-print-entries session)))
+    (loop for (direction octets) across (session-transcript session)
+          for index from 0
+          when (and (eq direction :out) (not (member index entries)))
+            append (feed-parser parser octets))))
+
+(defun print-case-sent-p (session predicate)
+  (some predicate (print-case-controls session)))
+
+(defun media-copy-control-p (control)
+  (and (eq :csi (control-kind control)) (eql #\i (control-final control))
+       (string= "" (control-intermediate control))))
+
+(defun origin-mode-set-control-p (control)
+  (case (control-kind control)
+    (:csi (and (string= "" (control-intermediate control))
+               (or (and (eql #\h (control-final control)) (string= "?" (control-private control))
+                        (member 6 (control-params control)))
+                   (and (eql #\u (control-final control)) (string= "" (control-private control))))))
+    (:esc (and (eql #\8 (control-final control)) (string= "" (control-intermediate control))))
+    (:dcs (and (eql #\t (control-final control)) (string= "$" (control-intermediate control))))))
+
+(defun protection-set-control-p (control)
+  (case (control-kind control)
+    (:csi (and (eql #\q (control-final control)) (string= "\"" (control-intermediate control))
+               (eql 1 (first (control-params control)))))
+    (:esc (and (eql #\V (control-final control)) (string= "" (control-intermediate control))))))
+
+(defun print-route-refusal (session)
+  (when (or (plusp (hash-table-count (session-printer-marks session)))
+            (print-case-sent-p session #'media-copy-control-p))
+    "screen print refused: this case uses Media Copy, so the printer is not an independent observer"))
+
+(defun print-origin-set-p (session)
+  (print-case-sent-p session #'origin-mode-set-control-p))
+
+(defun print-readable-text-p (text)
+  (every (lambda (character) (<= #x20 (char-code character) #x7e)) text))
+
+(defun print-unreadable-note (session clauses calibration)
+  (dolist (clause clauses)
+    (destructuring-bind (kind &rest arguments) clause
+      (let ((text (case kind (:row (second arguments)) (:cell (third arguments))))
+            (attributes (clause-attributes clause)))
+        (when (and (eq kind :cell) (/= 1 (length text)))
+          (return (format nil "screen print cannot read ~:[a multi-character cell~;a wide character's spacer~]"
+                          (string= text ""))))
+        (when (and text (not (print-readable-text-p text)))
+          (return (format nil "screen print cannot read U+~4,'0X"
+                          (char-code (find-if-not #'print-readable-text-p text :key #'string)))))
+        (when (clause-attributes-tail-p clause)
+          (cond ((null (getf calibration :attributes))
+                 (return "screen print cannot show attributes on this terminal"))
+                ((member :protected attributes)
+                 (return "screen print cannot show the protected attribute"))
+                ((print-case-sent-p session #'protection-set-control-p)
+                 (return "screen print cannot show attributes: this case set the protected attribute, which the print hides"))))))))
+
+(defun print-unwrap (bytes begin end)
+  (let ((start (length begin)) (size (length bytes)))
+    (cond ((zerop size)
+           (values nil "screen print failed: the printer sink received nothing"))
+          ((not (and (>= size start) (equalp begin (subseq bytes 0 start))))
+           (values nil "screen print failed: the sink does not start with this print's own marker"))
+          ((not (and (>= (- size start) (length end)) (equalp end (subseq bytes (- size (length end))))))
+           (values nil "screen print failed: the dump is truncated or followed by other bytes"))
+          (t (values (subseq bytes start (- size (length end))) nil)))))
+
+(defgeneric session-print-screen (session))
+
+(defmethod session-print-screen ((session session))
+  (let* ((mark (session-printer-action session :printer-mark nil))
+         (offset (getf (getf mark :observed) :offset)))
+    (unless (and (eq :ok (getf mark :status)) (typep offset '(integer 0)))
+      (return-from session-print-screen (values nil "screen print failed: the printer sink is unavailable")))
+    (let* ((nonce (print-nonce))
+           (begin (print-bracket-octets :begin nonce))
+           (end (print-bracket-octets :end nonce)))
+      (print-route-send session '(:csi "5" #\i) (cons :bytes (coerce begin 'list)) '(:csi "4" #\i)
+                        '(:csi "0" #\i) '(:csi "5" #\i) (cons :bytes (coerce end 'list)) '(:csi "4" #\i))
+      (multiple-value-bind (replies seen) (session-query session '())
+        (cond ((not seen) (values nil "screen print failed: the sentinel after the print was not answered"))
+              (replies (values nil "screen print failed: an unexpected reply arrived during the print"))
+              (t
+               (let* ((ack (session-printer-action session :printer-read
+                                                   (list :offset offset :timeout-ms 1000 :max-bytes 65536)))
+                      (observed (getf ack :observed))
+                      (bytes (getf observed :bytes)))
+                 (case (getf ack :status)
+                   (:ok (unless (and (vectorp bytes) (not (stringp bytes)) (<= (length bytes) 65536)
+                                     (every (lambda (byte) (typep byte '(unsigned-byte 8))) bytes)
+                                     (eql (getf observed :offset) (+ offset (length bytes))))
+                          (protocol-fail "Invalid printer suffix observation"))
+                        (let ((bytes (coerce bytes 'octet-vector)))
+                          (session-observe-io session :control :data
+                                              (list :screen-print nonce :offset offset :bytes bytes)
+                                              (session-cleaning-p session))
+                          (print-unwrap bytes begin end)))
+                   (:unavailable (values nil "screen print failed: the printer sink is unavailable"))
+                   (t (protocol-fail "Printer read failed: ~A" (getf ack :reason)))))))))))
+
+(defun print-cell-attributes (text pending)
+  (cond ((null pending) (if (string= text " ") :unknown '()))
+        ((or (null (rest pending))
+             (notevery (lambda (token) (assoc token *print-attribute-codes* :test #'string=)) (rest pending)))
+         :unknown)
+        (t (attribute-set (loop for token in (rest pending)
+                                collect (cdr (assoc token *print-attribute-codes* :test #'string=)))))))
+
+(defun print-line-cells (content attributed)
+  (let ((cells (make-array 0 :adjustable t :fill-pointer 0)) (pending nil) (shifted nil) (index 0)
+        (size (length content)))
+    (labels ((fail () (return-from print-line-cells (values nil nil t)))
+             (unknown (from) (return-from print-line-cells (values cells (max 1 from) nil))))
+      (loop while (< index size)
+            do (let ((octet (aref content index)))
+                 (cond ((and attributed (= octet 27))
+                        (let ((stop (position (char-code #\m) content :start index)))
+                          (unless (and stop (> stop (1+ index)) (= 91 (aref content (1+ index))) (not pending)
+                                       (every (lambda (byte) (or (<= 48 byte 59) (= byte 45)))
+                                              (subseq content (+ index 2) stop)))
+                            (fail))
+                          (let ((tokens (readback-split (map 'string #'code-char (subseq content (+ index 2) stop)) #\;)))
+                            (unless (string= "0" (first tokens)) (fail))
+                            (setf pending tokens index (1+ stop)))))
+                       ((and attributed (member octet '(14 15)))
+                        (setf shifted (= octet 14) index (1+ index)))
+                       ((or (< octet 32) (= octet 127)) (fail))
+                       (shifted (unknown (1+ (length cells))))
+                       ((> octet 126) (unknown (length cells)))
+                       (t
+                        (let ((text (string (code-char octet))))
+                          (vector-push-extend (cons text (if attributed (print-cell-attributes text pending) :unknown))
+                                              cells)
+                          (setf pending nil index (1+ index)))))))
+      (when pending (fail))
+      (values cells nil nil))))
+
+(defun print-line-content (line attributed)
+  (cond ((not attributed) (and (not (find 13 line)) line))
+        ((equalp line #(13)) #())
+        ((and (>= (length line) 10) (= 27 (aref line 0)) (= 35 (aref line 1)) (<= 51 (aref line 2) 54)
+              (equalp #(27 91 48 109) (subseq line 3 7)) (= 13 (aref line (1- (length line)))))
+         (let* ((body (subseq line 7 (1- (length line))))
+                (body (if (and (plusp (length body)) (= 15 (aref body (1- (length body)))))
+                          (subseq body 0 (1- (length body)))
+                          body)))
+           (when (and (>= (length body) 4) (equalp #(27 91 48 109) (subseq body (- (length body) 4))))
+             (subseq body 0 (- (length body) 4)))))))
+
+(defun parse-print-dump (octets rows format)
+  (let ((attributed (eq format :attributed)) (lines '()) (start 0))
+    (unless (and (plusp (length octets)) (= 10 (aref octets (1- (length octets)))))
+      (return-from parse-print-dump (values nil "screen print failed: the dump does not end with a line feed")))
+    (loop for end = (position 10 octets :start start)
+          while end
+          do (push (subseq octets start end) lines)
+             (setf start (1+ end)))
+    (setf lines (nreverse lines))
+    (unless (= rows (length lines))
+      (return-from parse-print-dump
+        (values nil (format nil "screen print failed: the dump has ~D lines, not the ~D rows of the page (print extent)"
+                            (length lines) rows))))
+    (values (coerce (loop for line in lines
+                          for row from 1
+                          collect (let ((content (print-line-content line attributed)))
+                                    (unless content
+                                      (return-from parse-print-dump
+                                        (values nil (format nil "screen print failed: row ~D of the dump is malformed" row))))
+                                    (multiple-value-bind (cells unknown-from malformed) (print-line-cells content attributed)
+                                      (when malformed
+                                        (return-from parse-print-dump
+                                          (values nil (format nil "screen print failed: row ~D of the dump is malformed" row))))
+                                      (list (coerce cells 'simple-vector) unknown-from))))
+                    'simple-vector)
+            nil)))
+
+(defun print-dump-format (octets)
+  (if (search #(27 35) octets) :attributed :text))
+
+(defun print-cell (lines row col)
+  (destructuring-bind (cells unknown-from) (svref lines (1- row))
+    (cond ((and unknown-from (>= col unknown-from)) nil)
+          ((<= col (length cells)) (svref cells (1- col)))
+          (t (cons " " :unknown)))))
+
+(defun print-observe-clause (lines clause)
+  (destructuring-bind (kind row &rest arguments) clause
+    (unless (<= 1 row (length lines))
+      (return-from print-observe-clause (values nil (format nil "screen print has no row ~D" row))))
+    (ecase kind
+      (:row (destructuring-bind (cells unknown-from) (svref lines (1- row))
+              (if unknown-from
+                  (values nil (format nil "screen print cannot read row ~D from column ~D: a character outside printable ASCII is in or next to those cells"
+                                      row unknown-from))
+                  (list :row row (string-right-trim " " (format nil "~{~A~}" (map 'list #'car cells)))))))
+      (:cell (let* ((col (first arguments)) (cell (print-cell lines row col)))
+               (cond ((null cell)
+                      (values nil (format nil "screen print cannot read row ~D from column ~D: a character outside printable ASCII is in or next to those cells"
+                                          row (second (svref lines (1- row))))))
+                     ((not (clause-attributes-tail-p clause)) (list :cell row col (car cell)))
+                     ((eq :unknown (cdr cell))
+                      (values nil (format nil "screen print cannot show the attributes of ~:[the cell~;the blank cell~] at row ~D, column ~D"
+                                          (string= " " (car cell)) row col)))
+                     (t (list :cell row col (car cell) :attrs (cdr cell)))))))))
+
+(defun print-grid (session clauses calibration rows)
+  (multiple-value-bind (dump problem) (session-print-screen session)
+    (when problem (return-from print-grid (values nil problem)))
+    (multiple-value-bind (lines parse-problem) (parse-print-dump dump rows (getf calibration :format))
+      (when parse-problem (return-from print-grid (values nil parse-problem)))
+      (let ((observed '()))
+        (dolist (clause clauses)
+          (if (eq :cursor (first clause))
+              (multiple-value-bind (row col) (session-cpr session)
+                (unless row (return-from print-grid (values nil "no CPR reply")))
+                (push (list :cursor row col) observed))
+              (multiple-value-bind (reading note) (print-observe-clause lines clause)
+                (unless reading (return-from print-grid (values nil note)))
+                (push reading observed))))
+        (values (nreverse observed) nil)))))
+
+(defun print-calibration-draw (session geometry)
+  (destructuring-bind (rows cols) geometry
+    (session-send session '(:csi "0" #\m) '(:csi "2" #\J) '(:csi "1;1" #\H))
+    (loop for (text sgr) in *print-calibration-cells*
+          do (apply #'session-send session
+                    (append (and sgr (list (list :csi sgr #\m))) (list (list :text text))
+                            (and sgr (list '(:csi "0" #\m))))))
+    (session-send session '(:csi "1;20" #\H) '(:text "J")
+                  (list :csi (format nil "~D;~D" rows (1- cols)) #\H) '(:text "YZ") '(:csi "1;1" #\H))))
+
+(defun print-calibration-expected (geometry attributed)
+  (destructuring-bind (rows cols) geometry
+    (flet ((cell (text attributes) (cons text (if attributed attributes :unknown)))
+           (blank () (cons " " :unknown)))
+      (coerce (loop for row from 1 to rows
+                    collect (list (coerce (cond ((= row 1)
+                                                 (append (loop for (text sgr) in *print-calibration-cells*
+                                                               collect (cell text (attribute-set
+                                                                                   (loop for token in (and sgr (readback-split sgr #\;))
+                                                                                         collect (cdr (assoc token *print-attribute-codes* :test #'string=))))))
+                                                         (loop repeat 10 collect (blank))
+                                                         (list (cell "J" '()))))
+                                                ((= row rows)
+                                                 (append (loop repeat (- cols 2) collect (blank))
+                                                         (list (cell "Y" '()) (cell "Z" '()))))
+                                                (t '()))
+                                          'simple-vector)
+                                  nil))
+              'simple-vector))))
+
+(defun print-lines-equal-p (left right)
+  (and (= (length left) (length right))
+       (every (lambda (a b) (and (equal (second a) (second b))
+                                 (equal (coerce (first a) 'list) (coerce (first b) 'list))))
+              left right)))
+
+(defun print-calibration-difference (left right)
+  (let ((differences '()))
+    (loop for row from 1 to (min (length left) (length right))
+          for a = (svref left (1- row)) for b = (svref right (1- row))
+          do (unless (equal (second a) (second b)) (push (list row :unknown) differences))
+             (loop for col from 1 to (max (length (first a)) (length (first b)))
+                   unless (equal (print-cell left row col) (print-cell right row col))
+                     do (push (list row col) differences)))
+    (nreverse differences)))
+
+(defun calibrate-print (session probe)
+  (let ((geometry (getf probe :geometry))
+        (mark (session-printer-action session :printer-mark nil)))
+    (unless (eq :ok (getf mark :status))
+      (return-from calibrate-print nil))
+    (unless (and (consp geometry) (= 2 (length geometry)) (every #'integerp geometry)
+                 (>= (first geometry) 2) (>= (second geometry) 21))
+      (return-from calibrate-print '(:uncalibrated :reason "the probe found no usable geometry")))
+    (flet ((dump ()
+             (multiple-value-bind (dump problem) (session-print-screen session)
+               (if problem
+                   (return-from calibrate-print (finish-calibration session (list :uncalibrated :reason problem)))
+                   dump))))
+      (print-calibration-draw session geometry)
+      (let* ((first-dump (dump))
+             (dump-format (print-dump-format first-dump))
+             (attributed (eq dump-format :attributed))
+             (first-lines (parse-print-dump first-dump (first geometry) dump-format)))
+        (unless (and first-lines (print-lines-equal-p first-lines (print-calibration-expected geometry attributed)))
+          (return-from calibrate-print
+            (finish-calibration session '(:uncalibrated :reason "the calibration print did not reproduce the drawn cells"))))
+        (session-send session '(:csi "1;3" #\H) '(:csi "1" #\m) '(:text "K") '(:csi "0" #\m) '(:csi "1;1" #\H))
+        (let* ((second-dump (dump))
+               (second-lines (and (eq dump-format (print-dump-format second-dump))
+                                  (parse-print-dump second-dump (first geometry) dump-format))))
+          (finish-calibration
+           session
+           (if (and second-lines
+                    (equal '((1 3)) (print-calibration-difference first-lines second-lines))
+                    (equal (print-cell second-lines 1 3) (cons "K" (if attributed '(:bold) :unknown))))
+               (list :calibrated :format dump-format :attributes (and attributed (mapcar #'cdr *print-attribute-codes*))
+                     :rows (first geometry) :dumps (list (sha256-octets first-dump) (sha256-octets second-dump)))
+               '(:uncalibrated :reason "the negative control print did not change exactly the changed cell"))))))))
+
 (defun da1-level (pp)
   (case pp
     ((1 6 12) 1)
@@ -513,8 +842,9 @@
                        (calibrate-decrqcra session :policy (and level-four-p policy))
                        :unanswered))
          (routes (list :decrqm decrqm :decrqss decrqss :decrqpsr decrqpsr
-                       :policy policy :decrqcra decrqcra)))
-    routes))
+                       :policy policy :decrqcra decrqcra))
+         (screen-print (calibrate-print session probe)))
+    (append routes (and screen-print (list :print screen-print)))))
 
 (defstruct glyph-ready
   id path cell-size foreground background blank tofu park fiducial references lookup oracles epoch blink)
