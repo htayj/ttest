@@ -535,10 +535,16 @@
                (eql 1 (first (control-params control)))))
     (:esc (and (eql #\V (control-final control)) (string= "" (control-intermediate control))))))
 
+(defun non-ascii-text-control-p (control)
+  (and (eq :text (control-kind control))
+       (find-if (lambda (character) (> (char-code character) 126)) (control-payload control))))
+
 (defun print-route-refusal (session)
-  (when (or (plusp (hash-table-count (session-printer-marks session)))
-            (print-case-sent-p session #'media-copy-control-p))
-    "screen print refused: this case uses Media Copy, so the printer is not an independent observer"))
+  (cond ((or (plusp (hash-table-count (session-printer-marks session)))
+             (print-case-sent-p session #'media-copy-control-p))
+         "screen print refused: this case uses Media Copy, so the printer is not an independent observer")
+        ((and (session-print-lossy-p session) (print-case-sent-p session #'non-ascii-text-control-p))
+         "screen print refused: this terminal's print drops combining characters without a trace, and this case wrote characters beyond ASCII")))
 
 (defun print-origin-set-p (session)
   (print-case-sent-p session #'origin-mode-set-control-p))
@@ -577,36 +583,72 @@
 
 (defgeneric session-print-screen (session))
 
+(defgeneric session-print-frame (session nonce))
+
+(defgeneric session-print-lossy-p (session))
+
+(defmethod session-print-lossy-p ((session session)) nil)
+
+(defmethod session-print-frame ((session session) nonce)
+  (let ((begin (print-bracket-octets :begin nonce))
+        (end (print-bracket-octets :end nonce)))
+    (values (list '(:csi "5" #\i) (cons :bytes (coerce begin 'list)) '(:csi "4" #\i)
+                  '(:csi "0" #\i) '(:csi "5" #\i) (cons :bytes (coerce end 'list)) '(:csi "4" #\i))
+            begin end)))
+
+(defclass iofile-print-session (session) ())
+
+(defclass pipe-print-session (session) ())
+
+(defun print-string-octets (kind nonce)
+  (utf8-octets (format nil "~C^ttest-print-~(~A~) ~A~C\\" #\Escape kind nonce #\Escape)))
+
+(defparameter *print-terminator-octets* (utf8-octets (format nil "~C[4i" #\Escape)))
+
+(defun print-string-frame (nonce terminator)
+  (let ((begin (print-string-octets :begin nonce))
+        (end (print-string-octets :end nonce)))
+    (values (list '(:csi "5" #\i) (cons :bytes (coerce begin 'list)) '(:csi "4" #\i)
+                  '(:csi "0" #\i) '(:csi "5" #\i) (cons :bytes (coerce end 'list)) '(:csi "4" #\i))
+            (concatenate 'octet-vector begin terminator)
+            (concatenate 'octet-vector end terminator))))
+
+(defmethod session-print-frame ((session iofile-print-session) nonce)
+  (print-string-frame nonce *print-terminator-octets*))
+
+(defmethod session-print-frame ((session pipe-print-session) nonce)
+  (print-string-frame nonce (coerce #() 'octet-vector)))
+
+(defmethod session-print-lossy-p ((session iofile-print-session)) t)
+
 (defmethod session-print-screen ((session session))
   (let* ((mark (session-printer-action session :printer-mark nil))
          (offset (getf (getf mark :observed) :offset)))
     (unless (and (eq :ok (getf mark :status)) (typep offset '(integer 0)))
       (return-from session-print-screen (values nil "screen print failed: the printer sink is unavailable")))
-    (let* ((nonce (print-nonce))
-           (begin (print-bracket-octets :begin nonce))
-           (end (print-bracket-octets :end nonce)))
-      (print-route-send session '(:csi "5" #\i) (cons :bytes (coerce begin 'list)) '(:csi "4" #\i)
-                        '(:csi "0" #\i) '(:csi "5" #\i) (cons :bytes (coerce end 'list)) '(:csi "4" #\i))
-      (multiple-value-bind (replies seen) (session-query session '())
-        (cond ((not seen) (values nil "screen print failed: the sentinel after the print was not answered"))
-              (replies (values nil "screen print failed: an unexpected reply arrived during the print"))
-              (t
-               (let* ((ack (session-printer-action session :printer-read
-                                                   (list :offset offset :timeout-ms 1000 :max-bytes 65536)))
-                      (observed (getf ack :observed))
-                      (bytes (getf observed :bytes)))
-                 (case (getf ack :status)
-                   (:ok (unless (and (vectorp bytes) (not (stringp bytes)) (<= (length bytes) 65536)
-                                     (every (lambda (byte) (typep byte '(unsigned-byte 8))) bytes)
-                                     (eql (getf observed :offset) (+ offset (length bytes))))
-                          (protocol-fail "Invalid printer suffix observation"))
-                        (let ((bytes (coerce bytes 'octet-vector)))
-                          (session-observe-io session :control :data
-                                              (list :screen-print nonce :offset offset :bytes bytes)
-                                              (session-cleaning-p session))
-                          (print-unwrap bytes begin end)))
-                   (:unavailable (values nil "screen print failed: the printer sink is unavailable"))
-                   (t (protocol-fail "Printer read failed: ~A" (getf ack :reason)))))))))))
+    (let ((nonce (print-nonce)))
+      (multiple-value-bind (forms begin end) (session-print-frame session nonce)
+        (apply #'print-route-send session forms)
+        (multiple-value-bind (replies seen) (session-query session '())
+          (cond ((not seen) (values nil "screen print failed: the sentinel after the print was not answered"))
+                (replies (values nil "screen print failed: an unexpected reply arrived during the print"))
+                (t
+                 (let* ((ack (session-printer-action session :printer-read
+                                                     (list :offset offset :timeout-ms 1000 :max-bytes 65536)))
+                        (observed (getf ack :observed))
+                        (bytes (getf observed :bytes)))
+                   (case (getf ack :status)
+                     (:ok (unless (and (vectorp bytes) (not (stringp bytes)) (<= (length bytes) 65536)
+                                       (every (lambda (byte) (typep byte '(unsigned-byte 8))) bytes)
+                                       (eql (getf observed :offset) (+ offset (length bytes))))
+                            (protocol-fail "Invalid printer suffix observation"))
+                          (let ((bytes (coerce bytes 'octet-vector)))
+                            (session-observe-io session :control :data
+                                                (list :screen-print nonce :offset offset :bytes bytes)
+                                                (session-cleaning-p session))
+                            (print-unwrap bytes begin end)))
+                     (:unavailable (values nil "screen print failed: the printer sink is unavailable"))
+                     (t (protocol-fail "Printer read failed: ~A" (getf ack :reason))))))))))))
 
 (defun print-cell-attributes (text pending)
   (cond ((null pending) (if (string= text " ") :unknown '()))

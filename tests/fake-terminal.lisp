@@ -55,7 +55,7 @@
    (print-format :initarg :print-format :initform :attributed :accessor fake-print-format)
    (print-extent :initarg :print-extent :initform t :accessor fake-print-extent)
    (print-filter :initarg :print-filter :initform nil :accessor fake-print-filter)
-   (printer-controller :initform nil :accessor fake-printer-controller)
+   (printer-controller :initarg :printer-controller :initform nil :accessor fake-printer-controller)
    (received :initform '() :accessor fake-received)))
 
 (defun fake-default-tab-stops (cols)
@@ -501,7 +501,9 @@
 
 (defun fake-print-row (fake row)
   (let* ((cells (loop for col from 1 to (fake-cols fake) collect (fake-cell fake row col)))
-         (last (position-if #'identity cells :from-end t))
+         (last (if (eq :st (fake-print-format fake))
+                   (position-if (lambda (cell) (and cell (char/= #\Space (car cell)))) cells :from-end t)
+                   (position-if #'identity cells :from-end t)))
          (attributed (eq :attributed (fake-print-format fake))))
     (t::utf8-octets
      (with-output-to-string (out)
@@ -534,8 +536,57 @@
       (0 (fake-print-screen fake)))
     t))
 
+(defun fake-media-copy-at (octets index)
+  (let ((end (min (length octets) (+ index 5))))
+    (when (and (< (1+ index) (length octets)) (= 27 (aref octets index)) (= 91 (aref octets (1+ index))))
+      (let ((final (position 105 octets :start (+ 2 index) :end end)))
+        (when final
+          (let ((body (map 'string #'code-char (subseq octets (+ 2 index) final))))
+            (when (member body '("" "0" "4" "5" "?4" "?5") :test #'string=)
+              (values body (1+ final)))))))))
+
+(defun fake-ris-at-p (octets index)
+  (and (< (1+ index) (length octets)) (= 27 (aref octets index)) (= 99 (aref octets (1+ index)))))
+
+(defun fake-raw-printer (fake octets)
+  (let ((passed (make-array 0 :element-type '(unsigned-byte 8) :adjustable t :fill-pointer 0))
+        (st (eq :st (fake-print-format fake)))
+        (index 0))
+    (flet ((pass (start end) (loop for i from start below end do (vector-push-extend (aref octets i) passed))))
+      (loop while (< index (length octets))
+            do (multiple-value-bind (body next) (fake-media-copy-at octets index)
+                 (let* ((controller (fake-printer-controller fake))
+                        (action (cond ((null body) nil)
+                                      (st (string-left-trim "?" body))
+                                      (controller (and (member body '("4" "?4") :test #'string=) "4"))
+                                      ((uiop:string-prefix-p "?" body) nil)
+                                      (t body))))
+                   (cond (action
+                          (when (and st controller) (fake-printer-write fake (subseq octets index next)))
+                          (cond ((string= action "4") (setf (fake-printer-controller fake) nil))
+                                ((string= action "5") (setf (fake-printer-controller fake) t))
+                                (t (fake-print-screen fake)))
+                          (setf index next))
+                         ((and st (fake-ris-at-p octets index))
+                          (when controller (fake-printer-write fake (subseq octets index (+ 2 index))))
+                          (setf (fake-printer-controller fake) nil)
+                          (pass index (+ 2 index))
+                          (incf index 2))
+                         (controller
+                          (fake-printer-write fake (subseq octets index (1+ index)))
+                          (when st (pass index (1+ index)))
+                          (incf index))
+                         (t (pass index (1+ index))
+                            (incf index)))))))
+    (coerce passed 't::octet-vector)))
+
 (defun fake-respond (fake octets)
   (push octets (fake-received fake))
+  (when (member (fake-print-format fake) '(:st :urxvt))
+    (return-from fake-respond
+      (let ((replies (remove nil (mapcar (lambda (control) (fake-handle fake control))
+                                         (t::feed-parser (fake-parser fake) (fake-raw-printer fake octets))))))
+        (if (fake-silent fake) (t::empty-octets) (t::join-octets replies)))))
   (let ((replies (remove nil (mapcar (lambda (control)
                                        (cond ((fake-printer-controller fake)
                                               (if (and (eq :csi (t::control-kind control))
@@ -554,15 +605,15 @@
 (defun fake-responder (fake)
   (lambda (octets) (fake-respond fake octets)))
 
-(defun make-fake-session (&rest initargs &key (timeout 0.05) chunk-size &allow-other-keys)
+(defun make-fake-session (&rest initargs &key (timeout 0.05) chunk-size (session-class 't::session) &allow-other-keys)
   (let* ((fake (apply #'make-fake-terminal
                       (loop for (key value) on initargs by #'cddr
-                            unless (member key '(:timeout :chunk-size))
+                            unless (member key '(:timeout :chunk-size :session-class))
                               append (list key value))))
          (transport (make-instance 't::scripted-transport :responder (fake-responder fake)
                                                           :chunk-size chunk-size)))
     (t::transport-open transport)
-    (values (make-instance 't::session :transport transport :timeout timeout)
+    (values (make-instance session-class :transport transport :timeout timeout)
             fake)))
 
 (defun make-unreliable-session (&key late lost (timeout 0.05))

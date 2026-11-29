@@ -1310,6 +1310,14 @@
   (lambda (step) (when (rest step) (format nil "~S takes no arguments" step)))
   (lambda (session arguments env) (declare (ignore env)) (expect-no-reply session arguments)))
 
+(defun printer-form-skip-note (form probe)
+  (when form
+    (let ((actual (getf (print-calibration probe) :format)))
+      (cond ((null actual)
+             "printer byte form unknown: this instance's screen print was not calibrated")
+            ((not (eq form actual))
+             (format nil "printer byte form ~(~A~) is not this terminal's (~(~A~))" form actual))))))
+
 (defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
@@ -1322,11 +1330,15 @@
         (:input (perform-input-block session arguments env))
         (:printer-mark (session-mark-printer session (first arguments)))
         (:expect-printer
-         (destructuring-bind (expectation &key since (timeout-ms 1000)) arguments
-           (multiple-value-bind (bytes available reason) (session-read-printer session since timeout-ms)
-             (values (if available (if (match-input expectation bytes) :pass :fail) :unobservable)
-                     (list :printer :bytes bytes :available available :reason reason)
-                     (list :printer expectation) reason 1))))
+         (destructuring-bind (expectation &key since (timeout-ms 1000) form) arguments
+           (let ((form-note (and (not (eq :unavailable (gethash since (session-printer-marks session))))
+                                 (printer-form-skip-note form (env-probe env)))))
+             (if form-note
+                 (values :no-grid nil nil form-note)
+                 (multiple-value-bind (bytes available reason) (session-read-printer session since timeout-ms)
+                   (values (if available (if (match-input expectation bytes) :pass :fail) :unobservable)
+                           (list :printer :bytes bytes :available available :reason reason)
+                           (list :printer expectation) reason 1))))))
         (:expect-link
          (destructuring-bind (row col &key uri) arguments
            (multiple-value-bind (actual available) (transport-cell-link (session-transport session) row col)

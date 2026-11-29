@@ -293,6 +293,9 @@
                (uiop:string-prefix-p "Library input capability :" part))
            (uiop:string-suffix-p part " is unavailable"))))
 
+(defun printer-form-detail-p (detail)
+  (and (stringp detail) (uiop:string-prefix-p "printer byte form " detail)))
+
 (defun legacy-unobservable-reason (result &optional (subject (result-subject result)))
   (let* ((note (or (result-note result) ""))
          (parts (note-parts note))
@@ -315,6 +318,7 @@
                   (recorded "printer byte observation is unavailable"))
              '(:by-design "This library does not expose a printer or implement Media Copy."))
             ((recorded "printer byte observation is unavailable") '(:no-report-route "printer byte observation is unavailable"))
+            ((find-if #'printer-form-detail-p parts) (list :no-report-route (find-if #'printer-form-detail-p parts)))
             ((or (glyph-result-observation result) (recorded "(:route :glyph)")
                  (and (glyph-check-p) (or (recorded "no route: needs one of :grid")
                                           (uiop:string-prefix-p "checksum route cannot read U+" note)

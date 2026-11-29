@@ -358,7 +358,7 @@
 (define-test e2e-geometry-admission
   :parent e2e
   (t::register-e2e-adapter :test-18t)
-  (t::register-e2e-adapter :st :geometry-policy :cpr-and-winsize)
+  (t::register-e2e-adapter :st :geometry-policy :cpr-and-winsize :session-class 't::iofile-print-session)
   (fail (t::register-e2e-adapter :test-exception :geometry-policy :cpr-and-winsize) t::protocol-error)
   (let ((context (t::make-e2e-context))
         (rectangle '(:x 2 :y 2 :width 800 :height 456 :cell-width 10 :cell-height 19))
@@ -966,6 +966,50 @@
                        ("*printAttributes: 0") ("*printerExtent: false") ("*printRawChars: false")
                        ("*keyboardType: vt220" "*keyboardType: vt220") ("*cursorBlink: false\n*allowSendEvents: true")))
     (fail (t::e2e-xterm-subject-resources (list :xrm resources)) t::protocol-error)))
+
+(define-test e2e-st-and-urxvt-printer-launch
+  :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (with-results-directory (root)
+       (dolist (variant '((:st (:enabled t :sink :io-file :dump :text) "-o" "Unknown printer sink")
+                          (:urxvt (:enabled t :sink :print-pipe :dump :text) "-xrm" "Unknown printer command")))
+         (destructuring-bind (adapter policy flag refusal) variant
+           (let* ((work (merge-pathnames (format nil "~(~A~)/" adapter) root))
+                  (context (t::make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
+                                               :window-class "PrinterTest" :render-profile :m3-static)))
+             (t::e2e-build-x11-policy adapter nil context)
+             (is equal policy (getf (t::e2e-policy-data context) :printer-policy))
+             (if (eq adapter :urxvt)
+                 (is equal (t::media-sha256 (t::e2e-printer-helper-path)) (getf (t::e2e-policy-data context) :printer-helper))
+                 (false (getf (t::e2e-policy-data context) :printer-helper)))
+             (true (t::e2e-printer-adapter-p adapter))
+             (is eq (eq adapter :st) (t::e2e-printer-io-file-p adapter))
+             (let* ((argv (getf (t::e2e-launch-spec adapter nil context '("runner")) :argv))
+                    (sink (namestring (t::e2e-context-value context :xterm-printer)))
+                    (value (second (member flag argv :test #'equal))))
+               (true (probe-file sink))
+               (is = 0 (with-open-file (in sink :element-type '(unsigned-byte 8)) (file-length in)))
+               (is equal (if (eq adapter :st) sink (format nil "URxvt.print-pipe: bash ~A ~A"
+                                                           (uiop:escape-sh-token (namestring (t::e2e-printer-helper-path)))
+                                                           (uiop:escape-sh-token sink)))
+                   value)
+               (is equal (if (eq adapter :st)
+                             '("-o" :printer-sink)
+                             (list "-xrm" :printer-helper (t::media-sha256 (t::e2e-printer-helper-path)) :printer-sink))
+                   (find flag (t::e2e-semantic-launch adapter context) :key (lambda (item) (and (consp item) (first item)))
+                                                                       :test #'equal))
+               (setf (t::e2e-context-value context :launch-prefix)
+                     (substitute (concatenate 'string value "x") value (t::e2e-context-value context :launch-prefix)
+                                 :test #'equal))
+               (fail (t::e2e-semantic-launch adapter context) t::protocol-error)
+               (handler-case (t::e2e-semantic-launch adapter context)
+                 (error (condition) (true (search refusal (princ-to-string condition))))))))))))
+  (dolist (adapter '(:kitty :alacritty :foot :vt100))
+    (false (t::e2e-printer-adapter-p adapter))
+    (is equal '(:enabled nil) (t::e2e-x11-printer-policy adapter)))
+  (is eq 't::iofile-print-session (getf (t::find-e2e-adapter :st) :session-class))
+  (is eq 't::pipe-print-session (getf (t::find-e2e-adapter :urxvt) :session-class)))
 
 (define-test e2e-x11-physical-keypad-identities
   :parent e2e-case-isolation

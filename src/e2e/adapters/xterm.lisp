@@ -638,6 +638,26 @@
             (control-fail "Truncated printer suffix"))
           (list :status :ok :observed (list :bytes bytes :offset size)))))))
 
+(defun e2e-printer-action (adapter context action)
+  (declare (ignore adapter))
+  (e2e-x11-check-window context)
+  (e2e-xterm-printer context action))
+
+(defun e2e-printer-helper-path ()
+  (merge-pathnames "scripts/e2e-printer.sh" (system-root)))
+
+(defun e2e-make-printer-sink (context)
+  (let ((sink (merge-pathnames "printer/sink" (e2e-context-value context :work-directory))))
+    (ensure-directories-exist sink)
+    (with-open-file (out sink :direction :output :if-exists :error) (finish-output out))
+    (setf (e2e-context-value context :xterm-printer) sink)
+    sink))
+
+(defun e2e-printer-command-resource (adapter context)
+  (format nil "~A: bash ~A ~A" (ecase adapter (:xterm "*printerCommand") (:urxvt "URxvt.print-pipe"))
+          (uiop:escape-sh-token (namestring (e2e-printer-helper-path)))
+          (uiop:escape-sh-token (namestring (e2e-context-value context :xterm-printer)))))
+
 (defun e2e-xterm-subject-resources (config)
   (let ((resources (getf config :xrm)) (names nil))
     (dolist (resource resources)
@@ -685,17 +705,12 @@
                           (format nil "*decTerminalID: ~D" (or id 420)))))
     (loop for color in (e2e-policy-value context :palette *e2e-x11-palette*) for n from 0 do
       (push (format nil "*color~D: #~A" n color) resources))
-    (let ((sink (merge-pathnames "printer/sink" (e2e-context-value context :work-directory)))
-          (helper (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
-      (ensure-directories-exist sink)
-      (with-open-file (out sink :direction :output :if-exists :error) (finish-output out))
-      (setf (e2e-context-value context :xterm-printer) sink)
-      (push (format nil "*printerCommand: bash ~A ~A" (uiop:escape-sh-token (namestring helper))
-                    (uiop:escape-sh-token (namestring sink))) resources)
-      (push "*printAttributes: 1" resources)
-      (push "*printerFormFeed: false" resources)
-      (push "*printerExtent: true" resources)
-      (push "*printRawChars: true" resources))
+    (e2e-make-printer-sink context)
+    (push (e2e-printer-command-resource :xterm context) resources)
+    (push "*printAttributes: 1" resources)
+    (push "*printerFormFeed: false" resources)
+    (push "*printerExtent: true" resources)
+    (push "*printRawChars: true" resources)
     (glyph-scaled-launch-resources
      (append resources (when (eq profile :m4-glyph) (list "*forceBoxChars: false" "*fontDoublesize: true"))
              subject-resources))))
@@ -715,7 +730,7 @@
   (e2e-x11-text-rectangle context probe))
 (defmethod e2e-action ((adapter (eql :xterm)) context action)
   (if (member (getf action :kind) '(:printer-mark :printer-read))
-      (progn (e2e-x11-check-window context) (e2e-xterm-printer context action))
+      (e2e-printer-action adapter context action)
       (e2e-x11-action adapter context action)))
 (defmethod e2e-capture ((adapter (eql :xterm)) context request)
   (e2e-x11-capture context request))
@@ -878,16 +893,18 @@
         ((and (eq adapter :foot) (uiop:string-prefix-p "--app-id=" arg))
          (unless (equal (subseq arg 9) (foot-e2e-app-id context)) (control-fail "Unknown foot identity"))
          (push (list "--app-id" :app-id) result))
-        ((and (eq adapter :xterm) (equal arg "-xrm"))
+        ((and (member adapter '(:xterm :urxvt)) (equal arg "-xrm"))
          (let ((resource (pop argv)))
-           (if (uiop:string-prefix-p "*printerCommand:" resource)
-               (let* ((helper (merge-pathnames "scripts/e2e-printer.sh" (system-root)))
-                      (expected (format nil "*printerCommand: bash ~A ~A"
-                                        (uiop:escape-sh-token (namestring helper))
-                                        (uiop:escape-sh-token (namestring (e2e-context-value context :xterm-printer))))))
-                 (unless (equal expected resource) (control-fail "Unknown printer command"))
-                 (push (list "-xrm" :printer-helper (media-sha256 helper) :printer-sink) result))
+           (if (or (uiop:string-prefix-p "*printerCommand:" resource) (uiop:string-prefix-p "URxvt.print-pipe:" resource))
+               (progn
+                 (unless (equal (e2e-printer-command-resource adapter context) resource)
+                   (control-fail "Unknown printer command"))
+                 (push (list "-xrm" :printer-helper (media-sha256 (e2e-printer-helper-path)) :printer-sink) result))
                (push (list "-xrm" resource) result))))
+        ((and (eq adapter :st) (equal arg "-o"))
+         (unless (equal (pop argv) (namestring (e2e-context-value context :xterm-printer)))
+           (control-fail "Unknown printer sink"))
+         (push (list "-o" :printer-sink) result))
         (t (push arg result))))
     (nreverse result)))
 
@@ -918,6 +935,21 @@
 
 (defparameter *e2e-xterm-printer-policy*
   '(:enabled t :attributes 1 :form-feed nil :extent t :raw-chars t))
+
+(defparameter *e2e-printer-policies*
+  (list :xterm *e2e-xterm-printer-policy*
+        :st '(:enabled t :sink :io-file :dump :text)
+        :urxvt '(:enabled t :sink :print-pipe :dump :text)))
+
+(defun e2e-x11-printer-policy (adapter)
+  (or (getf *e2e-printer-policies* adapter) '(:enabled nil)))
+
+(defun e2e-printer-adapter-p (adapter)
+  (getf (e2e-x11-printer-policy adapter) :enabled))
+
+(defun e2e-x11-printer-helper (adapter)
+  (when (member adapter '(:xterm :urxvt))
+    (media-sha256 (e2e-printer-helper-path))))
 
 (defun e2e-x11-template-policy (adapter subject)
   (ecase adapter
@@ -1122,9 +1154,8 @@
                                             :bus '(:scope :private-session :activation nil :address :abstract))
                        :input-policy (list :paste (e2e-x11-paste-policy adapter)
                                            :repeat nil :layout :us :caps-lock nil :num-lock nil)
-                       :printer-policy (if (eq adapter :xterm) *e2e-xterm-printer-policy* '(:enabled nil))
-                       :printer-helper (when (eq adapter :xterm)
-                                         (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
+                       :printer-policy (e2e-x11-printer-policy adapter)
+                       :printer-helper (e2e-x11-printer-helper adapter)
                        :helper-pins helpers)))
       (setf data (e2e-portable-policy-data (e2e-pin-glyph-profile data context))
             (e2e-context-value context :render-policy)
@@ -1176,8 +1207,10 @@
                  (equal (getf render :display) '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil
                                                 :authentication :private-cookie :reset nil :lease :exclusive))
                  (equal (getf render :bus) '(:scope :private-session :activation nil :address :abstract))
-                 (equal printer (if (eq adapter :xterm) *e2e-xterm-printer-policy* '(:enabled nil)))
-                 (if (eq adapter :xterm) (sha256-string-p (getf data :printer-helper)) (null (getf data :printer-helper))))
+                 (equal printer (e2e-x11-printer-policy adapter))
+                 (if (e2e-x11-printer-helper adapter)
+                     (sha256-string-p (getf data :printer-helper))
+                     (null (getf data :printer-helper))))
       (control-fail "Unsupported or incomplete typed X11 policy"))
     (let ((palette (getf data :palette)) (fonts (getf data :font-files)))
       (unless (and (proper-list-p palette) (= 16 (length palette))
@@ -1243,8 +1276,8 @@
                            :render-policy (list :files (e2e-semantic-files adapter context)
                                                 :insets (e2e-context-value context :insets))
                            :input-policy (list :paste (if wayland :shift-insert (e2e-context-value context :x11-paste)) :repeat nil)
-                           :printer-policy (if (eq adapter :xterm) *e2e-xterm-printer-policy* '(:enabled nil))
-                           :printer-helper (when (eq adapter :xterm) (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
+                           :printer-policy (e2e-x11-printer-policy adapter)
+                           :printer-helper (e2e-x11-printer-helper adapter)
                            :helper-pins helpers :window-class (e2e-context-value context :window-class)
                            :work-root (namestring work))))
            (lock (com.inuoe.jzon:parse (merge-pathnames "flake.lock" (system-root))))
