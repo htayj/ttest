@@ -867,6 +867,21 @@
                              (namestring root))
                        :output *standard-output* :error-output *error-output* :ignore-error-status t)))))
 
+(define-test e2e-calibration-child-follows-parent-runtime
+  :parent e2e
+  (let* ((context (t::make-e2e-context :work-directory #p"/work/"))
+         (root (namestring (t::system-root)))
+         (prefix (list "bash" (concatenate 'string root "scripts/e2e-child.sh")
+                       "/work/child.exit" "/work/child.stderr" "--")))
+    (let ((t::*core-helper-store* nil))
+      (let ((argv (t::e2e-calibration-child-argv context)))
+        (is equal prefix (subseq argv 0 5))
+        (is equal "sbcl" (sixth argv))
+        (is equal "(ttest::e2e-calibration-child)" (car (last argv)))))
+    (let ((t::*core-helper-store* "/nix/store/0-ttest-core"))
+      (is equal (append prefix (list "/nix/store/0-ttest-core/bin/ttest-core" root "--calibration-child"))
+          (t::e2e-calibration-child-argv context)))))
+
 (define-test e2e-matrix-manifest-contract
   :parent e2e
   (is = 0 (nth-value 2

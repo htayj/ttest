@@ -56,8 +56,10 @@
                properties)
       (make-unicode-width-tables :properties properties :root root))))
 
+(defvar *unicode-width-tables-loader* 'load-unicode-width-tables)
+
 (defun default-unicode-width-tables ()
-  (or *unicode-width-tables* (setf *unicode-width-tables* (load-unicode-width-tables))))
+  (or *unicode-width-tables* (setf *unicode-width-tables* (funcall *unicode-width-tables-loader*))))
 
 (defun unicode-property-p (code property tables)
   (let* ((ranges (gethash property (unicode-width-tables-properties tables)))

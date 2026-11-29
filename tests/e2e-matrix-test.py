@@ -121,5 +121,20 @@ class ManifestTests(unittest.TestCase):
                 load(watchdog=bad)
 
 
+class MatrixEnvironmentTests(unittest.TestCase):
+    def test_shell_environment_is_loaded_without_operator_display(self):
+        for profile, prefix in ((None, [str(scripts / 'dev-env'), '--']),
+                                (pathlib.Path('/pinned'), ['nix', 'develop', '--offline', '/pinned', '-c'])):
+            with mock.patch.dict(os.environ, {'PATH': '/caller', 'DISPLAY': ':0'}, clear=True), \
+                 mock.patch('subprocess.check_output', return_value=b'PATH=/pinned\0TEST=a=b\n\0DISPLAY=:1\0') as run:
+                self.assertEqual(matrix['matrix_environment'](profile), {'PATH': '/pinned', 'TEST': 'a=b\n'})
+                run.assert_called_once_with([*prefix, 'env', '-0'], cwd=scripts.parent, env={'PATH': '/caller'})
+
+    def test_shell_failure_does_not_return_an_ambient_environment(self):
+        with mock.patch('subprocess.check_output', side_effect=subprocess.CalledProcessError(1, 'nix')):
+            with self.assertRaises(subprocess.CalledProcessError):
+                matrix['matrix_environment'](None)
+
+
 if __name__ == '__main__':
     unittest.main()

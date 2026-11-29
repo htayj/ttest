@@ -1546,12 +1546,17 @@
           :cell-size (list cw ch) :crop (list (getf rect :x) (getf rect :y) (* 80 cw) (* 24 ch)))))
 
 (defun e2e-calibration-child-argv (context)
-  (let ((work (e2e-context-value context :work-directory)))
-    (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
-          (namestring (merge-pathnames "child.exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"
-          "sbcl" "--noinform" "--non-interactive" "--eval" "(require :asdf)"
-          "--eval" (format nil "(asdf:load-asd ~S)" (merge-pathnames "ttest.asd" (system-root)))
-          "--eval" "(asdf:load-system :ttest/e2e)" "--eval" "(ttest::e2e-calibration-child)")))
+  (let ((work (e2e-context-value context :work-directory))
+        (root (system-root)))
+    (append (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" root))
+                  (namestring (merge-pathnames "child.exit" work))
+                  (namestring (merge-pathnames "child.stderr" work)) "--")
+            (if *core-helper-store*
+                (list (concatenate 'string *core-helper-store* "/bin/ttest-core")
+                      (namestring root) "--calibration-child")
+                (list "sbcl" "--noinform" "--non-interactive" "--eval" "(require :asdf)"
+                      "--eval" (format nil "(asdf:load-asd ~S)" (merge-pathnames "ttest.asd" root))
+                      "--eval" "(asdf:load-system :ttest/e2e)" "--eval" "(ttest::e2e-calibration-child)")))))
 
 (defun e2e-serve-calibration (adapter context process independent)
   (let ((work (e2e-context-value context :work-directory))
