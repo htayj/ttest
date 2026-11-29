@@ -1223,3 +1223,87 @@
               (is equal '(1 2 0 1) counts)
               (is = 0 more)
               (false (search "not counted" markdown)))))))))
+
+(define-test retained-plan-b2-cards
+  :parent "site"
+  (let* ((root (t::system-root))
+         (index (merge-pathnames "results/acquisitions.lisp" root)))
+    (when (probe-file index)
+      (let* ((catalog (t::load-catalog root))
+             (documents (t::acquisition-documents catalog root))
+             (paste (t::render-markdown (cdr (assoc "xterm--bracketed-paste" documents :test #'equal))
+                                       '("results" "matrix")))
+             (engine (t::render-markdown (cdr (assoc "ghostty-vt--dec-vt320" documents :test #'equal))
+                                         '("results" "matrix")))
+             (persona (t::render-markdown (cdr (assoc "xterm--xterm-terminal" documents :test #'equal))
+                                          '("results" "matrix")))
+             (engine-run (t::read-run (merge-pathnames "results/ghostty-vt/pairs/2026-11-28T213538Z-f40d/run.lisp" root)))
+             (native-run (t::read-run (merge-pathnames "results/xterm/pairs/2026-11-28T172124Z-0c4e/run.lisp" root))))
+        (false (search " · repeat:" paste) "xterm--bracketed-paste: unchanged input is not a diff")
+        (is = 1 (count-matches "Leaving pasted text unmarked" paste)
+            "xterm--bracketed-paste: a case does not recur in an older scope")
+        (false (search "2026-11-16T232426Z-08f7" paste) "xterm--bracketed-paste: only the newest pair supplies these cases")
+        (false (search "could not be read back from it" (format nil "~{~A~}" (t::route-sentences (t::run-capture-info engine-run))))
+               "ghostty-vt/dec-vt320: direct grid observation does not need checksums")
+        (is string= "xterm-terminal" (t::run-standard-id native-run))
+        (is eq :declared (t::run-claim-role native-run catalog) "xterm/xterm-terminal: the default persona is a native claim")
+        (false (search "(:route " engine) "ghostty-vt--dec-vt320: render route notes as text")
+        (false (search "visual-unconfirmed" paste) "xterm--bracketed-paste: snapshots are not golden regressions")
+        (true (some (lambda (line) (and (search "decstr-resets-character-sets" line) (search "visual-unconfirmed" line)))
+                    (uiop:split-string persona :separator '(#\Newline)))
+              "xterm--xterm-terminal: a golden case without a usable baseline stays visual-unconfirmed")))))
+
+(define-test acquisition-winners-keep-unique-older-cases
+  :parent "site"
+  (with-results-directory (root)
+    (let* ((catalog (report-catalog))
+           (cup "ecma-48/cursor/cup") (cpr "ecma-48/reports/cpr-reply")
+           (old-id "2026-11-20T000000Z-aaaa") (new-id "2026-11-21T000000Z-bbbb")
+           (old (report-save-pair root (report-keep-behaviours (report-run catalog "xterm-102" old-id) cup cpr)))
+           (new (report-save-pair root (report-keep-behaviours (report-run catalog "xterm-102" new-id) cup)))
+           (selected nil))
+      (t::write-data-forms (list old new) (merge-pathnames "results/acquisitions.lisp" root))
+      (t::map-newest-acquisitions
+       root (lambda (path run repeat purpose cases)
+              (declare (ignore path repeat purpose))
+              (loop for id being the hash-keys of cases
+                    do (push (cons (t::result-behaviour-id (find id (t::run-results run) :key #'t::result-test-id :test #'equal))
+                                   (t::run-id run))
+                             selected))))
+      (true selected)
+      (dolist (case selected)
+        (is string= (if (equal (car case) cup) new-id old-id) (cdr case)))
+      (is equal (sort (remove-duplicates (mapcar #'car selected) :test #'equal) #'string<)
+          (list cup cpr)))))
+
+(define-test acquisition-display-details
+  :parent "site"
+  (let ((input '(:input :outcome :pass :actual #(97) :delivery (:window 42))))
+    (true (t::same-acquisition-observation-p input '(:input :outcome :pass :actual #(97) :delivery (:window 43))))
+    (false (t::same-acquisition-observation-p input '(:input :outcome :pass :actual #(98))))
+    (false (t::same-acquisition-observation-p input '(:input :outcome :fail :actual #(97))))
+    (false (t::same-acquisition-observation-p '(:input :outcome :fail :actual #(97) :reason "timed out")
+                                              '(:input :outcome :fail :actual #(97) :reason "child exited"))))
+  (is string= "Readback: screen grid attributes and cursor position report (CPR) unavailable; kept note"
+      (t::readable-result-note "(:route (:grid-attributes :cpr)) unavailable; kept note"))
+  (let ((result (t::make-result :outcome :pass :conformance '(:outcome :pass :tier 1)
+                                :visual '((:outcome :visual-unconfirmed :tier 4 :snapshot "demo")))))
+    (is string= "pass" (t::acquisition-outcome result))
+    (setf (t::result-visual result) '((:outcome :visual-unconfirmed :tier 4 :snapshot "demo" :baseline (:environment-id "fixture"))))
+    (is string= "pass · visual-unconfirmed" (t::acquisition-outcome result))
+    (setf (t::result-visual result) '((:snapshot "demo" :outcome :visual-unconfirmed :tier 4 :method :rgba-exact
+                                       :reason "Baseline or capture unavailable, incompatible or invalid; no visual verdict.")
+                                      (:snapshot "demo" :outcome :visual-unconfirmed :tier 4)))
+    (is string= "pass · visual-unconfirmed" (t::acquisition-outcome result))))
+
+(define-test no-contradictory-checksum-bullet
+  :parent "site"
+  (let ((unanswered "The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums."))
+    (dolist (backend '(:ghostty-vt :common-term-engine))
+      (false (some (lambda (sentence) (search "DECRQCRA" sentence))
+                   (t::route-sentences (list :backend backend :probe '(:decrqcra (:calibrated)))))))
+    (dolist (route '(:print :pane))
+      (true (member unanswered (t::route-sentences (list :backend :tty :probe (list :decrqcra :unanswered route :calibrated)))
+                    :test #'equal)))
+    (false (member unanswered (t::route-sentences '(:backend :tty :probe (:decrqcra :unanswered :print :uncalibrated)))
+                   :test #'equal))))
