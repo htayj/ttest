@@ -8,6 +8,8 @@ The newest results recorded outcomes for 30 behaviours: 28 pass, 2 unobservable.
 
 Scope: declared claim.
 
+This card covers 30 of the 49 behaviours in [kitty terminal protocol extensions](../../library/README.md#kitty). The other 19 have not been run on kitty in an isolated X11 window for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -8,6 +8,8 @@ The newest results recorded outcomes for 1 behaviour: 1 pass.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 1 of the 51 behaviours in [ECMA-48 Control Functions for Coded Character Sets (5th edition)](../../library/README.md#ecma-48). The other 50 have not been run on common-term in an isolated X11 window for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

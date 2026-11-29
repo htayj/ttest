@@ -8,6 +8,8 @@ The newest results recorded outcomes for 70 behaviours: 68 pass, 2 unobservable.
 
 Scope: declared claim.
 
+This card covers 70 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other one has not been run on xterm acting as a VT420 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

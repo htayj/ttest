@@ -2,11 +2,13 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 30 behaviours: 29 pass, 1 unobservable.
+The newest results counted 35 behaviours: 29 pass, 5 fail, 1 unobservable. 3 more were measured only in part and are not counted.
 
 <sub>ttest scorecard · terminal `kitty` 0.50.0 · standard `kitty-terminal`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
+
+This card covers 35 of the 49 behaviours in [kitty, the terminal](../../library/made-of.md#kitty-terminal). 3 more were measured only in part and are not counted. The remaining 11 have not been run on kitty in an isolated X11 window for this card. For 7 of those, the overview's score for this column† uses results this terminal recorded for other targets; see [how that score is put together](../../library/targets/kitty-terminal/kitty.md).
 
 ## Summary
 
@@ -20,7 +22,7 @@ Scope: cross-check only; this terminal does not declare this claim.
 | ✅ pass | [Turning off selected keyboard settings](#kitty-keyboard-protocol-keyboard-clear-selected-flags) | A program can turn off selected keyboard features without disturbing the others. |
 | ✅ pass | [Telling Control-I apart from Tab](#kitty-keyboard-protocol-keyboard-disambiguated-control-i) | Control-I and Tab usually send the same character. |
 | ✅ pass | [Telling Escape apart from the start of a command](#kitty-keyboard-protocol-keyboard-disambiguated-escape) | An Escape key can otherwise look like the beginning of a terminal command. |
-| ❔ unobservable | [Codes for keys that do not type text](#kitty-keyboard-protocol-keyboard-functional-key-codes) | With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. |
+| ❔ unobservable<sub> · not counted: the runs did not measure every required step</sub> | [Codes for keys that do not type text](#kitty-keyboard-protocol-keyboard-functional-key-codes) | With ambiguous key encodings turned off, the terminal sends the defined code for each function, navigation, editing or media key. |
 | ✅ pass | [Keeping function-key endings distinct](#kitty-keyboard-protocol-keyboard-functional-key-table) | Not every key report ends in the letter u. |
 | ✅ pass | [Keeping main and alternate screen settings separate](#kitty-keyboard-protocol-keyboard-independent-screen-stacks) | A full-screen program has its own saved keyboard settings, separate from the normal screen. |
 | ❌ fail | [The number pad can report its own keys](#kitty-keyboard-protocol-keyboard-keypad-distinct-identity) | The same number-pad key can type a number or act as navigation. |
@@ -28,9 +30,9 @@ Scope: cross-check only; this terminal does not declare this claim.
 | ✅ pass | [Keeping Enter usable with disambiguation](#kitty-keyboard-protocol-keyboard-legacy-enter-exception) | Making ambiguous shortcuts distinct should still let Enter submit a command. |
 | ❌ fail | [Arrow keys in normal mode](#kitty-keyboard-protocol-keyboard-legacy-functional-cursor-keys) | Without enhanced key reporting, the arrow, Home and End keys send cursor commands. |
 | ❌ fail | [Traditional function-key reports](#kitty-keyboard-protocol-keyboard-legacy-functional-f1-f12) | The twelve function keys send short legacy reports. |
-| ❔ unobservable | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. |
+| ❔ unobservable<sub> · not counted: the runs did not measure every required step</sub> | [Typing with the keypad in legacy mode](#kitty-keyboard-protocol-keyboard-legacy-keypad-equivalence) | In legacy mode, keypad 4 with Num Lock on should type the same character as the 4 on the top row. |
 | ❌ fail | [Caps Lock and Num Lock in key reports](#kitty-keyboard-protocol-keyboard-lock-modifier-bits) | An escape-code report can name the active locks. |
-| ❔ unobservable | [When a modifier reports itself](#kitty-keyboard-protocol-keyboard-modifier-as-key) | Tapping a modifier is normally silent. |
+| ❔ unobservable<sub> · not counted: the runs did not measure every required step</sub> | [When a modifier reports itself](#kitty-keyboard-protocol-keyboard-modifier-as-key) | Tapping a modifier is normally silent. |
 | ✅ pass | [Combining Shift and Control in a key report](#kitty-keyboard-protocol-keyboard-modifier-mask) | A key report can identify several held modifier keys together. |
 | ✅ pass | [Restoring several saved settings at once](#kitty-keyboard-protocol-keyboard-multi-pop) | A program can discard several temporary keyboard settings in one operation. |
 | ✅ pass | [Restoring nested keyboard settings in order](#kitty-keyboard-protocol-keyboard-nested-stack) | Programs can save settings inside other temporary settings, like putting one bookmark inside another. |
@@ -384,7 +386,7 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 - Test *kp-enter*: expected the terminal to send `ESC [ 5 7 3 6 0 ; 1 2 9 u + ESC [ 5 7 4 1 4 ; 1 2 9 u + ESC [ 5 7 3 6 0 u`; it sent `ESC [ 5 7 3 6 0 u + ESC [ 5 7 4 1 4 ; 1 2 9 u + ESC [ 5 7 3 6 0 ; 1 2 9 u`
 - Test *kp-equal*: expected the terminal to send `ESC [ 5 7 3 6 0 ; 1 2 9 u + ESC [ 5 7 4 1 5 ; 1 2 9 u + ESC [ 5 7 3 6 0 u`; it sent `ESC [ 5 7 3 6 0 u + ESC [ 5 7 4 1 5 ; 1 2 9 u + ESC [ 5 7 3 6 0 ; 1 2 9 u`
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
 Rows expected: 18. Stimuli admitted: 102. Stimuli proven delivered: 102. Rows matched: 0.
 
@@ -439,7 +441,7 @@ Application cursor mode changes the bytes of plain arrow, Home and End keys, but
 - Test *home*: expected the terminal to send `ESC [ 1 ; 6 H`; it sent nothing
 - Test *end*: expected the terminal to send `ESC [ 1 ; 6 F`; it sent nothing
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
 Rows expected: 6. Stimuli admitted: 30. Stimuli proven delivered: 30. Rows matched: 0.
 
@@ -510,7 +512,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 - Test *home*: expected the terminal to send `ESC [ 1 ; 6 H`; it sent nothing
 - Test *end*: expected the terminal to send `ESC [ 1 ; 6 F`; it sent nothing
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
 Rows expected: 6. Stimuli admitted: 30. Stimuli proven delivered: 30. Rows matched: 0.
 
@@ -563,7 +565,7 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 - Test *f9*: the test could not confirm delivery of the input this check needs
 - Test *f12*: the test could not confirm delivery of the input this check needs
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
 Rows expected: 12. Stimuli admitted: 66. Stimuli proven delivered: 62. Rows matched: 0.
 
@@ -639,7 +641,7 @@ An escape-code report can name the active locks. A regular text key can still ty
 - Test *num-lock*: expected the terminal to send `ESC [ 5 7 3 6 0 ; 1 2 9 u + ESC [ 9 7 ; 1 2 9 u + ESC [ 5 7 3 6 0 u`; it sent `ESC [ 5 7 3 6 0 u + ESC [ 9 7 ; 1 2 9 u + ESC [ 5 7 3 6 0 ; 1 2 9 u`
 - Test *caps-lock-and-num-lock*: expected the terminal to send `ESC [ 5 7 3 5 8 ; 6 5 u + ESC [ 5 7 3 6 0 ; 1 9 3 u + ESC [ 9 7 ; 1 9 3 u + ESC [ 5 7 3 6 0 ; 6 5 u + ESC [ 5 7 3 5 8 u`; it sent `ESC [ 5 7 3 5 8 u + ESC [ 5 7 3 6 0 ; 6 5 u + ESC [ 9 7 ; 1 9 3 u + ESC [ 5 7 3 6 0 ; 1 9 3 u + ESC [ 5 7 3 5 8 ; 6 5 u`
 
-The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
+The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail.
 
 Rows expected: 3. Stimuli admitted: 12. Stimuli proven delivered: 12. Rows matched: 0.
 
@@ -1247,10 +1249,10 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-terminal | 100% (29/29) | 96.7% (29/30) | 30 | 29 | 0 | 0 | 0 | 1 | 0 | 0 |
+| kitty-terminal | 85.3% (29/34) | 97.1% (34/35) | 35 | 29 | 5 | 0 | 0 | 1 | 0 | 0 |
 | kitty-terminal (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | kitty (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| kitty-keyboard-protocol (own) | 100% (20/20) | 100% (20/20) | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| kitty-keyboard-protocol (own) | 80% (20/25) | 100% (25/25) | 25 | 20 | 5 | 0 | 0 | 0 | 0 | 0 |
 | kitty-graphics-protocol (own) | — (7/7, n<10) | 87.5% (7/8) | 8 | 7 | 0 | 0 | 0 | 1 | 0 | 0 |
 
 ### Where these results come from

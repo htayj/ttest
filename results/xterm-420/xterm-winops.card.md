@@ -6,6 +6,8 @@ The newest results recorded outcomes for 4 behaviours: 4 pass.
 
 <sub>ttest scorecard · terminal `xterm-420` 412 · standard `xterm-winops`</sub>
 
+This card covers all 4 behaviours in [XTWINOPS window manipulation (CSI Ps;Ps;Ps t)](../../library/README.md#xterm-winops).
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -6,6 +6,8 @@ The newest results recorded outcomes for 4 behaviours: 4 unsupported.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm-winops`</sub>
 
+This card covers all 4 behaviours in [XTWINOPS window manipulation (CSI Ps;Ps;Ps t)](../../library/README.md#xterm-winops).
+
 ## Summary
 
 | outcome | behaviour | what it means |

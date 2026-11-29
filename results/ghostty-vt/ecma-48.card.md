@@ -6,6 +6,8 @@ The newest results recorded outcomes for 51 behaviours: 50 pass, 1 fail.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `ecma-48`</sub>
 
+This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Character Sets (5th edition)](../../library/README.md#ecma-48).
+
 ## Summary
 
 | outcome | behaviour | what it means |

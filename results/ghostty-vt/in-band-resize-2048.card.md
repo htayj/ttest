@@ -6,6 +6,8 @@ The newest results recorded outcomes for 5 behaviours: 3 pass, 2 fail.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `in-band-resize-2048`</sub>
 
+This card covers all 5 behaviours in [In-band window resize notifications (DEC 2048)](../../library/README.md#in-band-resize-2048).
+
 ## Summary
 
 | outcome | behaviour | what it means |

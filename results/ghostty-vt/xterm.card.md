@@ -6,6 +6,8 @@ The newest results recorded outcomes for 70 behaviours: 45 pass, 8 fail, 16 unsu
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm`</sub>
 
+This card covers 70 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other one has not been run on libghostty-vt, Ghostty's terminal library (no window) for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

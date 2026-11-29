@@ -6,6 +6,8 @@ The newest results recorded outcomes for 10 behaviours: 8 pass, 2 unobservable.
 
 <sub>ttest scorecard · terminal `terminal-simulator-vt100` 0-unstable-2024-03-03 · standard `dec-vt52`</sub>
 
+This card covers all 10 behaviours in [DEC VT52 DECscope](../../library/README.md#dec-vt52).
+
 ## Summary
 
 | outcome | behaviour | what it means |

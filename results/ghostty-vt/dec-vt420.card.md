@@ -8,6 +8,8 @@ The newest results recorded outcomes for 219 behaviours: 130 pass, 43 fail, 9 un
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 218 of the 220 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420). The other 2 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 219 recorded outcomes in all, including 1 for behaviours outside this standard.
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -8,6 +8,8 @@ The newest results recorded outcomes for 5 behaviours: 2 fail, 3 unobservable.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers all 5 behaviours in [In-band window resize notifications (DEC 2048)](../../library/README.md#in-band-resize-2048).
+
 ## Summary
 
 | outcome | behaviour | what it means |

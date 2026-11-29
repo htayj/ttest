@@ -8,6 +8,8 @@ The newest results recorded outcomes for 7 behaviours: 5 pass, 1 fail, 1 unobser
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 grapheme clustering)](../../library/README.md#terminal-unicode-core).
+
 ## Summary
 
 | outcome | behaviour | what it means |

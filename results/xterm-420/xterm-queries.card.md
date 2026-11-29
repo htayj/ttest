@@ -8,6 +8,8 @@ The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 Scope: declared claim.
 
+This card covers all 5 behaviours in [XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM)](../../library/README.md#xterm-queries).
+
 ## Summary
 
 | outcome | behaviour | what it means |

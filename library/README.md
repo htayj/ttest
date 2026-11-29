@@ -8,6 +8,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## ECMA-48 Control Functions for Coded Character Sets (5th edition) <sub>`ecma-48`</sub>
 
+ECMA-48 Control Functions for Coded Character Sets (5th edition) has 51 behaviours, all of its own, listed below. 3 more listed below apply only to some versions or settings and are not in that count.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Starting a new line in retained text](ecma-48/controls/lf-ends-retained-line/README.md) <sub>`ecma-48/controls/lf-ends-retained-line` · draft</sub> | A line feed divides the retained text into two lines. | — |
@@ -69,6 +71,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) <sub>`ecma-35`</sub>
 
+ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition) has 8 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Switching the main character set](ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md) <sub>`ecma-35/designation/scs-into-g0-takes-effect-at-once` · Awaiting re-verification (recorded: verified-provisional)</sub> | A terminal has a few slots for character sets, and the one in use for ordinary text is called G0. | Genuine VT100 firmware (emulated) |
@@ -83,6 +87,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="dec-vt52"></a>
 
 ## DEC VT52 DECscope <sub>`dec-vt52`</sub>
+
+DEC VT52 DECscope has 10 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -100,6 +106,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="dec-vt100"></a>
 
 ## DEC VT100 (strict; AVO optional) <sub>`dec-vt100`</sub>
+
+DEC VT100 (strict; AVO optional) has 109 behaviours in all: 59 of its own, listed below, and 50 it takes from [ECMA-48](README.md#ecma-48) (32), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 109.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -167,6 +175,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>
 
+DEC VT102 (DEC Level 1) has 127 behaviours in all: 16 of its own, listed below, and 111 it takes from [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 127.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Deleting more characters than the line has left](dec-vt102/edit/dch-clamps-at-line-end/README.md) <sub>`dec-vt102/edit/dch-clamps-at-line-end` · Awaiting re-verification (recorded: verified)</sub> | A program can ask the terminal to delete characters at the cursor and pull the rest of the line left. | xterm acting as a VT102 (stand-in) |
@@ -189,6 +199,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="dec-vt220"></a>
 
 ## DEC VT220 (DEC Level 2) <sub>`dec-vt220`</sub>
+
+DEC VT220 (DEC Level 2) has 162 behaviours in all: 33 of its own, listed below, and 129 it takes from [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (39), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 162.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -230,6 +242,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## DEC VT320 (DEC Level 3) <sub>`dec-vt320`</sub>
 
+DEC VT320 (DEC Level 3) has 183 behaviours in all: 22 of its own, listed below, and 161 it takes from [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (39), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 183.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Two ways to switch the keypad](dec-vt320/keyboard/decnkm-selects-keypad-encoding/README.md) <sub>`dec-vt320/keyboard/decnkm-selects-keypad-encoding` · draft · documented</sub> | The numeric-keypad mode selects the same application and numeric reports as the older keypad commands. | xterm acting as a VT320 (stand-in) (not captured yet) |
@@ -258,6 +272,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="dec-vt420"></a>
 
 ## DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub>
+
+DEC VT420 (DEC Level 4) has 220 behaviours in all: 36 of its own, listed below, and 184 it takes from [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (42), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 220.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -302,6 +318,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
 
+DEC VT520 / VT525 (DEC Level 5) has 240 behaviours in all: 13 of its own, listed below, and 227 it takes from [VT420](README.md#dec-vt420) (34), [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (51), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 240.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Changing the colours of ordinary text (VT525)](dec-vt520/colour/decac-assigns-normal-text-colours/README.md) <sub>`dec-vt520/colour/decac-assigns-normal-text-colours` · draft · documented</sub> | The colour VT525 lets a program choose which two colours ordinary text uses, the letters and the background behind them, out of its sixteen colours. | xterm acting as a VT520 (stand-in) (not captured yet) |
@@ -322,6 +340,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## XTerm extensions (xterm-originated control functions, modes and protocols) <sub>`xterm`</sub>
 
+XTerm extensions (xterm-originated control functions, modes and protocols) has 71 behaviours in all: 7 of its own, listed below, and 64 it takes from [xterm mouse](README.md#xterm-mouse) (13), [xterm keys](README.md#xterm-modified-keys) (5), [bracketed paste](README.md#bracketed-paste) (3), [OSC 52 clipboard](README.md#osc-52-clipboard) (1), [xterm colours](README.md#xterm-color-control) (3), [256/true colour](README.md#xterm-extended-sgr-color) (3), [alt screen](README.md#xterm-alt-screen) (6), [titles](README.md#xterm-title) (4), [xterm queries](README.md#xterm-queries) (5), [window ops](README.md#xterm-winops) (4), [ECMA-48](README.md#ecma-48) (9) and [ECMA-35](README.md#ecma-35) (8). A scorecard for this standard can show results for any of the 71.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Three numbers in xterm's model and version answer](xterm/queries/da2-has-three-parameters/README.md) <sub>`xterm/queries/da2-has-three-parameters` · verified</sub> | A program can ask xterm which model it is imitating and which version it runs. | Native xterm in an isolated X11 window |
@@ -335,6 +355,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="xterm-mouse"></a>
 
 ## XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) <sub>`xterm-mouse`</sub>
+
+XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll) has 13 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -356,6 +378,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) <sub>`xterm-modified-keys`</sub>
 
+XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys) has 5 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Spelling out Control-1](xterm-modified-keys/encoding/modify-other-keys-level-one/README.md) <sub>`xterm-modified-keys/encoding/modify-other-keys-level-one` · verified</sub> | The program selects xterm keyboard level 1 and its usual report format. | Native xterm in an isolated X11 window |
@@ -368,6 +392,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## Bracketed paste (DECSET 2004) and xterm readline paste modes <sub>`bracketed-paste`</sub>
 
+Bracketed paste (DECSET 2004) and xterm readline paste modes has 3 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Marking pasted text](bracketed-paste/events/paste-wraps-when-enabled/README.md) <sub>`bracketed-paste/events/paste-wraps-when-enabled` · verified</sub> | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. | Native xterm in an isolated X11 window |
@@ -378,6 +404,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## OSC 52 Manipulate Selection Data <sub>`osc-52-clipboard`</sub>
 
+OSC 52 Manipulate Selection Data has 1 behaviour of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Copying to the clipboard from a program, and reading it back](osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) <sub>`osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection` · Awaiting re-verification (recorded: verified)</sub> | A program running in the terminal, even on another computer over ssh, can put text on the desktop's clipboard by sending it through the terminal, so that copying in a remote editor lands in the local clipboard. | xterm acting as a VT420 |
@@ -385,6 +413,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="xterm-color-control"></a>
 
 ## XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) <sub>`xterm-color-control`</sub>
+
+XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS) has 3 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -396,6 +426,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## Indexed (88/256) and direct-colour SGR 38/48 <sub>`xterm-extended-sgr-color`</sub>
 
+Indexed (88/256) and direct-colour SGR 38/48 has 3 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Picking text and background colours from a 256-colour palette](xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour/README.md) <sub>`xterm-extended-sgr-color/colour/sgr-38-5-selects-indexed-colour` · Awaiting re-verification (recorded: verified)</sub> | The original colour codes offer only eight colours. | xterm acting as a VT420 |
@@ -405,6 +437,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="xterm-alt-screen"></a>
 
 ## XTerm alternate screen buffer (47, 1046-1049, ED 3) <sub>`xterm-alt-screen`</sub>
+
+XTerm alternate screen buffer (47, 1046-1049, ED 3) has 6 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -419,6 +453,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## XTerm window and icon titles (OSC 0/1/2, title stack, title modes) <sub>`xterm-title`</sub>
 
+XTerm window and icon titles (OSC 0/1/2, title stack, title modes) has 4 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Setting the window title](xterm-title/title/osc-two-sets-window-title/README.md) <sub>`xterm-title/title/osc-two-sets-window-title` · Awaiting re-verification (recorded: verified-provisional)</sub> | A program can give the terminal window a title, the text the desktop shows in the window's title bar and task list. | xterm acting as a VT420 |
@@ -429,6 +465,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="xterm-queries"></a>
 
 ## XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) <sub>`xterm-queries`</sub>
+
+XTerm identification and state queries (XTGETTCAP, XTVERSION, XTREPORTSGR, XTCHECKSUM) has 5 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -442,6 +480,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## XTWINOPS window manipulation (CSI Ps;Ps;Ps t) <sub>`xterm-winops`</sub>
 
+XTWINOPS window manipulation (CSI Ps;Ps;Ps t) has 4 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Asking how many rows and columns the screen has](xterm-winops/winops/xtwinops-18-reports-text-area-in-characters/README.md) <sub>`xterm-winops/winops/xtwinops-18-reports-text-area-in-characters` · Awaiting re-verification (recorded: verified-provisional)</sub> | A program can ask the terminal how many rows and columns of text fit on the screen, and the terminal answers with the two numbers. | xterm acting as a VT420 |
@@ -453,6 +493,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## kitty terminal protocol extensions <sub>`kitty`</sub>
 
+kitty terminal protocol extensions has 49 behaviours in all: 2 of its own, listed below, and 47 it takes from [kitty keyboard](README.md#kitty-keyboard-protocol) (39) and [kitty graphics](README.md#kitty-graphics-protocol) (8). A scorecard for this standard can show results for any of the 49.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Turning off bold without turning off faint](kitty/sgr/sgr-221-resets-only-bold/README.md) <sub>`kitty/sgr/sgr-221-resets-only-bold` · verified · documented</sub> | Bold makes text heavier and faint makes it dimmer. | kitty in an isolated X11 window |
@@ -461,6 +503,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="kitty-keyboard-protocol"></a>
 
 ## kitty comprehensive keyboard protocol (CSI u progressive enhancement) <sub>`kitty-keyboard-protocol`</sub>
+
+kitty comprehensive keyboard protocol (CSI u progressive enhancement) has 39 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -508,6 +552,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## kitty terminal graphics protocol (APC G) <sub>`kitty-graphics-protocol`</sub>
 
+kitty terminal graphics protocol (APC G) has 8 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Red, green and blue squares at the labelled positions](kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md) <sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · draft</sub> | Programs can draw pictures at the text cursor. | kitty in an isolated X11 window (not captured yet) |
@@ -523,6 +569,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## Synchronized output (DEC private mode 2026) <sub>`synchronized-output-2026`</sub>
 
+Synchronized output (DEC private mode 2026) has 3 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Remembering the screen-update switch](synchronized-output-2026/modes/sync-mode-is-stored/README.md) <sub>`synchronized-output-2026/modes/sync-mode-is-stored` · draft</sub> | Programs can briefly hold visible updates while drawing. | Ghostty GUI in an isolated X11 window (stand-in) (not captured yet) |
@@ -532,6 +580,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="in-band-resize-2048"></a>
 
 ## In-band window resize notifications (DEC 2048) <sub>`in-band-resize-2048`</sub>
+
+In-band window resize notifications (DEC 2048) has 5 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -545,6 +595,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## OSC 8 hyperlinks <sub>`osc8-hyperlinks`</sub>
 
+OSC 8 hyperlinks has 5 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Closing a link twice leaves ordinary text](osc8-hyperlinks/cells/close-already-closed/README.md) <sub>`osc8-hyperlinks/cells/close-already-closed` · draft</sub> | The demo closes the link setting twice, then prints X. | libghostty-vt, Ghostty's terminal library (no window) (stand-in) (not captured yet) |
@@ -556,6 +608,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="wcwidth-spec"></a>
 
 ## wcwidth specification (python-wcwidth, measured by ucs-detect) <sub>`wcwidth-spec`</sub>
+
+wcwidth specification (python-wcwidth, measured by ucs-detect) has 12 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -576,6 +630,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## Terminal Unicode Core (DEC mode 2027 grapheme clustering) <sub>`terminal-unicode-core`</sub>
 
+Terminal Unicode Core (DEC mode 2027 grapheme clustering) has 7 behaviours, all of its own, listed below.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Adding accents does not advance the cursor](terminal-unicode-core/width/clusters/README.md) <sub>`terminal-unicode-core/width/clusters` · draft</sub> | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. | Ghostty GUI in an isolated X11 window (stand-in) (not captured yet) |
@@ -589,6 +645,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="linux-console"></a>
 
 ## Linux virtual console (VT / fbcon / vgacon, TERM=linux) <sub>`linux-console`</sub>
+
+Linux virtual console (VT / fbcon / vgacon, TERM=linux) has 124 behaviours in all: 8 of its own, listed below, and 116 it takes from [VT102](README.md#dec-vt102) (16), [VT100](README.md#dec-vt100) (56), [ECMA-48](README.md#ecma-48) (36) and [ECMA-35](README.md#ecma-35) (8). A scorecard for this standard can show results for any of the 124. 8 more listed below apply only to some versions or settings and are not in that count.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -613,6 +671,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 
 ## Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) <sub>`dumb`</sub>
 
+Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) has 4 behaviours in all: 2 of its own, listed below, and 2 it takes from [ECMA-48](README.md#ecma-48) (2). A scorecard for this standard can show results for any of the 4.
+
 | behaviour | what it is | exemplar |
 |---|---|---|
 | [Wrapping at the right edge](dumb/output/auto-margin-wraps/README.md) <sub>`dumb/output/auto-margin-wraps` · draft</sub> | Compare a continuous ruler with the same ruler broken by an explicit line feed. | — |
@@ -621,6 +681,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="plan9-utf"></a>
 
 ## Plan 9 UTF (Thompson/Pike UTF-8 as in Plan 9 libc), by era <sub>`plan9-utf`</sub>
+
+Every behaviour listed below applies only to some versions or settings of Plan 9 UTF (Thompson/Pike UTF-8 as in Plan 9 libc), by era, so none is counted for it as a whole.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -632,6 +694,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="plan9-rio-text"></a>
 
 ## 8½/rio text-window semantics <sub>`plan9-rio-text`</sub>
+
+8½/rio text-window semantics has 6 behaviours, all of its own, listed below.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -645,6 +709,8 @@ See also: [all standards](standards.md) · [overview](../README.md)
 <a id="plan9port-win-text"></a>
 
 ## Plan 9 from User Space: acme win text-window subset <sub>`plan9port-win-text`</sub>
+
+Plan 9 from User Space: acme win text-window subset has 7 behaviours in all: 1 of its own, listed below, and 6 it takes from [dumb terminal](README.md#dumb) (2) and [rio text window](README.md#plan9-rio-text) (4). A scorecard for this standard can show results for any of the 7.
 
 | behaviour | what it is | exemplar |
 |---|---|---|

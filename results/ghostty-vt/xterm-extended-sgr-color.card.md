@@ -6,6 +6,8 @@ The newest results recorded outcomes for 3 behaviours: 3 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm-extended-sgr-color`</sub>
 
+This card covers all 3 behaviours in [Indexed (88/256) and direct-colour SGR 38/48](../../library/README.md#xterm-extended-sgr-color).
+
 ## Summary
 
 | outcome | behaviour | what it means |

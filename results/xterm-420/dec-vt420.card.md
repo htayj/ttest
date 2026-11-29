@@ -8,6 +8,8 @@ The newest results recorded outcomes for 219 behaviours: 196 pass, 13 fail, 1 un
 
 Scope: declared claim.
 
+This card covers 218 of the 220 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420). The other 2 have not been run on xterm acting as a VT420 for this card. The card has 219 recorded outcomes in all, including 1 for behaviours outside this standard.
+
 ## Summary
 
 | outcome | behaviour | what it means |

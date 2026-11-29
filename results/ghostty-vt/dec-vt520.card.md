@@ -8,6 +8,8 @@ The newest results recorded outcomes for 239 behaviours: 142 pass, 46 fail, 10 u
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 238 of the 240 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520). The other 2 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 239 recorded outcomes in all, including 1 for behaviours outside this standard.
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -8,6 +8,8 @@ The newest results recorded outcomes for 12 behaviours: 3 pass, 9 fail.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers all 12 behaviours in [wcwidth specification (python-wcwidth, measured by ucs-detect)](../../library/README.md#wcwidth-spec).
+
 ## Summary
 
 | outcome | behaviour | what it means |

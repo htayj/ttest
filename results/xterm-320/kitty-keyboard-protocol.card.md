@@ -8,6 +8,8 @@ The newest results recorded outcomes for 20 behaviours: 1 pass, 8 fail, 10 unsup
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 20 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). The other 19 have not been run on xterm acting as a VT320 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

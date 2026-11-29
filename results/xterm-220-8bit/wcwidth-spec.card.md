@@ -8,6 +8,8 @@ The newest results recorded outcomes for 1 behaviour: 1 not-applicable.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 1 of the 12 behaviours in [wcwidth specification (python-wcwidth, measured by ucs-detect)](../../library/README.md#wcwidth-spec). The other 11 have not been run on xterm acting as an eight-bit VT220 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -8,6 +8,8 @@ The newest results recorded outcomes for 2 behaviours: 2 pass.
 
 Scope: declared claim.
 
+This card covers 2 of the 5 behaviours in [XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)](../../library/README.md#xterm-modified-keys). The other 3 have not been run on xterm acting as a VT520 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

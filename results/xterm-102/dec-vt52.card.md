@@ -8,6 +8,8 @@ The newest results recorded outcomes for 10 behaviours: 8 pass, 2 unobservable.
 
 Scope: declared claim.
 
+This card covers all 10 behaviours in [DEC VT52 DECscope](../../library/README.md#dec-vt52).
+
 ## Summary
 
 | outcome | behaviour | what it means |

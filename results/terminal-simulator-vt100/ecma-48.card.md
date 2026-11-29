@@ -6,6 +6,8 @@ The newest results recorded outcomes for 51 behaviours: 21 pass, 9 fail, 21 unob
 
 <sub>ttest scorecard · terminal `terminal-simulator-vt100` 0-unstable-2024-03-03 · standard `ecma-48`</sub>
 
+This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Character Sets (5th edition)](../../library/README.md#ecma-48).
+
 ## Summary
 
 | outcome | behaviour | what it means |

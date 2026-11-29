@@ -8,6 +8,8 @@ The newest results recorded outcomes for 4 behaviours: 4 pass.
 
 Scope: declared claim.
 
+This card covers all 4 behaviours in [XTerm window and icon titles (OSC 0/1/2, title stack, title modes)](../../library/README.md#xterm-title).
+
 ## Summary
 
 | outcome | behaviour | what it means |

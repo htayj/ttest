@@ -8,6 +8,8 @@ The newest results recorded outcomes for 13 behaviours: 10 pass, 1 fail, 2 unobs
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 13 of the 220 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420). The other 207 have not been run on Native xterm in an isolated X11 window for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

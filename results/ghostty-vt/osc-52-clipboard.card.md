@@ -6,6 +6,8 @@ The newest results recorded outcomes for 1 behaviour: 1 unsupported.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `osc-52-clipboard`</sub>
 
+This card covers the only behaviour in [OSC 52 Manipulate Selection Data](../../library/README.md#osc-52-clipboard).
+
 ## Summary
 
 | outcome | behaviour | what it means |

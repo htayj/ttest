@@ -8,6 +8,8 @@ The newest results recorded outcomes for 161 behaviours: 107 pass, 8 fail, 1 uns
 
 Scope: declared claim.
 
+This card covers 160 of the 162 behaviours in [DEC VT220 (DEC Level 2)](../../library/README.md#dec-vt220). The other 2 have not been run on xterm acting as a VT220 for this card. The card has 161 recorded outcomes in all, including 1 for behaviours outside this standard.
+
 ## Summary
 
 | outcome | behaviour | what it means |

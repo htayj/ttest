@@ -8,6 +8,8 @@ The newest results recorded outcomes for 5 behaviours: 4 pass, 1 unobservable.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers all 5 behaviours in [XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)](../../library/README.md#xterm-modified-keys).
+
 ## Summary
 
 | outcome | behaviour | what it means |

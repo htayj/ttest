@@ -8,6 +8,8 @@ The newest results recorded outcomes for 1 behaviour: 1 pass.
 
 Scope: declared claim.
 
+This card covers the only behaviour in [OSC 52 Manipulate Selection Data](../../library/README.md#osc-52-clipboard).
+
 ## Summary
 
 | outcome | behaviour | what it means |

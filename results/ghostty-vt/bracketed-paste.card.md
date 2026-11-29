@@ -6,6 +6,8 @@ The newest results recorded outcomes for 3 behaviours: 3 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `bracketed-paste`</sub>
 
+This card covers all 3 behaviours in [Bracketed paste (DECSET 2004) and xterm readline paste modes](../../library/README.md#bracketed-paste).
+
 ## Summary
 
 | outcome | behaviour | what it means |

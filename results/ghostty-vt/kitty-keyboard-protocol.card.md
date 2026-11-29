@@ -6,6 +6,8 @@ The newest results recorded outcomes for 20 behaviours: 20 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `kitty-keyboard-protocol`</sub>
 
+This card covers 20 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). The other 19 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

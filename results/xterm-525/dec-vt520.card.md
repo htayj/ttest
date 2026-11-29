@@ -8,6 +8,8 @@ The newest results recorded outcomes for 239 behaviours: 155 pass, 14 fail, 1 un
 
 Scope: declared claim.
 
+This card covers 238 of the 240 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520). The other 2 have not been run on xterm acting as a colour VT525 for this card. The card has 239 recorded outcomes in all, including 1 for behaviours outside this standard.
+
 ## Summary
 
 | outcome | behaviour | what it means |

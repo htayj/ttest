@@ -6,6 +6,8 @@ The newest results recorded outcomes for 13 behaviours: 9 pass, 4 fail.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm-mouse`</sub>
 
+This card covers all 13 behaviours in [XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)](../../library/README.md#xterm-mouse).
+
 ## Summary
 
 | outcome | behaviour | what it means |

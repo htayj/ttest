@@ -8,6 +8,8 @@ The newest results recorded outcomes for 66 behaviours: 66 pass.
 
 Scope: declared claim.
 
+This card covers 66 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other 5 have not been run on xterm acting as a VT520 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

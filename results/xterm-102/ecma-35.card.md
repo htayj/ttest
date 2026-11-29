@@ -8,6 +8,8 @@ The newest results recorded outcomes for 8 behaviours: 4 pass, 2 fail, 2 unobser
 
 Scope: declared claim.
 
+This card covers all 8 behaviours in [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](../../library/README.md#ecma-35).
+
 ## Summary
 
 | outcome | behaviour | what it means |

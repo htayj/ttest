@@ -8,6 +8,8 @@ The newest results recorded outcomes for 108 behaviours: 85 pass, 14 fail, 2 uns
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 107 of the 109 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 2 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 108 recorded outcomes in all, including 1 for behaviours outside this standard.
+
 ## Summary
 
 | outcome | behaviour | what it means |

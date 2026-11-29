@@ -8,6 +8,8 @@ The newest results recorded outcomes for 3 behaviours: 2 pass, 1 unobservable.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers all 3 behaviours in [Bracketed paste (DECSET 2004) and xterm readline paste modes](../../library/README.md#bracketed-paste).
+
 ## Summary
 
 | outcome | behaviour | what it means |

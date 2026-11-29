@@ -8,6 +8,8 @@ The newest results recorded outcomes for 2 behaviours: 2 pass.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 2 of the 3 behaviours in [Synchronized output (DEC private mode 2026)](../../library/README.md#synchronized-output-2026). The other one has not been run on foot on an isolated Wayland display for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

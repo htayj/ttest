@@ -6,6 +6,8 @@ The newest results recorded outcomes for 3 behaviours: 3 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm-color-control`</sub>
 
+This card covers all 3 behaviours in [XTerm palette and dynamic colour control (OSC 4/5/6, 10-19, 104-119, XTPUSHCOLORS)](../../library/README.md#xterm-color-control).
+
 ## Summary
 
 | outcome | behaviour | what it means |

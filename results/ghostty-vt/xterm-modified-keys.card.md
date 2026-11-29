@@ -6,6 +6,8 @@ The newest results recorded outcomes for 5 behaviours: 3 fail, 1 unsupported, 1 
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm-modified-keys`</sub>
 
+This card covers all 5 behaviours in [XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)](../../library/README.md#xterm-modified-keys).
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -8,6 +8,8 @@ The newest results recorded outcomes for 12 behaviours: 1 pass, 11 unobservable.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 12 of the 127 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 115 have not been run on WezTerm in an isolated X11 window for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -8,6 +8,8 @@ The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 Scope: declared claim.
 
+This card covers 5 of the 6 behaviours in [XTerm alternate screen buffer (47, 1046-1049, ED 3)](../../library/README.md#xterm-alt-screen). The other one has not been run on xterm acting as a VT420 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

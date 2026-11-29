@@ -6,6 +6,8 @@ The newest results recorded outcomes for 10 behaviours: 7 fail, 1 unsupported, 2
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt52`</sub>
 
+This card covers all 10 behaviours in [DEC VT52 DECscope](../../library/README.md#dec-vt52).
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -6,6 +6,8 @@ The newest results recorded outcomes for 8 behaviours: 8 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `ecma-35`</sub>
 
+This card covers all 8 behaviours in [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](../../library/README.md#ecma-35).
+
 ## Summary
 
 | outcome | behaviour | what it means |

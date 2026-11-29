@@ -8,6 +8,8 @@ The newest results recorded outcomes for 3 behaviours: 3 pass.
 
 Scope: declared claim.
 
+This card covers 3 of the 51 behaviours in [ECMA-48 Control Functions for Coded Character Sets (5th edition)](../../library/README.md#ecma-48). The other 48 have not been run on Native xterm in an isolated X11 window for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

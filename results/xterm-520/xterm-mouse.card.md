@@ -8,6 +8,8 @@ The newest results recorded outcomes for 4 behaviours: 4 pass.
 
 Scope: declared claim.
 
+This card covers 4 of the 13 behaviours in [XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)](../../library/README.md#xterm-mouse). The other 9 have not been run on xterm acting as a VT520 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

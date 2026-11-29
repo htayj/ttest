@@ -6,6 +6,8 @@ The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `xterm-alt-screen`</sub>
 
+This card covers 5 of the 6 behaviours in [XTerm alternate screen buffer (47, 1046-1049, ED 3)](../../library/README.md#xterm-alt-screen). The other one has not been run on libghostty-vt, Ghostty's terminal library (no window) for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

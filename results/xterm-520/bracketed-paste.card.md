@@ -8,6 +8,8 @@ The newest results recorded outcomes for 1 behaviour: 1 pass.
 
 Scope: declared claim.
 
+This card covers 1 of the 3 behaviours in [Bracketed paste (DECSET 2004) and xterm readline paste modes](../../library/README.md#bracketed-paste). The other 2 have not been run on xterm acting as a VT520 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

@@ -8,6 +8,8 @@ The newest results recorded outcomes for 110 behaviours: 76 pass, 5 fail, 1 unsu
 
 Scope: declared claim.
 
+This card covers all 109 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The card has 110 recorded outcomes in all, including 1 for behaviours outside this standard.
+
 ## Summary
 
 | outcome | behaviour | what it means |

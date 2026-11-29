@@ -8,6 +8,8 @@ The newest results recorded outcomes for 20 behaviours: 19 pass, 1 unobservable.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers 20 of the 39 behaviours in [kitty comprehensive keyboard protocol (CSI u progressive enhancement)](../../library/README.md#kitty-keyboard-protocol). The other 19 have not been run on Ghostty GUI in an isolated X11 window for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

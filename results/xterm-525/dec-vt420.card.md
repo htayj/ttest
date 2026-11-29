@@ -8,6 +8,8 @@ The newest results recorded outcomes for 5 behaviours: 4 pass, 1 not-applicable.
 
 Scope: declared claim.
 
+This card covers 5 of the 220 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420). The other 215 have not been run on xterm acting as a colour VT525 for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

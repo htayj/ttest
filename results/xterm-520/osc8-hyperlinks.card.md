@@ -8,6 +8,8 @@ The newest results recorded outcomes for 5 behaviours: 1 pass, 4 unobservable.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers all 5 behaviours in [OSC 8 hyperlinks](../../library/README.md#osc8-hyperlinks).
+
 ## Summary
 
 | outcome | behaviour | what it means |

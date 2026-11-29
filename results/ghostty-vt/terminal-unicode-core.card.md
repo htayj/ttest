@@ -6,6 +6,8 @@ The newest results recorded outcomes for 7 behaviours: 6 pass, 1 fail.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `terminal-unicode-core`</sub>
 
+This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 grapheme clustering)](../../library/README.md#terminal-unicode-core).
+
 ## Summary
 
 | outcome | behaviour | what it means |

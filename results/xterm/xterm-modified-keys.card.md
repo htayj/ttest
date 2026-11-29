@@ -8,6 +8,8 @@ The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 Scope: declared claim.
 
+This card covers all 5 behaviours in [XTerm keyboard encoding extensions (modifyOtherKeys, formatOtherKeys, PC-style keys)](../../library/README.md#xterm-modified-keys).
+
 ## Summary
 
 | outcome | behaviour | what it means |

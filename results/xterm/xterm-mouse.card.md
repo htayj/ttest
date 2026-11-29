@@ -8,6 +8,8 @@ The newest results recorded outcomes for 13 behaviours: 13 pass.
 
 Scope: declared claim.
 
+This card covers all 13 behaviours in [XTerm mouse tracking (9, 1000-1007, 1015, 1016, alternate scroll)](../../library/README.md#xterm-mouse).
+
 ## Summary
 
 | outcome | behaviour | what it means |

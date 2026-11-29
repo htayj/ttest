@@ -8,6 +8,8 @@ The newest results recorded outcomes for 105 behaviours: 48 pass, 9 fail, 48 uno
 
 Scope: declared claim.
 
+This card covers 105 of the 107 behaviours in [st (suckless simple terminal)](../../library/made-of.md#st). The other 2 have not been run on st in an isolated X11 window for this card.
+
 ## Summary
 
 | outcome | behaviour | what it means |

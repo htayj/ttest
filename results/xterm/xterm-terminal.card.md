@@ -8,6 +8,8 @@ The newest results recorded outcomes for 272 behaviours: 249 pass, 13 fail, 7 un
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers all 272 behaviours in [xterm, the terminal (default VT420 personality plus its own extensions)](../../library/made-of.md#xterm-terminal).
+
 ## Summary
 
 | outcome | behaviour | what it means |

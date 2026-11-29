@@ -8,6 +8,8 @@ The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobserv
 
 Scope: cross-check only; this terminal does not declare this claim.
 
+This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](../../library/README.md#kitty-graphics-protocol).
+
 ## Summary
 
 | outcome | behaviour | what it means |

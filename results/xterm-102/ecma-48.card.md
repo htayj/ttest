@@ -8,6 +8,8 @@ The newest results recorded outcomes for 51 behaviours: 36 pass, 15 unobservable
 
 Scope: declared claim.
 
+This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Character Sets (5th edition)](../../library/README.md#ecma-48).
+
 ## Summary
 
 | outcome | behaviour | what it means |

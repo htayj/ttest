@@ -6,6 +6,8 @@ The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `osc8-hyperlinks`</sub>
 
+This card covers all 5 behaviours in [OSC 8 hyperlinks](../../library/README.md#osc8-hyperlinks).
+
 ## Summary
 
 | outcome | behaviour | what it means |
