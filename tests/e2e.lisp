@@ -933,6 +933,76 @@
             (symbol-function 't::e2e-supervised-command) supervise)))
   (fail (t::e2e-capture :foot (t::make-e2e-context) '(:animation (:frames 5))) t::protocol-error))
 
+(define-test e2e-stable-capture-contract
+  :parent e2e-evidence-finalization
+  (let ((digest (make-string 64 :initial-element #\c)))
+    (dolist (fault '(nil :immediate :after :window :unstable :short :garbage :collision))
+      (with-results-directory (root)
+        (let* ((context (t::make-e2e-context :work-directory root :geometry-epoch 3 :window '(:pid 42 :class "Owned")
+                                           :text-rectangle '(:x 2 :y 2 :width 40 :height 20)))
+               (sample (merge-pathnames "captures/.xinput-frame" root))
+               (final (merge-pathnames "captures/held.png" root))
+               (request (list :name "held" :settle (if (eq fault :immediate) :immediate :stable) :geometry-epoch 3))
+               (checks 0) (requests nil))
+          (with-test-function (t::e2e-x11-check-window
+                               (lambda (ctx) (declare (ignore ctx))
+                                 (incf checks)
+                                 (when (and (eq fault :after) (= checks 2)) (t::control-fail "Window gone"))
+                                 "42"))
+            (with-test-function (t::e2e-x11-request
+                                 (lambda (ctx args &optional deadline) (declare (ignore ctx))
+                                   (push (list args (t::seconds-until deadline)) requests)
+                                   (when (eq fault :collision)
+                                     (with-open-file (out sample :direction :output :if-exists :error) (write-line "existing" out))
+                                     (t::control-fail "Exclusive open failed"))
+                                   (when (member fault '(nil :immediate :after))
+                                     (write-pixel-fixture sample))
+                                   (case fault
+                                     (:window "window 2") (:unstable "unstable 38") (:short (format nil "~A 2" digest))
+                                     (:garbage "zzz 5") (:immediate digest) (t (format nil "~A 5" digest)))))
+              (if (member fault '(nil :immediate))
+                  (let ((observed (t::e2e-x11-capture context request)))
+                    (is equal "captures/held.png" (getf observed :path))
+                    (is equal digest (getf observed :rgba-sha256))
+                    (is = (if fault 0 4) (getf (getf observed :capture) :retry-count))
+                    (is = (if fault 1 2) checks)
+                    (true (probe-file final)))
+                  (progn
+                    (fail (t::e2e-x11-capture context request) t::protocol-error)
+                    (false (probe-file final))
+                    (is = (if (member fault '(:window :unstable :after)) 2 1) checks)))
+              (if (eq fault :collision)
+                  (is equal "existing" (uiop:read-file-line sample))
+                  (false (probe-file sample)))
+              (is = 1 (length requests))
+              (destructuring-bind ((args remaining)) requests
+                (if (eq fault :immediate)
+                    (is equal '("capture" "42" 2 2 40 20) args)
+                    (progn
+                      (is equal '("capture-stable" "42" 2 2 40 20) (subseq args 0 6))
+                      (true (<= 1900 (seventh args) 2000))
+                      (is equal '(42 "Owned") (nthcdr 7 args))
+                      (true (<= 0 remaining 2))))))))))))
+
+(define-test e2e-xgeometry-discovery-skips-xev
+  :parent e2e
+  (dolist (planned '(nil t))
+    (let ((context (t::make-e2e-context :pid 4242 :window-class "TtestPlanned" :xgeometry-planned planned))
+          (launched nil))
+      (with-test-function (t::e2e-x11-command (lambda (argv &key ignore-error-status)
+                                                (declare (ignore argv ignore-error-status)) (format nil "11~%")))
+        (with-test-function (t::e2e-x11-window-pid (lambda (ctx id) (declare (ignore ctx id)) 4242))
+          (with-test-function (t::e2e-x11-class-p (lambda (ctx id name) (declare (ignore ctx id name)) t))
+            (with-test-function (t::e2e-x11-window-geometry (lambda (ctx id) (declare (ignore ctx id)) '(0 0 640 384)))
+              (with-test-function (t::e2e-launch-owned-program
+                                   (lambda (command &rest options) (declare (ignore options))
+                                     (push command launched) :xev))
+                (is equal "11" (getf (t::e2e-x11-discover context) :id))
+                (if planned
+                    (progn (false launched) (false (t::e2e-context-value context :x11-events)))
+                    (progn (is equal '(("stdbuf" "-oL" "xev" "-id" "11" "-event" "structure")) launched)
+                           (is eq :xev (t::e2e-context-value context :x11-events))))))))))))
+
 (define-test e2e-urxvt-full-precision-colours
   :parent e2e-semantic-config
   (is equal "#cdcd00000000" (t::e2e-urxvt-color "cd0000"))

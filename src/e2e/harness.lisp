@@ -380,6 +380,7 @@
   (declare (ignore subject))
   (unless (eq :x11 (getf (find-e2e-adapter adapter) :display))
     (control-fail "Selected-case display bridge is not implemented for this adapter"))
+  (setf (e2e-context-value context :xgeometry-planned) t)
   (e2e-discover-window adapter context)
   (e2e-x11-start-record context)
   (e2e-x11-check-keyboard-baseline context)
