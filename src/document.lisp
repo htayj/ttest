@@ -118,6 +118,8 @@
          (values (if markdown "library/coverage.md" "library/coverage.html") (first arguments)))
         (:made-of
          (values (if markdown "library/made-of.md" "library/made-of.html") (first arguments)))
+        (:gaps
+         (values (if markdown "library/gaps.md" "library/gaps.html") (first arguments)))
         (:target
          (destructuring-bind (persona subject &optional anchor) arguments
            (values (format nil "library/targets/~A/~A.~:[html~;md~]" persona subject markdown) anchor)))

@@ -1499,8 +1499,10 @@
              "The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums."
              "The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it."))))
 
+(defparameter *engine-backends* '(:ghostty-vt :common-term-engine))
+
 (defun engine-screen-readback-p (score)
-  (member (getf score :backend) '(:ghostty-vt :common-term-engine)))
+  (member (getf score :backend) *engine-backends*))
 
 (defun alternate-screen-readback-p (probe)
   (some (lambda (value) (or (eq value :calibrated) (calibrated-p value)))

@@ -768,7 +768,7 @@
                       '(:em "Kind") " says in plain words what each one is; " '(:em "tier")
                       " groups standards by family, from the formal standards and the DEC terminals built on them through to emulator families and protocols; "
                       '(:em "status")
-                      " is how far its description has got (a stub is named but has no behaviours of its own yet). "
+                      " is how far its description has got (a stub is named but has no behaviours of its own yet; stubs with no behaviours at all, of their own or from the standards they include, are folded away under each table). "
                       '(:em "Own")
                       " counts the behaviours that live in the standard plus those it changes for itself (overrides), as the scorecards' "
                       '(:em "(own)") " rows do; " '(:em "effective")
@@ -780,10 +780,31 @@
                                  '(:link (:overview) "overview"))))
       (loop for (role heading explanation) in *standards-groups*
             for ids = (remove-if-not (lambda (id) (eq role (standard-role catalog id))) order)
+            for empty = (remove-if-not (lambda (id) (empty-stub-standard-p catalog id)) ids)
+            for active = (remove-if (lambda (id) (member id empty :test #'string=)) ids)
             when ids
-              append (list (list :heading 2 (inlines heading))
-                           (list :paragraph (inlines explanation))
-                           (standards-table catalog ids root)))))))
+              append (append (list (list :heading 2 (inlines heading))
+                                   (list :paragraph (inlines explanation)))
+                             (when active (list (standards-table catalog active root)))
+                             (when empty
+                               (list (empty-stubs-block catalog empty)))))))))
+
+(defun empty-stub-standard-p (catalog standard-id)
+  (and (eq :stub (standard-status (gethash standard-id (catalog-standards catalog))))
+       (null (own-behaviours catalog standard-id))
+       (null (gethash standard-id (catalog-overrides catalog)))
+       (member (effective-count catalog standard-id) '(nil 0))))
+
+(defun empty-stubs-block (catalog ids)
+  (list :about
+        (inlines (format nil "~D more ~:*~[are~;is~:;are~] only named so far, with no behaviours yet" (length ids)))
+        (loop for id in ids
+              for standard = (gethash id (catalog-standards catalog))
+              collect (inlines (list :anchor (standard-row-anchor id))
+                               (list :strong (or (standard-name standard) id))
+                               " " (list :sub (list :code id))
+                               " — " (standard-kind-inlines catalog standard)
+                               (when (standard-summary standard) (inlines ". " (standard-summary standard)))))))
 
 (defparameter *made-of-indent* (string (code-char #x2003)))
 
@@ -1571,7 +1592,9 @@
                         (list "made-of.md" "library/made-of.html" '("library")
                           (made-of-document catalog cards) :terminals)
                         (list "coverage.md" "library/coverage.html" '("library")
-                              (coverage-document catalog cards root) :coverage))
+                              (coverage-document catalog cards root) :coverage)
+                        (list "gaps.md" "library/gaps.html" '("library")
+                              (gaps-document catalog cards) :gaps))
                   (derived-target-documents catalog cards root)
                   documents)
           #'string< :key #'first)))
@@ -2056,6 +2079,8 @@
                                      " — every behaviour in plain language, with its original exemplar.")
                             (inlines '(:link (:standards) "Standards")
                                      " — every standard, terminal and protocol in the catalog.")
+                            (inlines '(:link (:gaps) "Where terminals disagree")
+                                     " — for people writing programs that run in a terminal: the behaviours on which terminals as they ship give different results.")
                             (inlines '(:link (:coverage) "Test coverage")
                                      " — for people working on ttest: how much of each scorecard has been measured so far."))))
     (when repository
@@ -2270,6 +2295,108 @@
         (coverage-group-blocks catalog runs))
     (basis-audit-blocks catalog root)
     (basis-findings-blocks catalog root))))
+
+(defun gap-area-title (catalog area)
+  (case area
+    (:core "Core VT: the formal standards and the DEC terminals")
+    (:unicode "Unicode character width")
+    (otherwise (standard-display-name catalog area))))
+
+(defun gap-area-rank (catalog area)
+  (loop for id in (catalog-standard-order catalog)
+        for rank from 0
+        when (equal area (gap-area catalog id)) minimize rank))
+
+(defun gap-behaviour-inlines (catalog gap)
+  (let* ((id (getf gap :id))
+         (in (getf gap :overridden-in))
+         (override (and in (find id (gethash in (catalog-overrides catalog)) :key #'override-of :test #'string=))))
+    (inlines (list :link (list :behaviour id (and in (override-anchor in)))
+                   (getf (plain-fields (getf gap :behaviour) override) :plain-title))
+             '(:br)
+             (list* :sub (inlines (list :code id)
+                                  (when in (inlines " · as " (standard-display-name catalog in) " changes it")))))))
+
+(defun gap-terminal-inlines (id items)
+  (join-inlines (loop for ((subject . outcome) . card) in items
+                      collect (inlines (list :span '(:class "terminal")
+                                             (list :link (card-target card (behaviour-anchor id)) (subject-short-name subject))
+                                             (if (eq outcome :unsupported) " (not supported)" ""))))
+                ", "))
+
+(defparameter *gap-left-out-reasons*
+  '((:configured "Set up to act as another terminal, or with a feature switched on")
+    (:engine "Terminal engines run without a window")
+    (:emulated "Emulators of hardware terminals")))
+
+(defun gap-subjects-blocks (catalog cards)
+  (let* ((subjects (run-subjects cards))
+         (compared (sort (remove-if-not (lambda (id) (default-terminal-subject-p catalog id)) subjects)
+                         #'string-lessp :key #'subject-short-name))
+         (left-out (loop for (reason text) in *gap-left-out-reasons*
+                         for ids = (remove reason subjects :key (lambda (id) (subject-left-out-reason catalog id))
+                                                           :test-not #'eq)
+                         when ids
+                           collect (inlines text ": "
+                                            (and-inlines (mapcar (lambda (id) (inlines (subject-plain-name catalog id))) ids))
+                                            "."))))
+    (append
+     (list (list :paragraph
+                 (inlines "Compared: "
+                          (and-inlines (mapcar (lambda (id) (inlines (subject-short-name id))) compared))
+                          ". These are the terminals as they ship, in their default settings."
+                          (when left-out " Left out, because they do not show a terminal as it ships:"))))
+     (when left-out (list (list :list left-out))))))
+
+(defun gaps-document (catalog cards)
+  (multiple-value-bind (gaps measured) (compatibility-gaps catalog cards)
+    (let ((areas (sort (remove-duplicates (append (mapcar (lambda (gap) (getf gap :area)) gaps) measured)
+                                          :test #'equal)
+                       #'< :key (lambda (area) (gap-area-rank catalog area)))))
+      (make-document
+       :title "Where terminals disagree"
+       :blocks
+       (append
+        (list (list :heading 1 (inlines "Where terminals disagree"))
+              (list :paragraph
+                    (inlines "For people writing programs that run in a terminal. Each row is one behaviour on which the terminals below do not agree: at least one of them passed it and at least one other failed it or does not support the feature it needs, so a program that relies on it will not work the same everywhere. Each terminal's name opens its scorecard at that behaviour; the behaviour's name opens its page in the "
+                             '(:link (:library) "behaviour library")
+                             ", which explains it and shows how every terminal did."))
+              (list :paragraph
+                    (inlines "Only results that count toward the scores on the "
+                             '(:link (:overview) "overview")
+                             " are used. A result that could not be decided, was measured only in part or rests on a disputed rule is left out here too. When a standard changes a behaviour for itself, only results for the same version of the behaviour are compared."))
+              (list :paragraph
+                    (inlines "Behaviours are grouped by the feature they belong to. Each protocol and each terminal's own set of extensions is a group of its own; the formal standards and the DEC terminals built on them form one group, core VT, and the rules for how wide a character is on screen form another.")))
+        (when cards (gap-subjects-blocks catalog cards))
+        (if (null gaps)
+            (list (list :paragraph (inlines "No two compared terminals disagree on any counted behaviour yet.")))
+            (list (list :paragraph
+                        (inlines (format nil "Disagreements: ~D behaviour~:P in ~D group~:P."
+                                         (length gaps)
+                                         (length (remove-duplicates (mapcar (lambda (gap) (getf gap :area)) gaps)
+                                                                    :test #'equal)))))))
+        (loop for area in areas
+              for rows = (remove area gaps :key (lambda (gap) (getf gap :area)) :test-not #'equal)
+              when rows
+                append (list (list :heading 2 (inlines (gap-area-title catalog area) " "
+                                                       (list :sub (format nil "~D behaviour~:P" (length rows)))))
+                             (list :table (mapcar #'inlines '("behaviour" "passes" "fails or lacks it"))
+                                   (loop for gap in rows
+                                         collect (list (gap-behaviour-inlines catalog gap)
+                                                       (gap-terminal-inlines (getf gap :id) (getf gap :passes))
+                                                       (gap-terminal-inlines (getf gap :id) (getf gap :failures))))
+                                   :class "gaps")))
+        (let ((agreed (remove-if (lambda (area) (find area gaps :key (lambda (gap) (getf gap :area)) :test #'equal))
+                                 areas)))
+          (when agreed
+            (list (list :heading 2 (inlines "No disagreement yet"))
+                  (list :paragraph
+                        (inlines "In these groups at least two compared terminals have a counted result, and none of them disagree:"))
+                  (list :list (mapcar (lambda (area) (inlines (gap-area-title catalog area))) agreed)))))
+        (list (list :paragraph (inlines "See also: " '(:link (:overview) "overview") " · "
+                                        '(:link (:library) "behaviour library") " · "
+                                        '(:link (:coverage) "test coverage")))))))))
 
 (defun readme-text (catalog root &optional (cards (current-scorecards catalog root)))
   (render-markdown (overview-document catalog cards :repository t) '()))

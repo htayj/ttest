@@ -8,7 +8,8 @@
   '((:overview "Overview" (:overview))
     (:library "Library" (:library))
     (:standards "Standards" (:standards))
-    (:terminals "Terminals" (:made-of))))
+    (:terminals "Terminals" (:made-of))
+    (:gaps "Gaps" (:gaps))))
 
 (defparameter *site-css* "
 :root {
@@ -277,9 +278,18 @@ table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-s
 .matrix .count { display: block; min-width: 2.5rem; padding: 0.3rem 0.4rem; font-variant-numeric: tabular-nums; }
 table.made-of th.num { white-space: normal; width: 4.5rem; }
 table.made-of td:first-child { min-width: 10rem; }
+table.gaps td:first-child { width: 50%; }
+table.gaps code { white-space: normal; overflow-wrap: anywhere; }
+table.gaps .terminal { white-space: nowrap; }
 
 @media (max-width: 40rem) {
   .matrix tbody th { min-width: 7rem; max-width: 8.5rem; font-size: 0.85rem; }
+  table.gaps thead { display: none; }
+  table.gaps tr { display: block; padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--border); }
+  table.gaps tbody tr:last-child { border-bottom: none; }
+  table.gaps td, table.gaps td:first-child { display: block; width: auto; padding: 0.1rem 0; border-bottom: none; }
+  table.gaps td:nth-child(2)::before { content: \"Passes: \"; font-weight: 600; }
+  table.gaps td:nth-child(3)::before { content: \"Fails or lacks it: \"; font-weight: 600; }
 }
 
 figure { margin: 1rem 0; }
