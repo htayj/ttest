@@ -1120,7 +1120,8 @@
   :name "Genera Terminal program simulators (VT100 subset, Ambassador, Imlac, SUPDUP)"
   :includes ((:dec-vt100 :functions (CUU CUD CUF CUB CUP HVP ED EL SGR DECSTBM)
                          :except (dec-vt100/cursor/cup-honours-origin-mode
-                                  dec-vt100/reports/cpr-honours-origin-mode))
+                                  dec-vt100/reports/cpr-honours-origin-mode
+                                  dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode))
              (:ecma-48 :functions (ICH CNL CPL CHA IL DL DCH ECH HPA HPR VPA VPR)))
   :adopts (:supdup :supdup-graphics :its-imlac-escape)
   :emulates (:annarbor-ambassador)
@@ -1148,7 +1149,8 @@
   :includes ((:dec-vt100 :functions (CUP HVP ED EL HTS TBC HT SGR DECSTBM DSR CPR DA DECDHL DECDWL
                                      DECSWL SCS DECCOLM DECKPAM DECKPNM)
                          :except (dec-vt100/cursor/cup-honours-origin-mode
-                                  dec-vt100/reports/cpr-honours-origin-mode))
+                                  dec-vt100/reports/cpr-honours-origin-mode
+                                  dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode))
              (:telnet-nvt))
   :notes "No cursor-key mode, ANSI/VT52 switching, origin mode or scrolling mode; CPR answers with the scroll margins."
   :sources ((:doc :ti-explorer-networking)))

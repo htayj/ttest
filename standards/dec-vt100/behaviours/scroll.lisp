@@ -1,9 +1,43 @@
 (behaviour :id dec-vt100/scroll/decstbm-homes-cursor :origin :dec-vt100
   :title "DECSTBM moves the cursor to the home position"
-  :description "Setting the top and bottom margins moves the cursor to the home position: line 1, column 1 with origin mode reset, or the top margin, column 1 with origin mode set."
+  :description "Setting the top and bottom margins with origin mode reset moves the cursor to the home position: line 1, column 1. The origin-mode form of the same rule is dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode."
   :plain-title "Setting a scrolling region sends the cursor home"
-  :explain "A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner (or at the top of the region when origin mode is on), so the program always knows where the cursor is afterwards."
-  :you-should-see "The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark a region, rows 5 to 10, and the letter O covers the dot at the start of row 5: it was written after the region was set again with origin mode on. When setting a region leaves the cursor where it was, H and O appear near the bottom of the screen and the dots stay visible."
+  :explain "A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner, so the program always knows where the cursor is afterwards."
+  :you-should-see "The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible."
+  :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
+  :sequences ((:csi "Pt;Pb" #\r :name "DECSTBM"))
+  :area :scroll :observability (:cursor :grid) :encoding-axis :any :detection :none :level 1
+  :assumes (ecma-48/reports/cpr-reply)
+  :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECSTBM (the cursor is placed in the home position)")
+            (:doc :vt102-ug :where "Chapter 5, 5.5.2.4 Scrolling Region")
+            (:doc :dec-std-070 :where "Chapter 5, SET TOP AND BOTTOM MARGINS (DECSTBM), note 1"))
+  :notes "Origin mode is left reset, so the plain cursor report and the grid agree on home. The origin-mode cases moved to decstbm-homes-cursor-in-origin-mode, which carries the assumption that the cursor report honours origin mode; a terminal with an absolute cursor report is therefore not charged twice, and the behaviours that only need a region to be set (single-line rejection, IL and DL outside the region) do not wait on that report."
+  :status :verified
+  :tests ((test :slug :origin-mode-reset :kind :cursor
+            :steps ((:send (:csi "12;40" #\H) (:csi "5;10" #\r))
+                    (:expect-cursor 1 1)
+                    (:expect-grid (:cursor 1 1))))
+          (test :slug :demo :kind :cursor :geometry (24 80)
+            :steps ((:send (:csi "2" #\J) (:csi "" #\H))
+                    (:send (:csi "1;1" #\H) (:text ".  Setting a scrolling region sends the cursor home")
+                           (:csi "2;1" #\H) (:text "^ H belongs on this dot: the region was set from near the bottom")
+                           (:csi "4;1" #\H) (:repeat 23 (:text "=")) (:text " scrolling region: rows 5 to 10 ")
+                           (:repeat 23 (:text "="))
+                           (:csi "11;1" #\H) (:repeat 23 (:text "=")) (:text " end of the scrolling region ")
+                           (:repeat 26 (:text "="))
+                           (:csi "13;1" #\H) (:text "Before the region was set, the cursor was near the bottom-right corner."))
+                    (:send (:csi "22;70" #\H) (:csi "5;10" #\r))
+                    (:expect-cursor 1 1)
+                    (:send (:text "H") (:csi "" #\r) (:csi "16;1" #\H))
+                    (:expect-grid (:cell 1 1 "H"))
+                    (:snapshot)))))
+
+(behaviour :id dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode :origin :dec-vt100
+  :title "DECSTBM with origin mode set moves the cursor to the top margin"
+  :description "With origin mode set, setting the top and bottom margins moves the cursor to the top margin, column 1, which the cursor report counts as line 1, column 1."
+  :plain-title "Setting a scrolling region with origin mode on sends the cursor to the top of the region"
+  :explain "Origin mode makes the screen act as if it started at the top of the scrolling region. Setting the region while it is on puts the cursor at the top-left of the region, and the terminal's cursor report then counts rows from the top of the region, so the cursor reads as row 1, column 1 even though it sits on a lower row of the screen."
+  :you-should-see "Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible."
   :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
   :sequences ((:csi "Pt;Pb" #\r :name "DECSTBM") (:csi "?6" #\h :name "DECOM"))
   :area :scroll :observability (:cursor :grid) :encoding-axis :any :detection :none :level 1
@@ -11,32 +45,25 @@
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECSTBM (the cursor is placed in the home position)")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.4 Scrolling Region")
             (:doc :dec-std-070 :where "Chapter 5, SET TOP AND BOTTOM MARGINS (DECSTBM), note 1"))
-  :notes "With origin mode on, the cursor report counts rows from the top margin, so the origin-mode cases read home as 1;1. A terminal that reports absolute rows under origin mode would read 5;1 after homing correctly, and 1;1 after homing to the top of the screen instead, so the behaviour assumes the origin-mode cursor report, as cup-honours-origin-mode does."
-  :status :verified
-  :tests ((test :slug :origin-mode-reset :kind :cursor
-            :steps ((:send (:csi "12;40" #\H) (:csi "5;10" #\r))
-                    (:expect-cursor 1 1)
-                    (:expect-grid (:cursor 1 1))))
-          (test :slug :origin-mode-set :kind :cursor
+  :notes "With origin mode on, the cursor report counts rows from the top margin, so the cases read home as 1;1. A terminal that reports absolute rows under origin mode would read 5;1 after homing correctly, and 1;1 after homing to the top of the screen instead, so the behaviour assumes the origin-mode cursor report, as cup-honours-origin-mode does. Split from decstbm-homes-cursor so that a defective cursor report blocks only these cases."
+  :status :draft
+  :tests ((test :slug :origin-mode-set :kind :cursor
             :steps ((:send (:csi "3;20" #\r) (:csi "?6" #\h) (:csi "9;9" #\H) (:csi "5;10" #\r))
                     (:expect-cursor 1 1)
                     (:expect-grid (:cursor 5 1))))
           (test :slug :demo :kind :cursor :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
-                    (:send (:csi "1;1" #\H) (:text ".  Setting a scrolling region sends the cursor home")
-                           (:csi "2;1" #\H) (:text "^ H belongs on this dot: the first region was set from near the bottom")
+                    (:send (:csi "1;1" #\H) (:text "Setting a scrolling region with origin mode on")
                            (:csi "4;1" #\H) (:repeat 23 (:text "=")) (:text " scrolling region: rows 5 to 10 ")
                            (:repeat 23 (:text "="))
-                           (:csi "5;1" #\H) (:text ".  <- O belongs here: the region was set again with origin mode on")
+                           (:csi "5;1" #\H) (:text ".  <- O belongs here: the region was set with origin mode on")
                            (:csi "11;1" #\H) (:repeat 23 (:text "=")) (:text " end of the scrolling region ")
                            (:repeat 26 (:text "="))
-                           (:csi "13;1" #\H) (:text "Before each region was set, the cursor was near the bottom-right corner."))
-                    (:send (:csi "22;70" #\H) (:csi "5;10" #\r))
-                    (:expect-cursor 1 1)
-                    (:send (:text "H") (:csi "?6" #\h) (:csi "6;70" #\H) (:csi "5;10" #\r))
+                           (:csi "13;1" #\H) (:text "Before the region was set, the cursor was near the bottom-right corner."))
+                    (:send (:csi "?6" #\h) (:csi "22;70" #\H) (:csi "5;10" #\r))
                     (:expect-cursor 1 1)
                     (:send (:text "O") (:csi "?6" #\l) (:csi "" #\r) (:csi "16;1" #\H))
-                    (:expect-grid (:cell 1 1 "H") (:cell 5 1 "O"))
+                    (:expect-grid (:cell 5 1 "O"))
                     (:snapshot)))))
 
 (behaviour :id dec-vt100/scroll/decstbm-rejects-single-line-region :origin :dec-vt100

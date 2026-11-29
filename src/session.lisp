@@ -555,7 +555,7 @@
           (append probe (probe-routes session probe) (list :max-level max-level)))))
 
 (defparameter *reprobed-keys*
-  '(:da1 :da1-control :da1-pp :level :decrqm :decrqss :decrqpsr :policy :decrqcra :print :error))
+  '(:da1 :da1-control :da1-pp :level :decrqm :decrqss :decrqpsr :policy :decrqcra :print :pane :error))
 
 (defgeneric session-reprobe (session probe))
 

@@ -1366,7 +1366,7 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
-(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :policy :max-level))
+(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1415,6 +1415,12 @@
         ((and (consp print) (eq (first print) :uncalibrated))
          "The terminal has a private print file, but its screen print did not reproduce a known screen on this instance, so screen contents were not read from prints.")))
 
+(defun pane-route-sentence (pane)
+  (cond ((calibrated-p pane)
+         "tmux keeps its own copy of the screen, and ttest read that copy out of band (capture-pane) after the terminal had answered a query that came after everything the test had written. On this instance ttest drew a known screen and checked that the capture reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents and the bold, underline, blink, reverse and invisible attributes were read from tmux's model, not from what xterm drew. A capture was used only when every character in it was printable ASCII, so other characters were not read this way; colours in the capture were ignored, and tmux keeps no record of protected cells.")
+        ((and (consp pane) (eq (first pane) :uncalibrated))
+         "tmux's own capture of the screen did not reproduce a known screen on this instance, so screen contents were not read from it.")))
+
 (defun glyph-route-sentence (score)
   (let ((results (loop for entry in (getf score :behaviours)
                        append (remove-if-not #'glyph-result-observation (getf entry :results)))))
@@ -1442,6 +1448,7 @@
                    collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
              (list (checksum-route-sentence (getf probe :decrqcra) max-level)
                    (print-route-sentence (getf probe :print))
+                   (pane-route-sentence (getf probe :pane))
                    (glyph-route-sentence score)
                    (and max-level
                         (format nil "This run was limited to what a genuine DEC Level ~D terminal can answer (--max-level ~D), whatever this terminal answers beyond that."
@@ -1478,6 +1485,7 @@
     (:decrqpsr . "cursor and tab-stop report (DECRQPSR)")
     (:decrqcra . "screen checksum (DECRQCRA)")
     (:print . "screen print (Media Copy)")
+    (:pane . "tmux pane capture (capture-pane)")
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 

@@ -338,27 +338,31 @@
 (defgeneric capture-screen (session capture stem video-ms &optional animation settle))
 
 (defmethod capture-screen ((session session) capture stem video-ms &optional animation (settle :stable))
-  (let ((grid (transport-grid (session-transport session)))
-        (run-file (capture-run-file capture)))
-    (cond ((session-controller session)
-           (if video-ms
-               (values nil "capture failed: controller video capture is unavailable")
-               (let* ((ack (control-request (session-controller session) :screenshot
-                                            (list :name (file-name-safe stem) :settle settle
-                                                  :geometry-epoch (session-geometry-epoch session)
-                                                  :animation animation)))
-                      (observed (getf ack :observed)))
-                 (if (eq :ok (getf ack :status))
-                     (values (list (controller-capture-evidence observed animation settle)) nil)
-                     (values nil (format nil "capture failed: ~A" (getf ack :reason)))))))
-          (grid
-           (values (let ((*grid-svg-label* (transport-grid-label (session-transport session))))
-                     (capture-grid grid run-file stem))
-                   (cond (animation "No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.")
-                         (video-ms "the backend records stills only; the video was captured as a still"))))
-          ((capture-command capture)
-           (capture-externally capture stem video-ms animation))
-          (t (values nil "snapshot skipped: no capture configured")))))
+  (multiple-value-bind (grid problem)
+      (and (null (session-controller session))
+           (or (grid-draws-capture-p (session-transport session)) (null (capture-command capture)))
+           (session-read-grid session))
+    (let ((run-file (capture-run-file capture)))
+      (cond ((session-controller session)
+             (if video-ms
+                 (values nil "capture failed: controller video capture is unavailable")
+                 (let* ((ack (control-request (session-controller session) :screenshot
+                                              (list :name (file-name-safe stem) :settle settle
+                                                    :geometry-epoch (session-geometry-epoch session)
+                                                    :animation animation)))
+                        (observed (getf ack :observed)))
+                   (if (eq :ok (getf ack :status))
+                       (values (list (controller-capture-evidence observed animation settle)) nil)
+                       (values nil (format nil "capture failed: ~A" (getf ack :reason)))))))
+            (grid
+             (values (let ((*grid-svg-label* (transport-grid-label (session-transport session))))
+                       (capture-grid grid run-file stem))
+                     (cond (animation "No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.")
+                           (video-ms "the backend records stills only; the video was captured as a still"))))
+            ((capture-command capture)
+             (capture-externally capture stem video-ms animation))
+            (problem (values nil (format nil "capture failed: ~A" problem)))
+            (t (values nil "snapshot skipped: no capture configured"))))))
 
 (defun animation-cell-size (dimensions environment)
   (let ((rows (getf dimensions :rows)) (cols (getf dimensions :cols))

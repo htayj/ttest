@@ -174,8 +174,7 @@
   (when (typep (session-transport session) 'transcript-transport)
     (return-from session-routes (transcript-routes (session-transport session))))
   (append '(:cpr)
-          (let ((grid (transport-grid (session-transport session))))
-            (when grid (if (grid-attributes grid) '(:grid :grid-attributes) '(:grid))))
+          (transport-grid-routes (session-transport session) probe)
           (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
           (and (print-calibration probe) '(:print))
           (loop for route in *report-route-keys*
@@ -441,25 +440,31 @@
             ((notevery #'grid-clause-resolved-p clauses)
              (values :unobservable nil (cons :grid arguments)
                      "the probe found no geometry to resolve the expected positions"))
-            ((eq route :grid-attributes)
-             (let* ((grid (transport-grid (session-transport session)))
-                    (observed (and grid (grid-attribute-clauses grid clauses))))
-               (if observed
-                   (values (if (equal observed clauses) :pass :fail)
-                           (cons :grid observed) (cons :grid clauses) nil 2)
-                   (values :unobservable nil (cons :grid clauses)
-                           "the grid backend has no attributes for the requested cells"))))
-            ((eq route :grid)
-             (let* ((grid (transport-grid (session-transport session)))
-                    (plain (mapcar #'clause-without-attributes clauses))
-                    (observed (grid-observed-clauses grid plain)))
-               (values (if (equal observed plain) :pass :fail)
-                       (cons :grid observed)
-                       (cons :grid plain)
-                       nil
-                       2
-                       (and (some #'clause-attributes-tail-p clauses)
-                            "attribute expectations skipped: the grid backend reports no attributes"))))
+            ((and (member route '(:grid :grid-attributes))
+                  (transport-grid-refusal (session-transport session) clauses))
+             (let ((reason (transport-grid-refusal (session-transport session) clauses)))
+               (if (env-forced-routes env)
+                   (values :unobservable nil (cons :grid clauses) reason)
+                   (values :no-grid nil nil reason))))
+            ((member route '(:grid :grid-attributes))
+             (multiple-value-bind (grid problem) (session-read-grid session)
+               (cond (problem (values :unobservable nil (cons :grid clauses) problem))
+                     ((eq route :grid-attributes)
+                      (let ((observed (and grid (grid-attribute-clauses grid clauses))))
+                        (if observed
+                            (values (if (equal observed clauses) :pass :fail)
+                                    (cons :grid observed) (cons :grid clauses) nil 2)
+                            (values :unobservable nil (cons :grid clauses)
+                                    "the grid backend has no attributes for the requested cells"))))
+                     (t (let* ((plain (mapcar #'clause-without-attributes clauses))
+                               (observed (grid-observed-clauses grid plain)))
+                          (values (if (equal observed plain) :pass :fail)
+                                  (cons :grid observed)
+                                  (cons :grid plain)
+                                  nil
+                                  2
+                                  (and (some #'clause-attributes-tail-p clauses)
+                                       "attribute expectations skipped: the grid backend reports no attributes")))))))
             ((eq route :print) (expect-print-grid session clauses env))
             (t (expect-checksum-grid session clauses env))))))
 
@@ -912,6 +917,31 @@
                                    (step-result-routes result))
                            :test #'equal :from-end t))))))
 
+(defun pane-substitute-group-p (session group env)
+  (and (typep (session-transport session) 'tmux-pane-mixin)
+       (pane-calibration (env-probe env))
+       (member :grid-attributes (env-routes env))
+       (not (via-group-available-p group env))
+       (equal '(:checksum) (route-spec-routes (first group)))
+       (rest group)
+       (every (lambda (test-step) (and (consp test-step) (eq :expect-grid (first test-step))))
+              (rest group))))
+
+(defun perform-pane-substitute (session group env unavailable)
+  (let ((inner (copy-step-env env)))
+    (setf (env-forced-routes inner) '(:grid-attributes))
+    (let* ((result (perform-step-list session (rest group) inner))
+           (note (format nil "~A read through the tmux pane capture" (route-note (first group)))))
+      (values (step-result-outcome result)
+              (step-result-observed result)
+              (step-result-expected result)
+              (join-notes (append (reverse unavailable) (list note (step-result-note result))))
+              (step-result-tier result)
+              (join-notes (remove-duplicates
+                           (append (reverse unavailable) (list note (route-note :grid-attributes))
+                                   (step-result-routes result))
+                           :test #'equal :from-end t))))))
+
 (defun perform-via (session groups env)
   (unless (and groups (every #'via-group-p groups))
     (step-fail ":via takes (ROUTE-SPEC STEP…) groups with routes among ~{~(~S~)~^ ~} and no nested :via, :snapshot, :show-observation or :detect, not ~S"
@@ -953,6 +983,9 @@
                            (first candidates))))
       (when substitute
         (return-from perform-via (perform-print-substitute session substitute env unavailable))))
+    (let ((pane (find-if (lambda (group) (pane-substitute-group-p session group env)) groups)))
+      (when pane
+        (return-from perform-via (perform-pane-substitute session pane env unavailable))))
     (when (and (equal specs '(:glyph-scaled)) (null unavailable))
       (let ((record (glyph-scaled-fixture-mark
                      (or *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled is not advertised")))))

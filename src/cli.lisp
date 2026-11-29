@@ -140,8 +140,10 @@
 
 (register-backend-transport :tty
   (lambda (subject options)
-    (declare (ignore subject))
-    (make-instance 'tty-transport :path (getf options :tty "/dev/tty"))))
+    (let ((path (getf options :tty "/dev/tty")))
+      (if (eq :tmux-capture-pane (getf (subject-config subject) :grid-observer))
+          (make-tmux-pane-transport :path path)
+          (make-instance 'tty-transport :path path)))))
 
 (register-backend-transport :ghostty-vt
   (lambda (subject options)

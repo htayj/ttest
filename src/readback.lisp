@@ -830,6 +830,12 @@
 (defun answered-state (value)
   (if value :answered :unanswered))
 
+(defgeneric calibrate-pane (transport session probe))
+
+(defmethod calibrate-pane (transport session probe)
+  (declare (ignore transport session probe))
+  nil)
+
 (defun probe-routes (session probe)
   (let* ((strings-p (control-strings-allowed-p probe))
          (decrqm (answered-state (query-mode session '(:dec 7))))
@@ -843,8 +849,9 @@
                        :unanswered))
          (routes (list :decrqm decrqm :decrqss decrqss :decrqpsr decrqpsr
                        :policy policy :decrqcra decrqcra))
-         (screen-print (calibrate-print session probe)))
-    (append routes (and screen-print (list :print screen-print)))))
+         (screen-print (calibrate-print session probe))
+         (pane (calibrate-pane (session-transport session) session probe)))
+    (append routes (and screen-print (list :print screen-print)) (and pane (list :pane pane)))))
 
 (defstruct glyph-ready
   id path cell-size foreground background blank tofu park fiducial references lookup oracles epoch blink)
