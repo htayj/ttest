@@ -5,8 +5,11 @@
 (defparameter *scaled-class-row-label* "scaled glyph class")
 
 (defparameter *score-sets*
-  '((:headline "headline" (:verified))
-    (:provisional "provisional" (:verified :verified-provisional :draft))))
+  '((:provisional "measured" (:verified :verified-provisional :awaiting-reverification :draft))
+    (:headline "verified-only" (:verified))))
+
+(defun score-set-statuses (set)
+  (third (assoc set *score-sets*)))
 
 (defparameter *tallied-outcomes*
   '(:pass :fail :deviant :unsupported :refused-by-policy :unobservable :needs-interaction :error))
@@ -284,7 +287,8 @@
 
 (defun entry-uncounted-reason (entry)
   (cond ((and (getf entry :partial-family) (not (getf entry :decided-failure))) :partial-family)
-        ((every #'uncounted-scaled-result-p (getf entry :results)) :observation)))
+        ((every #'uncounted-scaled-result-p (getf entry :results)) :observation)
+        ((not (member (getf entry :status) (score-set-statuses :provisional))) :status)))
 
 (defun counted-scorecard-entries (behaviours)
   (remove-if #'entry-uncounted-reason behaviours))
@@ -294,6 +298,7 @@
 
 (defun uncounted-note (reason)
   (case reason
+    (:status (list :sub " · not counted: the rule itself is disputed or unsettled"))
     (:partial-family (list :sub " · not counted: the runs did not measure every required step"))
     (:observation (list :sub " · not counted: only an observation the card does not score"))))
 
@@ -305,7 +310,7 @@
           (partial "the runs did not measure every required step")
           (observation "the runs recorded only an observation that is not scored"))))
 
-(defun uncounted-sentence (reasons)
+(defun measurement-uncounted-sentence (reasons)
   (let ((partial (count :partial-family reasons))
         (observation (count :observation reasons)))
     (cond ((and (plusp partial) (plusp observation))
@@ -316,6 +321,13 @@
           ((plusp observation)
            (format nil "~D more ~:*~[have~;has~:;have~] only an observation the card does not score and ~:*~[are~;is~:;are~] not counted."
                    observation)))))
+
+(defun uncounted-sentence (reasons)
+  (let ((status (count :status reasons)))
+    (format nil "~{~A~^ ~}"
+            (remove nil (list (measurement-uncounted-sentence reasons)
+                              (when (plusp status)
+                                (format nil "~D more ~:*~[rest~;rests~:;rest~] on a rule that is disputed or unsettled and ~:*~[are~;is~:;are~] not counted." status)))))))
 
 (defun score-run (run catalog &key sources)
   (check-run-backend run catalog)
@@ -445,7 +457,7 @@
 (defparameter *measure-explanations*
   '(((:strong "Det-score") " is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.")
     ((:strong "Coverage") " is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.")
-    ("The " (:strong "headline set") " counts only behaviours whose sources have been checked and verified; the " (:strong "provisional set") " also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.")
+    ("The " (:strong "measured set") " counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The " (:strong "verified-only set") " counts only the behaviours whose rule is verified today.")
     ("Each table has one row for the whole standard and one row per standard its behaviours come from; " (:em "(own)") " marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: " (:em "n") " in the set, then " (:em "pass") ", " (:em "fail") ", " (:em "dev") " (deviates in a documented way), " (:em "unsup") " (a required feature is missing), " (:em "unobs") " (could not be observed), " (:em "n/a") " (does not apply to this terminal) and " (:em "err") " (the test could not run).")
     ("The " (:strong "probe") " records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.")))
 
@@ -1374,7 +1386,14 @@
   (let ((reasons (remove nil (mapcar #'entry-uncounted-reason behaviours))))
     (format nil "~A~@[ ~A~]"
             (outcome-count-sentence (counted-scorecard-entries behaviours) composite (and reasons t))
-            (uncounted-sentence reasons))))
+            (and reasons (uncounted-sentence reasons)))))
+
+(defun verification-breakdown-sentence (behaviours)
+  (format nil "Verification of the rules themselves: ~{~A~^; ~}."
+          (loop for status in '(:verified :verified-provisional :awaiting-reverification :draft
+                                :disputed :misattributed :stub :unknown)
+                for n = (count status behaviours :key (lambda (entry) (getf entry :status)))
+                when (plusp n) collect (format nil "~D ~(~A~)" n (status-label status)))))
 
 (defun summary-blocks (behaviours)
   (list (list :heading 2 (inlines "Summary"))
@@ -1660,8 +1679,10 @@
       (engine-disclosure-blocks score)
       (when (getf score :subject-explain)
         (list (list :paragraph (inlines (getf score :subject-explain)))))
-      (list (list :paragraph (inlines (card-count-sentences behaviours (getf score :sources))))
-            (list :paragraph
+      (list (list :paragraph (inlines (card-count-sentences behaviours (getf score :sources)))))
+      (when behaviours
+        (list (list :paragraph (inlines (list :sub (verification-breakdown-sentence behaviours))))))
+      (list (list :paragraph
                   (inlines (list* :sub (inlines "ttest scorecard · terminal " (list :code subject)
                                                 (and (getf score :version) (inlines " " (getf score :version)))
                                                 " · standard " (list :code (getf score :standard)))))))

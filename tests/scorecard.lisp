@@ -181,10 +181,10 @@
     (true (scorecard-before-p markdown "(#ecma-48-reports-da-request-answered)" "(#dec-vt100-cursor-cup-clamps-to-screen)"))
     (true (search "**Det-score** is" markdown))
     (true (search "**Coverage** is" markdown))
-    (true (search "The **headline set**" markdown))
+    (true (search "The **measured set**" markdown))
     (true (search "The **probe**" markdown))
-    (true (search "### Headline set" markdown))
-    (true (search "### Provisional set" markdown))
+    (true (search "### Verified-only set" markdown))
+    (true (search "### Measured set" markdown))
     (true (search "| row | det-score | coverage |" markdown))
     (true (search "| dec-vt102 | — (6/9, n<10) | 90% (9/10) | 10 | 6 | 3 |" markdown))
     (true (search "| device attributes (DA1) | `?1;2;4c` |" markdown))
@@ -514,7 +514,7 @@
       (is equal '(10 10) (mapcar (lambda (row) (getf row :n)) rows))
       (true (search "by DEC level (DA1 claims Level 1)" (scorecard-text-of score)))
       (let ((markdown (scorecard-markdown-of score)))
-        (true (scorecard-before-p markdown "### Provisional set" "**Provisional set by DEC level**"))
+        (true (scorecard-before-p markdown "### Measured set" "**Measured set by DEC level**"))
         (true (search "| L1 dec-vt102 | 100% (10/10) |" markdown))
         (true (search "| cumulative L1 |" markdown))
         (true (search "| DEC level claimed on the wire | Level 1 |" markdown))
@@ -574,6 +574,35 @@
       (is string= "" output)
       (true (search "--max-level needs a DEC level from 1 to 5" error-text))))
   (is eql 3 (t::parse-max-level "3")))
+
+(define-test measured-statuses
+  :parent scorecard
+  (dolist (status '(:verified :verified-provisional :awaiting-reverification :draft :disputed :stub :misattributed))
+    (dolist (outcome '(:pass :fail))
+      (let ((entry (list :status status :outcome outcome :results (list (t::make-result :outcome outcome)))))
+        (if (member status '(:verified :verified-provisional :awaiting-reverification :draft))
+            (progn (is eq outcome (t::counted-entry-outcome entry))
+                   (is equal (list entry) (t::counted-scorecard-entries (list entry))))
+            (progn (is eq :status (t::entry-uncounted-reason entry))
+                   (false (t::counted-scorecard-entries (list entry)))))))))
+
+(define-test awaiting-reverification-counts-as-measured
+  :parent scorecard
+  (flet ((entry (id status outcome)
+           (list :id id :row "s" :status status :outcome outcome :required t
+                 :results (list (t::make-result :behaviour-id id :outcome outcome)))))
+    (let* ((entries (list (entry "s/a" :awaiting-reverification :pass) (entry "s/b" :awaiting-reverification :fail)
+                          (entry "s/c" :draft :pass) (entry "s/d" :verified :pass) (entry "s/e" :disputed :pass)))
+           (counted (t::counted-scorecard-entries entries))
+           (measured (first (t::set-rows "s" '("s") counted (t::score-set-statuses :provisional))))
+           (verified (first (t::set-rows "s" '("s") counted (t::score-set-statuses :headline)))))
+      (is equal '(4 3 1) (list (getf measured :n) (getf measured :pass) (getf measured :fail)))
+      (is equal '(1 1 0) (list (getf verified :n) (getf verified :pass) (getf verified :fail)))
+      (is string= "3/4" (t::score-fraction-text measured))
+      (is string= "This run counted 4 behaviours: 3 pass, 1 fail. 1 more rests on a rule that is disputed or unsettled and is not counted."
+          (t::card-count-sentences entries))
+      (is string= "Verification of the rules themselves: 1 verified; 2 awaiting re-verification; 1 draft; 1 disputed."
+          (t::verification-breakdown-sentence entries)))))
 
 (define-test disputed-cards-are-unscored
   :parent scorecard

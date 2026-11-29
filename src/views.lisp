@@ -40,7 +40,7 @@
         (when (and (ecase projection
                      ((:direct :closure) t)
                      (:own (equal id (or override (behaviour-home behaviour)))))
-                   (or (eq statuses :all) (member (effective-status catalog behaviour override) statuses)))
+                   (member (effective-status catalog behaviour override) statuses))
           (incf selected)
           (let ((entry (gethash (behaviour-id behaviour) by-id)))
             (when entry
@@ -51,7 +51,7 @@
     (let* ((row (score-row id measured))
            (n (getf row :n)) (na (getf row :not-applicable)) (definite (getf row :determinable))
            (outside (loop for entry being the hash-values of by-id
-                          count (and (or (eq statuses :all) (member (getf entry :status) statuses))
+                          count (and (member (getf entry :status) statuses)
                                      (or (not (eq projection :own)) (equal id (getf entry :row)))
                                      (not (entry-uncounted-reason entry))))))
       (values (list :selected selected :not-applicable na :never-run (- selected n)
@@ -63,16 +63,21 @@
   (ratio-or-nil (getf accounting :definite)
                 (- (getf accounting :selected) (getf accounting :not-applicable))))
 
-(defun target-coverage (catalog subject standard-id entries)
-  "How much of the bound target, whatever the status, a card's entries cover, counted as its outcome sentence counts them."
-  (multiple-value-bind (accounting reasons) (target-accounting catalog subject standard-id :direct :all entries)
-    (let* ((counted (length (counted-scorecard-entries entries)))
-           (outside (getf accounting :outside-target))
-           (covered (- counted outside))
-           (selected (getf accounting :selected))
-           (never-run (getf accounting :never-run)))
-      (list :selected selected :counted counted :covered covered :outside outside
-            :uncounted (- selected never-run covered) :never-run never-run :uncounted-reasons reasons))))
+(defun target-coverage (catalog subject standard-id entries
+                        &optional (projection (or (nth-value 1 (standard-role catalog standard-id)) :direct)))
+  (let* ((id (catalog-id standard-id))
+         (projected (if (eq projection :own)
+                        (remove id entries :test-not #'equal :key (lambda (entry) (getf entry :row)))
+                        entries)))
+    (multiple-value-bind (accounting reasons)
+        (target-accounting catalog subject id projection (score-set-statuses :provisional) projected)
+      (let* ((counted (length (counted-scorecard-entries projected)))
+             (outside (getf accounting :outside-target))
+             (covered (- counted outside))
+             (selected (getf accounting :selected))
+             (never-run (getf accounting :never-run)))
+        (list :selected selected :counted counted :covered covered :outside outside
+              :uncounted (- selected never-run covered) :never-run never-run :uncounted-reasons reasons)))))
 
 (defun closure-sources (catalog standard-id)
   "The unbound closure of STANDARD-ID per standard whose library section lists each behaviour, in linearisation order."
