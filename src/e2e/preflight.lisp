@@ -305,11 +305,15 @@
                         (setf (getf proofs :screenshot) images
                               (getf proofs :printer) (e2e-context-value context :printer-proof))
                         (multiple-value-bind (environment semantic raw) (e2e-observed-environment adapter context)
+                          (e2e-verify-display-scope)
                           (setf (e2e-context-value context :admission)
                                 (list :schema 1 :adapter adapter :status :admitted :instance (e2e-context-value context :run-id)
                                       :environment environment :semantic-config semantic :raw-config-hashes raw
                                       :capabilities (e2e-capability-records proofs)
-                                      :calibration (append images (list :geometry geometry :ascii (reverse receipts)
+                                      :calibration (append images
+                                                           (when (e2e-context-value context :display-proof)
+                                                             (list :display-proof (e2e-context-value context :display-proof)))
+                                                           (list :geometry geometry :ascii (reverse receipts)
                                                                        :independent-input independent
                                                                        :controller-preflight (list :phase :authenticated-before-ready
                                                                                                    :stages (copy-list *control-preflight-stages*))

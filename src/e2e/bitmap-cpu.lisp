@@ -68,7 +68,7 @@
                                         "scripts/xkb/symbols/ttest" "scripts/xkb/keymap/hyper-meta.xkb"
                                         "scripts/xkb/keymap/second-group.xkb" "scripts/e2e-xres.c" "scripts/capture-animation.sh")
                           collect (list path (media-sha256 (merge-pathnames path (system-root))))))
-           (helpers (mapcar #'e2e-program-pin '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
+           (helpers (mapcar #'e2e-display-helper-pin '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
                                                 "xdotool" "xclip" "import" "magick" "ttest-e2e-xevent"
                                                 "ttest-e2e-xgeometry" "ttest-e2e-xinput" "ttest-e2e-xrecord" "xkbcomp" "setxkbmap"
                                                 "ttest-e2e-xres" "xev" "xprop" "xwininfo"
@@ -250,8 +250,8 @@
            (raster (bitmap-cpu-observe-swatches policy rect (bitmap-cpu-swatch-image context)))
            (wire (e2e-context-value context :wire-palette))
            (terminal (getf (getf policy :render-policy) :terminal-package))
-           (server (e2e-program-pin "Xvfb"))
-           (lock (com.inuoe.jzon:parse (merge-pathnames "flake.lock" (system-root))))
+           (server (e2e-display-helper-pin "Xvfb"))
+           (lock (e2e-display-flake-lock))
            (raw (merge-pathnames "raw-launch.lisp" work))
            (environment (e2e-portable-policy-data
                          (list :schema 1 :terminal :common-term :version (getf terminal :package)

@@ -50,7 +50,7 @@
         :bus '(:scope :private-session :activation nil :address :abstract)))
 
 (defun e2e-vt100-helper-pins ()
-  (mapcar #'e2e-program-pin
+  (mapcar #'e2e-display-helper-pin
           '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
             "xdotool" "xclip" "import" "magick" "ttest-e2e-xevent"
             "ttest-e2e-xgeometry" "ttest-e2e-xinput" "ttest-e2e-xrecord" "xkbcomp" "setxkbmap"
@@ -230,14 +230,14 @@
          (policy (e2e-policy-data context))
          (pin (getf (getf policy :render-policy) :terminal-package))
          (executable (namestring (truename (format nil "/proc/~D/exe" (e2e-context-value context :pid)))))
-         (server (e2e-program-pin "Xvfb"))
+         (server (e2e-display-helper-pin "Xvfb"))
          (renderer (format nil "~{~A~^; ~}"
                            (remove-if-not (lambda (line)
                                             (or (uiop:string-prefix-p "OpenGL renderer string:" line)
                                                 (uiop:string-prefix-p "OpenGL version string:" line)))
-                                          (e2e-x11-lines (e2e-x11-command '("glxinfo" "-B"))))))
+                                          (e2e-x11-lines (e2e-glxinfo)))))
          (driver (namestring (truename "/run/opengl-driver/")))
-         (lock (com.inuoe.jzon:parse (merge-pathnames "flake.lock" (system-root))))
+         (lock (e2e-display-flake-lock))
          (environment (list :schema 1 :terminal :vt100 :version (getf pin :package) :package-store (getf pin :store)
                             :nixpkgs (gethash "rev" (gethash "locked" (gethash "nixpkgs" (gethash "nodes" lock))))
                             :adapter-rev (getf policy :adapter-rev) :semantic-config-sha256 (semantic-config-fingerprint policy)

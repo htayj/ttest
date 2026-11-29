@@ -1,5 +1,7 @@
 (in-package #:ttest)
 
+(defvar *e2e-display-scope* nil)
+
 (defun e2e-register-capture-file (context relative)
   (let ((path (e2e-owned-file (e2e-context-value context :work-directory) relative)))
     (pushnew relative (gethash :created-media context) :test #'equal)
@@ -415,6 +417,7 @@
   shard)
 
 (defun e2e-execute-instance (job case plan)
+  (e2e-verify-display-scope)
   (let* ((adapter (getf job :adapter))
          (display (getf (find-e2e-adapter adapter) :display))
          (work (merge-pathnames (format nil "instances/~D/~D/" (getf plan :replay) (getf plan :ordinal))
@@ -511,6 +514,7 @@
       (unwind-protect
            (when process
              (e2e-cleanup-instance adapter context process)
+             (e2e-verify-display-scope)
              (write-data-forms (list (list :instance (getf plan :instance) :cleanup :verified
                                            :cleanup-scope '(:processes :windows :mounts :devices :selections)))
                                (merge-pathnames "cleanup.lisp" work) :if-exists :error))
@@ -541,7 +545,36 @@
     (control-fail "Selected-case input or cleanup failed; scheduler aborted"))
   shard)
 
+(defun e2e-call-with-display-scope (work function)
+  (let* ((directory (merge-pathnames "display-admission/" work))
+         (*e2e-display-scope* (make-e2e-context :work-directory directory :pins (make-hash-table :test #'equal)
+                                               :values (make-hash-table :test #'equal))))
+    (ensure-directories-exist directory)
+    (unwind-protect
+         (progn
+           (e2e-scope-pin :server #'e2e-x11-server-id)
+           (e2e-scope-pin :screen #'e2e-x11-screen-metrics)
+           (e2e-scope-pin :fontconfig (lambda () (let ((path (uiop:getenv "FONTCONFIG_FILE")))
+                                                   (list (e2e-scope-file-id path) (media-sha256 path)
+                                                         (uiop:getenv "FONTCONFIG_PATH") (uiop:getenv "FONTCONFIG_SYSROOT")
+                                                         (e2e-scope-file-id (uiop:getenv "TTEST_E2E_FONT_DIR"))))))
+           (e2e-x11-lock-state *e2e-display-scope*)
+           (e2e-scope-pin :input-helper (lambda () (e2e-scope-program-id "ttest-e2e-xinput"
+                                                                         (e2e-context-value *e2e-display-scope* :pid))))
+           (e2e-scope-pin :keymap (lambda () (list (e2e-x11-keyboard-digest *e2e-display-scope*)
+                                                   (getf (e2e-x11-xkb-state *e2e-display-scope*) :num-lock-mask))))
+           (multiple-value-prog1 (funcall function) (e2e-verify-display-scope)))
+      (with-e2e-cleanup-attempts (attempt)
+        (attempt (e2e-stop-receiver (e2e-context-value *e2e-display-scope* :x11-focus-sink-process)))
+        (attempt (e2e-x11-stop-helper *e2e-display-scope*))))))
+
 (defun e2e-run-job (job)
+  (let ((entry (find-e2e-adapter (getf job :adapter))))
+    (if (and (eq :x11 (getf entry :display)) (eq :vt (getf entry :admission-policy)))
+        (e2e-call-with-display-scope (getf job :work) (lambda () (e2e-run-cold-instances job)))
+        (e2e-run-cold-instances job))))
+
+(defun e2e-run-cold-instances (job)
   (let* ((options (getf job :options))
          (catalog (load-catalog (getf job :catalog-root)))
          (subject (find-subject catalog (getf options :subject)))
