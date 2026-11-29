@@ -574,8 +574,8 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not send this terminal the input this check needs
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *scored*: the test could not confirm delivery of the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 

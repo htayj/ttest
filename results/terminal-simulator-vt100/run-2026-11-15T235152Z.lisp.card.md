@@ -1154,8 +1154,8 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-bold*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-bold*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
@@ -1185,8 +1185,8 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-underline*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-underline*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
@@ -1218,8 +1218,8 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-blink*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-blink*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
@@ -1249,8 +1249,8 @@ A program can swap the text and background colours for whatever it writes next, 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-negative-image*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-negative-image*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
@@ -1282,9 +1282,9 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *zero-parameter*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *zero-parameter*: the test could not read the screen attributes this check needs
+- Test *no-parameter*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
@@ -1317,11 +1317,11 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *code-22*: the test could not read the screen to check this
-- Test *code-24*: the test could not read the screen to check this
-- Test *code-25*: the test could not read the screen to check this
-- Test *code-27*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *code-22*: the test could not read the screen attributes this check needs
+- Test *code-24*: the test could not read the screen attributes this check needs
+- Test *code-25*: the test could not read the screen attributes this check needs
+- Test *code-27*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 

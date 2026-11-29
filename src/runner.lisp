@@ -22,6 +22,7 @@
   (ms 0)
   judge
   note
+  unobservable-reason
   leaked
   (evidence '() :type list)
   (conformance :legacy)
@@ -156,7 +157,7 @@
   forced-routes
   detection)
 
-(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
+(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
 
 (defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
 
@@ -171,7 +172,8 @@
   (when (typep (session-transport session) 'transcript-transport)
     (return-from session-routes (transcript-routes (session-transport session))))
   (append '(:cpr)
-          (and (transport-grid (session-transport session)) '(:grid))
+          (let ((grid (transport-grid (session-transport session))))
+            (when grid (if (grid-attributes grid) '(:grid :grid-attributes) '(:grid))))
           (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
           (loop for route in *report-route-keys*
                 when (and (eq :answered (getf probe route)) (probe-level-allows-p probe 3))
@@ -370,9 +372,11 @@
     (flet ((checksum-or-reason ()
              (let ((reason (checksum-unreadable-note clauses (decrqcra-calibration (env-probe env)))))
                (if reason (values nil reason) :checksum))))
-      (cond ((member :grid forced) :grid)
+      (cond ((member :grid-attributes forced) :grid-attributes)
+            ((member :grid forced) :grid)
             ((member :checksum forced) (checksum-or-reason))
             (forced (if (member :grid routes) :grid nil))
+            ((and (member :grid-attributes routes) (some #'clause-attributes-tail-p clauses)) :grid-attributes)
             ((member :grid routes) :grid)
             ((member :checksum routes) (checksum-or-reason))
             ((route-refused-p :checksum (env-probe env))
@@ -394,6 +398,18 @@
                   observed)))
           clauses))
 
+(defun grid-attribute-clauses (grid clauses)
+  (let ((rows (grid-attributes grid)))
+    (unless rows (return-from grid-attribute-clauses nil))
+    (loop for clause in clauses
+          when (clause-attributes-tail-p clause)
+            collect (let* ((row (second clause)) (col (third clause))
+                           (cells (and (<= 1 row (length rows)) (svref rows (1- row)))))
+                      (unless (and cells (<= 1 col (length cells)))
+                        (return-from grid-attribute-clauses nil))
+                      (cons (list row col) (svref cells (1- col)))) into styles
+          finally (return (checksum-observed-clauses grid styles clauses)))))
+
 (defun expect-grid (session arguments env)
   (unless (and arguments (every #'runner-grid-clause-p arguments))
     (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
@@ -408,6 +424,14 @@
             ((notevery #'grid-clause-resolved-p clauses)
              (values :unobservable nil (cons :grid arguments)
                      "the probe found no geometry to resolve the expected positions"))
+            ((eq route :grid-attributes)
+             (let* ((grid (transport-grid (session-transport session)))
+                    (observed (and grid (grid-attribute-clauses grid clauses))))
+               (if observed
+                   (values (if (equal observed clauses) :pass :fail)
+                           (cons :grid observed) (cons :grid clauses) nil 2)
+                   (values :unobservable nil (cons :grid clauses)
+                           "the grid backend has no attributes for the requested cells"))))
             ((eq route :grid)
              (let* ((grid (transport-grid (session-transport session)))
                     (plain (mapcar #'clause-without-attributes clauses))
@@ -1363,55 +1387,60 @@
                       (env (default-step-env session geometry required (list :geometry geometry))))
   (let ((outcome :pass) (tier 1) observed expected note skipped skipped-outcome evidence capture-notes
         conformance-p visual decided shown (routes '()))
-    (loop for (test-step . later) on steps
-          for kind = (and (consp test-step) (first test-step))
-          do (cond ((eq kind :show-observation)
-                    (show-observation session (rest test-step) shown geometry))
-                   ((eq kind :snapshot)
-                    (multiple-value-bind (items capture-note)
-                        (perform-snapshot session (rest test-step) case)
-                      (setf evidence (append evidence items))
-                      (push (list :snapshot (or (getf (rest test-step) :name) "default")
-                                  :outcome :visual-unconfirmed :tier 4
-                                  :reason (or capture-note "capture has no reviewed regression comparison"))
-                            visual)
-                      (when capture-note
-                        (push capture-note capture-notes))))
-                   ((eq kind :expect-golden)
-                    (multiple-value-bind (observation items)
-                        (handler-case (observe-golden session case (rest test-step))
-                          (ttest-error (condition)
-                            (values (list :snapshot (getf (rest test-step) :name)
-                                          :outcome :visual-unconfirmed :tier 4
-                                          :reason (ttest-error-message condition)) nil)))
-                      (push observation visual)
-                      (setf evidence (append evidence items))))
-                   ((not decided)
-                    (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
-                        (perform-step session test-step env)
-                      (when (or step-expected (not (eq :pass step-outcome)))
-                        (setf conformance-p t))
-                      (when route
-                        (pushnew route routes :test #'equal))
-                      (cond ((skip-outcome-p step-outcome)
-                             (setf skipped step-note
-                                   skipped-outcome (worse-skip-outcome skipped-outcome step-outcome)))
-                            (t
-                             (when step-expected
-                               (setf observed step-observed
-                                     expected step-expected
-                                     shown step-observed)
-                               (when (member step-outcome '(:pass :fail))
-                                 (setf tier (max tier (or step-tier 1)))))
-                             (unless (eq step-outcome :pass)
-                               (setf outcome step-outcome
-                                     note step-note
-                                     decided t))))))
-                   ((eq kind :send)
-                    (perform-step session test-step env))
-                   (t (setf shown :not-checked)))
-             (setf *case-evidence* evidence *case-visual* (reverse visual))
-          until (and decided (not (snapshot-ahead-p later))))
+    (flet ((snapshot (arguments)
+             (multiple-value-bind (items capture-note)
+                 (perform-snapshot session arguments case)
+               (setf evidence (append evidence items))
+               (push (list :snapshot (or (getf arguments :name) "default")
+                           :outcome :visual-unconfirmed :tier 4
+                           :reason (or capture-note "capture has no reviewed regression comparison"))
+                     visual)
+               (when capture-note
+                 (push capture-note capture-notes)))))
+      (loop for (test-step . later) on steps
+            for kind = (and (consp test-step) (first test-step))
+            do (cond ((eq kind :show-observation)
+                      (show-observation session (rest test-step) shown geometry))
+                     ((eq kind :snapshot)
+                      (snapshot (rest test-step)))
+                     ((eq kind :expect-golden)
+                      (multiple-value-bind (observation items)
+                          (handler-case (observe-golden session case (rest test-step))
+                            (ttest-error (condition)
+                              (values (list :snapshot (getf (rest test-step) :name)
+                                            :outcome :visual-unconfirmed :tier 4
+                                            :reason (ttest-error-message condition)) nil)))
+                        (push observation visual)
+                        (setf evidence (append evidence items))))
+                     ((not decided)
+                      (multiple-value-bind (step-outcome step-observed step-expected step-note step-tier route)
+                          (perform-step session test-step env)
+                        (when (or step-expected (not (eq :pass step-outcome)))
+                          (setf conformance-p t))
+                        (when route
+                          (pushnew route routes :test #'equal))
+                        (cond ((skip-outcome-p step-outcome)
+                               (setf skipped step-note
+                                     skipped-outcome (worse-skip-outcome skipped-outcome step-outcome)))
+                              (t
+                               (when step-expected
+                                 (setf observed step-observed
+                                       expected step-expected
+                                       shown step-observed)
+                                 (when (member step-outcome '(:pass :fail))
+                                   (setf tier (max tier (or step-tier 1)))))
+                               (unless (eq step-outcome :pass)
+                                 (setf outcome step-outcome
+                                       note step-note
+                                       decided t))))))
+                     ((eq kind :send)
+                      (perform-step session test-step env))
+                     (t (setf shown :not-checked)))
+               (setf *case-evidence* evidence *case-visual* (reverse visual))
+            until (and decided (not (snapshot-ahead-p later))))
+      (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
+        (snapshot nil)
+        (setf *case-evidence* evidence *case-visual* (reverse visual))))
     (setf evidence (append evidence *glyph-case-evidence*))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
@@ -1586,12 +1615,12 @@
                              :evidence evidence))
                 probe-after)))))
 
-(defun skipped-results (tests outcome note)
+(defun skipped-results (tests outcome note &optional unobservable-reason)
   (mapcar (lambda (case)
             (make-result :test-id (ttest-case-id case)
                          :behaviour-id (case-behaviour-id case)
                          :outcome outcome
-                         :note note))
+                         :note note :unobservable-reason unobservable-reason))
           tests))
 
 (defun reset-then-run-case (session case probe required context &optional detection)
@@ -1640,20 +1669,39 @@
     (and minimum version (minusp (version-compare version minimum)))))
 
 (defun demo-case-p (case)
-  (snapshot-ahead-p (append (ttest-case-setup case) (ttest-case-steps case))))
+  (or (snapshot-ahead-p (append (ttest-case-setup case) (ttest-case-steps case)))
+      (glyph-demo-test-p case)))
 
-(defun picture-only-result (result note)
-  (setf (result-outcome result) :unobservable
+(declaim (ftype function presentation-evidence))
+
+(defun check-glyph-demo-picture (case result)
+  (unless (or (not (glyph-demo-test-p case))
+              (and (eq :legacy (result-conformance result))
+                   (member (result-outcome result) '(:not-applicable :unsupported :unobservable :refused-by-policy))
+                   (null (result-visual result)))
+              (presentation-evidence result))
+    (control-fail "Selected glyph demo ~A did not acquire a picture of its authored scene" (ttest-case-id case)))
+  result)
+
+(defun blocked-reason (assumed outcome)
+  (list :blocked-by-prerequisite (cons assumed (or outcome :not-run))))
+
+(defun picture-only-result (result note reason)
+  (setf (result-evidence result) (presentation-evidence result)
+        (result-outcome result) :unobservable
         (result-conformance result) '(:outcome :unobservable :tier 1)
         (result-tier result) 1
+        (result-unobservable-reason result) reason
         (result-observed result) nil
         (result-expected result) nil
         (result-note result) (join-notes (list note "the demo ran only to capture the screen"
                                                (result-note result))))
   result)
 
-(defun run-unobservable-behaviour (session entry probe note)
+(defun run-unobservable-behaviour (session entry probe assumed outcome)
   (let ((behaviour (resolved-behaviour entry))
+        (note (assumption-note assumed outcome))
+        (reason (blocked-reason assumed outcome))
         (results '()))
     (dolist (case (resolved-tests entry))
       (if (demo-case-p case)
@@ -1661,8 +1709,8 @@
               (reset-then-run-case session case probe (behaviour-required behaviour)
                                    (resolved-context entry))
             (setf probe probe-after)
-            (push (picture-only-result result note) results))
-          (push (first (skipped-results (list case) :unobservable note)) results)))
+            (push (picture-only-result result note reason) results))
+          (push (first (skipped-results (list case) :unobservable note reason)) results)))
     (values (nreverse results) probe)))
 
 (defparameter *assumption-note-prefix* "assumes ")
@@ -1712,6 +1760,8 @@
              "fixture requires an independently audited matching keyboard stack capacity")
             ((and (eq (behaviour-encoding-axis behaviour) :8-bit) (eq encoding :utf-8))
              "requires eight-bit input; subject is configured for UTF-8")
+            ((and (eq (behaviour-encoding-axis behaviour) :utf-8) (eq encoding :8-bit))
+             "requires UTF-8 input; subject is configured for eight-bit input")
             ((and identity
                   (eq :resolved (getf (behaviour-requires-config behaviour) :identity-standard))
                   (not (string= (catalog-id identity) scope)))
@@ -1730,7 +1780,7 @@
           (cond (inapplicable
                  (values (skipped-results tests :not-applicable inapplicable) probe))
                 (assumed
-                 (run-unobservable-behaviour session entry probe (assumption-note assumed assumed-outcome)))
+                 (run-unobservable-behaviour session entry probe assumed assumed-outcome))
                 ((below-min-version-p behaviour version)
                  (values (skipped-results tests :not-applicable
                                           (format nil "subject version ~A is below :min-version ~A"
@@ -1875,12 +1925,17 @@
                           (behaviour-assumes behaviour)))
            (results (if unmet
                         (skipped-results (resolved-tests entry) :unobservable
-                                         (assumption-note unmet (gethash unmet outcomes)))
+                                         (assumption-note unmet (gethash unmet outcomes))
+                                         (blocked-reason unmet (gethash unmet outcomes)))
                         (run-behaviour session entry probe outcomes
                                        (resolve-subject-version catalog subject) subject))))
       (dolist (result results)
         (setf (result-subject result) (subject-id subject)
               (result-run-id result) run-id))
+      (when e2e
+        (loop for case in (resolved-tests entry)
+              for result = (find (ttest-case-id case) results :key #'result-test-id :test #'equal)
+              when result do (check-glyph-demo-picture case result)))
       (make-run :id run-id :subject (subject-id subject)
                 :version (resolve-subject-version catalog subject)
                 :nixpkgs nixpkgs :catalog-rev catalog-rev :max-level max-level

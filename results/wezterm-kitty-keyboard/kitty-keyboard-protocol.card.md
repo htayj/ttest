@@ -382,7 +382,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 **Why this could not be scored**
 
-- Test *end*: this could not be checked
+- Test *end*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 

@@ -4,7 +4,7 @@ For people working on ttest. A behaviour is *measured* when it passes, fails, de
 
 See also: [overview](../README.md) · [behaviour library](README.md) · [all standards](standards.md)
 
-Catalogue behaviours (each counted once): verified: 49; verified-provisional: 3; Awaiting re-verification: 236; draft: 118; disputed: 1.
+Catalogue behaviours (each counted once): verified: 49; verified-provisional: 1; Awaiting re-verification: 238; draft: 118; disputed: 1.
 
 How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 18 documented · 2 sources disagree · 395 not yet audited. “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it.
 
@@ -20,55 +20,55 @@ Whole terminals, as in the overview's first table. Each row counts everything th
 
 | terminal | scorecard | selected | do not apply | never run | could not be decided | measured | passed | verified only |
 |---|---|--:|--:|--:|--:|---|---|---|
-| Alacritty in an isolated X11 window | [VT102](../results/alacritty/dec-vt102.card.md) | 23 | 0 | 17 | 6 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
-| foot on an isolated Wayland display | [VT102](../results/foot/dec-vt102.card.md) | 23 | 0 | 17 | 6 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
-| Ghostty GUI in an isolated X11 window | [VT102](../results/ghostty/dec-vt102.card.md) | 23 | 0 | 17 | 6 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
+| Alacritty in an isolated X11 window | [VT102](../results/alacritty/dec-vt102.card.md) | 21 | 0 | 17 | 4 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
+| foot on an isolated Wayland display | [VT102](../results/foot/dec-vt102.card.md) | 21 | 0 | 17 | 4 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
+| Ghostty GUI in an isolated X11 window | [VT102](../results/ghostty/dec-vt102.card.md) | 21 | 0 | 17 | 4 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT52](../results/ghostty-vt/dec-vt52.card.md) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 0 of 2 passed (too few for a percentage) | no verified behaviours yet |
-| libghostty-vt, Ghostty's terminal library (no window) | [VT100](../results/ghostty-vt/dec-vt100.card.md) | 16 | 0 | 2 | 3 | 11 of 16 (68.8%) | 8 of 11 passed (72.7%) | no verified behaviours yet |
-| libghostty-vt, Ghostty's terminal library (no window) | [VT102](../results/ghostty-vt/dec-vt102.card.md) | 23 | 0 | 2 | 8 | 13 of 23 (56.5%) | 9 of 13 passed (69.2%) | no verified behaviours yet |
-| libghostty-vt, Ghostty's terminal library (no window) | [VT220](../results/ghostty-vt/dec-vt220.card.md) | 32 | 0 | 2 | 11 | 19 of 32 (59.4%) | 9 of 19 passed (47.4%) | no verified behaviours yet |
-| libghostty-vt, Ghostty's terminal library (no window) | [VT320](../results/ghostty-vt/dec-vt320.card.md) | 36 | 0 | 2 | 13 | 21 of 36 (58.3%) | 9 of 21 passed (42.9%) | no verified behaviours yet |
-| libghostty-vt, Ghostty's terminal library (no window) | [VT420](../results/ghostty-vt/dec-vt420.card.md) | 39 | 0 | 2 | 15 | 22 of 39 (56.4%) | 10 of 22 passed (45.5%) | no verified behaviours yet |
-| libghostty-vt, Ghostty's terminal library (no window) | [VT520](../results/ghostty-vt/dec-vt520.card.md) | 41 | 0 | 2 | 17 | 22 of 41 (53.7%) | 10 of 22 passed (45.5%) | no verified behaviours yet |
-| kitty in an isolated X11 window | [VT102](../results/kitty/dec-vt102.card.md) | 23 | 0 | 17 | 6 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
-| st in an isolated X11 window | [st](../results/st/st.card.md) | 17 | 0 | 2 | 10 | 5 of 17 (29.4%) | 2 of 5 passed (too few for a percentage) | no verified behaviours yet |
+| libghostty-vt, Ghostty's terminal library (no window) | [VT100](../results/ghostty-vt/dec-vt100.card.md) | 14 | 0 | 2 | 3 | 9 of 14 (64.3%) | 6 of 9 passed (too few for a percentage) | no verified behaviours yet |
+| libghostty-vt, Ghostty's terminal library (no window) | [VT102](../results/ghostty-vt/dec-vt102.card.md) | 21 | 0 | 2 | 8 | 11 of 21 (52.4%) | 7 of 11 passed (63.6%) | no verified behaviours yet |
+| libghostty-vt, Ghostty's terminal library (no window) | [VT220](../results/ghostty-vt/dec-vt220.card.md) | 30 | 0 | 2 | 11 | 17 of 30 (56.7%) | 7 of 17 passed (41.2%) | no verified behaviours yet |
+| libghostty-vt, Ghostty's terminal library (no window) | [VT320](../results/ghostty-vt/dec-vt320.card.md) | 34 | 0 | 2 | 13 | 19 of 34 (55.9%) | 7 of 19 passed (36.8%) | no verified behaviours yet |
+| libghostty-vt, Ghostty's terminal library (no window) | [VT420](../results/ghostty-vt/dec-vt420.card.md) | 37 | 0 | 2 | 15 | 20 of 37 (54.1%) | 8 of 20 passed (40%) | no verified behaviours yet |
+| libghostty-vt, Ghostty's terminal library (no window) | [VT520](../results/ghostty-vt/dec-vt520.card.md) | 39 | 0 | 2 | 17 | 20 of 39 (51.3%) | 8 of 20 passed (40%) | no verified behaviours yet |
+| kitty in an isolated X11 window | [VT102](../results/kitty/dec-vt102.card.md) | 21 | 0 | 17 | 4 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
+| st in an isolated X11 window | [st](../results/st/st.card.md) | 15 | 0 | 2 | 8 | 5 of 15 (33.3%) | 2 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [VT52](../results/terminal-simulator-vt100/dec-vt52.card.md) | 2 | 0 | 0 | 2 | 0 of 2 (0%) | none passed or failed yet | no verified behaviours yet |
-| Genuine VT100 firmware (emulated) | [VT100](../results/terminal-simulator-vt100/dec-vt100.card.md) | 16 | 0 | 12 | 2 | 2 of 16 (12.5%) | 2 of 2 passed (too few for a percentage) | no verified behaviours yet |
-| tmux inside xterm | [VT102](../results/tmux-in-xterm/dec-vt102.card.md) | 23 | 0 | 21 | 2 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
-| rxvt-unicode in an isolated X11 window | [urxvt](../results/urxvt/rxvt-unicode.card.md) | 23 | 0 | 5 | 14 | 4 of 23 (17.4%) | 3 of 4 passed (too few for a percentage) | no verified behaviours yet |
-| WezTerm in an isolated X11 window | [VT102](../results/wezterm/dec-vt102.card.md) | 23 | 0 | 17 | 6 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
-| Native xterm in an isolated X11 window | [VT100](../results/xterm/dec-vt100.card.md) | 16 | 0 | 12 | 0 | 4 of 16 (25%) | 4 of 4 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
-| Native xterm in an isolated X11 window | [VT420](../results/xterm/dec-vt420.card.md) | 39 | 0 | 32 | 2 | 5 of 39 (12.8%) | 4 of 5 passed (too few for a percentage) | no verified behaviours yet |
+| Genuine VT100 firmware (emulated) | [VT100](../results/terminal-simulator-vt100/dec-vt100.card.md) | 14 | 0 | 12 | 2 | 0 of 14 (0%) | none passed or failed yet | no verified behaviours yet |
+| tmux inside xterm | [VT102](../results/tmux-in-xterm/dec-vt102.card.md) | 21 | 0 | 21 | 0 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
+| rxvt-unicode in an isolated X11 window | [urxvt](../results/urxvt/rxvt-unicode.card.md) | 21 | 0 | 5 | 12 | 4 of 21 (19.0%) | 3 of 4 passed (too few for a percentage) | no verified behaviours yet |
+| WezTerm in an isolated X11 window | [VT102](../results/wezterm/dec-vt102.card.md) | 21 | 0 | 17 | 4 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
+| Native xterm in an isolated X11 window | [VT100](../results/xterm/dec-vt100.card.md) | 14 | 0 | 10 | 0 | 4 of 14 (28.6%) | 4 of 4 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
+| Native xterm in an isolated X11 window | [VT420](../results/xterm/dec-vt420.card.md) | 37 | 0 | 32 | 2 | 3 of 37 (8.1%) | 3 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT102 | [VT52](../results/xterm-102/dec-vt52.card.md) | 2 | 0 | 0 | 2 | 0 of 2 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT102 | [VT100](../results/xterm-102/dec-vt100.card.md) | 16 | 0 | 0 | 8 | 8 of 16 (50%) | 6 of 8 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
-| xterm acting as a VT102 | [VT102](../results/xterm-102/dec-vt102.card.md) | 23 | 0 | 2 | 10 | 11 of 23 (47.8%) | 7 of 11 passed (63.6%) | no verified behaviours yet |
-| xterm acting as a VT220 | [VT100](../results/xterm-220/dec-vt100.card.md) | 16 | 0 | 11 | 0 | 5 of 16 (31.3%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
-| xterm acting as a VT220 | [VT102](../results/xterm-220/dec-vt102.card.md) | 23 | 0 | 21 | 2 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT220 | [VT220](../results/xterm-220/dec-vt220.card.md) | 32 | 0 | 2 | 13 | 17 of 32 (53.1%) | 11 of 17 passed (64.7%) | no verified behaviours yet |
-| xterm acting as an eight-bit VT220 | [VT100](../results/xterm-220-8bit/dec-vt100.card.md) | 16 | 0 | 15 | 0 | 1 of 16 (6.3%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
-| xterm acting as an eight-bit VT220 | [VT220](../results/xterm-220-8bit/dec-vt220.card.md) | 32 | 0 | 2 | 18 | 12 of 32 (37.5%) | 7 of 12 passed (58.3%) | no verified behaviours yet |
-| xterm requesting an eight-bit German VT220 dialect | [VT220](../results/xterm-220-nrcs/dec-vt220.card.md) | 32 | 0 | 32 | 0 | 0 of 32 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm with a VT220 programmable keyboard | [VT100](../results/xterm-220-udk/dec-vt100.card.md) | 16 | 0 | 11 | 0 | 5 of 16 (31.3%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
-| xterm with a VT220 programmable keyboard | [VT220](../results/xterm-220-udk/dec-vt220.card.md) | 32 | 0 | 11 | 8 | 13 of 32 (40.6%) | 12 of 13 passed (92.3%) | no verified behaviours yet |
-| xterm acting as a VT320 | [VT100](../results/xterm-320/dec-vt100.card.md) | 16 | 0 | 11 | 0 | 5 of 16 (31.3%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
-| xterm acting as a VT320 | [VT102](../results/xterm-320/dec-vt102.card.md) | 23 | 0 | 21 | 2 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT320 | [VT220](../results/xterm-320/dec-vt220.card.md) | 32 | 0 | 30 | 2 | 0 of 32 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT320 | [VT320](../results/xterm-320/dec-vt320.card.md) | 36 | 0 | 2 | 13 | 21 of 36 (58.3%) | 11 of 21 passed (52.4%) | no verified behaviours yet |
+| xterm acting as a VT102 | [VT100](../results/xterm-102/dec-vt100.card.md) | 14 | 0 | 0 | 5 | 9 of 14 (64.3%) | 5 of 9 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT102 | [VT102](../results/xterm-102/dec-vt102.card.md) | 21 | 0 | 2 | 7 | 12 of 21 (57.1%) | 8 of 12 passed (66.7%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT220 | [VT100](../results/xterm-220/dec-vt100.card.md) | 14 | 0 | 9 | 0 | 5 of 14 (35.7%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT220 | [VT102](../results/xterm-220/dec-vt102.card.md) | 21 | 0 | 21 | 0 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT220 | [VT220](../results/xterm-220/dec-vt220.card.md) | 30 | 0 | 2 | 11 | 17 of 30 (56.7%) | 12 of 17 passed (70.6%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
+| xterm acting as an eight-bit VT220 | [VT100](../results/xterm-220-8bit/dec-vt100.card.md) | 14 | 0 | 13 | 0 | 1 of 14 (7.1%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
+| xterm acting as an eight-bit VT220 | [VT220](../results/xterm-220-8bit/dec-vt220.card.md) | 30 | 0 | 2 | 16 | 12 of 30 (40%) | 7 of 12 passed (58.3%) | no verified behaviours yet |
+| xterm requesting an eight-bit German VT220 dialect | [VT220](../results/xterm-220-nrcs/dec-vt220.card.md) | 30 | 0 | 30 | 0 | 0 of 30 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm with a VT220 programmable keyboard | [VT100](../results/xterm-220-udk/dec-vt100.card.md) | 14 | 0 | 9 | 0 | 5 of 14 (35.7%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
+| xterm with a VT220 programmable keyboard | [VT220](../results/xterm-220-udk/dec-vt220.card.md) | 30 | 0 | 11 | 6 | 13 of 30 (43.3%) | 13 of 13 passed (100%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT320 | [VT100](../results/xterm-320/dec-vt100.card.md) | 14 | 0 | 9 | 0 | 5 of 14 (35.7%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT320 | [VT102](../results/xterm-320/dec-vt102.card.md) | 21 | 0 | 21 | 0 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT320 | [VT220](../results/xterm-320/dec-vt220.card.md) | 30 | 0 | 30 | 0 | 0 of 30 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT320 | [VT320](../results/xterm-320/dec-vt320.card.md) | 34 | 0 | 2 | 11 | 21 of 34 (61.8%) | 12 of 21 passed (57.1%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
 | xterm acting as a VT420 | [VT52](../results/xterm-420/dec-vt52.card.md) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 2 of 2 passed (too few for a percentage) | no verified behaviours yet |
-| xterm acting as a VT420 | [VT100](../results/xterm-420/dec-vt100.card.md) | 16 | 0 | 0 | 9 | 7 of 16 (43.8%) | 5 of 7 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
-| xterm acting as a VT420 | [VT102](../results/xterm-420/dec-vt102.card.md) | 23 | 0 | 2 | 9 | 12 of 23 (52.2%) | 10 of 12 passed (83.3%) | no verified behaviours yet |
-| xterm acting as a VT420 | [VT220](../results/xterm-420/dec-vt220.card.md) | 32 | 0 | 2 | 12 | 18 of 32 (56.3%) | 13 of 18 passed (72.2%) | no verified behaviours yet |
-| xterm acting as a VT420 | [VT320](../results/xterm-420/dec-vt320.card.md) | 36 | 0 | 34 | 2 | 0 of 36 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT420 | [VT420](../results/xterm-420/dec-vt420.card.md) | 39 | 2 | 2 | 7 | 28 of 37 (75.7%) | 18 of 28 passed (64.3%) | no verified behaviours yet |
-| xterm acting as a VT520 | [VT100](../results/xterm-520/dec-vt100.card.md) | 16 | 0 | 11 | 0 | 5 of 16 (31.3%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
-| xterm acting as a VT520 | [VT102](../results/xterm-520/dec-vt102.card.md) | 23 | 0 | 21 | 2 | 0 of 23 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT520 | [VT220](../results/xterm-520/dec-vt220.card.md) | 32 | 0 | 30 | 2 | 0 of 32 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT520 | [VT320](../results/xterm-520/dec-vt320.card.md) | 36 | 0 | 34 | 2 | 0 of 36 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT520 | [VT420](../results/xterm-520/dec-vt420.card.md) | 39 | 0 | 37 | 2 | 0 of 39 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT520 | [VT520](../results/xterm-520/dec-vt520.card.md) | 41 | 3 | 2 | 8 | 28 of 38 (73.7%) | 18 of 28 passed (64.3%) | no verified behaviours yet |
-| xterm acting as a colour VT525 | [VT100](../results/xterm-525/dec-vt100.card.md) | 16 | 0 | 11 | 0 | 5 of 16 (31.3%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
-| xterm acting as a colour VT525 | [VT420](../results/xterm-525/dec-vt420.card.md) | 39 | 0 | 39 | 0 | 0 of 39 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a colour VT525 | [VT520](../results/xterm-525/dec-vt520.card.md) | 41 | 2 | 2 | 14 | 23 of 39 (59.0%) | 12 of 23 passed (52.2%) | no verified behaviours yet |
+| xterm acting as a VT420 | [VT100](../results/xterm-420/dec-vt100.card.md) | 14 | 0 | 0 | 5 | 9 of 14 (64.3%) | 7 of 9 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT420 | [VT102](../results/xterm-420/dec-vt102.card.md) | 21 | 0 | 2 | 3 | 16 of 21 (76.2%) | 14 of 16 passed (87.5%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT420 | [VT220](../results/xterm-420/dec-vt220.card.md) | 30 | 0 | 2 | 6 | 22 of 30 (73.3%) | 17 of 22 passed (77.3%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT420 | [VT320](../results/xterm-420/dec-vt320.card.md) | 34 | 0 | 34 | 0 | 0 of 34 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT420 | [VT420](../results/xterm-420/dec-vt420.card.md) | 37 | 2 | 2 | 5 | 28 of 35 (80%) | 19 of 28 passed (67.9%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT520 | [VT100](../results/xterm-520/dec-vt100.card.md) | 14 | 0 | 9 | 0 | 5 of 14 (35.7%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a VT520 | [VT102](../results/xterm-520/dec-vt102.card.md) | 21 | 0 | 21 | 0 | 0 of 21 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT520 | [VT220](../results/xterm-520/dec-vt220.card.md) | 30 | 0 | 30 | 0 | 0 of 30 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT520 | [VT320](../results/xterm-520/dec-vt320.card.md) | 34 | 0 | 34 | 0 | 0 of 34 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT520 | [VT420](../results/xterm-520/dec-vt420.card.md) | 37 | 0 | 37 | 0 | 0 of 37 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT520 | [VT520](../results/xterm-520/dec-vt520.card.md) | 39 | 3 | 2 | 6 | 28 of 36 (77.8%) | 19 of 28 passed (67.9%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a colour VT525 | [VT100](../results/xterm-525/dec-vt100.card.md) | 14 | 0 | 9 | 0 | 5 of 14 (35.7%) | 5 of 5 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
+| xterm acting as a colour VT525 | [VT420](../results/xterm-525/dec-vt420.card.md) | 37 | 0 | 37 | 0 | 0 of 37 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a colour VT525 | [VT520](../results/xterm-525/dec-vt520.card.md) | 39 | 2 | 2 | 12 | 23 of 37 (62.2%) | 13 of 23 passed (56.5%)<br>scaled glyph class: 2 pass, 0 fail | no verified behaviours yet |
 
 ## Standards
 
@@ -184,7 +184,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | WezTerm in an isolated X11 window | [Unicode core](../results/wezterm/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm with the kitty keyboard protocol turned on | [kitty keyboard](../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md) | 39 | 0 | 22 | 15 | 2 of 39 (5.1%) | 2 of 2 passed (too few for a percentage) | measured 2 of 24 (8.3%); 2 of 2 passed (too few for a percentage) |
 | Native xterm in an isolated X11 window | [ECMA-48](../results/xterm/ecma-48.card.md) | 0 | 0 | 0 | 0 | nothing selected | none passed or failed yet | no verified behaviours yet |
-| Native xterm in an isolated X11 window | [ECMA-35](../results/xterm/ecma-35.card.md) | 4 | 0 | 0 | 4 | 0 of 4 (0%) | none passed or failed yet | no verified behaviours yet |
+| Native xterm in an isolated X11 window | [ECMA-35](../results/xterm/ecma-35.card.md) | 4 | 0 | 0 | 2 | 2 of 4 (50%) | 2 of 2 passed (too few for a percentage) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [xterm own](../results/xterm/xterm.card.md#provisional-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 2 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 2 of 2 passed (too few for a percentage) |
 | Native xterm in an isolated X11 window | [xterm mouse](../results/xterm/xterm-mouse.card.md) | 9 | 0 | 0 | 0 | 9 of 9 (100%) | 9 of 9 passed (too few for a percentage) | measured 9 of 9 (100%); 9 of 9 passed (too few for a percentage) |
 | Native xterm in an isolated X11 window | [xterm keys](../results/xterm/xterm-modified-keys.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | measured 3 of 3 (100%); 3 of 3 passed (too few for a percentage) |
@@ -197,7 +197,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | Native xterm in an isolated X11 window | [wcwidth](../results/xterm/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 4 of 12 passed (33.3%) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [Unicode core](../results/xterm/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT102 | [ECMA-48](../results/xterm-102/ecma-48.card.md) | 0 | 0 | 0 | 0 | nothing selected | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT102 | [ECMA-35](../results/xterm-102/ecma-35.card.md) | 4 | 0 | 0 | 4 | 0 of 4 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT102 | [ECMA-35](../results/xterm-102/ecma-35.card.md) | 4 | 0 | 0 | 2 | 2 of 4 (50%) | 0 of 2 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT102 | [xterm mouse](../results/xterm-102/xterm-mouse.card.md) | 9 | 0 | 0 | 0 | 9 of 9 (100%) | 9 of 9 passed (too few for a percentage) | measured 9 of 9 (100%); 9 of 9 passed (too few for a percentage) |
 | xterm acting as a VT102 | [xterm keys](../results/xterm-102/xterm-modified-keys.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | measured 3 of 3 (100%); 3 of 3 passed (too few for a percentage) |
 | xterm acting as a VT102 | [bracketed paste](../results/xterm-102/bracketed-paste.card.md) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 2 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 2 of 2 passed (too few for a percentage) |
@@ -228,7 +228,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | xterm acting as an eight-bit VT220 | [sync output](../results/xterm-220-8bit/synchronized-output-2026.card.md) | 3 | 0 | 0 | 3 | 0 of 3 (0%) | none passed or failed yet | no verified behaviours yet |
 | xterm acting as an eight-bit VT220 | [in-band resize](../results/xterm-220-8bit/in-band-resize-2048.card.md) | 5 | 0 | 0 | 3 | 2 of 5 (40%) | 0 of 2 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as an eight-bit VT220 | [hyperlinks](../results/xterm-220-8bit/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 5 | 0 of 5 (0%) | none passed or failed yet | no verified behaviours yet |
-| xterm acting as an eight-bit VT220 | [wcwidth](../results/xterm-220-8bit/wcwidth-spec.card.md) | 12 | 0 | 11 | 1 | 0 of 12 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as an eight-bit VT220 | [wcwidth](../results/xterm-220-8bit/wcwidth-spec.card.md) | 12 | 1 | 11 | 0 | 0 of 11 (0%) | none passed or failed yet | no verified behaviours yet |
 | xterm with a VT220 programmable keyboard | [ECMA-48](../results/xterm-220-udk/ecma-48.card.md) | 0 | 0 | 0 | 0 | nothing selected | none passed or failed yet | no verified behaviours yet |
 | xterm with a VT220 programmable keyboard | [xterm mouse](../results/xterm-220-udk/xterm-mouse.card.md) | 9 | 0 | 0 | 0 | 9 of 9 (100%) | 9 of 9 passed (too few for a percentage) | measured 9 of 9 (100%); 9 of 9 passed (too few for a percentage) |
 | xterm with a VT220 programmable keyboard | [xterm keys](../results/xterm-220-udk/xterm-modified-keys.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | measured 3 of 3 (100%); 3 of 3 passed (too few for a percentage) |
@@ -252,7 +252,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | xterm acting as a VT320 | [wcwidth](../results/xterm-320/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 8 of 12 passed (66.7%) | no verified behaviours yet |
 | xterm acting as a VT320 | [Unicode core](../results/xterm-320/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT420 | [ECMA-48](../results/xterm-420/ecma-48.card.md) | 0 | 0 | 0 | 0 | nothing selected | none passed or failed yet | no verified behaviours yet |
-| xterm acting as a VT420 | [ECMA-35](../results/xterm-420/ecma-35.card.md) | 4 | 0 | 0 | 4 | 0 of 4 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a VT420 | [ECMA-35](../results/xterm-420/ecma-35.card.md) | 4 | 0 | 0 | 2 | 2 of 4 (50%) | 2 of 2 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT420 | [xterm own](../results/xterm-420/xterm.card.md#provisional-set) | 2 | 0 | 0 | 0 | 2 of 2 (100%) | 2 of 2 passed (too few for a percentage) | measured 2 of 2 (100%); 2 of 2 passed (too few for a percentage) |
 | xterm acting as a VT420 | [xterm mouse](../results/xterm-420/xterm-mouse.card.md) | 9 | 0 | 0 | 0 | 9 of 9 (100%) | 9 of 9 passed (too few for a percentage) | measured 9 of 9 (100%); 9 of 9 passed (too few for a percentage) |
 | xterm acting as a VT420 | [xterm keys](../results/xterm-420/xterm-modified-keys.card.md) | 3 | 0 | 2 | 0 | 1 of 3 (33.3%) | 1 of 1 passed (too few for a percentage) | measured 1 of 3 (33.3%); 1 of 1 passed (too few for a percentage) |

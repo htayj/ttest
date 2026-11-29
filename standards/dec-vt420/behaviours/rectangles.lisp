@@ -176,25 +176,31 @@
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.")
   :sequences ((:csi "Pt;Pl;Pb;Pr;Ps$" #\r :name "DECCARA"))
-  :area :rectangles :observability (:checksum) :encoding-axis :any :detection :none :level 4
+  :area :rectangles :observability (:grid :checksum) :encoding-axis :any :detection :none :level 4
   :sources ((:doc :dec-vt420-doc :where "Chapter 9, Change Attributes in Rectangular Area (DECCARA), p. 167 to 168, and Notes on DECCARA, p. 169")
             (:doc :dec-std-070 :where "Chapter 5, DECCARA, p. 5-173")
             (:doc :dec-vt510-doc :where "DECCARA—Change Attributes in Rectangular Area"))
-  :notes "Attributes can be read back only through DECRQCRA, so the scored tests use the checksum route alone; the grid backend reports no attributes and would pass them on the characters. xterm 412 stores blink set by DECCARA on a plain row but the captured text stays steady (zero changed target pixels over four seconds). The demo therefore demonstrates clearing blink from existing blinking text, not successful animation of blink newly set on a plain row; the set-clear-blink case checks attribute state independently."
+  :notes "The scored tests require calibrated checksums or a grid that reports cell attributes. xterm 412 stores blink set by DECCARA on a plain row but the captured text stays steady (zero changed target pixels over four seconds). The demo therefore demonstrates clearing blink from existing blinking text, not successful animation of blink newly set on a plain row; the set-clear-blink case checks attribute state independently."
   :status :verified-provisional
   :tests ((test :slug :set-clear-blink :kind :grid
             :steps ((:send (:csi "5;10" #\H) (:text "AB") (:csi "5;10;5;11;5$" #\r) (:csi "5;11;5;11;25$" #\r))
-                    (:via (:checksum (:expect-grid (:cell 5 10 "A" :attrs (:blink)) (:cell 5 11 "B"))))))
+                    (:via (:checksum (:expect-grid (:cell 5 10 "A" :attrs (:blink)) (:cell 5 11 "B")))
+                          (:grid-attributes (:expect-grid (:cell 5 10 "A" :attrs (:blink)) (:cell 5 11 "B" :attrs ()))))))
           (test :slug :bold :kind :grid
             :steps ((:send (:csi "0" #\m) (:csi "5;10" #\H) (:text "ABCDE") (:csi "20;1" #\H))
                     (:send (:csi "5;10;5;12;1$" #\r))
                     (:via (:checksum (:expect-grid (:cell 5 10 "A" :attrs (:bold)) (:cell 5 11 "B" :attrs (:bold))
                                                    (:cell 5 12 "C" :attrs (:bold)) (:cell 5 13 "D") (:cell 5 14 "E")
+                                                   (:cursor 20 1)))
+                          (:grid-attributes (:expect-grid (:cell 5 10 "A" :attrs (:bold)) (:cell 5 11 "B" :attrs (:bold))
+                                                   (:cell 5 12 "C" :attrs (:bold)) (:cell 5 13 "D" :attrs ()) (:cell 5 14 "E" :attrs ())
                                                    (:cursor 20 1))))))
           (test :slug :clear-then-reverse :kind :grid
             :steps ((:send (:csi "1;4" #\m) (:csi "5;10" #\H) (:text "ABCDE") (:csi "0" #\m) (:csi "20;1" #\H))
                     (:send (:csi "5;10;5;14;0;7$" #\r))
                     (:via (:checksum (:expect-grid (:cell 5 10 "A" :attrs (:reverse)) (:cell 5 12 "C" :attrs (:reverse))
+                                                   (:cell 5 14 "E" :attrs (:reverse))))
+                          (:grid-attributes (:expect-grid (:cell 5 10 "A" :attrs (:reverse)) (:cell 5 12 "C" :attrs (:reverse))
                                                    (:cell 5 14 "E" :attrs (:reverse)))))))
           (test :slug :demo :kind :grid :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H) (:csi "0" #\m))
@@ -208,7 +214,9 @@
                            (:text "Only THESE ARE REVERSED should be highlighted."))
                     (:send (:csi "20;1" #\H) (:csi "8;34;8;51;7$" #\r))
                     (:via (:checksum (:expect-grid (:cell 8 33 " ") (:cell 8 34 "T" :attrs (:reverse))
-                                                   (:cell 8 51 "D" :attrs (:reverse)) (:cell 8 52 ","))))
+                                                   (:cell 8 51 "D" :attrs (:reverse)) (:cell 8 52 ",")))
+                          (:grid-attributes (:expect-grid (:cell 8 33 " " :attrs ()) (:cell 8 34 "T" :attrs (:reverse))
+                                                   (:cell 8 51 "D" :attrs (:reverse)) (:cell 8 52 "," :attrs ()))))
                     (:send (:csi "14;1" #\H) (:csi "5" #\m) (:text "BLINKING STEADY") (:csi "0" #\m)
                            (:csi "14;10;14;15;25$" #\r)
                            (:csi "17;1" #\H) (:text "Both words blinked; the block operation made only STEADY stop blinking.")
@@ -224,19 +232,23 @@
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.")
   :sequences ((:csi "Pt;Pl;Pb;Pr;Ps$" #\t :name "DECRARA"))
-  :area :rectangles :observability (:checksum) :encoding-axis :any :detection :none :level 4
+  :area :rectangles :observability (:grid :checksum) :encoding-axis :any :detection :none :level 4
   :sources ((:doc :dec-vt420-doc :where "Chapter 9, Reverse Attributes in Rectangular Area (DECRARA), p. 169 to 170")
             (:doc :dec-std-070 :where "Chapter 5, DECRARA, p. 5-175")
             (:doc :dec-vt510-doc :where "DECRARA—Reverse Attributes in Rectangular Area"))
-  :notes "Attributes can be read back only through DECRQCRA, so the scored tests use the checksum route alone."
+  :notes "The scored tests require calibrated checksums or a grid that reports cell attributes."
   :status :verified-provisional
   :tests ((test :slug :toggle-blink :kind :grid
             :steps ((:send (:csi "5;10" #\H) (:csi "5" #\m) (:text "A") (:csi "0" #\m) (:text "B") (:csi "5;10;5;11;5$" #\t))
-                    (:via (:checksum (:expect-grid (:cell 5 10 "A") (:cell 5 11 "B" :attrs (:blink)))))))
+                    (:via (:checksum (:expect-grid (:cell 5 10 "A") (:cell 5 11 "B" :attrs (:blink))))
+                          (:grid-attributes (:expect-grid (:cell 5 10 "A" :attrs ()) (:cell 5 11 "B" :attrs (:blink)))))))
           (test :slug :toggle-bold :kind :grid
             :steps ((:send (:csi "5;10" #\H) (:csi "1" #\m) (:text "AB") (:csi "0" #\m) (:text "CD") (:csi "20;1" #\H))
                     (:send (:csi "5;10;5;13;1$" #\t))
                     (:via (:checksum (:expect-grid (:cell 5 10 "A") (:cell 5 11 "B")
+                                                   (:cell 5 12 "C" :attrs (:bold)) (:cell 5 13 "D" :attrs (:bold))
+                                                   (:cursor 20 1)))
+                          (:grid-attributes (:expect-grid (:cell 5 10 "A" :attrs ()) (:cell 5 11 "B" :attrs ())
                                                    (:cell 5 12 "C" :attrs (:bold)) (:cell 5 13 "D" :attrs (:bold))
                                                    (:cursor 20 1))))))
           (test :slug :demo :kind :grid :geometry (24 80)
@@ -255,7 +267,10 @@
                     (:send (:csi "20;1" #\H) (:csi "10;10;10;49;7$" #\t))
                     (:via (:checksum (:expect-grid (:cell 10 10 "p" :attrs (:reverse)) (:cell 10 23 "R")
                                                    (:cell 10 36 "S") (:cell 10 49 "s" :attrs (:reverse))
-                                                   (:cell 8 10 "p") (:cell 8 23 "R" :attrs (:reverse)))))
+                                                   (:cell 8 10 "p") (:cell 8 23 "R" :attrs (:reverse))))
+                          (:grid-attributes (:expect-grid (:cell 10 10 "p" :attrs (:reverse)) (:cell 10 23 "R" :attrs ())
+                                                   (:cell 10 36 "S" :attrs ()) (:cell 10 49 "s" :attrs (:reverse))
+                                                   (:cell 8 10 "p" :attrs ()) (:cell 8 23 "R" :attrs (:reverse)))))
                     (:send (:csi "15;1" #\H) (:csi "5" #\m) (:text "STEADY") (:csi "0" #\m) (:text " BLINKING")
                            (:csi "15;1;15;15;5$" #\t) (:csi "22;1" #\H))
                     (:snapshot :animation (:frames 41 :interval-ms 100 :period-ms 2000 :region (44 184 48 13)))))))
@@ -269,25 +284,30 @@
   :exemplar (:system :xterm-420 :stand-in t
              :caveat "Stand-in: no VT420 emulator is available, so this is xterm configured to identify as a VT420 (decTerminalID 420), not DEC VT420 firmware.")
   :sequences ((:csi "Ps*" #\x :name "DECSACE") (:csi "Pt;Pl;Pb;Pr;Ps$" #\r :name "DECCARA"))
-  :area :rectangles :observability (:checksum) :encoding-axis :any :detection :none :level 4
+  :area :rectangles :observability (:grid :checksum) :encoding-axis :any :detection :none :level 4
   :sources ((:doc :dec-vt420-doc :where "Chapter 9, Select Attribute Change Extent (DECSACE), p. 166 to 167")
             (:doc :dec-std-070 :where "Chapter 5, DECSACE, p. 5-177 to 5-178")
             (:doc :dec-vt510-doc :where "DECSACE—Select Attribute Change Extent")
             (:doc :ctlseqs :where "CSI Ps * x, Select Attribute Change Extent (DECSACE)"))
-  :notes "STD 070, DECSACE, p. 5-177 to 5-178, distinguishes unoccupied positions from drawn spaces: stream mode skips the former; rectangle mode converts them to affected blanks. The tests draw every cell they check. Attributes are read back only through DECRQCRA."
+  :notes "STD 070, DECSACE, p. 5-177 to 5-178, distinguishes unoccupied positions from drawn spaces: stream mode skips the former; rectangle mode converts them to affected blanks. The tests draw every cell they check. The scored tests require calibrated checksums or a grid that reports cell attributes."
   :status :verified-provisional
   :tests ((test :slug :rectangle :kind :grid
             :steps ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJ") (:csi "6;1" #\H) (:text "ABCDEFGHIJ"))
                     (:send (:csi "2*" #\x) (:csi "5;4;6;6;1$" #\r))
                     (:via (:checksum (:expect-grid (:cell 5 4 "D" :attrs (:bold)) (:cell 5 6 "F" :attrs (:bold))
-                                                   (:cell 5 8 "H") (:cell 6 2 "B") (:cell 6 5 "E" :attrs (:bold))))))
+                                                   (:cell 5 8 "H") (:cell 6 2 "B") (:cell 6 5 "E" :attrs (:bold))))
+                          (:grid-attributes (:expect-grid (:cell 5 4 "D" :attrs (:bold)) (:cell 5 6 "F" :attrs (:bold))
+                                                   (:cell 5 8 "H" :attrs ()) (:cell 6 2 "B" :attrs ()) (:cell 6 5 "E" :attrs (:bold))))))
             :restore ((:send (:csi "0*" #\x))))
           (test :slug :stream :kind :grid
             :steps ((:send (:csi "5;1" #\H) (:text "ABCDEFGHIJ") (:csi "6;1" #\H) (:text "ABCDEFGHIJ"))
                     (:send (:csi "0*" #\x) (:csi "5;4;6;6;1$" #\r))
                     (:via (:checksum (:expect-grid (:cell 5 3 "C") (:cell 5 4 "D" :attrs (:bold))
                                                    (:cell 5 8 "H" :attrs (:bold)) (:cell 6 2 "B" :attrs (:bold))
-                                                   (:cell 6 6 "F" :attrs (:bold)) (:cell 6 7 "G"))))))
+                                                   (:cell 6 6 "F" :attrs (:bold)) (:cell 6 7 "G")))
+                          (:grid-attributes (:expect-grid (:cell 5 3 "C" :attrs ()) (:cell 5 4 "D" :attrs (:bold))
+                                                   (:cell 5 8 "H" :attrs (:bold)) (:cell 6 2 "B" :attrs (:bold))
+                                                   (:cell 6 6 "F" :attrs (:bold)) (:cell 6 7 "G" :attrs ()))))))
           (test :slug :demo :kind :grid :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H) (:csi "0" #\m))
                     (:send (:csi "1;1" #\H) (:text "Highlighting a rectangle or a run of text")
@@ -305,7 +325,10 @@
                     (:send (:csi "2*" #\x) (:csi "7;10;9;19;7$" #\r) (:csi "0*" #\x) (:csi "11;50;13;59;7$" #\r))
                     (:via (:checksum (:expect-grid (:cell 8 7 "c") (:cell 8 12 "h" :attrs (:reverse))
                                                    (:cell 11 46 "b") (:cell 12 46 "b" :attrs (:reverse))
-                                                   (:cell 13 62 "r"))))
+                                                   (:cell 13 62 "r")))
+                          (:grid-attributes (:expect-grid (:cell 8 7 "c" :attrs ()) (:cell 8 12 "h" :attrs (:reverse))
+                                                   (:cell 11 46 "b" :attrs ()) (:cell 12 46 "b" :attrs (:reverse))
+                                                   (:cell 13 62 "r" :attrs ()))))
                     (:send (:csi "22;1" #\H))
                     (:snapshot))
             :restore ((:send (:csi "0*" #\x))))))

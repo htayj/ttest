@@ -2,9 +2,11 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results recorded outcomes for 219 behaviours: 126 pass, 40 fail, 9 unsupported, 44 unobservable.
+The newest results recorded outcomes for 219 behaviours: 130 pass, 43 fail, 9 unsupported, 37 unobservable.
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt420`</sub>
+
+Scope: cross-check only; this terminal does not declare this claim.
 
 ## Summary
 
@@ -84,7 +86,7 @@ The newest results recorded outcomes for 219 behaviours: 126 pass, 40 fail, 9 un
 | ✅ pass | [Backspace in the first column stays put](#dec-vt100-cursor-bs-stops-at-left-margin) | Backspace moves the cursor one place to the left. |
 | ✅ pass | [Vertical tab and form feed act as a line feed](#dec-vt100-cursor-vt-and-ff-act-as-line-feed) | Two old printer controls, vertical tab and form feed, mean "skip to the next marked line" and "start a new page" on a printer. |
 | ✅ pass | [Saving and restoring the cursor position](#dec-vt100-cursor-decsc-saves-cursor-position) | A program can ask the terminal to remember where the cursor is, move away to draw something else, such as a clock in a corner, and then ask for the cursor back exactly where it was. |
-| ❔ unobservable | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
+| ✅ pass | [Saving and restoring the text style](#dec-vt100-cursor-decsc-saves-graphic-rendition) | Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. |
 | ✅ pass | [Saving and restoring the character set](#dec-vt100-cursor-decsc-saves-character-set) | The terminal also remembers which character set is in use when a program saves the cursor, for example the line-drawing set used to draw boxes, and brings it back on restore. |
 | ✅ pass | [Saving and restoring origin mode](#dec-vt100-cursor-decsc-saves-origin-mode) | When origin mode is on, cursor jumps count from the top of the scrolling region. |
 | ✅ pass | [Erasing part of the screen leaves the cursor where it is](#dec-vt100-erase-ed-leaves-cursor-in-place) | A program can erase everything after the cursor, or everything before it, to clear part of the screen before redrawing. |
@@ -119,9 +121,9 @@ The newest results recorded outcomes for 219 behaviours: 126 pass, 40 fail, 9 un
 | ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
 | ✅ pass | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
-| ❔ unobservable | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
-| ❔ unobservable | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
-| ❔ unobservable | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
+| ✅ pass | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
+| ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
+| ✅ pass | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -221,9 +223,9 @@ The newest results recorded outcomes for 219 behaviours: 126 pass, 40 fail, 9 un
 | ❌ fail | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
 | ❌ fail | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
 | ❌ fail | [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells) | Text can be marked as protected when it is written. |
-| ❔ unobservable | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. |
-| ❔ unobservable | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
-| ❔ unobservable | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
+| ❌ fail | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. |
+| ❌ fail | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
+| ❌ fail | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
 | 🚫 unsupported | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
 | 🚫 unsupported | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
 | ✅ pass | [Asking for the terminal's unit number](#dec-vt420-reports-da3-reports-unit-id) | Each VT420 carries a factory-set identification number, and a program can ask for it to tell terminals on a system apart. |
@@ -1759,7 +1761,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
+![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/4/run.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1807,8 +1809,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3700,8 +3702,6 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: this could not be checked
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-ignores-out-of-range-values/README.md)
@@ -3978,8 +3978,6 @@ It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-a
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: this could not be checked
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md)
@@ -4184,7 +4182,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -4203,7 +4201,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
 
-**What you should see:** Row 6 reads "Price: £5" followed by "(ABC unchanged)": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads "Price: #5".
+**What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
 ![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
 
@@ -4249,7 +4247,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -5020,15 +5018,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-cursor-decsc-saves-graphic-rendition"></a>
 
-## ❔ Saving and restoring the text style
+## ✅ Saving and restoring the text style
 
 Along with the cursor position, the terminal remembers the current text style, such as reverse video, when a program saves the cursor, and brings it back on restore. A program can therefore draw something in a different style elsewhere and return without having to remember how it was writing before.
 
 **What you should see:** Row 6 shows REVERSE in reversed colours and row 8 shows normal in ordinary letters. Row 10 shows BLINKING flashing on and off. Each word was written after restoring a saved cursor and text style, with a different style selected in between. Missing reverse video, blinking, or plain text means a style was not restored.
 
-attribute expectations skipped: the grid backend reports no attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Saving and restoring the text style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.svg)
+![Saving and restoring the text style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/8/run.lisp.evidence/dec-vt100/cursor/decsc-saves-graphic-rendition--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -5066,27 +5064,23 @@ attribute expectations skipped: the grid backend reports no attributes; No pixel
 
 </details>
 
-**Why this could not be scored**
-
-- Test *restores-blink*: the test could not read the screen to check this
-- Test *restores-reverse*: the test could not read the screen to check this
-- Test *restores-plain*: the test could not read the screen to check this
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ❔, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-graphic-rendition` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain` ✅, `dec-vt100/cursor/decsc-saves-graphic-rendition#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: no route: needs one of :checksum
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: no route: needs one of :checksum
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: no route: needs one of :checksum
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: attribute expectations skipped: the grid backend reports no attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: (:route :grid-attributes)
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: (:route :grid-attributes)
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: (:route :grid-attributes)
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 - Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
 
 </details>
@@ -6218,8 +6212,8 @@ Screen reversal exchanges the foreground and background for the whole page. This
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: This library does not render the terminal display.
+- Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decscnm-reverses-screen/README.md)
 
@@ -6325,8 +6319,8 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: This library does not render the terminal display.
+- Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdwl-doubles-glyph-width/README.md)
 
@@ -6432,8 +6426,8 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: This library does not render the terminal display.
+- Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt100/rendering/decdhl-draws-two-halves/README.md)
 
@@ -7407,15 +7401,15 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-sgr-sgr-attributes-combine"></a>
 
-## ❔ Text styles add up
+## ✅ Text styles add up
 
 With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations.
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-attribute expectations skipped: the grid backend reports no attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Text styles add up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.svg)
+![Text styles add up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/14/run.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7453,38 +7447,35 @@ attribute expectations skipped: the grid backend reports no attributes; No pixel
 
 </details>
 
-**Why this could not be scored**
-
-- Test *one-sgr*: the test could not read the screen to check this
-- Test *separate-sgrs*: the test could not read the screen to check this
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ❔, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ❔, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: attribute expectations skipped: the grid backend reports no attributes; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: (:route :grid-attributes)
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: (:route :grid-attributes)
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 - Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
 
 </details>
 
 <a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
 
-## ❔ A text style stays on when the cursor moves
+## ✅ A text style stays on when the cursor moves
 
 Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. Programs that draw a highlighted block line by line depend on not having to repeat the style each time.
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.svg)
+![A text style stays on when the cursor moves on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/17/run.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7522,38 +7513,34 @@ Once a style such as reverse video is on, every character written gets it until 
 
 </details>
 
-**Why this could not be scored**
-
-- Test *after-cup*: the test could not read the screen to check this
-- Test *after-cr-lf*: the test could not read the screen to check this
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ❔, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: attribute expectations skipped: the grid backend reports no attributes
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: (:route :grid-attributes)
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: (:route :grid-attributes)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
-## ❔ Erasing leaves plain blanks, whatever the style
+## ✅ Erasing leaves plain blanks, whatever the style
 
 When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.svg)
+![Erasing leaves plain blanks, whatever the style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/11/run.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7591,24 +7578,21 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 </details>
 
-**Why this could not be scored**
-
-- Test *el*: the test could not read the screen to check this
-- Test *ed*: the test could not read the screen to check this
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: (:route :grid-attributes)
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: (:route :grid-attributes)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -8561,8 +8545,8 @@ The program writes SCREEN at the top of an otherwise blank 24-row page and reque
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not observe what this check needs
-- Test *demo*: the test could not observe what this check needs
+- Test *scored*: This library does not expose a printer or implement Media Copy.
+- Test *demo*: This library does not expose a printer or implement Media Copy.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -8631,8 +8615,8 @@ Printer-controller mode routes RAW and a carriage-return/line-feed pair to the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not observe what this check needs
-- Test *demo*: the test could not observe what this check needs
+- Test *scored*: This library does not expose a printer or implement Media Copy.
+- Test *demo*: This library does not expose a printer or implement Media Copy.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -8701,8 +8685,8 @@ The screen starts with EARLIER. Printer-controller mode sends RAW to the printer
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not observe what this check needs
-- Test *demo*: the test could not observe what this check needs
+- Test *scored*: This library does not expose a printer or implement Media Copy.
+- Test *demo*: This library does not expose a printer or implement Media Copy.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -8771,8 +8755,8 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not observe what this check needs
-- Test *demo*: the test could not observe what this check needs
+- Test *scored*: This library does not expose a printer or implement Media Copy.
+- Test *demo*: This library does not expose a printer or implement Media Copy.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -8841,8 +8825,8 @@ The same page is printed twice. Form-feed mode is off for the first print and on
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not observe what this check needs
-- Test *demo*: the test could not observe what this check needs
+- Test *scored*: This library does not expose a printer or implement Media Copy.
+- Test *demo*: This library does not expose a printer or implement Media Copy.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -9694,8 +9678,6 @@ It depends on [“Choosing a compatibility level also tidies up the terminal”]
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: this could not be checked
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt220/level/decscl-ignores-unsupported-level/README.md)
@@ -9763,8 +9745,6 @@ When a VT220 is told to behave like a VT100, it must also ignore the VT220's own
 It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: this could not be checked
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -9900,8 +9880,6 @@ A terminal can send the same answer with a two-byte command prefix or a one-byte
 It depends on [“Eight-bit replies use a one-byte command prefix”](#dec-vt220-level-s8c1t-selects-eight-bit-replies), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: this could not be checked
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -10279,8 +10257,8 @@ The cursor is positioned between two square brackets and switched off. The lette
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: This library does not render the terminal display.
+- Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt220/rendering/dectcem-hides-cursor/README.md)
 
@@ -10386,8 +10364,8 @@ A program can supply its own tiny letter shapes. This demo supplies a hollow box
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: This library does not render the terminal display.
+- Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/dec-vt220/rendering/decdld-loads-custom-glyph/README.md)
 
@@ -10993,7 +10971,7 @@ No pixel animation available; drawn by ttest. Animation unobservable; cell attri
 
 **Why this could not be scored**
 
-- Test *rendition*: the test could not read the screen to check this
+- Test *rendition*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -11309,8 +11287,6 @@ It depends on [“Choosing a compatibility level also tidies up the terminal”]
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: this could not be checked
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420)
@@ -11379,8 +11355,6 @@ It depends on [“Choosing a compatibility level also tidies up the terminal”]
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: this could not be checked
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt320/level/decscl-sixty-one-drops-vt300-reports/README.md)
@@ -11447,9 +11421,9 @@ Terminals have on/off switches called modes; insert mode, for example, makes new
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *irm*: the terminal did not answer a question the test needed to check this
-- Test *lnm*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *irm*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *lnm*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *demo*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -11582,8 +11556,8 @@ When a program asks about a switch the terminal has never heard of, the terminal
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *ansi*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *ansi*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *demo*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -11652,9 +11626,9 @@ Some standard switches describe features a terminal does not have. Asked about s
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *asked*: the terminal did not answer a question the test needed to check this
-- Test *after-set*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *asked*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *after-set*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
+- Test *demo*: This VT320 report is outside the library's claims. It identified at DEC level 2 and answered the delivery check, not the ANSI mode question.
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -11851,8 +11825,6 @@ A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a
 It depends on [“Choosing a compatibility level also tidies up the terminal”](#dec-vt220-level-decscl-performs-soft-reset), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: this could not be checked
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12693,8 +12665,8 @@ A program can ask the terminal for a checksum, a single number computed from the
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reply-shape*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *reply-shape*: the terminal could not report the setting this test checks
+- Test *demo*: the terminal could not report the setting this test checks
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12763,9 +12735,9 @@ A checksum is only useful if the same screen contents always give the same numbe
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *equal*: the terminal did not answer a question the test needed to check this
-- Test *equal-with-offset*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *equal*: the terminal could not report the setting this test checks
+- Test *equal-with-offset*: the terminal could not report the setting this test checks
+- Test *demo*: the terminal could not report the setting this test checks
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -12835,9 +12807,9 @@ A checksum is only useful if it notices changes. Asked for checksums of two plac
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *differs*: the terminal did not answer a question the test needed to check this
-- Test *differs-by-blank*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *differs*: the terminal could not report the setting this test checks
+- Test *differs-by-blank*: the terminal could not report the setting this test checks
+- Test *demo*: the terminal could not report the setting this test checks
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -13175,8 +13147,6 @@ It depends on [“Asking how much of the page is on view”](#dec-vt420-reports-
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: this could not be checked
-
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/geometry/decsnls-sets-lines-per-screen/README.md)
@@ -13307,8 +13277,6 @@ A VT420 can imitate older DEC terminals. A program chooses the level it wants; a
 It depends on [“Asking which terminal generation the terminal is imitating”](#dec-vt320-reports-decrqss-reports-conformance-level), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: this could not be checked
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -14361,7 +14329,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt420-rectangles-deccara-changes-attributes"></a>
 
-## ❔ Highlighting a block of text that is already on the screen
+## ❌ Highlighting a block of text that is already on the screen
 
 A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. Menus and forms use it to highlight the current choice.
 
@@ -14369,7 +14337,7 @@ A program can make text that is already on the screen bold, underlined, blinking
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Highlighting a block of text that is already on the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/rectangles/deccara-changes-attributes--demo.svg)
+![Highlighting a block of text that is already on the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/21/run.lisp.evidence/dec-vt420/rectangles/deccara-changes-attributes--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14407,37 +14375,35 @@ No pixel animation available; drawn by ttest. Animation unobservable; cell attri
 
 </details>
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *set-clear-blink*: the test could not read the screen to check this
-- Test *bold*: the test could not read the screen to check this
-- Test *clear-then-reverse*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *set-clear-blink*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”
+- Test *bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”
+- Test *clear-then-reverse*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 14 to hold “E”; the cell at row 5, column 14 held “E”
+- Test *demo*: expected the cell at row 8, column 34 to hold “T”; the cell at row 8, column 34 held “T”; expected the cell at row 8, column 51 to hold “D”; the cell at row 8, column 51 held “D”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❔, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❔, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❔, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ❌, `dec-vt420/rectangles/deccara-changes-attributes#bold` ❌, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ❌, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: no route: needs one of :checksum; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: (:route :grid-attributes)
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: (:route :grid-attributes)
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: (:route :grid-attributes)
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: (:route :grid-attributes); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 - Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
 
 </details>
 
 <a id="dec-vt420-rectangles-decrara-reverses-attributes"></a>
 
-## ❔ Flipping highlighting on and off over a block of text
+## ❌ Flipping highlighting on and off over a block of text
 
 A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. It is a quick way to show a selection, and to undo the same flip later.
 
@@ -14445,7 +14411,7 @@ A program can flip an effect such as bold or reverse video over a block of the s
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Flipping highlighting on and off over a block of text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.svg)
+![Flipping highlighting on and off over a block of text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/24/run.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14483,41 +14449,39 @@ No pixel animation available; drawn by ttest. Animation unobservable; cell attri
 
 </details>
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *toggle-blink*: the test could not read the screen to check this
-- Test *toggle-bold*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *toggle-blink*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”
+- Test *toggle-bold*: expected the cell at row 5, column 10 to hold “A”; the cell at row 5, column 10 held “A”; expected the cell at row 5, column 11 to hold “B”; the cell at row 5, column 11 held “B”; expected the cell at row 5, column 12 to hold “C”; the cell at row 5, column 12 held “C”; expected the cell at row 5, column 13 to hold “D”; the cell at row 5, column 13 held “D”
+- Test *demo*: expected the cell at row 10, column 10 to hold “p”; the cell at row 10, column 10 held “p”; expected the cell at row 10, column 23 to hold “R”; the cell at row 10, column 23 held “R”; expected the cell at row 10, column 36 to hold “S”; the cell at row 10, column 36 held “S”; expected the cell at row 10, column 49 to hold “s”; the cell at row 10, column 49 held “s”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❔, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ❌, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: no route: needs one of :checksum; No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: (:route :grid-attributes)
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: (:route :grid-attributes)
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: (:route :grid-attributes); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 - Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
 
 </details>
 
 <a id="dec-vt420-rectangles-decsace-selects-rectangle-or-stream"></a>
 
-## ❔ Highlighting a rectangle or a run of text
+## ❌ Highlighting a rectangle or a run of text
 
 When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.
 
 **What you should see:** Two blocks of three rows of letters, the left one higher up than the right one. In the left block a rectangle in the middle, the same width on all three rows, is in reverse video. In the right block the reverse video starts in the middle of the first row, covers the whole second row, and stops in the middle of the third row, like a selected passage. If both blocks show a rectangle, or both a passage, the choice was ignored.
 
-![Highlighting a rectangle or a run of text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/rectangles/decsace-selects-rectangle-or-stream--demo.svg)
+![Highlighting a rectangle or a run of text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/27/run.lisp.evidence/dec-vt420/rectangles/decsace-selects-rectangle-or-stream--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14555,28 +14519,26 @@ When a program highlights a block of text that is already on the screen, it can 
 
 </details>
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *rectangle*: the test could not read the screen to check this
-- Test *stream*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *rectangle*: expected the cell at row 5, column 4 to hold “D”; the cell at row 5, column 4 held “D”; expected the cell at row 5, column 6 to hold “F”; the cell at row 5, column 6 held “F”; expected the cell at row 6, column 5 to hold “E”; the cell at row 6, column 5 held “E”
+- Test *stream*: expected the cell at row 5, column 4 to hold “D”; the cell at row 5, column 4 held “D”; expected the cell at row 5, column 8 to hold “H”; the cell at row 5, column 8 held “H”; expected the cell at row 6, column 2 to hold “B”; the cell at row 6, column 2 held “B”; expected the cell at row 6, column 6 to hold “F”; the cell at row 6, column 6 held “F”
+- Test *demo*: expected the cell at row 8, column 12 to hold “h”; the cell at row 8, column 12 held “h”; expected the cell at row 12, column 46 to hold “b”; the cell at row 12, column 46 held “b”
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decsace-selects-rectangle-or-stream/README.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❔, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❔</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ❌, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: no route: needs one of :checksum
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: (:route :grid-attributes)
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: (:route :grid-attributes)
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: (:route :grid-attributes)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -14953,12 +14915,12 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 45.5% (10/22) | 59.5% (22/37) | 37 | 10 | 11 | 0 | 1 | 15 | 0 | 0 |
+| dec-vt420 | 40% (8/20) | 57.1% (20/35) | 35 | 8 | 11 | 0 | 1 | 15 | 0 | 0 |
 | dec-vt420 (own) | — (1/1, n<10) | 33.3% (1/3) | 3 | 1 | 0 | 0 | 0 | 2 | 0 | 0 |
 | dec-vt320 (own) | — (0/2, n<10) | 50% (2/4) | 4 | 0 | 1 | 0 | 1 | 2 | 0 | 0 |
 | dec-vt220 (own) | — (0/6, n<10) | 66.7% (6/9) | 9 | 0 | 6 | 0 | 0 | 3 | 0 | 0 |
 | dec-vt102 (own) | — (1/2, n<10) | 28.6% (2/7) | 7 | 1 | 1 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | — (4/5, n<10) | 62.5% (5/8) | 8 | 4 | 1 | 0 | 0 | 3 | 0 | 0 |
+| dec-vt100 (own) | — (2/3, n<10) | 50% (3/6) | 6 | 2 | 1 | 0 | 0 | 3 | 0 | 0 |
 | ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 
@@ -14966,11 +14928,11 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 69.2% (9/13) | 61.9% (13/21) | 21 | 9 | 4 | 0 | 0 | 8 | 0 | 0 |
+| L1 dec-vt102 | 63.6% (7/11) | 57.9% (11/19) | 19 | 7 | 4 | 0 | 0 | 8 | 0 | 0 |
 | L2 dec-vt220 | — (0/6, n<10) | 66.7% (6/9) | 9 | 0 | 6 | 0 | 0 | 3 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — (0/2, n<10) | 50% (2/4) | 4 | 0 | 1 | 0 | 1 | 2 | 0 | 0 |
 | L4 dec-vt420 (not claimed on the wire) | — (1/1, n<10) | 33.3% (1/3) | 3 | 1 | 0 | 0 | 0 | 2 | 0 | 0 |
-| cumulative L1–L4 | 45.5% (10/22) | 59.5% (22/37) | 37 | 10 | 11 | 0 | 1 | 15 | 0 | 0 |
+| cumulative L1–L4 | 40% (8/20) | 57.1% (20/35) | 35 | 8 | 11 | 0 | 1 | 15 | 0 | 0 |
 
 ### Where these results come from
 
@@ -14978,7 +14940,23 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-19T004326Z-c3a7`: reference run · no level limit · 218 behaviours
+- Run `2026-11-28T213734Z-792e`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- device attributes (DA1): `?62;22c`
+- secondary device attributes (DA2): `>1;0;0c`
+- version (XTVERSION): `libghostty`
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-19T004326Z-c3a7`: reference run · no level limit · 210 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

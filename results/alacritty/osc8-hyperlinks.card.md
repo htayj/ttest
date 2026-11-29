@@ -30,7 +30,7 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **Why this could not be scored**
 
-- Test *scored*: the test could not observe what this check needs
+- Test *scored*: the test could not read the link attached to the cell
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/close-already-closed/README.md)
 
@@ -59,7 +59,7 @@ The demo prints A with one destination, changes directly to a second destination
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not observe what this check needs
+- Test *demo*: the test could not read the link attached to the cell
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -91,7 +91,7 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not observe what this check needs
+- Test *demo*: the test could not read the link attached to the cell
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -123,7 +123,7 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not observe what this check needs
+- Test *demo*: the test could not read the link attached to the cell
 
 The picture has not been compared with an approved picture for this terminal.
 

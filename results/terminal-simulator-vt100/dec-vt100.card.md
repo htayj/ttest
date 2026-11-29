@@ -676,8 +676,8 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-bold*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-bold*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-one-selects-bold/README.md)
 
@@ -707,8 +707,8 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-underline*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-underline*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-four-selects-underline/README.md)
 
@@ -736,8 +736,8 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 **Why this could not be scored**
 
-- Test *sets-blink*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-blink*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-five-selects-blink/README.md)
 
@@ -767,8 +767,8 @@ A program can swap the text and background colours for whatever it writes next, 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-negative-image*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-negative-image*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-seven-selects-negative-image/README.md)
 
@@ -796,9 +796,9 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 **Why this could not be scored**
 
-- Test *zero-parameter*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *zero-parameter*: the test could not read the screen attributes this check needs
+- Test *no-parameter*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-zero-cancels-all-renditions/README.md)
 
@@ -829,11 +829,11 @@ A program can switch off just one style, such as underline, while keeping the ot
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *code-22*: the test could not read the screen to check this
-- Test *code-24*: the test could not read the screen to check this
-- Test *code-25*: the test could not read the screen to check this
-- Test *code-27*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *code-22*: the test could not read the screen attributes this check needs
+- Test *code-24*: the test could not read the screen attributes this check needs
+- Test *code-25*: the test could not read the screen attributes this check needs
+- Test *code-27*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)
 
@@ -952,8 +952,8 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **Why this could not be scored**
 
-- Test *designate-special-graphics*: the test could not read the screen to check this
-- Test *designate-ascii-again*: the test could not read the screen to check this
+- Test *designate-special-graphics*: the test could not determine which glyph the terminal drew
+- Test *designate-ascii-again*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
@@ -982,8 +982,8 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **Why this could not be scored**
 
-- Test *no-effect-before-so*: the test could not read the screen to check this
-- Test *effect-after-so*: the test could not read the screen to check this
+- Test *no-effect-before-so*: the test could not determine which glyph the terminal drew
+- Test *effect-after-so*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
@@ -1012,8 +1012,8 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **Why this could not be scored**
 
-- Test *so-then-si*: the test could not read the screen to check this
-- Test *shift-lasts*: the test could not read the screen to check this
+- Test *so-then-si*: the test could not determine which glyph the terminal drew
+- Test *shift-lasts*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
@@ -1042,8 +1042,8 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **Why this could not be scored**
 
-- Test *after-several-shifts*: the test could not read the screen to check this
-- Test *until-redesignated*: the test could not read the screen to check this
+- Test *after-several-shifts*: the test could not determine which glyph the terminal drew
+- Test *until-redesignated*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
@@ -1369,7 +1369,7 @@ This checks which character the terminal chose to draw, by comparing against the
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1387,7 +1387,7 @@ This checks which character the terminal chose to draw, by comparing against the
 
 The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
 
-**What you should see:** Row 6 reads "Price: £5" followed by "(ABC unchanged)": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads "Price: #5".
+**What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
 ![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-1.png)
 
@@ -1419,7 +1419,7 @@ This checks which character the terminal chose to draw, by comparing against the
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1731,9 +1731,9 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **Why this could not be scored**
 
-- Test *restores-blink*: the test could not read the screen to check this
-- Test *restores-reverse*: the test could not read the screen to check this
-- Test *restores-plain*: the test could not read the screen to check this
+- Test *restores-blink*: the test could not read the screen attributes this check needs
+- Test *restores-reverse*: the test could not read the screen attributes this check needs
+- Test *restores-plain*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
@@ -2057,8 +2057,8 @@ A DEC terminal can turn its whole screen to dark letters on a light background a
 
 **Why this could not be scored**
 
-- Test *set*: the terminal could not report the setting this test checks
-- Test *reset*: the terminal could not report the setting this test checks
+- Test *set*: The VT100 firmware has no mode status report for this check.
+- Test *reset*: The VT100 firmware has no mode status report for this check.
 
 [Compare with the original](../../library/dec-vt100/modes/decscnm-is-a-mode/README.md)
 
@@ -2488,8 +2488,8 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **Why this could not be scored**
 
-- Test *one-sgr*: the test could not read the screen to check this
-- Test *separate-sgrs*: the test could not read the screen to check this
+- Test *one-sgr*: the test could not read the screen attributes this check needs
+- Test *separate-sgrs*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
@@ -2518,8 +2518,8 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **Why this could not be scored**
 
-- Test *after-cup*: the test could not read the screen to check this
-- Test *after-cr-lf*: the test could not read the screen to check this
+- Test *after-cup*: the test could not read the screen attributes this check needs
+- Test *after-cr-lf*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
@@ -2548,8 +2548,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: the test could not read the screen to check this
-- Test *ed*: the test could not read the screen to check this
+- Test *el*: the test could not read the screen attributes this check needs
+- Test *ed*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
@@ -2716,8 +2716,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | — (2/2, n<10) | 50% (2/4) | 4 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
-| dec-vt100 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt100 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ### Where these results come from

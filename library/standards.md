@@ -14,7 +14,7 @@ Hardware terminals and software terminals described as a whole. On the overview 
 | DEC VT52 DECscope | `dec-vt52` | hardware terminal | 1 | draft | [10](README.md#dec-vt52) | 10 | Awaiting re-verification: 8; draft: 2 | [10 not yet audited](README.md#dec-vt52) | The VT52 escape set, also reachable as the VT52 mode of later DEC terminals. |
 | DEC VT55 DECgraphic Scope | `dec-vt55` | hardware terminal | 1 | stub | 0 | 10 |  | 10 not yet audited |  |
 | DEC VT61/VT62 DECscope (block-mode VT52 derivative) | `dec-vt61` | hardware terminal | 1 | stub | 0 | 10 |  | 10 not yet audited |  |
-| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware terminal | 1 | draft | [59](README.md#dec-vt100) | 109 | verified-provisional: 2; Awaiting re-verification: 49; draft: 8 | [109 not yet audited](README.md#dec-vt100) | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
+| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware terminal | 1 | draft | [59](README.md#dec-vt100) | 109 | Awaiting re-verification: 51; draft: 8 | [109 not yet audited](README.md#dec-vt100) | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
 | DEC VT102 (DEC Level 1) | `dec-vt102` | hardware terminal | 1 | draft | [16](README.md#dec-vt102) | 127 | Awaiting re-verification: 8; draft: 7 | [127 not yet audited](README.md#dec-vt102) | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
 | DEC VT125 (VT102 + first-generation ReGIS) | `dec-vt125` | hardware terminal | 1 | stub | 0 | 127 |  | 127 not yet audited |  |
 | DEC VT131 / VT132 (VT102 with block mode) | `dec-vt131` | hardware terminal | 1 | stub | 0 | 127 |  | 127 not yet audited |  |
@@ -162,6 +162,7 @@ Written standards, published protocols and a terminal's own extension set. On th
 | wcwidth specification (python-wcwidth, measured by ucs-detect) | `wcwidth-spec` | published protocol or extension | 5 | draft | [12](README.md#wcwidth-spec) | 12 | draft: 12 | [12 not yet audited](README.md#wcwidth-spec) |  |
 | Terminal Unicode Core (DEC mode 2027 grapheme clustering) | `terminal-unicode-core` | published protocol or extension; first defined by `contour` | 5 | draft | [7](README.md#terminal-unicode-core) | 7 | draft: 7 | [7 not yet audited](README.md#terminal-unicode-core) |  |
 | Terminal-WG BiDi in Terminal Emulators (ECMA-48 BDSM/SCP profile) | `terminal-wg-bidi` | published protocol or extension | 5 | stub | 0 | 0 |  | — |  |
+| Unwritten conventions shared by terminals | `terminal-conventions` | unwritten convention shared by terminals | 5 | stub | 0 | 0 |  | — | Behaviour no standard states but the major terminals agree on. Each rule names the terminals observed agreeing. |
 | Windows Pseudoconsole (ConPTY) host-terminal protocol | `windows-conpty` | published protocol or extension | 6 | stub | 0 | 0 |  | — |  |
 | ANSI art rendering (CP437, iCE colours, SAUCE, 80-column immediate wrap) | `ansi-art` | published protocol or extension | 6 | stub | 0 | 0 |  | — |  |
 | AVATAR / AVT/0+ BBS terminal protocol (FSC-0025, FSC-0037) | `avatar` | published protocol or extension | 6 | stub | 0 | 0 |  | — |  |

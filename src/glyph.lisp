@@ -353,6 +353,12 @@
         (values (getf a :decision) nil)
         (values :unobservable :cold-disagreement))))
 
+(defun glyph-observed-record (observed)
+  (when (and (consp observed) (eq :glyph (first observed))) (rest observed)))
+
+(defun glyph-scene-capture (observation)
+  (find :s1 (getf observation :captures) :key (lambda (capture) (getf capture :frame))))
+
 (defun glyph-scoring-subject-p (subject-id)
   (member subject-id '("xterm" "xterm-102" "xterm-220" "xterm-320" "xterm-420" "xterm-520"
                        "xterm-525" "xterm-220-udk" "terminal-simulator-vt100") :test #'equal))

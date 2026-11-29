@@ -1020,8 +1020,8 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **Why this could not be scored**
 
-- Test *designate-special-graphics*: the test could not read the screen to check this
-- Test *designate-ascii-again*: the test could not read the screen to check this
+- Test *designate-special-graphics*: the test could not determine which glyph the terminal drew
+- Test *designate-ascii-again*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g0-takes-effect-at-once/README.md)
 
@@ -1050,8 +1050,8 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **Why this could not be scored**
 
-- Test *no-effect-before-so*: the test could not read the screen to check this
-- Test *effect-after-so*: the test could not read the screen to check this
+- Test *no-effect-before-so*: the test could not determine which glyph the terminal drew
+- Test *effect-after-so*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/scs-into-g1-waits-for-shift-out/README.md)
 
@@ -1080,8 +1080,8 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **Why this could not be scored**
 
-- Test *so-then-si*: the test could not read the screen to check this
-- Test *shift-lasts*: the test could not read the screen to check this
+- Test *so-then-si*: the test could not determine which glyph the terminal drew
+- Test *shift-lasts*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/locking-shifts-invoke-g0-and-g1/README.md)
 
@@ -1110,8 +1110,8 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **Why this could not be scored**
 
-- Test *after-several-shifts*: the test could not read the screen to check this
-- Test *until-redesignated*: the test could not read the screen to check this
+- Test *after-several-shifts*: the test could not determine which glyph the terminal drew
+- Test *until-redesignated*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/ecma-35/designation/designation-survives-locking-shifts/README.md)
 
@@ -1398,12 +1398,12 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **Why this could not be scored**
 
-- Test *line-pieces*: the test could not read the screen to check this
-- Test *ascii-unaffected*: the test could not read the screen to check this
+- Test *line-pieces*: the test could not determine which glyph the terminal drew
+- Test *ascii-unaffected*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1422,17 +1422,17 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
 
-**What you should see:** Row 6 reads "Price: £5" followed by "(ABC unchanged)": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads "Price: #5".
+**What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
 ![The British character set shows a pound sign for # on xterm acting as a VT220 (test demo)](v4-mode-observer.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.png)
 
 **Why this could not be scored**
 
-- Test *pound*: the test could not read the screen to check this
+- Test *pound*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1743,8 +1743,8 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **Why this could not be scored**
 
-- Test *restores-reverse*: the test could not read the screen to check this
-- Test *restores-plain*: the test could not read the screen to check this
+- Test *restores-reverse*: the test could not read the screen attributes this check needs
+- Test *restores-plain*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-graphic-rendition/README.md)
 
@@ -1773,8 +1773,8 @@ The terminal also remembers which character set is in use when a program saves t
 
 **Why this could not be scored**
 
-- Test *restores-line-drawing*: the test could not read the screen to check this
-- Test *restores-ascii*: the test could not read the screen to check this
+- Test *restores-line-drawing*: the test could not determine which glyph the terminal drew
+- Test *restores-ascii*: the test could not determine which glyph the terminal drew
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
@@ -2494,8 +2494,8 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **Why this could not be scored**
 
-- Test *one-sgr*: the test could not read the screen to check this
-- Test *separate-sgrs*: the test could not read the screen to check this
+- Test *one-sgr*: the test could not read the screen attributes this check needs
+- Test *separate-sgrs*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
@@ -2524,8 +2524,8 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **Why this could not be scored**
 
-- Test *after-cup*: the test could not read the screen to check this
-- Test *after-cr-lf*: the test could not read the screen to check this
+- Test *after-cup*: the test could not read the screen attributes this check needs
+- Test *after-cr-lf*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
@@ -2554,8 +2554,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: the test could not read the screen to check this
-- Test *ed*: the test could not read the screen to check this
+- Test *el*: the test could not read the screen attributes this check needs
+- Test *ed*: the test could not read the screen attributes this check needs
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
@@ -2956,7 +2956,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **Why this could not be scored**
 
-- Test *replace-after-reset*: the terminal could not report the setting this test checks
+- Test *replace-after-reset*: the terminal did not answer a question the test needed to check this
 
 [Compare with the original](../../library/dec-vt102/reset/ris-resets-insert-mode/README.md)
 
@@ -3009,8 +3009,6 @@ When a program asks the terminal to open a gap of zero characters, DEC terminals
 It depends on [“Opening a gap in a row”](#ecma-48-edit-ich-inserts-blank-characters), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/edit/ich-zero-parameter-inserts-one/README.md)
 
@@ -3144,8 +3142,6 @@ It depends on [“Selective erase of a line spares protected text”](#dec-vt220
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not read the screen to check this
-
 [Compare with the original](../../library/dec-vt220/erase/decsc-saves-protection-state/README.md)
 
 <sub>`dec-vt220/erase/decsc-saves-protection-state` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/decsc-saves-protection-state#protection-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#erasable-restored` ❔, `dec-vt220/erase/decsc-saves-protection-state#demo` ❔</sub>
@@ -3219,8 +3215,6 @@ When a program asks to erase zero characters, DEC terminals treat the zero as on
 It depends on [“Blanking out a few characters”](#ecma-48-erase-ech-erases-characters-at-cursor), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/erase/ech-zero-parameter-erases-one/README.md)
 
@@ -3562,8 +3556,6 @@ It depends on [“Typing in insert mode”](#ecma-48-edit-irm-inserts-written-ch
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not read the screen to check this
-
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-insert-mode/README.md)
 
 <sub>`dec-vt220/reset/decstr-resets-insert-mode` · status draft · tests `dec-vt220/reset/decstr-resets-insert-mode#overwrites` ❔, `dec-vt220/reset/decstr-resets-insert-mode#demo` ❔</sub>
@@ -3592,8 +3584,6 @@ Text styles such as reverse video, and the "protected" mark that keeps text safe
 It depends on [“Selective erase of a line spares protected text”](#dec-vt220-erase-decsel-skips-protected-cells), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the screen to check this
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-attributes/README.md)
 
@@ -3646,8 +3636,6 @@ It depends on [“Switching the main character set”](#ecma-35-designation-scs-
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not read the screen to check this
-
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-character-sets/README.md)
 
 <sub>`dec-vt220/reset/decstr-resets-character-sets` · status draft · tests `dec-vt220/reset/decstr-resets-character-sets#g0-designation` ❔, `dec-vt220/reset/decstr-resets-character-sets#locking-shift` ❔, `dec-vt220/reset/decstr-resets-character-sets#demo` ❔</sub>
@@ -3669,8 +3657,8 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 
 **Why this could not be scored**
 
-- Test *sgr-zero*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
+- Test *sgr-zero*: the test could not read the screen attributes this check needs
+- Test *no-parameter*: the test could not read the screen attributes this check needs
 
 <sub>`dec-vt100/sgr/sgr-zero-clears-all-attributes` · status unknown · tests `dec-vt100/sgr/sgr-zero-clears-all-attributes#sgr-zero` ❔, `dec-vt100/sgr/sgr-zero-clears-all-attributes#no-parameter` ❔, `dec-vt100/sgr/sgr-zero-clears-all-attributes#demo` ✅</sub>
 
@@ -3778,19 +3766,18 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | — (2/4, n<10) | 33.3% (4/12) | 12 | 2 | 2 | 0 | 0 | 8 | 0 | 0 |
+| dec-vt220 | — (2/4, n<10) | 40% (4/10) | 10 | 2 | 2 | 0 | 0 | 6 | 0 | 0 |
 | dec-vt220 (own) | — (1/3, n<10) | 50% (3/6) | 6 | 1 | 2 | 0 | 0 | 3 | 0 | 0 |
 | dec-vt102 (own) | — (1/1, n<10) | 50% (1/2) | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt100 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | dec-vt52 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 **Provisional set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (1/1, n<10) | 16.7% (1/6) | 6 | 1 | 0 | 0 | 0 | 5 | 0 | 0 |
+| L1 dec-vt102 | — (1/1, n<10) | 25% (1/4) | 4 | 1 | 0 | 0 | 0 | 3 | 0 | 0 |
 | L2 dec-vt220 | — (1/3, n<10) | 50% (3/6) | 6 | 1 | 2 | 0 | 0 | 3 | 0 | 0 |
-| cumulative L1–L2 | — (2/4, n<10) | 33.3% (4/12) | 12 | 2 | 2 | 0 | 0 | 8 | 0 | 0 |
+| cumulative L1–L2 | — (2/4, n<10) | 40% (4/10) | 10 | 2 | 2 | 0 | 0 | 6 | 0 | 0 |
 
 ### Probe
 

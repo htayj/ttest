@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "efaf244ce3e6e77a4e95d4414ac889f9" :results ("dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold") :files ((:path "admission.json" :size 9788 :sha256 "a93d3108d2eca784212e3033c104f5447f0d1478b7763a2a4e4e17bd17374fab") (:path "run.lisp" :size 3609 :sha256 "89dd7d67f21445278e69e094f6b99247ad12582619e506127d44599e43222480")))

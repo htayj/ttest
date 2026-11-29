@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "e4ed46442757448f9ea2b95f5a7c8d3c" :results ("dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain") :files ((:path "admission.json" :size 9789 :sha256 "4e746f6eaf3f2aec28330adddeb10e35fc360278a75848b18874b39727e54bf5") (:path "run.lisp" :size 4800 :sha256 "ed32aa0b7fe59f556c95c1327101039a71473ac7851bf70cb7d5876e2b8980e7")))

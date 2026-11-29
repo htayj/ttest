@@ -113,7 +113,7 @@ def run(args):
     data = policy(args.route)
     generation, marker = secrets.token_hex(16), secrets.token_hex(8)
     pins = data['programs']
-    tail = [str(out), args.route, args.standard, args.case, generation, marker, fingerprint(data)]
+    tail = [str(out), args.route, args.standard, args.case, generation, marker, fingerprint(data), *args.position]
     runner = [pins['sbcl'], '--script', 'scripts/legacy-selected.lisp']
     child = [*runner, 'run', *tail]
     tmux = None
@@ -187,9 +187,38 @@ def run(args):
 def finalize(out, args):
     data = policy(args.route)
     receipt = json.loads((out / 'admission.json').read_text())
-    tail = [str(out), args.route, args.standard, args.case, receipt['generation'], receipt['marker'], fingerprint(data)]
+    tail = [str(out), args.route, args.standard, args.case, receipt['generation'], receipt['marker'], fingerprint(data),
+            *args.position]
     subprocess.run([data['programs']['sbcl'], '--script', 'scripts/legacy-selected.lisp', 'finish', *tail],
                    check=True, timeout=60)
+
+
+def roster(args):
+    require(args.route == 'ghostty-vt' and args.out and args.out.is_absolute(),
+            'roster acquisition needs the library route and an absolute --out')
+    work = args.work
+    work.mkdir(mode=0o700)
+    sbcl = pinned(shutil.which('sbcl'))
+    plan = work / 'plan.lisp'
+    subprocess.run([sbcl, '--script', 'scripts/legacy-selected.lisp', 'plan', str(plan), args.route, args.standard,
+                    *args.case], check=True, timeout=300)
+    data = json.loads(Path(f'{plan}.json').read_text())
+    require(data['route'] == args.route and data['standard'] == args.standard
+            and set(args.case) <= {case['id'] for case in data['cases']}, 'roster plan differs from the selection')
+    instances = work / 'instances'
+    instances.mkdir(mode=0o700)
+    for replay in (1, 2):
+        (instances / str(replay)).mkdir(mode=0o700)
+        completed = {}
+        for ordinal, case in enumerate(data['cases'], 1):
+            require(all(name in completed for name in case['assumes']), 'prerequisite not completed first')
+            directory = instances / str(replay) / str(ordinal)
+            run(argparse.Namespace(route=args.route, work=directory, standard=args.standard, case=case['id'], inside=False,
+                                   position=[str(plan), str(replay), str(ordinal),
+                                             *(str(completed[name]) for name in case['assumes'])]))
+            completed[case['id']] = directory / 'selected'
+    subprocess.run([sbcl, '--script', 'scripts/legacy-selected.lisp', 'publish', str(work), str(args.out)],
+                   check=True, timeout=900)
 
 
 def validate(record, expected_policy, generation, marker, standard, selected, shard):
@@ -230,15 +259,22 @@ def verify_file(directory, route, standard, selected, generation, marker, expect
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--inside', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--roster', action='store_true')
+    parser.add_argument('--out', type=Path)
     parser.add_argument('route', choices=ROLES)
     parser.add_argument('work', type=Path)
     parser.add_argument('standard')
-    parser.add_argument('case')
+    parser.add_argument('case', nargs='+')
     args = parser.parse_args()
     os.chdir(ROOT)
     subprocess.run([sys.executable, '-I', 'scripts/e2e-dispatch.py', '--check'], check=True)
     require(args.work.is_absolute(), 'use a fresh absolute work path')
-    run(args)
+    if args.roster:
+        roster(args)
+    else:
+        require(len(args.case) == 1 and args.out is None, 'a standalone acquisition selects one case')
+        args.case, args.position = args.case[0], []
+        run(args)
 
 
 if __name__ == '__main__':

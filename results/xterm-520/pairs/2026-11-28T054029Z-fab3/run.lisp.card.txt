@@ -1,0 +1,37 @@
+ttest scorecard: xterm-520 412 against dec-vt520
+run 2026-11-28T054029Z-fab3  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 7ac4f925278a6bd9671d235d21a92681c4836968
+probe: DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >64;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  L5 dec-vt520                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  scaled glyph class           — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  L5 dec-vt520                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+
+behaviours
+  pass             dec-vt100/rendering/decdwl-doubles-glyph-width     draft
+  pass             dec-vt100/rendering/decdhl-draws-two-halves        draft
