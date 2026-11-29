@@ -172,7 +172,6 @@
     (:press
      (when (getf action :locks)
        (return-from e2e-action '(:status :unavailable :observed nil :reason "Foot has no admitted compound lock action")))
-     (foot-e2e-find-node context)
      (unless (gethash "focused" (foot-e2e-find-node context))
        (return-from e2e-action '(:status :error :observed nil :reason "Foot is not focused")))
      (unless (eq (getf action :event :tap) :tap)
@@ -237,8 +236,9 @@
            (setf (e2e-context-value context :geometry-token) nil)))))
     (:finish-case
      (foot-e2e-release-clipboard context)
-     (let ((geometry (e2e-context-value context :startup-geometry)))
-       (when geometry (e2e-action adapter context (list :kind :resize :rows (first geometry) :cols (second geometry)))))
+     (let ((startup-geometry (e2e-context-value context :startup-geometry)))
+       (when (and startup-geometry (not (equal (e2e-context-value context :geometry) startup-geometry)))
+         (e2e-action adapter context (list :kind :resize :rows (first startup-geometry) :cols (second startup-geometry)))))
      (e2e-action adapter context '(:kind :focus :target :terminal)))
     (otherwise '(:status :unavailable :observed nil :reason "Foot pointer/other action observation channel is unavailable"))))
 
