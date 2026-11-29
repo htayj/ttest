@@ -7,7 +7,7 @@
   (let ((binding (list (getf instance :id) ordinal action)))
     (values (equal binding (getf ack :calibration)) (equal binding (getf ack :delivery)))))
 
-(defun coverage-fixture-catalog ()
+(defun coverage-fixture-catalog (&optional (required '(:f3 :home :f35)))
   (let ((keys '(:f3 :home :f35)))
     (catalog-of (standard-form :a :reference-impl '(:subjects (:s))) '(subject :id :s :reference t)
                 (append (behaviour-form "a/keys/family" :tests
@@ -15,7 +15,7 @@
                                           `(test :slug ,k :kind :input
                                                  :steps ((:input (:press ,k) (:expect-input (:bytes 97))
                                                                  (:press ,k :mods (:shift)) (:expect-input (:bytes 65)))))))
-                        (list :required-rows keys)))))
+                        (list :required-rows required)))))
 
 (defun coverage-role (behaviour role fault)
   (let* ((primary "new") (id (if (= role 1) primary "new-repeat"))
@@ -144,7 +144,7 @@
     (is equal "31dc92aee1803031251472c36c13be1e0c195193b76f55f7fc4256fb1d14a5bc"
         (third (first (t::declaration-scopes catalog (t::find-subject catalog "s") "k"))))))
 
-(define-test (row-coverage incomplete-failure-is-not-a-whole-rule-score)
+(define-test (row-coverage measured-required-failure-with-or-without-other-rows)
   (with-results-directory (root)
     (let* ((catalog (coverage-fixture-catalog)) (id "a/keys/family")
            (b (t::find-behaviour catalog id)) (path (merge-pathnames "run.lisp" root)))
@@ -158,7 +158,8 @@
                  (score (t::score-run primary catalog :sources (list (cons id (list* :run primary source)))))
                  (entry (first (getf score :behaviours))))
             (is eq :fail (getf entry :outcome))
-            (is = (if partial 0 1) (getf (first (getf score :provisional)) :fail))))))))
+            (is eq partial (and (getf entry :partial-family) t))
+            (is = 1 (getf (first (getf score :provisional)) :fail))))))))
 
 (define-test (row-coverage capture-notes-do-not-follow-later-failures)
   (let* ((catalog (coverage-fixture-catalog)) (b (t::find-behaviour catalog "a/keys/family"))
