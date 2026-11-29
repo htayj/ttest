@@ -18,7 +18,7 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Reviewed; no qualifying evidence was found for the whole rule.
 
 ## Sources
 

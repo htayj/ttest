@@ -27,7 +27,7 @@ Selected cold-run evidence: [alacritty--kitty-keyboard-protocol](../../../../res
 
 ## How we know
 
-Documented: written down in its manual or standard.
+Documented: a cited passage states the rule.
 
 - [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Key codes, lines 154–169; Report alternate keys: “The main code stays unshifted. An optional second code can identify the shifted character, but only when Shift is down.”
 

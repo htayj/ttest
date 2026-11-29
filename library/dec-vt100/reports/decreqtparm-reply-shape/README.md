@@ -48,7 +48,11 @@ Selected cold-run evidence: [xterm-102--dec-vt100](../../../../results/matrix/xt
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — §3.3.3 DECREQTPARM and DECREPTPARM, parameter table: “No parameter or 0 requests report type 2; 1 requests type 3. Both carry parity, character length, transmit and receive speeds, multiplier 1 and the switch flags in that order.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

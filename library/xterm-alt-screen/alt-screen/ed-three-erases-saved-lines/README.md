@@ -14,7 +14,11 @@ No exemplar has been captured yet; it will come from **xterm acting as a VT420**
 
 ## How scored terminals did
 
-No whole-standard score is shown for this behaviour.
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [Native xterm in an isolated X11 window](../../../../results/xterm/xterm-terminal.card.md#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines) | xterm, the terminal (default VT420 personality plus its own extensions) | ✅ pass | <a href="../../../../results/xterm/xterm-terminal.card.md#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines"><img src="../../../../results/xterm/pairs/2026-11-28T173431Z-7f5b/run.lisp.evidence/2026-11-28T173431Z-7f5b/1/22/captures/xterm-alt-screen-alt-screen-ed-three-erases-saved-lines--saved-line-cleared-viewport-after-clear.png" alt="screenshot saved-line-cleared" width="240"></a><br><a href="../../../../results/xterm/xterm-terminal.card.md#xterm-alt-screen-alt-screen-ed-three-erases-saved-lines"><img src="../../../../results/xterm/pairs/2026-11-28T173431Z-7f5b/run.lisp.evidence/2026-11-28T173431Z-7f5b/1/23/captures/xterm-alt-screen-alt-screen-ed-three-erases-saved-lines--demo.png" alt="screenshot demo" width="240"></a> |
+
+Selected cold-run evidence: [xterm--xterm-terminal](../../../../results/matrix/xterm--xterm-terminal.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## How we know
 

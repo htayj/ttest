@@ -18,7 +18,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [Linux VT bracketed paste](https://git.kernel.org/linus/80fa7a033785), Linux mainline change 80fa7a033785 — Mainline change 80fa7a033785, paste\_selection description: “When private mode 2004 is enabled, the Linux selection path surrounds the selected text with the 200~ and 201~ CSI markers.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

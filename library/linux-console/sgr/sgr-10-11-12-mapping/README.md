@@ -18,7 +18,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [console\_codes(4)](https://man7.org/linux/man-pages/man4/console_codes.4.html), man-pages as rendered by man7.org — Control characters; SGR parameters 10, 11 and 12 under ECMA-48 Set Graphics Rendition: “In the tested non-UTF setting SGR 10 restores the normal map and disables display of control characters. SGR 11 displays controls using the direct map; SGR 12 also toggles the high bit before mapping.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

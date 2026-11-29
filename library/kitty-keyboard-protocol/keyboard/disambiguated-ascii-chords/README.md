@@ -27,7 +27,7 @@ Selected cold-run evidence: [alacritty--kitty-keyboard-protocol](../../../../res
 
 ## How we know
 
-Documented: written down in its manual or standard.
+Documented: a cited passage states the rule.
 
 - [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Disambiguate escape codes, lines 353–374: “The escape key and the listed ASCII shortcuts get distinguishable reports. Enter, Tab and Backspace retain their old forms until all-key reporting is requested.”
 

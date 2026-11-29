@@ -18,7 +18,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [Linux framebuffer console and default keyboard map](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/?h=v5.15.226), v5.15.226; archive SHA-256 pinned in nix/linux-vt-kernel-pins.nix — v5.15.226 drivers/tty/vt/defkeymap.map, unmodified keycodes 59–63 and F1–F5 strings: “The default table maps F1 through F5 to ESC followed by two left brackets and A through E respectively. Rebound function keys need not use those strings.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

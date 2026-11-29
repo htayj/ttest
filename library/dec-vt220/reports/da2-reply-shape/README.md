@@ -46,7 +46,11 @@ Selected cold-run evidence: [xterm-220--dec-vt220](../../../../results/matrix/xt
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — §4.17.1.2 Secondary DA: “Both secondary requests elicit the VT220 identifier 1 followed by the firmware and option fields. This documents the VT220 response, not a fixed option count for every later model.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

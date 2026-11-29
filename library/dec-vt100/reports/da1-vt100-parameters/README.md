@@ -48,7 +48,11 @@ Captured on **xterm acting as a VT102 (stand-in)**.
 
 ### How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT102 Video Terminal User Guide](https://vt100.net/docs/vt102-ug/), EK-VT102-UG-003 — §5.5.2.26 Reports, Device Attributes: “On the VT102 a primary device-attributes request returns private parameter 6.”
+
+<sub>Audited 2026-11-27</sub>
 
 ### Sources
 
@@ -82,7 +86,11 @@ Captured on **xterm acting as a VT220 (stand-in)**.
 
 ### How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT220 Programmer Reference Manual EK-VT220-RM-002](https://vt100.net/docs/vt220-rm/contents.html), EK-VT220-RM-002 — §4.17.1.1 Primary DA, VT220 response: “In its own identity the VT220 reports service class 62 followed by its extensions.”
+
+<sub>Audited 2026-11-27</sub>
 
 ### Sources
 
@@ -116,7 +124,11 @@ Captured on **xterm acting as a VT320 (stand-in)**.
 
 ### How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [Installing and Using the VT320 Video Terminal EK-VT320-UU-001](https://vt100.net/docs/vt320-uu/), EK-VT320-UU-001 — Appendix E §11, Primary Device Attributes: “With the native Level 3 identity selected the VT320 reports class 63 and its extension parameters. An alias selected in setup is a different case.”
+
+<sub>Audited 2026-11-27</sub>
 
 ### Sources
 
@@ -152,7 +164,11 @@ Captured on **xterm acting as a VT420 (stand-in)**.
 
 ### How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT420 Programmer Reference Manual EK-VT420-RM.002](https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf), EK-VT420-RM.002, second edition, February 1992 — Chapter 12 Primary DA, pp. 229–230, native response example: “The native VT420 response example starts with architectural class 64. This does not settle the reply after lowering the operating level.”
+
+<sub>Audited 2026-11-27</sub>
 
 ### Sources
 
@@ -187,7 +203,11 @@ Captured on **xterm acting as a VT520 (stand-in)**.
 
 ### How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5 DA1, p. 5-9: “The VT520's native architectural class is 65 and precedes the supported extensions in its primary reply.”
+
+<sub>Audited 2026-11-27</sub>
 
 ### Sources
 
@@ -209,6 +229,7 @@ Not yet audited: nobody has checked whether a document, the original or a test s
 | [Genuine VT100 firmware (emulated)](../../../../results/terminal-simulator-vt100/dec-vt100.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T235544Z-ce5c](../../../../results/terminal-simulator-vt100/run-2026-11-15T235538Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T222121Z-8150](../../../../results/terminal-simulator-vt100/run-m2c1-lnm-final-2026-11-15T222100Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T221032Z-3803](../../../../results/terminal-simulator-vt100/run-2026-11-15T221027Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T220019Z-9e24](../../../../results/terminal-simulator-vt100/run-2026-11-15T220014Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT100 (strict; AVO optional) | ✅ pass | <a href="../../../../results/terminal-simulator-vt100/dec-vt100.card.md#dec-vt100-reports-da1-vt100-parameters"><img src="../../../../results/terminal-simulator-vt100/run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [tmux inside xterm](../../../../results/tmux-in-xterm/dec-vt102.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ❌ fail | <a href="../../../../results/tmux-in-xterm/dec-vt102.card.md#dec-vt100-reports-da1-vt100-parameters"><img src="../../../../results/tmux-in-xterm/run-2026-11-16T010844Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [rxvt-unicode in an isolated X11 window](../../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-reports-da1-vt100-parameters) | rxvt-unicode (urxvt) own extensions (scored by the [DEC VT102 (DEC Level 1) version](#in-dec-vt102) above) | ❌ fail | <a href="../../../../results/urxvt/rxvt-unicode.card.md#dec-vt100-reports-da1-vt100-parameters"><img src="../../../../results/urxvt/pairs/2026-11-17T043232Z-93a5/urxvt-lowmem-ratchet.lisp.evidence/2026-11-17T043232Z-93a5/1/137/captures/dec-vt100-reports-da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
+| [Native xterm in an isolated X11 window](../../../../results/xterm/xterm-terminal.card.md#dec-vt100-reports-da1-vt100-parameters) | xterm, the terminal (default VT420 personality plus its own extensions) (scored by the [DEC VT420 (DEC Level 4) version](#in-dec-vt420) above) | ✅ pass | <a href="../../../../results/xterm/xterm-terminal.card.md#dec-vt100-reports-da1-vt100-parameters"><img src="../../../../results/xterm/pairs/2026-11-28T170111Z-fefa/run.lisp.evidence/2026-11-28T170111Z-fefa/1/38/captures/dec-vt100-reports-da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT102](../../../../results/xterm-102/dec-vt100.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-15T235308Z-a29f](../../../../results/xterm-102/run-2026-11-15T235306Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T221353Z-757c](../../../../results/xterm-102/run-2026-11-15T221353Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT100 (strict; AVO optional) | ➖ not-applicable |  |
 | [xterm acting as a VT102](../../../../results/xterm-102/dec-vt102.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-18T084948Z-220b](../../../../results/xterm-102/pairs/2026-11-18T084948Z-220b/run.lisp.card.md), [2026-11-18T084914Z-805c](../../../../results/xterm-102/pairs/2026-11-18T084914Z-805c/run.lisp.card.md), [2026-11-16T010515Z-6045](../../../../results/xterm-102/run-2026-11-16T010513Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T221101Z-aaa6](../../../../results/xterm-102/run-2026-11-15T221101Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ✅ pass | <a href="../../../../results/xterm-102/dec-vt102.card.md#dec-vt100-reports-da1-vt100-parameters"><img src="../../../../results/xterm-102/pairs/2026-11-21T191124Z-f6db/run.lisp.evidence/2026-11-21T191124Z-f6db/1/168/captures/dec-vt100-reports-da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a VT220](../../../../results/xterm-220/dec-vt102.card.md#dec-vt100-reports-da1-vt100-parameters) | DEC VT102 (DEC Level 1) (scored by [its own version](#in-dec-vt102) above) | ➖ not-applicable |  |
@@ -230,11 +251,15 @@ Not yet audited: nobody has checked whether a document, the original or a test s
 | [xterm acting as a VT520](../../../../results/xterm-520/dec-vt520.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-22T211236Z-b63d](../../../../results/xterm-520/pairs/2026-11-22T211236Z-b63d/run.lisp.card.md), [2026-11-18T174523Z-50da](../../../../results/xterm-520/pairs/2026-11-18T174523Z-50da/run.lisp.card.md), [2026-11-18T174501Z-1531](../../../../results/xterm-520/pairs/2026-11-18T174501Z-1531/run.lisp.card.md), [2026-11-16T011025Z-2859](../../../../results/xterm-520/run-2026-11-16T011023Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-16T001530Z-0040](../../../../results/xterm-520/run-2026-11-16T001530Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-16T000828Z-c5c4](../../../../results/xterm-520/run-2026-11-16T000828Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T221843Z-5be0](../../../../results/xterm-520/run-2026-11-15T221843Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-520/dec-vt520.card.md#dec-vt100-reports-da1-vt100-parameters"><img src="../../../../results/xterm-520/pairs/2026-11-22T222500Z-479a/run.lisp.evidence/2026-11-22T222500Z-479a/1/461/captures/dec-vt100-reports-da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 | [xterm acting as a colour VT525](../../../../results/xterm-525/dec-vt520.card.md#dec-vt100-reports-da1-vt100-parameters)<br><sub>Earlier runs: [2026-11-18T194635Z-20d7](../../../../results/xterm-525/pairs/2026-11-18T194635Z-20d7/run.lisp.card.md), [2026-11-18T194610Z-4b17](../../../../results/xterm-525/pairs/2026-11-18T194610Z-4b17/run.lisp.card.md), [2026-11-16T001917Z-a7db](../../../../results/xterm-525/run-2026-11-16T001917Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-16T001211Z-c888](../../../../results/xterm-525/run-2026-11-16T001210Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters), [2026-11-15T221942Z-ea3b](../../../../results/xterm-525/run-2026-11-15T221942Z.lisp.card.md#dec-vt100-reports-da1-vt100-parameters)</sub> | DEC VT520 / VT525 (DEC Level 5) (scored by [its own version](#in-dec-vt520) above) | ✅ pass | <a href="../../../../results/xterm-525/dec-vt520.card.md#dec-vt100-reports-da1-vt100-parameters"><img src="../../../../results/xterm-525/pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/461/captures/dec-vt100-reports-da1-vt100-parameters--demo.png" alt="screenshot demo" width="240"></a> |
 
-Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm-102--dec-vt100](../../../../results/matrix/xterm-102--dec-vt100.md), [xterm-102--dec-vt102](../../../../results/matrix/xterm-102--dec-vt102.md), [xterm-220--dec-vt220](../../../../results/matrix/xterm-220--dec-vt220.md), [xterm-220-8bit--dec-vt220](../../../../results/matrix/xterm-220-8bit--dec-vt220.md), [xterm-220-udk--dec-vt220](../../../../results/matrix/xterm-220-udk--dec-vt220.md), [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md), [xterm-420--dec-vt102](../../../../results/matrix/xterm-420--dec-vt102.md), [xterm-420--dec-vt220](../../../../results/matrix/xterm-420--dec-vt220.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
+Selected cold-run evidence: [st--st](../../../../results/matrix/st--st.md), [urxvt--rxvt-unicode](../../../../results/matrix/urxvt--rxvt-unicode.md), [xterm--xterm-terminal](../../../../results/matrix/xterm--xterm-terminal.md), [xterm-102--dec-vt100](../../../../results/matrix/xterm-102--dec-vt100.md), [xterm-102--dec-vt102](../../../../results/matrix/xterm-102--dec-vt102.md), [xterm-220--dec-vt220](../../../../results/matrix/xterm-220--dec-vt220.md), [xterm-220-8bit--dec-vt220](../../../../results/matrix/xterm-220-8bit--dec-vt220.md), [xterm-220-udk--dec-vt220](../../../../results/matrix/xterm-220-udk--dec-vt220.md), [xterm-320--dec-vt320](../../../../results/matrix/xterm-320--dec-vt320.md), [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md), [xterm-420--dec-vt102](../../../../results/matrix/xterm-420--dec-vt102.md), [xterm-420--dec-vt220](../../../../results/matrix/xterm-420--dec-vt220.md), [xterm-420--dec-vt420](../../../../results/matrix/xterm-420--dec-vt420.md), [xterm-520--dec-vt520](../../../../results/matrix/xterm-520--dec-vt520.md), [xterm-525--dec-vt520](../../../../results/matrix/xterm-525--dec-vt520.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — §3.3.3 DA, option table: “A base VT100 reports class 1 and option mask 0. With only AVO installed the mask is 2.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

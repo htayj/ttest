@@ -18,7 +18,13 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [console\_codes(4)](https://man7.org/linux/man-pages/man4/console_codes.4.html), man-pages as rendered by man7.org — Operating system commands, OSC P: “The palette setter takes a slot and an RGB value and changes that slot, not the character's slot number.”
+
+The tested color is the rendered cell. The Linux v5.15.226 con\_get\_cmap reader returns the global defaults, not this console's changed palette.
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

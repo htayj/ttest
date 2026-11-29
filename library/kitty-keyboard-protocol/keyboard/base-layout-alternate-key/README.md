@@ -27,7 +27,7 @@ Selected cold-run evidence: [alacritty--kitty-keyboard-protocol](../../../../res
 
 ## How we know
 
-Documented: written down in its manual or standard.
+Documented: a cited passage states the rule.
 
 - [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Key codes, lines 161–181: “When alternate keys are requested, the report can identify the same physical position on a US keyboard. Two colons before that number mean there is no shifted letter.”
 

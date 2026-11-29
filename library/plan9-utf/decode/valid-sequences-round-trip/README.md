@@ -16,7 +16,13 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [9front manual: UTF encoding and rune conversion](https://github.com/9front/9front/tree/d7e009b7866219fa6b2302941b939759ef2c2b68/sys/man), d7e009b7866219fa6b2302941b939759ef2c2b68, utf(6) and rune(2) — utf(6) conversion cases 001–100 and shortest encoding; rune(2), chartorune and runetochar: “The late Unicode representation uses one through four bytes in the shortest encoding. Decoding and re-encoding the tested valid values, including the supplementary-plane endpoints, preserves the bytes.”
+
+This is the late encoding, not a claim that the early Plan 9 encoding used four bytes.
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

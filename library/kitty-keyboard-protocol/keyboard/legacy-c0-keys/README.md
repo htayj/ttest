@@ -29,7 +29,7 @@ Selected cold-run evidence: [alacritty--kitty-keyboard-protocol](../../../../res
 
 ## How we know
 
-Documented: written down in its manual or standard.
+Documented: a cited passage states the rule.
 
 - [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Legacy functional keys, lines 525–540: “The table specifies what Enter, Escape, Backspace, Tab and Space send alone and with the listed modifiers. The terminal’s Backspace entry identifies the permitted Backspace swap.”
 

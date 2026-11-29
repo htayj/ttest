@@ -18,7 +18,13 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [console\_codes(4)](https://man7.org/linux/man-pages/man4/console_codes.4.html), man-pages as rendered by man7.org — Operating system commands, OSC R: “The palette-reset command restores the default colors, including a slot previously changed by OSC P.”
+
+The unchanged global table is a reference for the restored color, not a readback of the changed per-console palette.
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

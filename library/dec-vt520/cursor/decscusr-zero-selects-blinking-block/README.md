@@ -35,7 +35,7 @@ Selected cold-run evidence: [xterm-520--dec-vt520](../../../../results/matrix/xt
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Reviewed; no qualifying evidence was found for the whole rule.
 
 ## Sources
 

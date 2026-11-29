@@ -33,7 +33,11 @@ Selected cold-run evidence: [xterm-520--dec-vt520](../../../../results/matrix/xt
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT520/VT525 Video Terminal Programmer Information EK-VT520-RM.A01](https://bitsavers.org/pdf/dec/terminal/vt5xx/EK-VT520-RM_VT520_VT525_Programmer_Information_Jul94.pdf), EK-VT520-RM.A01, July 1994 — Chapter 5 DECNCSM, p. 5-74; DECCOLM notes: “Setting private mode 95 suppresses the usual page-memory erase when column mode changes.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

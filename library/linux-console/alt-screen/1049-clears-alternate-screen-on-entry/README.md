@@ -18,7 +18,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [Linux VT alternate screen](https://git.kernel.org/linus/23743ba64709), Linux mainline change 23743ba64709 — Mainline change 23743ba64709, description and enter\_alt\_screen clear-screen note: “Entering the Linux alternate screen with private mode 1049 clears the whole visible screen on a fresh entry. The change does not describe this as an erase of the Unicode shadow.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

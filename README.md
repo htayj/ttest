@@ -8,32 +8,34 @@ Scores are **passed/total** for behaviours with a definite result, including tho
 
 ### Can it stand in for these terminals?
 
-Each column is a whole terminal: its own behaviour and what it takes from older terminals and standards. A score counts the behaviours measured for that target that gave a definite answer; the [test coverage](library/coverage.md) page says how much of each target that is. xterm and kitty have no column here yet. For xterm, see VT420 in this table and “xterm own” below.
+Each column is a whole terminal: its own behaviour and what it takes from older terminals and standards. A score counts the behaviours measured for that target that gave a definite answer; the [test coverage](library/coverage.md) page says how much of each target that is. “xterm, the terminal” is xterm as it ships, in its default VT420 personality with its own extensions; “kitty, the terminal” is kitty's own protocols, since what kitty does as an ordinary VT-style terminal is not yet described.
 
-| terminal | VT52 | VT100 | VT102 | VT220 | VT320 | VT420 | VT520 | urxvt | st |
-|---|---|---|---|---|---|---|---|---|---|
-| [Alacritty](#terminal-alacritty) |  |  | [—](results/alacritty/dec-vt102.card.md) |  |  |  |  |  |  |
-| [foot](#terminal-foot) |  |  | [—](results/foot/dec-vt102.card.md) |  |  |  |  |  |  |
-| [Ghostty](#terminal-ghostty) |  |  | [—](results/ghostty/dec-vt102.card.md) |  |  |  |  |  |  |
-| [libghostty-vt](#terminal-ghostty-vt) | [0/2](results/ghostty-vt/dec-vt52.card.md) | [6/9](results/ghostty-vt/dec-vt100.card.md) | [7/11](results/ghostty-vt/dec-vt102.card.md) | [7/17](results/ghostty-vt/dec-vt220.card.md) | [7/19](results/ghostty-vt/dec-vt320.card.md) | [8/20](results/ghostty-vt/dec-vt420.card.md) | [8/20](results/ghostty-vt/dec-vt520.card.md) |  |  |
-| [kitty](#terminal-kitty) |  |  | [—](results/kitty/dec-vt102.card.md) |  |  |  |  |  |  |
-| [st](#terminal-st) |  |  |  |  |  |  |  |  | [2/5](results/st/st.card.md) |
-| [VT100 (emulated)](#terminal-terminal-simulator-vt100) | [—](results/terminal-simulator-vt100/dec-vt52.card.md) | [—](results/terminal-simulator-vt100/dec-vt100.card.md) |  |  |  |  |  |  |  |
-| [tmux in xterm](#terminal-tmux-in-xterm) |  |  | [—](results/tmux-in-xterm/dec-vt102.card.md) |  |  |  |  |  |  |
-| [rxvt-unicode](#terminal-urxvt) |  |  |  |  |  |  |  | [3/4](results/urxvt/rxvt-unicode.card.md) |  |
-| [WezTerm](#terminal-wezterm) |  |  | [—](results/wezterm/dec-vt102.card.md) |  |  |  |  |  |  |
-| [xterm](#terminal-xterm) |  | [4/4](results/xterm/dec-vt100.card.md) |  |  |  | [3/3](results/xterm/dec-vt420.card.md) |  |  |  |
-| [xterm VT102](#terminal-xterm-102) | [—](results/xterm-102/dec-vt52.card.md) | [5/9](results/xterm-102/dec-vt100.card.md) | [8/12](results/xterm-102/dec-vt102.card.md) |  |  |  |  |  |  |
-| [xterm VT220](#terminal-xterm-220) |  | [5/5](results/xterm-220/dec-vt100.card.md) | [—](results/xterm-220/dec-vt102.card.md) | [12/17](results/xterm-220/dec-vt220.card.md) |  |  |  |  |  |
-| [xterm VT220 (8-bit)](#terminal-xterm-220-8bit) |  | [1/1](results/xterm-220-8bit/dec-vt100.card.md) |  | [7/12](results/xterm-220-8bit/dec-vt220.card.md) |  |  |  |  |  |
-| [xterm VT220 (German)](#terminal-xterm-220-nrcs) |  |  |  | [—](results/xterm-220-nrcs/dec-vt220.card.md) |  |  |  |  |  |
-| [xterm VT220 (UDK)](#terminal-xterm-220-udk) |  | [5/5](results/xterm-220-udk/dec-vt100.card.md) |  | [13/13](results/xterm-220-udk/dec-vt220.card.md) |  |  |  |  |  |
-| [xterm VT320](#terminal-xterm-320) |  | [5/5](results/xterm-320/dec-vt100.card.md) | [—](results/xterm-320/dec-vt102.card.md) | [—](results/xterm-320/dec-vt220.card.md) | [12/21](results/xterm-320/dec-vt320.card.md) |  |  |  |  |
-| [xterm VT420](#terminal-xterm-420) | [2/2](results/xterm-420/dec-vt52.card.md) | [7/9](results/xterm-420/dec-vt100.card.md) | [14/16](results/xterm-420/dec-vt102.card.md) | [17/22](results/xterm-420/dec-vt220.card.md) | [—](results/xterm-420/dec-vt320.card.md) | [19/28](results/xterm-420/dec-vt420.card.md) |  |  |  |
-| [xterm VT520](#terminal-xterm-520) |  | [5/5](results/xterm-520/dec-vt100.card.md) | [—](results/xterm-520/dec-vt102.card.md) | [—](results/xterm-520/dec-vt220.card.md) | [—](results/xterm-520/dec-vt320.card.md) | [—](results/xterm-520/dec-vt420.card.md) | [19/28](results/xterm-520/dec-vt520.card.md) |  |  |
-| [xterm VT525](#terminal-xterm-525) |  | [5/5](results/xterm-525/dec-vt100.card.md) |  |  |  | [—](results/xterm-525/dec-vt420.card.md) | [13/23](results/xterm-525/dec-vt520.card.md) |  |  |
+| terminal | VT52 | VT100 | VT102 | VT220 | VT320 | VT420 | VT520 | xterm, the terminal | urxvt | st | kitty, the terminal |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [Alacritty](#terminal-alacritty) |  |  | [—](results/alacritty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [foot](#terminal-foot) |  |  | [—](results/foot/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [Ghostty](#terminal-ghostty) |  |  | [—](results/ghostty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [libghostty-vt](#terminal-ghostty-vt) | [0/2](results/ghostty-vt/dec-vt52.card.md) | [6/9](results/ghostty-vt/dec-vt100.card.md) | [7/11](results/ghostty-vt/dec-vt102.card.md) | [7/17](results/ghostty-vt/dec-vt220.card.md) | [7/19](results/ghostty-vt/dec-vt320.card.md) | [8/20](results/ghostty-vt/dec-vt420.card.md) | [8/20](results/ghostty-vt/dec-vt520.card.md) |  |  |  |  |
+| [kitty](#terminal-kitty) |  |  | [—](results/kitty/dec-vt102.card.md) |  |  |  |  |  |  |  | [36/36†](library/targets/kitty-terminal/kitty.md) |
+| [st](#terminal-st) |  |  |  |  |  |  |  |  |  | [2/5](results/st/st.card.md) |  |
+| [VT100 (emulated)](#terminal-terminal-simulator-vt100) | [—](results/terminal-simulator-vt100/dec-vt52.card.md) | [—](results/terminal-simulator-vt100/dec-vt100.card.md) |  |  |  |  |  |  |  |  |  |
+| [tmux in xterm](#terminal-tmux-in-xterm) |  |  | [—](results/tmux-in-xterm/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [rxvt-unicode](#terminal-urxvt) |  |  |  |  |  |  |  |  | [3/4](results/urxvt/rxvt-unicode.card.md) |  |  |
+| [WezTerm](#terminal-wezterm) |  |  | [—](results/wezterm/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [xterm](#terminal-xterm) |  | [4/4](results/xterm/dec-vt100.card.md) |  |  |  | [3/3](results/xterm/dec-vt420.card.md) |  | [37/46](results/xterm/xterm-terminal.card.md) |  |  |  |
+| [xterm VT102](#terminal-xterm-102) | [—](results/xterm-102/dec-vt52.card.md) | [5/9](results/xterm-102/dec-vt100.card.md) | [8/12](results/xterm-102/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [xterm VT220](#terminal-xterm-220) |  | [5/5](results/xterm-220/dec-vt100.card.md) | [—](results/xterm-220/dec-vt102.card.md) | [12/17](results/xterm-220/dec-vt220.card.md) |  |  |  |  |  |  |  |
+| [xterm VT220 (8-bit)](#terminal-xterm-220-8bit) |  | [1/1](results/xterm-220-8bit/dec-vt100.card.md) |  | [7/12](results/xterm-220-8bit/dec-vt220.card.md) |  |  |  |  |  |  |  |
+| [xterm VT220 (German)](#terminal-xterm-220-nrcs) |  |  |  | [—](results/xterm-220-nrcs/dec-vt220.card.md) |  |  |  |  |  |  |  |
+| [xterm VT220 (UDK)](#terminal-xterm-220-udk) |  | [5/5](results/xterm-220-udk/dec-vt100.card.md) |  | [13/13](results/xterm-220-udk/dec-vt220.card.md) |  |  |  |  |  |  |  |
+| [xterm VT320](#terminal-xterm-320) |  | [5/5](results/xterm-320/dec-vt100.card.md) | [—](results/xterm-320/dec-vt102.card.md) | [—](results/xterm-320/dec-vt220.card.md) | [12/21](results/xterm-320/dec-vt320.card.md) |  |  |  |  |  |  |
+| [xterm VT420](#terminal-xterm-420) | [2/2](results/xterm-420/dec-vt52.card.md) | [7/9](results/xterm-420/dec-vt100.card.md) | [14/16](results/xterm-420/dec-vt102.card.md) | [17/22](results/xterm-420/dec-vt220.card.md) | [—](results/xterm-420/dec-vt320.card.md) | [19/28](results/xterm-420/dec-vt420.card.md) |  |  |  |  |  |
+| [xterm VT520](#terminal-xterm-520) |  | [5/5](results/xterm-520/dec-vt100.card.md) | [—](results/xterm-520/dec-vt102.card.md) | [—](results/xterm-520/dec-vt220.card.md) | [—](results/xterm-520/dec-vt320.card.md) | [—](results/xterm-520/dec-vt420.card.md) | [19/28](results/xterm-520/dec-vt520.card.md) |  |  |  |  |
+| [xterm VT525](#terminal-xterm-525) |  | [5/5](results/xterm-525/dec-vt100.card.md) |  |  |  | [—](results/xterm-525/dec-vt420.card.md) | [13/23](results/xterm-525/dec-vt520.card.md) |  |  |  |  |
 
 A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that terminal.
+
+† Put together from this terminal's run of that target and from results it recorded for other targets whose tests are exactly the same, each checked against a direct run of the same test; part of the target may have no result. Open the cell for the count.
 
 ### Which standards does it follow?
 

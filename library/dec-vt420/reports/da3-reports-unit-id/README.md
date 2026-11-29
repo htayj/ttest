@@ -36,7 +36,11 @@ Selected cold-run evidence: [xterm-420--dec-vt420](../../../../results/matrix/xt
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT420 Programmer Reference Manual EK-VT420-RM.002](https://vt100.net/mirror/mds-199909/cd3/term/vt420rm2.pdf), EK-VT420-RM.002, second edition, February 1992 — Chapter 12 Tertiary DA, pp. 233–234: “The tertiary request with omitted parameter or zero returns the terminal unit identifier: one site byte and three terminal-number bytes expressed in hexadecimal pairs.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

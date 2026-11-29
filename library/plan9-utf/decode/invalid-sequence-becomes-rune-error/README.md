@@ -16,7 +16,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [9front manual: UTF encoding and rune conversion](https://github.com/9front/9front/tree/d7e009b7866219fa6b2302941b939759ef2c2b68/sys/man), d7e009b7866219fa6b2302941b939759ef2c2b68, utf(6) and rune(2) — rune(2), chartorune error result; utf(6), shortest Unicode encoding: “For malformed UTF, chartorune returns U+FFFD and consumes one byte. Conversion resumes at the following byte, so additional bad continuation bytes produce their own replacements.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

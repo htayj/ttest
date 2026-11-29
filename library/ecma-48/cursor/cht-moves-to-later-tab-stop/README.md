@@ -41,7 +41,11 @@ Selected cold-run evidence: [xterm-420--ecma-48](../../../../results/matrix/xter
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [ECMA-48 Control Functions for Coded Character Sets](https://ecma-international.org/wp-content/uploads/ECMA-48_5th_edition_june_1991.pdf), 5th edition, June 1991 — §8.3.10, Cursor Forward Tabulation: “CHT moves to the indexed following character tab stop in the presentation component, with the parameter defaulting to one.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

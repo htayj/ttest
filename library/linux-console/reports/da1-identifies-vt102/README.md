@@ -18,7 +18,11 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [console\_codes(4)](https://man7.org/linux/man-pages/man4/console_codes.4.html), man-pages as rendered by man7.org — ESC sequences, DECID; ECMA-48 CSI sequences, DA: “The Linux console identifies itself with the VT102 primary DA reply. That response describes the identity string, not the rest of VT102 emulation.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 

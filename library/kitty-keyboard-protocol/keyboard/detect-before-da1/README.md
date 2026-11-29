@@ -26,7 +26,7 @@ Selected cold-run evidence: [contour--kitty-keyboard-protocol](../../../../resul
 
 ## How we know
 
-Documented: written down in its manual or standard.
+Documented: a cited passage states the rule.
 
 - [kitty: Comprehensive keyboard handling in terminals](https://github.com/kovidgoyal/kitty/blob/fa1d1b40ab8612d4bb244002f9482aff30584401/docs/keyboard-protocol.rst), fa1d1b40ab8612d4bb244002f9482aff30584401; GPLv3 research reference; paraphrase only — Detection of support for this protocol, lines 444–450: “Ask for the keyboard settings, then the terminal identity. An identity reply without an earlier settings reply means the terminal did not report support. Zero is a settings value; the time limit belongs to the test.”
 
