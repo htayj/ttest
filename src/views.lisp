@@ -40,7 +40,7 @@
         (when (and (ecase projection
                      ((:direct :closure) t)
                      (:own (equal id (or override (behaviour-home behaviour)))))
-                   (member (effective-status catalog behaviour override) statuses))
+                   (or (eq statuses :all) (member (effective-status catalog behaviour override) statuses)))
           (incf selected)
           (let ((entry (gethash (behaviour-id behaviour) by-id)))
             (when entry
@@ -52,7 +52,7 @@
     (let* ((row (score-row id measured))
            (n (getf row :n)) (na (getf row :not-applicable)) (definite (getf row :determinable))
            (outside (loop for entry being the hash-values of by-id
-                          count (and (member (getf entry :status) statuses)
+                          count (and (or (eq statuses :all) (member (getf entry :status) statuses))
                                      (or (not (eq projection :own)) (equal id (getf entry :row)))
                                      (not (getf entry :partial-family))
                                      (notevery #'uncounted-scaled-result-p (getf entry :results))))))
@@ -63,6 +63,28 @@
 (defun target-measured-share (accounting)
   (ratio-or-nil (getf accounting :definite)
                 (- (getf accounting :selected) (getf accounting :not-applicable))))
+
+(defun target-coverage (catalog subject standard-id entries)
+  "How much of the bound target, whatever the status, a card's entries cover, counted as its outcome sentence counts them."
+  (let* ((accounting (target-accounting catalog subject standard-id :direct :all entries))
+         (counted (length (counted-scorecard-entries entries)))
+         (outside (getf accounting :outside-target))
+         (covered (- counted outside))
+         (selected (getf accounting :selected))
+         (never-run (getf accounting :never-run)))
+    (list :selected selected :counted counted :covered covered :outside outside
+          :uncounted (- selected never-run covered) :never-run never-run)))
+
+(defun closure-sources (catalog standard-id)
+  "The unbound closure of STANDARD-ID per standard whose library section lists each behaviour, in linearisation order."
+  (let ((id (catalog-id standard-id)) (counts '()))
+    (dolist (resolved (effective-behaviours catalog id))
+      (let* ((row (or (resolved-overridden-in resolved) (behaviour-home (resolved-behaviour resolved))))
+             (cell (assoc row counts :test #'string=)))
+        (if cell (incf (cdr cell)) (push (cons row 1) counts))))
+    (let ((order (linearize catalog id)))
+      (stable-sort (nreverse counts) #'<
+                   :key (lambda (cell) (or (position (car cell) order :test #'string=) most-positive-fixnum))))))
 
 (defparameter *persona-subjects*
   '(("xterm-terminal" :default ("xterm" "xterm-420")

@@ -1627,6 +1627,7 @@
                     (inlines (if (eq :declared (getf score :claim-role))
                                  "Scope: declared claim."
                                  "Scope: cross-check only; this terminal does not declare this claim.")))))
+      (getf score :coverage-blocks)
       (summary-blocks behaviours)
       (unicode-width-summary-blocks behaviours)
       (loop for entry in behaviours

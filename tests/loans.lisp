@@ -432,7 +432,15 @@ Returns the result groups and a reader over the fixture runs."
           (true (search "href=\"library/targets/persona/term.html\">1/3†</a>" html))
           (true (search "role=\"group\" aria-label=\"1/3†, put together from several runs; 3 of 5 behaviours that apply gave a definite answer (60%)\"" html))
           (true (search "[persona†](targets/persona/term.md)" coverage))
-          (false (search "(../../../results/term/pairs" page) "raw run files are never linked"))
+          (false (search "(../../../results/term/pairs" page) "raw run files are never linked")
+          (true (search "5 behaviours are selected for this target, and this page has a result for 3 of them. 3 gave a definite answer and 1 passed, which is the 1/3† on the overview."
+                        page))
+          (let* ((direct (find "persona" cards :key (lambda (card) (t::run-standard-id (getf card :run))) :test #'string=))
+                 (card (t::render-markdown (t::scorecard-document (getf direct :score)) '("results" "term"))))
+            (true (search "The newest results recorded outcomes for 1 behaviour: 1 fail." card))
+            (true (search "This card covers 1 of the 5 behaviours in [persona](../../library/made-of.md#persona). The other 4 have not been run on term for this card. For 2 of those, the overview's score for this column† uses results this terminal recorded for other targets; see [how that score is put together](../../library/targets/persona/term.md)."
+                          card))
+            (true (search "<a id=\"persona\"></a>" (t::render-markdown (t::made-of-document catalog cards) '("library"))))))
         (let ((full (mapcar (lambda (e) (list (t::behaviour-id (t::resolved-behaviour e)) :pass))
                             (t::effective-behaviours catalog "persona"))))
           (write-fixture-index root (append lines (list (write-fixture-pair root catalog "persona" "2026-11-23T000000Z-eeee" full))))

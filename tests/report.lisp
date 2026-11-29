@@ -270,6 +270,122 @@
     (is string= "The score also counts 2 results for behaviours this target no longer selects; they are not in the other columns."
         (t::coverage-outside-text '(:outside-target 2)))))
 
+(defun titled-catalog (catalog)
+  (dolist (behaviour (t::all-behaviours catalog) catalog)
+    (setf (t::behaviour-plain-title behaviour) (t::behaviour-id behaviour))))
+
+(defun closure-fixture-catalog ()
+  (titled-catalog
+   (catalog-of (standard-form :a :name "Fixture A")
+               (behaviour-form "a/test/one") (behaviour-form "a/test/two") (behaviour-form "a/test/changed")
+               (standard-form :b :name "Fixture B")
+               (behaviour-form "b/test/kept") (behaviour-form "b/test/excluded")
+               '(standard :id :x :kind :hardware :status :draft :name "Fixture X"
+                 :parameters ((:release :type :version))
+                 :includes (:a (:b :except (b/test/excluded))))
+               (behaviour-form "x/test/own")
+               (behaviour-form "x/test/later" :when '(>= :release "2"))
+               (override-form "a/test/changed" :x :changed))))
+
+(defun markdown-fragments (markdown file)
+  (loop with needle = (format nil "(~A#" file)
+        for start = (search needle markdown) then (search needle markdown :start2 (1+ start))
+        while start
+        collect (let ((from (+ start (length needle))))
+                  (subseq markdown from (position #\) markdown :start from)))))
+
+(define-test library-closure-sources
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (closure-fixture-catalog))
+           (index (t::render-markdown (t::library-index-document catalog (merge-pathnames "library/" root) root)
+                                      '("library"))))
+      (is equal '(("x" . 2) ("a" . 2) ("b" . 1)) (t::closure-sources catalog "x"))
+      (is = 5 (length (t::effective-behaviours catalog "x")))
+      (is = 6 (length (t::effective-behaviours catalog "x" :bindings '(:release "2"))))
+      (true (search (format nil "<a id=\"x\"></a>~%~%## Fixture X <sub>`x`</sub>~%~%Fixture X has 5 behaviours in all: 2 of its own, listed below, and 3 it takes from [Fixture A](README.md#a) (2) and [Fixture B](README.md#b) (1). A scorecard for this standard can show results for any of the 5. 1 more listed below applies only to some versions or settings and is not in that count.~%~%| behaviour |")
+                    index))
+      (true (search "Fixture A has 3 behaviours, all of its own, listed below." index))
+      (true (search "Fixture B has 2 behaviours, all of its own, listed below." index))
+      (false (search "excluded" (subseq index (search "Fixture X has" index) (search "| behaviour |" index :start2 (search "Fixture X has" index)))))
+      (let ((fragments (markdown-fragments index "README.md")))
+        (is equal '("a" "b") fragments)
+        (dolist (fragment fragments)
+          (true (search (format nil "<a id=\"~A\"></a>" fragment) index) "#~A has no section" fragment))))))
+
+(define-test library-closure-sources-live
+  :parent "report"
+  (let* ((catalog (t::load-catalog))
+         (index (t::render-markdown (t::library-index-document catalog (merge-pathnames "library/" (t::system-root)))
+                                    '("library"))))
+    (dolist (id (t::catalog-standard-order catalog))
+      (let ((rows (+ (length (t::own-behaviours catalog id)) (length (gethash id (t::catalog-overrides catalog)))))
+            (sources (t::closure-sources catalog id)))
+        (is = (or (t::effective-count catalog id) 0) (reduce #'+ sources :key #'cdr) "~A" id)
+        (when (plusp rows)
+          (true (<= (or (cdr (assoc id sources :test #'string=)) 0) rows) "~A" id)
+          (dolist (source sources)
+            (true (search (format nil "<a id=\"~A\"></a>" (car source)) index) "~A takes from ~A, which has no section" id (car source))))))
+    (true (search "DEC VT102 (DEC Level 1) has 127 behaviours in all: 16 of its own, listed below, and 111 it takes from [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10)."
+                  index))
+    (dolist (fragment (markdown-fragments index "README.md"))
+      (true (search (format nil "<a id=\"~A\"></a>" fragment) index) "#~A has no section" fragment))))
+
+(defun coverage-card (cards subject standard)
+  (find-if (lambda (card) (and (string= subject (t::run-subject (getf card :run)))
+                               (string= standard (t::run-standard-id (getf card :run)))))
+           cards))
+
+(defun coverage-card-markdown (card)
+  (t::render-markdown (t::scorecard-document (getf card :score)) (list "results" (t::run-subject (getf card :run)))))
+
+(define-test card-coverage-sentences
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (titled-catalog (scorecard-view-fixture root)))
+           (cards (t::current-scorecards catalog root))
+           (targets (list (cons "README.md" (t::render-markdown (t::library-index-document catalog (merge-pathnames "library/" root) root) '("library")))
+                          (cons "made-of.md" (t::render-markdown (t::made-of-document catalog cards) '("library")))
+                          (cons "standards.md" (t::render-markdown (t::standards-document catalog root) '("library"))))))
+      (loop for (subject standard sentence) in
+            '(("xterm" "xterm" "This card covers 8 of the 9 behaviours in [xterm](../../library/README.md#xterm). The other one has not been run on xterm for this card.")
+              ("xterm-525" "xterm" "This card covers 3 of the 9 behaviours in [xterm](../../library/README.md#xterm). The other 6 have not been run on xterm-525 for this card.")
+              ("ghostty-vt" "dec-vt100" "This card covers the only behaviour in [dec-vt100](../../library/made-of.md#dec-vt100). The card has 2 recorded outcomes in all, including 1 for behaviours outside this standard.")
+              ("xterm-102" "ecma-48" "This card covers all 2 behaviours in [ecma-48](../../library/standards.md#standard-ecma-48)."))
+            for markdown = (coverage-card-markdown (coverage-card cards subject standard))
+            do (true (search (format nil "~%~%~A~%~%## Summary" sentence) markdown) "~A on ~A: ~A" subject standard sentence))
+      (let ((full (coverage-card-markdown (coverage-card cards "xterm-102" "ecma-48"))))
+        (false (search "have not been run" full))
+        (false (search "outside this standard" full))
+        (false (search "This card covers 2 of" full)))
+      (dolist (card cards)
+        (let* ((run (getf card :run))
+               (entries (getf (getf card :score) :behaviours))
+               (counted (t::counted-scorecard-entries entries))
+               (closure (mapcar (lambda (entry) (t::behaviour-id (t::resolved-behaviour entry)))
+                                (t::effective-behaviours catalog (t::run-standard-id run))))
+               (inside (count-if (lambda (entry) (member (getf entry :id) closure :test #'string=)) counted))
+               (coverage (t::target-coverage catalog (t::find-subject catalog (t::run-subject run))
+                                             (t::run-standard-id run) entries))
+               (markdown (coverage-card-markdown card)))
+          (true (search (format nil "recorded outcomes for ~D behaviour" (length counted)) markdown))
+          (is = (length counted) (+ (getf coverage :covered) (getf coverage :outside)))
+          (when (< inside (length counted))
+            (true (search (format nil "The card has ~D recorded outcome~:P in all, including ~D for behaviours outside this standard."
+                                  (length counted) (- (length counted) inside)) markdown)))
+          (is = inside (getf coverage :covered))
+          (is = (length closure) (getf coverage :selected))
+          (is = (getf coverage :selected) (+ (getf coverage :covered) (getf coverage :uncounted) (getf coverage :never-run)))
+          (true (search (if (= (getf coverage :covered) (getf coverage :selected))
+                            (format nil "This card covers ~[~;the only behaviour~:;all ~:*~D behaviours~] in " (getf coverage :selected))
+                            (format nil "This card covers ~D of the ~D behaviours in " (getf coverage :covered) (getf coverage :selected)))
+                        markdown))
+          (true (scorecard-before-p markdown "<sub>ttest scorecard" "This card covers "))
+          (true (scorecard-before-p markdown "This card covers " "## Summary"))
+          (loop for (file . page) in targets
+                do (dolist (fragment (markdown-fragments markdown (format nil "../../library/~A" file)))
+                     (true (search (format nil "id=\"~A\"" fragment) page) "~A#~A has no target" file fragment))))))))
+
 (define-test library-pages
   :parent "report"
   (with-results-directory (root)

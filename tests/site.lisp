@@ -271,6 +271,38 @@
     (true (search "src=\"poster.png\"" html))
     (is equal '() (internal-anchor-destinations html))))
 
+(defun site-resolve-href (page href)
+  (let ((parts (butlast (uiop:split-string page :separator "/"))))
+    (dolist (segment (uiop:split-string href :separator "/"))
+      (cond ((string= segment "..") (setf parts (butlast parts)))
+            ((member segment '("" ".") :test #'string=))
+            (t (setf parts (append parts (list segment))))))
+    (format nil "~{~A~^/~}" parts)))
+
+(define-test site-coverage-and-closure-links-resolve
+  :parent "site"
+  (with-results-directory (root)
+    (let ((catalog (report-catalog)))
+      (site-fixture root catalog)
+      (let* ((pages (t::site-contents catalog root "abc1234"))
+             (card (site-page-text pages "cards/xterm-102/dec-vt102.html"))
+             (library (site-page-text pages "library/index.html")))
+        (true (scorecard-before-p card "ttest scorecard · terminal" "<p>This card covers "))
+        (true (scorecard-before-p card "<p>This card covers " "<h2>Summary</h2>"))
+        (true (search "<a href=\"../../library/index.html#dec-vt102\">DEC VT102 (DEC Level 1)</a>" card))
+        (true (search "behaviours in all: " library))
+        (true (search "A scorecard for this standard can show results for any of the " library))
+        (is equal '()
+            (loop for (path . text) in pages
+                  when (uiop:string-suffix-p path ".html")
+                    append (loop for href in (internal-anchor-destinations text)
+                                 for hash = (position #\# href)
+                                 for file = (and hash (if (zerop hash) path (site-resolve-href path (subseq href 0 hash))))
+                                 for target = (and hash (site-page-text pages file))
+                                 unless (or (null hash)
+                                            (and target (search (format nil "id=\"~A\"" (subseq href (1+ hash))) target)))
+                                   collect (list path href))))))))
+
 (define-test site-matches-markdown-text
   :parent "site"
   (with-results-directory (root)

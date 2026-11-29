@@ -648,7 +648,33 @@
             append (list (list :heading 2 (inlines (standard-display-name catalog standard-id) " "
                                                    (list :sub (list :code standard-id)))
                                :id standard-id)
+                         (standard-closure-block catalog standard-id (length rows))
                          (list :table (mapcar #'inlines '("behaviour" "what it is" "exemplar")) rows))))))
+
+(defun standard-closure-block (catalog standard-id listed)
+  (let* ((sources (handler-case (closure-sources catalog standard-id) (ttest-error () nil)))
+         (total (reduce #'+ sources :key #'cdr))
+         (own (or (cdr (assoc standard-id sources :test #'string=)) 0))
+         (others (remove standard-id sources :key #'car :test #'string=))
+         (name (standard-display-name catalog standard-id))
+         (conditional (- listed own)))
+    (list :paragraph
+          (if (zerop total)
+              (inlines (format nil "Every behaviour listed below applies only to some versions or settings of ~A, so none is counted for it as a whole."
+                               name))
+              (inlines
+               (cond ((null others) (format nil "~A has ~D behaviour~:P~:*~[~;~:;, all~] of its own, listed below." name total))
+                     ((zerop own) (format nil "~A has ~D behaviours in all, all taken from " name total))
+                     (t (format nil "~A has ~D behaviours in all: ~D of its own, listed below, and ~D it takes from "
+                                name total own (- total own))))
+               (when others
+                 (inlines (and-inlines (loop for (id . count) in others
+                                             collect (inlines (list :link (list :library id) (made-of-name catalog id))
+                                                              (format nil " (~D)" count))))
+                          (format nil ". A scorecard for this standard can show results for any of the ~D." total)))
+               (when (plusp conditional)
+                 (format nil " ~D more listed below appl~:*~[y~;ies~:;y~] only to some versions or settings and ~:*~[are~;is~:;are~] not in that count."
+                         conditional)))))))
 
 (defun effective-count (catalog standard-id)
   (handler-case (length (effective-behaviours catalog standard-id))
@@ -1098,8 +1124,10 @@
                                (format nil " For ~D lent result~:P the run lent from is also the only direct run of that test, so the check compares the two separate recordings that run made."
                                        self)))))
             (list :paragraph
-                  (inlines (format nil "~D behaviour~:P ~:*~[are~;is~:;are~] selected for this target. ~D gave a definite answer and ~D passed, which is the ~A~A on the overview. ~D ~:*~[were~;was~:;were~] never measured for this target, ~D do not apply and ~D could not be decided."
-                                   (getf accounting :selected) (getf accounting :definite) (getf accounting :pass)
+                  (inlines (format nil "~D behaviour~:P ~:*~[are~;is~:;are~] selected for this target, and this page has a result for ~D of them. ~D gave a definite answer and ~D passed, which is the ~A~A on the overview. ~D ~:*~[were~;was~:;were~] never measured for this target, ~D do not apply and ~D could not be decided."
+                                   (getf accounting :selected)
+                                   (- (getf accounting :selected) (getf accounting :never-run) (getf accounting :withheld))
+                                   (getf accounting :definite) (getf accounting :pass)
                                    (score-fraction-text row) *derived-mark*
                                    (getf accounting :never-run) (getf accounting :not-applicable)
                                    (getf accounting :indeterminate))
@@ -1319,29 +1347,82 @@
                                               collect (if source (list* :source source entry) entry))
                                         value)))))))
 
+(defun card-standard-target (catalog standard-id sections)
+  (cond ((or (own-behaviours catalog standard-id) (gethash standard-id (catalog-overrides catalog)))
+         (list :library standard-id))
+        ((member standard-id sections :test #'string=) (list :made-of standard-id))
+        (t (list :standards (standard-row-anchor standard-id)))))
+
+(defun card-coverage-blocks (catalog scored cells sections)
+  (let* ((run (getf scored :run))
+         (subject-id (run-subject run))
+         (standard-id (run-standard-id run))
+         (coverage (target-coverage catalog (or (gethash subject-id (catalog-subjects catalog)) (make-subject))
+                                    standard-id (getf (getf scored :score) :behaviours)))
+         (selected (getf coverage :selected))
+         (covered (getf coverage :covered))
+         (uncounted (getf coverage :uncounted))
+         (never-run (getf coverage :never-run))
+         (outside (getf coverage :outside))
+         (name (standard-display-name catalog standard-id))
+         (cell (find-persona-cell cells subject-id standard-id))
+         (lent (if cell (getf (getf (getf cell :accounting) :provisional) :lent) 0)))
+    (when (plusp selected)
+      (list (list :paragraph
+                  (inlines
+                   (if (= covered selected)
+                       (format nil "This card covers ~[~;the only behaviour~:;all ~:*~D behaviours~] in " selected)
+                       (format nil "This card covers ~D of the ~D behaviour~:P in " covered selected))
+                   (list :link (card-standard-target catalog standard-id sections) name)
+                   "."
+                   (when (plusp uncounted)
+                     (format nil " ~D more ~:*~[have~;has~:;have~] results here that are not counted: the runs did not measure every required step or recorded only an observation that is not scored."
+                             uncounted))
+                   (when (plusp never-run)
+                     (format nil " The ~:[other~;remaining~] ~[~;one has~:;~:*~D have~] not been run on ~A for this card."
+                             (plusp uncounted) never-run (subject-plain-name catalog subject-id)))
+                   (when (plusp lent)
+                     (inlines (format nil " For ~D of those, the overview's score for this column~A uses results this terminal recorded for other targets; see "
+                                      lent *derived-mark*)
+                              (list :link (list :target standard-id subject-id) "how that score is put together")
+                              "."))
+                   (when (plusp outside)
+                     (format nil " The card has ~D recorded outcome~:P in all, including ~D for behaviours outside this standard."
+                             (getf coverage :counted) outside))))))))
+
+(defun add-card-coverage (catalog root cards)
+  (let ((cells (persona-cells catalog cards root))
+        (sections (made-of-sections catalog (remove-duplicates
+                                             (mapcar (lambda (card) (run-standard-id (getf card :run))) cards)
+                                             :test #'string=))))
+    (dolist (card cards cards)
+      (nconc (getf card :score) (list :coverage-blocks (card-coverage-blocks catalog card cells sections))))))
+
 (defun current-scorecards (catalog root &key history)
-  (sort (loop for key being the hash-keys of (current-result-groups catalog root) using (hash-value behaviours)
-              for selected = (refuse-unpublishable-sources
-                              catalog root (load-selected-runs (current-selections behaviours)))
-              for score = (and selected
-                               (current-score catalog (loop for (id current) in selected
-                                                            collect (cons id current))))
-              for path = (current-card-path key)
-              when selected
-                collect (list :run (getf (getf score :source) :run) :path (getf (getf score :source) :path)
-                              :directory (getf (getf score :source) :directory)
-                              :score score :card path
-                              :rows (loop for (id current earlier) in selected
-                                          collect (cons id (list :run (getf current :run) :path (getf current :path)
-                                                                 :directory (getf current :directory)
-                                                                 :score score :card path
-                                                                 :earlier (and history earlier))))))
-        (lambda (left right)
-          (let ((left-run (getf left :run)) (right-run (getf right :run)))
-            (if (string= (run-subject left-run) (run-subject right-run))
-                (< (standard-rank catalog (run-standard-id left-run))
-                   (standard-rank catalog (run-standard-id right-run)))
-                (string< (run-subject left-run) (run-subject right-run)))))))
+  (add-card-coverage
+   catalog root
+   (sort (loop for key being the hash-keys of (current-result-groups catalog root) using (hash-value behaviours)
+               for selected = (refuse-unpublishable-sources
+                               catalog root (load-selected-runs (current-selections behaviours)))
+               for score = (and selected
+                                (current-score catalog (loop for (id current) in selected
+                                                             collect (cons id current))))
+               for path = (current-card-path key)
+               when selected
+                 collect (list :run (getf (getf score :source) :run) :path (getf (getf score :source) :path)
+                               :directory (getf (getf score :source) :directory)
+                               :score score :card path
+                               :rows (loop for (id current earlier) in selected
+                                           collect (cons id (list :run (getf current :run) :path (getf current :path)
+                                                                  :directory (getf current :directory)
+                                                                  :score score :card path
+                                                                  :earlier (and history earlier))))))
+         (lambda (left right)
+           (let ((left-run (getf left :run)) (right-run (getf right :run)))
+             (if (string= (run-subject left-run) (run-subject right-run))
+                 (< (standard-rank catalog (run-standard-id left-run))
+                    (standard-rank catalog (run-standard-id right-run)))
+                 (string< (run-subject left-run) (run-subject right-run))))))))
 
 (defun unobservable-entry-reasons (entry subject)
   (let ((coverage (getf entry :row-coverage)))
