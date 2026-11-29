@@ -173,6 +173,7 @@
                  for source = (cdr (assoc id sources :test #'equal))
                  for coverage = (when (and behaviour (behaviour-required-rows behaviour))
                                   (row-family-coverage behaviour (or (getf source :run) run)))
+                 for partial = (and coverage (member id (getf source :incomplete-families) :test #'equal))
                  for (status recorded) = (when behaviour (multiple-value-list (effective-status catalog behaviour overridden-in)))
                  collect (list* :id id
                                 :home (and behaviour (behaviour-home behaviour))
@@ -182,13 +183,15 @@
                                 :status (or status :unknown) :recorded-status recorded
                                 :required (if behaviour (behaviour-required behaviour) t)
                                 :outcome (if (and coverage (eq :pass outcome)
-                                                  (< (getf coverage :matched) (getf coverage :expected))) :unobservable outcome)
+                                                  (or partial (< (getf coverage :matched) (getf coverage :expected)))) :unobservable outcome)
                                 :scaled-class (combined-outcome (remove nil (mapcar #'scaled-class-outcome (behaviour-results run id))))
                                 :visual (combined-visual-outcome
                                          (loop for result in (behaviour-results run id)
                                                append (result-visual result)))
                                 :row-coverage coverage
-                                :partial-family (and coverage (member id (getf source :incomplete-families) :test #'equal))
+                                :partial-family partial
+                                :decided-failure (and coverage (eq :fail outcome)
+                                                      (member id (getf source :decided-failures) :test #'equal) t)
                                 :row-notes (and coverage (getf source :row-notes))
                                 :results (behaviour-results run id)
                                 :unmet-assumptions (recorded-unmet-assumptions catalog behaviour (behaviour-results run id)
@@ -279,9 +282,40 @@
                      (append (remove-plist-key probe :max-level) (list :max-level level))
                      probe))))
 
+(defun entry-uncounted-reason (entry)
+  (cond ((and (getf entry :partial-family) (not (getf entry :decided-failure))) :partial-family)
+        ((every #'uncounted-scaled-result-p (getf entry :results)) :observation)))
+
 (defun counted-scorecard-entries (behaviours)
-  (remove-if (lambda (entry) (or (getf entry :partial-family)
-                                 (every #'uncounted-scaled-result-p (getf entry :results)))) behaviours))
+  (remove-if #'entry-uncounted-reason behaviours))
+
+(defun counted-entry-outcome (entry)
+  (if (entry-uncounted-reason entry) :unobservable (getf entry :outcome)))
+
+(defun uncounted-note (reason)
+  (case reason
+    (:partial-family (list :sub " · not counted: the runs did not measure every required step"))
+    (:observation (list :sub " · not counted: only an observation the card does not score"))))
+
+(defun uncounted-reason-clause (reasons)
+  (let ((partial (member :partial-family reasons))
+        (observation (member :observation reasons)))
+    (cond ((and partial observation)
+           "the runs did not measure every required step or recorded only an observation that is not scored")
+          (partial "the runs did not measure every required step")
+          (observation "the runs recorded only an observation that is not scored"))))
+
+(defun uncounted-sentence (reasons)
+  (let ((partial (count :partial-family reasons))
+        (observation (count :observation reasons)))
+    (cond ((and (plusp partial) (plusp observation))
+           (format nil "~D more are not counted: ~D ~:*~[were~;was~:;were~] measured only in part and ~D ~:*~[have~;has~:;have~] only an observation the card does not score."
+                   (+ partial observation) partial observation))
+          ((plusp partial)
+           (format nil "~D more ~:*~[were~;was~:;were~] measured only in part and ~:*~[are~;is~:;are~] not counted." partial))
+          ((plusp observation)
+           (format nil "~D more ~:*~[have~;has~:;have~] only an observation the card does not score and ~:*~[are~;is~:;are~] not counted."
+                   observation)))))
 
 (defun score-run (run catalog &key sources)
   (check-run-backend run catalog)
@@ -987,7 +1021,8 @@
                         (some (lambda (result)
                                 (some (lambda (item) (getf item :animation)) (result-evidence result)))
                               (getf entry :results)))
-               " (animation not verified)"))))
+               " (animation not verified)")
+             (when (eq node :outcome) (uncounted-note (entry-uncounted-reason entry))))))
 
 (defun entry-title (entry)
   (or (getf entry :plain-title) (getf entry :id)))
@@ -1294,7 +1329,9 @@
        (when notes (list (test-lines-block notes))))
      (problem-blocks entry)
      (when (getf entry :partial-family)
-       (list (list :paragraph (inlines "The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score."))))
+       (list (list :paragraph (inlines (if (getf entry :decided-failure)
+                                           "The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail."
+                                           "The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.")))))
      (when (getf entry :row-coverage)
        (list (list :paragraph (inlines (row-coverage-text (getf entry :row-coverage))))))
      (glyph-card-blocks results)
@@ -1325,13 +1362,19 @@
                                 (append (note-about-items entry) (exact-check-about-items entry)
                                         (visual-about-items entry)))))))
 
-(defun outcome-count-sentence (behaviours &optional composite)
+(defun outcome-count-sentence (behaviours &optional composite others-uncounted)
   (let ((counts (loop for outcome in (append *tallied-outcomes* '(:not-applicable))
                       for count = (count outcome behaviours :key (lambda (entry) (getf entry :outcome)))
                       when (plusp count)
                         collect (format nil "~D ~(~A~)" count outcome))))
-    (format nil "~:[This run recorded~;The newest results recorded~] outcomes for ~D behaviour~:P~:[.~;: ~:*~{~A~^, ~}.~]"
-            composite (length behaviours) counts)))
+    (format nil "~:[This run~;The newest results~] ~:[recorded outcomes for~;counted~] ~D behaviour~:P~:[.~;: ~:*~{~A~^, ~}.~]"
+            composite others-uncounted (length behaviours) counts)))
+
+(defun card-count-sentences (behaviours &optional composite)
+  (let ((reasons (remove nil (mapcar #'entry-uncounted-reason behaviours))))
+    (format nil "~A~@[ ~A~]"
+            (outcome-count-sentence (counted-scorecard-entries behaviours) composite (and reasons t))
+            (uncounted-sentence reasons))))
 
 (defun summary-blocks (behaviours)
   (list (list :heading 2 (inlines "Summary"))
@@ -1617,7 +1660,7 @@
       (engine-disclosure-blocks score)
       (when (getf score :subject-explain)
         (list (list :paragraph (inlines (getf score :subject-explain)))))
-      (list (list :paragraph (inlines (outcome-count-sentence (counted-scorecard-entries behaviours) (getf score :sources))))
+      (list (list :paragraph (inlines (card-count-sentences behaviours (getf score :sources))))
             (list :paragraph
                   (inlines (list* :sub (inlines "ttest scorecard · terminal " (list :code subject)
                                                 (and (getf score :version) (inlines " " (getf score :version)))

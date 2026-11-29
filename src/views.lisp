@@ -31,7 +31,7 @@
   (let* ((id (catalog-id standard-id))
          (bindings (subject-claim-bindings subject id))
          (by-id (make-id-table))
-         (selected 0) (measured nil))
+         (selected 0) (measured nil) (reasons nil))
     (dolist (entry results)
       (setf (gethash (getf entry :id) by-id) entry))
     (dolist (resolved (effective-behaviours catalog id :bindings bindings))
@@ -45,20 +45,19 @@
           (let ((entry (gethash (behaviour-id behaviour) by-id)))
             (when entry
               (remhash (behaviour-id behaviour) by-id)
-              (push (list (if (or (getf entry :partial-family)
-                                  (every #'uncounted-scaled-result-p (getf entry :results)))
-                              :unobservable (getf entry :outcome))
-                          (behaviour-required behaviour)) measured))))))
+              (push (list (counted-entry-outcome entry) (behaviour-required behaviour)) measured)
+              (let ((reason (entry-uncounted-reason entry)))
+                (when reason (push reason reasons))))))))
     (let* ((row (score-row id measured))
            (n (getf row :n)) (na (getf row :not-applicable)) (definite (getf row :determinable))
            (outside (loop for entry being the hash-values of by-id
                           count (and (or (eq statuses :all) (member (getf entry :status) statuses))
                                      (or (not (eq projection :own)) (equal id (getf entry :row)))
-                                     (not (getf entry :partial-family))
-                                     (notevery #'uncounted-scaled-result-p (getf entry :results))))))
-      (list :selected selected :not-applicable na :never-run (- selected n)
-            :indeterminate (- n na definite) :definite definite :pass (getf row :pass)
-            :outside-target outside))))
+                                     (not (entry-uncounted-reason entry))))))
+      (values (list :selected selected :not-applicable na :never-run (- selected n)
+                    :indeterminate (- n na definite) :definite definite :pass (getf row :pass)
+                    :outside-target outside)
+              (nreverse reasons)))))
 
 (defun target-measured-share (accounting)
   (ratio-or-nil (getf accounting :definite)
@@ -66,14 +65,14 @@
 
 (defun target-coverage (catalog subject standard-id entries)
   "How much of the bound target, whatever the status, a card's entries cover, counted as its outcome sentence counts them."
-  (let* ((accounting (target-accounting catalog subject standard-id :direct :all entries))
-         (counted (length (counted-scorecard-entries entries)))
-         (outside (getf accounting :outside-target))
-         (covered (- counted outside))
-         (selected (getf accounting :selected))
-         (never-run (getf accounting :never-run)))
-    (list :selected selected :counted counted :covered covered :outside outside
-          :uncounted (- selected never-run covered) :never-run never-run)))
+  (multiple-value-bind (accounting reasons) (target-accounting catalog subject standard-id :direct :all entries)
+    (let* ((counted (length (counted-scorecard-entries entries)))
+           (outside (getf accounting :outside-target))
+           (covered (- counted outside))
+           (selected (getf accounting :selected))
+           (never-run (getf accounting :never-run)))
+      (list :selected selected :counted counted :covered covered :outside outside
+            :uncounted (- selected never-run covered) :never-run never-run :uncounted-reasons reasons))))
 
 (defun closure-sources (catalog standard-id)
   "The unbound closure of STANDARD-ID per standard whose library section lists each behaviour, in linearisation order."
@@ -276,10 +275,6 @@
     (find id (scored-behaviours view catalog nil (list (cons id (list* :run run (remove-plist-key candidate :run)))))
           :key (lambda (entry) (getf entry :id)) :test #'equal)))
 
-(defun loan-entry-outcome (entry)
-  (if (or (getf entry :partial-family) (every #'uncounted-scaled-result-p (getf entry :results)))
-      :unobservable (getf entry :outcome)))
-
 (defun persona-loans (catalog subject persona-id groups &key skip (read #'read-run))
   "Loans for every target behaviour of PERSONA-ID not in SKIP, from SUBJECT's other result groups.
 Returns the loans and, per behaviour, the refusals of the candidates that could not lend."
@@ -315,7 +310,7 @@ Returns the loans and, per behaviour, the refusals of the candidates that could 
                      (let* ((ordered (sort eligible #'newer-scored-p :key #'first))
                             (scored (loop for (candidate nil run) in ordered
                                           collect (loan-entry catalog id candidate run)))
-                            (outcomes (mapcar #'loan-entry-outcome scored)))
+                            (outcomes (mapcar #'counted-entry-outcome scored)))
                        (destructuring-bind (candidate standard-id run) (first ordered)
                          (push (make-loan :persona persona-id :subject subject-id :behaviour id
                                           :source-standard standard-id :path (getf candidate :path)
@@ -386,10 +381,6 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
 (defun loan-self-checked-p (entry)
   (every (lambda (path) (string= path (namestring (loan-path (getf entry :loan))))) (getf entry :checked)))
 
-(defun derived-entry-outcome (entry)
-  (if (or (getf entry :partial-family) (every #'uncounted-scaled-result-p (getf entry :results)))
-      :unobservable (getf entry :outcome)))
-
 (defun derived-accounting (selected entries withheld statuses)
   (let* ((members (remove-if-not (lambda (entry) (member (getf entry :status) statuses)) entries))
          (row (score-row "derived" (mapcar (lambda (entry) (list (getf entry :outcome) (getf entry :required)))
@@ -422,10 +413,8 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
              (direct-entries (loop for entry in (and direct (getf (getf direct :score) :behaviours))
                                    when (gethash (getf entry :id) target)
                                      collect (list :id (getf entry :id) :origin :direct
-                                                   :outcome (derived-entry-outcome entry) :shown (getf entry :outcome)
-                                                   :uncounted (cond ((getf entry :partial-family) :partial-family)
-                                                                    ((every #'uncounted-scaled-result-p (getf entry :results))
-                                                                     :observation))
+                                                   :outcome (counted-entry-outcome entry) :shown (getf entry :outcome)
+                                                   :uncounted (entry-uncounted-reason entry)
                                                    :required (getf entry :required) :status (getf entry :status)
                                                    :row (cdr (assoc (getf entry :id) (getf direct :rows) :test #'equal)))))
              (loans (persona-loans catalog subject persona-id groups

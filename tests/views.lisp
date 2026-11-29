@@ -204,7 +204,8 @@
                         (view-result "base/test/waiting" :fail :status :awaiting-reverification)
                         (view-result "vt/test/own" :pass :status :verified)))
          (coverage (t::target-coverage catalog (t::make-subject) :vt entries)))
-    (is equal '(:selected 5 :counted 5 :covered 3 :outside 2 :uncounted 1 :never-run 1) coverage)
+    (is equal '(:selected 5 :counted 5 :covered 3 :outside 2 :uncounted 1 :never-run 1 :uncounted-reasons (:partial-family))
+        coverage)
     (is = (length (t::counted-scorecard-entries entries)) (+ (getf coverage :covered) (getf coverage :outside)))
     (is = (length (t::effective-behaviours catalog :vt)) (getf coverage :selected))))
 

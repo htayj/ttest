@@ -1057,9 +1057,7 @@
           (inlines (if row
                        (list :link (card-target row (behaviour-anchor id)) "this terminal's own run of the target")
                        "this terminal's own run of the target")
-                   (case (getf entry :uncounted)
-                     (:partial-family (list :sub " · not counted: the runs did not measure every required step"))
-                     (:observation (list :sub " · not counted: only an observation the card does not score")))))
+                   (uncounted-note (getf entry :uncounted))))
         (let* ((loan (getf entry :loan))
                (standard-id (loan-source-standard loan))
                (card (find-scored cards subject-id standard-id))
@@ -1132,8 +1130,9 @@
                                    (getf accounting :never-run) (getf accounting :not-applicable)
                                    (getf accounting :indeterminate))
                            (when (plusp (getf accounting :uncounted))
-                             (format nil " ~D of those ~:*~[were~;was~:;were~] measured but not counted: the card shows ~:*~[their~;its~:;their~] results, but the runs did not measure every required step or recorded only an observation that is not scored."
-                                     (getf accounting :uncounted)))
+                             (format nil " ~D of those ~:*~[were~;was~:;were~] measured but not counted: the card shows ~:*~[their~;its~:;their~] results, but ~A."
+                                     (getf accounting :uncounted)
+                                     (uncounted-reason-clause (mapcar (lambda (entry) (getf entry :uncounted)) entries))))
                            (when (plusp (getf accounting :withheld))
                              (format nil " ~D lent result~:P ~:*~[were~;was~:;were~] withheld because no direct run confirmed ~:*~[them~;it~:;them~]; ~:*~[they are~;it is~:;they are~] listed below and counted as never measured."
                                      (getf accounting :withheld)))))
@@ -1222,17 +1221,97 @@
                     (eq (known-entry-outcome entry) (result-conformance-outcome result)))
             collect (cons (result-test-id result) (known-entry-note entry)))))
 
+(defun current-row-policy (instance directory adapter)
+  (let* ((environment (getf instance :environment))
+         (record (getf (getf instance :e2e) :semantic-config))
+         (digest (getf record :sha256)))
+    (when (and adapter (eq adapter (getf environment :terminal)) (sha256-string-p digest)
+               (equal digest (getf environment :semantic-config-sha256))
+               (equal (getf instance :id) (getf record :instance)))
+      (let* ((policy (first (read-data-file (e2e-owned-file directory (getf record :path)))))
+             (sources (getf (getf policy :render-policy) :sources)))
+        (when (and (eq adapter (getf policy :terminal)) (equal digest (semantic-config-fingerprint policy))
+                   (assoc (format nil "src/e2e/adapters/~(~A~).lisp" adapter) sources :test #'equal)
+                   (equal (getf environment :adapter-rev) (getf policy :adapter-rev))
+                   (every (lambda (source)
+                            (destructuring-bind (path hash) source
+                              (and (e2e-safe-relative-path-p path) (probe-file (merge-pathnames path (system-root)))
+                                   (equal hash (media-sha256 (e2e-owned-file (system-root) path)))))) sources))
+          digest)))))
+
+(defun measured-row-failure (behaviour case run adapter directory)
+  "The case id and measured samples when CASE, pinned at today's case hash, stopped at a delivered step whose measured reply failed."
+  (let* ((id (ttest-case-id case))
+         (instance (find id (getf (run-e2e run) :instances) :test #'equal :key (lambda (i) (getf i :case))))
+         (result (pinned-run-result run (list :id id :behaviour (behaviour-id behaviour)
+                                              :source-hash (e2e-case-source-hash (make-resolved :behaviour behaviour) case)))))
+    (when (and result (eq :fail (result-conformance-outcome result)) (not (assumption-note-p (result-note result)))
+               (not (result-leaked result)) (<= (result-conformance-tier result) 2))
+      (let ((events (row-input-events result)) (ordinal 0) (samples nil))
+        (loop for step in (row-input-plan case)
+              for receipt = (pop events)
+              do (if (eq :expect-input (first step))
+                     (progn
+                       (unless (and receipt (row-check-measured-p step receipt
+                                                                  :kitty-origin (equal "kitty" (run-subject run))
+                                                                  :terminfo (getf (getf instance :e2e) :terminfo)))
+                         (return nil))
+                       (push (getf receipt :actual) samples)
+                       (unless (eq :pass (getf receipt :outcome))
+                         (return (and (eq :fail (getf receipt :outcome)) (plusp ordinal) (null events)
+                                      (let ((policy (current-row-policy instance directory adapter)))
+                                        (and policy (list id policy (reverse samples))))))))
+                     (let ((action (input-step-action step)) (ack (getf receipt :ack)))
+                       (unless (and (recognized-plist-p receipt '(:action :ack)) (proper-list-p ack) (evenp (length ack))
+                                    (equal action (getf receipt :action)) (eq :ok (getf ack :status))
+                                    (multiple-value-bind (mapped arrived)
+                                        (row-stimulus-evidence (run-backend run) run instance (incf ordinal) action ack)
+                                      (and mapped arrived)))
+                         (return nil)))))))))
+
+(defun decided-failures (catalog run repeat ids directory)
+  "IDS whose pair recorded the same measured failure of one required row, at today's case hash, subject configuration and declaration scope."
+  (let ((subject (gethash (run-subject run) (catalog-subjects catalog)))
+        (pins (getf (run-e2e run) :pins)))
+    (when (and ids subject repeat pins
+               (equal (run-id run) (getf (run-e2e repeat) :paired-run))
+               (not (equal (run-id run) (run-id repeat)))
+               (not (getf (run-e2e run) :paired-run)) (eql 2 (getf (run-e2e run) :replays))
+               (equal (getf (run-e2e run) :replay-instances)
+                      (mapcar (lambda (instance) (getf instance :id)) (getf (run-e2e repeat) :instances)))
+               (equal (run-subject run) (run-subject repeat)) (equal (run-standard-id run) (run-standard-id repeat))
+               (eq (run-backend run) (run-backend repeat)) (eq t (getf (run-e2e run) :admitted))
+               (every (lambda (member) (and (eql 2 (getf (run-e2e member) :schema))
+                                            (eq :verified (getf (run-e2e member) :cleanup)))) (list run repeat))
+               (equal pins (getf (run-e2e repeat) :pins))
+               (equal (getf pins :config) (subject-config-pin catalog subject)))
+      (let ((adapter (getf (subject-config subject) :e2e-adapter))
+            (scopes (handler-case (declaration-scopes catalog subject (run-standard-id run))
+                      (ttest-error () nil))))
+        (loop for id in ids
+              for behaviour = (gethash id (catalog-behaviours catalog))
+              for scope = (assoc id scopes :test #'equal)
+              when (and scope (equal scope (assoc id (run-declaration-scopes repeat) :test #'equal))
+                        (equal scope (assoc id (run-declaration-scopes run) :test #'equal))
+                        (some (lambda (case)
+                                (let ((failure (measured-row-failure behaviour case run adapter directory)))
+                                  (and failure (equalp failure (measured-row-failure behaviour case repeat adapter directory)))))
+                              (behaviour-required-rows behaviour)))
+                collect id)))))
+
 (defun result-candidate (root run path &key indexed catalog repeat)
   (refuse-dev-run run path)
   (let* ((card (sibling-pathname path ".card.md"))
-         (card (and (probe-file card) (root-relative card root))))
-    (list* :incomplete-families
+         (card (and (probe-file card) (root-relative card root)))
+         (incomplete
            (when catalog
              (loop for id in (remove-duplicates (mapcar #'result-behaviour-id (run-results run)) :test #'equal)
                    for behaviour = (gethash id (catalog-behaviours catalog))
                    when (and behaviour (behaviour-required-rows behaviour)
                              (not (and (or repeat (setf repeat (ignore-errors (read-run (sibling-pathname path ".repeat.lisp")))))
-                                       (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))
+                                       (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))))
+    (list* :incomplete-families incomplete
+           :decided-failures (and incomplete (decided-failures catalog run repeat incomplete (uiop:pathname-directory-pathname path)))
            :row-notes
            (when (and catalog (some (lambda (r)
                                      (let ((b (gethash (result-behaviour-id r) (catalog-behaviours catalog))))
@@ -1376,8 +1455,7 @@
                    (list :link (card-standard-target catalog standard-id sections) name)
                    "."
                    (when (plusp uncounted)
-                     (format nil " ~D more ~:*~[have~;has~:;have~] results here that are not counted: the runs did not measure every required step or recorded only an observation that is not scored."
-                             uncounted))
+                     (format nil " ~A" (uncounted-sentence (getf coverage :uncounted-reasons))))
                    (when (plusp never-run)
                      (format nil " The ~:[other~;remaining~] ~[~;one has~:;~:*~D have~] not been run on ~A for this card."
                              (plusp uncounted) never-run (subject-plain-name catalog subject-id)))
