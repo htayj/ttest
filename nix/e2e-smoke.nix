@@ -1,5 +1,20 @@
 { pkgs, lisp, src, fonts }:
-pkgs.runCommand "ttest-e2e-smoke" {
+let
+  waitFault = pkgs.runCommandCC "ttest-supervisor-wait-fault" { } ''
+    cat > fault.c <<'EOF'
+    #define _GNU_SOURCE
+    #include <errno.h>
+    #include <signal.h>
+    #include <sys/select.h>
+    int __real_pselect(int, fd_set *, fd_set *, fd_set *, const struct timespec *, const sigset_t *);
+    int __wrap_pselect(int n, fd_set *r, fd_set *w, fd_set *x, const struct timespec *t, const sigset_t *s) {
+        if (t && t->tv_nsec == 2000000L) { errno = ENOMEM; return -1; }
+        return __real_pselect(n, r, w, x, t, s);
+    }
+    EOF
+    $CC -std=c11 -O2 -Wall -Wextra -Werror ${../scripts/e2e-supervisor.c} fault.c -Wl,--wrap=pselect -o "$out"
+  '';
+in pkgs.runCommand "ttest-e2e-smoke" {
   nativeBuildInputs = [
     lisp pkgs.bash pkgs.coreutils pkgs.xvfb-run pkgs.xterm pkgs.xdotool
     pkgs.xprop pkgs.xwininfo pkgs.xev pkgs.xclip pkgs.xset pkgs.setxkbmap pkgs.xkbcomp
@@ -23,6 +38,10 @@ pkgs.runCommand "ttest-e2e-smoke" {
   python3 -I tests/e2e-dispatch-kill.py controller "$TMPDIR/dispatch-kill"
   dispatch=(python3 -I scripts/e2e-dispatch.py --runners 1 --)
   "''${dispatch[@]}" python3 -I tests/e2e-display-isolation.py "$PWD" "$TMPDIR/isolation"
+  "''${dispatch[@]}" python3 -I tests/e2e-supervisor-reaping.py wait-error "$TMPDIR/wait-error" ${waitFault}
+  for mode in clean kill; do
+    "''${dispatch[@]}" python3 -I tests/e2e-supervisor-reaping.py "$mode" "$PWD" "$TMPDIR/reaping-$mode"
+  done
   "''${dispatch[@]}" bash tests/e2e-classic.sh --fixture route-smoke --group xterm --out "$TMPDIR/smoke" || {
     for log in "$TMPDIR/smoke/control.log" "$TMPDIR/smoke"/*/child.stderr; do
       if [ -f "$log" ]; then
@@ -35,5 +54,8 @@ pkgs.runCommand "ttest-e2e-smoke" {
   mkdir -p "$out"
   cp -r "$TMPDIR/smoke/." "$out/"
   cp -r "$TMPDIR/isolation" "$out/isolation"
+  for mode in clean kill; do
+    cp "$TMPDIR/reaping-$mode/result.json" "$out/supervisor-reaping-$mode.json"
+  done
   cp "$TMPDIR/dispatch-kill/resources.json" "$out/dispatch-kill.json"
 ''

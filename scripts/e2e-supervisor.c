@@ -11,16 +11,28 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/prctl.h>
+#include <sys/select.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 
 static volatile sig_atomic_t stopping;
+static sigset_t waking;
 
 static void stop(int signal_number) {
     (void)signal_number;
     stopping = 1;
+}
+
+static void child_changed(int signal_number) {
+    (void)signal_number;
+}
+
+static int await_signal(long timeout) {
+    struct timespec interval = { timeout / 1000, (timeout % 1000) * 1000000L };
+    int result = pselect(0, NULL, NULL, NULL, timeout < 0 ? NULL : &interval, &waking);
+    return result >= 0 || errno == EINTR ? 0 : -1;
 }
 
 static long milliseconds(void) {
@@ -266,6 +278,15 @@ int main(int argc, char **argv) {
     sigemptyset(&action.sa_mask);
     if (sigaction(SIGTERM, &action, NULL) || sigaction(SIGINT, &action, NULL) ||
         sigaction(SIGHUP, &action, NULL)) return 70;
+    struct sigaction original_chld, reap = { .sa_handler = child_changed, .sa_flags = SA_NOCLDSTOP };
+    sigemptyset(&reap.sa_mask);
+    sigset_t blocked, original;
+    if (sigaction(SIGCHLD, &reap, &original_chld) || sigemptyset(&blocked) || sigaddset(&blocked, SIGCHLD) ||
+        sigaddset(&blocked, SIGTERM) || sigaddset(&blocked, SIGINT) || sigaddset(&blocked, SIGHUP) ||
+        sigprocmask(SIG_BLOCK, &blocked, &original)) return 70;
+    waking = original;
+    if (sigdelset(&waking, SIGCHLD) || sigdelset(&waking, SIGTERM) || sigdelset(&waking, SIGINT) ||
+        sigdelset(&waking, SIGHUP)) return 70;
     if (getppid() != parent) return 70;
     if (!attached && setsid() < 0 && !(errno == EPERM && getpgrp() == getpid())) return 70;
     pid_t child = fork();
@@ -275,25 +296,35 @@ int main(int argc, char **argv) {
         signal(SIGTERM, SIG_DFL);
         signal(SIGINT, SIG_DFL);
         signal(SIGHUP, SIG_DFL);
+        if (sigaction(SIGCHLD, &original_chld, NULL) || sigprocmask(SIG_SETMASK, &original, NULL)) _exit(70);
         execvp(argv[2], argv + 2);
         _exit(127);
     }
     if (!attached) setpgid(child, child);
-    int status = 0, child_status = 0, child_done = 0, failed = 0;
-    while (!stopping && !child_done) {
+    int status = 0, child_status = 0, child_done = 0, failed = 0, wait_failed = 0;
+    for (;;) {
         capture_display(&display, child);
-        pid_t reaped = waitpid(-1, &status, WNOHANG);
-        if (reaped == child) { child_status = status; child_done = 1; }
-        else if (reaped < 0 && errno != EINTR) { failed = 1; break; }
-        else if (!reaped) usleep(10000);
+        pid_t reaped;
+        while ((reaped = waitpid(-1, &status, WNOHANG)) > 0)
+            if (reaped == child) { child_status = status; child_done = 1; }
+        if (reaped < 0 && errno == EINTR) continue;
+        if (reaped < 0 && !(errno == ECHILD && child_done)) { failed = 1; break; }
+        if (stopping || child_done) break;
+        if (await_signal(xvfb && display.lock < 0 ? 10 : -1)) { wait_failed = 1; break; }
     }
-    long started = milliseconds();
+    long started = milliseconds(), signalled = 0;
+    int last_signal = 0;
     if (!attached) kill(-child, SIGTERM);
     for (;;) {
-        int signal_number = milliseconds() - started < 250 ? SIGTERM : SIGKILL;
-        /* Repeated adoption closes races with double-forks and signal-handler forks. */
-        if (signal_children(signal_number) < 0) { failed = 1; break; }
-        if (!attached) kill(-child, signal_number);
+        long now = milliseconds();
+        int signal_number = now - started < 250 ? SIGTERM : SIGKILL;
+        if (signal_number != last_signal || now - signalled >= 10) {
+            /* Repeated adoption closes races with double-forks and signal-handler forks. */
+            if (signal_children(signal_number) < 0) { failed = 1; break; }
+            if (!attached) kill(-child, signal_number);
+            last_signal = signal_number;
+            signalled = now;
+        }
         pid_t reaped;
         while ((reaped = waitpid(-1, &status, WNOHANG)) > 0)
             if (reaped == child) { child_status = status; child_done = 1; }
@@ -303,12 +334,16 @@ int main(int argc, char **argv) {
             break;
         }
         if (milliseconds() - started > 3000) { failed = 1; break; }
-        usleep(10000);
+        if (wait_failed || await_signal(2)) {
+            wait_failed = 1;
+            struct timespec interval = { .tv_nsec = 2000000L };
+            nanosleep(&interval, NULL);
+        }
     }
     if (!failed && clean_display(&display)) failed = 1;
     if (!failed && work_root >= 0 && clean_sockets(work_root, work_mount, 0)) failed = 1;
     if (work_root >= 0) close(work_root);
-    if (failed) return 70;
+    if (failed || wait_failed) return 70;
     if (stopping) return 0;
     if (!child_done) return 70;
     return WIFEXITED(child_status) ? WEXITSTATUS(child_status) : 128 + WTERMSIG(child_status);

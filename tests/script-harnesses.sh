@@ -6,6 +6,9 @@ python3 -IB "$root/tests/e2e-dispatch-io-gate.py"
 work=$(mktemp -d "${1:?usage: script-harnesses.sh SCRATCH-DIRECTORY}/harnesses.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"
+if [[ $(uname -s) == Linux ]]; then
+    timeout 60 python3 -IB "$root/tests/e2e-supervisor-reaping.py" process "$work/supervisor-reaping"
+fi
 cp "$root"/scripts/{run-common,run-xterm,run-tmux,run-ghostty-vt,reference-runs,exemplars,run-mame}.sh "$work/scripts/"
 printf 'import sys\nsys.exit(sys.argv[1:] != ["--check"])\n' >"$work/scripts/e2e-dispatch.py"
 cp "$root"/subjects/xterm-{102,220-8bit,525}.lisp "$work/subjects/"
