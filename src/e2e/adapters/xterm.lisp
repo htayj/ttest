@@ -129,6 +129,18 @@
           :discovery (list :pid :owned-process :class (or (e2e-context-value context :x11-class) name))
           :capabilities (e2e-ready-capabilities context))))
 
+(defun e2e-native-dump-spec (spec context runner-argv &optional (enabled (link-observer-argv-p runner-argv)))
+  (when enabled
+    (let* ((control (second (member "--control" runner-argv :test #'equal)))
+           (alias (and control (uiop:string-prefix-p "unix:/proc/" control)
+                       (uiop:pathname-directory-pathname (subseq control 5))))
+           (work (e2e-context-value context :work-directory)))
+      (unless (and alias (equal (truename alias) (truename work)))
+        (control-fail "Native readback requires the control listener in this instance directory"))
+      (setf (cdr (assoc "XDG_RUNTIME_DIR" (getf spec :env) :test #'equal))
+            (namestring (merge-pathnames "runtime/" alias)))))
+  spec)
+
 (defun e2e-x11-helper-pin (context)
   (let ((name "ttest-e2e-xinput"))
     (if (e2e-context-value context :render-policy)
@@ -984,6 +996,12 @@
 (defun e2e-x11-paste-policy (adapter)
   (if (member adapter '(:xterm :urxvt :st :contour)) :middle :shift-insert))
 
+(defun e2e-x11-terminal-flags (adapter subject context)
+  (let ((flags (copy-list (e2e-x11-template-policy adapter subject))))
+    (when (and (eq adapter :kitty) (e2e-context-value context :native-readback))
+      (setf (getf flags :remote-control) :socket-only))
+    flags))
+
 (defparameter *e2e-confined-homes*
   '("HOME" "TMPDIR" "XDG_CONFIG_HOME" "XDG_DATA_HOME" "XDG_STATE_HOME" "XDG_RUNTIME_DIR"))
 
@@ -1108,7 +1126,8 @@
 
 (defun e2e-x11-policy-sources (adapter)
   (loop for relative in (remove-duplicates
-           (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
+           (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt)) '("src/link-readback.lisp"))
+                   (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                  "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                  "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
                  (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
@@ -1117,7 +1136,7 @@
                  "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
                  "src/e2e/x11-input.lisp" "scripts/e2e-xrecord.c" "scripts/xkb/symbols/ttest"
                  "scripts/xkb/keymap/hyper-meta.xkb" "scripts/xkb/keymap/second-group.xkb"
-                 "scripts/capture-animation.sh") :test #'equal)
+                 "scripts/capture-animation.sh")) :test #'equal)
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
 
 (defun e2e-x11-helper-pins ()
@@ -1145,7 +1164,7 @@
                        :foreground (if (eq adapter :st) "e5e5e5" "ffffff") :background "000000"
                        :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us"
                        :render-profile (e2e-context-value context :render-profile :m3-static)
-                       :terminal-flags (e2e-x11-template-policy adapter subject)
+                       :terminal-flags (e2e-x11-terminal-flags adapter subject context)
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources
                                             :terminal-package (e2e-program-pin (string-downcase (symbol-name adapter)))
                                             :renderer (e2e-x11-renderer-policy adapter)
@@ -1181,7 +1200,7 @@
                  (every (lambda (field) (member field data))
                         (set-difference *semantic-config-fields* *semantic-transient-fields*))
                  (sha256-string-p (getf data :adapter-rev)) (sha256-string-p (getf data :template-rev))
-                 (equal (getf data :terminal-flags) (e2e-x11-template-policy adapter subject))
+                 (equal (getf data :terminal-flags) (e2e-x11-terminal-flags adapter subject context))
                  (equal (getf data :font-faces) '("Book" "Bold" "Oblique" "Bold Oblique"))
                  (typep (getf data :font-size) '(integer 1 96))
                  (eql 96 (getf data :dpi)) (eql 1 (getf data :scale))

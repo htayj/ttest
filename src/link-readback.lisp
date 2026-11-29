@@ -1,0 +1,206 @@
+(in-package #:ttest)
+
+(defvar *selected-link-observer* nil)
+(defvar *selected-link-stimulus* nil)
+(defvar *selected-link-session* nil)
+(defvar *selected-link-grid* nil)
+
+(defparameter *link-cases*
+  '("osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor" "osc8-hyperlinks/cells/close-already-closed"
+    "osc8-hyperlinks/cells/direct-switch-changes-target" "osc8-hyperlinks/cells/overwrite-clears-link"))
+
+(defun link-readback-standard-p (standard)
+  (equal "osc8-hyperlinks" standard))
+
+(defun link-observer-argv-p (argv)
+  (let ((id (second (member "--case" argv :test #'equal))))
+    (and id (link-readback-standard-p (second (member "--standard" argv :test #'equal)))
+         (member (subseq id 0 (position #\# id))
+                 (cons "osc8-hyperlinks/parser/st-keeps-control-text-invisible" *link-cases*) :test #'equal))))
+
+(defparameter *link-scopes*
+  '(("xterm" :xterm 4 nil) ("xterm-102" :xterm 1 2) ("xterm-220" :xterm 2 2)
+    ("xterm-220-udk" :xterm 2 2) ("xterm-220-8bit" :xterm 2 2) ("xterm-320" :xterm 3 3)
+    ("xterm-420" :xterm 4 4) ("xterm-520" :xterm 5 5) ("xterm-525" :xterm 5 5)
+    ("st" :st 1 nil) ("urxvt" :urxvt 1 nil) ("common-term" :common-term 1 nil) ("kitty" :kitty 2 nil) ("wezterm" :wezterm 5 nil)))
+
+(defparameter *link-pins*
+  '((:xterm "/nix/store/rcy63xy511sbymajzxkgsp0xdriq10nf-xterm-412" "xterm 412, misc.c:do_osc has no OSC 8 selector")
+    (:st "/nix/store/swvqp9s1ck4id5zcmnn28cpzwal37pci-st-0.9.3" "st 0.9.3, st.c:strhandle has no OSC 8 selector")
+    (:urxvt "/nix/store/bv6cvs80svpwcl02mj6431cz3vrjswwi-rxvt-unicode-9.31" "rxvt-unicode 9.31, src/command.C:process_xterm_seq and src/rxvt.h have no OSC 8 selector")
+    (:kitty "/nix/store/50lqvkgn9j7akpdd7rcjxnhsg40qmp5x-kitty-0.50.0")
+    (:wezterm "/nix/store/z6k7fs0dql3lzyspn532z59fz6fxxr17-wezterm-0-unstable-2026-11-08")))
+
+(defun selected-link-observer (subject standard behaviour cap probe environment semantic-config)
+  (let* ((scope (assoc subject *link-scopes* :test #'equal))
+         (pin (if (eq :common-term (second scope))
+                  (let ((term (getf (getf semantic-config :render-policy) :terminal-package)))
+                    (and (equal "common-term" (getf term :program)) (stringp (getf term :store))
+                         (list :common-term (getf term :store))))
+                  (assoc (second scope) *link-pins*))))
+    (and scope pin (equal standard "osc8-hyperlinks")
+         (or (member behaviour *link-cases* :test #'equal)
+             (and (member (first pin) '(:kitty :wezterm :common-term))
+                  (equal behaviour "osc8-hyperlinks/parser/st-keeps-control-text-invisible")))
+         (eql cap (fourth scope)) (eql (getf probe :level) (third scope))
+         (equal '(24 80) (getf probe :geometry))
+         (eq (first pin) (getf environment :terminal))
+         (equal (second pin) (getf environment :package-store)) pin)))
+
+(defun selected-link-stimulus (case session)
+  (loop for (send check) on (case-steps case)
+        when (and (eq :send (first send)) (eq :expect-link (first check))
+                  (some (lambda (form) (and (eq :osc (first form)) (uiop:string-prefix-p "8;" (second form)))) (rest send)))
+          return (join-octets (loop for form in (rest send) collect (encode (session-encoding session) form)))))
+
+(defun authored-link-delivered-p (session)
+  (let ((last-write (find :tx (session-ordered-io session) :from-end t :key (lambda (entry) (getf entry :direction)))))
+    (and *selected-link-stimulus* last-write (not (getf last-write :cleanup)) (not (session-cleaning-p session))
+         (equalp *selected-link-stimulus* (getf last-write :octets))
+         (nth-value 1 (session-query session '())))))
+
+(defun native-link-observer-p ()
+  (member (first *selected-link-observer*) '(:kitty :wezterm :common-term)))
+
+(defun parse-native-link-dump (text observer)
+  (let ((rows (make-array 24)) (links (make-array '(24 80) :initial-element nil))
+        (row 0) (col 0) (i 0) (link nil) (n (length text)) (wezterm (eq observer :wezterm)))
+    (dotimes (r 24) (setf (svref rows r) (make-array 80 :initial-element " ")))
+    (unless (and (<= 24 n 65536) (char= #\Newline (char text (1- n))))
+      (grid-readback-fail "incomplete native screen dump"))
+    (when wezterm (decf n))
+    (labels ((at (offset c) (and (< (+ i offset) n) (char= c (char text (+ i offset)))))
+             (break-line () (incf row) (setf col 0)))
+      (loop while (< i n) for c = (char text i) do
+        (cond ((and (char= c #\Escape) (at 1 #\[))
+               (let ((m (position #\m text :start (+ i 2))))
+                 (unless (and m (every (lambda (x) (or (digit-char-p x) (find x ";:"))) (subseq text (+ i 2) m)))
+                   (grid-readback-fail "unexpected CSI in native screen dump"))
+                 (setf i (1+ m))))
+              ((and (char= c #\Escape) (at 1 #\]) (at 2 #\8) (at 3 #\;))
+               (let* ((start (+ i 4)) (stop (position-if (lambda (x) (not (<= 32 (char-code x) 126))) text :start start))
+                      (sep (and stop (position #\; text :start start :end stop))))
+                 (unless (and sep stop (< row 24)
+                              (or (= 7 (char-code (char text stop)))
+                                  (and (char= #\Escape (char text stop)) (< (1+ stop) n) (char= #\\ (char text (1+ stop))))))
+                   (grid-readback-fail "malformed OSC 8 in native screen dump"))
+                 (setf link (unless (= stop (1+ sep)) (subseq text (1+ sep) stop))
+                       i (+ stop (if (char= #\Escape (char text stop)) 2 1)))))
+              ((and wezterm (char= c #\Return) (at 1 #\Newline)) (break-line) (incf i 2))
+              ((and (not wezterm) (char= c #\Newline)) (break-line) (incf i))
+              ((and (< row 24) (< col 80) (<= 32 (char-code c) 126))
+               (setf (svref (svref rows row) col) (string c) (aref links row col) link)
+               (incf col) (incf i))
+              (t (grid-readback-fail "unexpected byte or position in native screen dump")))))
+    (unless (and (= row 24) (null link))
+      (grid-readback-fail "wrong row count or unterminated link in native screen dump"))
+    (values (make-grid :rows rows) links)))
+
+(defun owned-link-socket (value)
+  (let* ((runtime (uiop:getenv "XDG_RUNTIME_DIR"))
+         (path (and runtime value (ignore-errors (truename value))))
+         (root (and runtime (ignore-errors (truename (uiop:ensure-directory-pathname runtime))))))
+    (unless (and path root (uiop:subpathp path root)
+                 (= (sb-posix:getuid) (sb-posix:stat-uid (sb-posix:stat (namestring root))))
+                 (zerop (logand #o077 (sb-posix:stat-mode (sb-posix:stat (namestring root)))))
+                 (sb-posix:s-issock (sb-posix:stat-mode (sb-posix:stat value))))
+      (grid-readback-fail "no private native readback socket for this instance"))
+    value))
+
+(defgeneric native-link-dump (session observer))
+
+(defun read-link-dump-file (path)
+  (with-open-file (in path :external-format :latin-1 :if-does-not-exist nil)
+    (unless (and in (<= 1 (file-length in) 65536)) (grid-readback-fail "missing or oversized native screen dump"))
+    (let ((text (make-string (file-length in))))
+      (unless (= (length text) (read-sequence text in)) (grid-readback-fail "short native dump"))
+      text)))
+
+(defmethod native-link-dump ((session session) observer)
+  (when (eq :common-term (first observer))
+    (let ((root (uiop:getenv "XDG_RUNTIME_DIR")))
+      (unless root (grid-readback-fail "missing runtime for common-term"))
+      (return-from native-link-dump (read-link-dump-file (merge-pathnames "osc8-screen" (uiop:ensure-directory-pathname root))))))
+  (let* ((kitty (eq :kitty (first observer))) (store (second observer))
+         (id (uiop:getenv (if kitty "KITTY_WINDOW_ID" "WEZTERM_PANE")))
+         (address (uiop:getenv (if kitty "KITTY_LISTEN_ON" "WEZTERM_UNIX_SOCKET")))
+         (socket (owned-link-socket (if kitty (and address (uiop:string-prefix-p "unix:" address) (subseq address 5)) address))))
+    (unless (and id (plusp (length id)) (every #'digit-char-p id))
+      (grid-readback-fail "missing native window or pane identity"))
+    (let ((argv (if kitty
+                    (list (concatenate 'string store "/bin/kitten") "@" "--to" (concatenate 'string "unix:" socket)
+                          "get-text" "--match" (format nil "id:~A" id) "--extent" "screen" "--ansi")
+                    (list (concatenate 'string store "/bin/wezterm") "cli" "--no-auto-start" "get-text" "--pane-id" id
+                          "--start-line" "0" "--end-line" "23" "--escapes"))))
+      (uiop:with-temporary-file (:pathname out)
+        (let ((status (handler-case
+                          (nth-value 2 (uiop:run-program (list* "timeout" "-k" "1" "4" argv) :output out
+                                                         :if-output-exists :supersede :error-output nil :input nil
+                                                         :ignore-error-status t))
+                        (error () (grid-readback-fail "native dump program could not be run")))))
+          (unless (eql 0 status) (grid-readback-fail "native dump exited with status ~A" status)))
+        (read-link-dump-file out)))))
+
+(defun native-link-reading (session require-link)
+  (let* ((nonce (print-nonce)) (uri (concatenate 'string "https://example.invalid/" nonce))
+         (marker (concatenate 'string nonce "!")))
+    (handler-case
+        (multiple-value-prog1
+            (unwind-protect
+                 (progn
+                   (session-send session '(:esc "7") '(:csi "24;64" #\H) (list :osc (concatenate 'string "8;;" uri))
+                                 (list :text nonce) '(:osc "8;;") '(:text "!") '(:esc "8"))
+                   (unless (nth-value 1 (session-query session '())) (grid-readback-fail "native dump sentinel unanswered"))
+                   (let ((raw (native-link-dump session *selected-link-observer*)))
+                     (multiple-value-bind (grid links) (parse-native-link-dump raw (first *selected-link-observer*))
+                       (unless (and (equal marker (subseq (grid-row-text grid 24) (min 63 (length (grid-row-text grid 24)))))
+                                    (or (not require-link)
+                                        (and (loop for c from 63 below 79 always (equal uri (aref links 23 c)))
+                                             (null (aref links 23 79)))))
+                         (grid-readback-fail "native dump did not reproduce this read's control cells"))
+                       (session-observe-io session :control :data
+                                           (list :native-screen (first *selected-link-observer*) :challenge nonce
+                                                 :bytes (map 'octet-vector #'char-code raw)) nil)
+                       (values grid links nil))))
+              (session-send session '(:esc "7") '(:csi "24;64" #\H) '(:csi "0" #\K) '(:esc "8")))
+          (unless (nth-value 1 (session-query session '())) (grid-readback-fail "native dump marker erase unanswered")))
+      (grid-readback-error (condition) (values nil nil (grid-readback-error-message condition)))
+      (file-error () (values nil nil "native dump file unavailable"))
+      (sb-posix:syscall-error () (values nil nil "native dump instance disappeared")))))
+
+(defun selected-link-transport-p (transport)
+  (and *selected-link-session* (eq transport (session-transport *selected-link-session*))
+       (not (session-cleaning-p *selected-link-session*))))
+
+(defmethod transport-grid-routes :around (transport probe)
+  (if (and *selected-link-grid* (selected-link-transport-p transport)) '(:grid) (call-next-method)))
+
+(defmethod transport-grid-refusal :around (transport clauses)
+  (if (and *selected-link-grid* (selected-link-transport-p transport)
+           (not (every (lambda (c) (and (eq :row (first c)) (eql 6 (second c)))) clauses)))
+      "native OSC 8 screen observer is limited to the authored text row" (call-next-method)))
+
+(defmethod session-grid-reading :around (transport session)
+  (if (and *selected-link-grid* (eq session *selected-link-session*) (selected-link-transport-p transport))
+      (multiple-value-bind (grid links problem) (native-link-reading session nil)
+        (declare (ignore links))
+        (values grid (and problem (format nil "no route: needs one of :grid; ~A" problem))))
+      (call-next-method)))
+
+(defmethod transport-cell-link :around (transport row col)
+  (if (and (native-link-observer-p) (selected-link-transport-p transport) (= row 6) (<= 1 col 80))
+      (multiple-value-bind (grid links problem) (native-link-reading *selected-link-session* t)
+        (values (and grid (aref links (1- row) (1- col))) (not (null grid)) problem))
+      (call-next-method)))
+
+(defun expect-cell-link (session row col uri required)
+  (let ((expected (list :link row col :uri uri)))
+    (multiple-value-bind (actual available problem) (transport-cell-link (session-transport session) row col)
+      (cond (available (values (if (equal actual uri) :pass :fail) (list :link row col :uri actual) expected nil 2))
+            ((and (third *selected-link-observer*) (selected-link-transport-p (session-transport session))
+                  (authored-link-delivered-p session))
+             (values (if (eq required t) :unsupported :not-applicable)
+                     (list :osc8-delivered :source (third *selected-link-observer*)) expected
+                     (format nil "~A; the terminal answered the processing fence after the authored OSC 8" (third *selected-link-observer*)) 2))
+            (t (values :unobservable (list :link row col :uri nil) expected
+                       (format nil "cell hyperlink metadata is unavailable~@[; ~A~]" problem) 2))))))

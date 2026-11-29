@@ -217,6 +217,7 @@
                   ./bin/ttest
                   ./ttest.asd
                   ./flake.lock
+                  ./nix/common-term-link-dump.lisp
                   ./src
                   ./tests
                   ./standards

@@ -65,7 +65,8 @@ common-term, a Common Lisp terminal, running on a private display with its built
                   "env" "-u" "ASDF_OUTPUT_TRANSLATIONS" "ASDF=/fixture/asdf.fasl"
                   "CL_SOURCE_REGISTRY=/fixture/registry//:" "PATH=/fixture/bin" "runner" "arg")
           (getf spec :argv))
-      (is equal (append (t::e2e-owned-environment context) (list (cons "LISPTERM_FONT_EVIDENCE" evidence)))
+      (is equal (append (t::e2e-owned-environment context) (list (cons "LISPTERM_FONT_EVIDENCE" evidence)
+                                                                 (cons "TTEST_COMMON_TERM_LINK_DUMP" "0")))
           (getf spec :env))
       (is = 1 (count "LISPTERM_FONT_EVIDENCE" (getf spec :env) :key #'car :test #'equal))
       (is equal '(:pid :owned-process :class "PolicyTest") (getf spec :discovery))
@@ -75,7 +76,15 @@ common-term, a Common Lisp terminal, running on a private display with its built
       (is eq :shift-insert (t::e2e-context-value context :x11-paste))
       (is equal '(0 0 0 0) (t::e2e-context-value context :insets))
       (is eq :18t (getf (t::find-e2e-adapter :common-term) :geometry-policy))
-      (is eq :x11 (getf (t::find-e2e-adapter :common-term) :display)))))
+      (is eq :x11 (getf (t::find-e2e-adapter :common-term) :display))
+      (flet ((observer (standard case)
+               (cdr (assoc "TTEST_COMMON_TERM_LINK_DUMP"
+                           (getf (t::e2e-launch-spec :common-term nil context (list "runner" "--standard" standard "--case" case)) :env)
+                           :test #'equal))))
+        (is equal "1" (observer "osc8-hyperlinks" "osc8-hyperlinks/cells/overwrite-clears-link#demo"))
+        (is equal "1" (observer "osc8-hyperlinks" "osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored"))
+        (is equal "0" (observer "ecma-48" "osc8-hyperlinks/cells/overwrite-clears-link#demo"))
+        (is equal "0" (observer "osc8-hyperlinks" "ecma-48/reports/cpr-reply#answered"))))))
 
 (define-test common-term-launch-refusals
   :parent common-term-adapter

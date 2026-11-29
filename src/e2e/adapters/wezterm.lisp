@@ -22,10 +22,11 @@
                   (when (e2e-glyph-profile-p context)
                     (write-string ",freetype_load_target='Mono'" out))
                   (format out "}~%")))))
-    (e2e-x11-spec adapter context
+    (e2e-native-dump-spec
+     (e2e-x11-spec adapter context
                   (append (list "wezterm" "--config-file" (namestring file) "start" "--always-new-process"
                                 "--class" (e2e-x11-safe-name (e2e-context-value context :window-class))) runner-argv)
-                  :files (list file) :paste :shift-insert)))
+                  :files (list file) :paste :shift-insert) context runner-argv)))
 
 (defmethod e2e-discover-window ((adapter (eql :wezterm)) context) (e2e-x11-discover context))
 (defmethod e2e-text-rectangle ((adapter (eql :wezterm)) context probe) (e2e-x11-text-rectangle context probe))

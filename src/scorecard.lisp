@@ -836,10 +836,14 @@
      (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))
     (:needs-interaction (inlines "the check needs a person to work the terminal"))
     (:fail (failure-inlines (result-expected result) (result-observed result)))
-    (:unsupported (inlines (if (and (consp (result-observed result))
-                                    (eq :ordered-replies (first (result-observed result))))
-                               (result-note result)
-                               "the terminal did not answer at all, so it does not support this")))
+    (:unsupported (inlines (cond ((and (consp (result-observed result))
+                                       (eq :ordered-replies (first (result-observed result))))
+                                  (result-note result))
+                                 ((and (consp (result-observed result))
+                                       (eq :osc8-delivered (first (result-observed result))))
+                                  (format nil "this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (~A) and saw the terminal answer a question sent straight after the link request, so the request did reach it"
+                                          (getf (rest (result-observed result)) :source)))
+                                 (t "the terminal did not answer at all, so it does not support this"))))
     ((:unobservable :visual-unconfirmed) (inlines (unobservable-reason-text result)))
     (:error (inlines "the test could not run"))
     (:deviant (inlines "the terminal deviates in a documented way"))
@@ -1368,7 +1372,7 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
-(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :policy :max-level))
+(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1434,6 +1438,15 @@
                      "The comparisons did not yield a scored result.")
                     (t "These pictures have not been independently verified, so the comparisons are not scored."))))))
 
+(defun native-dump-route-sentence (terminal)
+  (let ((how (case terminal
+               (:kitty "kitty's remote-control command get-text, on a private socket of this instance")
+               (:wezterm "WezTerm's command cli get-text, on the private socket of this instance")
+               (:common-term "an observer in the packaged common-term that writes the cells of its running window to a private file"))))
+    (when how
+      (format nil "For the hyperlink checks ttest asked the terminal for a text copy of its own screen (~A). The copy carries the link stored on each cell. Before every read ttest wrote a fresh marker with its own link in the bottom-right corner, waited for the terminal to answer a query sent after it, and used the copy only if that marker and its link came back in place, so an old copy or another window's copy could not be used. The copy holds printable ASCII and links only; it does not show how a link looks on screen."
+              how))))
+
 (defun route-sentences (score)
   (let* ((probe (getf score :probe))
          (max-level (getf probe :max-level)))
@@ -1451,6 +1464,7 @@
              (list (checksum-route-sentence (getf probe :decrqcra) max-level)
                    (print-route-sentence (getf probe :print))
                    (pane-route-sentence (getf probe :pane))
+                   (native-dump-route-sentence (getf probe :native-dump))
                    (glyph-route-sentence score)
                    (and max-level
                         (format nil "This run was limited to what a genuine DEC Level ~D terminal can answer (--max-level ~D), whatever this terminal answers beyond that."
@@ -1488,6 +1502,7 @@
     (:decrqcra . "screen checksum (DECRQCRA)")
     (:print . "screen print (Media Copy)")
     (:pane . "tmux pane capture (capture-pane)")
+    (:native-dump . "terminal's own screen copy")
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 

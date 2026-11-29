@@ -1341,10 +1341,7 @@
                            (list :printer expectation) reason 1))))))
         (:expect-link
          (destructuring-bind (row col &key uri) arguments
-           (multiple-value-bind (actual available) (transport-cell-link (session-transport session) row col)
-             (values (if available (if (equal actual uri) :pass :fail) :unobservable)
-                     (list :link row col :uri actual) (list :link row col :uri uri)
-                     (unless available "cell hyperlink metadata is unavailable") 2))))
+           (expect-cell-link session row col uri (env-required env))))
         (:expect-width (expect-width session arguments geometry))
         (:expect-cursor (expect-cursor session arguments geometry))
         (:expect-reply (expect-reply session arguments (env-required env)))
@@ -2031,7 +2028,14 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((*kitty-tap-terminfo* (getf e2e :terminfo))
+    (let* ((*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)
+                                                            (behaviour-id behaviour) max-level probe environment semantic-config))
+           (*selected-link-session* (and *selected-link-observer* session))
+           (*selected-link-grid* (and (native-link-observer-p)
+                                      (equal (behaviour-id behaviour) "osc8-hyperlinks/parser/st-keeps-control-text-invisible")))
+           (*selected-link-stimulus* (and (third *selected-link-observer*)
+                                          (selected-link-stimulus (first (resolved-tests entry)) session)))
+           (*kitty-tap-terminfo* (getf e2e :terminfo))
            (*press-only-observation*
              (press-only-observation semantic-config (behaviour-id behaviour)
                                      (and (eq :core-press-only (getf (getf semantic-config :input-policy) :key-selection))
@@ -2064,7 +2068,8 @@
                                   '(:glyph))
                                 (when (some (lambda (result) (getf (glyph-scaled-result-observation result) :executed)) results)
                                   '(:glyph-scaled)))
-                :probe (remove-plist-key probe :da1-control)
+                :probe (append (remove-plist-key probe :da1-control)
+                               (when (native-link-observer-p) (list :native-dump (first *selected-link-observer*))))
                 :standard-id (standard-id (find-standard catalog standard-id))
                 :environment environment :e2e e2e :results results))))
 

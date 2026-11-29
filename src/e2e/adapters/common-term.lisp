@@ -35,7 +35,8 @@
                                                        (common-term-child-environment) runner-argv)
                                :paste :shift-insert)))
       (setf (getf spec :env)
-            (append (getf spec :env) (list (cons "LISPTERM_FONT_EVIDENCE" (namestring evidence)))))
+            (append (getf spec :env) (list (cons "LISPTERM_FONT_EVIDENCE" (namestring evidence))
+                                           (cons "TTEST_COMMON_TERM_LINK_DUMP" (if (link-observer-argv-p runner-argv) "1" "0")))))
       spec)))
 
 (defun common-term-xres-pid (context id)
