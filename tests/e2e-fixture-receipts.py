@@ -23,6 +23,15 @@ def resource_keys(group):
     raise ValueError('Unknown resource matrix group')
 
 
+def resource_terminal_target(table, candidates, recorded):
+    terminal = table.get(recorded)
+    assert terminal and recorded in candidates, ('Recorded terminal is not an owned terminal process', recorded, candidates)
+    for pid in candidates:
+        assert pid == recorded or (table[pid]['parent'] == recorded and table[pid]['args'] == terminal['args']), (
+            'Second terminal process', recorded, pid, table[pid])
+    return [recorded]
+
+
 def resource_complete(receipt, group):
     expected = resource_keys(group)
     if (receipt.get('fixture') != 'resource-faults' or receipt.get('group') != group

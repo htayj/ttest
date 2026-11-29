@@ -601,7 +601,9 @@ cat > "$out/child.lisp" <<'LISP'
                (let* ((read (control-request controller :printer-read (list :offset offset :timeout-ms 1000 :max-bytes 65536)))
                       (bytes (getf (getf read :observed) :bytes))
                       (expected (sb-ext:string-to-octets
-                                  (concatenate 'string "SCREEN-line" (make-string 24 :initial-element #\Newline))
+                                  (with-output-to-string (out)
+                                    (format out "~C#5~C[0mSCREEN-line~C[0m" #\Esc #\Esc #\Esc)
+                                    (dotimes (row 24) (format out "~C~C" #\Return #\Newline)))
                                   :external-format :utf-8)))
                  (assert (equalp bytes expected))
                  (push (list :printer :mc0 :bytes bytes) checks))))

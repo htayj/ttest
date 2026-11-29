@@ -1609,6 +1609,8 @@
                             (getf spec :argv))
                     :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work))))
            (e2e-discover-window adapter context)
+           (e2e-x11-start-record context)
+           (e2e-x11-check-keyboard-baseline context)
            (setf (e2e-context-value context :text-rectangle) (e2e-text-rectangle adapter context '(:geometry (24 80)))
                  (e2e-context-value context :geometry) '(24 80)
                  (e2e-context-value context :startup-geometry) '(24 80))

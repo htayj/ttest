@@ -64,6 +64,21 @@ class ReceiptTests(unittest.TestCase):
             mutation(changed)
             self.assertFalse(helpers['resource_complete'](changed, 'classic'))
 
+    def test_terminal_target(self):
+        select = helpers['resource_terminal_target']
+        argv = ['/store/bin/xterm', '-class', 'Owned']
+        table = {10: {'parent': 5, 'args': argv, 'start': '1', 'state': 'S'},
+                 11: {'parent': 10, 'args': list(argv), 'start': '2', 'state': 'S'},
+                 12: {'parent': 10, 'args': ['/store/bin/xterm', '-class', 'Nested'], 'start': '3', 'state': 'S'},
+                 13: {'parent': 11, 'args': list(argv), 'start': '4', 'state': 'S'},
+                 14: {'parent': 5, 'args': list(argv), 'start': '5', 'state': 'S'}}
+        self.assertEqual(select(table, [10], 10), [10])
+        self.assertEqual(select(table, [11, 10], 10), [10])
+        for candidates, recorded in [([10, 12], 10), ([10, 13], 10), ([10, 14], 10), ([10, 11, 14], 10),
+                                     ([11], 10), ([], 10), ([10, 11], 11), ([10], 99), ([10], None)]:
+            with self.assertRaises(AssertionError):
+                select(table, candidates, recorded)
+
     def test_geometry_manifest(self):
         with tempfile.TemporaryDirectory(dir=sys.argv[1]) as temporary:
             root = pathlib.Path(temporary)
