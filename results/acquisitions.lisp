@@ -5844,3 +5844,5 @@
 ("ghostty-vt/pairs/2026-11-28T213538Z-f40d/run.lisp" :pair :cross-check)
 ("ghostty-vt/pairs/2026-11-28T213734Z-792e/run.lisp" :pair :cross-check)
 ("ghostty-vt/pairs/2026-11-28T214012Z-7ed4/run.lisp" :pair :cross-check)
+("xterm/pairs/2026-11-29T015105Z-4c26/run.lisp" :pair :cross-check)
+("xterm/pairs/2026-11-29T014444Z-3209/run.lisp" :pair :cross-check)
