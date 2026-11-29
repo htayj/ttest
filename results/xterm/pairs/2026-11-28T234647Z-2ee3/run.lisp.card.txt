@@ -1,0 +1,41 @@
+ttest scorecard: xterm 412 against xterm-terminal
+run 2026-11-28T234647Z-2ee3  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               —                  —                    0     0     0     0     0     0     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               — (5/6, n<10)      54.5% (6/11)        11     5     1     0     0     5     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  dec-vt220 (own)              —                  0% (0/1)             1     0     0     0     0     1     0     0
+  dec-vt100 (own)              — (5/6, n<10)      100% (6/6)           6     5     1     0     0     0     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  scaled glyph class           — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-35/designation/scs-into-g0-takes-effect-at-once Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-35/designation/scs-into-g1-waits-for-shift-out Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-35/designation/locking-shifts-invoke-g0-and-g1 Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-35/designation/designation-survives-locking-shifts Awaiting re-verification (recorded: verified-provisional)
+  unobservable     ecma-35/invocation/ls2-invokes-g2-until-shift-in   draft
+  unobservable     ecma-35/invocation/ss2-invokes-g2-for-one-character draft
+  unobservable     ecma-35/invocation/ls3-invokes-g3-until-shift-in   draft
+  unobservable     ecma-35/invocation/ss3-invokes-g3-for-one-character draft
+  pass             dec-vt100/charset/special-graphics-draws-lines     verified-provisional
+  fail             dec-vt100/charset/scs-uk-set-shows-pound           verified-provisional
+  pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/decsc-saves-character-set         Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt100/lines/decdwl-halves-line-width           Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/lines/erase-restores-single-width        Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/rendering/decdwl-doubles-glyph-width     draft
+  pass             dec-vt100/rendering/decdhl-draws-two-halves        draft
+  pass             dec-vt100/rendering/decswl-draws-single-width-again draft
+  pass             dec-vt100/rendering/erase-draws-single-width-again draft
+  unobservable     dec-vt220/reset/decstr-resets-character-sets       draft

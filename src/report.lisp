@@ -1021,6 +1021,131 @@
       (loop for id in sections
             append (made-of-section-blocks catalog id sections))))))
 
+(defun derived-target-relative (cell)
+  (format nil "targets/~A/~A.md" (getf cell :persona) (getf cell :subject)))
+
+(defun derived-source-inlines (cards subject-id entry)
+  (let ((id (getf entry :id)))
+    (if (eq :direct (getf entry :origin))
+        (let ((row (getf entry :row)))
+          (inlines (if row
+                       (list :link (card-target row (behaviour-anchor id)) "this terminal's own run of the target")
+                       "this terminal's own run of the target")
+                   (case (getf entry :uncounted)
+                     (:partial-family (list :sub " · not counted: the runs did not measure every required step"))
+                     (:observation (list :sub " · not counted: only an observation the card does not score")))))
+        (let* ((loan (getf entry :loan))
+               (standard-id (loan-source-standard loan))
+               (card (find-scored cards subject-id standard-id))
+               (row (and card (cdr (assoc id (getf card :rows) :test #'equal))))
+               (text (format nil "lent from its ~A results" (standard-short-name standard-id))))
+          (inlines (if (and row (equal (namestring (getf row :path)) (namestring (loan-path loan))))
+                       (list :link (card-target row (behaviour-anchor id)) text)
+                       text)
+                   (list :sub (format nil " · run ~A, ~A" (run-id (getf (loan-candidate loan) :run))
+                                      (if (loan-self-checked-p entry)
+                                          "checked against that run's own second recording, its only direct run of this test"
+                                          (format nil "checked against ~{run ~A~^, ~}"
+                                                  (loop for path in (getf entry :checked)
+                                                        unless (string= path (namestring (loan-path loan)))
+                                                          collect (car (last (pathname-directory path))))))))
+                   (when (loan-disagreeing loan)
+                     (inlines (format nil "; ~D older eligible result~:P disagreed: ~{~(~A~)~^, ~}"
+                                      (length (loan-disagreeing loan)) (mapcar #'third (loan-disagreeing loan))))))))))
+
+(defun derived-withheld-inlines (item)
+  (destructuring-bind (loan verdict details) item
+    (inlines
+     (ecase verdict
+       (:disagrees
+        (format nil "a direct run of the same test disagreed: lent ~(~A~), direct ~{~A~^; ~}"
+                (third (first details))
+                (loop for (case nil nil primary again) in details
+                      collect (format nil "~(~A~)/~(~A~) for ~A" primary again (subseq case (1+ (or (position #\# case) -1)))))))
+       (:no-direct-measurement
+        (format nil "no direct run of the same test at the same settings: ~{~A~^, ~}"
+                (mapcar (lambda (case) (subseq case (1+ (or (position #\# case) -1)))) details))))
+     (list :sub (format nil " · lent from ~A" (standard-short-name (loan-source-standard loan)))))))
+
+(defun derived-target-document (catalog cards cell)
+  (let* ((persona (getf cell :persona)) (subject-id (getf cell :subject))
+         (accounting (getf (getf cell :accounting) :provisional))
+         (row (getf accounting :row))
+         (direct (getf cell :direct))
+         (title (format nil "How ~A did against ~A, put together"
+                        (subject-plain-name catalog subject-id) (standard-display-name catalog persona)))
+         (entries (stable-sort (remove-if-not (lambda (entry) (member (getf entry :status) (score-set-statuses :provisional)))
+                                              (copy-list (getf cell :entries)))
+                               #'reading-order< :key (lambda (entry) (catalog-reading-rank catalog (getf entry :id))))))
+    (make-document
+     :title title
+     :blocks
+     (append
+      (list (list :heading 1 (inlines title))
+            (list :paragraph
+                  (inlines "Nothing was run for this page. It puts one score together for "
+                           (list :strong (subject-plain-name catalog subject-id)) " against "
+                           (list :link (list :made-of persona) (standard-display-name catalog persona))
+                           " from results already recorded: "
+                           (format nil "~D ~:*~[come~;comes~:;come~] from " (getf accounting :direct))
+                           (if direct
+                               (list :link (card-target direct) "this terminal's own run of the target")
+                               "this terminal's own run of the target")
+                           (format nil ", and ~D ~:*~[are~;is~:;are~] lent from runs of the same terminal against other targets whose tests are exactly the same today. A lent result is shown only when a direct run of the same test, with the same terminal settings and test harness, gave the same outcome." (getf accounting :lent))
+                           (let ((self (count-if (lambda (entry) (and (eq :lent (getf entry :origin)) (loan-self-checked-p entry)))
+                                                 entries)))
+                             (when (plusp self)
+                               (format nil " For ~D lent result~:P the run lent from is also the only direct run of that test, so the check compares the two separate recordings that run made."
+                                       self)))))
+            (list :paragraph
+                  (inlines (format nil "~D behaviour~:P ~:*~[are~;is~:;are~] selected for this target. ~D gave a definite answer and ~D passed, which is the ~A~A on the overview. ~D ~:*~[were~;was~:;were~] never measured for this target, ~D do not apply and ~D could not be decided."
+                                   (getf accounting :selected) (getf accounting :definite) (getf accounting :pass)
+                                   (score-fraction-text row) *derived-mark*
+                                   (getf accounting :never-run) (getf accounting :not-applicable)
+                                   (getf accounting :indeterminate))
+                           (when (plusp (getf accounting :uncounted))
+                             (format nil " ~D of those ~:*~[were~;was~:;were~] measured but not counted: the card shows ~:*~[their~;its~:;their~] results, but the runs did not measure every required step or recorded only an observation that is not scored."
+                                     (getf accounting :uncounted)))
+                           (when (plusp (getf accounting :withheld))
+                             (format nil " ~D lent result~:P ~:*~[were~;was~:;were~] withheld because no direct run confirmed ~:*~[them~;it~:;them~]; ~:*~[they are~;it is~:;they are~] listed below and counted as never measured."
+                                     (getf accounting :withheld)))))
+            (list :paragraph
+                  (inlines "This page has no known-gap file, no ratchet and no verification vote, and its results never stand in for a scorecard. See the "
+                           '(:link (:coverage) "test coverage") " page for every target counted the same way."))
+            (list :heading 2 (inlines "Where each result comes from"))
+            (list :table (mapcar #'inlines '("outcome" "behaviour" "from"))
+                  (loop for entry in entries
+                        for behaviour = (find-behaviour catalog (getf entry :id))
+                        collect (list (inlines (list :outcome (or (getf entry :shown) (getf entry :outcome))))
+                                      (inlines (list :link (list :behaviour (getf entry :id))
+                                                    (or (behaviour-plain-title behaviour) (getf entry :id))))
+                                      (derived-source-inlines cards subject-id entry)))))
+      (let ((unmeasured (stable-sort (loop for (id status) in (getf cell :unmeasured)
+                                           when (member status (score-set-statuses :provisional)) collect id)
+                                     #'reading-order< :key (lambda (id) (catalog-reading-rank catalog id)))))
+        (when unmeasured
+          (list (list :heading 2 (inlines "Never measured for this target"))
+                (list :paragraph (inlines "No direct run of this target recorded these, and no result of the same terminal could be lent for them."))
+                (list :list (loop for id in unmeasured
+                                  collect (inlines (list :link (list :behaviour id)
+                                                         (or (behaviour-plain-title (find-behaviour catalog id)) id))))))))
+      (when (getf cell :withheld)
+        (list (list :heading 2 (inlines "Lent results withheld"))
+              (list :paragraph (inlines "These results were eligible to be lent, but a direct run did not confirm them, so they are not counted."))
+              (list :table (mapcar #'inlines '("behaviour" "why"))
+                    (loop for item in (getf cell :withheld)
+                          for id = (loan-behaviour (first item))
+                          collect (list (inlines (list :link (list :behaviour id) (or (behaviour-plain-title (find-behaviour catalog id)) id)))
+                                        (derived-withheld-inlines item))))))))))
+
+(defun derived-target-documents (catalog cards root)
+  (loop for cell in (persona-cells catalog cards root)
+        collect (list (derived-target-relative cell)
+                      (target-path (list :target (getf cell :persona) (getf cell :subject)) :html)
+                      (list "library" "targets" (getf cell :persona))
+                      (derived-target-document catalog cards cell)
+                      :terminals)))
+
 (defun scored-run-key (path)
   (namestring (truename path)))
 
@@ -1241,6 +1366,7 @@
                           (made-of-document catalog cards) :terminals)
                         (list "coverage.md" "library/coverage.html" '("library")
                               (coverage-document catalog cards root) :coverage))
+                  (derived-target-documents catalog cards root)
                   documents)
           #'string< :key #'first)))
 
@@ -1576,9 +1702,36 @@
 (defun role-runs (catalog runs role)
   (remove-if-not (lambda (scored) (eq role (standard-role catalog (run-standard-id (getf scored :run))))) runs))
 
-(defun overview-matrix-block (catalog runs)
-  (let ((subjects (run-subjects runs))
-        (standards (run-standards catalog runs)))
+(defun derived-measured-share (accounting)
+  (ratio-or-nil (getf accounting :definite) (- (getf accounting :selected) (getf accounting :not-applicable))))
+
+(defun derived-share-text (accounting)
+  (let ((share (derived-measured-share accounting)))
+    (format nil "~D of ~D behaviours that apply gave a definite answer~@[ (~A)~]"
+            (getf accounting :definite) (- (getf accounting :selected) (getf accounting :not-applicable))
+            (and share (format-percent share)))))
+
+(defun derived-matrix-cell (cell)
+  (let* ((accounting (getf (getf cell :accounting) :provisional))
+         (row (getf accounting :row)))
+    (inlines (list :span (list :class (format nil "score score-~A" (score-band row))
+                               :title (format nil "~A. Put together from several runs; ~A."
+                                              (score-tooltip row) (derived-share-text accounting))
+                               :label (format nil "~A~A, put together from several runs; ~A"
+                                              (score-fraction-text row) *derived-mark* (derived-share-text accounting)))
+                   (list :link (list :target (getf cell :persona) (getf cell :subject))
+                         (concatenate 'string (score-fraction-text row) *derived-mark*))))))
+
+(defun derived-caption ()
+  (inlines *derived-mark* " Put together from this terminal's run of that target and from results it recorded for other targets whose tests are exactly the same, each checked against a direct run of the same test; part of the target may have no result. Open the cell for the count."))
+
+(defun overview-matrix-block (catalog runs &optional cells)
+  (let ((subjects (sort (union (run-subjects runs) (mapcar (lambda (cell) (getf cell :subject)) cells)
+                               :test #'string=)
+                        #'string<))
+        (standards (sort (union (run-standards catalog runs) (mapcar (lambda (cell) (getf cell :persona)) cells)
+                                :test #'string=)
+                         #'< :key (lambda (id) (standard-rank catalog id)))))
     (list :table
           (cons (inlines "terminal")
                 (mapcar (lambda (id)
@@ -1593,45 +1746,59 @@
                                                   (null (subject-declared-claims (find-subject catalog subject))))
                                          (inlines " · cross-checks only")))
                               (mapcar (lambda (standard)
-                                        (let ((scored (find-scored runs subject standard)))
-                                          (and scored
-                                               (matrix-cell scored (nth-value 1 (standard-role catalog standard))))))
+                                        (let ((scored (find-scored runs subject standard))
+                                              (cell (find-persona-cell cells subject standard)))
+                                          (cond (cell (derived-matrix-cell cell))
+                                                (scored (matrix-cell scored (nth-value 1 (standard-role catalog standard)))))))
                                       standards)))
           :class "matrix" :row-headers t)))
 
-(defun overview-table-blocks (catalog runs heading intro legend)
-  (when runs
-    (list (list :heading 3 (inlines heading))
-          (list :paragraph intro)
-          (overview-matrix-block catalog runs)
-          (list :paragraph (inlines legend)))))
+(defun overview-table-blocks (catalog runs heading intro legend &optional cells)
+  (when (or runs cells)
+    (append (list (list :heading 3 (inlines heading))
+                  (list :paragraph intro)
+                  (overview-matrix-block catalog runs cells)
+                  (list :paragraph (inlines legend)))
+            (when cells (list (list :paragraph (derived-caption)))))))
+
+(defun persona-columns-text (catalog runs cells)
+  (let ((personas (remove-if-not (lambda (id) (persona-subjects id))
+                                 (union (run-standards catalog (role-runs catalog runs :compatibility))
+                                        (mapcar (lambda (cell) (getf cell :persona)) cells)
+                                        :test #'string=))))
+    (if personas
+        " “xterm, the terminal” is xterm as it ships, in its default VT420 personality with its own extensions; “kitty, the terminal” is kitty's own protocols, since what kitty does as an ordinary VT-style terminal is not yet described."
+        " xterm and kitty have no column here yet. For xterm, see VT420 in this table and “xterm own” below.")))
 
 (defun overview-matrix-blocks (catalog runs repository)
   (if (null runs)
       (list (list :paragraph (inlines "No runs have been recorded yet.")))
-      (append
-       (list (list :paragraph
-                   (inlines "Scores are "
-                            '(:strong "passed/total")
-                            " for behaviours with a definite result, including those still being verified. The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows."
-                            (unless repository
-                              " Hover a score for details or a column for the full name."))))
-       (overview-table-blocks
-        catalog (role-runs catalog runs :compatibility)
-        "Can it stand in for these terminals?"
-        (inlines "Each column is a whole terminal: its own behaviour and what it takes from older terminals and standards. A score counts the behaviours measured for that target that gave a definite answer; the "
-                 '(:link (:coverage) "test coverage")
-                 " page says how much of each target that is. xterm and kitty have no column here yet. For xterm, see VT420 in this table and “xterm own” below.")
-        "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that terminal.")
-       (overview-table-blocks
-        catalog (role-runs catalog runs :standards)
-        "Which standards does it follow?"
-        (inlines "Each column is one document or protocol, and counts only what that document defines. “xterm own” and “kitty own” are the control functions, modes and protocols xterm and kitty define themselves.")
-        "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that standard.")
-       (list (list :paragraph
-                   (inlines "Click a score for the full scorecard, with a picture of every demo. How much of each target ttest can measure yet is on the "
-                            '(:link (:coverage) "test coverage")
-                            " page."))))))
+      (let ((cells (persona-cells catalog runs)))
+        (append
+         (list (list :paragraph
+                     (inlines "Scores are "
+                              '(:strong "passed/total")
+                              " for behaviours with a definite result, including those still being verified. The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows."
+                              (unless repository
+                                " Hover a score for details or a column for the full name."))))
+         (overview-table-blocks
+          catalog (role-runs catalog runs :compatibility)
+          "Can it stand in for these terminals?"
+          (inlines "Each column is a whole terminal: its own behaviour and what it takes from older terminals and standards. A score counts the behaviours measured for that target that gave a definite answer; the "
+                   '(:link (:coverage) "test coverage")
+                   " page says how much of each target that is."
+                   (persona-columns-text catalog runs cells))
+          "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that terminal."
+          cells)
+         (overview-table-blocks
+          catalog (role-runs catalog runs :standards)
+          "Which standards does it follow?"
+          (inlines "Each column is one document or protocol, and counts only what that document defines. “xterm own” and “kitty own” are the control functions, modes and protocols xterm and kitty define themselves.")
+          "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that standard.")
+         (list (list :paragraph
+                     (inlines "Click a score for the full scorecard, with a picture of every demo. How much of each target ttest can measure yet is on the "
+                              '(:link (:coverage) "test coverage")
+                              " page.")))))))
 
 (defun overview-document (catalog runs &key repository)
   (make-document
@@ -1742,21 +1909,47 @@
     (:unclassified "Not yet classified"
      "Targets with a scorecard but no table on the overview. Each row counts everything the target includes.")))
 
+(defun derived-coverage-row (catalog cell)
+  (let* ((accounting (getf (getf cell :accounting) :provisional))
+         (verified (getf (getf cell :accounting) :headline))
+         (row (getf accounting :row)) (verified-row (getf verified :row)))
+    (list (inlines (subject-plain-name catalog (getf cell :subject)))
+          (inlines (list :link (list :target (getf cell :persona) (getf cell :subject))
+                         (concatenate 'string (standard-short-name (getf cell :persona)) *derived-mark*)))
+          (verbatim "~D" (getf accounting :selected))
+          (verbatim "~D" (getf accounting :not-applicable))
+          (verbatim "~D" (+ (getf accounting :never-run) (getf accounting :withheld)))
+          (verbatim "~D" (getf accounting :indeterminate))
+          (inlines (coverage-measured-text accounting row))
+          (inlines (coverage-passed-text row)
+                   (when (plusp (getf accounting :withheld))
+                     (inlines '(:br) (format nil "~D lent result~:P withheld: not confirmed by a direct run" (getf accounting :withheld)))))
+          (inlines (if (zerop (getf verified :selected))
+                       "no verified behaviours yet"
+                       (format nil "measured ~A; ~A" (coverage-measured-text verified verified-row)
+                               (coverage-passed-text verified-row)))))))
+
 (defun coverage-group-blocks (catalog runs)
-  (loop for (role heading explanation) in *coverage-groups*
+  (loop with cells = (persona-cells catalog runs)
+        for (role heading explanation) in *coverage-groups*
         for group = (role-runs catalog runs role)
-        when group
-          append (list (list :heading 2 (inlines heading))
-                       (list :paragraph (inlines explanation))
-                       (list :table
-                             (mapcar #'inlines '("terminal" "scorecard" "selected" "do not apply" "never run"
-                                                 "could not be decided" "measured" "passed" "verified only"))
-                             (mapcar (lambda (scored)
-                                       (coverage-row catalog scored
-                                                     (or (nth-value 1 (standard-role catalog (run-standard-id (getf scored :run))))
-                                                         :direct)))
-                                     group)
-                             :align '(:left :left :right :right :right :right :left :left :left)))))
+        for derived = (when (eq role :compatibility) cells)
+        when (or group derived)
+          append (list* (list :heading 2 (inlines heading))
+                        (list :paragraph (inlines explanation))
+                        (list :table
+                              (mapcar #'inlines '("terminal" "scorecard" "selected" "do not apply" "never run"
+                                                  "could not be decided" "measured" "passed" "verified only"))
+                              (append
+                               (loop for scored in group
+                                     for run = (getf scored :run)
+                                     unless (find-persona-cell derived (run-subject run) (run-standard-id run))
+                                       collect (coverage-row catalog scored
+                                                             (or (nth-value 1 (standard-role catalog (run-standard-id run)))
+                                                                 :direct)))
+                               (mapcar (lambda (cell) (derived-coverage-row catalog cell)) derived))
+                              :align '(:left :left :right :right :right :right :left :left :left))
+                        (when derived (list (list :paragraph (derived-caption)))))))
 
 (defun basis-findings-blocks (catalog root)
   (let ((rows (loop for (id . standard-id) in (catalogue-assertions catalog)

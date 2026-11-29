@@ -171,3 +171,302 @@
                             (member (standard-status (find-standard catalog id)) '(:draft :active))
                             (persona-subjects id))))
                  (catalog-standard-order catalog)))
+
+(defparameter *derived-mark* "†")
+
+(defstruct loan
+  persona subject behaviour source-standard path candidate outcome required status overridden-in
+  results disagreeing)
+
+(defun persona-default-p (persona-id subject-id)
+  (member subject-id (getf (persona-subjects persona-id) :default) :test #'string=))
+
+(defun when-form-names (form)
+  (cond ((keywordp form) (list form))
+        ((consp form) (remove-duplicates (mapcan #'when-form-names (rest form))))))
+
+(defun undeclared-persona-bindings (catalog subject persona-id)
+  (let ((declared (loop for (name) on (subject-claim-bindings subject persona-id) by #'cddr collect name)))
+    (remove-duplicates
+     (loop for id in (linearize catalog persona-id)
+           append (loop for edge in (standard-includes (find-standard catalog id))
+                        append (set-difference (when-form-names (edge-when edge)) declared))))))
+
+(defun bound-resolution (catalog subject standard-id)
+  "Behaviour id -> (resolved binding-pin override-digest) for STANDARD-ID under SUBJECT's bindings."
+  (let* ((entries (effective-behaviours catalog standard-id
+                                        :bindings (subject-claim-bindings subject standard-id)))
+         (index (make-id-table)))
+    (loop for entry in entries
+          for row in (declaration-scopes catalog subject standard-id entries)
+          do (setf (gethash (first row) index) (cons entry (rest row))))
+    index))
+
+(defun resolved-case-pins (entry)
+  (loop for case in (resolved-tests entry)
+        collect (list :id (ttest-case-id case) :behaviour (behaviour-id (resolved-behaviour entry))
+                      :source-hash (e2e-case-source-hash entry case))))
+
+(defun resolved-context-key (entry)
+  (let ((context (resolved-context entry)))
+    (and context (list (edge-under context) (edge-enter context) (edge-exit context)))))
+
+(defun same-test-p (id target source &optional seen)
+  (let ((here (gethash id target)) (there (gethash id source)))
+    (and here there
+         (equal (resolved-case-pins (first here)) (resolved-case-pins (first there)))
+         (equal (resolved-context-key (first here)) (resolved-context-key (first there)))
+         (equal (third here) (third there))
+         (every (lambda (prerequisite)
+                  (or (member prerequisite seen :test #'string=)
+                      (same-test-p prerequisite target source (cons id seen))))
+                (behaviour-assumes (resolved-behaviour (first here)))))))
+
+(defun subject-config-pin (catalog subject)
+  (scope-digest (list (subject-program subject) (subject-config subject)
+                      (resolve-subject-version catalog subject))))
+
+(defun loan-refusal (id run candidate superseded target source config-pin)
+  "The first condition of the loan rule that is not proved, or nil."
+  (let* ((e2e (and run (run-e2e run)))
+         (pins (getf e2e :pins))
+         (entry (first (gethash id target))))
+    (cond ((null entry) :not-in-target)
+          ((null e2e) :no-pins)
+          (superseded :superseded)
+          ((or (run-level run) (getf pins :max-level)) :capped)
+          ((not (equal (getf pins :config) config-pin)) :subject-config)
+          ((not (same-test-p id target source)) :different-test)
+          ((notevery (lambda (case) (pinned-run-result run case)) (resolved-case-pins entry)) :case-instances)
+          ((/= (count id (run-results run) :key #'result-behaviour-id :test #'equal)
+               (length (resolved-tests entry)))
+           :case-instances)
+          ((not (equal (assoc id (run-declaration-scopes run) :test #'equal)
+                       (cons id (rest (gethash id source)))))
+           :declaration-scope)
+          ((member id (getf candidate :observational-only) :test #'equal) :observational-only)
+          ((member id (getf candidate :incomplete-families) :test #'equal) :incomplete-family)
+          ((some #'assumption-skip-p (behaviour-results run id)) :assumption-skip))))
+
+(defun loan-entry (catalog id candidate run)
+  (let ((view (copy-run run)))
+    (setf (run-results view) (behaviour-results run id))
+    (find id (scored-behaviours view catalog nil (list (cons id (list* :run run (remove-plist-key candidate :run)))))
+          :key (lambda (entry) (getf entry :id)) :test #'equal)))
+
+(defun loan-entry-outcome (entry)
+  (if (or (getf entry :partial-family) (every #'uncounted-scaled-result-p (getf entry :results)))
+      :unobservable (getf entry :outcome)))
+
+(defun persona-loans (catalog subject persona-id groups &key skip (read #'read-run))
+  "Loans for every target behaviour of PERSONA-ID not in SKIP, from SUBJECT's other result groups.
+Returns the loans and, per behaviour, the refusals of the candidates that could not lend."
+  (let* ((subject-id (subject-id subject))
+         (target (bound-resolution catalog subject persona-id))
+         (config-pin (subject-config-pin catalog subject))
+         (sources (make-hash-table :test 'equal))
+         (runs (make-hash-table :test 'equal))
+         (loans '()) (refusals '()))
+    (flet ((source (standard-id)
+             (or (gethash standard-id sources)
+                 (setf (gethash standard-id sources) (bound-resolution catalog subject standard-id))))
+           (run-of (candidate)
+             (let ((path (getf candidate :key)))
+               (multiple-value-bind (run found) (gethash path runs)
+                 (if found run (setf (gethash path runs) (ignore-errors (funcall read (getf candidate :path)))))))))
+      (loop for entry in (effective-behaviours catalog persona-id
+                                               :bindings (subject-claim-bindings subject persona-id))
+            for behaviour = (resolved-behaviour entry)
+            for id = (behaviour-id behaviour)
+            unless (member id skip :test #'string=)
+              do (let ((eligible '()))
+                   (loop for (key-subject standard-id) being the hash-keys of groups using (hash-value behaviours)
+                         when (and (string= key-subject subject-id) (string/= standard-id persona-id))
+                           do (loop for (candidate . superseded) in (gethash id behaviours)
+                                    for run = (run-of candidate)
+                                    for refusal = (loan-refusal id run candidate superseded target
+                                                                (source standard-id) config-pin)
+                                    if refusal
+                                      do (push (list id standard-id (getf candidate :path) refusal) refusals)
+                                    else do (push (list candidate standard-id run) eligible)))
+                   (when eligible
+                     (let* ((ordered (sort eligible #'newer-scored-p :key #'first))
+                            (scored (loop for (candidate nil run) in ordered
+                                          collect (loan-entry catalog id candidate run)))
+                            (outcomes (mapcar #'loan-entry-outcome scored)))
+                       (destructuring-bind (candidate standard-id run) (first ordered)
+                         (push (make-loan :persona persona-id :subject subject-id :behaviour id
+                                          :source-standard standard-id :path (getf candidate :path)
+                                          :candidate candidate :outcome (first outcomes)
+                                          :required (behaviour-required behaviour)
+                                          :status (effective-status catalog behaviour (resolved-overridden-in entry))
+                                          :overridden-in (resolved-overridden-in entry)
+                                          :results (behaviour-results run id)
+                                          :disagreeing (loop for outcome in (rest outcomes)
+                                                             for (other other-standard) in (rest ordered)
+                                                             unless (eq outcome (first outcomes))
+                                                               collect (list other-standard (getf other :path) outcome)))
+                               loans)))))))
+    (values (nreverse loans) (nreverse refusals))))
+
+(defun measurement-policy (run)
+  (let ((environment (run-environment run)))
+    (list (getf environment :adapter-rev) (getf environment :version))))
+
+(defun direct-measurements (catalog subject persona-id groups policies &key (read #'read-run))
+  "Case id -> (path primary-outcome repeat-outcome) for every sealed pair of SUBJECT that ran today's
+case of PERSONA-ID at one of POLICIES and today's subject configuration."
+  (let ((index (make-hash-table :test 'equal))
+        (seen (make-hash-table :test 'equal))
+        (config-pin (subject-config-pin catalog subject))
+        (cases (loop for entry in (effective-behaviours catalog persona-id
+                                                        :bindings (subject-claim-bindings subject persona-id))
+                     append (resolved-case-pins entry))))
+    (when policies
+      (loop for (key-subject nil) being the hash-keys of groups using (hash-value behaviours)
+            when (string= key-subject (subject-id subject))
+              do (loop for pairs being the hash-values of behaviours
+                       do (loop for pair in pairs
+                                for candidate = (car pair)
+                                for path = (getf candidate :path)
+                                when (and (getf candidate :generation) (not (gethash (getf candidate :key) seen)))
+                                  do (setf (gethash (getf candidate :key) seen) t)
+                                     (let* ((run (ignore-errors (funcall read path)))
+                                            (repeat (and run (ignore-errors (funcall read (sibling-pathname path ".repeat.lisp"))))))
+                                       (when (and repeat
+                                                  (member (measurement-policy run) policies :test #'equal)
+                                                  (equal (getf (getf (run-e2e run) :pins) :config) config-pin)
+                                                  (equal (getf (getf (run-e2e repeat) :pins) :config) config-pin))
+                                         (dolist (case cases)
+                                           (let ((primary (pinned-run-result run case))
+                                                 (again (pinned-run-result repeat case)))
+                                             (when (and primary again)
+                                               (push (list path (result-outcome primary) (result-outcome again))
+                                                     (gethash (getf case :id) index)))))))))))
+    index))
+
+(defun loan-verification (loan target measurements)
+  "Whether every case of LOAN agrees with each direct measurement of that exact case."
+  (let ((disagreements '()) (missing '()) (checked '()))
+    (dolist (case (resolved-case-pins (first (gethash (loan-behaviour loan) target))))
+      (let* ((id (getf case :id))
+             (lent (find id (loan-results loan) :key #'result-test-id :test #'equal))
+             (direct (gethash id measurements)))
+        (cond ((or (null lent) (null direct)) (push id missing))
+              (t (loop for (path primary again) in direct
+                       do (pushnew (namestring path) checked :test #'string=)
+                       unless (and (eq primary (result-outcome lent)) (eq again (result-outcome lent)))
+                         do (push (list id path (result-outcome lent) primary again) disagreements))))))
+    (cond (disagreements (values :disagrees (nreverse disagreements)))
+          (missing (values :no-direct-measurement (nreverse missing)))
+          (t (values :agrees (sort checked #'string<))))))
+
+(defun loan-self-checked-p (entry)
+  (every (lambda (path) (string= path (namestring (loan-path (getf entry :loan))))) (getf entry :checked)))
+
+(defun derived-entry-outcome (entry)
+  (if (or (getf entry :partial-family) (every #'uncounted-scaled-result-p (getf entry :results)))
+      :unobservable (getf entry :outcome)))
+
+(defun derived-accounting (selected entries withheld statuses)
+  (let* ((members (remove-if-not (lambda (entry) (member (getf entry :status) statuses)) entries))
+         (row (score-row "derived" (mapcar (lambda (entry) (list (getf entry :outcome) (getf entry :required)))
+                                           members)))
+         (selected (count-if (lambda (status) (member status statuses)) selected))
+         (held (count-if (lambda (item) (member (loan-status (first item)) statuses)) withheld))
+         (n (getf row :n)))
+    (list :row row
+          :selected selected
+          :direct (count :direct members :key (lambda (entry) (getf entry :origin)))
+          :lent (count :lent members :key (lambda (entry) (getf entry :origin)))
+          :withheld held
+          :uncounted (count-if (lambda (entry) (getf entry :uncounted)) members)
+          :never-run (- selected n held)
+          :not-applicable (getf row :not-applicable)
+          :indeterminate (- n (getf row :not-applicable) (getf row :determinable))
+          :definite (getf row :determinable)
+          :pass (getf row :pass))))
+
+(defun persona-cell (catalog subject persona-id cards groups &key (read #'read-run))
+  "The derived cell of SUBJECT under PERSONA-ID, or nil when no verified loan can be shown."
+  (let ((subject-id (subject-id subject)))
+    (when (and (persona-default-p persona-id subject-id)
+               (null (undeclared-persona-bindings catalog subject persona-id)))
+      (let* ((target (bound-resolution catalog subject persona-id))
+             (direct (find-if (lambda (card)
+                                (and (string= (run-subject (getf card :run)) subject-id)
+                                     (string= (run-standard-id (getf card :run)) persona-id)))
+                              cards))
+             (direct-entries (loop for entry in (and direct (getf (getf direct :score) :behaviours))
+                                   when (gethash (getf entry :id) target)
+                                     collect (list :id (getf entry :id) :origin :direct
+                                                   :outcome (derived-entry-outcome entry) :shown (getf entry :outcome)
+                                                   :uncounted (cond ((getf entry :partial-family) :partial-family)
+                                                                    ((every #'uncounted-scaled-result-p (getf entry :results))
+                                                                     :observation))
+                                                   :required (getf entry :required) :status (getf entry :status)
+                                                   :row (cdr (assoc (getf entry :id) (getf direct :rows) :test #'equal)))))
+             (loans (persona-loans catalog subject persona-id groups
+                                   :skip (mapcar (lambda (entry) (getf entry :id)) direct-entries) :read read))
+             (policies (and loans
+                            (remove-duplicates
+                             (loop for path in (remove-duplicates
+                                                (loop for (nil . row) in (getf direct :rows) collect (namestring (getf row :path)))
+                                                :test #'string=)
+                                   for run = (ignore-errors (funcall read path))
+                                   when (and run (run-e2e run)) collect (measurement-policy run))
+                             :test #'equal)))
+             (measurements (direct-measurements catalog subject persona-id groups policies :read read))
+             (shown '()) (withheld '()))
+        (dolist (loan loans)
+          (multiple-value-bind (verdict details) (loan-verification loan target measurements)
+            (if (eq verdict :agrees)
+                (push (cons loan details) shown)
+                (push (list loan verdict details) withheld))))
+        (when shown
+          (let* ((entries (append direct-entries
+                                  (loop for (loan . checked) in (reverse shown)
+                                        collect (list :id (loan-behaviour loan) :origin :lent :loan loan
+                                                      :outcome (loan-outcome loan) :required (loan-required loan)
+                                                      :status (loan-status loan) :checked checked))))
+                 (selected (loop for entry being the hash-values of target
+                                 collect (effective-status catalog (resolved-behaviour (first entry))
+                                                           (resolved-overridden-in (first entry)))))
+                 (withheld (reverse withheld)))
+            (list :persona persona-id :subject subject-id :direct direct :entries entries
+                  :loans (mapcar #'car (reverse shown)) :withheld withheld
+                  :unmeasured (loop for id being the hash-keys of target using (hash-value resolved)
+                                    unless (or (find id entries :key (lambda (entry) (getf entry :id)) :test #'equal)
+                                               (find id withheld :key (lambda (item) (loan-behaviour (first item)))
+                                                                 :test #'equal))
+                                      collect (list id (effective-status catalog (resolved-behaviour (first resolved))
+                                                                         (resolved-overridden-in (first resolved)))))
+                  :accounting (loop for (set nil statuses) in *score-sets*
+                                    append (list set (derived-accounting selected entries withheld statuses))))))))))
+
+(defun compute-persona-cells (catalog root cards &key (read #'read-run))
+  (let ((groups nil))
+    (loop for (persona . plist) in *persona-subjects*
+          when (gethash persona (catalog-standards catalog))
+            append (loop for subject-id in (getf plist :default)
+                         for subject = (gethash subject-id (catalog-subjects catalog))
+                         for cell = (and subject
+                                         (persona-cell catalog subject persona cards
+                                                       (or groups (setf groups (current-result-groups catalog root)))
+                                                       :read read))
+                         when cell collect cell))))
+
+(defvar *persona-cells-memo* (make-hash-table :test 'eq :weakness :key))
+
+(defun persona-cells (catalog cards &optional (root (catalog-root catalog)))
+  (when root
+    (let* ((key (namestring root))
+           (memo (gethash catalog *persona-cells-memo*)))
+      (if (and memo (equal (first memo) key) (eq (second memo) cards))
+          (third memo)
+          (third (setf (gethash catalog *persona-cells-memo*)
+                       (list key cards (compute-persona-cells catalog root cards))))))))
+
+(defun find-persona-cell (cells subject-id persona-id)
+  (find-if (lambda (cell) (and (string= (getf cell :subject) subject-id) (string= (getf cell :persona) persona-id)))
+           cells))

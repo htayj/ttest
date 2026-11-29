@@ -1,0 +1,25 @@
+ttest scorecard: kitty 0.50.0 against kitty-terminal
+run 2026-11-28T205528Z-ea79  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?62;52;c  DA2 >1;4000;50c  XTVERSION kitty(0.50.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;52;c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               — (6/6, n<10)      100% (6/6)           6     6     0     0     0     0     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (6/6, n<10)      100% (6/6)           6     6     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               — (6/6, n<10)      100% (6/6)           6     6     0     0     0     0     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (6/6, n<10)      100% (6/6)           6     6     0     0     0     0     0     0
+
+behaviours
+  pass             kitty-graphics-protocol/graphics/conflicting-identifiers-error-prefix verified
+  pass             kitty-graphics-protocol/graphics/query-does-not-store verified
+  pass             kitty-graphics-protocol/graphics/transmission-acknowledged verified
+  pass             kitty-graphics-protocol/graphics/placement-acknowledged verified
+  pass             kitty-graphics-protocol/graphics/missing-image-enoent verified
+  pass             kitty-graphics-protocol/graphics/delete-frees-image verified

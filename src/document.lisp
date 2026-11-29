@@ -118,6 +118,9 @@
          (values (if markdown "library/coverage.md" "library/coverage.html") (first arguments)))
         (:made-of
          (values (if markdown "library/made-of.md" "library/made-of.html") (first arguments)))
+        (:target
+         (destructuring-bind (persona subject &optional anchor) arguments
+           (values (format nil "library/targets/~A/~A.~:[html~;md~]" persona subject markdown) anchor)))
         (:behaviour
          (destructuring-bind (id &optional anchor) arguments
            (values (format nil "library/~A/~:[index.html~;README.md~]" id markdown) anchor)))
@@ -275,10 +278,10 @@
                            (format stream "<code>~A</code>" (html-escape (first arguments)))
                            (write-string "—" stream)))
                 (:sub (format stream "<small>~A</small>" (inner arguments)))
-                (:span (destructuring-bind ((&key class title) &rest content) arguments
-                         (format stream "<span~@[ class=\"~A\"~]~@[ title=\"~A\"~]>~A</span>"
+                (:span (destructuring-bind ((&key class title label) &rest content) arguments
+                         (format stream "<span~@[ class=\"~A\"~]~@[ title=\"~A\"~]~@[ role=\"group\" aria-label=\"~A\"~]>~A</span>"
                                  (and class (html-escape class)) (and title (html-escape title))
-                                 (inner content))))
+                                 (and label (html-escape label)) (inner content))))
                 (:anchor (format stream "<a id=\"~A\"></a>" (html-escape (first arguments))))
                 (:br (write-string "<br>" stream))
                 ((:marker :outcome) (write-string (html-outcome-badge (first arguments)) stream))

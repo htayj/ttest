@@ -1,0 +1,26 @@
+ttest scorecard: kitty 0.50.0 against kitty-terminal
+run 2026-11-28T203114Z-dccc  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?62;52;c  DA2 >1;4000;50c  XTVERSION kitty(0.50.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;52;c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               — (1/3, n<10)      75% (3/4)            4     1     2     0     0     1     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) — (1/3, n<10)      75% (3/4)            4     1     2     0     0     1     0     0
+
+behaviours
+  fail             kitty-keyboard-protocol/keyboard/legacy-cursor-key-mode draft
+    Rows expected: 6. Stimuli admitted: 30. Stimuli proven delivered: 30. Rows matched: 0.
+  pass             kitty-keyboard-protocol/keyboard/legacy-enter-exception verified
+  fail             kitty-keyboard-protocol/keyboard/legacy-functional-f1-f12 draft
+    Rows expected: 12. Stimuli admitted: 66. Stimuli proven delivered: 62. Rows matched: 0.
+  unobservable     kitty-keyboard-protocol/keyboard/legacy-keypad-equivalence draft
+    Rows expected: 18. Stimuli admitted: 67. Stimuli proven delivered: 67. Rows matched: 17.

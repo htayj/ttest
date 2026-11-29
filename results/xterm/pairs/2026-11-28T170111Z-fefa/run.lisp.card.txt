@@ -1,0 +1,37 @@
+ttest scorecard: xterm 412 against xterm-terminal
+run 2026-11-28T170111Z-fefa  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               —                  —                    0     0     0     0     0     0     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               —                  0% (0/5)             5     0     0     0     0     5     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              —                  0% (0/5)             5     0     0     0     0     5     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cud-stops-at-bottom-margin        Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/modes/deccolm-selects-column-count       Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/modes/deccolm-clears-screen-and-homes    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/modes/lnm-applies-to-vt-and-ff           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/modes/decscnm-is-a-mode                  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/modes/decanm-reset-enters-vt52-mode      Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/rendering/decscnm-reverses-screen        draft
+  unobservable     dec-vt100/rendering/decdwl-doubles-glyph-width     draft
+  unobservable     dec-vt100/rendering/decdhl-draws-two-halves        draft
+  unobservable     dec-vt100/rendering/decswl-draws-single-width-again draft
+  unobservable     dec-vt100/rendering/erase-draws-single-width-again draft
+  pass             dec-vt100/reports/da1-vt100-parameters             Awaiting re-verification (recorded: verified-provisional), overridden in dec-vt420
+  pass             dec-vt100/reset/ris-resets-margins-and-origin-mode Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/reset/decaln-fills-screen-with-e         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/reset/decaln-resets-margins-and-origin-mode Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-homes-cursor              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-rejects-single-line-region Awaiting re-verification (recorded: verified)
