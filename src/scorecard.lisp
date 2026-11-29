@@ -96,7 +96,12 @@
                                    name))))))
 
 (defun recorded-unmet-assumptions (catalog behaviour results outcomes overridden)
-  (let ((recorded (remove-duplicates (loop for result in results append (note-assumptions (result-note result)))
+  (let ((recorded (remove-duplicates (loop for result in results
+                                           for reason = (result-unobservable-reason result)
+                                           for upstream = (and (eq (first reason) :blocked-by-prerequisite) (second reason))
+                                           append (if upstream
+                                                      (list (cons (car upstream) (unless (eq (cdr upstream) :not-run) (cdr upstream))))
+                                                      (note-assumptions (result-note result))))
                                      :test #'equal :from-end t)))
     (if recorded
         (loop for (id . outcome) in recorded
@@ -756,19 +761,23 @@
 (defun route-diagnostic-p (part)
   (or (search "no route" part) (search "(:route " part)))
 
-(defun unobservable-reason (note)
-  (let ((note (or note "")))
-    (cond ((route-diagnostic-p note)
-           (if (or (search ":grid" note) (search ":checksum" note))
-               "the test could not read the screen to check this"
-               "the terminal could not report the setting this test checks"))
-          ((or (search "not answered" note) (search "no CPR reply" note) (search "CPR missing" note))
-           "the terminal did not answer a question the test needed to check this")
-          ((search "capability" note)
-           "the test could not send this terminal the input this check needs")
-          ((search "unavailable" note)
-           "the test could not observe what this check needs")
-          (t "this could not be checked"))))
+(defun unobservable-reason-text (result)
+  (destructuring-bind (&optional reason detail) (effective-unobservable-reason result)
+    (case reason
+      (:no-screen-readback "the test could not read the screen to check this")
+      (:no-attribute-readback "the test could not read the screen attributes this check needs")
+      (:no-glyph-observer "the test could not determine which glyph the terminal drew")
+      (:no-report-route (if (equal detail "printer byte observation is unavailable")
+                            "the test could not read the bytes sent to the printer"
+                            "the terminal could not report the setting this test checks"))
+      (:no-link-readback "the test could not read the link attached to the cell")
+      (:stimulus-undelivered "the test could not confirm delivery of the input this check needs")
+      (:rows-incomplete "not all required rows were checked")
+      (:no-approved-comparison "The picture has not been compared with an approved picture for this terminal.")
+      (:reply-silent "the terminal did not answer a question the test needed to check this")
+      (:blocked-by-prerequisite (format nil "requires ~A (recorded outcome: ~(~A~))" (car detail) (cdr detail)))
+      (:by-design detail)
+      (otherwise "this could not be checked"))))
 
 (defparameter *visual-plain-text*
   '((:visual-match . "The picture looks the same as the approved picture for this terminal.")
@@ -821,7 +830,7 @@
   (when (glyph-scaled-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-scaled-result-text result))))
   (case (result-outcome result)
-    ((:visual-match :visual-mismatch :visual-unconfirmed)
+    ((:visual-match :visual-mismatch)
      (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))
     (:needs-interaction (inlines "the check needs a person to work the terminal"))
     (:fail (failure-inlines (result-expected result) (result-observed result)))
@@ -829,7 +838,7 @@
                                     (eq :ordered-replies (first (result-observed result))))
                                (result-note result)
                                "the terminal did not answer at all, so it does not support this")))
-    (:unobservable (inlines (unobservable-reason (result-note result))))
+    ((:unobservable :visual-unconfirmed) (inlines (unobservable-reason-text result)))
     (:error (inlines "the test could not run"))
     (:deviant (inlines "the terminal deviates in a documented way"))
     (:refused-by-policy (inlines "the terminal refused this by policy"))
@@ -866,7 +875,10 @@
 
 (defun evidence-items (results)
   (loop for result in results
-        append (stable-sort (loop for item in (result-evidence result)
+        for scene = (glyph-demo-scene-item result)
+        append (stable-sort (loop for item in (if scene
+                                                  (cons scene (remove scene (result-evidence result)))
+                                                  (result-evidence result))
                                   collect (cons result item))
                             #'< :key #'evidence-kind-rank)))
 
@@ -891,6 +903,9 @@
 (defun evidence-target (directory item)
   (list :evidence directory (getf item :path)))
 
+(defparameter *glyph-scene-caption*
+  "The screen as the demo left it, captured just before ttest added its reference characters for the comparison.")
+
 (defun evidence-blocks (results alt card-directory directory &optional (caption *drawn-evidence-caption*))
   (let ((items (evidence-items results)))
     (append
@@ -905,8 +920,11 @@
            for target = (evidence-target directory item)
            for slug = (test-slug-text (result-test-id result))
            for observation = (glyph-result-observation result)
-           unless (glyph-frame-item-p observation item)
+           unless (glyph-hidden-frame-p result item)
            collect (cond
+                     ((eq item (glyph-demo-scene-item result))
+                      (list :image target (format nil "~A (test ~A)" alt slug)
+                            :caption (inlines *glyph-scene-caption*)))
                      ((and observation (equal (getf item :path) (getf observation :strip)))
                       (list :image target (format nil "~A, enlarged (test ~A)" alt slug)
                             :caption (inlines (glyph-strip-caption observation))))
@@ -936,6 +954,10 @@
 (defun glyph-frame-item-p (observation item)
   (and observation (find (getf item :path) (getf observation :captures)
                          :key (lambda (capture) (getf capture :path)) :test #'equal)))
+
+(defun glyph-hidden-frame-p (result item)
+  (and (glyph-frame-item-p (glyph-result-observation result) item)
+       (not (eq item (glyph-demo-scene-item result)))))
 
 (defun glyph-strip-caption (observation)
   (format nil "Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot~:[~;, and the pinned font's drawing of the expected characters~]~:[~;. Red outlines mark pixels that differ from the cells the test wrote~]."
@@ -1009,7 +1031,7 @@
            ", so its own checks could not be trusted and were not scored."))
 
 (defun blocked-result-p (result)
-  (assumption-note-p (result-note result)))
+  (eq :blocked-by-prerequisite (first (effective-unobservable-reason result))))
 
 (defun wrong-results (entry)
   (remove-if-not (lambda (result) (member (result-shown-outcome result) *wrong-outcomes*)) (getf entry :results)))
@@ -1025,13 +1047,8 @@
 (defun unscored-blocks (entry unscored)
   (let* ((blocked (remove-if-not #'blocked-result-p unscored))
          (lines (loop for result in unscored
-                      for remainder = (if (member result blocked)
-                                          (note-without-assumption (result-note result))
-                                          :whole)
-                      when (eq remainder :whole)
-                        collect (list result (result-problem-inlines result))
-                      else when remainder
-                             collect (list result (inlines (unobservable-reason remainder))))))
+                      unless (and (member result blocked) (getf entry :unmet-assumptions))
+                        collect (list result (result-problem-inlines result)))))
     (append
      (list (list :paragraph (inlines (list :strong "Why this could not be scored"))))
      (when (and blocked (getf entry :unmet-assumptions))

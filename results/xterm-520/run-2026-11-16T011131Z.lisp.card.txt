@@ -17,15 +17,14 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt320                    —                  0% (0/2)             2     0     0     0     0     2     0     0
+  dec-vt320                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt320 (own)              —                  —                    0     0     0     0     0     0     0     0
-  dec-vt100 (own)              —                  0% (0/2)             2     0     0     0     0     2     0     0
   by DEC level (DA1 claims Level 5)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 —                  0% (0/2)             2     0     0     0     0     2     0     0
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
   L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
   L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
-  cumulative L1–L3             —                  0% (0/2)             2     0     0     0     0     2     0     0
+  cumulative L1–L3             —                  —                    0     0     0     0     0     0     0     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
@@ -79,8 +78,8 @@ behaviours
   pass             dec-vt52/modes/esc-less-than-returns-to-ansi-mode  Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/reports/esc-z-identifies-as-vt52          Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt100/charset/special-graphics-draws-lines     verified-provisional
-  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           verified-provisional
+  unobservable     dec-vt100/charset/special-graphics-draws-lines     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-zero-parameter-means-one      Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-honours-origin-mode           Awaiting re-verification (recorded: verified)
@@ -177,5 +176,7 @@ behaviours
   pass             dec-vt320/reports/dectabsr-lists-tab-stops         Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt320/reports/decrsps-restores-tab-stops       Awaiting re-verification (recorded: verified-provisional)
 
-known-gap ratchet: no mismatches
+known-gap ratchet: 2 mismatches
+  dec-vt100/charset/scs-uk-set-shows-pound#pound expected fail, got unobservable
+  dec-vt100/charset/scs-uk-set-shows-pound#demo expected fail, got unobservable
   prerequisite-blocked: 0 (not executed; not passes)

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "73b82207875fb080fe1a85faaa6af2b2" :results ("ecma-48/reports/cpr-reply#reports-position") :files ((:path "admission.json" :size 9770 :sha256 "71d2423f6ef9aece5e1ca2a4b2508db0c7649ffc9ae5fb11ce8ab65db4749c3e") (:path "run.lisp" :size 3258 :sha256 "01dd1bf4744753680b063f11249744eb2ed2b35e4dade3113acd0d025ac8f7cb")))

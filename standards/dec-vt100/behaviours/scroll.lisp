@@ -7,10 +7,11 @@
   :exemplar (:system :terminal-simulator-vt100 :caveat "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
   :sequences ((:csi "Pt;Pb" #\r :name "DECSTBM") (:csi "?6" #\h :name "DECOM"))
   :area :scroll :observability (:cursor :grid) :encoding-axis :any :detection :none :level 1
-  :assumes (ecma-48/reports/cpr-reply)
+  :assumes (ecma-48/reports/cpr-reply dec-vt100/reports/cpr-honours-origin-mode)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECSTBM (the cursor is placed in the home position)")
             (:doc :vt102-ug :where "Chapter 5, 5.5.2.4 Scrolling Region")
             (:doc :dec-std-070 :where "Chapter 5, SET TOP AND BOTTOM MARGINS (DECSTBM), note 1"))
+  :notes "With origin mode on, the cursor report counts rows from the top margin, so the origin-mode cases read home as 1;1. A terminal that reports absolute rows under origin mode would read 5;1 after homing correctly, and 1;1 after homing to the top of the screen instead, so the behaviour assumes the origin-mode cursor report, as cup-honours-origin-mode does."
   :status :verified
   :tests ((test :slug :origin-mode-reset :kind :cursor
             :steps ((:send (:csi "12;40" #\H) (:csi "5;10" #\r))

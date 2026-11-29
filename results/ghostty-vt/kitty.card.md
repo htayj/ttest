@@ -1601,8 +1601,8 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: This library does not render the terminal display.
+- Test *demo*: This library does not render the terminal display.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 

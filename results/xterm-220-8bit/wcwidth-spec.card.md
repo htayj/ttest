@@ -2,7 +2,7 @@
 
 xterm set to identify itself as a DEC VT220, in an 80×24 window, with UTF-8 disabled so raw eight-bit control bytes work. It stands in for a real VT220, which ttest cannot run.
 
-The newest results recorded outcomes for 1 behaviour: 1 unobservable.
+The newest results recorded outcomes for 1 behaviour: 1 not-applicable.
 
 <sub>ttest scorecard · terminal `xterm-220-8bit` 412 · standard `wcwidth-spec`</sub>
 
@@ -12,45 +12,41 @@ Scope: cross-check only; this terminal does not declare this claim.
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Text-style selectors can narrow eligible symbols](#wcwidth-spec-width-vs15) | The ruler starts at the sample's left edge. |
+| ➖ not-applicable | [Text-style selectors can narrow eligible symbols](#wcwidth-spec-width-vs15) | The ruler starts at the sample's left edge. |
 
 ## Bounded Unicode width samples
 
-Compared against Unicode 18.0.0; terminal Unicode version unknown. 1 selected standard/sample pairs, 286 eligible manifest samples, 44 oracle-only exclusions; 512 candidate budget. This is not exhaustive Unicode compliance. Agreement is among observed selected samples; observability is among selected samples. Core and wcwidth expectations are counted separately.
+Compared against Unicode 18.0.0; terminal Unicode version unknown. 5 selected standard/sample pairs, 286 eligible manifest samples, 44 oracle-only exclusions; 512 candidate budget. This is not exhaustive Unicode compliance. Agreement is among observed selected samples; observability is among selected samples. Core and wcwidth expectations are counted separately.
 
 | standard | category | sample agreement | observed |
 |---|---|---|---|
-| wcwidth-spec | variation | 0/0 | 0/1 |
+| wcwidth-spec | variation | 0/0 | 0/5 |
 
 <a id="wcwidth-spec-width-vs15"></a>
 
-## ❔ Text-style selectors can narrow eligible symbols
+## ➖ Text-style selectors can narrow eligible symbols
 
 The ruler starts at the sample's left edge. The line below contains the listed codepoints, including any invisible marks. The expected line gives the pinned algorithm's cell count; the observed line gives the measured cell advance after printing. A missing glyph does not change this numerical check.
 
 **What you should see:** Read the fixed 0-to-F ruler above the sample and the codepoint label. Observed advance should equal Expected advance. Blank or missing-glyph boxes are possible.
 
-![Text-style selectors can narrow eligible symbols on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-17T144349Z-2327/run.lisp.evidence/2026-11-17T144349Z-2327/1/1/captures/wcwidth-spec-width-vs15--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the terminal did not answer a question the test needed to check this
-
-The picture has not been compared with an approved picture for this terminal.
+*No screenshot was captured for this behaviour in this run.*
 
 [Compare with the original](../../library/wcwidth-spec/width/vs15/README.md)
 
-<sub>`wcwidth-spec/width/vs15` · status draft · tests `wcwidth-spec/width/vs15#demo` ❔</sub>
+<sub>`wcwidth-spec/width/vs15` · status draft · tests `wcwidth-spec/width/vs15#u000041-00fe0e` ➖, `wcwidth-spec/width/vs15#u00231a-00fe0e` ➖, `wcwidth-spec/width/vs15#u00263a-00fe0e` ➖, `wcwidth-spec/width/vs15#u002764-00fe0e` ➖, `wcwidth-spec/width/vs15#u01f600-00fe0e` ➖, `wcwidth-spec/width/vs15#demo` ➖</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T144349Z-2327`, primary cold run of a paired acquisition, recorded 2026-11-17T14:43:49Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
-- Note from test `wcwidth-spec/width/vs15#demo`: sample ending CPR missing
-- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+- Run `2026-11-28T075939Z-f714`, primary cold run of a paired acquisition, recorded 2026-11-28T07:59:39Z, level limit 2.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `8226774b5ce5c4f6a361d6e71099f1aea887d812`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 3a2017116a992ba98aae090af4508fb2255abd1459529653da6c2a72fef06605.
+- Note from test `wcwidth-spec/width/vs15#u000041-00fe0e`: requires UTF-8 input; subject is configured for eight-bit input
+- Note from test `wcwidth-spec/width/vs15#u00231a-00fe0e`: requires UTF-8 input; subject is configured for eight-bit input
+- Note from test `wcwidth-spec/width/vs15#u00263a-00fe0e`: requires UTF-8 input; subject is configured for eight-bit input
+- Note from test `wcwidth-spec/width/vs15#u002764-00fe0e`: requires UTF-8 input; subject is configured for eight-bit input
+- Note from test `wcwidth-spec/width/vs15#u01f600-00fe0e`: requires UTF-8 input; subject is configured for eight-bit input
+- Note from test `wcwidth-spec/width/vs15#demo`: requires UTF-8 input; subject is configured for eight-bit input
 
 </details>
 
@@ -81,8 +77,8 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| wcwidth-spec | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
-| wcwidth-spec (own) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| wcwidth-spec | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| wcwidth-spec (own) | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 
 ### Where these results come from
 
@@ -90,7 +86,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T144349Z-2327`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
+- Run `2026-11-28T075939Z-f714`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`

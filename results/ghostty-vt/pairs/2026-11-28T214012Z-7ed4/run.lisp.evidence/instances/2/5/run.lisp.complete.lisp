@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "9064ce8a7bd493e6c16d6c70aef687ce" :results ("dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink") :files ((:path "admission.json" :size 9789 :sha256 "9e58d5fadc7108ebbe83b0e80f22a720224c460669e1fdbcddcf053dbc3b1da3") (:path "run.lisp" :size 4786 :sha256 "7e2c147844b2ba5f163b864dfe8ea6429596bb4e965aefc83d5f4535f677d393")))

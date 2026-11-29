@@ -12,7 +12,7 @@
             (:doc :ecma-35-6 :where "14.3.2 Specifications, p. 35; designation into G2/G3")
             (:doc :ctlseqs :where "Functions using ESC, ESC * C, Designate G2 Character Set; ESC n, LS2"))
   :status :draft
-  :notes "Glyph-level assertion only: a cursor advance or character-code checksum cannot establish the selected glyph. The demo deliberately uses ASCII byte q rather than transmitting Unicode line characters. A missing original reference and unavailable glyph observer do not become passing conformance. Restore reselects G0 and ASCII in all four slots. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
+  :notes "Glyph-level assertion only: a cursor advance or character-code checksum cannot establish the selected glyph. The demo deliberately uses ASCII byte q rather than transmitting Unicode line characters. A missing original reference and unavailable glyph observer do not become passing conformance. Restore reselects G0 and ASCII in all four slots. For the scored and demo tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents. The demo's picture is the capture the glyph route takes of the authored screen before it adds any comparison rows."
   :tests ((test :slug :scored :kind :screen
             :steps ((:send (:c0 :si) (:esc "(B") (:esc "*0") (:csi "6;1" #\H) (:esc "n" :name "LS2") (:text "q") (:text "q") (:c0 :si) (:text "q") (:c0 :si))
                     (:via (:grid (:expect-grid (:row 6 "──q")))
@@ -24,8 +24,8 @@
                            (:csi "6;1" #\H) (:c0 :si) (:esc "(B") (:esc "*0") (:esc "n" :name "LS2") (:text "q") (:text "q") (:c0 :si) (:text "q") (:c0 :si)
                            (:csi "8;1" #\H) (:text "EXPECTED: two line segments, then one ordinary q letter")
                            (:csi "10;1" #\H) (:text "The trial is on row 6; this explanation is ordinary ASCII text."))
-                    (:via (:grid (:expect-grid (:row 6 "──q"))))
-                    (:snapshot))
+                    (:via (:grid (:expect-grid (:row 6 "──q")))
+                          (:glyph (:expect-glyph (:row 6 "──q" :versus ("qqq" "───") :about :visible :written-once t)))))
             :restore ((:send (:c0 :si) (:esc "(B") (:esc ")B") (:esc "*B") (:esc "+B"))))))
 
 (behaviour :id ecma-35/invocation/ss2-invokes-g2-for-one-character :origin :ecma-35
@@ -42,7 +42,7 @@
             (:doc :ecma-35-6 :where "14.3.2 Specifications, p. 35; designation into G2/G3")
             (:doc :ctlseqs :where "Functions using ESC, ESC * C, Designate G2 Character Set; ESC N, SS2"))
   :status :draft
-  :notes "Glyph-level assertion only: a cursor advance or character-code checksum cannot establish the selected glyph. The demo deliberately uses ASCII byte q rather than transmitting Unicode line characters. A missing original reference and unavailable glyph observer do not become passing conformance. Restore reselects G0 and ASCII in all four slots. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
+  :notes "Glyph-level assertion only: a cursor advance or character-code checksum cannot establish the selected glyph. The demo deliberately uses ASCII byte q rather than transmitting Unicode line characters. A missing original reference and unavailable glyph observer do not become passing conformance. Restore reselects G0 and ASCII in all four slots. For the scored and demo tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents. The demo's picture is the capture the glyph route takes of the authored screen before it adds any comparison rows."
   :tests ((test :slug :scored :kind :screen
             :steps ((:send (:c0 :si) (:esc "(B") (:esc "*0") (:csi "6;1" #\H) (:esc "N" :name "SS2") (:text "q") (:text "q") (:text "q") (:c0 :si))
                     (:via (:grid (:expect-grid (:row 6 "─qq")))
@@ -54,8 +54,8 @@
                            (:csi "6;1" #\H) (:c0 :si) (:esc "(B") (:esc "*0") (:esc "N" :name "SS2") (:text "q") (:text "q") (:text "q") (:c0 :si)
                            (:csi "8;1" #\H) (:text "EXPECTED: one line segment, then two ordinary q letters")
                            (:csi "10;1" #\H) (:text "The trial is on row 6; this explanation is ordinary ASCII text."))
-                    (:via (:grid (:expect-grid (:row 6 "─qq"))))
-                    (:snapshot))
+                    (:via (:grid (:expect-grid (:row 6 "─qq")))
+                          (:glyph (:expect-glyph (:row 6 "─qq" :versus ("qqq" "───" "──q") :about :visible :written-once t)))))
             :restore ((:send (:c0 :si) (:esc "(B") (:esc ")B") (:esc "*B") (:esc "+B"))))))
 
 (behaviour :id ecma-35/invocation/ls3-invokes-g3-until-shift-in :origin :ecma-35
@@ -72,7 +72,7 @@
             (:doc :ecma-35-6 :where "14.3.2 Specifications, p. 35; designation into G2/G3")
             (:doc :ctlseqs :where "Functions using ESC, ESC + C, Designate G3 Character Set; ESC o, LS3"))
   :status :draft
-  :notes "Glyph-level assertion only: a cursor advance or character-code checksum cannot establish the selected glyph. The demo deliberately uses ASCII byte q rather than transmitting Unicode line characters. A missing original reference and unavailable glyph observer do not become passing conformance. Restore reselects G0 and ASCII in all four slots. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
+  :notes "Glyph-level assertion only: a cursor advance or character-code checksum cannot establish the selected glyph. The demo deliberately uses ASCII byte q rather than transmitting Unicode line characters. A missing original reference and unavailable glyph observer do not become passing conformance. Restore reselects G0 and ASCII in all four slots. For the scored and demo tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents. The demo's picture is the capture the glyph route takes of the authored screen before it adds any comparison rows."
   :tests ((test :slug :scored :kind :screen
             :steps ((:send (:c0 :si) (:esc "(B") (:esc "+0") (:csi "6;1" #\H) (:esc "o" :name "LS3") (:text "q") (:text "q") (:c0 :si) (:text "q") (:c0 :si))
                     (:via (:grid (:expect-grid (:row 6 "──q")))
@@ -84,8 +84,8 @@
                            (:csi "6;1" #\H) (:c0 :si) (:esc "(B") (:esc "+0") (:esc "o" :name "LS3") (:text "q") (:text "q") (:c0 :si) (:text "q") (:c0 :si)
                            (:csi "8;1" #\H) (:text "EXPECTED: two line segments, then one ordinary q letter")
                            (:csi "10;1" #\H) (:text "The trial is on row 6; this explanation is ordinary ASCII text."))
-                    (:via (:grid (:expect-grid (:row 6 "──q"))))
-                    (:snapshot))
+                    (:via (:grid (:expect-grid (:row 6 "──q")))
+                          (:glyph (:expect-glyph (:row 6 "──q" :versus ("qqq" "───") :about :visible :written-once t)))))
             :restore ((:send (:c0 :si) (:esc "(B") (:esc ")B") (:esc "*B") (:esc "+B"))))))
 
 (behaviour :id ecma-35/invocation/ss3-invokes-g3-for-one-character :origin :ecma-35
@@ -102,7 +102,7 @@
             (:doc :ecma-35-6 :where "14.3.2 Specifications, p. 35; designation into G2/G3")
             (:doc :ctlseqs :where "Functions using ESC, ESC + C, Designate G3 Character Set; ESC O, SS3"))
   :status :draft
-  :notes "Glyph-level assertion only: a cursor advance or character-code checksum cannot establish the selected glyph. The demo deliberately uses ASCII byte q rather than transmitting Unicode line characters. A missing original reference and unavailable glyph observer do not become passing conformance. Restore reselects G0 and ASCII in all four slots. For the scored tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents."
+  :notes "Glyph-level assertion only: a cursor advance or character-code checksum cannot establish the selected glyph. The demo deliberately uses ASCII byte q rather than transmitting Unicode line characters. A missing original reference and unavailable glyph observer do not become passing conformance. Restore reselects G0 and ASCII in all four slots. For the scored and demo tests, the glyph route compares the drawn cells, pixel for pixel, with the terminal's own rendering of the expected reading and any declared wrong readings in the same capture; it reads appearance, not stored contents. The demo's picture is the capture the glyph route takes of the authored screen before it adds any comparison rows."
   :tests ((test :slug :scored :kind :screen
             :steps ((:send (:c0 :si) (:esc "(B") (:esc "+0") (:csi "6;1" #\H) (:esc "O" :name "SS3") (:text "q") (:text "q") (:text "q") (:c0 :si))
                     (:via (:grid (:expect-grid (:row 6 "─qq")))
@@ -114,6 +114,6 @@
                            (:csi "6;1" #\H) (:c0 :si) (:esc "(B") (:esc "+0") (:esc "O" :name "SS3") (:text "q") (:text "q") (:text "q") (:c0 :si)
                            (:csi "8;1" #\H) (:text "EXPECTED: one line segment, then two ordinary q letters")
                            (:csi "10;1" #\H) (:text "The trial is on row 6; this explanation is ordinary ASCII text."))
-                    (:via (:grid (:expect-grid (:row 6 "─qq"))))
-                    (:snapshot))
+                    (:via (:grid (:expect-grid (:row 6 "─qq")))
+                          (:glyph (:expect-glyph (:row 6 "─qq" :versus ("qqq" "───" "──q") :about :visible :written-once t)))))
             :restore ((:send (:c0 :si) (:esc "(B") (:esc ")B") (:esc "*B") (:esc "+B"))))))

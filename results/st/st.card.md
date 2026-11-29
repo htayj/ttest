@@ -919,8 +919,8 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-bold*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-bold*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -953,8 +953,8 @@ A program can switch on underlining for whatever it writes next, until it switch
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-underline*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-underline*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -989,8 +989,8 @@ A program can make whatever it writes next blink, until it switches blinking off
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-blink*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-blink*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1023,8 +1023,8 @@ A program can swap the text and background colours for whatever it writes next, 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *sets-negative-image*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *sets-negative-image*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1059,9 +1059,9 @@ A program can switch off bold, underline, blinking and reverse video all at once
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *zero-parameter*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *zero-parameter*: the test could not read the screen attributes this check needs
+- Test *no-parameter*: the test could not read the screen attributes this check needs
+- Test *demo*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1201,8 +1201,8 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **Why this could not be scored**
 
-- Test *designate-special-graphics*: the test could not read the screen to check this
-- Test *designate-ascii-again*: the test could not read the screen to check this
+- Test *designate-special-graphics*: the test could not determine which glyph the terminal drew
+- Test *designate-ascii-again*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1234,8 +1234,8 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 
 **Why this could not be scored**
 
-- Test *no-effect-before-so*: the test could not read the screen to check this
-- Test *effect-after-so*: the test could not read the screen to check this
+- Test *no-effect-before-so*: the test could not determine which glyph the terminal drew
+- Test *effect-after-so*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1267,8 +1267,8 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **Why this could not be scored**
 
-- Test *so-then-si*: the test could not read the screen to check this
-- Test *shift-lasts*: the test could not read the screen to check this
+- Test *so-then-si*: the test could not determine which glyph the terminal drew
+- Test *shift-lasts*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1300,8 +1300,8 @@ Flipping back and forth between the two character-set slots does not empty them:
 
 **Why this could not be scored**
 
-- Test *after-several-shifts*: the test could not read the screen to check this
-- Test *until-redesignated*: the test could not read the screen to check this
+- Test *after-several-shifts*: the test could not determine which glyph the terminal drew
+- Test *until-redesignated*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1335,7 +1335,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not read the screen to check this
+- Test *demo*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1367,7 +1367,7 @@ A program can load line drawing into character slot G2 without replacing ordinar
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not read the screen to check this
+- Test *demo*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1399,7 +1399,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not read the screen to check this
+- Test *demo*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1431,7 +1431,7 @@ A program can load line drawing into character slot G3 without replacing ordinar
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not read the screen to check this
+- Test *demo*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1461,14 +1461,14 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **Why this could not be scored**
 
-- Test *line-pieces*: the test could not read the screen to check this
-- Test *ascii-unaffected*: the test could not read the screen to check this
+- Test *line-pieces*: the test could not determine which glyph the terminal drew
+- Test *ascii-unaffected*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ❔, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ❔, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1488,7 +1488,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 The VT100 has a British variant of its character set, which is ASCII with one change: the # key and code show the pound sign £. British users and programs written for them select it so that prices come out right.
 
-**What you should see:** Row 6 reads "Price: £5" followed by "(ABC unchanged)": the line was written with the British set selected, using # for the pound sign. When the set is not supported, it reads "Price: #5".
+**What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
 ![The British character set shows a pound sign for # on st in an isolated X11 window (test demo)](pairs/2026-11-16T211226Z-b873/run.lisp.evidence/2026-11-16T211226Z-b873/1/47/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo.png)
 
@@ -1496,14 +1496,14 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *pound*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+- Test *pound*: the test could not determine which glyph the terminal drew
+- Test *demo*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❔</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❔, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1875,9 +1875,9 @@ Along with the cursor position, the terminal remembers the current text style, s
 
 **Why this could not be scored**
 
-- Test *restores-blink*: the test could not read the screen to check this
-- Test *restores-reverse*: the test could not read the screen to check this
-- Test *restores-plain*: the test could not read the screen to check this
+- Test *restores-blink*: the test could not read the screen attributes this check needs
+- Test *restores-reverse*: the test could not read the screen attributes this check needs
+- Test *restores-plain*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1910,8 +1910,8 @@ The terminal also remembers which character set is in use when a program saves t
 
 **Why this could not be scored**
 
-- Test *restores-line-drawing*: the test could not read the screen to check this
-- Test *restores-ascii*: the test could not read the screen to check this
+- Test *restores-line-drawing*: the test could not determine which glyph the terminal drew
+- Test *restores-ascii*: the test could not determine which glyph the terminal drew
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2652,8 +2652,8 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **Why this could not be scored**
 
-- Test *one-sgr*: the test could not read the screen to check this
-- Test *separate-sgrs*: the test could not read the screen to check this
+- Test *one-sgr*: the test could not read the screen attributes this check needs
+- Test *separate-sgrs*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2685,8 +2685,8 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **Why this could not be scored**
 
-- Test *after-cup*: the test could not read the screen to check this
-- Test *after-cr-lf*: the test could not read the screen to check this
+- Test *after-cup*: the test could not read the screen attributes this check needs
+- Test *after-cr-lf*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -2718,8 +2718,8 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **Why this could not be scored**
 
-- Test *el*: the test could not read the screen to check this
-- Test *ed*: the test could not read the screen to check this
+- Test *el*: the test could not read the screen attributes this check needs
+- Test *ed*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3159,7 +3159,7 @@ The program writes SCREEN at the top of an otherwise blank 24-row page and reque
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not observe what this check needs
+- Test *demo*: the test could not read the bytes sent to the printer
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3191,7 +3191,7 @@ Printer-controller mode routes RAW and a carriage-return/line-feed pair to the p
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not observe what this check needs
+- Test *demo*: the test could not read the bytes sent to the printer
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3223,7 +3223,7 @@ The screen starts with EARLIER. Printer-controller mode sends RAW to the printer
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not observe what this check needs
+- Test *demo*: the test could not read the bytes sent to the printer
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3299,10 +3299,10 @@ Statuses counted: verified, verified-provisional, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| st | — (2/5, n<10) | 33.3% (5/15) | 15 | 2 | 3 | 0 | 0 | 10 | 0 | 0 |
+| st | — (2/5, n<10) | 38.5% (5/13) | 13 | 2 | 3 | 0 | 0 | 8 | 0 | 0 |
 | st (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — (1/2, n<10) | 40% (2/5) | 5 | 1 | 1 | 0 | 0 | 3 | 0 | 0 |
-| dec-vt100 (own) | — (1/3, n<10) | 50% (3/6) | 6 | 1 | 2 | 0 | 0 | 3 | 0 | 0 |
+| dec-vt100 (own) | — (1/3, n<10) | 75% (3/4) | 4 | 1 | 2 | 0 | 0 | 1 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 
 ### Where these results come from
@@ -3547,31 +3547,31 @@ The ratchet compares recorded outcomes, not just terminal defects. An unobservab
 | `dec-vt100/keyboard/deckpnm-restores-numeric-keypad#demo` | pass | fail |
 | `dec-vt100/keyboard/deckpam-selects-application-keypad#demo` | pass | fail |
 | `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo` | pass | fail |
+| `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` | pass | unobservable |
+| `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` | pass | unobservable |
+| `dec-vt102/edit/il-stays-inside-scrolling-region#demo` | pass | unobservable |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` | pass | unobservable |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` | pass | unobservable |
+| `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` | pass | unobservable |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` | pass | unobservable |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` | pass | unobservable |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` | pass | unobservable |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` | pass | unobservable |
+| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` | pass | unobservable |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` | pass | unobservable |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` | pass | unobservable |
+| `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` | pass | unobservable |
 
-Prerequisite-blocked: 24. These cases did not execute; they are neither passes nor measured terminal failures.
+Prerequisite-blocked: 10. These cases did not execute; they are neither passes nor measured terminal failures.
 
 | Case not executed | Blocked by |
 |---|---|
-| `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#relative-line` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/cup-honours-origin-mode#demo` | `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`, `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`, `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`, `dec-vt100/reports/cpr-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-reset` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
 | `dec-vt100/cursor/decsc-saves-origin-mode#demo` | `dec-vt100/cursor/cup-honours-origin-mode#relative-line`, `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`, `dec-vt100/cursor/cup-honours-origin-mode#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#one-line` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#bottom-above-top` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
-| `dec-vt100/scroll/decstbm-rejects-single-line-region#demo` | `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`, `dec-vt100/scroll/decstbm-homes-cursor#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#top-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |
 | `dec-vt100/scroll/decstbm-defaults-to-full-screen#bottom-only` | `dec-vt100/cursor/cud-stops-at-bottom-margin#inside-region`, `dec-vt100/cursor/cud-stops-at-bottom-margin#demo` |

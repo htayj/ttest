@@ -500,17 +500,20 @@
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, DECSC and DECRC (graphic rendition saved and restored)")
             (:doc :dec-std-070 :where "Chapter 5, SAVE CURSOR (DECSC) and RESTORE CURSOR (DECRC), Current Rendition"))
-  :notes "Attributes are readable only through the checksum route (DECRQCRA); the grid backend reports no attributes, so the scored tests name only :checksum and are unobservable elsewhere."
+  :notes "The scored tests need calibrated checksums or a grid backend that exposes cell attributes."
   :status :verified-provisional
   :tests ((test :slug :restores-blink :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:csi "5" #\m) (:esc "7") (:csi "0" #\m) (:csi "10;10" #\H) (:esc "8") (:text "X") (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 3 1 "X" :attrs (:blink)))))))
+                    (:via (:checksum (:expect-grid (:cell 3 1 "X" :attrs (:blink))))
+                          (:grid-attributes (:expect-grid (:cell 3 1 "X" :attrs (:blink)))))))
           (test :slug :restores-reverse :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:csi "7" #\m) (:esc "7") (:csi "0" #\m) (:csi "10;10" #\H) (:esc "8") (:text "X") (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 3 1 "X" :attrs (:reverse)))))))
+                    (:via (:checksum (:expect-grid (:cell 3 1 "X" :attrs (:reverse))))
+                          (:grid-attributes (:expect-grid (:cell 3 1 "X" :attrs (:reverse)))))))
           (test :slug :restores-plain :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:csi "0" #\m) (:esc "7") (:csi "1;4;7" #\m) (:csi "10;10" #\H) (:esc "8") (:text "Y") (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 3 1 "Y" :attrs ()))))))
+                    (:via (:checksum (:expect-grid (:cell 3 1 "Y" :attrs ())))
+                          (:grid-attributes (:expect-grid (:cell 3 1 "Y" :attrs ()))))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Saving and restoring the text style")

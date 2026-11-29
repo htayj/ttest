@@ -54,6 +54,31 @@
                                                               (:cell 1 4 " ")))
                                      '(3 4) t)))))
 
+(define-test ghostty-vt-grid-attributes
+  :parent ghostty-vt
+  (with-ghostty-transport (transport :rows 3 :cols 8)
+    (ghostty-feed transport '(:csi "1;4;5;7;8" #\m) '(:csi "1\"" #\q) '(:text "A")
+                  '(:csi "0" #\m) '(:csi "0\"" #\q) '(:text "B"))
+    (let* ((session (make-instance 't::session :transport transport))
+           (env (t::make-step-env :geometry '(3 8) :routes (t::session-routes session))))
+      (true (member :grid-attributes (t::env-routes env)))
+      (is eq :fail (t::expect-grid session '((:cell 1 2 "B" :attrs (:bold))) env))
+      (setf (t::env-forced-routes env) '(:grid-attributes))
+      (is eq :pass (t::expect-grid session
+                                   '((:cell 1 1 "A" :attrs (:bold :underline :blink :reverse :protected :invisible))
+                                     (:cell 1 2 "B" :attrs ())) env))
+      (is eq :fail (t::expect-grid session '((:cell 1 1 "A" :attrs ())) env))
+      (is eq :unobservable (t::expect-grid session '((:cell 4 1 " " :attrs ())) env)))))
+
+(define-test ghostty-vt-independent-attributes
+  :parent ghostty-vt
+  (with-ghostty-transport (transport :rows 2 :cols 8)
+    (dolist (sgr '("1" "4" "5" "7" "8"))
+      (ghostty-feed transport (list :csi sgr #\m) '(:text "X") '(:csi "0" #\m)))
+    (ghostty-feed transport '(:csi "1\"" #\q) '(:text "X") '(:csi "0\"" #\q) '(:text "X"))
+    (is equalp #((:bold) (:underline) (:blink) (:reverse) (:invisible) (:protected) nil nil)
+        (svref (t::grid-attributes (t::transport-grid transport)) 0))))
+
 (define-test ghostty-vt-lifecycle
   :parent ghostty-vt
   (let ((transport (make-instance 't::ghostty-vt-transport)))

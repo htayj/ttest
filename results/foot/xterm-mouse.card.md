@@ -40,7 +40,7 @@ The terminal is asked to report clicks, then the left button is pressed and rele
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -72,7 +72,7 @@ The left button is held at column 4, row 2 over a line of text. After its press 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -104,7 +104,7 @@ A move without a button produces no input. Holding the left button while moving 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -136,7 +136,7 @@ After positioning the pointer, the terminal is asked for all motion events. Movi
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -168,7 +168,7 @@ The window is widened to 120 columns. Clicking column 100, row 2 reports its col
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -200,7 +200,7 @@ A left click at column 4, row 2 uses decimal coordinates. The press ends with up
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -232,7 +232,7 @@ A left click at column 4, row 2 produces decimal button values 32 for press and 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -264,7 +264,7 @@ The left button is clicked at pixel x=20, y=12 relative to the text area. The re
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 

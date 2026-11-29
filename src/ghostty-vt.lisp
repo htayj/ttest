@@ -36,12 +36,33 @@
 
 (cffi:defcenum ghostty-render-state-row-cells-data
   (:raw 1)
+  (:style 2)
   (:graphemes-len 3)
   (:graphemes-buf 4))
 
 (cffi:defcenum ghostty-cell-data
   (:wide 3)
-  (:has-hyperlink 7))
+  (:has-hyperlink 7)
+  (:protected 8))
+
+(cffi:defcstruct ghostty-style-color
+  (tag :int)
+  (value :uint64))
+
+(cffi:defcstruct ghostty-style
+  (size :size)
+  (fg-color (:struct ghostty-style-color))
+  (bg-color (:struct ghostty-style-color))
+  (underline-color (:struct ghostty-style-color))
+  (bold :uint8)
+  (italic :uint8)
+  (faint :uint8)
+  (blink :uint8)
+  (inverse :uint8)
+  (invisible :uint8)
+  (strikethrough :uint8)
+  (overline :uint8)
+  (underline :int))
 
 (cffi:defcenum ghostty-cell-wide
   (:narrow 0)
@@ -208,19 +229,33 @@
               (dotimes (index length text)
                 (setf (char text index) (code-char (cffi:mem-aref codepoints :uint32 index))))))))))
 
-(defun ghostty-cell-width (cells)
-  (cffi:with-foreign-objects ((raw :uint64) (wide 'ghostty-cell-wide))
-    (ghostty-check (%ghostty-row-cells-get cells :raw raw) "reading a cell")
-    (ghostty-check (%ghostty-cell-get (cffi:mem-ref raw :uint64) :wide wide) "reading a cell's width")
+(defun ghostty-cell-width (raw)
+  (cffi:with-foreign-object (wide 'ghostty-cell-wide)
+    (ghostty-check (%ghostty-cell-get raw :wide wide) "reading a cell's width")
     (cffi:mem-ref wide 'ghostty-cell-wide)))
+
+(defun ghostty-cell-attributes (cells raw style)
+  (setf (cffi:foreign-slot-value style '(:struct ghostty-style) 'size)
+        (cffi:foreign-type-size '(:struct ghostty-style)))
+  (ghostty-check (%ghostty-row-cells-get cells :style style) "reading a cell's style")
+  (cffi:with-foreign-object (protected :uint8)
+    (ghostty-check (%ghostty-cell-get raw :protected protected) "reading a cell's protection")
+    (append (loop for (slot attribute) in '((bold :bold) (underline :underline) (blink :blink)
+                                          (inverse :reverse) (invisible :invisible))
+                  unless (zerop (cffi:foreign-slot-value style '(:struct ghostty-style) slot))
+                    collect attribute)
+            (unless (zerop (cffi:mem-ref protected :uint8)) '(:protected)))))
 
 (defun ghostty-row-cells (iterator cells)
   (ghostty-populate #'%ghostty-row-get iterator :cells cells "reading a row")
-  (coerce (loop while (%ghostty-row-cells-next cells)
-                collect (if (eq :spacer-tail (ghostty-cell-width cells))
-                            ""
-                            (ghostty-cell-text cells)))
-          'simple-vector))
+  (cffi:with-foreign-objects ((raw :uint64) (style '(:struct ghostty-style)))
+    (loop while (%ghostty-row-cells-next cells)
+          for cell = (progn
+                       (ghostty-check (%ghostty-row-cells-get cells :raw raw) "reading a cell")
+                       (cffi:mem-ref raw :uint64))
+          collect (if (eq :spacer-tail (ghostty-cell-width cell)) "" (ghostty-cell-text cells)) into text
+          collect (ghostty-cell-attributes cells cell style) into attributes
+          finally (return (values (coerce text 'simple-vector) (coerce attributes 'simple-vector))))))
 
 (defun ghostty-cursor-coordinate (terminal data)
   (cffi:with-foreign-object (value :uint16)
@@ -238,8 +273,11 @@
           (ghostty-check (%ghostty-render-state-update state terminal) "updating the render state")
           (ghostty-populate #'%ghostty-render-state-get state :row-iterator iterator
                             "reading the rows")
-          (make-grid :rows (coerce (loop while (%ghostty-row-iterator-next iterator)
-                                         collect (ghostty-row-cells iterator cells))
-                                   'simple-vector)
-                     :cursor (list (ghostty-cursor-coordinate terminal :cursor-y)
-                                   (ghostty-cursor-coordinate terminal :cursor-x))))))))
+          (loop while (%ghostty-row-iterator-next iterator)
+                for (text styles) = (multiple-value-list (ghostty-row-cells iterator cells))
+                collect text into rows
+                collect styles into attributes
+                finally (return (make-grid :rows (coerce rows 'simple-vector)
+                                           :attributes (coerce attributes 'simple-vector)
+                                           :cursor (list (ghostty-cursor-coordinate terminal :cursor-y)
+                                                         (ghostty-cursor-coordinate terminal :cursor-x))))))))))

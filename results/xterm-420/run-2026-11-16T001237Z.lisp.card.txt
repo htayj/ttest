@@ -18,20 +18,19 @@ headline set (verified)
 
 provisional set (verified + verified-provisional + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt420                    53.8% (7/13)       86.7% (13/15)       17     7     6     0     0     2     2     0
+  dec-vt420                    58.3% (7/12)       92.3% (12/13)       15     7     5     0     0     1     2     0
   dec-vt420 (own)              —                  —                    2     0     0     0     0     0     2     0
   dec-vt320 (own)              — (0/3, n<10)      100% (3/3)           3     0     3     0     0     0     0     0
   dec-vt220 (own)              — (3/5, n<10)      83.3% (5/6)          6     3     2     0     0     1     0     0
   dec-vt102 (own)              — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
-  dec-vt100 (own)              — (0/1, n<10)      50% (1/2)            2     0     1     0     0     1     0     0
   dec-vt52 (own)               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
   by DEC level (DA1 claims Level 4)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 — (4/5, n<10)      83.3% (5/6)          6     4     1     0     0     1     0     0
+  L1 dec-vt102                 — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
   L2 dec-vt220                 — (3/5, n<10)      83.3% (5/6)          6     3     2     0     0     1     0     0
   L3 dec-vt320                 — (0/3, n<10)      100% (3/3)           3     0     3     0     0     0     0     0
   L4 dec-vt420                 —                  —                    2     0     0     0     0     0     2     0
-  cumulative L1–L4             53.8% (7/13)       86.7% (13/15)       17     7     6     0     0     2     2     0
+  cumulative L1–L4             58.3% (7/12)       92.3% (12/13)       15     7     5     0     0     1     2     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
@@ -90,8 +89,8 @@ behaviours
   pass             dec-vt52/modes/esc-less-than-returns-to-ansi-mode  Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/reports/esc-z-identifies-as-vt52          Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          Awaiting re-verification (recorded: verified-provisional)
-  unobservable     dec-vt100/charset/special-graphics-draws-lines     verified-provisional
-  fail             dec-vt100/charset/scs-uk-set-shows-pound           verified-provisional
+  unobservable     dec-vt100/charset/special-graphics-draws-lines     Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
   pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-zero-parameter-means-one      Awaiting re-verification (recorded: verified)
   pass             dec-vt100/cursor/cup-honours-origin-mode           Awaiting re-verification (recorded: verified)

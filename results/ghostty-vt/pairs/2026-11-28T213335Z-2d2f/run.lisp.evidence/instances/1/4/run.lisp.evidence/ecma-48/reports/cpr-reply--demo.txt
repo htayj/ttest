@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 9, column 37
++--------------------------------------------------------------------------------+
+|Asking the terminal where the cursor is                                         |
+|                                                                                |
+|The cursor was moved into the gap of the brackets below (row 6, column 20)      |
+|and the terminal was asked to report where it is.                               |
+|                                                                                |
+|                  [ ]  <- the cursor was moved into this gap                    |
+|                                                                                |
+|Correct answer:      ESC [ 6 ; 2 0 R   (row 6, column 20)                       |
+|Terminal answered:   ESC [ 6 ; 2 0 R                                            |
+|                                                                                |
+|The two lines above should match exactly.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

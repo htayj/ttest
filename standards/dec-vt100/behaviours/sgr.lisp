@@ -12,14 +12,16 @@
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, SGR (all following characters are rendered according to the parameters until the next SGR)")
             (:doc :vt100-ug :where "Chapter 4, Advanced Video Option (all attributes available at the same time)")
             (:doc :dec-std-070 :where "Chapter 5, SELECT GRAPHIC RENDITION (SGR)"))
-  :notes "Attributes are readable only through the checksum route (DECRQCRA); the grid backend reports none, so the scored tests name only :checksum and are unobservable on ghostty-vt and on Level 1 terminals."
+  :notes "The scored tests need calibrated checksums or a grid backend that exposes cell attributes."
   :status :verified-provisional
   :tests ((test :slug :one-sgr :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:csi "1;4;5;7" #\m) (:text "A") (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 3 1 "A" :attrs (:bold :underline :blink :reverse)))))))
+                    (:via (:checksum (:expect-grid (:cell 3 1 "A" :attrs (:bold :underline :blink :reverse))))
+                          (:grid-attributes (:expect-grid (:cell 3 1 "A" :attrs (:bold :underline :blink :reverse)))))))
           (test :slug :separate-sgrs :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:csi "1" #\m) (:csi "4" #\m) (:text "B") (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 3 1 "B" :attrs (:bold :underline)))))))
+                    (:via (:checksum (:expect-grid (:cell 3 1 "B" :attrs (:bold :underline))))
+                          (:grid-attributes (:expect-grid (:cell 3 1 "B" :attrs (:bold :underline)))))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "Text styles add up")
@@ -46,14 +48,16 @@
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :vt100-ug :where "Chapter 3, 3.3.3, SGR (all following characters are rendered according to the parameters until the next occurrence of SGR)")
             (:doc :dec-std-070 :where "Chapter 5, SELECT GRAPHIC RENDITION (SGR)"))
-  :notes "Readable only through the checksum route; see dec-vt100/sgr/sgr-attributes-combine."
+  :notes "The scored tests need calibrated checksums or a grid backend that exposes cell attributes."
   :status :verified-provisional
   :tests ((test :slug :after-cup :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:csi "7" #\m) (:text "A") (:csi "5;10" #\H) (:text "B") (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 3 1 "A" :attrs (:reverse)) (:cell 5 10 "B" :attrs (:reverse)))))))
+                    (:via (:checksum (:expect-grid (:cell 3 1 "A" :attrs (:reverse)) (:cell 5 10 "B" :attrs (:reverse))))
+                          (:grid-attributes (:expect-grid (:cell 3 1 "A" :attrs (:reverse)) (:cell 5 10 "B" :attrs (:reverse)))))))
           (test :slug :after-cr-lf :kind :screen
             :steps ((:send (:csi "3;5" #\H) (:csi "7" #\m) (:text "A") (:c0 :cr :lf) (:text "C") (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 4 1 "C" :attrs (:reverse)))))))
+                    (:via (:checksum (:expect-grid (:cell 4 1 "C" :attrs (:reverse))))
+                          (:grid-attributes (:expect-grid (:cell 4 1 "C" :attrs (:reverse)))))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "1;1" #\H) (:text "A text style stays on when the cursor moves")
@@ -79,14 +83,16 @@
   :assumes (ecma-48/reports/cpr-reply)
   :sources ((:doc :dec-std-070 :where "Chapter 5, ERASE IN DISPLAY (ED), Description (erased positions get the empty character, the empty rendition and the empty character attribute)")
             (:doc :dec-std-070 :where "Chapter 5, ERASE IN LINE (EL)"))
-  :notes "The VT100 User Guide does not say what rendition erased cells get; DEC STD 070 does. Many emulators fill erased cells with the current background colour (xterm's backgroundColorErase); that changes colour, not the reverse attribute, so it does not conflict with this rule. Readable only through the checksum route."
+  :notes "The VT100 User Guide does not say what rendition erased cells get; DEC STD 070 does. Many emulators fill erased cells with the current background colour (xterm's backgroundColorErase); that changes colour, not the reverse attribute, so it does not conflict with this rule. The scored tests need calibrated checksums or a grid backend that exposes cell attributes."
   :status :verified-provisional
   :tests ((test :slug :el :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:text "ABCDEF") (:csi "3;3" #\H) (:csi "7" #\m) (:csi "0" #\K) (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 3 2 "B") (:cell 3 3 " " :attrs ()) (:cell 3 4 " " :attrs ()))))))
+                    (:via (:checksum (:expect-grid (:cell 3 2 "B") (:cell 3 3 " " :attrs ()) (:cell 3 4 " " :attrs ())))
+                          (:grid-attributes (:expect-grid (:cell 3 2 "B") (:cell 3 3 " " :attrs ()) (:cell 3 4 " " :attrs ()))))))
           (test :slug :ed :kind :screen
             :steps ((:send (:csi "3;1" #\H) (:text "ABCDEF") (:csi "3;3" #\H) (:csi "7" #\m) (:csi "0" #\J) (:csi "0" #\m))
-                    (:via (:checksum (:expect-grid (:cell 3 2 "B") (:cell 3 3 " " :attrs ()) (:cell 4 1 " " :attrs ()))))))
+                    (:via (:checksum (:expect-grid (:cell 3 2 "B") (:cell 3 3 " " :attrs ()) (:cell 4 1 " " :attrs ())))
+                          (:grid-attributes (:expect-grid (:cell 3 2 "B") (:cell 3 3 " " :attrs ()) (:cell 4 1 " " :attrs ()))))))
           (test :slug :demo :kind :screen :geometry (24 80)
             :steps ((:send (:csi "2" #\J) (:csi "" #\H))
                     (:send (:csi "6;1" #\H) (:text "keep") (:repeat 70 (:text "x"))

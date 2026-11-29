@@ -470,7 +470,7 @@
         for label = (format nil "~A ~A"
                             (or (cdr (assoc (getf item :kind) *evidence-labels*)) "capture")
                             (test-slug-text (result-test-id result)))
-        unless (glyph-frame-item-p (glyph-result-observation result) item)
+        unless (glyph-hidden-frame-p result item)
         collect (cond ((member (getf item :kind) *picture-evidence-kinds*)
                        (inlines (list :thumbnail target label (card-target scored (behaviour-anchor (getf entry :id))))))
                       ((member (getf item :kind) '(:txt :mp4))
@@ -952,6 +952,61 @@
                    (standard-rank catalog (run-standard-id right-run)))
                 (string< (run-subject left-run) (run-subject right-run)))))))
 
+(defun unobservable-entry-reasons (entry subject)
+  (let ((coverage (getf entry :row-coverage)))
+    (or (loop for result in (getf entry :results)
+              when (unobservable-result-p result)
+                collect (cons (result-test-id result)
+                              (or (effective-unobservable-reason result subject)
+                                  (list nil (or (result-note result) "No reason recorded.")))))
+        (list (cons nil (if (and coverage (< (getf coverage :matched) (getf coverage :expected)))
+                            (list :rows-incomplete
+                                  (format nil "~D of ~D required rows observed."
+                                          (getf coverage :matched) (getf coverage :expected)))
+                            '(nil "No unobservable case or incomplete family found.")))))))
+
+(defun unobservable-class (reason)
+  (if (and (eq (first reason) :no-report-route)
+           (equal (second reason) "printer byte observation is unavailable"))
+      :printer
+      (cdr (assoc (first reason) *unobservable-classes*))))
+
+(defun census-field (value)
+  (substitute-if #\Space (lambda (char) (member char '(#\Tab #\Newline #\Return)))
+                 (if value (princ-to-string value) "")))
+
+(defun write-unobservable-census (cards root stream diagnostics)
+  (let ((pairs (make-hash-table :test #'equal)) (unclassified 0) (scopes 0))
+    (format stream "~{~A~^~C~}~%" (list "subject" #\Tab "behaviour" #\Tab "standard" #\Tab
+                                         "effective_level" #\Tab "run" #\Tab "case" #\Tab
+                                         "class" #\Tab "reason" #\Tab "detail"))
+    (dolist (card cards)
+      (dolist (entry (getf (getf card :score) :behaviours))
+        (when (eq (getf entry :outcome) :unobservable)
+          (let* ((source (getf entry :source)) (run (getf source :run))
+                 (subject (run-subject run)) (id (getf entry :id)))
+            (incf scopes)
+            (setf (gethash (cons subject id) pairs) t)
+            (dolist (case-reason (unobservable-entry-reasons entry subject))
+              (let* ((reason (cdr case-reason)) (class (unobservable-class reason))
+                     (detail (second reason)))
+                (unless class (incf unclassified))
+                (format stream "~{~A~^~C~}~%"
+                        (loop for field in (list subject id (run-standard-id run)
+                                                (or (run-level run) (wire-level (run-probe run)))
+                                                (root-relative (getf source :path) root) (car case-reason)
+                                                (string-upcase (symbol-name (or class :unclassified)))
+                                                (and (first reason) (string-downcase (symbol-name (first reason))))
+                                                (if (consp detail)
+                                                    (format nil "~A=~(~A~)" (car detail) (cdr detail))
+                                                    detail))
+                              for separator = nil then #\Tab
+                              when separator collect separator
+                              collect (census-field field)))))))))
+    (format diagnostics "~D current pairs; ~D card scopes; ~D unclassified rows~%"
+            (hash-table-count pairs) scopes unclassified)
+    (if (zerop unclassified) 0 1)))
+
 (defun library-documents (catalog root library-directory
                           &key site (cards (current-scorecards catalog root :history (not site))))
   (let* ((groups (if site (make-hash-table :test 'equal) (behaviour-acquisition-groups root)))
@@ -1043,7 +1098,7 @@
       run-id))
 
 (defun demo-result (results)
-  (let ((captured (remove-if-not #'result-evidence results)))
+  (let ((captured (remove-if-not #'presentation-evidence results)))
     (or (find "demo" captured :key (lambda (result) (test-slug-text (result-test-id result)))
                               :test #'string=)
         (first captured))))
@@ -1067,7 +1122,7 @@
   (let* ((directory (merge-pathnames (uiop:parse-unix-namestring
                                       (exemplar-subdirectory behaviour-id override-in))
                                      library-directory))
-         (items (result-evidence result))
+         (items (presentation-evidence result))
          (sources (mapcar (lambda (item)
                             (probe-file (merge-pathnames (uiop:parse-unix-namestring (getf item :path))
                                                          run-directory)))
@@ -1398,7 +1453,14 @@
                            " to remove them and their sidecars. Verification references, exemplar provenance and the latest run per terminal and standard are kept."))
             (list :paragraph
                   (inlines '(:code "nix flake check") " (check " '(:code "report")
-                           ") fails while they are out of date.")))))))
+                           ") fails while they are out of date."))
+            (list :paragraph
+                  (inlines "For tests and iteration, " '(:code "scripts/dev-env -- COMMAND")
+                           " runs a command in the development shell's environment without copying the repository into the Nix store. The environment is cached under "
+                           '(:code "${XDG_CACHE_HOME:-~/.cache}/ttest-dev-env")
+                           " and rebuilt only when flake.nix, flake.lock or a file the shell reads changes; "
+                           '(:code "--refresh") " rebuilds it and " '(:code "--print-key")
+                           " prints the current key.")))))))
 
 (defun coverage-passed-text (row)
   (let ((determinable (getf row :determinable)) (pass (getf row :pass)))

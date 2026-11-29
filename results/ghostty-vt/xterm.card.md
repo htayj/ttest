@@ -2817,8 +2817,8 @@ Besides its own question for the extended keyboard setting, xterm also answers i
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *reported*: the terminal did not answer a question the test needed to check this
-- Test *demo*: the terminal did not answer a question the test needed to check this
+- Test *reported*: This version does not implement the xterm keyboard-setting selector. It answered the delivery check; this says nothing about other settings or keyboard input.
+- Test *demo*: This version does not implement the xterm keyboard-setting selector. It answered the delivery check; this says nothing about other settings or keyboard input.
 
 The picture has not been compared with an approved picture for this terminal.
 

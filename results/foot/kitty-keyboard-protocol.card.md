@@ -148,8 +148,8 @@ Changing the active layout changes which letter the key produces. The demo holds
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *y*: this could not be checked
-- Test *demo*: this could not be checked
+- Test *y*: the test could not confirm delivery of the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -432,11 +432,11 @@ The same number-pad key can type a number or act as navigation. Reporting every 
 
 **Why this could not be scored**
 
-- Test *kp-divide*: this could not be checked
-- Test *kp-multiply*: this could not be checked
-- Test *kp-subtract*: this could not be checked
-- Test *kp-add*: this could not be checked
-- Test *kp-enter*: this could not be checked
+- Test *kp-divide*: the test could not confirm delivery of the input this check needs
+- Test *kp-multiply*: the test could not confirm delivery of the input this check needs
+- Test *kp-subtract*: the test could not confirm delivery of the input this check needs
+- Test *kp-add*: the test could not confirm delivery of the input this check needs
+- Test *kp-enter*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -615,7 +615,7 @@ Without enhanced key reporting, the arrow, Home and End keys send cursor command
 
 **Why this could not be scored**
 
-- Test *end*: this could not be checked
+- Test *end*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -699,11 +699,11 @@ The twelve function keys send short legacy reports. Depending on the key, the re
 
 **Why this could not be scored**
 
-- Test *f8*: this could not be checked
-- Test *f9*: this could not be checked
-- Test *f10*: this could not be checked
-- Test *f11*: this could not be checked
-- Test *f12*: this could not be checked
+- Test *f8*: the test could not confirm delivery of the input this check needs
+- Test *f9*: the test could not confirm delivery of the input this check needs
+- Test *f10*: the test could not confirm delivery of the input this check needs
+- Test *f11*: the test could not confirm delivery of the input this check needs
+- Test *f12*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -766,9 +766,9 @@ In legacy mode, keypad 4 with Num Lock on should type the same character as the 
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *kp-5*: this could not be checked
-- Test *kp-enter*: this could not be checked
-- Test *demo*: this could not be checked
+- Test *kp-5*: the test could not confirm delivery of the input this check needs
+- Test *kp-enter*: the test could not confirm delivery of the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -869,8 +869,8 @@ An escape-code report can name the active locks. A regular text key can still ty
 
 **Why this could not be scored**
 
-- Test *num-lock*: this could not be checked
-- Test *caps-lock-and-num-lock*: this could not be checked
+- Test *num-lock*: the test could not confirm delivery of the input this check needs
+- Test *caps-lock-and-num-lock*: the test could not confirm delivery of the input this check needs
 
 The two runs did not measure every required step for this rule. The case results are shown, but this selection does not count toward either whole-rule score.
 
@@ -1165,8 +1165,8 @@ Holding Escape sends a first press, then repeats, then a release. With event typ
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the test could not send this terminal the input this check needs
-- Test *demo*: the test could not send this terminal the input this check needs
+- Test *scored*: the test could not confirm delivery of the input this check needs
+- Test *demo*: the test could not confirm delivery of the input this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
