@@ -985,7 +985,25 @@
          (store (and end (subseq text 0 end))))
     (unless store (control-fail "Helper is not store pinned: ~A" program))
     (list :program program :file text :store store :package (subseq store 44)
-          :sha256 (if id (e2e-display-value (list :store id) (lambda () (media-sha256 path))) (media-sha256 path)))))
+          :sha256 (if id (e2e-display-value (list :store id) (lambda () (e2e-store-sha256 path id)))
+                      (e2e-store-sha256 path)))))
+
+(defun e2e-read-pinned-sha256 (id)
+  (with-open-file (stream (first id) :element-type '(unsigned-byte 8))
+    (flet ((check-id ()
+             (let ((stat (sb-posix:fstat (sb-sys:fd-stream-fd stream))))
+               (unless (equal (rest id) (list (sb-posix:stat-dev stat) (sb-posix:stat-ino stat) (sb-posix:stat-size stat)))
+                 (control-fail "File identity changed while pinning ~A" (first id))))))
+      (check-id)
+      (multiple-value-prog1 (ironclad:byte-array-to-hex-string (ironclad:digest-stream :sha256 stream))
+        (check-id)))))
+
+(defun e2e-store-sha256 (path &optional display-id)
+  (let ((id (or display-id (and *e2e-store-hashes* (e2e-scope-file-id path)))))
+    (cond ((not (and id (uiop:string-prefix-p "/nix/store/" (first id)))) (media-sha256 path))
+          ((null *e2e-store-hashes*) (e2e-read-pinned-sha256 id))
+          (t (or (gethash id *e2e-store-hashes*)
+                 (setf (gethash id *e2e-store-hashes*) (e2e-read-pinned-sha256 id)))))))
 
 (defun e2e-probe-fonts (adapter context)
   (let* ((command (list "fc-list" "-f" (format nil "%{file}~%")))
@@ -996,13 +1014,13 @@
     (unless (equal names '("DejaVuSansMono-Bold.ttf" "DejaVuSansMono-BoldOblique.ttf"
                            "DejaVuSansMono-Oblique.ttf" "DejaVuSansMono.ttf"))
       (control-fail "Fontconfig exposes other than the four pinned faces: ~S" names))
-    (when *e2e-display-scope*
-      (dolist (file files)
-        (let ((path file))
-          (unless (uiop:string-prefix-p "/nix/store/" (namestring (truename path)))
-            (control-fail "Display-scoped font is not immutable: ~A" path))
-          (e2e-scope-pin (list :font path) (lambda () (e2e-scope-file-id path))))))
-    (list (mapcar (lambda (file) (list (file-namestring file) (media-sha256 file))) files) files)))
+    (flet ((pin (path)
+             (let ((id (when *e2e-display-scope*
+                         (e2e-scope-pin (list :font path) (lambda () (e2e-scope-file-id path))))))
+               (when (and id (not (uiop:string-prefix-p "/nix/store/" (first id))))
+                 (control-fail "Display-scoped font is not immutable: ~A" path))
+               (list (file-namestring path) (e2e-store-sha256 path id)))))
+      (list (mapcar #'pin files) files))))
 
 (defun e2e-closed-fontconfig-p ()
   (let ((fonts (uiop:getenv "TTEST_E2E_FONT_DIR")) (file (truename (uiop:getenv "FONTCONFIG_FILE"))))

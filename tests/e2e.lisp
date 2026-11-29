@@ -454,6 +454,47 @@
       (setf (getf (getf bad :pins) :config) "changed")
       (fail (t::e2e-validate-case-plan bad catalog options) t::protocol-error))))
 
+(define-test e2e-parent-reuses-job-catalog
+  :parent e2e-case-isolation
+  (with-capture-directory (directory)
+    (let ((root (merge-pathnames "catalog/" directory)) (work (merge-pathnames "work/" directory)))
+      (dolist (file (directory (merge-pathnames "**/*.*" (fixture-root))))
+        (when (pathname-name file)
+          (let ((target (merge-pathnames (enough-namestring file (fixture-root)) root)))
+            (ensure-directories-exist target)
+            (uiop:copy-file file target))))
+      (ensure-directories-exist work)
+      (let* ((original #'t::load-catalog)
+             (catalog (funcall original root))
+             (subject (t::find-subject catalog "xterm-102"))
+             (case-id "ecma-48/cursor/cup#positions")
+             (options (list :subject "xterm-102" :standard "dec-vt102" :include-draft t :case (list case-id)))
+             (job (list :run "job" :adapter :xterm :catalog-root (namestring root) :options options
+                        :pins (t::e2e-catalog-pins catalog subject "dec-vt102" options)
+                        :replays 2 :work (namestring work)))
+             (loads 0) (parents nil) (checked nil))
+        (with-test-function (t::load-catalog (lambda (&rest arguments) (incf loads) (apply original arguments)))
+          (with-test-function (t::e2e-check-case-health #'identity)
+            (with-test-function (t::e2e-execute-instance
+                                 (lambda (job case plan parent)
+                                   (push parent parents)
+                                   (t::e2e-validate-case-plan plan (funcall original (getf job :catalog-root))
+                                                              (list* :case (getf plan :case) (getf job :options)))
+                                   (push (getf plan :instance) checked)
+                                   (with-open-file (out (merge-pathnames "standards/sources.lisp" root)
+                                                        :direction :output :if-exists :append)
+                                     (terpri out))
+                                   (values (list :case (getf case :id) :instance (getf plan :instance)) :shard)))
+              (fail (t::e2e-run-cold-instances job) t::protocol-error))))
+        (is = 1 loads)
+        (is = 2 (length parents))
+        (true (every (lambda (parent) (eq parent (first parents))) parents))
+        (is equal '("job/1/1") checked)
+        (let ((failure (t::e2e-read-object (merge-pathnames "failure.lisp" work))))
+          (is equal "job/1/2" (getf failure :instance))
+          (true (search "Selected-case plan does not match" (getf failure :reason))))
+        (false (probe-file (merge-pathnames "aggregate.lisp" work)))))))
+
 (define-test e2e-selected-shard-identities
   :parent e2e-case-isolation
   (with-results-directory (root)

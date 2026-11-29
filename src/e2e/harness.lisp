@@ -1,6 +1,7 @@
 (in-package #:ttest)
 
 (defvar *e2e-display-scope* nil)
+(defvar *e2e-store-hashes* nil)
 
 (defun e2e-register-capture-file (context relative)
   (let ((path (e2e-owned-file (e2e-context-value context :work-directory) relative)))
@@ -416,7 +417,7 @@
             (control-fail "Selected case did not acquire its authored snapshot ~S" name))))))
   shard)
 
-(defun e2e-execute-instance (job case plan)
+(defun e2e-execute-instance (job case plan catalog)
   (e2e-verify-display-scope)
   (let* ((adapter (getf job :adapter))
          (display (getf (find-e2e-adapter adapter) :display))
@@ -431,7 +432,6 @@
                                    :x11-case-stimuli (getf case :key-stimuli)
                                    :keyboard-baseline (merge-pathnames "keyboard-baseline.lisp" (getf job :work))))
          (options (getf job :options))
-         (catalog (load-catalog (getf job :catalog-root)))
          (subject (find-subject catalog (getf options :subject)))
          (plan-path (merge-pathnames "plan.lisp" work))
          (shard-path (merge-pathnames "shard.lisp" work))
@@ -569,7 +569,8 @@
         (attempt (e2e-x11-stop-helper *e2e-display-scope*))))))
 
 (defun e2e-run-job (job)
-  (let ((entry (find-e2e-adapter (getf job :adapter))))
+  (let ((entry (find-e2e-adapter (getf job :adapter)))
+        (*e2e-store-hashes* (make-hash-table :test #'equal)))
     (if (and (eq :x11 (getf entry :display)) (eq :vt (getf entry :admission-policy)))
         (e2e-call-with-display-scope (getf job :work) (lambda () (e2e-run-cold-instances job)))
         (e2e-run-cold-instances job))))
@@ -591,7 +592,7 @@
                                        (mapcar (lambda (id) (or (gethash id completed)
                                                                (control-fail "Missing prerequisite"))) (getf case :assumes)))
               do (handler-case
-                     (multiple-value-bind (receipt shard) (e2e-execute-instance job case plan)
+                     (multiple-value-bind (receipt shard) (e2e-execute-instance job case plan catalog)
                        (e2e-check-case-health shard)
                        (setf (gethash (getf case :id) completed) receipt)
                        (push receipt receipts)

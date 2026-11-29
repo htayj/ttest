@@ -144,7 +144,34 @@ wait "$job" || code=$?
 [[ $code != 0 && ! -e $out/killed.lisp && ! -e $out/killed.lisp.complete.lisp ]]
 [[ ! -e $out/killed-work/instances/1/2/plan.lisp && -s $out/killed.lisp.error.txt ]]
 [[ -s $out/killed-work/failure.lisp && -s $out/killed-work/instances/1/1/cleanup.lisp ]]
-cat "$out"/xterm.log "$out"/urxvt.log "$out"/killed.log > "$out/control.log"
+cp -R "$out/catalog" "$out/edited-catalog"
+"$root/bin/ttest" e2e --terminal xterm --standard isolation --include-draft \
+    "${mixed[@]}" --catalog-root "$out/edited-catalog" --work-dir "$out/edited-work" --out "$out/edited.lisp" \
+    > "$out/edited.log" 2>&1 &
+job=$!
+python3 -I - "$out/edited-work/instances/1/1/plan.lisp" "$out/edited-catalog/standards/sources.lisp" "$job" <<'PY'
+import os, signal, sys, time
+plan, catalog, job = sys.argv[1], sys.argv[2], int(sys.argv[3])
+end = time.monotonic() + 40
+while time.monotonic() < end:
+    if os.path.exists(plan):
+        with open(catalog, 'a') as stream:
+            stream.write('\n')
+        break
+    time.sleep(.005)
+else:
+    os.kill(job, signal.SIGTERM)
+    raise SystemExit('first plan was not written')
+PY
+code=0
+wait "$job" || code=$?
+[[ $code != 0 && ! -e $out/edited.lisp && ! -e $out/edited.lisp.complete.lisp ]]
+[[ ! -e $out/edited-work/instances/1/2/plan.lisp && -s $out/edited.lisp.error.txt ]]
+refused=$out/edited-work/instances/1/1
+[[ -s $out/edited-work/failure.lisp && ! -e $refused/shard.lisp && ! -e $out/edited-work/receipts.lisp ]]
+[[ $(<"$refused/cleanup.lisp") == *":cleanup :verified"* ]]
+[[ $(<"$refused/child-timing.lisp") == *":stage :catalog-loaded"*":stage :failure"*"Selected-case plan does not match catalog"* ]]
+cat "$out"/xterm.log "$out"/urxvt.log "$out"/killed.log "$out"/edited.log > "$out/control.log"
 printf '()\n' > "$out/media-manifest.lisp"
 if (( partial )); then
     printf '(:fixture :case-isolation :status :partial :isolation :passed :replays 2 :killed-child :aborted :publication :blocked :reason "Adapter admission is incomplete")\n' > "$out/result.lisp"
