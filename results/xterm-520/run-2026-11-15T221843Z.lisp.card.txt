@@ -4,7 +4,28 @@ probe: DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >64;412;0c  XTVERSION XTerm
 wire claims (reported, not scored): DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 5)
 routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)  max-level 5
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    94.6% (193/204)    95.8% (204/213)    217   193    10     0     3     9     4     0
+  dec-vt520 (own)              100% (10/10)       100% (10/10)        12    10     0     0     2     0     2     0
+  dec-vt420 (own)              100% (31/31)       100% (31/31)        33    31     0     0     0     0     2     0
+  dec-vt320 (own)              83.3% (15/18)      100% (18/18)        18    15     3     0     0     0     0     0
+  dec-vt220 (own)              89.3% (25/28)      96.6% (28/29)       29    25     3     0     0     1     0     0
+  dec-vt102 (own)              100% (10/10)       100% (10/10)        10    10     0     0     0     0     0     0
+  dec-vt100 (own)              89.1% (41/46)      92% (46/50)         50    41     4     0     1     4     0     0
+  ecma-48 (own)                100% (51/51)       100% (51/51)        51    51     0     0     0     0     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               100% (10/10)       100% (10/10)        10    10     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 95.1% (98/103)     92.8% (103/111)    111    98     4     0     1     8     0     0
+  L2 dec-vt220                 90.3% (28/31)      96.9% (31/32)       32    28     3     0     0     1     0     0
+  L3 dec-vt320                 84.2% (16/19)      100% (19/19)        19    16     3     0     0     0     0     0
+  L4 dec-vt420                 100% (49/49)       100% (49/49)        51    49     0     0     0     0     2     0
+  L5 dec-vt520                 — (2/2, n<10)      100% (2/2)           4     2     0     0     2     0     2     0
+  cumulative L1–L5             94.6% (193/204)    95.8% (204/213)    217   193    10     0     3     9     4     0
+
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   dec-vt520                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
@@ -16,24 +37,6 @@ headline set (verified)
   L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
   L5 dec-vt520                 —                  —                    0     0     0     0     0     0     0     0
   cumulative L1–L5             —                  —                    0     0     0     0     0     0     0     0
-
-provisional set (verified + verified-provisional + draft)
-                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt520                    58.3% (7/12)       92.3% (12/13)       16     7     5     0     1     1     3     0
-  dec-vt520 (own)              —                  —                    1     0     0     0     1     0     1     0
-  dec-vt420 (own)              —                  —                    2     0     0     0     0     0     2     0
-  dec-vt320 (own)              — (0/3, n<10)      100% (3/3)           3     0     3     0     0     0     0     0
-  dec-vt220 (own)              — (3/5, n<10)      83.3% (5/6)          6     3     2     0     0     1     0     0
-  dec-vt102 (own)              — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
-  dec-vt52 (own)               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
-  by DEC level (DA1 claims Level 5)
-                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
-  L2 dec-vt220                 — (3/5, n<10)      83.3% (5/6)          6     3     2     0     0     1     0     0
-  L3 dec-vt320                 — (0/3, n<10)      100% (3/3)           3     0     3     0     0     0     0     0
-  L4 dec-vt420                 —                  —                    2     0     0     0     0     0     2     0
-  L5 dec-vt520                 —                  —                    1     0     0     0     1     0     1     0
-  cumulative L1–L5             58.3% (7/12)       92.3% (12/13)       16     7     5     0     1     1     3     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)

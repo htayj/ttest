@@ -83,7 +83,7 @@ Not yet audited: nobody has checked whether a document, the original or a test s
 - [ECMA-35 Character Code Structure and Extension Techniques](https://ecma-international.org/wp-content/uploads/ECMA-35_6th_edition_december_1994.pdf), 6th edition, December 1994 — 9.3.1 SHIFT-IN, SHIFT-OUT, LOCKING-SHIFT TWO, and LOCKING-SHIFT THREE (the invoked set is the one last designated), p. 23
 - [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — Chapter 3, 3.3.3, SCS
 
-Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

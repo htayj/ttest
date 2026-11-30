@@ -4,11 +4,13 @@ xterm, the long-standing terminal for the X Window System, set to identify itsel
 
 The newest results recorded outcomes for 70 behaviours: 68 pass, 2 unobservable.
 
+<sub>Verification of the rules themselves: 16 verified; 50 awaiting re-verification; 4 draft.</sub>
+
 <sub>ttest scorecard · terminal `xterm-420` 412 · standard `xterm`</sub>
 
 Scope: declared claim.
 
-This card covers 70 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other one has not been run on xterm acting as a VT420 for this card.
+This card covers 70 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other one has not been run on xterm acting as a VT420 for this card. The overview compares only this standard's own rules; this card covers all 7 of them.
 
 ## Summary
 
@@ -189,8 +191,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -218,8 +220,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -249,8 +251,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -278,8 +280,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -309,9 +311,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -341,11 +343,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -388,8 +390,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T191923Z-0a26`, primary cold run of a paired acquisition, recorded 2026-11-28T19:19:23Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 762ecbb2e36abbb1df459de9a8ca80af0f42bb5242f89c3c777c87a442883aba.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :glyph)
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :glyph)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -433,8 +435,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T191923Z-0a26`, primary cold run of a paired acquisition, recorded 2026-11-28T19:19:23Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 762ecbb2e36abbb1df459de9a8ca80af0f42bb5242f89c3c777c87a442883aba.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :glyph)
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :glyph)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: glyph comparison
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -478,8 +480,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T191923Z-0a26`, primary cold run of a paired acquisition, recorded 2026-11-28T19:19:23Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 762ecbb2e36abbb1df459de9a8ca80af0f42bb5242f89c3c777c87a442883aba.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :glyph)
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :glyph)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -523,8 +525,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T191923Z-0a26`, primary cold run of a paired acquisition, recorded 2026-11-28T19:19:23Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 762ecbb2e36abbb1df459de9a8ca80af0f42bb5242f89c3c777c87a442883aba.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :glyph)
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :glyph)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: glyph comparison
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: glyph comparison
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -570,8 +572,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-28T191923Z-0a26`, primary cold run of a paired acquisition, recorded 2026-11-28T19:19:23Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 762ecbb2e36abbb1df459de9a8ca80af0f42bb5242f89c3c777c87a442883aba.
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: Readback: glyph comparison
 
 </details>
 
@@ -615,8 +617,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-28T191923Z-0a26`, primary cold run of a paired acquisition, recorded 2026-11-28T19:19:23Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 762ecbb2e36abbb1df459de9a8ca80af0f42bb5242f89c3c777c87a442883aba.
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: Readback: glyph comparison
 
 </details>
 
@@ -658,8 +660,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-28T191923Z-0a26`, primary cold run of a paired acquisition, recorded 2026-11-28T19:19:23Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 762ecbb2e36abbb1df459de9a8ca80af0f42bb5242f89c3c777c87a442883aba.
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: Readback: glyph comparison
 
 </details>
 
@@ -701,8 +703,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-28T191923Z-0a26`, primary cold run of a paired acquisition, recorded 2026-11-28T19:19:23Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 762ecbb2e36abbb1df459de9a8ca80af0f42bb5242f89c3c777c87a442883aba.
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: Readback: glyph comparison
 
 </details>
 
@@ -891,7 +893,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`: (:route :checksum)
+- Note from test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1702,8 +1704,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#stale-text-cleared`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#stale-text-cleared`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1731,8 +1733,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#contents-return`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#contents-return`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1760,8 +1762,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T131619Z-5e6f`, primary cold run of a paired acquisition, recorded 2026-11-21T13:16:19Z.
 - Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `067eb487f3dc1874a5051c9595c924e69669eb24`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 64edce323683a454d07f231ac81459d2c94e795753f8a1979b34a4d7386a931b.
-- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#left-empty`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#left-empty`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2150,13 +2152,34 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 **Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
 
-The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
 The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
 
-### Headline set
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| xterm | 100% (68/68) | 97.1% (68/70) | 70 | 68 | 0 | 0 | 0 | 2 | 0 | 0 |
+| xterm (own) | — (7/7, n<10) | 100% (7/7) | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-mouse (own) | 100% (13/13) | 100% (13/13) | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-modified-keys (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc-52-clipboard (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-color-control (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-extended-sgr-color (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-alt-screen (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-title (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-queries (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-winops (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — (6/6, n<10) | 75% (6/8) | 8 | 6 | 0 | 0 | 0 | 2 | 0 | 0 |
+
+### Verified-only set
 
 Statuses counted: verified.
 
@@ -2167,19 +2190,6 @@ Statuses counted: verified.
 | xterm-mouse (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-modified-keys (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | bracketed-paste (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-### Provisional set
-
-Statuses counted: verified, verified-provisional, draft.
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm | 100% (18/18) | 90% (18/20) | 20 | 18 | 0 | 0 | 0 | 2 | 0 | 0 |
-| xterm (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-mouse (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-modified-keys (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| bracketed-paste (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-35 (own) | — (2/2, n<10) | 50% (2/4) | 4 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ### Where these results come from
 

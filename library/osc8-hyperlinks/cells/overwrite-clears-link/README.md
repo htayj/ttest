@@ -46,7 +46,7 @@ Not yet audited: nobody has checked whether a document, the original or a test s
 - [Hyperlinks (a.k.a. HTML-like anchors) in terminal emulators](https://gist.githubusercontent.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda/raw/f3a87fa140772f2686f06d17f32cee383bcc3e50/Hyperlinks_in_Terminal_Emulators.md), f3a87fa140772f2686f06d17f32cee383bcc3e50; redistribution licence unconfirmed — The escape sequence, subsequent painted cells
 - [Hyperlinks (a.k.a. HTML-like anchors) in terminal emulators](https://gist.githubusercontent.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda/raw/f3a87fa140772f2686f06d17f32cee383bcc3e50/Hyperlinks_in_Terminal_Emulators.md), f3a87fa140772f2686f06d17f32cee383bcc3e50; redistribution licence unconfirmed — A note on opening/closing hyperlinks, hyperlink as a character-cell attribute
 
-Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

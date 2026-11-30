@@ -4,12 +4,12 @@ probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
 wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  ecma-35                      —                  —                    0     0     0     0     0     0     0     0
-  ecma-35 (own)                —                  —                    0     0     0     0     0     0     0     0
+  ecma-35                      —                  0% (0/4)             4     0     0     0     0     4     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
 
-provisional set (verified + verified-provisional + draft)
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   ecma-35                      —                  —                    0     0     0     0     0     0     0     0
   ecma-35 (own)                —                  —                    0     0     0     0     0     0     0     0

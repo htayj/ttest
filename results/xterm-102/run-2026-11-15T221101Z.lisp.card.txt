@@ -4,7 +4,21 @@ probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
 wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered  max-level 1
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt102                    97.1% (68/70)      62.5% (70/112)     112    68     2     0     0    42     0     0
+  dec-vt102 (own)              — (5/5, n<10)      45.5% (5/11)        11     5     0     0     0     6     0     0
+  dec-vt100 (own)              94.4% (34/36)      72% (36/50)         50    34     2     0     0    14     0     0
+  ecma-48 (own)                100% (21/21)       56.8% (21/37)       37    21     0     0     0    16     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               — (8/8, n<10)      80% (8/10)          10     8     0     0     0     2     0     0
+  by DEC level (DA1 claims Level 1)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 97.1% (68/70)      63.1% (70/111)     111    68     2     0     0    41     0     0
+  L2 dec-vt220 (not claimed on the wire) —                  0% (0/1)             1     0     0     0     0     1     0     0
+  cumulative L1–L2             97.1% (68/70)      62.5% (70/112)     112    68     2     0     0    42     0     0
+
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   dec-vt102                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0
@@ -13,17 +27,6 @@ headline set (verified)
   L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
   L2 dec-vt220 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
   cumulative L1–L2             —                  —                    0     0     0     0     0     0     0     0
-
-provisional set (verified + verified-provisional + draft)
-                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt102                    — (1/1, n<10)      25% (1/4)            4     1     0     0     0     3     0     0
-  dec-vt102 (own)              — (1/1, n<10)      50% (1/2)            2     1     0     0     0     1     0     0
-  dec-vt52 (own)               —                  0% (0/2)             2     0     0     0     0     2     0     0
-  by DEC level (DA1 claims Level 1)
-                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 — (1/1, n<10)      25% (1/4)            4     1     0     0     0     3     0     0
-  L2 dec-vt220 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
-  cumulative L1–L2             — (1/1, n<10)      25% (1/4)            4     1     0     0     0     3     0     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)

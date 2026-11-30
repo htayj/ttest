@@ -4,12 +4,24 @@ probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
 wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm                        —                  —                    0     0     0     0     0     0     0     0
-  xterm (own)                  —                  —                    0     0     0     0     0     0     0     0
+  xterm                        58.7% (27/46)      97.9% (46/47)       47    27     3     0    16     1     0     0
+  xterm (own)                  — (2/5, n<10)      100% (5/5)           5     2     1     0     2     0     0     0
+  xterm-mouse (own)            — (2/4, n<10)      100% (4/4)           4     2     2     0     0     0     0     0
+  xterm-modified-keys (own)    — (0/1, n<10)      50% (1/2)            2     0     0     0     1     1     0     0
+  bracketed-paste (own)        — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  osc-52-clipboard (own)       — (0/1, n<10)      100% (1/1)           1     0     0     0     1     0     0     0
+  xterm-color-control (own)    — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-extended-sgr-color (own) — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  xterm-alt-screen (own)       — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  xterm-title (own)            — (0/4, n<10)      100% (4/4)           4     0     0     0     4     0     0     0
+  xterm-queries (own)          — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
+  xterm-winops (own)           — (0/4, n<10)      100% (4/4)           4     0     0     0     4     0     0     0
+  ecma-48 (own)                — (6/6, n<10)      100% (6/6)           6     6     0     0     0     0     0     0
+  ecma-35 (own)                — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
 
-provisional set (verified + verified-provisional + draft)
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   xterm                        —                  —                    0     0     0     0     0     0     0     0
   xterm (own)                  —                  —                    0     0     0     0     0     0     0     0

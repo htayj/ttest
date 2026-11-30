@@ -4,12 +4,12 @@ probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
 wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  xterm-winops                 —                  —                    0     0     0     0     0     0     0     0
-  xterm-winops (own)           —                  —                    0     0     0     0     0     0     0     0
+  xterm-winops                 — (0/4, n<10)      100% (4/4)           4     0     0     0     4     0     0     0
+  xterm-winops (own)           — (0/4, n<10)      100% (4/4)           4     0     0     0     4     0     0     0
 
-provisional set (verified + verified-provisional + draft)
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   xterm-winops                 —                  —                    0     0     0     0     0     0     0     0
   xterm-winops (own)           —                  —                    0     0     0     0     0     0     0     0

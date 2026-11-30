@@ -4,16 +4,18 @@ probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
 wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    95.9% (70/73)      74.5% (73/98)       98    70     3     0     0    25     0     0
+  dec-vt100 (own)              92.1% (35/38)      74.5% (38/51)       51    35     3     0     0    13     0     0
+  ecma-48 (own)                100% (27/27)       81.8% (27/33)       33    27     0     0     0     6     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               — (8/8, n<10)      80% (8/10)          10     8     0     0     0     2     0     0
+
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   dec-vt100                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
-
-provisional set (verified + verified-provisional + draft)
-                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt100                    —                  0% (0/2)             2     0     0     0     0     2     0     0
-  dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
-  dec-vt52 (own)               —                  0% (0/2)             2     0     0     0     0     2     0     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)

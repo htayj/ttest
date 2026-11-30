@@ -4,16 +4,18 @@ probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
 wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    83.1% (74/89)      91.8% (89/97)       97    74    13     0     2     8     0     0
+  dec-vt100 (own)              86.7% (39/45)      88.2% (45/51)       51    39     5     0     1     6     0     0
+  ecma-48 (own)                96.9% (31/32)      100% (32/32)        32    31     1     0     0     0     0     0
+  ecma-35 (own)                — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  dec-vt52 (own)               — (0/8, n<10)      80% (8/10)          10     0     7     0     1     2     0     0
+
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   dec-vt100                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
-
-provisional set (verified + verified-provisional + draft)
-                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt100                    — (0/2, n<10)      100% (2/2)           2     0     2     0     0     0     0     0
-  dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
-  dec-vt52 (own)               — (0/2, n<10)      100% (2/2)           2     0     2     0     0     0     0     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)

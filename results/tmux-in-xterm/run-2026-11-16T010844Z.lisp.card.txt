@@ -4,16 +4,20 @@ probe: DA1 ?1;2;4c  DA2 >84;0;0c  XTVERSION tmux 3.8  geometry 24×80 (18t)
 wire claims (reported, not scored): DA1 ?1;2;4c (DEC Level 1)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt102                    —                  —                    0     0     0     0     0     0     0     0
-  dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt102                    76.2% (48/63)      59.4% (63/106)     106    48    14     0     1    43     0     0
+  dec-vt102 (own)              — (3/4, n<10)      44.4% (4/9)          9     3     1     0     0     5     0     0
+  dec-vt100 (own)              75% (24/32)        65.3% (32/49)       49    24     8     0     0    17     0     0
+  ecma-48 (own)                100% (21/21)       58.3% (21/36)       36    21     0     0     0    15     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               — (0/6, n<10)      75% (6/8)            8     0     5     0     1     2     0     0
   by DEC level (DA1 claims Level 1)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
-  cumulative L1                —                  —                    0     0     0     0     0     0     0     0
+  L1 dec-vt102                 76.2% (48/63)      59.4% (63/106)     106    48    14     0     1    43     0     0
+  cumulative L1                76.2% (48/63)      59.4% (63/106)     106    48    14     0     1    43     0     0
 
-provisional set (verified + verified-provisional + draft)
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   dec-vt102                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0

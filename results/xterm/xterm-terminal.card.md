@@ -2,13 +2,15 @@
 
 Native xterm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 272 behaviours: 249 pass, 13 fail, 7 unobservable, 3 not-applicable.
+The newest results counted 271 behaviours: 249 pass, 12 fail, 7 unobservable, 3 not-applicable. 1 more rests on a rule that is disputed or unsettled and is not counted.
+
+<sub>Verification of the rules themselves: 16 verified; 1 verified-provisional; 217 awaiting re-verification; 37 draft; 1 disputed.</sub>
 
 <sub>ttest scorecard · terminal `xterm` 412 · standard `xterm-terminal`</sub>
 
-Scope: cross-check only; this terminal does not declare this claim.
+Scope: declared claim.
 
-This card covers all 272 behaviours in [xterm, the terminal (default VT420 personality plus its own extensions)](../../library/made-of.md#xterm-terminal).
+This card covers all 271 behaviours in [xterm, the terminal (default VT420 personality plus its own extensions)](../../library/made-of.md#xterm-terminal) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored.
 
 ## Summary
 
@@ -190,7 +192,7 @@ This card covers all 272 behaviours in [xterm, the terminal (default VT420 perso
 | ✅ pass | [Asking which terminal generation the terminal is imitating](#dec-vt320-reports-decrqss-reports-conformance-level) | A VT320 can behave like an older VT100 or as a full VT300-series terminal, and a program can switch between them. |
 | ✅ pass | [Asking whether new text is protected from erasing](#dec-vt320-reports-decrqss-reports-character-protection) | A program can mark the text it writes as protected, so that a special kind of erase leaves it alone; forms use this to keep their labels while the filled-in fields are cleared. |
 | ✅ pass | [Asking about a setting the terminal cannot report](#dec-vt320-reports-decrqss-unknown-request-has-no-data) | When a program asks for a setting the terminal does not know, the terminal should answer with an empty report instead of staying silent or inventing a value. |
-| ❌ fail | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
+| ❌ fail<sub> · not counted: the rule itself is disputed or unsettled</sub> | [The first digit of a settings report says whether the question made sense](#dec-vt320-reports-decrpss-valid-flag-is-zero) | Every answer to a settings question starts with a digit saying whether the question was understood. |
 | ✅ pass | [Asking for the saved-cursor details: the position](#dec-vt320-reports-deccir-reports-cursor-position) | Besides the ordinary "where is the cursor" question, a VT320 can send a fuller report of everything that saving the cursor would remember: its position, the text style, the character sets in use and a few flags. |
 | ✅ pass | [Asking for the saved-cursor details: origin mode and the waiting wrap](#dec-vt320-reports-deccir-reports-origin-and-wrap-flags) | The fuller cursor report also carries flags: whether cursor positions currently count from the top of the scrolling area (origin mode), and whether the cursor is waiting in the last column to wrap with the next character. |
 | ✅ pass | [Asking for the saved-cursor details: the text style](#dec-vt320-reports-deccir-reports-graphic-rendition) | The fuller cursor report also says which text styles are switched on for writing: bold, underline, blinking and reverse colours. |
@@ -634,9 +636,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T161510Z-48a5`, primary cold run of a paired acquisition, recorded 2026-11-28T16:15:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: (:route :checksum)
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: (:route :checksum)
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -664,9 +666,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155035Z-3d52`, primary cold run of a paired acquisition, recorded 2026-11-28T15:50:35Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: (:route :checksum)
-- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/edit/dch-deletes-characters#demo`: (:route :checksum)
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -694,9 +696,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: (:route :checksum)
-- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: (:route :checksum)
+- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -724,9 +726,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: (:route :checksum)
-- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/edit/dl-deletes-lines#demo`: (:route :checksum)
+- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/dl-deletes-lines#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -754,9 +756,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T162301Z-2199`, primary cold run of a paired acquisition, recorded 2026-11-28T16:23:01Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: (:route :checksum)
-- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: (:route :checksum)
-- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: (:route :checksum)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -784,9 +786,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: (:route :checksum)
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: (:route :checksum)
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -814,8 +816,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: (:route :checksum)
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: (:route :checksum)
+- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -843,8 +845,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: (:route :checksum)
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: (:route :checksum)
+- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -872,9 +874,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: (:route :checksum)
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: (:route :checksum)
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -902,8 +904,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: (:route :checksum)
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: (:route :checksum)
+- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -931,8 +933,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: (:route :checksum)
-- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: (:route :checksum)
+- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -960,9 +962,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T161510Z-48a5`, primary cold run of a paired acquisition, recorded 2026-11-28T16:15:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#by-count`: (:route :checksum)
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: (:route :checksum)
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#by-count`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1071,9 +1073,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/scroll/su-moves-content-up#by-count`: (:route :checksum)
-- Note from test `ecma-48/scroll/su-moves-content-up#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/scroll/su-moves-content-up#demo`: (:route :checksum)
+- Note from test `ecma-48/scroll/su-moves-content-up#by-count`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/scroll/su-moves-content-up#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/scroll/su-moves-content-up#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1101,9 +1103,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200212Z-97b4`, primary cold run of a paired acquisition, recorded 2026-11-28T20:02:12Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/scroll/sd-moves-content-down#by-count`: (:route :checksum)
-- Note from test `ecma-48/scroll/sd-moves-content-down#no-parameter`: (:route :checksum)
-- Note from test `ecma-48/scroll/sd-moves-content-down#demo`: (:route :checksum)
+- Note from test `ecma-48/scroll/sd-moves-content-down#by-count`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/scroll/sd-moves-content-down#no-parameter`: Readback: screen checksum (DECRQCRA)
+- Note from test `ecma-48/scroll/sd-moves-content-down#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1212,8 +1214,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200858Z-f0e6`, primary cold run of a paired acquisition, recorded 2026-11-28T20:08:58Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1241,8 +1243,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200858Z-f0e6`, primary cold run of a paired acquisition, recorded 2026-11-28T20:08:58Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1272,8 +1274,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200858Z-f0e6`, primary cold run of a paired acquisition, recorded 2026-11-28T20:08:58Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1301,8 +1303,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200858Z-f0e6`, primary cold run of a paired acquisition, recorded 2026-11-28T20:08:58Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1332,9 +1334,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200858Z-f0e6`, primary cold run of a paired acquisition, recorded 2026-11-28T20:08:58Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1364,11 +1366,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T200858Z-f0e6`, primary cold run of a paired acquisition, recorded 2026-11-28T20:08:58Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1519,8 +1521,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :glyph)
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :glyph)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1565,8 +1567,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: checksum route cannot read U+2500
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :glyph)
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :glyph)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: glyph comparison
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: glyph comparison
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1609,8 +1611,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :glyph)
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :glyph)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1654,9 +1656,9 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :glyph)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: glyph comparison
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: checksum route cannot read U+2500
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :glyph)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: glyph comparison
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1701,8 +1703,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-29T015105Z-4c26`, primary cold run of a paired acquisition, recorded 2026-11-29T01:51:05Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f46bfa3dc83745c552bdc3386078865628dc54eee85df561853895560db3de04.
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1746,8 +1748,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-29T015105Z-4c26`, primary cold run of a paired acquisition, recorded 2026-11-29T01:51:05Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f46bfa3dc83745c552bdc3386078865628dc54eee85df561853895560db3de04.
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1789,8 +1791,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-29T015105Z-4c26`, primary cold run of a paired acquisition, recorded 2026-11-29T01:51:05Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f46bfa3dc83745c552bdc3386078865628dc54eee85df561853895560db3de04.
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1832,8 +1834,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-29T015105Z-4c26`, primary cold run of a paired acquisition, recorded 2026-11-29T01:51:05Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f46bfa3dc83745c552bdc3386078865628dc54eee85df561853895560db3de04.
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1865,8 +1867,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#right`: reprobed after DECSCL: level 4
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#left`: reprobed after DECSCL: level 4
 - Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#top-left-edge`: reprobed after DECSCL: level 4
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: (:route :checksum); reprobed after DECSCL: level 4
-- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#bottom-right-edge`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/cursor/cursor-moves-stop-at-edges#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1895,7 +1897,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt52/cursor/esc-h-homes-cursor#from-middle`: reprobed after DECSCL: level 4
-- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/cursor/esc-h-homes-cursor#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1925,8 +1927,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 4
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 4
-- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: (:route :checksum); reprobed after DECSCL: level 4
-- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1956,7 +1958,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#line-out-of-range`: reprobed after DECSCL: level 4
 - Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#column-out-of-range`: reprobed after DECSCL: level 4
-- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/cursor/esc-y-ignores-out-of-range-values#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1985,7 +1987,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#one-line`: reprobed after DECSCL: level 4
-- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/cursor/esc-i-moves-cursor-up#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2014,8 +2016,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#cursor-stays`: reprobed after DECSCL: level 4
-- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: (:route :checksum); reprobed after DECSCL: level 4
-- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#erases`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/erase/esc-j-erases-to-end-of-screen#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2044,8 +2046,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#cursor-stays`: reprobed after DECSCL: level 4
-- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: (:route :checksum); reprobed after DECSCL: level 4
-- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#erases`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/erase/esc-k-erases-to-end-of-line#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2073,8 +2075,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T201651Z-6a3b`, primary cold run of a paired acquisition, recorded 2026-11-28T20:16:51Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: (:route :checksum); reprobed after DECSCL: level 4
-- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#ansi-cuf-works`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/modes/esc-less-than-returns-to-ansi-mode#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2131,8 +2133,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T201651Z-6a3b`, primary cold run of a paired acquisition, recorded 2026-11-28T20:16:51Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: (:route :checksum); reprobed after DECSCL: level 4
-- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#scrolls`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
+- Note from test `dec-vt52/scroll/esc-i-at-top-scrolls-down#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2175,9 +2177,9 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: (:route :glyph)
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: glyph comparison
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: checksum route cannot read U+250C
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: (:route :glyph)
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: glyph comparison
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2222,8 +2224,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-29T015105Z-4c26`, primary cold run of a paired acquisition, recorded 2026-11-29T01:51:05Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment f46bfa3dc83745c552bdc3386078865628dc54eee85df561853895560db3de04.
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: (:route :glyph)
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: (:route :glyph)
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: glyph comparison
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: glyph comparison
 
 </details>
 
@@ -2250,9 +2252,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: (:route :checksum)
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: (:route :checksum)
-- Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#row-overflow`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#both-overflow`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/cursor/cup-clamps-to-screen#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2309,7 +2311,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#relative-line`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
 - Note from test `dec-vt100/cursor/cup-honours-origin-mode#clamped-to-region`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: (:route :checksum); cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
+- Note from test `dec-vt100/cursor/cup-honours-origin-mode#demo`: Readback: screen checksum (DECRQCRA); cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2337,7 +2339,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T164000Z-b3e2`, primary cold run of a paired acquisition, recorded 2026-11-28T16:40:00Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/cuu-stops-at-top-margin#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/cuu-stops-at-top-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2365,7 +2367,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/cud-stops-at-bottom-margin#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/cud-stops-at-bottom-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2393,7 +2395,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T164000Z-b3e2`, primary cold run of a paired acquisition, recorded 2026-11-28T16:40:00Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/cuf-stops-at-right-margin#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/cuf-stops-at-right-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2421,7 +2423,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T164000Z-b3e2`, primary cold run of a paired acquisition, recorded 2026-11-28T16:40:00Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/cub-stops-at-left-margin#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/cub-stops-at-left-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2449,7 +2451,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T164000Z-b3e2`, primary cold run of a paired acquisition, recorded 2026-11-28T16:40:00Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/cursor-moves-treat-zero-as-one#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2477,9 +2479,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T164000Z-b3e2`, primary cold run of a paired acquisition, recorded 2026-11-28T16:40:00Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom`: (:route :checksum)
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top`: (:route :checksum)
-- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cud-at-bottom`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/cursor/cursor-moves-never-scroll#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2507,7 +2509,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T164000Z-b3e2`, primary cold run of a paired acquisition, recorded 2026-11-28T16:40:00Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/bs-stops-at-left-margin#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/bs-stops-at-left-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2535,8 +2537,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T165313Z-3e66`, primary cold run of a paired acquisition, recorded 2026-11-28T16:53:13Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff`: (:route :checksum)
-- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#ff`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/cursor/vt-and-ff-act-as-line-feed#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2564,7 +2566,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T162301Z-2199`, primary cold run of a paired acquisition, recorded 2026-11-28T16:23:01Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/cursor/decsc-saves-cursor-position#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/decsc-saves-cursor-position#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2594,10 +2596,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-29T014444Z-3209`, primary cold run of a paired acquisition, recorded 2026-11-29T01:44:44Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b9fb0d4f84335049b386c9eea663bbfade5b93c1b2d75a07794b052e0171fe6.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: (:route :checksum)
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: (:route :checksum)
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: (:route :checksum)
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2641,8 +2643,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#demo`: checksum route cannot read U+2500
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: (:route :glyph)
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: (:route :glyph)
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: glyph comparison
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: glyph comparison
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2671,7 +2673,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt100/cursor/decsc-saves-origin-mode#restores-origin-mode-set`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#demo`: (:route :checksum)
+- Note from test `dec-vt100/cursor/decsc-saves-origin-mode#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2699,7 +2701,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T165313Z-3e66`, primary cold run of a paired acquisition, recorded 2026-11-28T16:53:13Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/erase/ed-leaves-cursor-in-place#demo`: (:route :checksum)
+- Note from test `dec-vt100/erase/ed-leaves-cursor-in-place#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2727,7 +2729,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T165313Z-3e66`, primary cold run of a paired acquisition, recorded 2026-11-28T16:53:13Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo`: (:route :checksum)
+- Note from test `dec-vt100/erase/ed-two-leaves-cursor-in-place#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2755,7 +2757,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T165313Z-3e66`, primary cold run of a paired acquisition, recorded 2026-11-28T16:53:13Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/erase/el-leaves-cursor-in-place#demo`: (:route :checksum)
+- Note from test `dec-vt100/erase/el-leaves-cursor-in-place#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2989,7 +2991,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170111Z-fefa`, primary cold run of a paired acquisition, recorded 2026-11-28T17:01:11Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen`: (:route :checksum)
+- Note from test `dec-vt100/modes/deccolm-clears-screen-and-homes#clears-screen`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3017,7 +3019,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170111Z-fefa`, primary cold run of a paired acquisition, recorded 2026-11-28T17:01:11Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo`: (:route :checksum)
+- Note from test `dec-vt100/modes/lnm-applies-to-vt-and-ff#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3073,7 +3075,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#esc-a-moves-up`: reprobed after DECSCL: level 4
-- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt100/modes/decanm-reset-enters-vt52-mode#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3151,7 +3153,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: glyph route decided pass (counted in the scaled glyph class); (:route :glyph-scaled)
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -3197,7 +3199,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: glyph route decided pass (counted in the scaled glyph class); (:route :glyph-scaled)
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -3242,7 +3244,7 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: glyph route decided pass (counted in the scaled glyph class); (:route :glyph-scaled)
+- Note from test `dec-vt100/rendering/decswl-draws-single-width-again#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3296,8 +3298,8 @@ The demo still ran to take the picture above. No automatic check confirmed it, s
 - Run `2026-11-28T234647Z-2ee3`, primary cold run of a paired acquisition, recorded 2026-11-28T23:46:47Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: glyph route decided pass (counted in the scaled glyph class); (:route :glyph-scaled)
-- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: glyph route decided pass (counted in the scaled glyph class); (:route :glyph-scaled)
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-two`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
+- Note from test `dec-vt100/rendering/erase-draws-single-width-again#ed-zero-from-above`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
 - Picture check for snapshot appearance: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot appearance: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3384,8 +3386,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170111Z-fefa`, primary cold run of a paired acquisition, recorded 2026-11-28T17:01:11Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin`: (:route :checksum)
-- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears`: (:route :checksum)
+- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#margins-and-origin`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/reset/ris-resets-margins-and-origin-mode#homes-and-clears`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3413,8 +3415,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170111Z-fefa`, primary cold run of a paired acquisition, recorded 2026-11-28T17:01:11Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#fills`: (:route :checksum)
-- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#demo`: (:route :checksum)
+- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#fills`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/reset/decaln-fills-screen-with-e#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3442,7 +3444,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170111Z-fefa`, primary cold run of a paired acquisition, recorded 2026-11-28T17:01:11Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo`: (:route :checksum)
+- Note from test `dec-vt100/reset/decaln-resets-margins-and-origin-mode#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3470,9 +3472,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-29T014444Z-3209`, primary cold run of a paired acquisition, recorded 2026-11-29T01:44:44Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b9fb0d4f84335049b386c9eea663bbfade5b93c1b2d75a07794b052e0171fe6.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: (:route :checksum)
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3500,7 +3502,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170111Z-fefa`, primary cold run of a paired acquisition, recorded 2026-11-28T17:01:11Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/scroll/decstbm-rejects-single-line-region#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/decstbm-rejects-single-line-region#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3528,7 +3530,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/decstbm-defaults-to-full-screen#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3556,7 +3558,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/scroll/ind-moves-down-one-line#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/ind-moves-down-one-line#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3584,7 +3586,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/scroll/ind-stays-on-bottom-margin#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/ind-stays-on-bottom-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3612,11 +3614,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T153430Z-2c50`, primary cold run of a paired acquisition, recorded 2026-11-28T15:34:30Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#ind`: (:route :checksum)
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#nel`: (:route :checksum)
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#lf`: (:route :checksum)
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen`: (:route :checksum)
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#ind`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#nel`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#lf`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3644,7 +3646,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/scroll/ri-stays-on-top-margin#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/ri-stays-on-top-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3672,9 +3674,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region`: (:route :checksum)
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen`: (:route :checksum)
-- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/scroll/ri-scrolls-only-the-region#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3702,9 +3704,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region`: (:route :checksum)
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region`: (:route :checksum)
-- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#demo`: (:route :checksum)
+- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#lf-below-region`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#ri-above-region`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/scroll/index-outside-region-never-scrolls#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3734,9 +3736,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-29T014444Z-3209`, primary cold run of a paired acquisition, recorded 2026-11-29T01:44:44Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b9fb0d4f84335049b386c9eea663bbfade5b93c1b2d75a07794b052e0171fe6.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: (:route :checksum)
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: (:route :checksum)
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: (:route :checksum)
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3764,9 +3766,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-29T014444Z-3209`, primary cold run of a paired acquisition, recorded 2026-11-29T01:44:44Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b9fb0d4f84335049b386c9eea663bbfade5b93c1b2d75a07794b052e0171fe6.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: (:route :checksum)
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: (:route :checksum)
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: (:route :checksum)
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3794,9 +3796,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-29T014444Z-3209`, primary cold run of a paired acquisition, recorded 2026-11-29T01:44:44Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b9fb0d4f84335049b386c9eea663bbfade5b93c1b2d75a07794b052e0171fe6.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: (:route :checksum)
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: (:route :checksum)
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: (:route :checksum)
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3824,8 +3826,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/tabs/ht-stops-at-last-column#never-wraps`: (:route :checksum)
-- Note from test `dec-vt100/tabs/ht-stops-at-last-column#demo`: (:route :checksum)
+- Note from test `dec-vt100/tabs/ht-stops-at-last-column#never-wraps`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/tabs/ht-stops-at-last-column#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3853,9 +3855,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#advance`: (:route :checksum)
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#mid-screen`: (:route :checksum)
-- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: (:route :checksum)
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#advance`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#mid-screen`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/wrap/decawm-pending-wrap#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3883,10 +3885,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr`: (:route :checksum)
-- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub`: (:route :checksum)
-- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere`: (:route :checksum)
-- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo`: (:route :checksum)
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cr`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cub`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#cup-elsewhere`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/wrap/pending-wrap-cleared-by-cursor-motion#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3914,8 +3916,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T170856Z-8f32`, primary cold run of a paired acquisition, recorded 2026-11-28T17:08:56Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero`: (:route :checksum)
-- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#demo`: (:route :checksum)
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#sgr-zero`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/wrap/pending-wrap-survives-sgr#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3943,8 +3945,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T172124Z-0c4e`, primary cold run of a paired acquisition, recorded 2026-11-28T17:21:24Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites`: (:route :checksum)
-- Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo`: (:route :checksum)
+- Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#overwrites`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt100/wrap/decawm-reset-overwrites-last-column#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3972,9 +3974,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T163210Z-25c1`, primary cold run of a paired acquisition, recorded 2026-11-28T16:32:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: (:route :checksum)
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: (:route :checksum)
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: (:route :checksum)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4002,7 +4004,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T163210Z-25c1`, primary cold run of a paired acquisition, recorded 2026-11-28T16:32:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: (:route :checksum)
+- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4030,10 +4032,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T163210Z-25c1`, primary cold run of a paired acquisition, recorded 2026-11-28T16:32:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: (:route :checksum)
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#il`: (:route :checksum)
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dl`: (:route :checksum)
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: (:route :checksum)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#il`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dl`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4061,7 +4063,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T163210Z-25c1`, primary cold run of a paired acquisition, recorded 2026-11-28T16:32:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo`: (:route :checksum)
+- Note from test `dec-vt102/edit/il-dl-move-cursor-to-column-one#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4089,9 +4091,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155035Z-3d52`, primary cold run of a paired acquisition, recorded 2026-11-28T15:50:35Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines`: (:route :checksum)
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin`: (:route :checksum)
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: (:route :checksum)
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4119,9 +4121,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155035Z-3d52`, primary cold run of a paired acquisition, recorded 2026-11-28T15:50:35Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines`: (:route :checksum)
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin`: (:route :checksum)
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: (:route :checksum)
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4149,11 +4151,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T163210Z-25c1`, primary cold run of a paired acquisition, recorded 2026-11-28T16:32:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below`: (:route :checksum)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below`: (:route :checksum)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above`: (:route :checksum)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above`: (:route :checksum)
-- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`: (:route :checksum)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-below`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-below`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#il-above`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#dl-above`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/il-dl-ignored-outside-scrolling-region#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4181,9 +4183,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T163210Z-25c1`, primary cold run of a paired acquisition, recorded 2026-11-28T16:32:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: (:route :checksum)
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: (:route :checksum)
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: (:route :checksum)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4211,8 +4213,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T163210Z-25c1`, primary cold run of a paired acquisition, recorded 2026-11-28T16:32:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: (:route :checksum)
-- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: (:route :checksum)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4294,8 +4296,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T163210Z-25c1`, primary cold run of a paired acquisition, recorded 2026-11-28T16:32:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: (:route :checksum)
-- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: (:route :checksum)
+- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4377,8 +4379,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T164000Z-b3e2`, primary cold run of a paired acquisition, recorded 2026-11-28T16:40:00Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: (:route :decrqm)
-- Note from test `dec-vt102/reset/ris-resets-insert-mode#demo`: (:route :checksum)
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: Readback: mode report (DECRQM)
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4433,8 +4435,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T161510Z-48a5`, primary cold run of a paired acquisition, recorded 2026-11-28T16:15:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/edit/ich-zero-parameter-inserts-one#zero`: (:route :checksum)
-- Note from test `dec-vt220/edit/ich-zero-parameter-inserts-one#demo`: (:route :checksum)
+- Note from test `dec-vt220/edit/ich-zero-parameter-inserts-one#zero`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/edit/ich-zero-parameter-inserts-one#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4462,10 +4464,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155715Z-d404`, primary cold run of a paired acquisition, recorded 2026-11-28T15:57:15Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: (:route :checksum)
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: (:route :checksum)
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: (:route :checksum)
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#demo`: (:route :checksum)
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/decsed-skips-protected-cells#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4493,10 +4495,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T162301Z-2199`, primary cold run of a paired acquisition, recorded 2026-11-28T16:23:01Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: (:route :checksum)
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: (:route :checksum)
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: (:route :checksum)
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: (:route :checksum)
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4524,9 +4526,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T161510Z-48a5`, primary cold run of a paired acquisition, recorded 2026-11-28T16:15:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#el`: (:route :checksum)
-- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#ed`: (:route :checksum)
-- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#demo`: (:route :checksum)
+- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#el`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#ed`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/ed-and-el-ignore-protection#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4554,9 +4556,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T161510Z-48a5`, primary cold run of a paired acquisition, recorded 2026-11-28T16:15:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/erase/decsc-saves-protection-state#protection-restored`: (:route :checksum)
-- Note from test `dec-vt220/erase/decsc-saves-protection-state#erasable-restored`: (:route :checksum)
-- Note from test `dec-vt220/erase/decsc-saves-protection-state#demo`: (:route :checksum)
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#protection-restored`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#erasable-restored`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/decsc-saves-protection-state#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4611,7 +4613,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T161510Z-48a5`, primary cold run of a paired acquisition, recorded 2026-11-28T16:15:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/erase/ech-leaves-cursor-in-place#demo`: (:route :checksum)
+- Note from test `dec-vt220/erase/ech-leaves-cursor-in-place#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4639,8 +4641,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T161510Z-48a5`, primary cold run of a paired acquisition, recorded 2026-11-28T16:15:10Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/erase/ech-zero-parameter-erases-one#zero`: (:route :checksum)
-- Note from test `dec-vt220/erase/ech-zero-parameter-erases-one#demo`: (:route :checksum)
+- Note from test `dec-vt220/erase/ech-zero-parameter-erases-one#zero`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/erase/ech-zero-parameter-erases-one#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4702,7 +4704,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#origin-mode`: reprobed after DECSCL: level 4
 - Note from test `dec-vt220/level/decscl-performs-soft-reset#margins`: reprobed after DECSCL: level 4
-- Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: (:route :checksum); reprobed after DECSCL: level 4
+- Note from test `dec-vt220/level/decscl-performs-soft-reset#demo`: Readback: screen checksum (DECRQCRA); reprobed after DECSCL: level 4
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -5111,7 +5113,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T162301Z-2199`, primary cold run of a paired acquisition, recorded 2026-11-28T16:23:01Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/reset/decstr-keeps-cursor-position#demo`: (:route :checksum)
+- Note from test `dec-vt220/reset/decstr-keeps-cursor-position#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -5139,7 +5141,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T162301Z-2199`, primary cold run of a paired acquisition, recorded 2026-11-28T16:23:01Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo`: (:route :checksum)
+- Note from test `dec-vt220/reset/decstr-resets-origin-mode-and-margins#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -5197,8 +5199,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T162301Z-2199`, primary cold run of a paired acquisition, recorded 2026-11-28T16:23:01Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/reset/decstr-resets-insert-mode#overwrites`: (:route :checksum)
-- Note from test `dec-vt220/reset/decstr-resets-insert-mode#demo`: (:route :checksum)
+- Note from test `dec-vt220/reset/decstr-resets-insert-mode#overwrites`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/reset/decstr-resets-insert-mode#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -5228,9 +5230,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T162301Z-2199`, primary cold run of a paired acquisition, recorded 2026-11-28T16:23:01Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt220/reset/decstr-resets-character-attributes#protection`: (:route :checksum)
-- Note from test `dec-vt220/reset/decstr-resets-character-attributes#rendition`: (:route :checksum)
-- Note from test `dec-vt220/reset/decstr-resets-character-attributes#demo`: (:route :checksum)
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#protection`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#rendition`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt220/reset/decstr-resets-character-attributes#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -5316,9 +5318,9 @@ The picture has not been compared with an approved picture for this terminal.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 991e95eea589788dd460a2cb97ee50b5da96fa7945c7a883bdab66c666dcacff.
 - Note from test `dec-vt220/reset/decstr-resets-character-sets#demo`: no route: needs one of :grid
-- Note from test `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift`: (:route :glyph)
-- Note from test `dec-vt220/reset/decstr-resets-character-sets#g0-designation`: (:route :glyph)
-- Note from test `dec-vt220/reset/decstr-resets-character-sets#locking-shift`: (:route :glyph)
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#designation-and-shift`: Readback: glyph comparison
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#g0-designation`: Readback: glyph comparison
+- Note from test `dec-vt220/reset/decstr-resets-character-sets#locking-shift`: Readback: glyph comparison
 - Picture check for snapshot before-reset: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
 - Picture check for snapshot before-reset: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot after-reset: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
@@ -6026,10 +6028,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T152826Z-0e4b`, primary cold run of a paired acquisition, recorded 2026-11-28T15:28:26Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/edit/decic-inserts-columns#insert`: (:route :checksum)
-- Note from test `dec-vt420/edit/decic-inserts-columns#within-top-bottom-margins`: (:route :checksum)
-- Note from test `dec-vt420/edit/decic-inserts-columns#outside-margins-ignored`: (:route :checksum)
-- Note from test `dec-vt420/edit/decic-inserts-columns#demo`: (:route :checksum)
+- Note from test `dec-vt420/edit/decic-inserts-columns#insert`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/edit/decic-inserts-columns#within-top-bottom-margins`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/edit/decic-inserts-columns#outside-margins-ignored`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/edit/decic-inserts-columns#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6057,10 +6059,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T152826Z-0e4b`, primary cold run of a paired acquisition, recorded 2026-11-28T15:28:26Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/edit/decdc-deletes-columns#delete`: (:route :checksum)
-- Note from test `dec-vt420/edit/decdc-deletes-columns#within-top-bottom-margins`: (:route :checksum)
-- Note from test `dec-vt420/edit/decdc-deletes-columns#outside-margins-ignored`: (:route :checksum)
-- Note from test `dec-vt420/edit/decdc-deletes-columns#demo`: (:route :checksum)
+- Note from test `dec-vt420/edit/decdc-deletes-columns#delete`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/edit/decdc-deletes-columns#within-top-bottom-margins`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/edit/decdc-deletes-columns#outside-margins-ignored`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/edit/decdc-deletes-columns#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6225,8 +6227,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T153430Z-2c50`, primary cold run of a paired acquisition, recorded 2026-11-28T15:34:30Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/margins/declrmm-gates-left-right-margins#ignored-while-off`: (:route :checksum)
-- Note from test `dec-vt420/margins/declrmm-gates-left-right-margins#switching-off-clears`: (:route :checksum)
+- Note from test `dec-vt420/margins/declrmm-gates-left-right-margins#ignored-while-off`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/declrmm-gates-left-right-margins#switching-off-clears`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6254,7 +6256,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T153430Z-2c50`, primary cold run of a paired acquisition, recorded 2026-11-28T15:34:30Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins`: (:route :decrqss)
+- Note from test `dec-vt420/margins/decslrm-sets-left-and-right-margins#margins`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6309,9 +6311,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T153430Z-2c50`, primary cold run of a paired acquisition, recorded 2026-11-28T15:34:30Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/margins/decslrm-ignores-invalid-margins#reversed`: (:route :decrqss)
-- Note from test `dec-vt420/margins/decslrm-ignores-invalid-margins#single-column`: (:route :decrqss)
-- Note from test `dec-vt420/margins/decslrm-ignores-invalid-margins#wrap-unchanged`: (:route :checksum)
+- Note from test `dec-vt420/margins/decslrm-ignores-invalid-margins#reversed`: Readback: setting report (DECRQSS)
+- Note from test `dec-vt420/margins/decslrm-ignores-invalid-margins#single-column`: Readback: setting report (DECRQSS)
+- Note from test `dec-vt420/margins/decslrm-ignores-invalid-margins#wrap-unchanged`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6339,7 +6341,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T153430Z-2c50`, primary cold run of a paired acquisition, recorded 2026-11-28T15:34:30Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/margins/cup-honours-left-right-margins#counts-from-margins`: (:route :checksum)
+- Note from test `dec-vt420/margins/cup-honours-left-right-margins#counts-from-margins`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6367,7 +6369,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T153430Z-2c50`, primary cold run of a paired acquisition, recorded 2026-11-28T15:34:30Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/margins/decawm-wraps-at-right-margin#wraps`: (:route :checksum)
+- Note from test `dec-vt420/margins/decawm-wraps-at-right-margin#wraps`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6422,9 +6424,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T153430Z-2c50`, primary cold run of a paired acquisition, recorded 2026-11-28T15:34:30Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#index`: (:route :checksum)
-- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#line-feed`: (:route :checksum)
-- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#demo`: (:route :checksum)
+- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#index`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#line-feed`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6452,10 +6454,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155035Z-3d52`, primary cold run of a paired acquisition, recorded 2026-11-28T15:50:35Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#insert`: (:route :checksum)
-- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#delete`: (:route :checksum)
-- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#outside-ignored`: (:route :checksum)
-- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#demo`: (:route :checksum)
+- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#insert`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#delete`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#outside-ignored`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6483,10 +6485,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155035Z-3d52`, primary cold run of a paired acquisition, recorded 2026-11-28T15:50:35Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#insert`: (:route :checksum)
-- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#delete`: (:route :checksum)
-- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#outside-ignored`: (:route :checksum)
-- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#demo`: (:route :checksum)
+- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#insert`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#delete`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#outside-ignored`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6562,8 +6564,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155035Z-3d52`, primary cold run of a paired acquisition, recorded 2026-11-28T15:50:35Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/rectangles/deccra-copies-rectangle#copy`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/deccra-copies-rectangle#demo`: (:route :checksum)
+- Note from test `dec-vt420/rectangles/deccra-copies-rectangle#copy`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/deccra-copies-rectangle#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6591,8 +6593,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155035Z-3d52`, primary cold run of a paired acquisition, recorded 2026-11-28T15:50:35Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/rectangles/decfra-fills-rectangle#fill`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/decfra-fills-rectangle#demo`: (:route :checksum)
+- Note from test `dec-vt420/rectangles/decfra-fills-rectangle#fill`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/decfra-fills-rectangle#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6620,8 +6622,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155035Z-3d52`, primary cold run of a paired acquisition, recorded 2026-11-28T15:50:35Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/rectangles/decera-erases-rectangle#erase`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/decera-erases-rectangle#demo`: (:route :checksum)
+- Note from test `dec-vt420/rectangles/decera-erases-rectangle#erase`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/decera-erases-rectangle#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6649,8 +6651,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155715Z-d404`, primary cold run of a paired acquisition, recorded 2026-11-28T15:57:15Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/rectangles/decsera-skips-protected-cells#selective`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/decsera-skips-protected-cells#demo`: (:route :checksum)
+- Note from test `dec-vt420/rectangles/decsera-skips-protected-cells#selective`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/decsera-skips-protected-cells#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6680,10 +6682,10 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-29T014444Z-3209`, primary cold run of a paired acquisition, recorded 2026-11-29T01:44:44Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b9fb0d4f84335049b386c9eea663bbfade5b93c1b2d75a07794b052e0171fe6.
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: (:route :checksum)
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6713,9 +6715,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-29T014444Z-3209`, primary cold run of a paired acquisition, recorded 2026-11-29T01:44:44Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b9fb0d4f84335049b386c9eea663bbfade5b93c1b2d75a07794b052e0171fe6.
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: (:route :checksum)
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6743,9 +6745,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-29T014444Z-3209`, primary cold run of a paired acquisition, recorded 2026-11-29T01:44:44Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3850578d3bb72e9eb3d4fe28d8796b18dbc646b1`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 4b9fb0d4f84335049b386c9eea663bbfade5b93c1b2d75a07794b052e0171fe6.
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: (:route :checksum)
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: (:route :checksum)
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6827,8 +6829,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155715Z-d404`, primary cold run of a paired acquisition, recorded 2026-11-28T15:57:15Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#scrolls-at-right-margin`: (:route :checksum)
-- Note from test `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo`: (:route :checksum)
+- Note from test `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#scrolls-at-right-margin`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/scroll/decfi-scrolls-left-at-right-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6856,8 +6858,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T155715Z-d404`, primary cold run of a paired acquisition, recorded 2026-11-28T15:57:15Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#scrolls-at-left-margin`: (:route :checksum)
-- Note from test `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo`: (:route :checksum)
+- Note from test `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#scrolls-at-left-margin`: Readback: screen checksum (DECRQCRA)
+- Note from test `dec-vt420/scroll/decbi-scrolls-right-at-left-margin#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -7047,7 +7049,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T172124Z-0c4e`, primary cold run of a paired acquisition, recorded 2026-11-28T17:21:24Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`: (:route :checksum)
+- Note from test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -7858,8 +7860,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T173431Z-7f5b`, primary cold run of a paired acquisition, recorded 2026-11-28T17:34:31Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#stale-text-cleared`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#stale-text-cleared`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -7887,8 +7889,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T173431Z-7f5b`, primary cold run of a paired acquisition, recorded 2026-11-28T17:34:31Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#contents-return`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#contents-return`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -7916,8 +7918,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T173431Z-7f5b`, primary cold run of a paired acquisition, recorded 2026-11-28T17:34:31Z.
 - Terminal `xterm 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `41917a51e1816e26c4ee6df7e331f72a97c39b0e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment d2fc6e294fa4683053cd8cfa6e302f01575f12fe6118b22d72475d49cd0247f5.
-- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#left-empty`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#left-empty`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -8336,7 +8338,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 **Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
 
-The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
@@ -8344,7 +8346,36 @@ The **probe** records what the terminal said about itself when asked (its device
 
 The **scaled glyph class** row counts only the appearance checks on the eight UTF-8 xterm terminals, once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match is pixel for pixel in this profile, not a claim about DEC hardware. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status.
 
-### Headline set
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| xterm-terminal | 95.4% (249/261) | 97.4% (261/268) | 271 | 249 | 12 | 0 | 0 | 7 | 3 | 0 |
+| xterm-terminal (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt420 (own) | 100% (33/33) | 100% (33/33) | 35 | 33 | 0 | 0 | 0 | 0 | 2 | 0 |
+| dec-vt320 (own) | 78.9% (15/19) | 100% (19/19) | 19 | 15 | 4 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt220 (own) | 88.9% (24/27) | 90% (27/30) | 31 | 24 | 3 | 0 | 0 | 3 | 1 | 0 |
+| dec-vt102 (own) | 100% (15/15) | 100% (15/15) | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | 90.9% (50/55) | 96.5% (55/57) | 57 | 50 | 5 | 0 | 0 | 2 | 0 | 0 |
+| xterm (own) | — (7/7, n<10) | 100% (7/7) | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-mouse (own) | 100% (13/13) | 100% (13/13) | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-modified-keys (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc-52-clipboard (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-color-control (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-extended-sgr-color (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-alt-screen (own) | — (6/6, n<10) | 100% (6/6) | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-title (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-queries (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-winops (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | 100% (42/42) | 100% (42/42) | 42 | 42 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — (6/6, n<10) | 75% (6/8) | 8 | 6 | 0 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| scaled glyph class | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Verified-only set
 
 Statuses counted: verified.
 
@@ -8356,28 +8387,6 @@ Statuses counted: verified.
 | xterm-mouse (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-modified-keys (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | bracketed-paste (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-### Provisional set
-
-Statuses counted: verified, verified-provisional, draft.
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm-terminal | 80.4% (37/46) | 88.5% (46/52) | 54 | 37 | 9 | 0 | 0 | 6 | 2 | 0 |
-| xterm-terminal (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt420 (own) | — (1/1, n<10) | 100% (1/1) | 3 | 1 | 0 | 0 | 0 | 0 | 2 | 0 |
-| dec-vt320 (own) | — (0/4, n<10) | 100% (4/4) | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt220 (own) | — (3/6, n<10) | 66.7% (6/9) | 9 | 3 | 3 | 0 | 0 | 3 | 0 | 0 |
-| dec-vt102 (own) | — (7/7, n<10) | 100% (7/7) | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | — (5/7, n<10) | 87.5% (7/8) | 8 | 5 | 2 | 0 | 0 | 1 | 0 | 0 |
-| xterm (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-mouse (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-modified-keys (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| bracketed-paste (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-alt-screen (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-35 (own) | — (2/2, n<10) | 50% (2/4) | 4 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
-| dec-vt52 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| scaled glyph class | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 
