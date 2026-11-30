@@ -1,0 +1,42 @@
+ttest scorecard: xterm 412 against xterm-terminal
+run 2026-11-28T162301Z-2199  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               —                  —                    0     0     0     0     0     0     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               — (3/4, n<10)      66.7% (4/6)          6     3     1     0     0     2     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  dec-vt220 (own)              — (3/4, n<10)      66.7% (4/6)          6     3     1     0     0     2     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/edit/irm-inserts-written-characters        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  unobservable     ecma-35/designation/scs-into-g0-takes-effect-at-once Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cup-honours-origin-mode           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/decsc-saves-cursor-position       Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/reports/cpr-honours-origin-mode          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/wrap/decawm-pending-wrap                 Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/erase/decsel-skips-protected-cells       Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/level/decscl-pc-selects-reply-form       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/modes/dectcem-is-a-mode                  Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/modes/decnrcm-is-a-mode                  draft
+  unobservable     dec-vt220/rendering/dectcem-hides-cursor           draft
+  unobservable     dec-vt220/rendering/decdld-loads-custom-glyph      draft
+  pass             dec-vt220/reports/dsr-printer-status-answered      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reports/dsr-udk-status-answered          Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reports/dsr-keyboard-language-answered   Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reset/decstr-keeps-cursor-position       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/reset/decstr-resets-origin-mode-and-margins Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt220/reset/decstr-turns-autowrap-off          draft
+  pass             dec-vt220/reset/decstr-resets-insert-mode          draft
+  pass             dec-vt220/reset/decstr-resets-character-attributes draft
+  pass             dec-vt220/reset/decstr-resets-saved-cursor         Awaiting re-verification (recorded: verified-provisional)

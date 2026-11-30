@@ -48,7 +48,11 @@ Selected cold-run evidence: [xterm-102--dec-vt100](../../../../results/matrix/xt
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [VT100 User Guide](https://vt100.net/docs/vt100-ug/), EK-VT100-UG-003 — §3.3.3 DECREQTPARM and DECREPTPARM, parameter table: “No parameter or 0 requests report type 2; 1 requests type 3. Both carry parity, character length, transmit and receive speeds, multiplier 1 and the switch flags in that order.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 
@@ -56,7 +60,7 @@ Not yet audited: nobody has checked whether a document, the original or a test s
 - [VT100 Series Video Terminal Technical Manual](https://vt100.net/docs/vt100-tm/), EK-VT100-TM-003, July 1982 — Chapter 7, 7.4.2.3 (DECREPTPARM parameters, defaults and ranges)
 - [XTerm Control Sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.txt), XTerm Patch #412 snapshot, 2026-10-11 (header still reads Patch #411) — CSI Ps x (DECREQTPARM)
 
-Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

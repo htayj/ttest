@@ -1,0 +1,34 @@
+ttest scorecard: xterm 412 against xterm-terminal
+run 2026-11-28T155035Z-3d52  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               —                  —                    0     0     0     0     0     0     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               —                  —                    2     0     0     0     0     0     2     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  dec-vt420 (own)              —                  —                    2     0     0     0     0     0     2     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/edit/ich-inserts-blank-characters          Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/dch-deletes-characters                Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-homes-cursor              Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/il-stays-inside-scrolling-region    Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/dl-stays-inside-scrolling-region    Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/erase/decsed-skips-protected-cells       Awaiting re-verification (recorded: verified)
+  pass             dec-vt420/margins/ich-dch-stay-inside-margins      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/margins/il-dl-stay-inside-margins        Awaiting re-verification (recorded: verified-provisional)
+  not-applicable   dec-vt420/pages/np-moves-to-home-of-next-page      draft
+  not-applicable   dec-vt420/pages/pp-moves-to-home-of-preceding-page draft
+  pass             dec-vt420/rectangles/deccra-copies-rectangle       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/rectangles/decfra-fills-rectangle        Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/rectangles/decera-erases-rectangle       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/reports/decxcpr-reports-page             Awaiting re-verification (recorded: verified-provisional)

@@ -213,15 +213,25 @@
   :includes (:xterm-mouse :xterm-modified-keys :bracketed-paste :osc-52-clipboard
              :xterm-color-control :xterm-extended-sgr-color :xterm-alt-screen :xterm-title
              :xterm-queries :xterm-winops
-             (:ecma-35 :functions (SCS LS0 LS1 LS2 LS3 LS1R LS2R LS3R SS2 SS3))
              (:itu-t416-sgr-color :functions (SGR))
-             (:ecma-48 :functions (CUP CPR)))
+             (:ecma-48 :functions (CUP CPR))
+             (:ecma-35 :functions (SCS LS0 LS1 LS2 LS3 LS1R LS2R LS3R SS2 SS3)))
   :deviates (:dec-vt220 :dec-vt420)
   :adopts (:aixterm-bright-colors :dec-sixel :dec-regis)
-  :emulates (:dec-vt52 :dec-vt100 :dec-vt102 :dec-vt125 :dec-vt131 :dec-vt220 :dec-vt240
-             :dec-vt320 :dec-vt330-vt340 :dec-vt382 :dec-vt420 :dec-vt510 :dec-vt520 :tek-4014)
   :reference-impl (:subjects (:xterm-420 :xterm) :cross-check (:ghostty-vt))
   :sources ((:doc :ctlseqs :where "Secondary DA; Tertiary DA; CUP; Device Status Report, Ps = 6 (CPR)")))
+
+(standard :id :xterm-terminal :kind :profile :tier 3 :status :draft
+  :name "xterm, the terminal (default VT420 personality plus its own extensions)"
+  :summary "What a program written for xterm relies on: the VT420 it acts as by default, and xterm's own control functions, modes and protocols."
+  :includes ((:dec-vt420 :except (dec-vt220/reports/da2-reply-shape
+                                   dec-vt420/reports/da3-reports-unit-id))
+             :xterm)
+  :emulates (:dec-vt52 :dec-vt100 :dec-vt102 :dec-vt125 :dec-vt131 :dec-vt220 :dec-vt240
+             :dec-vt320 :dec-vt330-vt340 :dec-vt382 :dec-vt420 :dec-vt510 :dec-vt520 :tek-4014)
+  :notes "xterm's own secondary and tertiary device attributes replies (xterm/queries/da2-has-three-parameters, xterm/queries/da3-uses-zero-unit-id) take the place of the DEC ones, which are excluded on the VT420 edge."
+  :sources ((:doc :xterm-man :where "decTerminalID resource; the build default is vt420 (configure --with-terminal-id)")
+            (:doc :ctlseqs)))
 
 (standard :id :sunview-shelltool :kind :emulator :tier 3 :status :stub
   :name "Sun SunView shelltool / cmdtool (1986)"
@@ -376,6 +386,12 @@
              :kitty-remote-control :styled-underlines)
   :deviates (:xterm :ecma-48)
   :reference-impl (:subjects (:kitty) :cross-check (:ghostty-vt))
+  :sources ((:doc :kitty-doc)))
+
+(standard :id :kitty-terminal :kind :profile :tier 3 :status :stub
+  :name "kitty, the terminal"
+  :summary "What a program written for kitty relies on. Only kitty's own protocols are listed so far; its VT base is not yet audited."
+  :includes (:kitty)
   :sources ((:doc :kitty-doc)))
 
 (standard :id :ghostty :kind :emulator :tier 3 :status :stub

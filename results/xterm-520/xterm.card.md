@@ -4,9 +4,13 @@ xterm, the long-standing terminal for the X Window System, set to identify itsel
 
 The newest results recorded outcomes for 66 behaviours: 66 pass.
 
+<sub>Verification of the rules themselves: 16 verified; 50 awaiting re-verification.</sub>
+
 <sub>ttest scorecard · terminal `xterm-520` 412 · standard `xterm`</sub>
 
 Scope: declared claim.
+
+This card covers 66 of the 71 behaviours in [XTerm extensions (xterm-originated control functions, modes and protocols)](../../library/README.md#xterm). The other 5 have not been run on xterm acting as a VT520 for this card. The overview compares only this standard's own rules; this card covers all 7 of them.
 
 ## Summary
 
@@ -174,8 +178,8 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS); assumption not checked in this run
 
 </details>
 
@@ -198,8 +202,8 @@ A program can switch on underlining for whatever it writes next, until it switch
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS); assumption not checked in this run
 
 </details>
 
@@ -224,8 +228,8 @@ A program can make whatever it writes next blink, until it switches blinking off
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS); assumption not checked in this run
 
 </details>
 
@@ -248,8 +252,8 @@ A program can swap the text and background colours for whatever it writes next, 
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS); assumption not checked in this run
 
 </details>
 
@@ -274,9 +278,9 @@ A program can switch off bold, underline, blinking and reverse video all at once
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS); assumption not checked in this run
 
 </details>
 
@@ -301,11 +305,11 @@ A program can switch off just one style, such as underline, while keeping the ot
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: (:route :decrqss); assumption not checked in this run
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: (:route :decrqss); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS); assumption not checked in this run
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS); assumption not checked in this run
 
 </details>
 
@@ -347,8 +351,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T195626Z-e5d1`, primary cold run of a paired acquisition, recorded 2026-11-28T19:56:26Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6a886c82028d8168b26dcf60128458d9b32dd26b0bf6b1ea3e931efac2cf2175.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :glyph)
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :glyph)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -392,8 +396,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T195626Z-e5d1`, primary cold run of a paired acquisition, recorded 2026-11-28T19:56:26Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6a886c82028d8168b26dcf60128458d9b32dd26b0bf6b1ea3e931efac2cf2175.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :glyph)
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :glyph)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: glyph comparison
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: glyph comparison
 - Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -437,8 +441,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T195626Z-e5d1`, primary cold run of a paired acquisition, recorded 2026-11-28T19:56:26Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6a886c82028d8168b26dcf60128458d9b32dd26b0bf6b1ea3e931efac2cf2175.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :glyph)
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :glyph)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -482,8 +486,8 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-28T195626Z-e5d1`, primary cold run of a paired acquisition, recorded 2026-11-28T19:56:26Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6a886c82028d8168b26dcf60128458d9b32dd26b0bf6b1ea3e931efac2cf2175.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :glyph)
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :glyph)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: glyph comparison
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: glyph comparison
 - Note from test `ecma-35/designation/designation-survives-locking-shifts#demo`: checksum route cannot read U+2500
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -650,7 +654,7 @@ When a long command wraps onto a second line, deleting characters with backspace
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`: (:route :checksum)
+- Note from test `xterm/wrap/xtrevwrap-backspace-returns-to-wrapped-line#demo`: Readback: screen checksum (DECRQCRA)
 
 </details>
 
@@ -1381,8 +1385,8 @@ When a full-screen program switches to the second screen, that screen is wiped f
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#stale-text-cleared`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#stale-text-cleared`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1049-clears-alternate-screen-on-entry#demo`: Readback: screen checksum (DECRQCRA)
 
 </details>
 
@@ -1405,8 +1409,8 @@ While a full-screen program such as an editor runs on the second screen, the she
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#contents-return`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#contents-return`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1049-restores-normal-screen-on-exit#demo`: Readback: screen checksum (DECRQCRA)
 
 </details>
 
@@ -1429,8 +1433,8 @@ One of the ways to switch to the second screen wipes it on the way out. Whatever
 - Run `2026-11-16T011758Z-2605`, whole run, recorded 2026-11-16T01:17:58Z.
 - Terminal `xterm-520 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#left-empty`: (:route :checksum)
-- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#demo`: (:route :checksum)
+- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#left-empty`: Readback: screen checksum (DECRQCRA)
+- Note from test `xterm-alt-screen/alt-screen/1047-clears-alternate-screen-on-exit#demo`: Readback: screen checksum (DECRQCRA)
 
 </details>
 
@@ -1748,27 +1752,36 @@ A program can ask whether the terminal's window is open on the screen or shrunk 
 
 **Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
 
-The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
 The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
 
-### Headline set
+### Measured set
 
-Statuses counted: verified.
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm | 100% (16/16) | 100% (16/16) | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-mouse (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
-| xterm-modified-keys (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| bracketed-paste (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm | 100% (66/66) | 100% (66/66) | 66 | 66 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm (own) | — (7/7, n<10) | 100% (7/7) | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-mouse (own) | 100% (13/13) | 100% (13/13) | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-modified-keys (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bracketed-paste (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc-52-clipboard (own) | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-color-control (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-extended-sgr-color (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-alt-screen (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-title (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-queries (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm-winops (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-### Provisional set
+### Verified-only set
 
-Statuses counted: verified, verified-provisional, draft.
+Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|

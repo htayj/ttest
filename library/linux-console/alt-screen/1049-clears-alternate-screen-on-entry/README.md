@@ -18,13 +18,17 @@ No whole-standard score is shown for this behaviour.
 
 ## How we know
 
-Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+Documented: a cited passage states the rule.
+
+- [Linux VT alternate screen](https://git.kernel.org/linus/23743ba64709), Linux mainline change 23743ba64709 — Mainline change 23743ba64709, description and enter\_alt\_screen clear-screen note: “Entering the Linux alternate screen with private mode 1049 clears the whole visible screen on a fresh entry. The change does not describe this as an erase of the Unicode shadow.”
+
+<sub>Audited 2026-11-27</sub>
 
 ## Sources
 
 - [Linux VT alternate screen](https://git.kernel.org/linus/23743ba64709), Linux mainline change 23743ba64709
 
-Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

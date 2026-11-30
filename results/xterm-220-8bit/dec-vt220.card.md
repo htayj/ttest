@@ -4,9 +4,13 @@ xterm set to identify itself as a DEC VT220, in an 80×24 window, with UTF-8 dis
 
 The newest results recorded outcomes for 161 behaviours: 97 pass, 7 fail, 1 unsupported, 56 unobservable.
 
+<sub>Verification of the rules themselves: 1 verified-provisional; 133 awaiting re-verification; 27 draft.</sub>
+
 <sub>ttest scorecard · terminal `xterm-220-8bit` 412 · standard `dec-vt220`</sub>
 
 Scope: declared claim.
+
+This card covers 160 of the 162 behaviours in [DEC VT220 (DEC Level 2)](../../library/README.md#dec-vt220). The other 2 have not been run on xterm acting as an eight-bit VT220 for this card. The card has 161 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 
@@ -526,7 +530,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: no route: needs one of :grid, :checksum
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: (:route :cpr)
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -559,7 +563,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
 - Note from test `ecma-48/edit/dch-deletes-characters#by-count`: no route: needs one of :grid, :checksum
 - Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/dch-deletes-characters#demo`: (:route :cpr)
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -664,7 +668,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
 - Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: no route: needs one of :grid, :checksum
 - Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: (:route :cpr)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1050,8 +1054,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1079,8 +1083,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1110,8 +1114,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1139,8 +1143,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1170,9 +1174,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1202,11 +1206,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3637,7 +3641,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: no route: needs one of :grid, :checksum
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: (:route :cpr)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3665,7 +3669,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: (:route :cpr)
+- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3700,7 +3704,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: no route: needs one of :grid, :checksum
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#il`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dl`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: (:route :cpr)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3859,7 +3863,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: no route: needs one of :grid, :checksum
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: (:route :cpr)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3887,8 +3891,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: (:route :cpr)
-- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: (:route :cpr)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: Readback: cursor position report (CPR)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4060,7 +4064,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Run `2026-11-21T221141Z-bace`, primary cold run of a paired acquisition, recorded 2026-11-21T22:11:41Z.
 - Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 6e3995fff7652e02b782892b96d5a7a100b5248796056d63c25ced19cb2fb142.
-- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: (:route :decrqm) unavailable: DECRQM not answered; no route: needs one of :grid, :decrqm
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: Readback: mode report (DECRQM) unavailable: DECRQM not answered; no route: needs one of :grid, :decrqm
 - Note from test `dec-vt102/reset/ris-resets-insert-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -5007,7 +5011,7 @@ It depends on [“Switching the main character set”](#ecma-35-designation-scs-
 
 **Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
 
-The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
@@ -5015,7 +5019,29 @@ The **probe** records what the terminal said about itself when asked (its device
 
 The **by DEC level** tables count the same behaviours again, split by the DEC conformance level at which each first appears: Level 1 is the VT102, Level 2 the VT220, Level 3 the VT320, Level 4 the VT420 and Level 5 the VT520. The cumulative row adds the levels up. This terminal's device attributes claim Level 2; a row above that is marked *not claimed on the wire*. Passes on such a row show a terminal doing more than it claims; ttest reports that and draws no verdict from it.
 
-### Headline set
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| dec-vt220 | 92.4% (97/105) | 65.2% (105/161) | 161 | 97 | 7 | 0 | 1 | 56 | 0 | 0 |
+| dec-vt220 (own) | 86.4% (19/22) | 66.7% (22/33) | 33 | 19 | 3 | 0 | 0 | 11 | 0 | 0 |
+| dec-vt102 (own) | — (8/8, n<10) | 53.3% (8/15) | 15 | 8 | 0 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 (own) | 87.5% (35/40) | 71.4% (40/56) | 56 | 35 | 4 | 0 | 1 | 16 | 0 | 0 |
+| ecma-48 (own) | 100% (27/27) | 69.2% (27/39) | 39 | 27 | 0 | 0 | 0 | 12 | 0 | 0 |
+| ecma-35 (own) | — | 0% (0/8) | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| dec-vt52 (own) | — (8/8, n<10) | 80% (8/10) | 10 | 8 | 0 | 0 | 0 | 2 | 0 | 0 |
+
+**Measured set by DEC level**
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| L1 dec-vt102 | 94.0% (78/83) | 65.9% (83/126) | 126 | 78 | 4 | 0 | 1 | 43 | 0 | 0 |
+| L2 dec-vt220 | 86.4% (19/22) | 62.9% (22/35) | 35 | 19 | 3 | 0 | 0 | 13 | 0 | 0 |
+| cumulative L1–L2 | 92.4% (97/105) | 65.2% (105/161) | 161 | 97 | 7 | 0 | 1 | 56 | 0 | 0 |
+
+### Verified-only set
 
 Statuses counted: verified.
 
@@ -5024,34 +5050,13 @@ Statuses counted: verified.
 | dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt220 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-**Headline set by DEC level**
+**Verified-only set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cumulative L1–L2 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-### Provisional set
-
-Statuses counted: verified, verified-provisional, draft.
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 58.3% (7/12) | 42.9% (12/28) | 28 | 7 | 5 | 0 | 0 | 16 | 0 | 0 |
-| dec-vt220 (own) | — (1/4, n<10) | 44.4% (4/9) | 9 | 1 | 3 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt102 (own) | — (5/5, n<10) | 71.4% (5/7) | 7 | 5 | 0 | 0 | 0 | 2 | 0 | 0 |
-| dec-vt100 (own) | — (1/3, n<10) | 50% (3/6) | 6 | 1 | 2 | 0 | 0 | 3 | 0 | 0 |
-| ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
-| dec-vt52 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-
-**Provisional set by DEC level**
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (6/8, n<10) | 42.1% (8/19) | 19 | 6 | 2 | 0 | 0 | 11 | 0 | 0 |
-| L2 dec-vt220 | — (1/4, n<10) | 44.4% (4/9) | 9 | 1 | 3 | 0 | 0 | 5 | 0 | 0 |
-| cumulative L1–L2 | 58.3% (7/12) | 42.9% (12/28) | 28 | 7 | 5 | 0 | 0 | 16 | 0 | 0 |
 
 ### Where these results come from
 

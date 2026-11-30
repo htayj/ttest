@@ -44,7 +44,7 @@ Not yet audited: nobody has checked whether a document, the original or a test s
 
 - [wcwidth Specification](https://github.com/jquast/wcwidth/blob/cd984fb579b2dc07a1c0a72d1aabd74291263c90/docs/specs.rst), cd984fb579b2dc07a1c0a72d1aabd74291263c90; Unicode 18.0.0; MIT and Kuhn notices — Width of 2: Variation Selector 16
 
-Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 

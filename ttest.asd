@@ -110,6 +110,7 @@
                              (:file "bell-acme")
                              (:file "scorecard")
                              (:file "views")
+                             (:file "loans")
                              (:file "report")
                              (:file "pixels")
                              (:file "rgb-placement")

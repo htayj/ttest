@@ -4,17 +4,22 @@ probe: DA1 ?62;1;2;6;9;15;16;22;28;29c  DA2 >1;412;0c  XTVERSION XTerm(412)  geo
 wire claims (reported, not scored): DA1 ?62;1;2;6;9;15;16;22;28;29c (DEC Level 2)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt220                    —                  —                    0     0     0     0     0     0     0     0
-  dec-vt220 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt220                    97.8% (90/92)      69.7% (92/132)     132    90     2     0     0    40     0     0
+  dec-vt220 (own)              100% (18/18)       75% (18/24)         24    18     0     0     0     6     0     0
+  dec-vt102 (own)              — (3/3, n<10)      37.5% (3/8)          8     3     0     0     0     5     0     0
+  dec-vt100 (own)              94.4% (34/36)      73.5% (36/49)       49    34     2     0     0    13     0     0
+  ecma-48 (own)                100% (27/27)       69.2% (27/39)       39    27     0     0     0    12     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               — (8/8, n<10)      100% (8/8)           8     8     0     0     0     0     0     0
   by DEC level (DA1 claims Level 2)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
-  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
-  cumulative L1–L2             —                  —                    0     0     0     0     0     0     0     0
+  L1 dec-vt102                 97.3% (72/74)      69.8% (74/106)     106    72     2     0     0    32     0     0
+  L2 dec-vt220                 100% (18/18)       69.2% (18/26)       26    18     0     0     0     8     0     0
+  cumulative L1–L2             97.8% (90/92)      69.7% (92/132)     132    90     2     0     0    40     0     0
 
-provisional set (verified + verified-provisional + draft)
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   dec-vt220                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt220 (own)              —                  —                    0     0     0     0     0     0     0     0

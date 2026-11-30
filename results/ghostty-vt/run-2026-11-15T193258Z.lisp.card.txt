@@ -4,12 +4,12 @@ probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
 wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  bracketed-paste              —                  —                    0     0     0     0     0     0     0     0
-  bracketed-paste (own)        —                  —                    0     0     0     0     0     0     0     0
+  bracketed-paste              — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  bracketed-paste (own)        — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
 
-provisional set (verified + verified-provisional + draft)
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   bracketed-paste              —                  —                    0     0     0     0     0     0     0     0
   bracketed-paste (own)        —                  —                    0     0     0     0     0     0     0     0

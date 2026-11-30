@@ -4,7 +4,11 @@ The terminal-emulation library from the Ghostty project, driven directly by ttes
 
 The newest results recorded outcomes for 8 behaviours: 8 pass.
 
+<sub>Verification of the rules themselves: 4 awaiting re-verification; 4 draft.</sub>
+
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `ecma-35`</sub>
+
+This card covers all 8 behaviours in [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](../../library/README.md#ecma-35).
 
 ## Summary
 
@@ -78,8 +82,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :grid)
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -143,8 +147,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :grid)
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -208,8 +212,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :grid)
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :grid)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -273,8 +277,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :grid)
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :grid)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: screen grid
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -338,8 +342,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: (:route :grid)
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: (:route :grid)
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: screen grid
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -403,8 +407,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: (:route :grid)
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: (:route :grid)
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: screen grid
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -468,8 +472,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: (:route :grid)
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: (:route :grid)
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: screen grid
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -533,8 +537,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173946Z-d529`, reference run, recorded 2026-11-23T17:39:46Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: (:route :grid)
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: (:route :grid)
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: screen grid
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -545,13 +549,22 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 **Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
 
-The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
 The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
 
-### Headline set
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| ecma-35 | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Verified-only set
 
 Statuses counted: verified.
 
@@ -559,15 +572,6 @@ Statuses counted: verified.
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | ecma-35 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-### Provisional set
-
-Statuses counted: verified, verified-provisional, draft.
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-35 | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 
@@ -590,6 +594,5 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 
 </details>

@@ -1,0 +1,36 @@
+ttest scorecard: kitty 0.50.0 against kitty-terminal
+run 2026-11-28T204638Z-a71a  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?62;52;c  DA2 >1;4000;50c  XTVERSION kitty(0.50.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;52;c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               100% (11/11)       100% (11/11)        11    11     0     0     0     0     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) 100% (10/10)       100% (10/10)        10    10     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               100% (12/12)       85.7% (12/14)       14    12     0     0     0     2     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) 100% (11/11)       91.7% (11/12)       12    11     0     0     0     1     0     0
+  kitty-graphics-protocol (own) — (1/1, n<10)      50% (1/2)            2     1     0     0     0     1     0     0
+
+behaviours
+  unobservable     kitty-keyboard-protocol/keyboard/modifier-as-key   draft
+    Rows expected: 16. Stimuli admitted: 53. Stimuli proven delivered: 53. Rows matched: 14.
+  pass             kitty-keyboard-protocol/keyboard/modifier-mask     verified
+  pass             kitty-keyboard-protocol/keyboard/multi-pop         verified
+  pass             kitty-keyboard-protocol/keyboard/nested-stack      verified
+  pass             kitty-keyboard-protocol/keyboard/or-flags          verified
+  pass             kitty-keyboard-protocol/keyboard/pop-default-one   verified
+  pass             kitty-keyboard-protocol/keyboard/push-default-zero verified
+  pass             kitty-keyboard-protocol/keyboard/query-current-flags verified
+  pass             kitty-keyboard-protocol/keyboard/release-event     verified
+  pass             kitty-keyboard-protocol/keyboard/repeat-event      draft
+  pass             kitty-keyboard-protocol/keyboard/replace-flags     verified
+  pass             kitty-keyboard-protocol/keyboard/stack-underflow   verified
+  unobservable     kitty-graphics-protocol/graphics/opaque-rgb-placement draft
+  pass             kitty-graphics-protocol/graphics/query-rgb-replies verified

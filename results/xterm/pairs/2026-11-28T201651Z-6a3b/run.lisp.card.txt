@@ -1,0 +1,27 @@
+ttest scorecard: xterm 412 against xterm-terminal
+run 2026-11-28T201651Z-6a3b  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               —                  —                    0     0     0     0     0     0     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  dec-vt52 (own)               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+
+behaviours
+  pass             dec-vt52/cursor/esc-h-homes-cursor                 Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-y-addresses-line-and-column    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-y-ignores-out-of-range-values  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/cursor/esc-i-moves-cursor-up              Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/erase/esc-j-erases-to-end-of-screen       draft
+  pass             dec-vt52/erase/esc-k-erases-to-end-of-line         draft
+  pass             dec-vt52/modes/esc-less-than-returns-to-ansi-mode  Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/reports/esc-z-identifies-as-vt52          Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/scroll/esc-i-at-top-scrolls-down          Awaiting re-verification (recorded: verified-provisional)

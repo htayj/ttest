@@ -4,16 +4,20 @@ probe: DA1 ?62;1;2;6;9;15;16;22;28;29c  DA2 >1;412;0c  XTVERSION XTerm(412)  geo
 wire claims (reported, not scored): DA1 ?62;1;2;6;9;15;16;22;28;29c (DEC Level 2)
 routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt102                    —                  —                    0     0     0     0     0     0     0     0
-  dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt102                    97.3% (71/73)      69.5% (73/105)     106    71     2     0     0    32     1     0
+  dec-vt102 (own)              — (3/3, n<10)      37.5% (3/8)          9     3     0     0     0     5     1     0
+  dec-vt100 (own)              94.4% (34/36)      73.5% (36/49)       49    34     2     0     0    13     0     0
+  ecma-48 (own)                100% (26/26)       72.2% (26/36)       36    26     0     0     0    10     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               — (8/8, n<10)      100% (8/8)           8     8     0     0     0     0     0     0
   by DEC level (DA1 claims Level 2)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
-  cumulative L1                —                  —                    0     0     0     0     0     0     0     0
+  L1 dec-vt102                 97.3% (71/73)      69.5% (73/105)     106    71     2     0     0    32     1     0
+  cumulative L1                97.3% (71/73)      69.5% (73/105)     106    71     2     0     0    32     1     0
 
-provisional set (verified + verified-provisional + draft)
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   dec-vt102                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0

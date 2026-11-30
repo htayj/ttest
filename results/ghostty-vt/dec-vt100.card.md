@@ -4,9 +4,13 @@ The terminal-emulation library from the Ghostty project, driven directly by ttes
 
 The newest results recorded outcomes for 108 behaviours: 85 pass, 14 fail, 2 unsupported, 7 unobservable.
 
+<sub>Verification of the rules themselves: 96 awaiting re-verification; 12 draft.</sub>
+
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt100`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
+
+This card covers 107 of the 109 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 2 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 108 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 
@@ -1629,8 +1633,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1694,8 +1698,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1761,8 +1765,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 - Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
 
 </details>
@@ -1826,8 +1830,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1893,9 +1897,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS); No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 - Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
 
 </details>
@@ -1955,11 +1959,11 @@ A program can switch off just one style, such as underline, while keeping the ot
 - Run `2026-11-15T222121Z-c8dd`, whole run, recorded 2026-11-15T22:21:21Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-24`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-25`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-27`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -2277,8 +2281,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :grid)
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2342,8 +2346,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :grid)
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2407,8 +2411,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :grid)
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :grid)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2472,8 +2476,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :grid)
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :grid)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: screen grid
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2537,8 +2541,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: (:route :grid)
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: (:route :grid)
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: screen grid
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2602,8 +2606,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: (:route :grid)
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: (:route :grid)
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: screen grid
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2667,8 +2671,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: (:route :grid)
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: (:route :grid)
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: screen grid
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -2732,8 +2736,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: (:route :grid)
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: (:route :grid)
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: screen grid
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3495,8 +3499,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: (:route :grid)
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: (:route :grid)
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3560,8 +3564,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: (:route :grid)
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: (:route :grid)
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4383,9 +4387,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T212953Z-5709`, primary cold run of a paired acquisition, recorded 2026-11-28T21:29:53Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: (:route :grid-attributes)
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: (:route :grid-attributes)
-- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: (:route :grid-attributes)
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-blink`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-reverse`: Readback: screen grid attributes
+- Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#restores-plain`: Readback: screen grid attributes
 - Note from test `dec-vt100/cursor/decsc-saves-graphic-rendition#demo`: No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 - Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
 
@@ -4450,8 +4454,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-23T173900Z-2d00`, reference run, recorded 2026-11-23T17:39:00Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `9903a6fe422b09367536496bc3ab26b87272c7cf`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: (:route :grid)
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: (:route :grid)
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6769,8 +6773,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T212953Z-5709`, primary cold run of a paired acquisition, recorded 2026-11-28T21:29:53Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: (:route :grid-attributes)
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: (:route :grid-attributes)
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 - Picture check for snapshot default: visual-unconfirmed (No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.).
 
@@ -6835,8 +6839,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T212953Z-5709`, primary cold run of a paired acquisition, recorded 2026-11-28T21:29:53Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: (:route :grid-attributes)
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: (:route :grid-attributes)
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6900,8 +6904,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-28T212953Z-5709`, primary cold run of a paired acquisition, recorded 2026-11-28T21:29:53Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: (:route :grid-attributes)
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: (:route :grid-attributes)
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -7227,13 +7231,25 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 **Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
 
-The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
 The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
 
-### Headline set
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| dec-vt100 | 84.2% (85/101) | 93.5% (101/108) | 108 | 85 | 14 | 0 | 2 | 7 | 0 | 0 |
+| dec-vt100 (own) | 86.5% (45/52) | 91.2% (52/57) | 57 | 45 | 6 | 0 | 1 | 5 | 0 | 0 |
+| ecma-48 (own) | 97.0% (32/33) | 100% (33/33) | 33 | 32 | 1 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
+
+### Verified-only set
 
 Statuses counted: verified.
 
@@ -7241,17 +7257,6 @@ Statuses counted: verified.
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | dec-vt100 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt100 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-### Provisional set
-
-Statuses counted: verified, verified-provisional, draft.
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | — (6/9, n<10) | 75% (9/12) | 12 | 6 | 3 | 0 | 0 | 3 | 0 | 0 |
-| dec-vt100 (own) | — (2/3, n<10) | 50% (3/6) | 6 | 2 | 1 | 0 | 0 | 3 | 0 | 0 |
-| ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 
@@ -7274,7 +7279,6 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-23T173900Z-2d00`: reference run · no level limit · 102 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
@@ -7290,7 +7294,6 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - Run `2026-11-15T222121Z-c8dd`: whole run · no level limit · 1 behaviour
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
@@ -7306,6 +7309,5 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 
 </details>

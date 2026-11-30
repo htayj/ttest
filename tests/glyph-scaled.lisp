@@ -1205,7 +1205,8 @@
          (row (list :id (t::result-behaviour-id result) :outcome :unobservable :results (list result))))
     (push row (getf score :behaviours))
     (let ((markdown (scorecard-markdown-of score)))
-      (true (search "This run recorded outcomes for 10 behaviours: 6 pass, 3 fail, 1 unobservable." markdown))
+      (true (search "This run counted 10 behaviours: 6 pass, 3 fail, 1 unobservable. 1 more has only an observation the card does not score and is not counted." markdown))
+      (true (search "| ❔ unobservable<sub> · not counted: only an observation the card does not score</sub> |" markdown))
       (true (search "Not scored: this comparison is observational" markdown)))))
 
 (defparameter *scaled-test-xterm-subjects*

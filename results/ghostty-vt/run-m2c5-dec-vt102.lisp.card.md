@@ -4,6 +4,8 @@ The terminal-emulation library from the Ghostty project, driven directly by ttes
 
 This run recorded outcomes for 110 behaviours: 87 pass, 14 fail, 1 unsupported, 8 unobservable.
 
+<sub>Verification of the rules themselves: 106 awaiting re-verification; 4 draft.</sub>
+
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt102`</sub>
 
 ## Summary
@@ -872,9 +874,9 @@ A program can delete a given number of characters at the cursor, pulling the res
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: (:route :grid)
-- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: (:route :grid)
-- Note from test `ecma-48/edit/dch-deletes-characters#demo`: (:route :grid)
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: screen grid
 
 </details>
 
@@ -1049,9 +1051,9 @@ A terminal can be switched between overwriting text, like a typewriter, and inse
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: (:route :grid)
-- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: (:route :grid)
-- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: (:route :grid)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen grid
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen grid
+- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: screen grid
 
 </details>
 
@@ -1748,8 +1750,8 @@ A program can switch on bold (or brighter) text for whatever it writes next, unt
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#sets-bold`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-one-selects-bold#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -1808,8 +1810,8 @@ A program can switch on underlining for whatever it writes next, until it switch
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#sets-underline`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-four-selects-underline#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -1868,8 +1870,8 @@ A program can make whatever it writes next blink, until it switches blinking off
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#sets-blink`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-five-selects-blink#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -1928,8 +1930,8 @@ A program can swap the text and background colours for whatever it writes next, 
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-seven-selects-negative-image#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -1988,9 +1990,9 @@ A program can switch off bold, underline, blinking and reverse video all at once
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: (:route :decrqss)
-- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: (:route :decrqss)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#no-parameter`: Readback: setting report (DECRQSS)
+- Note from test `ecma-48/sgr/sgr-zero-cancels-all-renditions#demo`: Readback: setting report (DECRQSS)
 
 </details>
 
@@ -2286,8 +2288,8 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :grid)
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
 
 </details>
 
@@ -2346,8 +2348,8 @@ The second character-set slot, G1, can be loaded with a set such as line drawing
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :grid)
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :grid)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: screen grid
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: screen grid
 
 </details>
 
@@ -2406,8 +2408,8 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :grid)
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :grid)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
 
 </details>
 
@@ -2466,8 +2468,8 @@ Flipping back and forth between the two character-set slots does not empty them:
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :grid)
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :grid)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: screen grid
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: screen grid
 
 </details>
 
@@ -3194,8 +3196,8 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: (:route :grid)
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: (:route :grid)
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: screen grid
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: screen grid
 
 </details>
 
@@ -3254,7 +3256,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: (:route :grid)
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid
 
 </details>
 
@@ -4075,8 +4077,8 @@ The terminal also remembers which character set is in use when a program saves t
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: (:route :grid)
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: (:route :grid)
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: screen grid
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: screen grid
 
 </details>
 
@@ -6171,9 +6173,9 @@ A program can ask the terminal to delete characters at the cursor and pull the r
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: (:route :grid)
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: (:route :grid)
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: Readback: screen grid
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: Readback: screen grid
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: screen grid
 
 </details>
 
@@ -6232,7 +6234,7 @@ When a program deletes characters at the cursor, the rest of the line slides lef
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: Readback: screen grid
 
 </details>
 
@@ -6298,8 +6300,8 @@ Commands that delete characters, insert lines or delete lines take a count. DEC 
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: (:route :grid)
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: (:route :grid)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: Readback: screen grid
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: Readback: screen grid
 
 </details>
 
@@ -6590,9 +6592,9 @@ In insert mode, each new character pushes the rest of its line one place to the 
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: (:route :grid)
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: (:route :grid)
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: (:route :grid)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: Readback: screen grid
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: Readback: screen grid
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: screen grid
 
 </details>
 
@@ -6651,8 +6653,8 @@ In insert mode the terminal makes room for each new character, but the cursor st
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: (:route :grid)
-- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: (:route :grid)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: Readback: screen grid
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: Readback: screen grid
 
 </details>
 
@@ -6711,7 +6713,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 - Run `2026-11-15T225943Z-f4f4`, whole run, recorded 2026-11-15T22:59:43Z.
 - Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `739002e51c7d18af34dbd8ac1d17d20ea6d653ab`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: (:route :grid)
+- Note from test `dec-vt102/reset/ris-resets-insert-mode#replace-after-reset`: Readback: screen grid
 
 </details>
 
@@ -6721,7 +6723,7 @@ A full reset puts the terminal back to how it was when it was switched on. Inser
 
 **Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
 
-The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
@@ -6729,7 +6731,27 @@ The **probe** records what the terminal said about itself when asked (its device
 
 The **by DEC level** tables count the same behaviours again, split by the DEC conformance level at which each first appears: Level 1 is the VT102, Level 2 the VT220, Level 3 the VT320, Level 4 the VT420 and Level 5 the VT520. The cumulative row adds the levels up. This terminal's device attributes claim Level 2; a row above that is marked *not claimed on the wire*. Passes on such a row show a terminal doing more than it claims; ttest reports that and draws no verdict from it.
 
-### Headline set
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| dec-vt102 | 85.3% (87/102) | 92.7% (102/110) | 110 | 87 | 14 | 0 | 1 | 8 | 0 | 0 |
+| dec-vt102 (own) | 81.8% (9/11) | 100% (11/11) | 11 | 9 | 2 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | 90.7% (39/43) | 87.8% (43/49) | 49 | 39 | 4 | 0 | 0 | 6 | 0 | 0 |
+| ecma-48 (own) | 97.2% (35/36) | 100% (36/36) | 36 | 35 | 1 | 0 | 0 | 0 | 0 | 0 |
+| ecma-35 (own) | — (4/4, n<10) | 100% (4/4) | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
+
+**Measured set by DEC level**
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| L1 dec-vt102 | 85.3% (87/102) | 92.7% (102/110) | 110 | 87 | 14 | 0 | 1 | 8 | 0 | 0 |
+| cumulative L1 | 85.3% (87/102) | 92.7% (102/110) | 110 | 87 | 14 | 0 | 1 | 8 | 0 | 0 |
+
+### Verified-only set
 
 Statuses counted: verified.
 
@@ -6738,29 +6760,12 @@ Statuses counted: verified.
 | dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-**Headline set by DEC level**
+**Verified-only set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cumulative L1 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-### Provisional set
-
-Statuses counted: verified, verified-provisional, draft.
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | — (1/4, n<10) | 100% (4/4) | 4 | 1 | 3 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt102 (own) | — (1/2, n<10) | 100% (2/2) | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt52 (own) | — (0/2, n<10) | 100% (2/2) | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-
-**Provisional set by DEC level**
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — (1/4, n<10) | 100% (4/4) | 4 | 1 | 3 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1 | — (1/4, n<10) | 100% (4/4) | 4 | 1 | 3 | 0 | 0 | 0 | 0 | 0 |
 
 ### Probe
 
@@ -6791,7 +6796,6 @@ Statuses counted: verified, verified-provisional, draft.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 
 ### Known-gap ratchet
 

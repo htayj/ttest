@@ -1,6 +1,6 @@
 # Cold-run matrix
 
-Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
 
 Each row records a selected case on two cold runs. Selections overlap and may include prerequisites. A declared ratchet selection is not necessarily a whole-standard comparison: a partial run can omit cases from the known file, or there may be no known file for that subject and standard. Proven prerequisite blocks are listed separately for each replay. Missing or blocked cases are not passes.
 
@@ -61,6 +61,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [kitty--kitty](kitty--kitty.md)
 - [kitty--kitty-graphics-protocol](kitty--kitty-graphics-protocol.md)
 - [kitty--kitty-keyboard-protocol](kitty--kitty-keyboard-protocol.md)
+- [kitty--kitty-terminal](kitty--kitty-terminal.md)
 - [kitty--osc8-hyperlinks](kitty--osc8-hyperlinks.md)
 - [kitty--synchronized-output-2026](kitty--synchronized-output-2026.md)
 - [kitty--terminal-unicode-core](kitty--terminal-unicode-core.md)
@@ -117,6 +118,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [xterm--xterm](xterm--xterm.md)
 - [xterm--xterm-modified-keys](xterm--xterm-modified-keys.md)
 - [xterm--xterm-mouse](xterm--xterm-mouse.md)
+- [xterm--xterm-terminal](xterm--xterm-terminal.md)
 - [xterm-102--bracketed-paste](xterm-102--bracketed-paste.md)
 - [xterm-102--dec-vt100](xterm-102--dec-vt100.md)
 - [xterm-102--dec-vt102](xterm-102--dec-vt102.md)

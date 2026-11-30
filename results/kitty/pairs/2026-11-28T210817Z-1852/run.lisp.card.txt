@@ -1,0 +1,23 @@
+ttest scorecard: kitty 0.50.0 against kitty-terminal
+run 2026-11-28T210817Z-1852  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?62;52;c  DA2 >1;4000;50c  XTVERSION kitty(0.50.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;52;c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               — (2/3, n<10)      100% (3/3)           3     2     1     0     0     0     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-keyboard-protocol (own) — (2/3, n<10)      100% (3/3)           3     2     1     0     0     0     0     0
+
+behaviours
+  pass             kitty-keyboard-protocol/keyboard/functional-key-table verified
+  pass             kitty-keyboard-protocol/keyboard/independent-screen-stacks verified
+  fail             kitty-keyboard-protocol/keyboard/keypad-distinct-identity draft
+    Rows expected: 18. Stimuli admitted: 102. Stimuli proven delivered: 102. Rows matched: 0.

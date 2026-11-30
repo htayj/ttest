@@ -4,9 +4,13 @@ xterm, the long-standing terminal for the X Window System, set to identify itsel
 
 The newest results recorded outcomes for 127 behaviours: 81 pass, 6 fail, 40 unobservable.
 
+<sub>Verification of the rules themselves: 108 awaiting re-verification; 19 draft.</sub>
+
 <sub>ttest scorecard · terminal `xterm-102` 412 · standard `dec-vt102`</sub>
 
 Scope: declared claim.
+
+This card covers 125 of the 127 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 2 have not been run on xterm acting as a VT102 for this card. The card has 127 recorded outcomes in all, including 2 for behaviours outside this standard.
 
 ## Summary
 
@@ -492,7 +496,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
 - Note from test `ecma-48/edit/dch-deletes-characters#by-count`: no route: needs one of :grid, :checksum
 - Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/dch-deletes-characters#demo`: (:route :cpr)
+- Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -597,7 +601,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
 - Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: no route: needs one of :grid, :checksum
 - Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: (:route :cpr)
+- Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1282,8 +1286,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: (:route :glyph)
-- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: (:route :glyph)
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: glyph comparison
+- Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: glyph comparison
 
 </details>
 
@@ -1321,8 +1325,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: (:route :glyph)
-- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: (:route :glyph)
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so`: Readback: glyph comparison
+- Note from test `ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so`: Readback: glyph comparison
 
 </details>
 
@@ -1360,8 +1364,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: (:route :glyph)
-- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: (:route :glyph)
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: glyph comparison
+- Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: glyph comparison
 
 </details>
 
@@ -1399,8 +1403,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: (:route :glyph)
-- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: (:route :glyph)
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#after-several-shifts`: Readback: glyph comparison
+- Note from test `ecma-35/designation/designation-survives-locking-shifts#until-redesignated`: Readback: glyph comparison
 
 </details>
 
@@ -1444,8 +1448,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-28T175340Z-59ad`, primary cold run of a paired acquisition, recorded 2026-11-28T17:53:40Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 9cdac41c9db50ff03b345bc71a872c8c49f8d12524b6978699e19dbabd622a55.
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1489,8 +1493,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-28T175340Z-59ad`, primary cold run of a paired acquisition, recorded 2026-11-28T17:53:40Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 9cdac41c9db50ff03b345bc71a872c8c49f8d12524b6978699e19dbabd622a55.
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: (:route :glyph)
-- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: (:route :glyph)
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: glyph comparison
+- Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1523,7 +1527,7 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: (:route :glyph)
+- Note from test `ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored`: Readback: glyph comparison
 
 </details>
 
@@ -1556,7 +1560,7 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: (:route :glyph)
+- Note from test `ecma-35/invocation/ss3-invokes-g3-for-one-character#scored`: Readback: glyph comparison
 
 </details>
 
@@ -1898,8 +1902,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: (:route :glyph)
-- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: (:route :glyph)
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: glyph comparison
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: glyph comparison
 
 </details>
 
@@ -1943,8 +1947,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-28T175340Z-59ad`, primary cold run of a paired acquisition, recorded 2026-11-28T17:53:40Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 9cdac41c9db50ff03b345bc71a872c8c49f8d12524b6978699e19dbabd622a55.
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: (:route :glyph)
-- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: (:route :glyph)
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: glyph comparison
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: glyph comparison
 
 </details>
 
@@ -2364,8 +2368,8 @@ This checks which character the terminal chose to draw, by comparing against the
 - Run `2026-11-23T153359Z-28e3`, primary cold run of a paired acquisition, recorded 2026-11-23T15:33:59Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b0babbe8219c152813684cffed2ad5096345490d4564a5536f2f3c80573b362d.
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: (:route :glyph)
-- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: (:route :glyph)
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: glyph comparison
+- Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: glyph comparison
 
 </details>
 
@@ -2869,7 +2873,7 @@ The same ABCDEFGH text is drawn on two rows. The lower row uses double-width let
 - Run `2026-11-28T054351Z-cf12`, primary cold run of a paired acquisition, recorded 2026-11-28T05:43:51Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7ac4f925278a6bd9671d235d21a92681c4836968`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 9cdac41c9db50ff03b345bc71a872c8c49f8d12524b6978699e19dbabd622a55.
-- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: glyph route decided pass (counted in the scaled glyph class); (:route :glyph-scaled)
+- Note from test `dec-vt100/rendering/decdwl-doubles-glyph-width#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
 
 </details>
 
@@ -2900,7 +2904,7 @@ A top half and bottom half of the same letters are written on adjacent rows. Tog
 - Run `2026-11-28T054351Z-cf12`, primary cold run of a paired acquisition, recorded 2026-11-28T05:43:51Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `7ac4f925278a6bd9671d235d21a92681c4836968`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 9cdac41c9db50ff03b345bc71a872c8c49f8d12524b6978699e19dbabd622a55.
-- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: glyph route decided pass (counted in the scaled glyph class); (:route :glyph-scaled)
+- Note from test `dec-vt100/rendering/decdhl-draws-two-halves#glyph`: glyph route decided pass (counted in the scaled glyph class); Readback: scaled glyph comparison
 
 </details>
 
@@ -3619,7 +3623,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#past-line-end`: no route: needs one of :grid, :checksum
 - Note from test `dec-vt102/edit/dch-clamps-at-line-end#near-right-edge`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: (:route :cpr)
+- Note from test `dec-vt102/edit/dch-clamps-at-line-end#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3647,7 +3651,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: (:route :cpr)
+- Note from test `dec-vt102/edit/dch-leaves-cursor-in-place#mid-line`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3682,7 +3686,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dch`: no route: needs one of :grid, :checksum
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#il`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#dl`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: (:route :cpr)
+- Note from test `dec-vt102/edit/dch-il-dl-zero-means-one#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3841,7 +3845,7 @@ The picture has not been compared with an approved picture for this terminal.
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#at-right-edge`: no route: needs one of :grid, :checksum
 - Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#full-line`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: (:route :cpr)
+- Note from test `dec-vt102/edit/irm-drops-characters-past-right-edge#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3869,8 +3873,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 - Run `2026-11-21T191124Z-f6db`, primary cold run of a paired acquisition, recorded 2026-11-21T19:11:24Z, level limit 1.
 - Terminal `xterm-102 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
 - Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 50e8704b85afeb4373d0077fe4ccf63e7ad4b52a9938f453279c3ce9d3b65d37.
-- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: (:route :cpr)
-- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: (:route :cpr)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#advance`: Readback: cursor position report (CPR)
+- Note from test `dec-vt102/edit/irm-cursor-advances-as-in-replace#last-column`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4054,7 +4058,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 **Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
 
-The **headline set** counts only behaviours whose sources have been checked and verified; the **provisional set** also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
 
 Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
 
@@ -4064,7 +4068,29 @@ The **by DEC level** tables count the same behaviours again, split by the DEC co
 
 The **scaled glyph class** row counts only the appearance checks on the eight UTF-8 xterm terminals, once per behaviour. Enlargement checks compare the letters with the pinned DejaVu Sans Mono drawn twice as wide, or twice as wide and tall. Restore checks first witness a double-width row and then compare its final letters with the normal-width font and an in-frame control. A match is pixel for pixel in this profile, not a claim about DEC hardware. It never counts as a prerequisite for another behaviour and never supports a behaviour's verified status.
 
-### Headline set
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| dec-vt102 | 93.1% (81/87) | 68.5% (87/127) | 127 | 81 | 6 | 0 | 0 | 40 | 0 | 0 |
+| dec-vt102 (own) | — (9/9, n<10) | 56.3% (9/16) | 16 | 9 | 0 | 0 | 0 | 7 | 0 | 0 |
+| dec-vt100 (own) | 90.7% (39/43) | 76.8% (43/56) | 56 | 39 | 4 | 0 | 0 | 13 | 0 | 0 |
+| ecma-48 (own) | 100% (21/21) | 56.8% (21/37) | 37 | 21 | 0 | 0 | 0 | 16 | 0 | 0 |
+| ecma-35 (own) | — (4/6, n<10) | 75% (6/8) | 8 | 4 | 2 | 0 | 0 | 2 | 0 | 0 |
+| dec-vt52 (own) | — (8/8, n<10) | 80% (8/10) | 10 | 8 | 0 | 0 | 0 | 2 | 0 | 0 |
+| scaled glyph class | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Measured set by DEC level**
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| L1 dec-vt102 | 93.1% (81/87) | 69.0% (87/126) | 126 | 81 | 6 | 0 | 0 | 39 | 0 | 0 |
+| L2 dec-vt220 (not claimed on the wire) | — | 0% (0/1) | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| cumulative L1–L2 | 93.1% (81/87) | 68.5% (87/127) | 127 | 81 | 6 | 0 | 0 | 40 | 0 | 0 |
+
+### Verified-only set
 
 Statuses counted: verified.
 
@@ -4073,34 +4099,13 @@ Statuses counted: verified.
 | dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt102 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-**Headline set by DEC level**
+**Verified-only set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 (not claimed on the wire) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cumulative L1–L2 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-### Provisional set
-
-Statuses counted: verified, verified-provisional, draft.
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 66.7% (8/12) | 63.2% (12/19) | 19 | 8 | 4 | 0 | 0 | 7 | 0 | 0 |
-| dec-vt102 (own) | — (5/5, n<10) | 71.4% (5/7) | 7 | 5 | 0 | 0 | 0 | 2 | 0 | 0 |
-| dec-vt100 (own) | — (3/5, n<10) | 83.3% (5/6) | 6 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
-| ecma-35 (own) | — (0/2, n<10) | 50% (2/4) | 4 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
-| dec-vt52 (own) | — | 0% (0/2) | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| scaled glyph class | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-**Provisional set by DEC level**
-
-| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
-|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 66.7% (8/12) | 63.2% (12/19) | 19 | 8 | 4 | 0 | 0 | 7 | 0 | 0 |
-| L2 dec-vt220 (not claimed on the wire) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L2 | 66.7% (8/12) | 63.2% (12/19) | 19 | 8 | 4 | 0 | 0 | 7 | 0 | 0 |
 
 ### Where these results come from
 

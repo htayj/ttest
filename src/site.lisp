@@ -7,7 +7,9 @@
 (defparameter *site-navigation*
   '((:overview "Overview" (:overview))
     (:library "Library" (:library))
-    (:standards "Standards" (:standards))))
+    (:standards "Standards" (:standards))
+    (:terminals "Terminals" (:made-of))
+    (:gaps "Gaps" (:gaps))))
 
 (defparameter *site-css* "
 :root {
@@ -251,9 +253,43 @@ table.matrix { width: auto; border-collapse: separate; border-spacing: 0; font-s
 .score-low { background: var(--fail-bg); color: var(--fail-fg); }
 .score-small { background: var(--other-bg); color: var(--other-fg); }
 .score-none { color: var(--muted); }
+.matrix .part { position: relative; }
+.matrix .part::before, .matrix .part::after {
+  content: \"\";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: currentColor;
+  pointer-events: none;
+}
+.matrix .part::before { width: 100%; opacity: 0.15; }
+.matrix .part::after { width: var(--measured); opacity: 0.6; }
+.part-0 { --measured: 3%; }
+.part-1 { --measured: 10%; }
+.part-2 { --measured: 20%; }
+.part-3 { --measured: 30%; }
+.part-4 { --measured: 40%; }
+.part-5 { --measured: 50%; }
+.part-6 { --measured: 60%; }
+.part-7 { --measured: 70%; }
+.part-8 { --measured: 80%; }
+.part-9 { --measured: 90%; }
+.matrix .count { display: block; min-width: 2.5rem; padding: 0.3rem 0.4rem; font-variant-numeric: tabular-nums; }
+table.made-of th.num { white-space: normal; width: 4.5rem; }
+table.made-of td:first-child { min-width: 10rem; }
+table.gaps td:first-child { width: 50%; }
+table.gaps code { white-space: normal; overflow-wrap: anywhere; }
+table.gaps .terminal { white-space: nowrap; }
 
 @media (max-width: 40rem) {
   .matrix tbody th { min-width: 7rem; max-width: 8.5rem; font-size: 0.85rem; }
+  table.gaps thead { display: none; }
+  table.gaps tr { display: block; padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--border); }
+  table.gaps tbody tr:last-child { border-bottom: none; }
+  table.gaps td, table.gaps td:first-child { display: block; width: auto; padding: 0.1rem 0; border-bottom: none; }
+  table.gaps td:nth-child(2)::before { content: \"Passes: \"; font-weight: 600; }
+  table.gaps td:nth-child(3)::before { content: \"Fails or lacks it: \"; font-weight: 600; }
 }
 
 figure { margin: 1rem 0; }
@@ -412,13 +448,13 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 (defun site-card-location (subject)
   (list "cards" subject))
 
-(defun anchor-provisional-own-row (page score)
-  (let* ((heading (search "<h3>Provisional set</h3>" page))
+(defun anchor-measured-own-row (page score)
+  (let* ((heading (search "<h3>Measured set</h3>" page))
          (end (and heading (search "</table>" page :start2 heading)))
          (label (getf (projected-score-row score :provisional :own) :label))
          (row (and end (search (format nil "<tr><td>~A</td>" (html-escape label)) page
                                :start2 heading :end2 end))))
-    (unless row (error "Cannot anchor ~A in the provisional score table" label))
+    (unless row (error "Cannot anchor ~A in the measured score table" label))
     (concatenate 'string (subseq page 0 row) (format nil "<tr id=\"~A\">" *own-row-anchor*)
                  (subseq page (+ row (length "<tr>"))))))
 
@@ -433,7 +469,7 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
                               (site-card-location (run-subject run)) commit)
         collect (cons (card-site-path (run-subject run) standard)
                       (if (eq :own (nth-value 1 (standard-role catalog standard)))
-                          (anchor-provisional-own-row page score) page))))
+                          (anchor-measured-own-row page score) page))))
 
 (defun site-exemplar-files (catalog library-directory)
   (loop for (id override-in) in (append (mapcar (lambda (behaviour) (list (behaviour-id behaviour) nil))

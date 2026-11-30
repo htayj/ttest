@@ -4,12 +4,12 @@ probe: DA1 ?1;0c  DA2 none  XTVERSION none  geometry 24×80 (cpr)
 wire claims (reported, not scored): DA1 ?1;0c (DEC Level 1)
 routes: decrqm :unanswered  decrqss :unanswered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  ecma-35                      —                  —                    0     0     0     0     0     0     0     0
-  ecma-35 (own)                —                  —                    0     0     0     0     0     0     0     0
+  ecma-35                      —                  0% (0/4)             4     0     0     0     0     4     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
 
-provisional set (verified + verified-provisional + draft)
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   ecma-35                      —                  —                    0     0     0     0     0     0     0     0
   ecma-35 (own)                —                  —                    0     0     0     0     0     0     0     0

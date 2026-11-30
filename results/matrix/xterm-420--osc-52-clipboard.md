@@ -1,6 +1,6 @@
 # xterm-420--osc-52-clipboard
 
-Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
 
 Outcomes show both cold runs (×2 if equal). A protocol pass does not establish visual equivalence. Generation links open the raw results of that run.
 
@@ -10,4 +10,4 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 |---|---|---|---|---|
 | [Copying to the clipboard from a program, and reading it back](../../library/osc-52-clipboard/clipboard/osc-fifty-two-sets-and-reads-selection/README.md) · clipboard <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp) |
 | primary <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  |  | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp) |
-| demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass · visual-unconfirmed ×2 |  | <img src="../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp.evidence/2026-11-21T125815Z-860b/1/3/captures/osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection--demo.png" alt="Captured terminal output" width="240"> | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp) |
+| demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  | <img src="../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp.evidence/2026-11-21T125815Z-860b/1/3/captures/osc-52-clipboard-clipboard-osc-fifty-two-sets-and-reads-selection--demo.png" alt="Captured terminal output" width="240"> | [2026-11-21T125815Z-860b](../xterm-420/pairs/2026-11-21T125815Z-860b/run.lisp) |

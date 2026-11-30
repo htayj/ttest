@@ -4,7 +4,22 @@ probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm
 wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
 routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
 
-headline set (verified)
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt220                    94.8% (127/134)    94.4% (134/142)    142   127     7     0     0     8     0     0
+  dec-vt220 (own)              86.2% (25/29)      96.7% (29/30)       30    25     4     0     0     1     0     0
+  dec-vt102 (own)              100% (10/10)       100% (10/10)        10    10     0     0     0     0     0     0
+  dec-vt100 (own)              93.5% (43/46)      93.9% (46/49)       49    43     3     0     0     3     0     0
+  ecma-48 (own)                100% (39/39)       100% (39/39)        39    39     0     0     0     0     0     0
+  ecma-35 (own)                —                  0% (0/4)             4     0     0     0     0     4     0     0
+  dec-vt52 (own)               100% (10/10)       100% (10/10)        10    10     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 4)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 96.1% (99/103)     93.6% (103/110)    110    99     4     0     0     7     0     0
+  L2 dec-vt220                 90.3% (28/31)      96.9% (31/32)       32    28     3     0     0     1     0     0
+  cumulative L1–L2             94.8% (127/134)    94.4% (134/142)    142   127     7     0     0     8     0     0
+
+verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
   dec-vt220                    —                  —                    0     0     0     0     0     0     0     0
   dec-vt220 (own)              —                  —                    0     0     0     0     0     0     0     0
@@ -13,18 +28,6 @@ headline set (verified)
   L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
   L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
   cumulative L1–L2             —                  —                    0     0     0     0     0     0     0     0
-
-provisional set (verified + verified-provisional + draft)
-                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  dec-vt220                    — (7/9, n<10)      90% (9/10)          10     7     2     0     0     1     0     0
-  dec-vt220 (own)              — (3/5, n<10)      83.3% (5/6)          6     3     2     0     0     1     0     0
-  dec-vt102 (own)              — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
-  dec-vt52 (own)               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
-  by DEC level (DA1 claims Level 4)
-                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  L1 dec-vt102                 — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
-  L2 dec-vt220                 — (3/5, n<10)      83.3% (5/6)          6     3     2     0     0     1     0     0
-  cumulative L1–L2             — (7/9, n<10)      90% (9/10)          10     7     2     0     0     1     0     0
 
 behaviours
   pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)

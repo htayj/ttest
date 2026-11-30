@@ -72,9 +72,10 @@
       (true (search "ttest is a terminal conformance suite" readme))
       (true (search "| terminal | VT102 |" readme))
       (true (search "| [xterm VT102](#terminal-xterm-102) | [10/10](results/xterm-102/dec-vt102.card.md) |" readme))
-      (true (search "| [tmux in xterm](#terminal-tmux-in-xterm) | [6/9](results/tmux-in-xterm/dec-vt102.card.md) |" readme))
+      (true (search "| [tmux in xterm](#terminal-tmux-in-xterm) | [6/9·](results/tmux-in-xterm/dec-vt102.card.md) |" readme))
       (true (scorecard-before-p readme "| [tmux in xterm]" "| [xterm VT102]"))
-      (true (search "Scores are **passed/total** for behaviours with a definite result, including those still being verified." readme))
+      (true (search "Scores are **passed/total** for behaviours with a definite result, including drafts and rules awaiting re-verification. A dot (·) after a score means part of that target has no definite result yet. The first table asks" readme))
+      (false (search "line under the score" readme))
       (true (search "### Can it stand in for these terminals?" readme))
       (true (search "A dash (—) means the terminal was tested but no result counts toward a score yet; a blank cell means it has not been run against that terminal." readme))
       (false (search "### Which standards does it follow?" readme))
@@ -126,6 +127,51 @@
       (is string= "low" (t::score-band (apply #'row (append (make-list 4 :initial-element :pass)
                                                             (make-list 6 :initial-element :fail))))))))
 
+(define-test overview-partial-coverage
+  :parent "report"
+  (flet ((cell (outcomes accounting &optional hidden)
+           (let ((row (append (t::score-row "s" (mapcar (lambda (outcome) (list outcome t)) outcomes))
+                              (and hidden (list :hide-ratios t)))))
+             (t::matrix-cell (list :generation "card.html" :score (list :provisional (list row))) :direct accounting)))
+         (html (cell) (t::render-html-inlines cell (t::make-resolver :html '())))
+         (markdown (cell) (t::render-markdown-inlines cell (t::make-resolver :markdown '()))))
+    (is string= "<span class=\"score score-small part part-1\" title=\"Only 1 behaviour gave a definite answer, too few for a meaningful percentage; 1 of 9 behaviours that apply gave a definite answer (11.1%)\" role=\"group\" aria-label=\"1/1 passed; 1 of 9 behaviours that apply gave a definite answer (11.1%)\"><a href=\"card.html\">1/1·</a></span>"
+        (html (cell '(:pass) '(:selected 9 :not-applicable 0 :definite 1))))
+    (is string= "[1/1·](card.html)" (markdown (cell '(:pass) '(:selected 9 :not-applicable 0 :definite 1))))
+    (loop for (definite step) in '((0 0) (1 0) (19 0) (20 1) (100 5) (199 9))
+          do (true (search (format nil "class=\"score score-small part part-~D\"" step)
+                           (html (cell '(:pass) (list :selected 201 :not-applicable 1 :definite definite))))
+                   "~D of 200 measured belongs in step ~D" definite step))
+    (is string= "<span class=\"score score-small\" title=\"Only 1 behaviour gave a definite answer, too few for a meaningful percentage\"><a href=\"card.html\">1/1</a></span>"
+        (html (cell '(:pass) '(:selected 2 :not-applicable 1 :definite 1))))
+    (is string= "<span class=\"score score-none\" title=\"Not measured yet: no definite result counts toward this score; 0 of 7 behaviours that apply gave a definite answer (0%)\" role=\"group\" aria-label=\"No score yet; 0 of 7 behaviours that apply gave a definite answer (0%)\"><a href=\"card.html\">—</a></span>"
+        (html (cell '(:unobservable) '(:selected 7 :not-applicable 0 :definite 0))))
+    (is string= "<span class=\"score score-none\" title=\"Cross-check only; no score is shown\"><a href=\"card.html\">1 pass, 0 fail</a></span>"
+        (html (cell '(:pass) '(:selected 9 :not-applicable 0 :definite 1) t)))))
+
+(define-test card-coverage-names-unscored-rules
+  :parent "report"
+  (flet ((sentence (&rest statuses)
+           (let* ((catalog (titled-catalog
+                            (apply #'catalog-of (standard-form :vt :name "Fixture VT")
+                                   (behaviour-form "vt/test/kept") (behaviour-form "vt/test/other")
+                                   (loop for status in statuses for i from 1
+                                         collect (behaviour-form (format nil "vt/test/argued-~D" i) :status status)))))
+                  (scored (list :run (t::make-run :subject "term" :standard-id "vt")
+                                :score (list :behaviours
+                                             (list* (view-result "vt/test/kept" :pass) (view-result "vt/test/other" :fail)
+                                                    (loop for status in statuses for i from 1
+                                                          collect (view-result (format nil "vt/test/argued-~D" i) :pass
+                                                                               :status status)))))))
+             (t::render-markdown (t::make-document :title "card" :blocks (t::card-coverage-blocks catalog scored nil nil))
+                                 '("results" "term")))))
+    (true (search "This card covers all 2 behaviours in [Fixture VT](../../library/README.md#vt)." (sentence)))
+    (true (search "This card covers all 2 behaviours in [Fixture VT](../../library/README.md#vt) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored."
+                  (sentence :disputed)))
+    (true (search "This card covers all 2 behaviours in [Fixture VT](../../library/README.md#vt) that can be scored. 2 more behaviours there have a disputed or unsettled rule and are never scored."
+                  (sentence :disputed :misattributed)))
+    (false (search "outside this standard" (sentence :disputed)))))
+
 (define-test overview-own-row-cell
   :parent "report"
   (let* ((bundle (t::score-row "xterm" (mapcar (lambda (o) (list o t)) '(:pass :pass :pass :fail))))
@@ -134,9 +180,9 @@
                        :score (list :standard "xterm" :provisional (list bundle own)))))
     (is string= "[3/4](results/s/xterm.card.md)"
         (t::render-markdown-inlines (t::matrix-cell scored) (t::make-resolver :markdown '())))
-    (is string= "[1/2](results/s/xterm.card.md#provisional-set)"
+    (is string= "[1/2](results/s/xterm.card.md#measured-set)"
         (t::render-markdown-inlines (t::matrix-cell scored :own) (t::make-resolver :markdown '())))
-    (is string= "<span class=\"score score-small\" title=\"Only 2 behaviours gave a definite answer, too few for a meaningful percentage\"><a href=\"cards/s/xterm.html#provisional-own\">1/2</a></span>"
+    (is string= "<span class=\"score score-small\" title=\"Only 2 behaviours gave a definite answer, too few for a meaningful percentage\"><a href=\"cards/s/xterm.html#measured-own\">1/2</a></span>"
         (t::render-html-inlines (t::matrix-cell scored :own) (t::make-resolver :html '())))
     (is string= "xterm own" (t::standard-short-name "xterm"))
     (is string= "kitty own" (t::standard-short-name "kitty"))))
@@ -209,10 +255,10 @@
             (t::behaviour-status (t::find-behaviour catalog "ecma-48/cursor/cup")) :verified)
       (let* ((cards (t::current-scorecards catalog root))
              (coverage (t::render-markdown (t::coverage-document catalog cards) '("library"))))
-        (true (search "are the *passed* column, which includes behaviours still being verified and draft tests" coverage))
+        (true (search "are the *passed* column, which includes provisional rules, rules awaiting re-verification and drafts" coverage))
         (true (search "deviates in a documented way, or shows that a required feature is missing" coverage))
         (true (search "Catalogue behaviours (each counted once): " coverage))
-        (true (search "a rule with this label counts toward neither score set" coverage))
+        (true (search "Its measured outcome still counts" coverage))
         (true (search "Each scorecard uses the newest result recorded for each behaviour on that terminal" coverage))
         (true (search "## Compatibility targets" coverage))
         (false (search "## Standards" coverage))
@@ -245,7 +291,7 @@
                    ("ghostty-vt" "xterm" "7 | 0 | 0 | 0" "7 of 7 (100%)" "4 of 7")
                    ("kitty" "kitty" "2 | 0 | 0 | 0" "2 of 2 (100%)" "2 of 2")
                    ("ghostty-vt" "kitty" "2 | 0 | 0 | 0" "2 of 2 (100%)" "0 of 2"))
-            do (true (search (format nil "| [~A own](../results/~A/~A.card.md#provisional-set) | ~A | ~A | ~A passed (too few for a percentage) |"
+            do (true (search (format nil "| [~A own](../results/~A/~A.card.md#measured-set) | ~A | ~A | ~A passed (too few for a percentage) |"
                                      standard subject standard counts measured passed)
                              coverage)
                          "coverage lacks the own row of ~A on ~A" subject standard))
@@ -270,6 +316,122 @@
     (is string= "The score also counts 2 results for behaviours this target no longer selects; they are not in the other columns."
         (t::coverage-outside-text '(:outside-target 2)))))
 
+(defun titled-catalog (catalog)
+  (dolist (behaviour (t::all-behaviours catalog) catalog)
+    (setf (t::behaviour-plain-title behaviour) (t::behaviour-id behaviour))))
+
+(defun closure-fixture-catalog ()
+  (titled-catalog
+   (catalog-of (standard-form :a :name "Fixture A")
+               (behaviour-form "a/test/one") (behaviour-form "a/test/two") (behaviour-form "a/test/changed")
+               (standard-form :b :name "Fixture B")
+               (behaviour-form "b/test/kept") (behaviour-form "b/test/excluded")
+               '(standard :id :x :kind :hardware :status :draft :name "Fixture X"
+                 :parameters ((:release :type :version))
+                 :includes (:a (:b :except (b/test/excluded))))
+               (behaviour-form "x/test/own")
+               (behaviour-form "x/test/later" :when '(>= :release "2"))
+               (override-form "a/test/changed" :x :changed))))
+
+(defun markdown-fragments (markdown file)
+  (loop with needle = (format nil "(~A#" file)
+        for start = (search needle markdown) then (search needle markdown :start2 (1+ start))
+        while start
+        collect (let ((from (+ start (length needle))))
+                  (subseq markdown from (position #\) markdown :start from)))))
+
+(define-test library-closure-sources
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (closure-fixture-catalog))
+           (index (t::render-markdown (t::library-index-document catalog (merge-pathnames "library/" root) root)
+                                      '("library"))))
+      (is equal '(("x" . 2) ("a" . 2) ("b" . 1)) (t::closure-sources catalog "x"))
+      (is = 5 (length (t::effective-behaviours catalog "x")))
+      (is = 6 (length (t::effective-behaviours catalog "x" :bindings '(:release "2"))))
+      (true (search (format nil "<a id=\"x\"></a>~%~%## Fixture X <sub>`x`</sub>~%~%Fixture X has 5 behaviours in all: 2 of its own, listed below, and 3 it takes from [Fixture A](README.md#a) (2) and [Fixture B](README.md#b) (1). A scorecard for this standard can show results for any of the 5. 1 more listed below applies only to some versions or settings and is not in that count.~%~%| behaviour |")
+                    index))
+      (true (search "Fixture A has 3 behaviours, all of its own, listed below." index))
+      (true (search "Fixture B has 2 behaviours, all of its own, listed below." index))
+      (false (search "excluded" (subseq index (search "Fixture X has" index) (search "| behaviour |" index :start2 (search "Fixture X has" index)))))
+      (let ((fragments (markdown-fragments index "README.md")))
+        (is equal '("a" "b") fragments)
+        (dolist (fragment fragments)
+          (true (search (format nil "<a id=\"~A\"></a>" fragment) index) "#~A has no section" fragment))))))
+
+(define-test library-closure-sources-live
+  :parent "report"
+  (let* ((catalog (t::load-catalog))
+         (index (t::render-markdown (t::library-index-document catalog (merge-pathnames "library/" (t::system-root)))
+                                    '("library"))))
+    (dolist (id (t::catalog-standard-order catalog))
+      (let ((rows (+ (length (t::own-behaviours catalog id)) (length (gethash id (t::catalog-overrides catalog)))))
+            (sources (t::closure-sources catalog id)))
+        (is = (or (t::effective-count catalog id) 0) (reduce #'+ sources :key #'cdr) "~A" id)
+        (when (plusp rows)
+          (true (<= (or (cdr (assoc id sources :test #'string=)) 0) rows) "~A" id)
+          (dolist (source sources)
+            (true (search (format nil "<a id=\"~A\"></a>" (car source)) index) "~A takes from ~A, which has no section" id (car source))))))
+    (true (search "DEC VT102 (DEC Level 1) has 128 behaviours in all: 16 of its own, listed below, and 112 it takes from [VT100](README.md#dec-vt100) (58), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10)."
+                  index))
+    (dolist (fragment (markdown-fragments index "README.md"))
+      (true (search (format nil "<a id=\"~A\"></a>" fragment) index) "#~A has no section" fragment))))
+
+(defun coverage-card (cards subject standard)
+  (find-if (lambda (card) (and (string= subject (t::run-subject (getf card :run)))
+                               (string= standard (t::run-standard-id (getf card :run)))))
+           cards))
+
+(defun coverage-card-markdown (card)
+  (t::render-markdown (t::scorecard-document (getf card :score)) (list "results" (t::run-subject (getf card :run)))))
+
+(define-test card-coverage-sentences
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (titled-catalog (scorecard-view-fixture root)))
+           (cards (t::current-scorecards catalog root))
+           (targets (list (cons "README.md" (t::render-markdown (t::library-index-document catalog (merge-pathnames "library/" root) root) '("library")))
+                          (cons "made-of.md" (t::render-markdown (t::made-of-document catalog cards) '("library")))
+                          (cons "standards.md" (t::render-markdown (t::standards-document catalog root) '("library"))))))
+      (loop for (subject standard sentence) in
+            '(("xterm" "xterm" "This card covers 8 of the 9 behaviours in [xterm](../../library/README.md#xterm). The other one has not been run on xterm for this card. The overview compares only this standard's own rules; this card covers all 7 of them.")
+              ("xterm-525" "xterm" "This card covers 3 of the 9 behaviours in [xterm](../../library/README.md#xterm). The other 6 have not been run on xterm-525 for this card. The overview compares only this standard's own rules; this card covers 2 of those 7.")
+              ("ghostty-vt" "dec-vt100" "This card covers the only behaviour in [dec-vt100](../../library/made-of.md#dec-vt100). The card has 2 recorded outcomes in all, including 1 for behaviours outside this standard.")
+              ("xterm-102" "ecma-48" "This card covers all 2 behaviours in [ecma-48](../../library/standards.md#standard-ecma-48)."))
+            for markdown = (coverage-card-markdown (coverage-card cards subject standard))
+            do (true (search (format nil "~%~%~A~%~%## Summary" sentence) markdown) "~A on ~A: ~A" subject standard sentence))
+      (let ((full (coverage-card-markdown (coverage-card cards "xterm-102" "ecma-48"))))
+        (false (search "have not been run" full))
+        (false (search "outside this standard" full))
+        (false (search "This card covers 2 of" full)))
+      (dolist (card cards)
+        (let* ((run (getf card :run))
+               (entries (getf (getf card :score) :behaviours))
+               (counted (t::counted-scorecard-entries entries))
+               (closure (mapcar (lambda (entry) (t::behaviour-id (t::resolved-behaviour entry)))
+                                (t::effective-behaviours catalog (t::run-standard-id run))))
+               (inside (count-if (lambda (entry) (member (getf entry :id) closure :test #'string=)) counted))
+               (coverage (t::target-coverage catalog (t::find-subject catalog (t::run-subject run))
+                                             (t::run-standard-id run) entries :closure))
+               (markdown (coverage-card-markdown card)))
+          (true (search (format nil "recorded outcomes for ~D behaviour" (length counted)) markdown))
+          (is = (length counted) (+ (getf coverage :covered) (getf coverage :outside)))
+          (when (< inside (length counted))
+            (true (search (format nil "The card has ~D recorded outcome~:P in all, including ~D for behaviours outside this standard."
+                                  (length counted) (- (length counted) inside)) markdown)))
+          (is = inside (getf coverage :covered))
+          (is = (length closure) (getf coverage :selected))
+          (is = (getf coverage :selected) (+ (getf coverage :covered) (getf coverage :uncounted) (getf coverage :never-run)))
+          (true (search (if (= (getf coverage :covered) (getf coverage :selected))
+                            (format nil "This card covers ~[~;the only behaviour~:;all ~:*~D behaviours~] in " (getf coverage :selected))
+                            (format nil "This card covers ~D of the ~D behaviours in " (getf coverage :covered) (getf coverage :selected)))
+                        markdown))
+          (true (scorecard-before-p markdown "<sub>ttest scorecard" "This card covers "))
+          (true (scorecard-before-p markdown "This card covers " "## Summary"))
+          (loop for (file . page) in targets
+                do (dolist (fragment (markdown-fragments markdown (format nil "../../library/~A" file)))
+                     (true (search (format nil "id=\"~A\"" fragment) page) "~A#~A has no target" file fragment))))))))
+
 (define-test library-pages
   :parent "report"
   (with-results-directory (root)
@@ -281,8 +443,9 @@
            (da1 (report-page pages "dec-vt100/reports/da1-vt100-parameters/README.md"))
            (standards (report-page pages "standards.md")))
       (is equal (sort (mapcar #'car pages) #'string<) (mapcar #'car pages))
-      (is = (+ 3 (length (t::all-behaviours catalog))) (length pages))
+      (is = (+ 5 (length (t::all-behaviours catalog))) (length pages))
       (true (report-page pages "coverage.md"))
+      (true (report-page pages "gaps.md"))
       (true (search "## ECMA-48 Control Functions" index))
       (true (search "<a id=\"ecma-48\"></a>" index))
       (true (search "| [Fixture cursor jump](ecma-48/cursor/cup/README.md) <sub>`ecma-48/cursor/cup` · verified-provisional</sub> | Moves the cursor. | xterm acting as a VT102 (not captured yet) |"
@@ -296,7 +459,7 @@
       (true (search (format nil "## What you should see~%~%A box with \\[brackets\\].") cup))
       (true (search "## The original" cup))
       (true (search "available test runs do not back up the recorded rating for the rule as written today" cup))
-      (true (search "a rule with this label counts toward neither score set" cup))
+      (true (search "Its measured outcome still counts" cup))
       (true (search "`bin/ttest verify --stale`" (t::readme-text catalog root)))
       (true (search "No exemplar has been captured yet; it will come from **xterm acting as a VT102**." cup))
       (true (search "*Caveat:* Fixture caveat." cup))
@@ -316,7 +479,7 @@
       (true (search (format nil "<a id=\"in-dec-vt102\"></a>~%~%## In DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>") da1))
       (true (search "**Fixture VT102 identity**" da1))
       (true (search "*Caveat:* Fixture stand-in." da1))
-      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | how we know | summary |" standards))
+      (true (search "| standard | id | kind | tier | status | own | effective | how we know | summary |" standards))
       (true (search (format nil "| `ecma-48` | written standard | 0 | draft | [~D](README.md#ecma-48) |"
                             (length (t::own-behaviours catalog "ecma-48")))
                     standards))
@@ -326,18 +489,21 @@
                                (length (gethash "dec-vt102" (t::catalog-overrides catalog)))))
                     standards))
       (true (search "| `dec-vt102` | hardware terminal |" standards))
-      (true (search "| `xterm` | a terminal's own extension set |" standards))
-      (true (search "| `hpterm` | emulator lineage, not yet classified |" standards))
+      (true (search "<sub>`xterm`</sub> — a terminal's own extension set" standards))
+      (true (search "<sub>`hpterm`</sub> — emulator lineage, not yet classified" standards))
       (true (scorecard-before-p standards "## Whole terminals" "| `dec-vt102` |"))
       (true (scorecard-before-p standards "| `dec-vt102` |" "## Standards, protocols and extension sets"))
       (true (scorecard-before-p standards "## Standards, protocols and extension sets" "| `ecma-48` |"))
       (true (scorecard-before-p standards "| `ecma-48` |" "## Lineage and not yet classified"))
-      (true (scorecard-before-p standards "## Lineage and not yet classified" "| `hpterm` |"))
+      (true (scorecard-before-p standards "## Lineage and not yet classified" "<sub>`hpterm`</sub>"))
       (dolist (group '(:compatibility :standards :unclassified))
         (let* ((ids (remove-if-not (lambda (id) (eq group (t::standard-role catalog id))) (t::tier-order catalog)))
-               (positions (mapcar (lambda (id) (search (format nil "| `~A` |" id) standards)) ids)))
+               (rows (remove nil (mapcar (lambda (id) (search (format nil "| `~A` |" id) standards)) ids)))
+               (folded (remove nil (mapcar (lambda (id) (search (format nil "<sub>`~A`</sub> — " id) standards)) ids))))
           (true ids)
-          (is equal (sort (copy-list positions) #'<) positions)))
+          (is = (length ids) (+ (length rows) (length folded)))
+          (is equal (sort (copy-list rows) #'<) rows)
+          (is equal (sort (copy-list folded) #'<) folded)))
       (let ((tiers (loop for id in (t::tier-order catalog)
                          collect (or (t::standard-tier (t::find-standard catalog id)) most-positive-fixnum))))
         (is equal (sort (copy-list tiers) #'<) tiers))
@@ -415,10 +581,10 @@
            (pages (t::library-pages catalog root (merge-pathnames "library/" root)))
            (position (basis-page "position" pages)))
       (loop for (slug sentence) in
-            '(("position" "Documented: written down in its manual or standard.")
+            '(("position" "Documented: a cited passage states the rule.")
               ("seen" "Observed: seen on the original; not written down.")
               ("suite" "Convention: relied on by programs and checked by a long-standing test suite; not written down.")
-              ("nothing" "Reviewed; no supporting source found.")
+              ("nothing" "Reviewed; no qualifying evidence was found for the whole rule.")
               ("contested" "Reviewed; the sources disagree.")
               ("stale" "Evidence not current: a basis was recorded, but the evidence it rests on no longer holds, so it is not counted as support.")
               ("unchecked" "Not yet audited: nobody has checked whether a document, the original or a test suite supports this."))
@@ -427,7 +593,7 @@
                (true (scorecard-before-p page "## How scored terminals did" (format nil "~%## How we know")))
                (dolist (private '("M5 C9" "No passage found" "Two manuals differ"))
                  (false (search private page) "~A shows the maintainer field ~S" slug private)))
-      (true (search (format nil "## How we know~%~%Documented: written down in its manual or standard.~%~%- [Suite](https://example.invalid/suite), 1 — §4: “Moves to the requested position.”~%~%Stated in a later manual of the same family.~%~%<sub>Audited 2026-11-25</sub>")
+      (true (search (format nil "## How we know~%~%Documented: a cited passage states the rule.~%~%- [Suite](https://example.invalid/suite), 1 — §4: “Moves to the requested position.”~%~%Stated in a later manual of the same family.~%~%<sub>Audited 2026-11-25</sub>")
                     position))
       (let ((child (search "<a id=\"in-child\"></a>" position))
             (description (search "<a id=\"in-description\"></a>" position))
@@ -493,11 +659,13 @@
       (true (search "(original/cursor/position/README.md#in-description) <sub>replaces “Cursor position” from original for this standard · `original/cursor/position` · draft · sources disagree</sub>" index))
       (false (search "not yet audited" index))
       (false (search "evidence not current" index))
-      (true (search "| standard | id | kind | tier | status | own | effective | own behaviours by verification status (excluding overrides) | how we know | summary |" standards))
-      (true (search "| original | `original` | hardware terminal |  | draft | [7](README.md#original) | 7 | draft: 7 | [1 documented · 1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 1 not yet audited](README.md#original) |  |" standards))
-      (true (search "| child | `child` | hardware terminal |  | draft | [1](README.md#child) | 7 |  | [1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 2 not yet audited](README.md#child) |  |" standards))
+      (true (search "| standard | id | kind | tier | status | own | effective | how we know | summary |" standards))
+      (true (search "| original | `original` | hardware terminal |  | draft | [7](README.md#original) | 7 | [1 documented · 1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 1 not yet audited](README.md#original) |  |" standards))
+      (true (search "| child | `child` | hardware terminal |  | draft | [1](README.md#child) | 7 | [1 observed on the original · 1 test-suite convention · 1 no support found · 1 sources disagree · 1 evidence not current · 2 not yet audited](README.md#child) |  |" standards))
       (true (search "“Not yet audited” means nobody has checked yet, not that the behaviour lacks support." standards))
       (true (search "How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 1 documented · 1 observed on the original · 1 test-suite convention · 1 no support found · 2 sources disagree · 1 evidence not current · 2 not yet audited." coverage))
+      (true (search "## Basis audit worklist" coverage))
+      (true (search "| behaviour | in | why flagged | review state |" coverage))
       (true (search (format nil "## Basis findings~%~%Rules reviewed without support, rules whose sources disagree, and recorded bases whose evidence no longer holds.") coverage))
       (true (search (format nil "| behaviour | in | finding | owner | reference |~%|---|---|---|---|---|~%| [`original/cursor/nothing`](original/cursor/nothing/README.md) | home | no support found | M5 C9 | No passage found |~%| [`original/cursor/contested`](original/cursor/contested/README.md) | home | sources disagree | — | — |~%| [`original/cursor/stale`](original/cursor/stale/README.md) | home | evidence not current | — | — |~%| [`original/cursor/position`](original/cursor/position/README.md#in-description) | `description` | sources disagree | M5 C9 | Two manuals differ |~%")
                     coverage)))))
@@ -1100,6 +1268,156 @@
           (t::write-text-file file "changed fixture rule")
           (is eq :awaiting-reverification (status :verified pass)))))))
 
+(defparameter *made-of-term-section*
+  "<a id=\"term\"></a>
+
+## Fixture terminal
+
+<sub>`term` · software terminal · draft</sub>
+
+4 behaviours in all, none of its own: all are taken in through the 5 standards below.
+
+ttest runs it as: term-one. This profile includes left, base, alt and extra.
+
+Can also be set to act as other terminals. ttest runs these settings: [left](standards.md#standard-left) (term-two).
+
+Fixture limit sentence.
+
+| part | adds | already admitted above |
+|---|--:|--:|
+| [its own behaviours](standards.md#standard-term) | 0 |  |
+| ↳ [left](standards.md#standard-left)<br><sub>leaves out [base/reports/da](base/reports/da/README.md), replaced by [alt/reports/da](alt/reports/da/README.md) from alt</sub> | 0 |  |
+|  ↳ [base](README.md#base)<br><sub>takes only CUP, DA</sub> | 1 |  |
+|  ↳ [mode52](README.md#mode52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 1 |  |
+| ↳ [base](README.md#base)<br><sub>takes only CUP, ED</sub> | 1 | 1 |
+| ↳ [alt](README.md#alt) | 1 |  |
+| ↳ [extra](README.md#extra)<br><sub>only with release 2 or later; not counted in this table</sub> | — |  |
+
+The table leaves out behaviours that apply only to some versions or settings. Counting those, each configuration ttest runs has:
+
+- term-one: 4 behaviours
+- term-two: 5 behaviours
+
+Related, not counted above: its documents say it can emulate left.
+")
+
+(defparameter *made-of-dec-vt220-section*
+  "<a id=\"dec-vt220\"></a>
+
+## DEC VT220 (DEC Level 2)
+
+<sub>`dec-vt220` · hardware terminal · draft</sub>
+
+163 behaviours in all: 32 of its own and 131 taken in through the 5 other standards below.
+
+| part | adds | already admitted above |
+|---|--:|--:|
+| [its own behaviours](README.md#dec-vt220) | 32 |  |
+| ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
+|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
+|   ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
+|   ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
+|   ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
+|  ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 7 functions: DCH, IL, DL, IRM, MC, KAM, SRM</sub> | 4 |  |
+| ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 5 functions: ICH, ECH, DCS, ST, SGR</sub> | 3 | 5 |
+| ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: LS2, LS3, LS1R, LS2R, LS3R</sub> | 0 | 2 |
+")
+
+(defun made-of-page-catalog ()
+  (catalog-of (standard-form :base)
+              (behaviour-form "base/cursor/cup" :name "CUP")
+              (behaviour-form "base/erase/ed" :name "ED")
+              (behaviour-form "base/reports/da" :name "DA")
+              (standard-form :alt)
+              (behaviour-form "alt/reports/da" :name "DA" :alternative-to "base/reports/da")
+              (standard-form :mode52)
+              (behaviour-form "mode52/cursor/home" :name "HOME")
+              (standard-form :extra)
+              (behaviour-form "extra/g/new" :name "NEW")
+              (standard-form :left :includes '((:base :functions (CUP DA))
+                                               (:mode52 :under (:mode :decanm :reset)
+                                                :enter (:csi "?2" #\l) :exit (:esc #\<))))
+              '(standard :id :term :kind :profile :status :draft :name "Fixture terminal"
+                :parameters ((:release :type :version))
+                :includes ((:left :except (base/reports/da)) (:base :functions (CUP ED)) :alt
+                           (:extra :when (>= :release "2")))
+                :emulates (:left))
+              '(standard :id :wo :kind :hardware :status :draft :name "Fixture without"
+                :includes ((:left :without (:mode52))))
+              '(subject :id :term-one :config (:claim-bindings ((:term :release "1"))))
+              '(subject :id :term-two :config (:claim-bindings ((:term :release "2"))))))
+
+(defun made-of-section (markdown id)
+  (let* ((start (search (format nil "<a id=\"~A\"></a>" id) markdown))
+         (end (search (format nil "~%<a id=\"") markdown :start2 (1+ start))))
+    (subseq markdown start end)))
+
+(define-test made-of-page
+  :parent "report"
+  (let* ((catalog (made-of-page-catalog))
+         (t::*persona-subjects* '(("term" :default ("term-one") :configured (("term-two" . "left"))
+                                   :limit "Fixture limit sentence.")))
+         (document (t::made-of-document catalog '()))
+         (markdown (t::render-markdown document '("library")))
+         (html (t::site-page document '("library") "abc1234" :current :terminals)))
+    (is string= "Terminals" (t::document-title document))
+    (is string= *made-of-term-section* (made-of-section markdown "term"))
+    (true (search "| [Fixture without](#wo) | 2 |" markdown))
+    (true (search "<sub>leaves out whatever comes through mode52</sub> | 0 |" markdown))
+    (true (search "<a href=\"made-of.html\" aria-current=\"page\">Terminals</a>" html))
+    (true (search "<table class=\"matrix\">" html))
+    (true (search "<span class=\"col-label\" title=\"base\">base</span>" html))
+    (true (search "href=\"standards.html#standard-left\"" html))
+    (let ((standards (t::standards-document catalog)))
+      (true (search "id=\"standard-left\"" (t::render-html-body standards '("library"))))
+      (true (search "id=\"standard-left\"" (t::render-markdown standards '("library")))))
+    (let ((ids (loop for start = (search " id=\"" html) then (search " id=\"" html :start2 (1+ start))
+                     while start
+                     collect (subseq html (+ start 5) (position #\" html :start (+ start 5))))))
+      (loop for start = (search "href=\"#" html) then (search "href=\"#" html :start2 (1+ start))
+            while start
+            do (let ((fragment (subseq html (+ start 7) (position #\" html :start (+ start 7)))))
+                 (true (member fragment ids :test #'string=) "#~A has no target" fragment))))))
+
+(define-test made-of-live-dec-vt220
+  :parent "report"
+  (let* ((catalog (t::load-catalog))
+         (markdown (t::render-markdown (t::made-of-document catalog '()) '("library"))))
+    (is string= *made-of-dec-vt220-section* (made-of-section markdown "dec-vt220"))
+    (let ((linux (made-of-section markdown "linux-console")))
+      (dolist (line '("linux-console-5.15: 125 behaviours" "linux-console-6.16: 128 behaviours"
+                      "linux-console-6.18: 131 behaviours" "linux-console-7.1: 133 behaviours"))
+        (true (search line linux) "~A" line)))
+    (false (search "each scored on its own" (made-of-section markdown "linux-console")))
+    (true (search "it adopts xterm mouse, alt screen (with kernel 6.18 or later) and bracketed paste (with kernel 6.16 or later); it deliberately differs from"
+                  (made-of-section markdown "linux-console")))
+    (true (search "6 behaviours, all its own; the 3 standards below add nothing."
+                  (made-of-section markdown "plan9-rio-text")))
+    (let ((xterm (made-of-section markdown "xterm-terminal")))
+      (true (search "Can also be set to act as other terminals. ttest runs these settings: [VT102](#dec-vt102) (xterm VT102); [VT220](#dec-vt220) (xterm VT220, xterm VT220 (8-bit), xterm VT220 (German), xterm VT220 (UDK)); [VT320](#dec-vt320) (xterm VT320); [VT520](#dec-vt520) (xterm VT520, xterm VT525)."
+                    xterm))
+      (true (search "its documents say it can emulate VT52, VT100, VT102," xterm))
+      (true (search "replaced by [Three numbers in xterm's model and version answer](xterm/queries/da2-has-three-parameters/README.md) from xterm own"
+                    xterm)))
+    (true (search "its VT base, is not yet audited" (made-of-section markdown "kitty-terminal")))
+    (dolist (raw '("(&gt;" "(>" ":kernel" "(= "))
+      (false (search raw markdown) "~A" raw))))
+
+(define-test made-of-condition-text
+  :parent "report"
+  (is string= "with kernel 6.18 or later" (t::made-of-condition-text '(>= :kernel "6.18")))
+  (is string= "with kernel earlier than 6.16" (t::made-of-condition-text '(< :kernel "6.16")))
+  (is string= "with kernel later than 6" (t::made-of-condition-text '(> :kernel 6)))
+  (is string= "with kernel 7.1 or earlier" (t::made-of-condition-text '(<= :kernel "7.1")))
+  (is string= "with text fixture plan9port" (t::made-of-condition-text '(= :text-fixture "plan9port")))
+  (is string= "with era other than late" (t::made-of-condition-text '(/= :era "late")))
+  (is string= "with kernel 6.16 or later and with kernel earlier than 7.1"
+      (t::made-of-condition-text '(and (>= :kernel "6.16") (< :kernel "7.1"))))
+  (is string= "with era early or with kernel 7.1 or later"
+      (t::made-of-condition-text '(or (= :era "early") (>= :kernel "7.1"))))
+  (is string= "when (not (= :era \"late\"))" (t::made-of-condition-text '(not (= :era "late"))))
+  (is string= "when (< :low :kernel :high)" (t::made-of-condition-text '(< :low :kernel :high))))
+
 (define-test "unobservable census distinguishes scopes and rejects unknown reasons" :parent "report"
   (let* ((root #P"/fixture/")
          (result (t::make-result :test-id "ecma-48/edit/ich#fixture" :outcome :unobservable
@@ -1177,3 +1495,269 @@
       (let ((blocks (t::evidence-blocks (list late) "Fixture" nil "results/x/")))
         (is equal '("c/strip.png") (mapcar (lambda (block) (third (second block)))
                                            (remove :image blocks :key #'first :test-not #'eq)))))))
+
+(defun decided-fixture-run (catalog behaviour role fault &key (drop "a/keys/family#f3") config scopes stale-policy)
+  (let* ((run (coverage-role behaviour role fault))
+         (subject (t::find-subject catalog "s")))
+    (setf (getf (t::subject-config subject) :e2e-adapter) :rio)
+    (let* ((path "src/e2e/adapters/rio.lisp")
+           (sources (list (list path (if stale-policy (make-string 64 :initial-element #\0)
+                                         (t::media-sha256 (merge-pathnames path (t::system-root)))))))
+           (revision (t::canonical-fingerprint sources))
+           (policy (t::e2e-portable-policy-data (list :terminal :rio :adapter-rev revision :render-policy (list :sources sources))))
+           (digest (t::semantic-config-fingerprint policy)))
+      (setf (getf (t::run-e2e run) :fixture-policy) policy)
+      (loop for cell on (getf (t::run-e2e run) :instances) for instance = (first cell)
+            do (setf (getf (getf instance :e2e) :semantic-config)
+                     (list :instance (getf instance :id) :path (format nil "~A.lisp" digest) :sha256 digest)
+                     (first cell) (list* :environment (list :terminal :rio :adapter-rev revision :semantic-config-sha256 digest)
+                                         instance))))
+    (setf (t::run-results run) (remove drop (t::run-results run) :key #'t::result-test-id :test #'equal)
+          (getf (t::run-e2e run) :instances) (remove drop (getf (t::run-e2e run) :instances)
+                                                     :key (lambda (i) (getf i :case)) :test #'equal)
+          (getf (t::run-e2e run) :pins) (list* :config (or config (t::subject-config-pin catalog subject))
+                                               (getf (t::run-e2e run) :pins))
+          (t::run-declaration-scopes run) (or scopes (t::declaration-scopes catalog subject "a")))
+    (when (= role 1)
+      (setf (getf (t::run-e2e run) :replay-instances)
+            (loop for i in (getf (t::run-e2e run) :instances)
+                  collect (format nil "new-repeat~A" (subseq (getf i :id) 3)))))
+    run))
+
+(defun decided-fixture-card (catalog root primary repeat)
+  (dolist (run (list primary repeat))
+    (let ((policy (getf (t::run-e2e run) :fixture-policy)))
+      (t::write-data-forms (list policy) (merge-pathnames (format nil "results/s/~A.lisp" (t::semantic-config-fingerprint policy)) root))))
+  (let* ((file (merge-pathnames "results/s/new.lisp" root))
+         (candidate (t::result-candidate root primary file :catalog catalog :repeat repeat))
+         (score (t::current-score catalog (list (cons "a/keys/family" (list* :run primary (t::remove-plist-key candidate :run)))))))
+    (values candidate score (t::render-markdown (t::scorecard-document score) '("results" "s")))))
+
+(define-test decided-partial-failure
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (coverage-fixture-catalog))
+           (id "a/keys/family")
+           (b (gethash id (t::catalog-behaviours catalog))))
+      (with-open-file (s (ensure-directories-exist (merge-pathnames "results/s/new.lisp" root)) :direction :output)
+        (write-line "new" s))
+      (multiple-value-bind (candidate score markdown)
+          (decided-fixture-card catalog root (decided-fixture-run catalog b 1 :measured-fail)
+                                (decided-fixture-run catalog b 2 :measured-fail))
+        (let ((entry (first (getf score :behaviours))))
+          (is equal (list id) (getf candidate :incomplete-families))
+          (is equal (list id) (getf candidate :decided-failures))
+          (is equal '(t t :fail nil) (list (and (getf entry :partial-family) t) (getf entry :decided-failure)
+                                          (getf entry :outcome) (t::entry-uncounted-reason entry)))
+          (is equal '(1 0 1) (let ((row (first (getf score :provisional))))
+                               (list (getf row :fail) (getf row :pass) (getf row :n))))
+          (true (search "The newest results recorded outcomes for 1 behaviour: 1 fail." markdown))
+          (true (search "both recorded the same failure at a step they did measure" markdown))
+          (false (search "not counted" markdown))))
+      (multiple-value-bind (candidate score markdown)
+          (decided-fixture-card catalog root (decided-fixture-run catalog b 1 nil :drop nil)
+                                (decided-fixture-run catalog b 2 :abort :drop nil))
+        (is equal (list id) (getf candidate :incomplete-families))
+        (is eq :unobservable (getf (first (getf score :behaviours)) :outcome))
+        (true (search "unobservable<sub> · not counted" markdown)))
+      (flet ((uncounted (primary repeat label)
+               (multiple-value-bind (candidate score markdown) (decided-fixture-card catalog root primary repeat)
+                 (let ((entry (first (getf score :behaviours))))
+                   (is equal (list id) (getf candidate :incomplete-families) "~A incomplete" label)
+                   (is equal '() (getf candidate :decided-failures) "~A decided" label)
+                   (is eq :partial-family (t::entry-uncounted-reason entry) "~A reason" label)
+                   (is = 0 (getf (first (getf score :provisional)) :n) "~A scored" label)
+                   (true (search "The newest results counted 0 behaviours. 1 more was measured only in part and is not counted." markdown) "~A headline" label)
+                   (true (search "| ❌ fail<sub> · not counted: the runs did not measure every required step</sub> |" markdown) "~A marker" label)
+                   (true (search "this selection does not count toward either whole-rule score" markdown) "~A detail" label)))))
+        (let ((stale (decided-fixture-run catalog b 1 :measured-fail))
+              (stale-repeat (decided-fixture-run catalog b 2 :measured-fail)))
+          (dolist (run (list stale stale-repeat))
+            (dolist (instance (getf (t::run-e2e run) :instances))
+              (setf (getf (getf instance :e2e) :source-hash) (make-string 64 :initial-element #\0))))
+          (uncounted stale stale-repeat "stale case"))
+        (dolist (drop '(nil "a/keys/family#f3"))
+          (let ((historical (list :drop drop :stale-policy t :config "previous" :scopes (list (list id "old" "old")))))
+            (multiple-value-bind (candidate score)
+                (decided-fixture-card catalog root (apply #'decided-fixture-run catalog b 1 :measured-fail historical)
+                                      (apply #'decided-fixture-run catalog b 2 :measured-fail historical))
+              (is equal (and drop (list id)) (getf candidate :incomplete-families))
+              (is equal (and drop (list id)) (getf candidate :decided-failures))
+              (is = 1 (getf (first (getf score :provisional)) :fail)))))
+        (uncounted (decided-fixture-run catalog b 1 :measured-fail)
+                   (decided-fixture-run catalog b 2 :measured-fail :config "other") "different pair pins")
+        (let ((repeat (decided-fixture-run catalog b 2 :measured-fail)))
+          (setf (getf (getf (car (last (t::result-io (car (last (t::run-results repeat)))))) :data) :actual) #(1))
+          (uncounted (decided-fixture-run catalog b 1 :measured-fail) repeat "different failed bytes"))
+        (uncounted (decided-fixture-run catalog b 1 :measured-fail) (decided-fixture-run catalog b 2 nil) "repeat passed")
+        (let ((undelivered (decided-fixture-run catalog b 1 :measured-fail))
+              (repeat (decided-fixture-run catalog b 2 :measured-fail)))
+          (dolist (run (list undelivered repeat))
+            (let* ((result (find "a/keys/family#f35" (t::run-results run) :key #'t::result-test-id :test #'equal))
+                   (chunk (find :action (reverse (t::result-io result)) :key (lambda (c) (first (getf c :data))))))
+              (setf (getf (getf (getf chunk :data) :ack) :delivery) nil)))
+          (uncounted undelivered repeat "undelivered step"))))))
+
+(define-test decided-failure-and-complete-entry-share-pair-tests
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (coverage-fixture-catalog))
+           (id "a/keys/family")
+           (b (gethash id (t::catalog-behaviours catalog))))
+      (with-open-file (s (ensure-directories-exist (merge-pathnames "results/s/new.lisp" root)) :direction :output)
+        (write-line "new" s))
+      (flet ((counted (drop mutate)
+               (let ((primary (decided-fixture-run catalog b 1 :measured-fail :drop drop))
+                     (repeat (decided-fixture-run catalog b 2 :measured-fail :drop drop)))
+                 (funcall mutate primary repeat)
+                 (multiple-value-bind (candidate score) (decided-fixture-card catalog root primary repeat)
+                   (list (and (getf candidate :incomplete-families) t) (and (getf candidate :decided-failures) t)
+                         (getf (first (getf score :provisional)) :fail))))))
+        (is equal '((nil nil 1) (t t 1))
+            (list (counted nil (constantly nil)) (counted "a/keys/family#f3" (constantly nil))))
+        (loop for (label mutate)
+                in (list (list "primary schema" (lambda (p r) (declare (ignore r)) (setf (getf (t::run-e2e p) :schema) 1)))
+                         (list "repeat schema" (lambda (p r) (declare (ignore p)) (setf (getf (t::run-e2e r) :schema) 1)))
+                         (list "one replay" (lambda (p r) (declare (ignore r)) (setf (getf (t::run-e2e p) :replays) 1)))
+                         (list "not admitted" (lambda (p r) (declare (ignore r)) (setf (getf (t::run-e2e p) :admitted) nil)))
+                         (list "primary cleanup" (lambda (p r) (declare (ignore r)) (setf (getf (t::run-e2e p) :cleanup) :failed)))
+                         (list "repeat cleanup" (lambda (p r) (declare (ignore p)) (setf (getf (t::run-e2e r) :cleanup) :failed)))
+                         (list "no pins" (lambda (p r) (setf (getf (t::run-e2e p) :pins) nil (getf (t::run-e2e r) :pins) nil)))
+                         (list "another standard" (lambda (p r) (declare (ignore p)) (setf (t::run-standard-id r) "b")))
+                         (list "replay list" (lambda (p r)
+                                               (declare (ignore r))
+                                               (setf (getf (t::run-e2e p) :replay-instances)
+                                                     (butlast (getf (t::run-e2e p) :replay-instances)))))
+                         (list "case order" (lambda (p r)
+                                              (setf (getf (t::run-e2e r) :instances) (reverse (getf (t::run-e2e r) :instances))
+                                                    (getf (t::run-e2e p) :replay-instances)
+                                                    (reverse (getf (t::run-e2e p) :replay-instances))))))
+              do (is equal '((t nil 0) (t nil 0))
+                     (list (counted nil mutate) (counted "a/keys/family#f3" mutate)) label))))))
+
+(define-test decided-failure-is-selected-like-a-complete-entry
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (coverage-fixture-catalog))
+           (id "a/keys/family")
+           (b (gethash id (t::catalog-behaviours catalog)))
+           (file (merge-pathnames "results/s/new.lisp" root))
+           (f3 "a/keys/family#f3"))
+      (with-open-file (s (ensure-directories-exist file) :direction :output)
+        (write-line "new" s))
+      (flet ((candidate (name fault drop &optional (mutate #'identity))
+               (let ((card (t::result-candidate root (funcall mutate (decided-fixture-run catalog b 1 fault :drop drop)) file
+                                                :catalog catalog
+                                                :repeat (funcall mutate (decided-fixture-run catalog b 2 fault :drop drop)))))
+                 (setf (t::run-id (getf card :run)) name)
+                 card))
+             (selected (&rest pairs)
+               (let ((groups (t::make-id-table)))
+                 (setf (gethash id groups) pairs)
+                 (second (first (t::current-selections groups))))))
+        (let ((failed (candidate "2" :measured-fail f3))
+              (complete (candidate "2" nil nil))
+              (part (candidate "3" nil f3)))
+          (is equal (list (list id) (list id)) (list (getf failed :incomplete-families) (getf failed :decided-failures)))
+          (is equal (list (list id) nil) (list (getf part :incomplete-families) (getf part :decided-failures)))
+          (is eq failed (selected (list part) (list failed)) "an older decided failure outranks a newer undecided part")
+          (is eq complete (selected (list part) (list complete)) "as an older complete entry does")
+          (is eq part (selected (list part) (cons failed t)) "a superseded decided failure is not selected")
+          (is eq part (selected (list part) (list (candidate "2" nil "a/keys/family#home"))) "undecided parts: the newest")
+          (let ((newer (candidate "3" :measured-fail f3)))
+            (is eq newer (selected (list newer) (list complete)) "a newer decided failure outranks an older complete entry"))
+          (let ((newer (candidate "3" nil nil)))
+            (is eq newer (selected (list newer) (list failed)) "a newer complete entry outranks an older decided failure"))
+          (let ((errored (candidate "3" :measured-fail "a/keys/family#home"
+                                    (lambda (run)
+                                      (setf (t::result-outcome (find f3 (t::run-results run) :key #'t::result-test-id :test #'equal))
+                                            :error)
+                                      run))))
+            (is equal (list (list id) nil) (list (getf errored :incomplete-families) (getf errored :decided-failures)))
+            (is eq complete (selected (list errored) (list complete)) "a part whose outcome is not a fail is not preferred")))))))
+
+(define-test failing-case-outside-required-rows-decides-nothing
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((recorded (coverage-fixture-catalog))
+           (id "a/keys/family")
+           (b (gethash id (t::catalog-behaviours recorded)))
+           (drop "a/keys/family#home"))
+      (with-open-file (s (ensure-directories-exist (merge-pathnames "results/s/new.lisp" root)) :direction :output)
+        (write-line "new" s))
+      (loop for (required decided reason counted) in '(((:f3 :home :f35) t nil 1) ((:f3 :home) nil :partial-family 0))
+            for catalog = (coverage-fixture-catalog required)
+            do (multiple-value-bind (candidate score)
+                   (decided-fixture-card catalog root (decided-fixture-run recorded b 1 :measured-fail :drop drop)
+                                         (decided-fixture-run recorded b 2 :measured-fail :drop drop))
+                 (let ((entry (first (getf score :behaviours))))
+                   (is equal (list id) (getf candidate :incomplete-families))
+                   (is equal (and decided (list id)) (getf candidate :decided-failures))
+                   (is equal (list :fail reason counted)
+                       (list (getf entry :outcome) (t::entry-uncounted-reason entry)
+                             (getf (first (getf score :provisional)) :fail)))))))))
+
+(define-test gaps-page
+  :parent "report"
+  (let* ((catalog (gap-fixture-catalog))
+         (cards (list (gap-card "one" "core" '("core/g/one" :pass) '("wide/g/one" :pass) '("core/g/same" :pass))
+                      (gap-card "one" "term" '("core/g/two" :fail :in "term" :partial t :decided-failure t))
+                      (gap-card "two" "core" '("core/g/one" :unsupported) '("wide/g/one" :fail) '("core/g/same" :pass))
+                      (gap-card "two" "term" '("core/g/two" :pass :in "term"))
+                      (gap-card "three" "proto" '("proto/g/one" :pass))
+                      (gap-card "two" "proto" '("proto/g/one" :pass))
+                      (gap-card "set" "core" '("core/g/one" :fail))
+                      (gap-card "engine" "core" '("core/g/one" :fail))))
+         (document (t::gaps-document catalog cards))
+         (markdown (t::render-markdown document '("library")))
+         (html (t::site-page document '("library") "abc1234" :current :gaps)))
+    (is string= "Where terminals disagree" (t::document-title document))
+    (true (search "Compared: one, three and two. These are the terminals as they ship, in their default settings. Left out, because they do not show a terminal as it ships:" markdown))
+    (true (search "- Set up to act as another terminal, or with a feature switched on: set." markdown))
+    (true (search "- Terminal engines run without a window: engine." markdown))
+    (false (search "Emulators of hardware terminals" markdown))
+    (true (search "A partly measured behaviour can count as a failure if a measured step already proves it fails. It cannot count as a pass." markdown))
+    (true (search "Disagreements: 3 behaviours in 2 groups." markdown))
+    (true (search "## Core VT: the formal standards and the DEC terminals <sub>2 behaviours</sub>" markdown))
+    (true (search "## Unicode character width <sub>1 behaviour</sub>" markdown))
+    (true (search "| behaviour | passes | fails or lacks it |" markdown))
+    (true (search "| [core/g/one](core/g/one/README.md)<br><sub>`core/g/one`</sub> | [one](../results/one/core.card.md#core-g-one) | [two](../results/two/core.card.md#core-g-one) (not supported) |" markdown))
+    (true (search "| [core/g/two](core/g/two/README.md#in-term)<br><sub>`core/g/two` · as term changes it</sub> | [two](../results/two/term.card.md#core-g-two) | [one](../results/one/term.card.md#core-g-two) |" markdown))
+    (false (search "core/g/same" markdown))
+    (true (scorecard-before-p markdown "## Core VT" "## Unicode character width"))
+    (true (search (format nil "## No disagreement yet~%~%In these groups at least two compared terminals have a counted result, and none of them disagree:~%~%- proto~%") markdown))
+    (true (search "<a href=\"gaps.html\" aria-current=\"page\">Gaps</a>" html))
+    (true (search "<span class=\"terminal\"><a href=\"../cards/two/core.html#core-g-one\">two</a> (not supported)</span>" html))
+    (true (search "<span class=\"terminal\"><a href=\"../cards/one/core.html#core-g-one\">one</a></span>" html))
+    (true (search "<div class=\"table-wrap gaps-wrap\" tabindex=\"0\"><table class=\"gaps\">" html)))
+  (let ((markdown (t::render-markdown (t::gaps-document (gap-fixture-catalog) '()) '("library"))))
+    (true (search "No two compared terminals disagree on any counted behaviour yet." markdown))
+    (false (search "Compared:" markdown))))
+
+(define-test standards-page-folds-empty-stubs
+  :parent "report"
+  (let* ((catalog (catalog-of (standard-form :base) (behaviour-form "base/g/one")
+                              (kind-form :empty :protocol :summary "Named only.")
+                              (kind-form :later :protocol :includes '((:base :functions (ED))))
+                              (kind-form :wrapper :profile :includes '(:base))
+                              (kind-form :versioned :profile :parameters '((:kernel :type :version))
+                                         :includes '((:base :when (>= :kernel "7.1"))))))
+         (document (t::standards-document catalog))
+         (html (t::render-html-body document '("library")))
+         (markdown (t::render-markdown document '("library"))))
+    (true (search "<details class=\"about\"><summary>2 more are only named so far, with no behaviours yet</summary>" html))
+    (true (search "<li><a id=\"standard-empty\"></a><strong>empty</strong> <small><code>empty</code></small> — published protocol or extension. Named only.</li>" html))
+    (true (search "<li><a id=\"standard-later\"></a><strong>later</strong> <small><code>later</code></small> — published protocol or extension</li>" html))
+    (true (search "<td><a id=\"standard-wrapper\"></a>wrapper</td>" html))
+    (is = 0 (t::effective-count catalog "versioned"))
+    (is = 1 (length (t::effective-behaviours catalog :versioned :bindings '(:kernel "7.1"))))
+    (true (search "<td><a id=\"standard-versioned\"></a>versioned</td>" html))
+    (true (search "<td>base</td>" html))
+    (dolist (id '("standard-empty" "standard-later" "standard-wrapper"))
+      (is = 1 (site-count-substrings (format nil "id=\"~A\"" id) html) "~A" id))
+    (true (scorecard-before-p html "<td>base</td>" "<details class=\"about\">"))
+    (true (search "<details><summary>2 more are only named so far, with no behaviours yet</summary>" markdown))
+    (true (search "- <a id=\"standard-empty\"></a>**empty** <sub>`empty`</sub> — published protocol or extension. Named only." markdown)))
+  (let ((html (t::render-html-body (t::standards-document (catalog-of (kind-form :empty :protocol))) '("library"))))
+    (true (search "<summary>1 more is only named so far, with no behaviours yet</summary>" html))
+    (false (search "<table" html))))

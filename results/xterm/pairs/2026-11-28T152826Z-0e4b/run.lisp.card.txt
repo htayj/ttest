@@ -1,0 +1,32 @@
+ttest scorecard: xterm 412 against xterm-terminal
+run 2026-11-28T152826Z-0e4b  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 41917a51e1816e26c4ee6df7e331f72a97c39b0e
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)
+
+headline set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               —                  —                    0     0     0     0     0     0     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+
+provisional set (verified + verified-provisional + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  xterm-terminal               — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  xterm-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  dec-vt420 (own)              — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cup-honours-origin-mode           Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/reports/cpr-honours-origin-mode          Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/level/decscl-performs-soft-reset         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/checksum/decrqcra-echoes-request-id      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/checksum/decrqcra-same-text-same-sum     Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/checksum/decrqcra-one-cell-changes-sum   Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/edit/decic-inserts-columns               Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/edit/decdc-deletes-columns               Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/geometry/decscpp-selects-132-columns     Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/geometry/decslpp-sets-lines-per-page     Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/geometry/decsnls-sets-lines-per-screen   Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/keyboard/decbkm-selects-backarrow-byte   draft
+  pass             dec-vt420/reports/decrqde-reports-displayed-extent Awaiting re-verification (recorded: verified-provisional)
