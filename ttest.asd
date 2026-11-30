@@ -48,7 +48,8 @@
                              (:file "report")
                              (:file "acquisitions")
                              (:file "site")
-                             (:file "cli"))))
+                             (:file "cli")
+                             (:file "check"))))
   :in-order-to ((test-op (test-op "ttest/tests"))))
 
 (defsystem "ttest/linux-vt-identity"
@@ -128,7 +129,8 @@
                              (:file "glyph-atlas")
                              (:file "site")
                              (:file "cli")
-                             (:file "common-term-engine"))))
+                             (:file "common-term-engine")
+                             (:file "check"))))
   :perform (test-op (op c)
              (declare (ignore op c))
              (let ((report (uiop:symbol-call :parachute :test :ttest/tests)))
@@ -194,4 +196,5 @@
                              (:file "keyboard")
                              (:file "x11-input")
                              (:file "bitmap-cpu")
-                             (:file "common-term-adapter" :pathname "adapters/common-term")))))
+                             (:file "common-term-adapter" :pathname "adapters/common-term")
+                             (:file "warm-check")))))
