@@ -153,6 +153,13 @@
   :notes "The later DEC STD 070 supplies the mode and margin effects; the VT100 User Guide §3.3.3 DECALN identifies the VT100 pattern as uppercase E."
   :audit (:date "2026-11-27" :by "V5 Astra review"))
 
+(basis :of dec-vt100/reset/ris-reply-timing
+  :basis :documented
+  :evidence ((:doc :vt100-ug :where "Chapter 3, 3.2 Communications Protocols" :states "Reset and Self-Test reinitialize the terminal and clear its input buffer, so characters that arrive meanwhile are lost unprocessed. The host either treats the reset as an XOFF and waits for XON, or waits at least 10 seconds.")
+             (:doc :vt100-ug :where "§3.3.3 RIS" :states "RIS returns the terminal to its power-on state and runs the power-up self-test."))
+  :notes "The guide gives the host's wait but not how long a particular terminal stays unresponsive; this draft diagnostic measures that and is not coverage of dec-vt100/reset/ris-resets-margins-and-origin-mode."
+  :audit (:date "2026-11-30" :by "W13 f3-code (Opus)"))
+
 (basis :of dec-vt100/scroll/decstbm-defaults-to-full-screen
   :basis :documented
   :evidence ((:doc :dec-std-070 :where "Chapter 5 DECSTBM, format and default parameters" :states "An omitted top coordinate selects the first line and an omitted bottom coordinate selects the last; omitting both therefore restores full-page margins."))

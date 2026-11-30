@@ -288,7 +288,7 @@
           (is = 0 (t::part-unreached part) "~A ~S" id (t::part-path part))
           (is = 0 (t::part-later part) "~A ~S" id (t::part-path part)))))
     (let ((tree (t::made-of-tree catalog :xterm-terminal)))
-      (is equal '(("dec-vt420" . 33) ("dec-vt320" . 21) ("dec-vt220" . 31) ("dec-vt102" . 15) ("dec-vt100" . 59))
+      (is equal '(("dec-vt420" . 33) ("dec-vt320" . 21) ("dec-vt220" . 31) ("dec-vt102" . 15) ("dec-vt100" . 60))
           (subseq (t::part-counts tree) 0 5))
       (is equal '("ecma-48" 0 3)
           (let ((part (find '("xterm-terminal" "xterm" "ecma-48") (t::part-nodes tree)
