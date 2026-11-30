@@ -208,6 +208,9 @@
                   ,(glyph-cup-form (list (glyph-write-row write) (glyph-write-column write)))
                   ,@(glyph-text-forms (glyph-write-text write) encoding) (:csi "6" #\n))))
 
+(defun glyph-neutral-bytes (&optional (encoding :utf-8))
+  (when (eq encoding :utf-8) (encode-forms '((:esc "*B") (:esc "+B")))))
+
 (defun glyph-fiducial-bytes (cell)
   (encode-forms `(,(glyph-cup-form cell) (:csi "7" #\m) (:text " ") (:csi "0" #\m) (:csi "6" #\n))))
 
