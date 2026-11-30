@@ -10,7 +10,7 @@ The newest results recorded outcomes for 1 behaviour: 1 pass.
 
 Scope: declared claim.
 
-This card covers 1 of the 109 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 108 have not been run on xterm acting as an eight-bit VT220 for this card.
+This card covers 1 of the 110 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 109 have not been run on xterm acting as an eight-bit VT220 for this card.
 
 ## Summary
 

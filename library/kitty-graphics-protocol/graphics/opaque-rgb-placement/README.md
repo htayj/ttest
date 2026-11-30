@@ -4,13 +4,13 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 ## What you should see
 
-In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The bottom line warns that replies alone do not prove these squares appeared. The earlier placement-checkpoint capture is preparation evidence: the squares may not have appeared yet, and the bottom warning is not written until afterward.
+In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
 ## The original
 
 No exemplar has been captured yet; it will come from **kitty in an isolated X11 window**.
 
-*Caveat:* kitty is the protocol's originating terminal, running on an isolated X11 display with fixed fonts. The independently inspected images remain diagnostic: no approved regression baseline or automated pixel-conformance verdict is implied.
+*Caveat:* kitty is the protocol's originating terminal, running on an isolated X11 display with fixed fonts. The final frame is checked against the three exact RGB rectangles; the preparation frame is not scored.
 
 ## How scored terminals did
 

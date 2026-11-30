@@ -997,7 +997,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
 
-**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The bottom line warns that replies alone do not prove these squares appeared. The earlier placement-checkpoint capture is preparation evidence: the squares may not have appeared yet, and the bottom warning is not written until afterward.
+**What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
 ![Red, green and blue squares at the labelled positions on kitty in an isolated X11 window (test scored)](pairs/2026-11-28T204638Z-a71a/run.lisp.evidence/2026-11-28T204638Z-a71a/1/38/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
 

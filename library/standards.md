@@ -13,31 +13,31 @@ Hardware terminals and software terminals described as a whole. On the overview 
 | DEC VT52 DECscope | `dec-vt52` | hardware terminal | 1 | draft | [10](README.md#dec-vt52) | 10 | [10 documented](README.md#dec-vt52) | The VT52 escape set, also reachable as the VT52 mode of later DEC terminals. |
 | <a id="standard-dec-vt55"></a>DEC VT55 DECgraphic Scope | `dec-vt55` | hardware terminal | 1 | stub | 0 | 10 | 10 documented |  |
 | <a id="standard-dec-vt61"></a>DEC VT61/VT62 DECscope (block-mode VT52 derivative) | `dec-vt61` | hardware terminal | 1 | stub | 0 | 10 | 10 documented |  |
-| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware terminal | 1 | draft | [59](README.md#dec-vt100) | 109 | [72 documented · 1 sources disagree · 36 not yet audited](README.md#dec-vt100) | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
-| DEC VT102 (DEC Level 1) | `dec-vt102` | hardware terminal | 1 | draft | [16](README.md#dec-vt102) | 127 | [75 documented · 5 sources disagree · 47 not yet audited](README.md#dec-vt102) | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
-| <a id="standard-dec-vt125"></a>DEC VT125 (VT102 + first-generation ReGIS) | `dec-vt125` | hardware terminal | 1 | stub | 0 | 127 | 75 documented · 5 sources disagree · 47 not yet audited |  |
-| <a id="standard-dec-vt131"></a>DEC VT131 / VT132 (VT102 with block mode) | `dec-vt131` | hardware terminal | 1 | stub | 0 | 127 | 75 documented · 5 sources disagree · 47 not yet audited |  |
-| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware terminal | 1 | draft | [33](README.md#dec-vt220) | 162 | [87 documented · 6 sources disagree · 69 not yet audited](README.md#dec-vt220) |  |
-| <a id="standard-dec-vt240"></a>DEC VT240 / VT241 (VT220 + ReGIS + sixel + Tektronix) | `dec-vt240` | hardware terminal | 1 | stub | 0 | 162 | 87 documented · 6 sources disagree · 69 not yet audited |  |
-| DEC VT320 (DEC Level 3) | `dec-vt320` | hardware terminal | 1 | draft | [22](README.md#dec-vt320) | 183 | [104 documented · 9 sources disagree · 70 not yet audited](README.md#dec-vt320) |  |
-| <a id="standard-dec-vt330-vt340"></a>DEC VT330 / VT340 / VT340+ (Level 3 graphics terminals) | `dec-vt330-vt340` | hardware terminal | 1 | stub | 0 | 183 | 104 documented · 9 sources disagree · 70 not yet audited |  |
-| <a id="standard-dec-vt382"></a>DEC VT382 (Kanji / Hangul / Thai Level 3 terminals) | `dec-vt382` | hardware terminal | 1 | stub | 0 | 183 | 104 documented · 9 sources disagree · 70 not yet audited |  |
-| DEC VT420 (DEC Level 4) | `dec-vt420` | hardware terminal | 1 | draft | [36](README.md#dec-vt420) | 220 | [112 documented · 1 test-suite convention · 9 sources disagree · 98 not yet audited](README.md#dec-vt420) |  |
-| <a id="standard-dec-vt510"></a>DEC VT510 (Level 4 text terminal with PC/ANSI emulations) | `dec-vt510` | hardware terminal | 1 | stub | 0 | 229 | 113 documented · 1 test-suite convention · 9 sources disagree · 106 not yet audited |  |
-| DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware terminal | 1 | draft | [13](README.md#dec-vt520) | 240 | [123 documented · 1 test-suite convention · 1 no support found · 8 sources disagree · 107 not yet audited](README.md#dec-vt520) |  |
-| <a id="standard-xterm-terminal"></a>xterm, the terminal (default VT420 personality plus its own extensions) | `xterm-terminal` | software terminal | 3 | draft | 0 | 272 | 112 documented · 1 test-suite convention · 10 sources disagree · 149 not yet audited | What a program written for xterm relies on: the VT420 it acts as by default, and xterm's own control functions, modes and protocols. |
-| <a id="standard-rxvt-unicode"></a>rxvt-unicode (urxvt) own extensions | `rxvt-unicode` | a terminal described as a whole | 3 | stub | 0 | 127 | 75 documented · 5 sources disagree · 47 not yet audited |  |
-| <a id="standard-aterm"></a>aterm (AfterStep terminal) | `aterm` | software terminal | 3 | stub | 0 | 127 | 75 documented · 5 sources disagree · 47 not yet audited |  |
-| <a id="standard-st"></a>st (suckless simple terminal) | `st` | software terminal | 3 | stub | 0 | 107 | 59 documented · 3 sources disagree · 45 not yet audited |  |
+| DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware terminal | 1 | draft | [60](README.md#dec-vt100) | 110 | [72 documented · 1 sources disagree · 37 not yet audited](README.md#dec-vt100) | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |
+| DEC VT102 (DEC Level 1) | `dec-vt102` | hardware terminal | 1 | draft | [16](README.md#dec-vt102) | 128 | [75 documented · 5 sources disagree · 48 not yet audited](README.md#dec-vt102) | The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c. |
+| <a id="standard-dec-vt125"></a>DEC VT125 (VT102 + first-generation ReGIS) | `dec-vt125` | hardware terminal | 1 | stub | 0 | 128 | 75 documented · 5 sources disagree · 48 not yet audited |  |
+| <a id="standard-dec-vt131"></a>DEC VT131 / VT132 (VT102 with block mode) | `dec-vt131` | hardware terminal | 1 | stub | 0 | 128 | 75 documented · 5 sources disagree · 48 not yet audited |  |
+| DEC VT220 (DEC Level 2) | `dec-vt220` | hardware terminal | 1 | draft | [33](README.md#dec-vt220) | 163 | [87 documented · 6 sources disagree · 70 not yet audited](README.md#dec-vt220) |  |
+| <a id="standard-dec-vt240"></a>DEC VT240 / VT241 (VT220 + ReGIS + sixel + Tektronix) | `dec-vt240` | hardware terminal | 1 | stub | 0 | 163 | 87 documented · 6 sources disagree · 70 not yet audited |  |
+| DEC VT320 (DEC Level 3) | `dec-vt320` | hardware terminal | 1 | draft | [22](README.md#dec-vt320) | 184 | [104 documented · 9 sources disagree · 71 not yet audited](README.md#dec-vt320) |  |
+| <a id="standard-dec-vt330-vt340"></a>DEC VT330 / VT340 / VT340+ (Level 3 graphics terminals) | `dec-vt330-vt340` | hardware terminal | 1 | stub | 0 | 184 | 104 documented · 9 sources disagree · 71 not yet audited |  |
+| <a id="standard-dec-vt382"></a>DEC VT382 (Kanji / Hangul / Thai Level 3 terminals) | `dec-vt382` | hardware terminal | 1 | stub | 0 | 184 | 104 documented · 9 sources disagree · 71 not yet audited |  |
+| DEC VT420 (DEC Level 4) | `dec-vt420` | hardware terminal | 1 | draft | [36](README.md#dec-vt420) | 221 | [112 documented · 1 test-suite convention · 9 sources disagree · 99 not yet audited](README.md#dec-vt420) |  |
+| <a id="standard-dec-vt510"></a>DEC VT510 (Level 4 text terminal with PC/ANSI emulations) | `dec-vt510` | hardware terminal | 1 | stub | 0 | 230 | 113 documented · 1 test-suite convention · 9 sources disagree · 107 not yet audited |  |
+| DEC VT520 / VT525 (DEC Level 5) | `dec-vt520` | hardware terminal | 1 | draft | [13](README.md#dec-vt520) | 241 | [123 documented · 1 test-suite convention · 1 no support found · 8 sources disagree · 108 not yet audited](README.md#dec-vt520) |  |
+| <a id="standard-xterm-terminal"></a>xterm, the terminal (default VT420 personality plus its own extensions) | `xterm-terminal` | software terminal | 3 | draft | 0 | 273 | 112 documented · 1 test-suite convention · 10 sources disagree · 150 not yet audited | What a program written for xterm relies on: the VT420 it acts as by default, and xterm's own control functions, modes and protocols. |
+| <a id="standard-rxvt-unicode"></a>rxvt-unicode (urxvt) own extensions | `rxvt-unicode` | a terminal described as a whole | 3 | stub | 0 | 128 | 75 documented · 5 sources disagree · 48 not yet audited |  |
+| <a id="standard-aterm"></a>aterm (AfterStep terminal) | `aterm` | software terminal | 3 | stub | 0 | 128 | 75 documented · 5 sources disagree · 48 not yet audited |  |
+| <a id="standard-st"></a>st (suckless simple terminal) | `st` | software terminal | 3 | stub | 0 | 108 | 59 documented · 3 sources disagree · 46 not yet audited |  |
 | <a id="standard-kitty-terminal"></a>kitty, the terminal | `kitty-terminal` | software terminal | 3 | stub | 0 | 49 | 20 documented · 2 sources disagree · 27 not yet audited | What a program written for kitty relies on. Only kitty's own protocols are listed so far; its VT base is not yet audited. |
-| Linux virtual console (VT / fbcon / vgacon, TERM=linux) | `linux-console` | a terminal described as a whole | 6 | draft | [16](README.md#linux-console) | 124 | [70 documented · 1 no support found · 5 sources disagree · 48 not yet audited](README.md#linux-console) |  |
-| <a id="standard-dvtm"></a>dvtm virtual terminal | `dvtm` | software terminal | 7 | stub | 0 | 118 | 66 documented · 5 sources disagree · 47 not yet audited |  |
+| Linux virtual console (VT / fbcon / vgacon, TERM=linux) | `linux-console` | a terminal described as a whole | 6 | draft | [16](README.md#linux-console) | 125 | [70 documented · 1 no support found · 5 sources disagree · 49 not yet audited](README.md#linux-console) |  |
+| <a id="standard-dvtm"></a>dvtm virtual terminal | `dvtm` | software terminal | 7 | stub | 0 | 119 | 66 documented · 5 sources disagree · 48 not yet audited |  |
 | <a id="standard-heath-h19"></a>Heathkit H19 / Zenith Z19 (Heath mode; Z29 variant) | `heath-h19` | hardware terminal | 8 | stub | 0 | 10 | 10 documented |  |
 | <a id="standard-annarbor-ambassador"></a>Ann Arbor Ambassador (early ANSI X3.64, up to 60 lines) | `annarbor-ambassador` | hardware terminal | 8 | stub | 0 | 46 | 16 documented · 1 test-suite convention · 1 sources disagree · 28 not yet audited |  |
 | <a id="standard-genera-x364-profile"></a>What Genera's remote-login server emits to an x3.64 terminal | `genera-x364-profile` | software terminal | 9 | stub | 0 | 23 | 4 documented · 19 not yet audited |  |
 | <a id="standard-cadr-telnet"></a>MIT CADR TELNET window (BASIC-TELNET, Imlac simulation, SUPDUP-OUTPUT) | `cadr-telnet` | software terminal | 9 | stub | 0 | 4 | 2 documented · 2 not yet audited |  |
 | <a id="standard-genera-terminal"></a>Genera Terminal program simulators (VT100 subset, Ambassador, Imlac, SUPDUP) | `genera-terminal` | software terminal | 9 | stub | 0 | 61 | 30 documented · 31 not yet audited |  |
-| <a id="standard-medley-chat-vt100"></a>Medley CHAT VTCHAT (partial VT100) | `medley-chat-vt100` | software terminal | 9 | stub | 0 | 99 | 62 documented · 1 sources disagree · 36 not yet audited |  |
+| <a id="standard-medley-chat-vt100"></a>Medley CHAT VTCHAT (partial VT100) | `medley-chat-vt100` | software terminal | 9 | stub | 0 | 100 | 62 documented · 1 sources disagree · 37 not yet audited |  |
 | <a id="standard-ti-explorer-vt100"></a>TI Explorer VT100 emulator (Telnet-based VT100 frame) | `ti-explorer-vt100` | software terminal | 9 | stub | 0 | 73 | 39 documented · 1 sources disagree · 33 not yet audited |  |
 | <a id="standard-lmi-lambda-unix-console"></a>LMI Lambda+ Unix-processor console window (H19-style escapes) | `lmi-lambda-unix-console` | software terminal | 9 | stub | 0 | 10 | 10 documented |  |
 | Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) | `dumb` | software terminal | 10 | draft | [2](README.md#dumb) | 4 | [2 documented · 2 not yet audited](README.md#dumb) |  |
@@ -207,19 +207,19 @@ Entries kept to record where things came from, and emulators whose sources have 
 
 | standard | id | kind | tier | status | own | effective | how we know | summary |
 |---|---|---|--:|---|--:|--:|---|---|
-| <a id="standard-rxvt"></a>rxvt (classic, 2.x) own extensions | `rxvt` | emulator lineage, not yet classified | 3 | stub | 0 | 127 | — |  |
-| <a id="standard-eterm"></a>Eterm (Enlightenment terminal) own extensions | `eterm` | emulator lineage, not yet classified | 3 | stub | 0 | 127 | — |  |
-| <a id="standard-mrxvt"></a>mrxvt (multi-tabbed rxvt) | `mrxvt` | emulator lineage, not yet classified | 3 | stub | 0 | 127 | — |  |
+| <a id="standard-rxvt"></a>rxvt (classic, 2.x) own extensions | `rxvt` | emulator lineage, not yet classified | 3 | stub | 0 | 128 | — |  |
+| <a id="standard-eterm"></a>Eterm (Enlightenment terminal) own extensions | `eterm` | emulator lineage, not yet classified | 3 | stub | 0 | 128 | — |  |
+| <a id="standard-mrxvt"></a>mrxvt (multi-tabbed rxvt) | `mrxvt` | emulator lineage, not yet classified | 3 | stub | 0 | 128 | — |  |
 | <a id="standard-contour"></a>Contour VT extensions | `contour` | emulator lineage, not yet classified | 3 | stub | 0 | 10 | — |  |
 | <a id="standard-vte"></a>VTE (GNOME Terminal, Console, Ptyxis, ...) own extensions | `vte` | emulator lineage, not yet classified | 3 | stub | 0 | 5 | — |  |
-| <a id="standard-kmscon"></a>kmscon / libtsm (TERM=kmscon) | `kmscon` | emulator lineage, not yet classified | 6 | stub | 0 | 162 | — |  |
-| <a id="standard-freebsd-teken"></a>FreeBSD vt(4) console with teken (TERM=xterm) | `freebsd-teken` | emulator lineage, not yet classified | 6 | stub | 0 | 99 | — |  |
-| <a id="standard-bsd-wscons-vt100"></a>NetBSD/OpenBSD wscons wsemul\_vt100 | `bsd-wscons-vt100` | emulator lineage, not yet classified | 6 | stub | 0 | 152 | — |  |
+| <a id="standard-kmscon"></a>kmscon / libtsm (TERM=kmscon) | `kmscon` | emulator lineage, not yet classified | 6 | stub | 0 | 163 | — |  |
+| <a id="standard-freebsd-teken"></a>FreeBSD vt(4) console with teken (TERM=xterm) | `freebsd-teken` | emulator lineage, not yet classified | 6 | stub | 0 | 100 | — |  |
+| <a id="standard-bsd-wscons-vt100"></a>NetBSD/OpenBSD wscons wsemul\_vt100 | `bsd-wscons-vt100` | emulator lineage, not yet classified | 6 | stub | 0 | 153 | — |  |
 | <a id="standard-at386-console"></a>AT386 console (SVR4/UnixWare display(7), GNU Mach kd.c) | `at386-console` | emulator lineage, not yet classified | 6 | stub | 0 | 46 | — |  |
 | <a id="standard-sco-ansi-console"></a>SCO OpenServer / XENIX console (SCO ANSI) | `sco-ansi-console` | emulator lineage, not yet classified | 6 | stub | 0 | 46 | — |  |
-| <a id="standard-windows-conhost-vt"></a>Windows Console Host (conhost/OpenConsole) VT processing | `windows-conhost-vt` | emulator lineage, not yet classified | 6 | stub | 0 | 240 | — |  |
-| <a id="standard-gnu-screen"></a>GNU screen virtual terminal (TERM=screen) | `gnu-screen` | emulator lineage, not yet classified | 7 | stub | 0 | 94 | — |  |
-| <a id="standard-emacs-term"></a>Emacs term.el / ansi-term (TERM=eterm-color) | `emacs-term` | emulator lineage, not yet classified | 7 | stub | 0 | 99 | — |  |
+| <a id="standard-windows-conhost-vt"></a>Windows Console Host (conhost/OpenConsole) VT processing | `windows-conhost-vt` | emulator lineage, not yet classified | 6 | stub | 0 | 241 | — |  |
+| <a id="standard-gnu-screen"></a>GNU screen virtual terminal (TERM=screen) | `gnu-screen` | emulator lineage, not yet classified | 7 | stub | 0 | 95 | — |  |
+| <a id="standard-emacs-term"></a>Emacs term.el / ansi-term (TERM=eterm-color) | `emacs-term` | emulator lineage, not yet classified | 7 | stub | 0 | 100 | — |  |
 | <a id="standard-atari-st-vt52"></a>Atari ST TOS console (VT52 plus colour and cursor extensions) | `atari-st-vt52` | emulator lineage, not yet classified | 8 | stub | 0 | 10 | — |  |
 | <a id="standard-9front-kbdfs"></a>9front kbdfs console and keyboard-event files | `9front-kbdfs` | emulator lineage, not yet classified | 10 | stub | 0 | 0 | — |  |
 

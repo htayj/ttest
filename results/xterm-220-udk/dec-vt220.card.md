@@ -10,7 +10,7 @@ The newest results recorded outcomes for 30 behaviours: 22 pass, 1 fail, 7 unobs
 
 Scope: declared claim.
 
-This card covers 30 of the 162 behaviours in [DEC VT220 (DEC Level 2)](../../library/README.md#dec-vt220). The other 132 have not been run on xterm with a VT220 programmable keyboard for this card.
+This card covers 30 of the 163 behaviours in [DEC VT220 (DEC Level 2)](../../library/README.md#dec-vt220). The other 133 have not been run on xterm with a VT220 programmable keyboard for this card.
 
 ## Summary
 
@@ -767,7 +767,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. The printer sink should receive the displayed text and line endings.
 
-**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows SCREEN followed by 24 line feeds from the xterm sink. Those line feeds are distinct from the raw carriage-return/line-feed pair in printer-controller mode.
+**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows. On a terminal whose print carries plain text only, the expected bytes are SCREEN, a carriage return and a line feed, then a carriage return and line feed for each empty row; a terminal that ends its lines with a line feed alone shows only line feeds there.
 
 ![Printing the displayed page on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T124935Z-1ac1/run.lisp.evidence/2026-11-18T124935Z-1ac1/1/1/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
 
@@ -880,7 +880,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 The same page is printed twice. Form-feed mode is off for the first print and on for the second. Only the second print should end with byte 12.
 
-**What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the line feeds; the earlier scored print has no 0x0C.
+**What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C.
 
 ![Ending a printed page with form feed on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T125303Z-041a/run.lisp.evidence/2026-11-18T125303Z-041a/1/1/captures/dec-vt102-printer-decpff-controls-form-feed--demo.png)
 

@@ -10,7 +10,7 @@ The newest results counted 238 behaviours: 213 pass, 12 fail, 1 unsupported, 7 u
 
 Scope: declared claim.
 
-This card covers 237 of the 239 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 2 have not been run on xterm acting as a VT520 for this card. The card has 238 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 237 of the 240 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 3 have not been run on xterm acting as a VT520 for this card. The card has 238 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 
@@ -3508,9 +3508,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 ## ✅ Setting a scrolling region sends the cursor home
 
-A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner (or at the top of the region when origin mode is on), so the program always knows where the cursor is afterwards.
+A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner, so the program always knows where the cursor is afterwards.
 
-**What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark a region, rows 5 to 10, and the letter O covers the dot at the start of row 5: it was written after the region was set again with origin mode on. When setting a region leaves the cursor where it was, H and O appear near the bottom of the screen and the dots stay visible.
+**What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
 ![Setting a scrolling region sends the cursor home on xterm acting as a VT520 (test demo)](pairs/2026-11-22T222500Z-479a/run.lisp.evidence/2026-11-22T222500Z-479a/1/127/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
 
@@ -4280,7 +4280,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. The printer sink should receive the displayed text and line endings.
 
-**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows SCREEN followed by 24 line feeds from the xterm sink. Those line feeds are distinct from the raw carriage-return/line-feed pair in printer-controller mode.
+**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows. On a terminal whose print carries plain text only, the expected bytes are SCREEN, a carriage return and a line feed, then a carriage return and line feed for each empty row; a terminal that ends its lines with a line feed alone shows only line feeds there.
 
 ![Printing the displayed page on xterm acting as a VT520 (test demo)](pairs/2026-11-22T222500Z-479a/run.lisp.evidence/2026-11-22T222500Z-479a/1/354/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
 
@@ -4390,7 +4390,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 The same page is printed twice. Form-feed mode is off for the first print and on for the second. Only the second print should end with byte 12.
 
-**What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the line feeds; the earlier scored print has no 0x0C.
+**What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C.
 
 ![Ending a printed page with form feed on xterm acting as a VT520 (test demo)](pairs/2026-11-22T222500Z-479a/run.lisp.evidence/2026-11-22T222500Z-479a/1/362/captures/dec-vt102-printer-decpff-controls-form-feed--demo.png)
 

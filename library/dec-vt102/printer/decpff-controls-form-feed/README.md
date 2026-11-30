@@ -4,7 +4,7 @@ The same page is printed twice. Form-feed mode is off for the first print and on
 
 ## What you should see
 
-FORM remains at the top of the screen. The final printer observation ends in 0x0C after the line feeds; the earlier scored print has no 0x0C.
+FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C.
 
 ## The original
 

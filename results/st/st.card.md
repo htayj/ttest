@@ -10,7 +10,7 @@ The newest results recorded outcomes for 105 behaviours: 48 pass, 9 fail, 48 uno
 
 Scope: declared claim.
 
-This card covers 105 of the 107 behaviours in [st (suckless simple terminal)](../../library/made-of.md#st). The other 2 have not been run on st in an isolated X11 window for this card.
+This card covers 105 of the 108 behaviours in [st (suckless simple terminal)](../../library/made-of.md#st). The other 3 have not been run on st in an isolated X11 window for this card.
 
 ## Summary
 
@@ -2379,9 +2379,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 ## ❌ Setting a scrolling region sends the cursor home
 
-A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner (or at the top of the region when origin mode is on), so the program always knows where the cursor is afterwards.
+A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner, so the program always knows where the cursor is afterwards.
 
-**What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark a region, rows 5 to 10, and the letter O covers the dot at the start of row 5: it was written after the region was set again with origin mode on. When setting a region leaves the cursor where it was, H and O appear near the bottom of the screen and the dots stay visible.
+**What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
 ![Setting a scrolling region sends the cursor home on st in an isolated X11 window (test demo)](pairs/2026-11-16T211226Z-b873/run.lisp.evidence/2026-11-16T211226Z-b873/1/20/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
 
@@ -3155,7 +3155,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. The printer sink should receive the displayed text and line endings.
 
-**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows SCREEN followed by 24 line feeds from the xterm sink. Those line feeds are distinct from the raw carriage-return/line-feed pair in printer-controller mode.
+**What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows. On a terminal whose print carries plain text only, the expected bytes are SCREEN, a carriage return and a line feed, then a carriage return and line feed for each empty row; a terminal that ends its lines with a line feed alone shows only line feeds there.
 
 ![Printing the displayed page on st in an isolated X11 window (test demo)](pairs/2026-11-17T100612Z-64c5/run.lisp.evidence/2026-11-17T100612Z-64c5/1/1/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
 

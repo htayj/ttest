@@ -10,7 +10,7 @@ The newest results recorded outcomes for 13 behaviours: 10 pass, 1 fail, 2 unobs
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 13 of the 219 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 206 have not been run on Native xterm in an isolated X11 window for this card.
+This card covers 13 of the 220 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 207 have not been run on Native xterm in an isolated X11 window for this card.
 
 ## Summary
 

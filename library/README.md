@@ -107,7 +107,7 @@ DEC VT52 DECscope has 10 behaviours, all of its own, listed below.
 
 ## DEC VT100 (strict; AVO optional) <sub>`dec-vt100`</sub>
 
-DEC VT100 (strict; AVO optional) has 109 behaviours in all: 59 of its own, listed below, and 50 it takes from [ECMA-48](README.md#ecma-48) (32), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 109.
+DEC VT100 (strict; AVO optional) has 110 behaviours in all: 60 of its own, listed below, and 50 it takes from [ECMA-48](README.md#ecma-48) (32), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 110.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -154,6 +154,7 @@ DEC VT100 (strict; AVO optional) has 109 behaviours in all: 59 of its own, liste
 | [The screen-alignment test pattern](dec-vt100/reset/decaln-fills-screen-with-e/README.md) <sub>`dec-vt100/reset/decaln-fills-screen-with-e` · Awaiting re-verification (recorded: verified-provisional)</sub> | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. | Genuine VT100 firmware (emulated) |
 | [The test pattern also removes the scrolling region](dec-vt100/reset/decaln-resets-margins-and-origin-mode/README.md) <sub>`dec-vt100/reset/decaln-resets-margins-and-origin-mode` · Awaiting re-verification (recorded: verified) · documented</sub> | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. | Genuine VT100 firmware (emulated) |
 | [Setting a scrolling region sends the cursor home](dec-vt100/scroll/decstbm-homes-cursor/README.md) <sub>`dec-vt100/scroll/decstbm-homes-cursor` · Awaiting re-verification (recorded: verified) · documented</sub> | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. | Genuine VT100 firmware (emulated) |
+| [Setting a scrolling region with origin mode on sends the cursor to the top of the region](dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md) <sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · draft</sub> | Origin mode makes the screen act as if it started at the top of the scrolling region. | Genuine VT100 firmware (emulated) (not captured yet) |
 | [A scrolling region must be at least two rows](dec-vt100/scroll/decstbm-rejects-single-line-region/README.md) <sub>`dec-vt100/scroll/decstbm-rejects-single-line-region` · Awaiting re-verification (recorded: verified) · documented</sub> | The smallest scrolling region a DEC terminal accepts is two rows. | Genuine VT100 firmware (emulated) |
 | [Leaving out the region's limits means the whole screen](dec-vt100/scroll/decstbm-defaults-to-full-screen/README.md) <sub>`dec-vt100/scroll/decstbm-defaults-to-full-screen` · Awaiting re-verification (recorded: verified) · documented</sub> | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. | Genuine VT100 firmware (emulated) |
 | [Index: moving down one row](dec-vt100/scroll/ind-moves-down-one-line/README.md) <sub>`dec-vt100/scroll/ind-moves-down-one-line` · Awaiting re-verification (recorded: verified) · documented</sub> | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. | Genuine VT100 firmware (emulated) |
@@ -175,7 +176,7 @@ DEC VT100 (strict; AVO optional) has 109 behaviours in all: 59 of its own, liste
 
 ## DEC VT102 (DEC Level 1) <sub>`dec-vt102`</sub>
 
-DEC VT102 (DEC Level 1) has 127 behaviours in all: 16 of its own, listed below, and 111 it takes from [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 127.
+DEC VT102 (DEC Level 1) has 128 behaviours in all: 16 of its own, listed below, and 112 it takes from [VT100](README.md#dec-vt100) (58), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 128.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -200,7 +201,7 @@ DEC VT102 (DEC Level 1) has 127 behaviours in all: 16 of its own, listed below, 
 
 ## DEC VT220 (DEC Level 2) <sub>`dec-vt220`</sub>
 
-DEC VT220 (DEC Level 2) has 162 behaviours in all: 33 of its own, listed below, and 129 it takes from [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (39), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 162.
+DEC VT220 (DEC Level 2) has 163 behaviours in all: 33 of its own, listed below, and 130 it takes from [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (58), [ECMA-48](README.md#ecma-48) (39), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 163.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -242,7 +243,7 @@ DEC VT220 (DEC Level 2) has 162 behaviours in all: 33 of its own, listed below, 
 
 ## DEC VT320 (DEC Level 3) <sub>`dec-vt320`</sub>
 
-DEC VT320 (DEC Level 3) has 183 behaviours in all: 22 of its own, listed below, and 161 it takes from [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (39), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 183.
+DEC VT320 (DEC Level 3) has 184 behaviours in all: 22 of its own, listed below, and 162 it takes from [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (58), [ECMA-48](README.md#ecma-48) (39), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 184.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -273,7 +274,7 @@ DEC VT320 (DEC Level 3) has 183 behaviours in all: 22 of its own, listed below, 
 
 ## DEC VT420 (DEC Level 4) <sub>`dec-vt420`</sub>
 
-DEC VT420 (DEC Level 4) has 220 behaviours in all: 36 of its own, listed below, and 184 it takes from [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (42), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 220.
+DEC VT420 (DEC Level 4) has 221 behaviours in all: 36 of its own, listed below, and 185 it takes from [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (58), [ECMA-48](README.md#ecma-48) (42), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 221.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -318,7 +319,7 @@ DEC VT420 (DEC Level 4) has 220 behaviours in all: 36 of its own, listed below, 
 
 ## DEC VT520 / VT525 (DEC Level 5) <sub>`dec-vt520`</sub>
 
-DEC VT520 / VT525 (DEC Level 5) has 240 behaviours in all: 13 of its own, listed below, and 227 it takes from [VT420](README.md#dec-vt420) (34), [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (51), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 240.
+DEC VT520 / VT525 (DEC Level 5) has 241 behaviours in all: 13 of its own, listed below, and 228 it takes from [VT420](README.md#dec-vt420) (34), [VT320](README.md#dec-vt320) (20), [VT220](README.md#dec-vt220) (32), [VT102](README.md#dec-vt102) (15), [VT100](README.md#dec-vt100) (58), [ECMA-48](README.md#ecma-48) (51), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10). A scorecard for this standard can show results for any of the 241.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -646,7 +647,7 @@ Terminal Unicode Core (DEC mode 2027 grapheme clustering) has 7 behaviours, all 
 
 ## Linux virtual console (VT / fbcon / vgacon, TERM=linux) <sub>`linux-console`</sub>
 
-Linux virtual console (VT / fbcon / vgacon, TERM=linux) has 124 behaviours in all: 8 of its own, listed below, and 116 it takes from [VT102](README.md#dec-vt102) (16), [VT100](README.md#dec-vt100) (56), [ECMA-48](README.md#ecma-48) (36) and [ECMA-35](README.md#ecma-35) (8). A scorecard for this standard can show results for any of the 124. 8 more listed below apply only to some versions or settings and are not in that count.
+Linux virtual console (VT / fbcon / vgacon, TERM=linux) has 125 behaviours in all: 8 of its own, listed below, and 117 it takes from [VT102](README.md#dec-vt102) (16), [VT100](README.md#dec-vt100) (57), [ECMA-48](README.md#ecma-48) (36) and [ECMA-35](README.md#ecma-35) (8). A scorecard for this standard can show results for any of the 125. 8 more listed below apply only to some versions or settings and are not in that count.
 
 | behaviour | what it is | exemplar |
 |---|---|---|

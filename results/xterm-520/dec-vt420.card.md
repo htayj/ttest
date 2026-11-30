@@ -10,7 +10,7 @@ The newest results recorded outcomes for 182 behaviours: 175 pass, 3 fail, 1 uno
 
 Scope: declared claim.
 
-This card covers 182 of the 219 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 37 have not been run on xterm acting as a VT520 for this card.
+This card covers 182 of the 220 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 38 have not been run on xterm acting as a VT520 for this card.
 
 ## Summary
 
@@ -2439,9 +2439,9 @@ Drawing the screen-alignment pattern puts the terminal back into whole-screen ad
 
 ## ✅ Setting a scrolling region sends the cursor home
 
-A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner (or at the top of the region when origin mode is on), so the program always knows where the cursor is afterwards.
+A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. Setting the region also puts the cursor back at the top-left corner, so the program always knows where the cursor is afterwards.
 
-**What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark a region, rows 5 to 10, and the letter O covers the dot at the start of row 5: it was written after the region was set again with origin mode on. When setting a region leaves the cursor where it was, H and O appear near the bottom of the screen and the dots stay visible.
+**What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
 ![Setting a scrolling region sends the cursor home on xterm acting as a VT520 (test demo)](run-2026-11-16T010846Z.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.png)
 

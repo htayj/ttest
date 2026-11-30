@@ -17,17 +17,17 @@ One row per terminal, one column per part it is built from. A number is how many
 | terminal | in all | ECMA-48 | ECMA-35 | VT52 | VT100 | VT102 | VT220 | VT320 | VT420 | VT520 | xterm own | xterm mouse | xterm keys | bracketed paste | OSC 52 clipboard | xterm colours | 256/true colour | alt screen | titles | xterm queries | window ops | kitty own | kitty keyboard | kitty graphics | Linux console | dumb terminal | rio text window |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [VT52](#dec-vt52) | 10 |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT100](#dec-vt100) | 109 | 32 | 8 | 10 | 59 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT102](#dec-vt102) | 127 | 36 | 8 | 10 | 58 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT220](#dec-vt220) | 162 | 39 | 8 | 10 | 58 | 15 | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT320](#dec-vt320) | 183 | 39 | 8 | 10 | 58 | 15 | 32 | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT420](#dec-vt420) | 220 | 42 | 8 | 10 | 58 | 15 | 32 | 21 | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT520](#dec-vt520) | 240 | 51 | 8 | 10 | 58 | 15 | 32 | 21 | 34 | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [xterm, the terminal](#xterm-terminal) | 272 | 42 | 8 | 10 | 58 | 15 | 31 | 21 | 33 |  | 7 | 13 | 5 | 3 | 1 | 3 | 3 | 6 | 4 | 5 | 4 |  |  |  |  |  |  |
-| [urxvt](#rxvt-unicode) | 127 | 36 | 8 | 10 | 58 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [st](#st) | 107 | 36 | 8 |  | 50 | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT100](#dec-vt100) | 110 | 32 | 8 | 10 | 60 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT102](#dec-vt102) | 128 | 36 | 8 | 10 | 59 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT220](#dec-vt220) | 163 | 39 | 8 | 10 | 59 | 15 | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT320](#dec-vt320) | 184 | 39 | 8 | 10 | 59 | 15 | 32 | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT420](#dec-vt420) | 221 | 42 | 8 | 10 | 59 | 15 | 32 | 21 | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT520](#dec-vt520) | 241 | 51 | 8 | 10 | 59 | 15 | 32 | 21 | 34 | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [xterm, the terminal](#xterm-terminal) | 273 | 42 | 8 | 10 | 59 | 15 | 31 | 21 | 33 |  | 7 | 13 | 5 | 3 | 1 | 3 | 3 | 6 | 4 | 5 | 4 |  |  |  |  |  |  |
+| [urxvt](#rxvt-unicode) | 128 | 36 | 8 | 10 | 59 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [st](#st) | 108 | 36 | 8 |  | 51 | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [kitty, the terminal](#kitty-terminal) | 49 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 | 39 | 8 |  |  |  |
-| [Linux console](#linux-console) | 124 | 36 | 8 |  | 57 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |
+| [Linux console](#linux-console) | 125 | 36 | 8 |  | 58 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |
 | [dumb terminal](#dumb) | 4 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
 | [rio text window](#plan9-rio-text) | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |
 | [9term](#plan9port-rio-text) | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 | 6 |
@@ -55,11 +55,11 @@ The VT52 escape set, also reachable as the VT52 mode of later DEC terminals.
 
 The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present.
 
-109 behaviours in all: 59 of its own and 50 taken in through the 3 other standards below.
+110 behaviours in all: 60 of its own and 50 taken in through the 3 other standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
-| [its own behaviours](README.md#dec-vt100) | 59 |  |
+| [its own behaviours](README.md#dec-vt100) | 60 |  |
 | ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 | ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 | ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -72,12 +72,12 @@ The VT100 as documented, without the VT102 editing functions; the Advanced Video
 
 The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the printer port, identifying as CSI ? 6 c.
 
-127 behaviours in all: 15 of its own and 112 taken in through the 4 other standards below.
+128 behaviours in all: 15 of its own and 113 taken in through the 4 other standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
 | [its own behaviours](README.md#dec-vt102) | 15 |  |
-| ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
+| ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
 |  ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |  ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |  ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -89,13 +89,13 @@ The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the print
 
 <sub>`dec-vt220` · hardware terminal · draft</sub>
 
-162 behaviours in all: 32 of its own and 130 taken in through the 5 other standards below.
+163 behaviours in all: 32 of its own and 131 taken in through the 5 other standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
 | [its own behaviours](README.md#dec-vt220) | 32 |  |
 | ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
-|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
+|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
 |   ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |   ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |   ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -109,14 +109,14 @@ The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the print
 
 <sub>`dec-vt320` · hardware terminal · draft</sub>
 
-183 behaviours in all: 21 of its own and 162 taken in through the 6 other standards below.
+184 behaviours in all: 21 of its own and 163 taken in through the 6 other standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
 | [its own behaviours](README.md#dec-vt320) | 21 |  |
 | ↳ [DEC VT220 (DEC Level 2)](#dec-vt220) | 32 |  |
 |  ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
-|   ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
+|   ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
 |    ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |    ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |    ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -131,7 +131,7 @@ The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the print
 
 <sub>`dec-vt420` · hardware terminal · draft</sub>
 
-220 behaviours in all: 34 of its own and 186 taken in through the 7 other standards below.
+221 behaviours in all: 34 of its own and 187 taken in through the 7 other standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
@@ -139,7 +139,7 @@ The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the print
 | ↳ [DEC VT320 (DEC Level 3)](#dec-vt320) | 21 |  |
 |  ↳ [DEC VT220 (DEC Level 2)](#dec-vt220) | 32 |  |
 |   ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
-|    ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
+|    ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
 |     ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |     ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |     ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -155,7 +155,7 @@ The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the print
 
 <sub>`dec-vt520` · hardware terminal · draft</sub>
 
-240 behaviours in all: 11 of its own and 229 taken in through the 9 other standards below.
+241 behaviours in all: 11 of its own and 230 taken in through the 9 other standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
@@ -165,7 +165,7 @@ The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the print
 |   ↳ [DEC VT320 (DEC Level 3)](#dec-vt320) | 21 |  |
 |    ↳ [DEC VT220 (DEC Level 2)](#dec-vt220) | 32 |  |
 |     ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
-|      ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
+|      ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
 |       ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |       ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |       ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -184,7 +184,7 @@ The DEC Level 1 baseline: the VT100 with AVO plus DCH, IL, DL, IRM and the print
 
 What a program written for xterm relies on: the VT420 it acts as by default, and xterm's own control functions, modes and protocols.
 
-272 behaviours in all, none of its own: all are taken in through the 20 standards below.
+273 behaviours in all, none of its own: all are taken in through the 20 standards below.
 
 ttest runs it as: Native xterm in an isolated X11 window; xterm acting as a VT420. This profile includes VT420 and xterm own.
 
@@ -197,7 +197,7 @@ Can also be set to act as other terminals. ttest runs these settings: [VT102](#d
 |  ↳ [DEC VT320 (DEC Level 3)](#dec-vt320) | 21 |  |
 |   ↳ [DEC VT220 (DEC Level 2)](#dec-vt220) | 31 |  |
 |    ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
-|     ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
+|     ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
 |      ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |      ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |      ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -230,14 +230,14 @@ Related, not counted above: its documents say it can emulate VT52, VT100, VT102,
 
 <sub>`rxvt-unicode` · a terminal described as a whole · stub</sub>
 
-127 behaviours in all, none of its own: all are taken in through the 6 standards below.
+128 behaviours in all, none of its own: all are taken in through the 6 standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
 | [its own behaviours](standards.md#standard-rxvt-unicode) | 0 |  |
 | ↳ [rxvt (classic, 2.x) own extensions](standards.md#standard-rxvt) | 0 |  |
 |  ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
-|   ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
+|   ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
 |    ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |    ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |    ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -251,13 +251,13 @@ Related, not counted above: it adopts xterm mouse, bracketed paste, alt screen, 
 
 <sub>`st` · software terminal · stub</sub>
 
-107 behaviours in all, none of its own: all are taken in through the 5 standards below.
+108 behaviours in all, none of its own: all are taken in through the 5 standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
 | [its own behaviours](standards.md#standard-st) | 0 |  |
 | ↳ [DEC VT102 (DEC Level 1)](#dec-vt102)<br><sub>leaves out [Switching between 80 and 132 columns](dec-vt100/modes/deccolm-selects-column-count/README.md); [Switching the line width clears the screen](dec-vt100/modes/deccolm-clears-screen-and-homes/README.md); [Switching to the older VT52 command set](dec-vt100/modes/decanm-reset-enters-vt52-mode/README.md); [Double-width lines hold half as many characters](dec-vt100/lines/decdwl-halves-line-width/README.md); [Double-height lines hold half as many characters](dec-vt100/lines/decdhl-halves-line-width/README.md); [Clearing the screen makes wide lines normal again](dec-vt100/lines/erase-restores-single-width/README.md); [Printing the margin region or the whole page](dec-vt102/printer/decpex-selects-print-extent/README.md); [Ending a printed page with form feed](dec-vt102/printer/decpff-controls-form-feed/README.md); [A line of wider letters](dec-vt100/rendering/decdwl-doubles-glyph-width/README.md); [Two rows make one tall line](dec-vt100/rendering/decdhl-draws-two-halves/README.md); leaves out whatever comes through VT52</sub> | 13 |  |
-|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 50 |  |
+|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 51 |  |
 |   ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |   ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |   ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 0 |  |
@@ -300,13 +300,13 @@ Only kitty's own protocols are described so far. What kitty does as an ordinary 
 
 <sub>`linux-console` · a terminal described as a whole · draft</sub>
 
-124 behaviours in all: 8 of its own and 116 taken in through the 5 other standards below.
+125 behaviours in all: 8 of its own and 117 taken in through the 5 other standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
 | [its own behaviours](README.md#linux-console) | 8 |  |
 | ↳ [DEC VT102 (DEC Level 1)](#dec-vt102)<br><sub>leaves out [Switching between 80 and 132 columns](dec-vt100/modes/deccolm-selects-column-count/README.md); leaves out whatever comes through VT52</sub> | 15 |  |
-|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 57 |  |
+|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 58 |  |
 |   ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |   ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |   ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 0 |  |
@@ -314,10 +314,10 @@ Only kitty's own protocols are described so far. What kitty does as an ordinary 
 
 The table leaves out behaviours that apply only to some versions or settings. Counting those, each configuration ttest runs has:
 
-- linux-console-5.15: 124 behaviours
-- linux-console-6.16: 127 behaviours
-- linux-console-6.18: 130 behaviours
-- linux-console-7.1: 132 behaviours
+- linux-console-5.15: 125 behaviours
+- linux-console-6.16: 128 behaviours
+- linux-console-6.18: 131 behaviours
+- linux-console-7.1: 133 behaviours
 
 Related, not counted above: it adopts xterm mouse, alt screen (with kernel 6.18 or later) and bracketed paste (with kernel 6.16 or later); it deliberately differs from xterm own, VT102, alt screen, bracketed paste and ECMA-48.
 
