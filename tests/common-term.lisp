@@ -356,6 +356,32 @@ common-term, a Common Lisp terminal, running on a private display with its built
             (is equal "—" (t::format-coverage row)))))
       (true (t::acquisition-documents catalog root)))))
 
+(define-test common-term-read-memo-shares-policy-content
+  :parent common-term-adapter
+  (let ((catalog (gate-catalog)))
+    (with-results-directory (root)
+      (let* ((path (gate-pair root catalog))
+             (policies (directory (merge-pathnames "run.lisp.evidence/**/semantic-config.lisp"
+                                                   (uiop:pathname-directory-pathname path)))))
+        (flet ((markdown ()
+                 (t::scorecard-markdown
+                  (getf (find "common-term" (t::current-scorecards catalog root)
+                              :key (lambda (card) (t::run-subject (getf card :run))) :test #'string=)
+                        :score))))
+          (let ((plain (markdown)))
+            (true (< 2 (length policies)))
+            (sleep 2.2)
+            (t::with-read-memo
+              (is equal plain (markdown))
+              (is equal plain (markdown))
+              (is = 1 (hash-table-count (t::read-memo-contents t::*read-memo*)))
+              (rewrite-same-size (first policies))
+              (let ((memoised (read-run-failure path)))
+                (true memoised)
+                (is equal (let ((t::*read-memo* nil)) (read-run-failure path)) memoised))
+              (rewrite-same-size (first policies))
+              (is equal plain (markdown)))))))))
+
 (define-test common-term-publication-gate-refuses-a-stale-pin
   :parent common-term-adapter
   (let ((catalog (gate-catalog)))

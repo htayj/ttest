@@ -876,7 +876,10 @@
         (progn (format t "~A~%" (usage-text)) 0)
         (let ((entry (assoc command *commands* :test #'string=)))
           (unless entry (usage-fail "unknown command ~A" command))
-          (funcall (cdr entry) arguments)))))
+          (if (or (member command '("validate" "verify" "report" "site") :test #'string=)
+                  (and (string= command "library") (not (member "--import-exemplars" arguments :test #'string=))))
+              (with-read-memo (funcall (cdr entry) arguments))
+              (funcall (cdr entry) arguments))))))
 
 (defun abort-on-signal (signal info context)
   (declare (ignore info context))

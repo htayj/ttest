@@ -6,8 +6,51 @@
                              (if (typep octets '(vector (unsigned-byte 8))) octets
                                  (map '(simple-array (unsigned-byte 8) (*)) #'identity octets)))))
 
-(defun media-sha256 (path)
+(defun raw-file-sha256 (path)
   (ironclad:byte-array-to-hex-string (ironclad:digest-file :sha256 path)))
+
+(defvar *read-memo* nil)
+
+(defstruct read-memo
+  (hashes (make-hash-table :test 'equal))
+  (runs (make-hash-table :test 'equal))
+  (strings (make-hash-table :test 'equal))
+  (pin-lists (make-hash-table :test 'equal))
+  (forms (make-hash-table :test 'equal))
+  (contents (make-hash-table :test 'equal))
+  (checks (make-hash-table :test 'eq :weakness :key)))
+
+(defmacro with-read-memo (&body body)
+  `(let ((*read-memo* (or *read-memo* (make-read-memo)))) ,@body))
+
+(defun memo-file-name (path)
+  (uiop:native-namestring (merge-pathnames path)))
+
+(defun memo-file-identity (path)
+  (handler-case (let* ((name (memo-file-name path)) (stat (sb-posix:stat name)))
+                  (list (sb-posix:stat-dev stat) (sb-posix:stat-ino stat) (sb-posix:stat-size stat)
+                        (sb-posix:stat-mtime stat) (sb-posix:stat-ctime stat) name))
+    (sb-posix:syscall-error () nil)))
+
+(defun memo-settled-identity-p (identity started)
+  (< (max (fourth identity) (fifth identity)) (1- started)))
+
+(defun memo-file-value (table path compute &optional (before (memo-file-identity path)))
+  (let ((entry (and before (gethash (sixth before) table))))
+    (if (and entry (equal before (car entry)))
+        (values (cdr entry) before t)
+        (let* ((started (sb-ext:get-time-of-day))
+               (value (funcall compute))
+               (settled (and before (memo-settled-identity-p before started)
+                             (equal before (memo-file-identity path)))))
+          (when settled (setf (gethash (sixth before) table) (cons before value)))
+          (values value before settled)))))
+
+(defun memo-file-sha256 (path &optional (before (memo-file-identity path)))
+  (memo-file-value (read-memo-hashes *read-memo*) path (lambda () (raw-file-sha256 path)) before))
+
+(defun media-sha256 (path)
+  (if *read-memo* (copy-seq (memo-file-sha256 path)) (raw-file-sha256 path)))
 
 (defun sha256-string-p (value)
   (and (stringp value) (= 64 (length value))
