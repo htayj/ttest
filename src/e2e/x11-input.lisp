@@ -85,7 +85,15 @@
           :locked-mods (getf state :locked-mods) :locked-group (getf state :locked-group)
           :latched-mods (getf state :latched-mods) :base-mods (getf state :base-mods))))
 
+(defvar *e2e-calibration-keymap* nil)
+
 (defun e2e-x11-levels (context keycode group)
+  (if *e2e-calibration-keymap*
+      (e2e-display-value (list :levels *e2e-calibration-keymap* group keycode)
+                         (lambda () (e2e-x11-read-levels context keycode group)))
+      (e2e-x11-read-levels context keycode group)))
+
+(defun e2e-x11-read-levels (context keycode group)
   (let ((reply (e2e-x11-request-form context (list "levels" keycode group))))
     (unless (and (recognized-plist-p reply '(:keycode :group :modmap :num-lock-mask :levels))
                  (eql keycode (getf reply :keycode)) (eql group (getf reply :group))
@@ -601,12 +609,17 @@
    :from-end t))
 
 (defun e2e-x11-calibrate-case-keys (receiver log)
+  (let ((*e2e-calibration-keymap* (and *e2e-display-scope* (getf (e2e-x11-keyboard-digest receiver) :sha256))))
+    (e2e-x11-prove-case-keys receiver log)))
+
+(defun e2e-x11-prove-case-keys (receiver log)
   (loop for key in (e2e-x11-case-keys receiver)
         collect
         (multiple-value-bind (record reason) (e2e-x11-calibration receiver key)
           (if (null record)
               (list :key key :absent reason)
-              (let* ((ack (e2e-x11-action nil receiver (list :kind :press :key key :mods () :event :tap)))
+              (let* ((mark (with-open-file (in log) (file-length in)))
+                     (ack (e2e-x11-action nil receiver (list :kind :press :key key :mods () :event :tap)))
                      (code (getf record :keycode)) (keysym (getf record :keysym-code))
                      (events
                        (loop for direction in '(:down :up)
@@ -617,7 +630,7 @@
                                                         (eq direction (getf (rest event) :event))
                                                         (eql code (getf (rest event) :keycode))
                                                         (eql keysym (getf (rest event) :keysym))))
-                                                 (e2e-xevent-records log)))
+                                                 (e2e-xevent-records log mark)))
                                       5))))
                 (unless (and (eq :ok (getf ack :status)) (getf (getf (getf ack :observed) :delivery) :proved))
                   (control-fail "Calibrated key ~(~A~) was not delivered to the receiver: ~S" key ack))

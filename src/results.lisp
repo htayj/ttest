@@ -293,6 +293,9 @@
                (uiop:string-prefix-p "Library input capability :" part))
            (uiop:string-suffix-p part " is unavailable"))))
 
+(defun printer-form-detail-p (detail)
+  (and (stringp detail) (uiop:string-prefix-p "printer byte form " detail)))
+
 (defun legacy-unobservable-reason (result &optional (subject (result-subject result)))
   (let* ((note (or (result-note result) ""))
          (parts (note-parts note))
@@ -315,9 +318,11 @@
                   (recorded "printer byte observation is unavailable"))
              '(:by-design "This library does not expose a printer or implement Media Copy."))
             ((recorded "printer byte observation is unavailable") '(:no-report-route "printer byte observation is unavailable"))
+            ((find-if #'printer-form-detail-p parts) (list :no-report-route (find-if #'printer-form-detail-p parts)))
             ((or (glyph-result-observation result) (recorded "(:route :glyph)")
                  (and (glyph-check-p) (or (recorded "no route: needs one of :grid")
-                                          (uiop:string-prefix-p "checksum route cannot read U+" note))))
+                                          (uiop:string-prefix-p "checksum route cannot read U+" note)
+                                          (some (lambda (part) (uiop:string-prefix-p "screen print cannot read U+" part)) parts))))
              (list :no-glyph-observer (if (plusp (length note)) note "The glyph observation did not determine the outcome.")))
             ((and (recorded "no route: needs one of :checksum") (consp (result-expected result))
                   (eq :checksum (first (result-expected result))))
@@ -329,6 +334,28 @@
                  (some (lambda (part) (and (uiop:string-prefix-p "checksum route cannot read the " part)
                                            (uiop:string-suffix-p part " attribute on this terminal"))) parts))
              (list :no-attribute-readback note))
+            ((recorded "screen print failed: the sentinel after the print was not answered"
+                       "tmux capture refused: the sentinel before the capture was not answered")
+             (list :reply-silent note))
+            ((some (lambda (part) (search "tmux capture cannot show " part)) parts)
+             (list :no-attribute-readback note))
+            ((some (lambda (part) (or (search "tmux capture cannot read U+" part)
+                                      (and (search "tmux capture failed: " part)
+                                           (search "outside printable ASCII" part))))
+                   parts)
+             (list (if (glyph-check-p) :no-glyph-observer :no-screen-readback) note))
+            ((some (lambda (part) (or (search "tmux capture failed: " part)
+                                      (search "tmux capture refused: " part)))
+                   parts)
+             (list :no-screen-readback note))
+            ((some (lambda (part) (uiop:string-prefix-p "screen print cannot show " part)) parts)
+             (list :no-attribute-readback note))
+            ((or (recorded *print-relative-cursor-note*)
+                 (some (lambda (part) (some (lambda (prefix) (uiop:string-prefix-p prefix part))
+                                            '("screen print failed: " "screen print refused: "
+                                              "screen print cannot read " "screen print has no row ")))
+                       parts))
+             (list :no-screen-readback note))
             ((or (recorded "no route: needs one of :grid" "no route: needs one of :grid, :checksum"
                            "no route: needs one of :grid, :decrqm" *relative-cursor-note*)
                  (some (lambda (part) (uiop:string-prefix-p "grid assertions skipped: no route: needs one of :grid, :checksum (" part)) parts))
@@ -505,13 +532,16 @@
 
 (defun presentation-evidence (result)
   (let ((observation (glyph-result-observation result)))
-    (if observation
-        (let ((scene (glyph-scene-capture observation))
-              (stem (file-name-safe (evidence-stem (result-test-id result) nil))))
-          (if scene
-              (remove (getf scene :path) (result-evidence result) :key (lambda (item) (getf item :path)) :test-not #'equal)
-              (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal)))
-        (result-evidence result))))
+    (cond (observation
+           (let ((scene (glyph-scene-capture observation))
+                 (stem (file-name-safe (evidence-stem (result-test-id result) nil))))
+             (if scene
+                 (remove (getf scene :path) (result-evidence result) :key (lambda (item) (getf item :path)) :test-not #'equal)
+                 (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal))))
+          ((rgb-placement-result-p result)
+           (let ((stem (file-name-safe (evidence-stem (result-test-id result) "rgb-blocks"))))
+             (remove stem (result-evidence result) :key (lambda (item) (pathname-name (getf item :path))) :test-not #'equal)))
+          (t (result-evidence result)))))
 
 (defun glyph-gates-p (gates allowed)
   (and (recognized-plist-p gates allowed)
@@ -816,7 +846,60 @@
      file form)))
 
 (defun e2e-sha256-file (path)
-  (ironclad:byte-array-to-hex-string (ironclad:digest-file :sha256 path)))
+  (media-sha256 path))
+
+(defstruct packed-read-vector bytes)
+
+(defun memo-intern (value table)
+  (or (gethash value table) (setf (gethash value table) value)))
+
+(defun copy-read-value (value &optional packing)
+  (labels ((walk (x)
+             (typecase x
+               ((or run result)
+                (let ((copy (copy-structure x)))
+                  (dolist (slot (sb-mop:class-slots (class-of x)) copy)
+                    (let ((name (sb-mop:slot-definition-name slot)))
+                      (setf (slot-value copy name) (walk (slot-value x name)))))))
+               (cons (loop while (consp x) collect (walk (pop x)) into items
+                           finally (return (nconc items (walk x)))))
+               (string (if packing (memo-intern x (read-memo-strings packing)) (copy-seq x)))
+               (packed-read-vector (coerce (packed-read-vector-bytes x) 'simple-vector))
+               (simple-vector
+                (if (and packing (>= (length x) 16) (every (lambda (v) (typep v 'octet)) x))
+                    (make-packed-read-vector :bytes (coerce x 'octet-vector))
+                    (map 'simple-vector #'walk x)))
+               (array
+                (let ((copy (make-array (array-dimensions x) :element-type (array-element-type x))))
+                  (dotimes (i (array-total-size x) copy)
+                    (setf (row-major-aref copy i) (walk (row-major-aref x i))))))
+               (t x))))
+    (walk value)))
+
+(defun memo-content-forms (path)
+  (let ((before (and *read-memo* (memo-file-identity path))))
+    (unless before (return-from memo-content-forms (read-data-file path)))
+    (multiple-value-bind (hash identity settled) (memo-file-sha256 path before)
+      (let ((table (read-memo-contents *read-memo*)))
+        (multiple-value-bind (forms found) (if settled (gethash hash table) (values nil nil))
+          (if found
+              forms
+              (let ((forms (read-data-file path)))
+                (when (and settled (equal identity (memo-file-identity path)))
+                  (setf (gethash hash table) forms))
+                forms)))))))
+
+(defun memo-check (value kind compute)
+  (if *read-memo*
+      (let* ((table (read-memo-checks *read-memo*))
+             (entries (gethash value table))
+             (entry (assoc kind entries)))
+        (if entry
+            (cdr entry)
+            (let ((result (funcall compute)))
+              (setf (gethash value table) (acons kind result entries))
+              result)))
+      (funcall compute)))
 
 (defun e2e-safe-relative-path-p (path)
   (and (stringp path) (plusp (length path)) (not (char= (char path 0) #\/))
@@ -841,8 +924,11 @@
 
 (defun e2e-completion-record (root relative)
   (let ((file (e2e-owned-file root relative)))
-    (list :path relative :size (sb-posix:stat-size (sb-posix:stat (namestring file)))
-          :sha256 (e2e-sha256-file file))))
+    (let ((identity (and *read-memo* (memo-file-identity file))))
+      (if identity
+          (list :path relative :size (third identity) :sha256 (copy-seq (memo-file-sha256 file identity)))
+          (list :path relative :size (sb-posix:stat-size (sb-posix:stat (namestring file)))
+                :sha256 (e2e-sha256-file file))))))
 
 (defun e2e-write-completion (output run-id result-ids files &key before-rename)
   (let* ((path (e2e-completion-path output)) (root (uiop:pathname-directory-pathname output))
@@ -866,10 +952,12 @@
            (e2e-read-completion output))
       (when (probe-file temporary) (delete-file temporary)))))
 
-(defun e2e-read-completion (output)
+(defun validated-completion-data (output)
   (let* ((path (e2e-completion-path output))
          (root (uiop:pathname-directory-pathname output))
-         (forms (handler-case (read-data-file path)
+         (forms (handler-case (if *read-memo*
+                                  (memo-file-value (read-memo-forms *read-memo*) path (lambda () (read-data-file path)))
+                                  (read-data-file path))
                   (error () (control-fail "Missing or unreadable E2E completion manifest"))))
          (form (first forms)) (data (rest form)))
     (unless (and (= 1 (length forms)) (consp form) (symbolp (first form))
@@ -894,6 +982,10 @@
             (control-fail "Completion file missing or hash/size changed"))))
       (unless (member (file-namestring output) seen :test #'equal) (control-fail "Completion does not include run")))
     data))
+
+(defun e2e-read-completion (output)
+  (let ((data (validated-completion-data output)))
+    (if *read-memo* (copy-read-value data) data)))
 
 (defun read-unpublished-run (pathname)
   (let ((forms (read-data-file pathname)))
@@ -940,7 +1032,7 @@
       (dolist (record records)
         (let* ((relative (getf record :path))
                (instance (find (getf record :instance) instances :key (lambda (r) (getf r :id)) :test #'equal))
-               (forms (read-data-file (e2e-owned-file root relative)))
+               (forms (memo-content-forms (e2e-owned-file root relative)))
                (policy (first forms)))
           (unless (and (recognized-plist-p record '(:instance :path :sha256 :raw-config-hashes :acquisition-helper-pins))
                        (or (not (member :acquisition-helper-pins record))
@@ -952,8 +1044,9 @@
                        instance
                        (equal record (getf (getf instance :e2e) :semantic-config))
                        (= 1 (length forms))
-                       (equal policy (canonical-semantic-config policy))
-                       (equal (getf record :sha256) (semantic-config-fingerprint policy))
+                       (memo-check policy :canonical (lambda () (equal policy (canonical-semantic-config policy))))
+                       (equal (getf record :sha256)
+                              (memo-check policy :fingerprint (lambda () (semantic-config-fingerprint policy))))
                        (equal (getf record :sha256) (getf (getf instance :environment) :semantic-config-sha256))
                        (or (null manifest)
                            (find relative (getf manifest :files) :key (lambda (r) (getf r :path)) :test #'equal)))
@@ -962,7 +1055,7 @@
 
 (defun validate-run-completion (pathname run)
   (when (run-e2e run)
-    (let* ((manifest (e2e-read-completion pathname))
+    (let* ((manifest (validated-completion-data pathname))
            (ids (mapcar #'result-test-id (run-results run)))
            (files (getf manifest :files)))
       (validate-run-semantic-policies pathname run manifest)
@@ -972,7 +1065,7 @@
           (unless (uiop:string-suffix-p name suffix)
             (control-fail "Repeat aggregate has no primary pathname"))
           (let* ((primary (pathname (subseq name 0 (- (length name) (length suffix)))))
-                 (completion (e2e-read-completion primary))
+                 (completion (validated-completion-data primary))
                  (record (find (file-namestring pathname) (getf completion :files)
                                :key (lambda (item) (getf item :path)) :test #'equal)))
             (unless (and (equal (getf completion :run) (getf (run-e2e run) :paired-run))
@@ -1006,8 +1099,19 @@
                   (control-fail "Evidence hash disagrees with completion manifest")))))))))
   nil)
 
+(defun private-run-snapshot (pathname)
+  (let* ((run (copy-read-value (read-unpublished-run pathname) *read-memo*))
+         (pins (getf (run-e2e run) :pins)))
+    (dolist (key '(:catalog :implementation))
+      (when (getf pins key)
+        (setf (getf pins key) (memo-intern (getf pins key) (read-memo-pin-lists *read-memo*)))))
+    run))
+
 (defun read-run (pathname)
-  (let ((run (read-unpublished-run pathname)))
+  (let ((run (if *read-memo*
+                 (copy-read-value (memo-file-value (read-memo-runs *read-memo*) pathname
+                                                   (lambda () (private-run-snapshot pathname))))
+                 (read-unpublished-run pathname))))
     (validate-run-completion pathname run)
     run))
 
@@ -1128,8 +1232,9 @@
                        collect (list* :id (ttest-case-id case) :behaviour (behaviour-id behaviour)
                                      :source-hash (e2e-case-source-hash entry case)
                                      :snapshots (loop for step in (append (ttest-case-setup case) (ttest-case-steps case))
-                                                      when (member (first step) '(:snapshot :expect-golden))
-                                                        collect (or (getf (rest step) :name) "default"))
+                                                      when (member (first step) '(:snapshot :expect-golden :expect-rgb-placement))
+                                                        collect (if (eq (first step) :expect-rgb-placement) "rgb-blocks"
+                                                                    (or (getf (rest step) :name) "default")))
                                      :assumes (loop for id in (behaviour-assumes behaviour)
                                                     append (or (gethash id by-behaviour)
                                                                (control-fail "Selected prerequisite ~A is unavailable" id)))

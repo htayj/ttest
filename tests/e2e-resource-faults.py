@@ -265,6 +265,10 @@ for adapter in dict.fromkeys(adapter for adapter, _ in expected):
                                 match = False
                             if match:
                                 target.append(pid)
+                        if effective == 'terminal-death' and adapter == 'xterm':
+                            terminal = int((work / 'instances/1/1/terminal.pid').read_text())
+                            row['terminal_candidates'] = sorted(target)
+                            target = receipts['resource_terminal_target'](table, target, terminal)
                         if effective == 'case-error':
                             (work / 'instances/1/1/captures').chmod(0o500)
                             row['injection'] = 'capture directory made non-writable after admission'

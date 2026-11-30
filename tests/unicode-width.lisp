@@ -2,6 +2,16 @@
 
 (define-test unicode-width)
 
+(define-test unicode-width-tables-load-once-through-the-loader
+  :parent unicode-width
+  (let* ((calls 0)
+         (tables (t::make-unicode-width-tables))
+         (t::*unicode-width-tables* nil)
+         (t::*unicode-width-tables-loader* (lambda () (incf calls) tables)))
+    (is eq tables (t::default-unicode-width-tables))
+    (is eq tables (t::default-unicode-width-tables))
+    (is = 1 calls)))
+
 (define-test unicode-data-hashes
   :parent unicode-width
   (let* ((tables (t::default-unicode-width-tables))

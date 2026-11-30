@@ -172,7 +172,6 @@
     (:press
      (when (getf action :locks)
        (return-from e2e-action '(:status :unavailable :observed nil :reason "Foot has no admitted compound lock action")))
-     (foot-e2e-find-node context)
      (unless (gethash "focused" (foot-e2e-find-node context))
        (return-from e2e-action '(:status :error :observed nil :reason "Foot is not focused")))
      (unless (eq (getf action :event :tap) :tap)
@@ -237,19 +236,17 @@
            (setf (e2e-context-value context :geometry-token) nil)))))
     (:finish-case
      (foot-e2e-release-clipboard context)
-     (let ((geometry (e2e-context-value context :startup-geometry)))
-       (when geometry (e2e-action adapter context (list :kind :resize :rows (first geometry) :cols (second geometry)))))
+     (let ((startup-geometry (e2e-context-value context :startup-geometry)))
+       (when (and startup-geometry (not (equal (e2e-context-value context :geometry) startup-geometry)))
+         (e2e-action adapter context (list :kind :resize :rows (first startup-geometry) :cols (second startup-geometry)))))
      (e2e-action adapter context '(:kind :focus :target :terminal)))
     (otherwise '(:status :unavailable :observed nil :reason "Foot pointer/other action observation channel is unavailable"))))
 
-(defun foot-e2e-capture-metadata-crop (context window)
+(defun foot-e2e-capture-metadata-crop (window)
   (let ((global (getf window :global)) (client (getf window :client)))
-    (if (e2e-glyph-profile-p context)
-        (progn
-          (unless (and (equal '(0 0) (subseq client 0 2)) (equal (cddr client) (cddr global)))
-            (control-fail "Foot glyph capture is not the measured whole client"))
-          client)
-        global)))
+    (unless (and (equal '(0 0) (subseq client 0 2)) (equal (cddr client) (cddr global)))
+      (control-fail "Foot capture is not the measured whole client"))
+    client))
 
 (defmethod e2e-capture ((adapter (eql :foot)) context request)
   (when (getf request :animation) (control-fail "Foot animation acquisition is not admitted"))
@@ -275,7 +272,8 @@
         (when (>= elapsed 2) (control-fail "Foot screenshot did not settle")))
       (sleep 0.05))
     (e2e-register-capture-file context relative)
-    (list :path relative :crop (foot-e2e-capture-metadata-crop context window) :rgba-sha256 previous
+    (list :path relative :crop (foot-e2e-capture-metadata-crop window)
+          :sha256 (media-sha256 path) :rgba-sha256 previous
           :geometry-epoch (e2e-context-value context :geometry-epoch 0))))
 
 (defmethod e2e-prepare-instance ((adapter (eql :foot)) subject context)

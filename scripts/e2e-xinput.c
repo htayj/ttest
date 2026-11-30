@@ -7,6 +7,7 @@
 #include <X11/XKBlib.h>
 #include <X11/extensions/XTest.h>
 #include <X11/keysym.h>
+#include <errno.h>
 #include <limits.h>
 #include <strings.h>
 #include <xdo.h>
@@ -15,20 +16,41 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
+#include <unistd.h>
 
-static int capture(Display *display, Window window, int x, int y, int w, int h,
-                   const char *path) {
+static Window tolerated_window;
+static XErrorHandler previous_handler;
+
+static int window_error(Display *display, XErrorEvent *error) {
+    int request = error->request_code, code = error->error_code;
+    if (((code == BadWindow || code == BadDrawable) && error->resourceid == tolerated_window &&
+         (request == X_GetProperty || request == X_GetWindowAttributes || request == X_GetGeometry ||
+          request == X_GetImage)) ||
+        (code == BadMatch && request == X_GetImage)) return 0;
+    return previous_handler(display, error);
+}
+
+static void tolerate(Window window) {
+    tolerated_window = window;
+    previous_handler = XSetErrorHandler(window_error);
+}
+
+static void intolerant(void) {
+    XSetErrorHandler(previous_handler);
+}
+
+static unsigned char *grab(Display *display, Window window, int x, int y, int w, int h) {
     XWindowAttributes attr;
     if (!XGetWindowAttributes(display, window, &attr) || attr.map_state != IsViewable ||
         attr.visual->class != TrueColor || attr.visual->red_mask != 0xff0000 ||
         attr.visual->green_mask != 0xff00 || attr.visual->blue_mask != 0xff ||
         x < 0 || y < 0 || w <= 0 || h <= 0 || w > 1920 || h > 1200 ||
-        x > attr.width - w || y > attr.height - h) return 0;
+        x > attr.width - w || y > attr.height - h) return NULL;
     XImage *image = XGetImage(display, window, x, y, w, h, AllPlanes, ZPixmap);
-    if (!image) return 0;
-    size_t size = (size_t)w * h * 4;
-    unsigned char *rgba = malloc(size);
-    if (!rgba) { XDestroyImage(image); return 0; }
+    if (!image) return NULL;
+    unsigned char *rgba = malloc((size_t)w * h * 4);
+    if (!rgba) { XDestroyImage(image); return NULL; }
     unsigned char *p = rgba;
     for (int row = 0; row < h; row++) {
         for (int col = 0; col < w; col++) {
@@ -40,18 +62,40 @@ static int capture(Display *display, Window window, int x, int y, int w, int h,
         }
     }
     XDestroyImage(image);
+    return rgba;
+}
+
+static int write_png(const char *path, const unsigned char *rgba, int w, int h) {
     png_image png = {.version = PNG_IMAGE_VERSION, .width = w, .height = h,
                      .format = PNG_FORMAT_RGBA, .flags = PNG_IMAGE_FLAG_FAST};
-    unsigned char digest[SHA256_DIGEST_LENGTH];
     FILE *out = fopen(path, "wbx");
     int ok = out && png_image_write_to_stdio(&png, out, 0, rgba, 0, NULL);
     if (out && fclose(out)) ok = 0;
     png_image_free(&png);
-    if (ok) ok = SHA256(rgba, size, digest) != NULL;
+    return ok;
+}
+
+static void print_digest(const unsigned char *digest) {
+    for (size_t i = 0; i < SHA256_DIGEST_LENGTH; i++) printf("%02x", digest[i]);
+}
+
+static int capture(Display *display, Window window, int x, int y, int w, int h,
+                   const char *path) {
+    unsigned char *rgba = grab(display, window, x, y, w, h);
+    if (!rgba) return 0;
+    unsigned char digest[SHA256_DIGEST_LENGTH];
+    int ok = write_png(path, rgba, w, h);
+    if (ok) ok = SHA256(rgba, (size_t)w * h * 4, digest) != NULL;
     free(rgba);
     if (!ok) return 0;
-    for (size_t i = 0; i < sizeof digest; i++) printf("%02x", digest[i]);
+    print_digest(digest);
     return puts("") >= 0 && fflush(stdout) == 0;
+}
+
+static long long elapsed_ns(const struct timespec *start) {
+    struct timespec now;
+    if (clock_gettime(CLOCK_MONOTONIC, &now)) exit(70);
+    return (now.tv_sec - start->tv_sec) * 1000000000LL + (now.tv_nsec - start->tv_nsec);
 }
 
 static unsigned long number(const char *s, unsigned long max) {
@@ -61,15 +105,6 @@ static unsigned long number(const char *s, unsigned long max) {
     return n;
 }
 
-static Window pid_lookup_window;
-static XErrorHandler previous_handler;
-
-static int pid_lookup_error(Display *display, XErrorEvent *error) {
-    if (error->error_code == BadWindow && error->request_code == X_GetProperty &&
-        error->resourceid == pid_lookup_window) return 0;
-    return previous_handler(display, error);
-}
-
 static int window_pid(Display *display, Window window) {
     static Atom property;
     if (!property) property = XInternAtom(display, "_NET_WM_PID", False);
@@ -77,11 +112,10 @@ static int window_pid(Display *display, Window window) {
     int format;
     unsigned long count, remaining;
     unsigned char *data = NULL;
-    pid_lookup_window = window;
-    previous_handler = XSetErrorHandler(pid_lookup_error);
+    tolerate(window);
     int status = XGetWindowProperty(display, window, property, 0, 1, False, XA_CARDINAL,
                                     &type, &format, &count, &remaining, &data);
-    XSetErrorHandler(previous_handler);
+    intolerant();
     int pid = 0;
     if (status == Success && type == XA_CARDINAL && format == 32 && count == 1 && !remaining && data) {
         unsigned long value = *(unsigned long *)data;
@@ -91,6 +125,67 @@ static int window_pid(Display *display, Window window) {
     return pid;
 }
 
+static int window_matches(Display *display, Window window, unsigned long pid, const char *name) {
+    if ((unsigned long)window_pid(display, window) != pid) return 0;
+    XClassHint hint = {0};
+    XWindowAttributes attr;
+    tolerate(window);
+    int match = XGetClassHint(display, window, &hint) &&
+        ((hint.res_name && !strcasecmp(hint.res_name, name)) ||
+         (hint.res_class && !strcasecmp(hint.res_class, name)));
+    XFree(hint.res_name);
+    XFree(hint.res_class);
+    match = match && XGetWindowAttributes(display, window, &attr) && attr.map_state == IsViewable;
+    intolerant();
+    return match;
+}
+
+static int capture_stable(Display *display, Window window, int x, int y, int w, int h,
+                          unsigned long budget_ms, unsigned long pid, const char *name, const char *path) {
+    struct timespec start;
+    if (clock_gettime(CLOCK_MONOTONIC, &start)) return 0;
+    long long limit = (long long)budget_ms * 1000000;
+    unsigned char digest[SHA256_DIGEST_LENGTH], previous[SHA256_DIGEST_LENGTH];
+    unsigned long frames = 0, equal = 0;
+    const char *verdict = "unstable";
+    for (;;) {
+        if (!window_matches(display, window, pid, name)) {
+            verdict = "window";
+            break;
+        }
+        tolerate(window);
+        unsigned char *rgba = grab(display, window, x, y, w, h);
+        intolerant();
+        if (!rgba) {
+            verdict = "window";
+            break;
+        }
+        frames++;
+        if (!SHA256(rgba, (size_t)w * h * 4, digest)) { free(rgba); return 0; }
+        equal = frames > 1 && !memcmp(digest, previous, sizeof digest) ? equal + 1 : 1;
+        memcpy(previous, digest, sizeof digest);
+        long long elapsed = elapsed_ns(&start);
+        if (elapsed > limit) { free(rgba); break; }
+        if (equal >= 3 && elapsed >= 200000000LL) {
+            int ok = write_png(path, rgba, w, h);
+            free(rgba);
+            if (!ok) return 0;
+            if (elapsed_ns(&start) > limit) {
+                if (unlink(path)) return 0;
+                break;
+            }
+            print_digest(digest);
+            printf(" %lu\n", frames);
+            return fflush(stdout) == 0;
+        }
+        free(rgba);
+        struct timespec pause = {0, 50000000};
+        while (nanosleep(&pause, &pause)) if (errno != EINTR) return 0;
+        if (elapsed_ns(&start) >= limit) break;
+    }
+    printf("%s %lu\n", verdict, frames);
+    return fflush(stdout) == 0;
+}
 
 struct buffer { unsigned char *data; size_t length, capacity; };
 
@@ -317,6 +412,10 @@ static int command(Display *d, xdo_t *xdo, char **v, int n, const char *path, Wi
         XFree(hint.res_name);
         XFree(hint.res_class);
         puts(match ? "yes" : "no");
+    } else if (!strcmp(op, "check-window") && n == 4) {
+        unsigned long pid = number(v[2], INT_MAX);
+        if (!pid) return 0;
+        puts(window_matches(d, number(v[1], UINT_MAX), pid, v[3]) ? "yes" : "no");
     } else if (!strcmp(op, "viewable") && n == 2) {
         XWindowAttributes attr;
         puts(XGetWindowAttributes(d, number(v[1], UINT_MAX), &attr) && attr.map_state == IsViewable ? "yes" : "no");
@@ -369,6 +468,13 @@ static int command(Display *d, xdo_t *xdo, char **v, int n, const char *path, Wi
         if (!*bound) *bound = id;
         return id == *bound && capture(d, id, number(v[2], INT_MAX), number(v[3], INT_MAX),
                                        number(v[4], INT_MAX), number(v[5], INT_MAX), path);
+    } else if (!strcmp(op, "capture-stable") && n == 9 && path) {
+        id = number(v[1], UINT_MAX);
+        if (!*bound) *bound = id;
+        unsigned long pid = number(v[7], INT_MAX);
+        return pid && id == *bound && capture_stable(d, id, number(v[2], INT_MAX), number(v[3], INT_MAX),
+                                              number(v[4], INT_MAX), number(v[5], INT_MAX),
+                                              number(v[6], 2000), pid, v[8], path);
     } else {
         if (!strcmp(op, "focus-set") && n == 2) {
             id = number(v[1], UINT_MAX);
@@ -424,10 +530,10 @@ int main(int argc, char **argv) {
     char line[256];
     while (fgets(line, sizeof line, stdin)) {
         if (!strchr(line, '\n')) return 64;
-        char *args[6], *save;
+        char *args[9], *save;
         int n = 0;
         for (char *p = strtok_r(line, " \n", &save); p; p = strtok_r(NULL, " \n", &save)) {
-            if (n == 6) return 64;
+            if (n == 9) return 64;
             args[n++] = p;
         }
         if (!n || !command(d, xdo, args, n, argv[1], &bound)) return 74;

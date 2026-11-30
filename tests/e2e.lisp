@@ -358,7 +358,7 @@
 (define-test e2e-geometry-admission
   :parent e2e
   (t::register-e2e-adapter :test-18t)
-  (t::register-e2e-adapter :st :geometry-policy :cpr-and-winsize)
+  (t::register-e2e-adapter :st :geometry-policy :cpr-and-winsize :session-class 't::iofile-print-session)
   (fail (t::register-e2e-adapter :test-exception :geometry-policy :cpr-and-winsize) t::protocol-error)
   (let ((context (t::make-e2e-context))
         (rectangle '(:x 2 :y 2 :width 800 :height 456 :cell-width 10 :cell-height 19))
@@ -369,6 +369,15 @@
                                 winsize rectangle '(0 0 804 460)) t::protocol-error)
     (fail (t::e2e-admit-geometry :st context '(:geometry (24 80) :geometry-source :cpr)
                                 '(:rows 25 :cols 80) rectangle '(0 0 804 460)) t::protocol-error)))
+
+(define-test e2e-route-policy-validators
+  :parent e2e
+  (let ((context (t::make-e2e-context)))
+    (is eq :wayland (getf (t::find-e2e-adapter :foot) :display))
+    (false (t::e2e-validate-route-policy :wayland :foot nil context))
+    (fail (t::e2e-validate-route-policy :none :xterm nil context) t::protocol-error)
+    (fail (t::e2e-validate-route-policy :tty :xterm nil context) t::protocol-error)
+    (fail (t::e2e-build-route-policy :none :xterm nil context nil) t::protocol-error)))
 
 (defun launch-containment-fixture (scenario)
   (let* ((resistant "(trap '' HUP TERM; echo $BASHPID; exec sleep 60) &")
@@ -444,6 +453,47 @@
     (let ((bad (copy-tree plan)))
       (setf (getf (getf bad :pins) :config) "changed")
       (fail (t::e2e-validate-case-plan bad catalog options) t::protocol-error))))
+
+(define-test e2e-parent-reuses-job-catalog
+  :parent e2e-case-isolation
+  (with-capture-directory (directory)
+    (let ((root (merge-pathnames "catalog/" directory)) (work (merge-pathnames "work/" directory)))
+      (dolist (file (directory (merge-pathnames "**/*.*" (fixture-root))))
+        (when (pathname-name file)
+          (let ((target (merge-pathnames (enough-namestring file (fixture-root)) root)))
+            (ensure-directories-exist target)
+            (uiop:copy-file file target))))
+      (ensure-directories-exist work)
+      (let* ((original #'t::load-catalog)
+             (catalog (funcall original root))
+             (subject (t::find-subject catalog "xterm-102"))
+             (case-id "ecma-48/cursor/cup#positions")
+             (options (list :subject "xterm-102" :standard "dec-vt102" :include-draft t :case (list case-id)))
+             (job (list :run "job" :adapter :xterm :catalog-root (namestring root) :options options
+                        :pins (t::e2e-catalog-pins catalog subject "dec-vt102" options)
+                        :replays 2 :work (namestring work)))
+             (loads 0) (parents nil) (checked nil))
+        (with-test-function (t::load-catalog (lambda (&rest arguments) (incf loads) (apply original arguments)))
+          (with-test-function (t::e2e-check-case-health #'identity)
+            (with-test-function (t::e2e-execute-instance
+                                 (lambda (job case plan parent)
+                                   (push parent parents)
+                                   (t::e2e-validate-case-plan plan (funcall original (getf job :catalog-root))
+                                                              (list* :case (getf plan :case) (getf job :options)))
+                                   (push (getf plan :instance) checked)
+                                   (with-open-file (out (merge-pathnames "standards/sources.lisp" root)
+                                                        :direction :output :if-exists :append)
+                                     (terpri out))
+                                   (values (list :case (getf case :id) :instance (getf plan :instance)) :shard)))
+              (fail (t::e2e-run-cold-instances job) t::protocol-error))))
+        (is = 1 loads)
+        (is = 2 (length parents))
+        (true (every (lambda (parent) (eq parent (first parents))) parents))
+        (is equal '("job/1/1") checked)
+        (let ((failure (t::e2e-read-object (merge-pathnames "failure.lisp" work))))
+          (is equal "job/1/2" (getf failure :instance))
+          (true (search "Selected-case plan does not match" (getf failure :reason))))
+        (false (probe-file (merge-pathnames "aggregate.lisp" work)))))))
 
 (define-test e2e-selected-shard-identities
   :parent e2e-case-isolation
@@ -817,6 +867,21 @@
                              (namestring root))
                        :output *standard-output* :error-output *error-output* :ignore-error-status t)))))
 
+(define-test e2e-calibration-child-follows-parent-runtime
+  :parent e2e
+  (let* ((context (t::make-e2e-context :work-directory #p"/work/"))
+         (root (namestring (t::system-root)))
+         (prefix (list "bash" (concatenate 'string root "scripts/e2e-child.sh")
+                       "/work/child.exit" "/work/child.stderr" "--")))
+    (let ((t::*core-helper-store* nil))
+      (let ((argv (t::e2e-calibration-child-argv context)))
+        (is equal prefix (subseq argv 0 5))
+        (is equal "sbcl" (sixth argv))
+        (is equal "(ttest::e2e-calibration-child)" (car (last argv)))))
+    (let ((t::*core-helper-store* "/nix/store/0-ttest-core"))
+      (is equal (append prefix (list "/nix/store/0-ttest-core/bin/ttest-core" root "--calibration-child"))
+          (t::e2e-calibration-child-argv context)))))
+
 (define-test e2e-matrix-manifest-contract
   :parent e2e
   (is = 0 (nth-value 2
@@ -883,6 +948,76 @@
             (symbol-function 't::e2e-supervised-command) supervise)))
   (fail (t::e2e-capture :foot (t::make-e2e-context) '(:animation (:frames 5))) t::protocol-error))
 
+(define-test e2e-stable-capture-contract
+  :parent e2e-evidence-finalization
+  (let ((digest (make-string 64 :initial-element #\c)))
+    (dolist (fault '(nil :immediate :after :window :unstable :short :garbage :collision))
+      (with-results-directory (root)
+        (let* ((context (t::make-e2e-context :work-directory root :geometry-epoch 3 :window '(:pid 42 :class "Owned")
+                                           :text-rectangle '(:x 2 :y 2 :width 40 :height 20)))
+               (sample (merge-pathnames "captures/.xinput-frame" root))
+               (final (merge-pathnames "captures/held.png" root))
+               (request (list :name "held" :settle (if (eq fault :immediate) :immediate :stable) :geometry-epoch 3))
+               (checks 0) (requests nil))
+          (with-test-function (t::e2e-x11-check-window
+                               (lambda (ctx) (declare (ignore ctx))
+                                 (incf checks)
+                                 (when (and (eq fault :after) (= checks 2)) (t::control-fail "Window gone"))
+                                 "42"))
+            (with-test-function (t::e2e-x11-request
+                                 (lambda (ctx args &optional deadline) (declare (ignore ctx))
+                                   (push (list args (t::seconds-until deadline)) requests)
+                                   (when (eq fault :collision)
+                                     (with-open-file (out sample :direction :output :if-exists :error) (write-line "existing" out))
+                                     (t::control-fail "Exclusive open failed"))
+                                   (when (member fault '(nil :immediate :after))
+                                     (write-pixel-fixture sample))
+                                   (case fault
+                                     (:window "window 2") (:unstable "unstable 38") (:short (format nil "~A 2" digest))
+                                     (:garbage "zzz 5") (:immediate digest) (t (format nil "~A 5" digest)))))
+              (if (member fault '(nil :immediate))
+                  (let ((observed (t::e2e-x11-capture context request)))
+                    (is equal "captures/held.png" (getf observed :path))
+                    (is equal digest (getf observed :rgba-sha256))
+                    (is = (if fault 0 4) (getf (getf observed :capture) :retry-count))
+                    (is = (if fault 1 2) checks)
+                    (true (probe-file final)))
+                  (progn
+                    (fail (t::e2e-x11-capture context request) t::protocol-error)
+                    (false (probe-file final))
+                    (is = (if (member fault '(:window :unstable :after)) 2 1) checks)))
+              (if (eq fault :collision)
+                  (is equal "existing" (uiop:read-file-line sample))
+                  (false (probe-file sample)))
+              (is = 1 (length requests))
+              (destructuring-bind ((args remaining)) requests
+                (if (eq fault :immediate)
+                    (is equal '("capture" "42" 2 2 40 20) args)
+                    (progn
+                      (is equal '("capture-stable" "42" 2 2 40 20) (subseq args 0 6))
+                      (true (<= 1900 (seventh args) 2000))
+                      (is equal '(42 "Owned") (nthcdr 7 args))
+                      (true (<= 0 remaining 2))))))))))))
+
+(define-test e2e-xgeometry-discovery-skips-xev
+  :parent e2e
+  (dolist (planned '(nil t))
+    (let ((context (t::make-e2e-context :pid 4242 :window-class "TtestPlanned" :xgeometry-planned planned))
+          (launched nil))
+      (with-test-function (t::e2e-x11-command (lambda (argv &key ignore-error-status)
+                                                (declare (ignore argv ignore-error-status)) (format nil "11~%")))
+        (with-test-function (t::e2e-x11-window-pid (lambda (ctx id) (declare (ignore ctx id)) 4242))
+          (with-test-function (t::e2e-x11-class-p (lambda (ctx id name) (declare (ignore ctx id name)) t))
+            (with-test-function (t::e2e-x11-window-geometry (lambda (ctx id) (declare (ignore ctx id)) '(0 0 640 384)))
+              (with-test-function (t::e2e-launch-owned-program
+                                   (lambda (command &rest options) (declare (ignore options))
+                                     (push command launched) :xev))
+                (is equal "11" (getf (t::e2e-x11-discover context) :id))
+                (if planned
+                    (progn (false launched) (false (t::e2e-context-value context :x11-events)))
+                    (progn (is equal '(("stdbuf" "-oL" "xev" "-id" "11" "-event" "structure")) launched)
+                           (is eq :xev (t::e2e-context-value context :x11-events))))))))))))
+
 (define-test e2e-urxvt-full-precision-colours
   :parent e2e-semantic-config
   (is equal "#cdcd00000000" (t::e2e-urxvt-color "cd0000"))
@@ -937,9 +1072,11 @@
                  (push (t::e2e-render-policy-fingerprint policy) fingerprints)
                  (is equal (list (if (eq profile :m3-static) "*cursorBlink: false" "*cursorBlink: true"))
                      (remove-if-not (lambda (r) (uiop:string-prefix-p "*cursorBlink:" r)) resources))
-                 (true (member "*printerFormFeed: false" resources :test #'equal))
+                 (dolist (resource '("*printerFormFeed: false" "*printAttributes: 1" "*printerExtent: true"
+                                     "*printRawChars: true"))
+                   (true (member resource resources :test #'equal)))
                  (false (member "*printFormFeed: false" resources :test #'equal))
-                 (is equal '(:enabled t :attributes 0 :form-feed nil)
+                 (is equal '(:enabled t :attributes 1 :form-feed nil :extent t :raw-chars t)
                      (getf (t::e2e-policy-data context) :printer-policy))
                  (dolist (resource (remove "*cursorBlink: true" (getf (t::subject-config subject) :xrm) :test #'equal))
                    (true (member resource resources :test #'equal)))
@@ -952,8 +1089,142 @@
   (dolist (resources '(("*keyboardType: unknown") ("*keyboardType: 220") ("*modifyKeyboard: 4")
                        ("*keyboardDialect: C") ("*keyboardDialect: AA") ("*utf8: true")
                        ("*cursorBlink: 7") ("*allowSendEvents: true") ("*printerFormFeed: true")
+                       ("*printAttributes: 0") ("*printerExtent: false") ("*printRawChars: false")
                        ("*keyboardType: vt220" "*keyboardType: vt220") ("*cursorBlink: false\n*allowSendEvents: true")))
     (fail (t::e2e-xterm-subject-resources (list :xrm resources)) t::protocol-error)))
+
+(define-test e2e-st-and-urxvt-printer-launch
+  :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (with-results-directory (root)
+       (dolist (variant '((:st (:enabled t :sink :io-file :dump :text) "-o" "Unknown printer sink")
+                          (:urxvt (:enabled t :sink :print-pipe :dump :text) "-xrm" "Unknown printer command")))
+         (destructuring-bind (adapter policy flag refusal) variant
+           (let* ((work (merge-pathnames (format nil "~(~A~)/" adapter) root))
+                  (context (t::make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
+                                               :window-class "PrinterTest" :render-profile :m3-static)))
+             (t::e2e-build-x11-policy adapter nil context)
+             (is equal policy (getf (t::e2e-policy-data context) :printer-policy))
+             (if (eq adapter :urxvt)
+                 (is equal (t::media-sha256 (t::e2e-printer-helper-path)) (getf (t::e2e-policy-data context) :printer-helper))
+                 (false (getf (t::e2e-policy-data context) :printer-helper)))
+             (true (t::e2e-printer-adapter-p adapter))
+             (is eq (eq adapter :st) (t::e2e-printer-io-file-p adapter))
+             (let* ((argv (getf (t::e2e-launch-spec adapter nil context '("runner")) :argv))
+                    (sink (namestring (t::e2e-context-value context :xterm-printer)))
+                    (value (second (member flag argv :test #'equal))))
+               (true (probe-file sink))
+               (is = 0 (with-open-file (in sink :element-type '(unsigned-byte 8)) (file-length in)))
+               (is equal (if (eq adapter :st) sink (format nil "URxvt.print-pipe: bash ~A ~A"
+                                                           (uiop:escape-sh-token (namestring (t::e2e-printer-helper-path)))
+                                                           (uiop:escape-sh-token sink)))
+                   value)
+               (is equal (if (eq adapter :st)
+                             '("-o" :printer-sink)
+                             (list "-xrm" :printer-helper (t::media-sha256 (t::e2e-printer-helper-path)) :printer-sink))
+                   (find flag (t::e2e-semantic-launch adapter context) :key (lambda (item) (and (consp item) (first item)))
+                                                                       :test #'equal))
+               (setf (t::e2e-context-value context :launch-prefix)
+                     (substitute (concatenate 'string value "x") value (t::e2e-context-value context :launch-prefix)
+                                 :test #'equal))
+               (fail (t::e2e-semantic-launch adapter context) t::protocol-error)
+               (handler-case (t::e2e-semantic-launch adapter context)
+                 (error (condition) (true (search refusal (princ-to-string condition))))))))))))
+  (dolist (adapter '(:kitty :alacritty :foot :vt100))
+    (false (t::e2e-printer-adapter-p adapter))
+    (is equal '(:enabled nil) (t::e2e-x11-printer-policy adapter)))
+  (is eq 't::iofile-print-session (getf (t::find-e2e-adapter :st) :session-class))
+  (is eq 't::pipe-print-session (getf (t::find-e2e-adapter :urxvt) :session-class)))
+
+(define-test e2e-native-readback-launch
+  :parent e2e-semantic-config
+  (call-with-policy-pins
+   (lambda ()
+     (with-results-directory (root)
+       (let ((descriptors '()) (count 0))
+         (labels ((context ()
+                    (let ((work (merge-pathnames (format nil "instance-~D/" (incf count)) root)))
+                      (ensure-directories-exist work)
+                      (t::make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
+                                           :window-class "ReadbackTest" :render-profile :m3-static)))
+                  (alias (context)
+                    (let ((fd (sb-posix:open (namestring (t::e2e-context-value context :work-directory)) sb-posix:o-rdonly)))
+                      (push fd descriptors)
+                      (format nil "/proc/~D/fd/~D/" (sb-posix:getpid) fd)))
+                  (argv (control standard case)
+                    (list "runner" "--standard" standard "--case" case "--control" (concatenate 'string "unix:" control "control.sock")))
+                  (build (adapter context standard)
+                    (t::e2e-build-route-policy :x11 adapter nil context (list :options (list :standard standard))))
+                  (flags (context) (getf (t::e2e-policy-data context) :terminal-flags))
+                  (fingerprint (context) (t::e2e-render-policy-fingerprint (t::e2e-context-value context :render-policy)))
+                  (work-runtime (context)
+                    (namestring (merge-pathnames "runtime/" (t::e2e-context-value context :work-directory))))
+                  (runtime (spec) (cdr (assoc "XDG_RUNTIME_DIR" (getf spec :env) :test #'equal)))
+                  (config (spec) (uiop:read-file-string (first (getf spec :config-files))))
+                  (refusal (thunk) (handler-case (progn (funcall thunk) nil)
+                                     (t::protocol-error (condition) (princ-to-string condition)))))
+           (unwind-protect
+                (let ((link "osc8-hyperlinks/cells/overwrite-clears-link#scored") (plain "ecma-48/reports/cpr-reply#answered")
+                      (fingerprints '()))
+                  (let* ((context (context)) (alias (alias context)))
+                    (build :kitty context "osc8-hyperlinks")
+                    (is eq :socket-only (getf (flags context) :remote-control))
+                    (push (fingerprint context) fingerprints)
+                    (let ((spec (t::e2e-launch-spec :kitty nil context (argv alias "osc8-hyperlinks" link))))
+                      (true (search (format nil "~%allow_remote_control socket-only~%listen_on unix:${XDG_RUNTIME_DIR}/osc8-{kitty_pid}.sock~%")
+                                    (config spec)))
+                      (is equal (concatenate 'string alias "runtime/") (runtime spec))
+                      (is equal (truename (work-runtime context)) (truename (runtime spec)))))
+                  (let ((context (context)))
+                    (build :kitty context "ecma-48")
+                    (false (getf (flags context) :remote-control))
+                    (is equal (t::e2e-x11-template-policy :kitty nil) (flags context))
+                    (push (fingerprint context) fingerprints)
+                    (let ((spec (t::e2e-launch-spec :kitty nil context (argv (alias context) "ecma-48" plain))))
+                      (true (search (format nil "~%allow_remote_control no~%background") (config spec)))
+                      (false (search "listen_on" (config spec)))
+                      (is equal (work-runtime context) (runtime spec))))
+                  (false (equal (first fingerprints) (second fingerprints)))
+                  (let ((context (context)))
+                    (build :kitty context "ecma-48")
+                    (true (search "without remote control"
+                                  (refusal (lambda () (t::e2e-launch-spec :kitty nil context (argv (alias context) "osc8-hyperlinks" link)))))))
+                  (let ((context (context)))
+                    (build :kitty context "osc8-hyperlinks")
+                    (setf (t::e2e-context-value context :native-readback) nil)
+                    (true (search "typed X11 policy"
+                                  (refusal (lambda () (t::e2e-launch-spec :kitty nil context (argv (alias context) "osc8-hyperlinks" link)))))))
+                  (let ((context (context)))
+                    (build :kitty context "ecma-48")
+                    (setf (t::e2e-context-value context :native-readback) t)
+                    (true (search "typed X11 policy"
+                                  (refusal (lambda () (t::e2e-launch-spec :kitty nil context (argv (alias context) "ecma-48" plain)))))))
+                  (dolist (adapter '(:kitty :wezterm))
+                    (let ((context (context)) (other (context)))
+                      (build adapter context "osc8-hyperlinks")
+                      (true (search "control listener in this instance directory"
+                                    (refusal (lambda () (t::e2e-launch-spec adapter nil context (argv (alias other) "osc8-hyperlinks" link))))))))
+                  (let ((context (context)))
+                    (build :wezterm context "osc8-hyperlinks")
+                    (true (search "control listener in this instance directory"
+                                  (refusal (lambda () (t::e2e-launch-spec :wezterm nil context (argv "/tmp/" "osc8-hyperlinks" link)))))))
+                  (let* ((context (context)) (alias (alias context)))
+                    (build :wezterm context "osc8-hyperlinks")
+                    (is equal (t::e2e-x11-template-policy :wezterm nil) (flags context))
+                    (is equal (concatenate 'string alias "runtime/")
+                        (runtime (t::e2e-launch-spec :wezterm nil context (argv alias "osc8-hyperlinks" link)))))
+                  (let ((context (context)))
+                    (build :wezterm context "ecma-48")
+                    (is equal (work-runtime context)
+                        (runtime (t::e2e-launch-spec :wezterm nil context (argv (alias context) "ecma-48" plain)))))
+                  (dolist (adapter '(:alacritty :ghostty :xterm :st :urxvt))
+                    (let ((context (context)))
+                      (build adapter context "osc8-hyperlinks")
+                      (is equal (t::e2e-x11-template-policy adapter nil) (flags context))
+                      (is equal (work-runtime context)
+                          (runtime (t::e2e-launch-spec adapter nil context (argv (alias context) "osc8-hyperlinks" link)))))))
+             (dolist (fd descriptors) (ignore-errors (sb-posix:close fd))))))))))
 
 (define-test e2e-x11-physical-keypad-identities
   :parent e2e-case-isolation

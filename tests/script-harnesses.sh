@@ -2,9 +2,13 @@
 set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 python3 -IB "$root/tests/e2e-legacy.py"
+python3 -IB "$root/tests/e2e-dispatch-io-gate.py"
 work=$(mktemp -d "${1:?usage: script-harnesses.sh SCRATCH-DIRECTORY}/harnesses.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"
+if [[ $(uname -s) == Linux ]]; then
+    timeout 60 python3 -IB "$root/tests/e2e-supervisor-reaping.py" process "$work/supervisor-reaping"
+fi
 cp "$root"/scripts/{run-common,run-xterm,run-tmux,run-ghostty-vt,reference-runs,exemplars,run-mame}.sh "$work/scripts/"
 printf 'import sys\nsys.exit(sys.argv[1:] != ["--check"])\n' >"$work/scripts/e2e-dispatch.py"
 cp "$root"/subjects/xterm-{102,220-8bit,525}.lisp "$work/subjects/"
@@ -73,12 +77,17 @@ for launcher in run-xterm run-tmux reference-runs exemplars; do
   env -u TTEST_DISPATCH_PID "$work/scripts/$launcher.sh" dec-vt520 >"$work/unleased.log" 2>&1 || status=$?
   [ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
 done
-status=0
-env -u TTEST_DISPATCH_PID "$work/scripts/run-mame.sh" vt52 >"$work/unleased.log" 2>&1 || status=$?
-[ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
+for stage in "" --inside; do
+  status=0
+  env -u TTEST_DISPATCH_PID "$work/scripts/run-mame.sh" $stage vt52 >"$work/unleased.log" 2>&1 || status=$?
+  [ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
+done
 [ ! -e "$HARNESS_LOG" ] || exit 1
 [ ! -e "$TTEST_LOG" ] || exit 1
 mv "$work/scripts/e2e-dispatch.stub" "$work/scripts/e2e-dispatch.py"
+status=0
+TTEST_MAME_ROMPATH=/nonexistent "$work/scripts/run-mame.sh" --inside vt52 >"$work/inside.log" 2>&1 || status=$?
+[ "$status" = 1 ] && [ ! -s "$work/inside.log" ] || { cat "$work/inside.log" >&2; exit 1; }
 for launcher in run-xterm run-tmux; do
   status=0
   DISPLAY=:0 "$work/scripts/$launcher.sh" >"$work/foreign.log" 2>&1 || status=$?
@@ -238,6 +247,7 @@ printf '{}\n' >"$dev_root/flake.lock"
 printf '{ }\n' >"$dev_root/nix/one.nix"
 printf 'int main(void){return 0;}\n' >"$dev_root/scripts/e2e-xinput.c"
 printf '#!/bin/sh\n' >"$dev_root/scripts/check-common-term-pin.sh"
+printf 'pass\n' >"$dev_root/scripts/e2e-dispatch.py"
 printf 'int x;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
 printf 'large\n' >"$dev_root/results/run.lisp"
 printf 'store\n' >"$work/dev-env-store-path"
@@ -252,7 +262,8 @@ url=${5#path:}
 url=${url%#default}
 case "$url" in *[!A-Za-z0-9/._~%-]*) exit 67 ;; esac
 flake=$(printf '%b' "${url//%/\\x}")
-[ -f "$flake/flake.nix" ] && [ -f "$flake/nix/one.nix" ] && [ ! -e "$flake/results" ] || exit 66
+[ -f "$flake/flake.nix" ] && [ -f "$flake/nix/one.nix" ] && [ -f "$flake/scripts/e2e-dispatch.py" ] &&
+  [ ! -e "$flake/results" ] || exit 66
 [ -z "${DEV_ENV_NIX_FAIL:-}" ] || exit 9
 generation=1
 for link in "$profile"-*-link; do
@@ -313,6 +324,9 @@ rm "$dev_root/nix/two.nix"
 printf 'int y;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
 [ "$(dev_env --print-key)" != "$key" ]
 printf 'int x;\n' >"$dev_root/tests/supervisor-stop-barrier.c"
+printf 'fail\n' >"$dev_root/scripts/e2e-dispatch.py"
+[ "$(dev_env --print-key)" != "$key" ]
+printf 'pass\n' >"$dev_root/scripts/e2e-dispatch.py"
 printf 'changed\n' >"$dev_root/results/run.lisp"
 [ "$(dev_env --print-key)" = "$key" ]
 printf 'garbage\n' >"$cache/env.sh"

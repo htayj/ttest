@@ -103,8 +103,17 @@
       (refuses "plan with one replay" "does not match"
                (legacy-roster-read-plan (changed "single.lisp" (lambda (copy) (setf (getf copy :replays) 1)))
                                         *catalog* *profile* "ghostty-vt" *standard*)))
-    (refuses "plan on the multiplexer route" "library route only"
-             (legacy-roster-plan (namestring (scratch "tmux.lisp")) "tmux-in-xterm" *standard* *dependent*))
+    (let ((path (scratch "tmux.lisp")) (root "ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter"))
+      (legacy-roster-plan (namestring path) "tmux-in-xterm" "dec-vt102" root)
+      (let* ((tmux (find-subject *catalog* "tmux-in-xterm"))
+             (tmux-plan (legacy-roster-read-plan path *catalog* tmux "tmux-in-xterm" "dec-vt102"))
+             (tmux-ids (mapcar (lambda (case) (getf case :id)) (getf tmux-plan :cases))))
+        (check "a multiplexer plan runs its prerequisites first" (and (equal "tmux-in-xterm" (getf tmux-plan :route))
+                                                                      (> (length tmux-ids) 1) (equal root (car (last tmux-ids)))))
+        (refuses "a multiplexer plan read as the library route" "does not match"
+                 (legacy-roster-read-plan path *catalog* *profile* "ghostty-vt" "dec-vt102"))))
+    (refuses "plan for a route that has no roster path" "library and multiplexer routes only"
+             (legacy-roster-plan (namestring (scratch "st.lisp")) "st" *standard* *dependent*))
     (refuses "plan with a repeated root" "distinct"
              (legacy-roster-plan (namestring (scratch "repeated.lisp")) "ghostty-vt" *standard* *dependent* *dependent*))
     (refuses "plan with an unknown root" "not in the selected standard"
@@ -211,6 +220,78 @@
            (legacy-check-snapshot-obligations (run nil :outcome :unobservable) path '("default")))
     (refuses "a failed case still owes its snapshot" "authored snapshot"
              (legacy-check-snapshot-obligations (run nil :outcome :fail) path '("default")))))
+
+(defclass probe-pane-transport (tmux-pane-mixin scripted-transport)
+  ((screen :initform (make-array '(24 80) :initial-element #\Space) :reader probe-pane-screen)
+   (row :initform 1 :accessor probe-pane-row)
+   (col :initform 1 :accessor probe-pane-col)
+   (parser :initform (make-reply-parser) :reader probe-pane-parser)
+   (tamper :initarg :tamper :initform nil :reader probe-pane-tamper)))
+
+(defun probe-pane-respond (transport octets)
+  (let ((replies '()))
+    (dolist (control (feed-parser (probe-pane-parser transport) octets))
+      (case (control-kind control)
+        (:text (loop for char across (map 'string #'code-char (control-raw control))
+                     do (setf (aref (probe-pane-screen transport) (1- (probe-pane-row transport)) (1- (probe-pane-col transport))) char)
+                        (setf (probe-pane-col transport) (min 80 (1+ (probe-pane-col transport))))))
+        (:csi (let ((params (control-params control)))
+                (case (control-final control)
+                  (#\H (setf (probe-pane-row transport) (min 24 (or (first params) 1))
+                             (probe-pane-col transport) (min 80 (or (second params) 1))))
+                  (#\J (dotimes (r 24) (dotimes (c 80) (setf (aref (probe-pane-screen transport) r c) #\Space)))
+                   (setf (probe-pane-row transport) 1 (probe-pane-col transport) 1))
+                  (#\n (push (utf8-octets (format nil "~C[~D;~DR" #\Esc (probe-pane-row transport) (probe-pane-col transport)))
+                             replies)))))))
+    (apply #'concatenate '(simple-array (unsigned-byte 8) (*)) (nreverse replies))))
+
+(defmethod tmux-pane-run ((transport probe-pane-transport) arguments)
+  (cond ((equal "capture-pane" (first arguments))
+         (with-output-to-string (out)
+           (dotimes (r 24)
+             (let ((line (string-right-trim " " (coerce (loop for c below 80 collect (aref (probe-pane-screen transport) r c)) 'string))))
+               (format out "~A~%" (if (and (probe-pane-tamper transport) (= r 3) (plusp (length line)))
+                                      (substitute #\X (char line (1- (length line))) line :count 1)
+                                      line))))))
+        (t (format nil "%0 4200 4100 24 80 ~D ~D 0 /run/ns/selected.sock~%"
+                   (1- (probe-pane-row transport)) (1- (probe-pane-col transport))))))
+
+(defmethod transport-dimensions ((transport probe-pane-transport))
+  (list :rows 24 :cols 80))
+
+(defmethod tmux-pane-process-chain ((transport probe-pane-transport))
+  (list 4200))
+
+(defun probe-pane-session (&key tamper)
+  (let* ((transport (make-instance 'probe-pane-transport :program "/pinned/tmux" :socket "/run/ns/selected.sock" :pane "%0"
+                                                          :server-pid 4100 :owner-pid 4200 :tamper tamper
+                                                          :responder (lambda (octets) nil))))
+    (setf (slot-value transport 'ttest::responder) (lambda (octets) (probe-pane-respond transport octets)))
+    (transport-open transport)
+    (values transport (make-instance 'session :transport transport :timeout 0.05))))
+
+(let ((directory (scratch "probe-pane/")) (marker "0123456789abcdef"))
+  (ensure-directories-exist directory)
+  (dolist (phase '("blank" "marker" "restore"))
+    (with-open-file (stream (merge-pathnames (format nil "~A.ack" phase) directory) :direction :output :if-exists :supersede)))
+  (multiple-value-bind (transport session) (probe-pane-session)
+    (dolist (phase '("blank" "marker" "restore"))
+      (legacy-probe transport :tty session directory "gen" marker phase))
+    (let ((blank (com.inuoe.jzon:parse (merge-pathnames "blank.json" directory)))
+          (marked (com.inuoe.jzon:parse (merge-pathnames "marker.json" directory))))
+      (check "a pane probe reports the capture, not the tty"
+             (and (equal "pane-capture" (gethash "observer" blank)) (equal "pane-capture" (gethash "observer" marked))))
+      (check "the blank pane has 24 empty rows and the cursor at home"
+             (and (= 24 (length (gethash "rows" blank))) (every #'string= (gethash "rows" blank) (make-list 24 :initial-element ""))
+                  (equalp #(1 1) (gethash "cursor" blank))))
+      (check "the marker phase shows the marker on row 4 and the cursor after it"
+             (and (equal (concatenate 'string "  " marker) (aref (gethash "rows" marked) 3))
+                  (equalp (vector 4 (+ 3 (length marker))) (gethash "cursor" marked))))))
+  (with-open-file (stream (merge-pathnames "blank.ack" directory) :direction :output :if-exists :supersede))
+  (multiple-value-bind (transport session) (probe-pane-session :tamper t)
+    (legacy-probe transport :tty session directory "gen" marker "blank")
+    (refuses "a pane capture that differs from the drawn marker is refused" "Legacy grid mismatch"
+             (legacy-probe transport :tty session directory "gen" marker "marker"))))
 
 (format t "legacy roster: ~D checks, ~D failed~%" *checks* *failures*)
 (sb-ext:exit :code (if (zerop *failures*) 0 1))

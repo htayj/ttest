@@ -82,6 +82,7 @@
             pkgs.rlwrap
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.callPackage ./nix/e2e-supervisor.nix { })
+            (pkgs.callPackage ./nix/e2e-netns.nix { })
             (gatedSupervisor pkgs)
             (pkgs.callPackage ./nix/e2e-xevent.nix { })
             (pkgs.callPackage ./nix/e2e-xgeometry.nix { })
@@ -164,7 +165,9 @@
           nativeBuildInputs = [ (lispFor pkgs) ];
           src = pkgs.lib.fileset.toSource {
             root = ./.;
-            fileset = pkgs.lib.fileset.unions [ ./src ./ttest.asd ./flake.lock ./flake.nix ./bin/ttest ./scripts/build-core.lisp ];
+            fileset = pkgs.lib.fileset.unions [
+              ./src ./ttest.asd ./flake.lock ./flake.nix ./bin/ttest ./scripts/build-core.lisp ./third_party/unicode
+            ];
           };
         } ''
           export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
@@ -216,6 +219,7 @@
                   ./bin/ttest
                   ./ttest.asd
                   ./flake.lock
+                  ./nix/common-term-link-dump.lisp
                   ./src
                   ./tests
                   ./standards
@@ -240,11 +244,14 @@
         catalog =
           pkgs.runCommand "ttest-catalog"
             {
+              TTEST_CORE = "${self.packages.${pkgs.system}.ttest-core}/bin/ttest-core";
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
                   ./ttest.asd
+                  ./flake.nix
+                  ./flake.lock
                   ./bin
                   ./src
                   ./standards
@@ -260,10 +267,10 @@
               chmod -R u+w source
               cd source
               status=0
-              sbcl --script bin/ttest validate > "$TMPDIR/validate.txt" || status=$?
+              bash bin/ttest validate > "$TMPDIR/validate.txt" || status=$?
               cat "$TMPDIR/validate.txt"
               [ "$status" -eq 0 ] || exit "$status"
-              sbcl --script bin/ttest functions --check-deltas > "$TMPDIR/deltas.txt"
+              bash bin/ttest functions --check-deltas > "$TMPDIR/deltas.txt"
               cat "$TMPDIR/deltas.txt"
               mkdir -p "$out"
               cp "$TMPDIR/validate.txt" "$TMPDIR/deltas.txt" "$out/"
@@ -391,11 +398,13 @@
         ghostty-vt =
           pkgs.runCommand "ttest-ghostty-vt"
             ({
+              TTEST_CORE = "${self.packages.${pkgs.system}.ttest-core}/bin/ttest-core";
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 ];
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
                   ./ttest.asd
+                  ./flake.nix
                   ./flake.lock
                   ./bin
                   ./src
@@ -431,7 +440,7 @@
                 run="$TMPDIR/$standard.lisp"
                 sbcl --script bin/ttest run --backend ghostty-vt --subject ghostty-vt \
                   --standard "$standard" --include-draft --out "$run" --known "$known"
-                sbcl --script bin/ttest score "$run" --known "$known"
+                bash bin/ttest score "$run" --known "$known"
                 cp "$run" "$run.card.txt" "$run.card.md" "$out/"
               done
             '';

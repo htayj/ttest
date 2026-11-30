@@ -6,15 +6,55 @@
 (defgeneric admission-child (policy controller adapter transport))
 (defgeneric validate-admission-record (policy context record))
 
-(defun register-e2e-adapter (name &key (display :x11) (geometry-policy :18t) (admission-policy :vt) (backend :tty))
+(defparameter *e2e-routes*
+  '((:pty-child :control-child :terminal :window-owner :launched)
+    (:chat-child :control-child :terminal-shell :window-owner :launched)
+    (:serial :control-child :launcher :window-owner :launcher-descendant)
+    (:dial-in :control-child :launcher :window-owner :launcher-descendant)))
+
+(defparameter *e2e-displays* '(:x11 :wayland :none))
+
+(defparameter *e2e-geometry-policies*
+  '((:18t :routes (:pty-child) :grants :any)
+    (:cpr-and-winsize :routes (:pty-child :chat-child)
+     :grants ((:st :inset 2) (:vt100 :inset 5) (:medley-vtchat :host :pixel-mark)))
+    (:cpr-and-pixel-grid :routes (:serial)
+     :grants ((:mame-vt240 :host :pixel-mark :winsize-role :launcher-set)))
+    (:pixel-grid :routes (:chat-child :serial)
+     :grants ((:medley-dmchat :host :pixel-mark :second-source :pty)
+              (:mame-vt52 :host :pixel-mark :second-source :declared-constant :winsize-role :launcher-set)
+              (:fixture-chat :host :pixel-mark :second-source :pty)
+              (:fixture-serial :host :pixel-mark :second-source :declared-constant :winsize-role :launcher-set)))
+    (:negotiated :routes (:dial-in)
+     :grants ((:plink :client :pty) (:inetutils-telnet :client :pty)
+              (:genera :client :pixel-mark) (:usim :client :pixel-mark)
+              (:fixture-dial-in :client :pixel-mark) (:fixture-dial-pty :client :pty)))))
+
+(defun e2e-route (route)
+  (or (rest (assoc route *e2e-routes*)) (control-fail "Unknown E2E route ~S" route)))
+
+(defun e2e-geometry-grant (name policy)
+  (let* ((entry (rest (assoc policy *e2e-geometry-policies*)))
+         (grants (getf entry :grants)))
+    (cond ((null entry) nil)
+          ((eq grants :any) (list :any t))
+          (t (let ((grant (assoc name grants))) (and grant (list* :name name (rest grant))))))))
+
+(defun register-e2e-adapter (name &key (route :pty-child) (display :x11) (geometry-policy :18t) (admission-policy :vt)
+                                    (backend :tty) (session-class 'session))
   (unless (and (keywordp name) (keywordp admission-policy) (assoc backend *backend-transports*)
-               (member display '(:x11 :wayland))
-               (member geometry-policy '(:18t :cpr-and-winsize))
-               (or (eq geometry-policy :18t) (member name '(:st :vt100))))
+               (assoc route *e2e-routes*)
+               (member display *e2e-displays*)
+               (member route (getf (rest (assoc geometry-policy *e2e-geometry-policies*)) :routes))
+               (e2e-geometry-grant name geometry-policy)
+               (symbolp session-class) (find-class session-class nil) (subtypep session-class 'session))
     (control-fail "Invalid E2E adapter registration"))
   (setf (gethash name *e2e-adapters*)
         (list :name name :display display :geometry-policy geometry-policy
-              :admission-policy admission-policy :backend backend)))
+              :admission-policy admission-policy :backend backend :route route :session-class session-class)))
+
+(defun e2e-adapter-route (adapter)
+  (getf (find-e2e-adapter adapter) :route :pty-child))
 
 (defun find-e2e-adapter (name)
   (or (gethash name *e2e-adapters*) (control-fail "Unknown E2E adapter ~S" name)))
@@ -39,6 +79,18 @@
 
 (defparameter *e2e-admission-capabilities*
   '(:key :key-repeat :paste-primary :paste-clipboard :mouse :mouse-pixel :focus :resize :screenshot :printer))
+
+(defun e2e-admission-send (controller policy sequence data deadline)
+  (control-send-message controller (control-json-object "v" 1 "run" (controller-run controller) "id" 0 "type" "admission"
+                                                        "sequence" sequence "policy" (control-enum-name policy) "data" data)
+                        deadline))
+
+(defun e2e-admission-receive (controller policy sequence deadline)
+  (let ((message (control-check-envelope controller (control-read-message controller deadline) 0 "admission")))
+    (unless (and (eql sequence (gethash "sequence" message)) (equal (control-enum-name policy) (gethash "policy" message))
+                 (null (controller-inbox controller)))
+      (control-fail "Out-of-order or foreign admission message"))
+    (gethash "data" message)))
 
 (defun e2e-capability-records (proofs)
   (loop for capability in (append *e2e-admission-capabilities* (when (getf proofs :escape-hold) '(:escape-hold)))
@@ -177,12 +229,24 @@
         (getf data key))
       default))
 
+(defgeneric e2e-validate-route-policy (display adapter subject context))
+
+(defmethod e2e-validate-route-policy ((display (eql :x11)) adapter subject context)
+  (e2e-validate-x11-policy adapter subject context))
+
+(defmethod e2e-validate-route-policy ((display (eql :wayland)) adapter subject context)
+  (declare (ignore adapter subject context))
+  nil)
+
+(defmethod e2e-validate-route-policy (display adapter subject context)
+  (declare (ignore subject context))
+  (control-fail "No launch-time policy validator for ~S on display ~S" adapter display))
+
 (defmethod e2e-launch-spec :around (adapter subject context runner-argv)
   (when (e2e-context-value context :render-policy)
     (unless (eq adapter (getf (e2e-policy-data context) :terminal))
       (control-fail "Render policy belongs to another adapter"))
-    (when (eq :x11 (getf (find-e2e-adapter adapter) :display))
-      (e2e-validate-x11-policy adapter subject context)))
+    (e2e-validate-route-policy (getf (find-e2e-adapter adapter) :display) adapter subject context))
   (let* ((spec (call-next-method))
          (argv (getf spec :argv))
          (prefix-length (- (length argv) (length runner-argv))))
@@ -341,24 +405,71 @@
       (control-fail "Requested grid does not fit the owned display and focus strip")))
   t)
 
+(defun e2e-pixel-mark-proved-p (context proof rectangle)
+  (let ((challenge (e2e-context-value context :geometry-challenge)))
+    (and (proper-list-p proof) (consp rectangle) (stringp challenge) (<= 16 (length challenge))
+         (equal (getf proof :cell) '(24 80))
+         (equal (getf proof :challenge) challenge)
+         (equal (getf proof :rectangle) rectangle)
+         (sha256-string-p (getf proof :raster-sha256)))))
+
+(defun e2e-geometry-proved-p (adapter context probe rectangle client)
+  (let* ((policy (getf (find-e2e-adapter adapter) :geometry-policy))
+         (grant (e2e-geometry-grant adapter policy))
+         (source (getf probe :geometry-source))
+         (mark (getf probe :pixel-mark)))
+    (case policy
+      (:18t (eq source :18t))
+      (:cpr-and-winsize
+       (and (member source '(:cpr :cpr-and-winsize))
+            (let ((inset (getf grant :inset)))
+              (if inset
+                  (and (= (getf rectangle :x) inset) (= (getf rectangle :y) inset)
+                       (= (- (third client) (* 2 inset)) (getf rectangle :width))
+                       (= (- (fourth client) (* 2 inset)) (getf rectangle :height)))
+                  (and (eq :pixel-mark (getf grant :host)) (e2e-pixel-mark-proved-p context mark rectangle))))))
+      (:cpr-and-pixel-grid (and (eq source :cpr) (e2e-pixel-mark-proved-p context mark rectangle)))
+      (:pixel-grid (and (getf grant :second-source) (eq source (getf grant :second-source))
+                        (e2e-pixel-mark-proved-p context mark rectangle)))
+      (:negotiated (and (eq source :negotiated)
+                        (case (getf grant :client)
+                          (:pty (and (equal (getf probe :client-geometry) '(24 80)) (null rectangle)))
+                          (:pixel-mark (e2e-pixel-mark-proved-p context mark rectangle))))))))
+
 (defun e2e-admit-geometry (adapter context probe winsize rectangle client)
-  (let ((geometry (getf probe :geometry))
-        (policy (getf (find-e2e-adapter adapter) :geometry-policy)))
+  (let* ((geometry (getf probe :geometry))
+         (policy (getf (find-e2e-adapter adapter) :geometry-policy))
+         (grant (e2e-geometry-grant adapter policy)))
     (unless (and (equal geometry '(24 80)) (equal (list (getf winsize :rows) (getf winsize :cols)) geometry)
-                 (if (eq policy :18t)
-                     (eq (getf probe :geometry-source) :18t)
-                     (let ((inset (case adapter (:st 2) (:vt100 5))))
-                       (and inset (member (getf probe :geometry-source) '(:cpr :cpr-and-winsize))
-                            (= (getf rectangle :x) inset) (= (getf rectangle :y) inset)
-                            (= (- (third client) (* 2 inset)) (getf rectangle :width))
-                            (= (- (fourth client) (* 2 inset)) (getf rectangle :height))))))
+                 (e2e-geometry-proved-p adapter context probe rectangle client))
       (control-fail "E2E startup geometry was not independently proved"))
-    (e2e-validate-rectangle rectangle client 24 80)
+    (unless (and (eq policy :negotiated) (eq :pty (getf grant :client)) (null rectangle) (null client))
+      (e2e-validate-rectangle rectangle client 24 80))
     (setf (e2e-context-value context :geometry) geometry
           (e2e-context-value context :startup-geometry) (copy-list geometry)
           (e2e-context-value context :geometry-epoch) 0
           (e2e-context-value context :text-rectangle) rectangle)
-    (list :geometry geometry :geometry-source policy :winsize winsize :rectangle rectangle)))
+    (append (list :geometry geometry :geometry-source policy :winsize winsize :rectangle rectangle)
+            (loop for key in '(:pixel-mark :client-geometry)
+                  when (getf probe key) append (list key (copy-tree (getf probe key))))
+            (loop for key in '(:second-source :winsize-role)
+                  when (getf grant key) append (list key (getf grant key))))))
+
+(defun e2e-child-startup-geometry (adapter session transport)
+  (let* ((policy (getf (find-e2e-adapter adapter) :geometry-policy))
+         (grant (e2e-geometry-grant adapter policy))
+         (size (transport-dimensions transport))
+         (winsize (and size (list (getf size :rows) (getf size :cols)))))
+    (values (case policy
+              (:18t (probe-window-size session))
+              ((:cpr-and-winsize :cpr-and-pixel-grid) (probe-size-by-cpr session))
+              (:pixel-grid (case (getf grant :second-source)
+                             (:pty winsize)
+                             (:declared-constant (list 24 80))))
+              (:negotiated winsize))
+            policy
+            (loop for key in '(:second-source :winsize-role :client)
+                  when (getf grant key) append (list key (getf grant key))))))
 
 (defun e2e-pump-geometry (context)
   (let ((observer (e2e-context-value context :observe-geometry-events)))

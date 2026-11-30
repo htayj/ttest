@@ -59,8 +59,23 @@
 
 (defparameter *e2e-printer-calibration-bytes* #(116 116 101 115 116 13 10 12))
 
+(defparameter *e2e-printer-terminator-bytes* #(27 91 52 105))
+
+(defun e2e-printer-io-file-p (adapter)
+  (eq :io-file (getf (e2e-x11-printer-policy adapter) :sink)))
+
+(defun e2e-printer-expected-bytes (adapter)
+  (if (e2e-printer-io-file-p adapter)
+      (concatenate 'vector *e2e-printer-calibration-bytes* *e2e-printer-terminator-bytes*)
+      *e2e-printer-calibration-bytes*))
+
+(defun e2e-preflight-printer-quiesce (adapter session)
+  (when (e2e-printer-io-file-p adapter)
+    (session-send session '(:csi "4" #\i))
+    (unless (session-cpr session) (control-fail "Preflight printer reset did not settle"))))
+
 (defun e2e-preflight-printer (adapter context stage)
-  (when (eq adapter :xterm)
+  (when (e2e-printer-adapter-p adapter)
     (if (equal stage "printer-mark")
         (let* ((ack (e2e-action adapter context '(:kind :printer-mark)))
                (offset (getf (getf ack :observed) :offset)))
@@ -70,10 +85,11 @@
         (let* ((offset (or (e2e-context-value context :printer-calibration-offset)
                            (control-fail "Preflight printer result has no mark")))
                (ack (e2e-action adapter context (list :kind :printer-read :offset offset :timeout-ms 1000 :max-bytes 64)))
-               (observed (getf ack :observed)))
+               (observed (getf ack :observed))
+               (expected (e2e-printer-expected-bytes adapter)))
           (unless (and (eq :ok (getf ack :status))
-                       (equalp *e2e-printer-calibration-bytes* (getf observed :bytes))
-                       (eql (+ offset (length *e2e-printer-calibration-bytes*)) (getf observed :offset)))
+                       (equalp expected (getf observed :bytes))
+                       (eql (+ offset (length expected)) (getf observed :offset)))
             (control-fail "Preflight printer sink disagrees with terminal write"))
           (setf (e2e-context-value context :printer-proof)
                 (list :method :terminal-routed-private-sink :start offset :end (getf observed :offset)
@@ -145,8 +161,9 @@
             (input "paste" (sb-ext:string-to-octets (format nil "~C[200~~calibration-primary~C[201~~" #\Esc #\Esc)
                                                    :external-format :utf-8))
             (session-send session '(:csi "?2004" #\l))))
+      (e2e-preflight-printer-quiesce adapter session)
       (exchange "printer-mark")
-      (when (eq adapter :xterm)
+      (when (e2e-printer-adapter-p adapter)
         (session-send session '(:csi "5" #\i) (cons :bytes (coerce *e2e-printer-calibration-bytes* 'list))
                       '(:csi "4" #\i))
         (unless (session-cpr session) (control-fail "Preflight printer write did not settle")))
@@ -288,11 +305,15 @@
                         (setf (getf proofs :screenshot) images
                               (getf proofs :printer) (e2e-context-value context :printer-proof))
                         (multiple-value-bind (environment semantic raw) (e2e-observed-environment adapter context)
+                          (e2e-verify-display-scope)
                           (setf (e2e-context-value context :admission)
                                 (list :schema 1 :adapter adapter :status :admitted :instance (e2e-context-value context :run-id)
                                       :environment environment :semantic-config semantic :raw-config-hashes raw
                                       :capabilities (e2e-capability-records proofs)
-                                      :calibration (append images (list :geometry geometry :ascii (reverse receipts)
+                                      :calibration (append images
+                                                           (when (e2e-context-value context :display-proof)
+                                                             (list :display-proof (e2e-context-value context :display-proof)))
+                                                           (list :geometry geometry :ascii (reverse receipts)
                                                                        :independent-input independent
                                                                        :controller-preflight (list :phase :authenticated-before-ready
                                                                                                    :stages (copy-list *control-preflight-stages*))

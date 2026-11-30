@@ -37,6 +37,7 @@
    (capture :initarg :capture :initform nil :accessor session-capture)
    (controller :initarg :controller :initform nil :accessor session-controller)
    (printer-marks :initform (make-hash-table) :accessor session-printer-marks)
+   (print-entries :initform '() :accessor session-print-entries)
    (input-transaction :initarg :input-transaction :initform nil :accessor session-input-transaction)
    (input-fault :initform nil :accessor session-input-fault)
    (observation-count :initform 0 :accessor session-observation-count)
@@ -93,6 +94,7 @@
 
 (defun session-clear-transcript (session)
   (setf (session-transcript session) (make-transcript)
+        (session-print-entries session) '()
         (session-io session) '()
         (session-io-start session) (get-internal-real-time)))
 
@@ -445,7 +447,9 @@
 (defun reply-control-p (control)
   (not (member (control-kind control) '(:text :c0))))
 
-(defun session-collect-sentinel (session sentinel)
+(defgeneric session-collect-sentinel (session sentinel))
+
+(defmethod session-collect-sentinel ((session session) sentinel)
   (ecase (or sentinel (choose-sentinel session))
     (:da1 (session-collect session *da1-reply-pattern* *da1-request*))
     (:cpr (session-collect session *cpr-reply-pattern* *cpr-request*))))
@@ -457,7 +461,9 @@
       (protocol-fail "No terminal processing fence for restore geometry"))
     (session-finish-geometry session)))
 
-(defun session-query (session forms &key sentinel all-controls)
+(defgeneric session-query (session forms &key sentinel all-controls))
+
+(defmethod session-query ((session session) forms &key sentinel all-controls)
   (when (session-input-transaction session)
     (protocol-fail "queries are forbidden during an input transaction"))
   (apply #'session-send session forms)
@@ -523,7 +529,9 @@
           :da1-pp (when (integerp da1-pp) da1-pp)
           :level (when (integerp da1-pp) (da1-level da1-pp)))))
 
-(defun session-probe (session &key max-level)
+(defgeneric session-probe (session &key max-level))
+
+(defmethod session-probe ((session session) &key max-level)
   (when (typep (session-encoding session) 'plan9-cons-encoding)
     (return-from session-probe (setf (session-probe-result session) '(:geometry-source :proportional))))
   (let* ((identity (probe-identity session))
@@ -547,9 +555,11 @@
           (append probe (probe-routes session probe) (list :max-level max-level)))))
 
 (defparameter *reprobed-keys*
-  '(:da1 :da1-control :da1-pp :level :decrqm :decrqss :decrqpsr :policy :decrqcra :error))
+  '(:da1 :da1-control :da1-pp :level :decrqm :decrqss :decrqpsr :policy :decrqcra :print :pane :error))
 
-(defun session-reprobe (session probe)
+(defgeneric session-reprobe (session probe))
+
+(defmethod session-reprobe ((session session) probe)
   (let* ((identity (probe-identity session))
          (kept (loop for (key value) on probe by #'cddr
                      unless (member key *reprobed-keys*)
@@ -576,7 +586,9 @@
             (when (and (stringp payload) (plusp (length payload)) (string/= payload expected))
               (format nil "DECRQSS r after the reset was ~S, expected ~S" payload expected)))))))
 
-(defun session-reset (session probe)
+(defgeneric session-reset (session probe))
+
+(defmethod session-reset ((session session) probe)
   (when (typep (session-encoding session) 'plan9-cons-encoding)
     (return-from session-reset (transcript-fresh-case (session-transport session))))
   (discard-pending session)
@@ -668,3 +680,36 @@
             ((equal kinds '(:da1)) (values :unsupported observed expected
                                            (format nil "no flags reply within the ~D ms post-DA1 window" window-ms)))
             (t (values :fail observed expected "duplicate or out-of-order replies"))))))
+
+(defclass no-report-session (session) ())
+
+(defgeneric session-fence (session))
+
+(defmethod session-collect-sentinel ((session no-report-session) sentinel)
+  (declare (ignore sentinel))
+  (when (session-input-transaction session)
+    (protocol-fail "route fences are forbidden during an input transaction"))
+  (discard-pending session)
+  (setf (session-unanswered session) '())
+  (values nil (and (session-fence session) t)))
+
+(defmethod session-query ((session no-report-session) forms &key sentinel all-controls)
+  (declare (ignore sentinel all-controls))
+  (when (session-input-transaction session)
+    (protocol-fail "queries are forbidden during an input transaction"))
+  (if forms
+      (values nil nil)
+      (session-collect-sentinel session nil)))
+
+(defmethod session-probe ((session no-report-session) &key max-level)
+  (let ((size (transport-dimensions (session-transport session))))
+    (setf (session-probe-result session)
+          (list :geometry (and size (list (getf size :rows) (getf size :cols))) :geometry-source :route
+                :reports :none :max-level max-level))))
+
+(defmethod session-reprobe ((session no-report-session) probe)
+  probe)
+
+(defmethod session-reset ((session no-report-session) probe)
+  (declare (ignore probe))
+  (values t "reset not verified: the route answers no reports"))

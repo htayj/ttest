@@ -12,7 +12,7 @@
 #include <unistd.h>
 
 int main(int argc, char **argv) {
-    if (argc != 2 && argc != 4) return 64;
+    if (argc < 2 || argc > 4) return 64;
     Display *display = XOpenDisplay(NULL);
     if (!display) return 69;
     if (strcmp(argv[1], "--restore-locks") == 0) {
@@ -30,7 +30,8 @@ int main(int argc, char **argv) {
         XCloseDisplay(display);
         return 0;
     }
-    if (argc != 2) return 64;
+    int owned = argc == 3 && strcmp(argv[2], "--until-eof") == 0 && strncmp(argv[1], "--", 2) != 0;
+    if (argc != 2 && !owned) return 64;
     if (strcmp(argv[1], "--locks") == 0) {
         XkbStateRec state;
         if (XkbGetState(display, XkbUseCoreKbd, &state) != Success) return 70;
@@ -77,10 +78,14 @@ int main(int argc, char **argv) {
     for (;;) {
         struct timespec now;
         if (clock_gettime(CLOCK_MONOTONIC, &now)) return 70;
-        if (now.tv_sec - start.tv_sec >= 60) break;
+        if (!owned && now.tv_sec - start.tv_sec >= 60) break;
         if (!XPending(display)) {
-            struct pollfd fd = {ConnectionNumber(display), POLLIN, 0};
-            if (poll(&fd, 1, 100) < 0) break;
+            struct pollfd fds[2] = {{ConnectionNumber(display), POLLIN, 0}, {STDIN_FILENO, POLLIN, 0}};
+            if (poll(fds, owned ? 2 : 1, 100) < 0) break;
+            if (owned && fds[1].revents) {
+                char byte;
+                if (read(STDIN_FILENO, &byte, 1) <= 0) break;
+            }
             continue;
         }
         XEvent event;

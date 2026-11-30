@@ -1540,7 +1540,8 @@
 
 (defun unobservable-class (reason)
   (if (and (eq (first reason) :no-report-route)
-           (equal (second reason) "printer byte observation is unavailable"))
+           (or (equal (second reason) "printer byte observation is unavailable")
+               (printer-form-detail-p (second reason))))
       :printer
       (cdr (assoc (first reason) *unobservable-classes*))))
 

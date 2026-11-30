@@ -11,6 +11,7 @@ let
   wrapper = ./common-term-launch.sh;
   wrapperHashes = builtins.toJSON {
     "nix/common-term.nix" = builtins.hashFile "sha256" ./common-term.nix;
+    "nix/common-term-link-dump.lisp" = builtins.hashFile "sha256" ./common-term-link-dump.lisp;
     "nix/common-term-launch.sh" = builtins.hashFile "sha256" wrapper;
   };
 in
@@ -42,6 +43,7 @@ runCommand "common-term-${version}" {
       ${deps}/bin/sbcl --no-userinit --no-sysinit --non-interactive \
       --load scripts/bootstrap.lisp \
       --eval '(asdf:load-system "common-term/launcher")' \
+      ${lib.optionalString useCore "--load ${./common-term-link-dump.lisp}"} \
       ${lib.optionalString useCore "--eval \"(sb-ext:save-lisp-and-die \\\"$artefactRoot/launcher.core\\\")\""}
   )
   ${lib.optionalString (!useCore) ''

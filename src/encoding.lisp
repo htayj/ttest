@@ -30,8 +30,18 @@
   (declare (ignore decoder octets))
   (protocol-fail "Console input must be observed on the fixture channel"))
 
+(defvar *encoding-classes* nil)
+
+(defun register-encoding (name class)
+  (unless (and (keywordp name) (symbolp class) (typep (find-class class nil) 'standard-class)
+               (compute-applicable-methods #'encode (list (make-instance class) nil)))
+    (error 'ttest-error :message (format nil "Invalid encoding registration ~S" name)))
+  (setf *encoding-classes* (acons name class (remove name *encoding-classes* :key #'car))))
+
+(register-encoding :ecma-48 'ecma-48-encoding)
+(register-encoding :plan9-cons 'plan9-cons-encoding)
+
 (defun find-encoding (name)
-  (case name
-    (:plan9-cons (make-instance 'plan9-cons-encoding))
-    (:ecma-48 (make-instance 'ecma-48-encoding))
-    (t (error 'ttest-error :message (format nil "Unknown encoding ~S" name)))))
+  (let ((entry (assoc name *encoding-classes*)))
+    (unless entry (error 'ttest-error :message (format nil "Unknown encoding ~S" name)))
+    (make-instance (cdr entry))))

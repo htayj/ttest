@@ -11,7 +11,7 @@
 (defun bitmap-cpu-locked-output ()
   (let* ((root (system-root))
          (key (cons (namestring root)
-                    (loop for file in '("flake.lock" "flake.nix" "nix/common-term.nix" "nix/common-term-launch.sh"
+                    (loop for file in '("flake.lock" "flake.nix" "nix/common-term.nix" "nix/common-term-link-dump.lisp" "nix/common-term-launch.sh"
                                         "scripts/check-common-term-pin.sh") collect (media-sha256 (merge-pathnames file root))))))
     (or (gethash key *bitmap-cpu-locked-outputs*)
         (setf (gethash key *bitmap-cpu-locked-outputs*)
@@ -34,7 +34,7 @@
     (unless (and (e2e-policy-pin-p pin) (not (engine-pin-mismatches info (locked-common-term (system-root))))
                  (every (lambda (path) (equal (engine-json-field info "wrapper" path)
                                                (media-sha256 (merge-pathnames path (system-root)))))
-                        '("nix/common-term.nix" "nix/common-term-launch.sh"))
+                        '("nix/common-term.nix" "nix/common-term-link-dump.lisp" "nix/common-term-launch.sh"))
                  (equal "core" (engine-json-field info "runtime" "launchArtefact"))
                  (uiop:string-prefix-p "/nix/store/" deps) (equal hash *bitmap-cpu-font-sha256*) (equal hash (media-sha256 font)))
       (control-fail "Bitmap renderer does not match the pinned core package"))
@@ -58,9 +58,9 @@
 (defun bitmap-cpu-expected-policy ()
   (multiple-value-bind (terminal font hash) (bitmap-cpu-package)
     (let* ((sources (loop for path in '("src/e2e/bitmap-cpu.lisp" "src/input.lisp" "src/runner.lisp" "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
-                                        "src/e2e/adapters/common-term.lisp"
+                                        "src/e2e/adapters/common-term.lisp" "src/link-readback.lisp"
                                         "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
-                                        "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/pixels.lisp"
+                                        "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp" "src/pixels.lisp" "src/rgb-placement.lisp"
                                         "src/common-term-engine.lisp"
                                         "scripts/e2e-display.sh" "scripts/e2e-bus.sh" "scripts/e2e-child.sh"
                                         "scripts/e2e-supervisor.c" "scripts/e2e-dispatch.py" "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c"
@@ -68,7 +68,7 @@
                                         "scripts/xkb/symbols/ttest" "scripts/xkb/keymap/hyper-meta.xkb"
                                         "scripts/xkb/keymap/second-group.xkb" "scripts/e2e-xres.c" "scripts/capture-animation.sh")
                           collect (list path (media-sha256 (merge-pathnames path (system-root))))))
-           (helpers (mapcar #'e2e-program-pin '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
+           (helpers (mapcar #'e2e-display-helper-pin '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
                                                 "xdotool" "xclip" "import" "magick" "ttest-e2e-xevent"
                                                 "ttest-e2e-xgeometry" "ttest-e2e-xinput" "ttest-e2e-xrecord" "xkbcomp" "setxkbmap"
                                                 "ttest-e2e-xres" "xev" "xprop" "xwininfo"
@@ -250,8 +250,8 @@
            (raster (bitmap-cpu-observe-swatches policy rect (bitmap-cpu-swatch-image context)))
            (wire (e2e-context-value context :wire-palette))
            (terminal (getf (getf policy :render-policy) :terminal-package))
-           (server (e2e-program-pin "Xvfb"))
-           (lock (com.inuoe.jzon:parse (merge-pathnames "flake.lock" (system-root))))
+           (server (e2e-display-helper-pin "Xvfb"))
+           (lock (e2e-display-flake-lock))
            (raw (merge-pathnames "raw-launch.lisp" work))
            (environment (e2e-portable-policy-data
                          (list :schema 1 :terminal :common-term :version (getf terminal :package)

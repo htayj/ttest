@@ -55,10 +55,10 @@ def check_message(message, route, generation, marker, phase, pid):
     row, col = (4, 3 + len(marker)) if phase == 'marker' else (1, 1)
     expected = dict(generation=generation, phase=phase, pid=pid, geometry=[24, 80],
                     reply=list(f'\x1b[{row};{col}R'.encode()),
-                    observer='library-grid' if route == 'ghostty-vt' else 'tty')
-    expected['rows'] = [''] * 24 if route == 'ghostty-vt' else []
-    expected['cursor'] = [row, col] if route == 'ghostty-vt' else []
-    if phase == 'marker' and route == 'ghostty-vt':
+                    observer='library-grid' if route == 'ghostty-vt' else 'pane-capture')
+    expected['rows'] = [''] * 24
+    expected['cursor'] = [row, col]
+    if phase == 'marker':
         expected['rows'][3] = '  ' + marker
     require(expected == message, f'{phase}: identity, geometry or exact IO differs')
 
@@ -94,7 +94,8 @@ def run(args):
         work.mkdir(mode=0o700)
         display = ROOT / 'scripts/e2e-display.sh'
         subprocess.run(['bash', str(display), str(work / 'display'), '310', '319', os.environ['TTEST_E2E_FONTCONFIG'],
-                           '--', sys.executable, '-I', __file__, '--inside', args.route, str(work), args.standard, args.case], check=True)
+                           '--', sys.executable, '-I', __file__, '--inside', args.route, str(work), args.standard, args.case,
+                           *args.position], check=True)
         number = (work / 'display/display').read_text().strip()
         require(re.fullmatch(r':31[0-9]', number) and not Path(f'/tmp/.X{number[1:]}-lock').exists()
                 and not Path(f'/tmp/.X11-unix/X{number[1:]}').exists(), 'display survived teardown')
@@ -194,8 +195,7 @@ def finalize(out, args):
 
 
 def roster(args):
-    require(args.route == 'ghostty-vt' and args.out and args.out.is_absolute(),
-            'roster acquisition needs the library route and an absolute --out')
+    require(args.out and args.out.is_absolute(), 'roster acquisition needs an absolute --out')
     work = args.work
     work.mkdir(mode=0o700)
     sbcl = pinned(shutil.which('sbcl'))
@@ -271,6 +271,9 @@ def main():
     require(args.work.is_absolute(), 'use a fresh absolute work path')
     if args.roster:
         roster(args)
+    elif args.inside:
+        args.case, args.position = args.case[0], args.case[1:]
+        run(args)
     else:
         require(len(args.case) == 1 and args.out is None, 'a standalone acquisition selects one case')
         args.case, args.position = args.case[0], []

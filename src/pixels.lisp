@@ -6,8 +6,51 @@
                              (if (typep octets '(vector (unsigned-byte 8))) octets
                                  (map '(simple-array (unsigned-byte 8) (*)) #'identity octets)))))
 
-(defun media-sha256 (path)
+(defun raw-file-sha256 (path)
   (ironclad:byte-array-to-hex-string (ironclad:digest-file :sha256 path)))
+
+(defvar *read-memo* nil)
+
+(defstruct read-memo
+  (hashes (make-hash-table :test 'equal))
+  (runs (make-hash-table :test 'equal))
+  (strings (make-hash-table :test 'equal))
+  (pin-lists (make-hash-table :test 'equal))
+  (forms (make-hash-table :test 'equal))
+  (contents (make-hash-table :test 'equal))
+  (checks (make-hash-table :test 'eq :weakness :key)))
+
+(defmacro with-read-memo (&body body)
+  `(let ((*read-memo* (or *read-memo* (make-read-memo)))) ,@body))
+
+(defun memo-file-name (path)
+  (uiop:native-namestring (merge-pathnames path)))
+
+(defun memo-file-identity (path)
+  (handler-case (let* ((name (memo-file-name path)) (stat (sb-posix:stat name)))
+                  (list (sb-posix:stat-dev stat) (sb-posix:stat-ino stat) (sb-posix:stat-size stat)
+                        (sb-posix:stat-mtime stat) (sb-posix:stat-ctime stat) name))
+    (sb-posix:syscall-error () nil)))
+
+(defun memo-settled-identity-p (identity started)
+  (< (max (fourth identity) (fifth identity)) (1- started)))
+
+(defun memo-file-value (table path compute &optional (before (memo-file-identity path)))
+  (let ((entry (and before (gethash (sixth before) table))))
+    (if (and entry (equal before (car entry)))
+        (values (cdr entry) before t)
+        (let* ((started (sb-ext:get-time-of-day))
+               (value (funcall compute))
+               (settled (and before (memo-settled-identity-p before started)
+                             (equal before (memo-file-identity path)))))
+          (when settled (setf (gethash (sixth before) table) (cons before value)))
+          (values value before settled)))))
+
+(defun memo-file-sha256 (path &optional (before (memo-file-identity path)))
+  (memo-file-value (read-memo-hashes *read-memo*) path (lambda () (raw-file-sha256 path)) before))
+
+(defun media-sha256 (path)
+  (if *read-memo* (copy-seq (memo-file-sha256 path)) (raw-file-sha256 path)))
 
 (defun sha256-string-p (value)
   (and (stringp value) (= 64 (length value))
@@ -113,6 +156,30 @@
        (palette16-p (getf record :palette))
        (every (lambda (k) (rgb24-string-p (getf record k))) '(:foreground :background))))
 
+(defparameter *environment-pixel-fields* '(:font-files :font-size :dpi :scale :palette :cell-size :crop))
+
+(defun pixel-less-environment-p (value)
+  (and (eq :none (getf value :display)) (eq :m3-static (getf value :render-profile))
+       (notany (lambda (key) (getf value key)) *environment-pixel-fields*)))
+
+(defun environment-pixels-p (value)
+  (and (every (lambda (key) (let ((number (getf value key))) (and (rationalp number) (plusp number))))
+              '(:font-size :dpi :scale))
+       (positive-integer-list-p (getf value :cell-size) 2)
+       (let ((crop (getf value :crop)))
+         (and (proper-list-p crop) (= 4 (length crop))
+              (every (lambda (number) (typep number '(integer 0 65536))) crop)
+              (plusp (third crop)) (plusp (fourth crop))))
+       (let ((fonts (getf value :font-files)))
+         (and (proper-list-p fonts) fonts
+              (every (lambda (font) (and (proper-list-p font) (= 2 (length font))
+                                        (stringp (first font)) (not (find #\/ (first font)))
+                                        (sha256-string-p (second font)))) fonts)))
+       (let ((palette (getf value :palette)))
+         (if (eq :vt100 (getf value :terminal))
+             (and (eq :m4-glyph (getf value :render-profile)) (null palette))
+             (palette16-p palette)))))
+
 (defun environment-p (value)
   (and (recognized-plist-p value (list* :wire-palette (append *environment-fields* *glyph-environment-fields*)))
        (let* ((glyph (eq :m4-glyph (getf value :render-profile)))
@@ -128,25 +195,10 @@
               '(:version :package-store :nixpkgs :adapter-rev :display-version :renderer :driver-store
                 :locale :keyboard-layout))
        (sha256-string-p (getf value :semantic-config-sha256))
-       (member (getf value :display) '(:xvfb :sway))
+       (member (getf value :display) '(:xvfb :sway :none))
        (member (getf value :render-profile) '(:m3-static :m3-blink :m4-glyph))
-       (every (lambda (key) (let ((number (getf value key))) (and (rationalp number) (plusp number))))
-              '(:font-size :dpi :scale))
-       (positive-integer-list-p (getf value :cell-size) 2)
        (positive-integer-list-p (getf value :geometry) 2)
-       (let ((crop (getf value :crop)))
-         (and (proper-list-p crop) (= 4 (length crop))
-              (every (lambda (number) (typep number '(integer 0 65536))) crop)
-              (plusp (third crop)) (plusp (fourth crop))))
-       (let ((fonts (getf value :font-files)))
-         (and (proper-list-p fonts) fonts
-              (every (lambda (font) (and (proper-list-p font) (= 2 (length font))
-                                        (stringp (first font)) (not (find #\/ (first font)))
-                                        (sha256-string-p (second font)))) fonts)))
-       (let ((palette (getf value :palette)))
-         (if (eq :vt100 (getf value :terminal))
-             (and (eq :m4-glyph (getf value :render-profile)) (null palette))
-             (palette16-p palette)))))
+       (or (pixel-less-environment-p value) (environment-pixels-p value))))
 
 (defun environment-fingerprint (environment)
   (unless (environment-p environment) (error "Incomplete or invalid capture environment"))
@@ -403,3 +455,62 @@
 (defun load-pbm (path)
   (with-open-file (stream path :element-type 'octet)
     (read-pbm-mask stream)))
+
+(defun pixel-rgba (image x y)
+  (let ((offset (* 4 (+ x (* y (pixel-image-width image))))))
+    (loop for index from offset below (+ offset 4) collect (aref (pixel-image-rgba image) index))))
+
+(defun rgb-placement-boxes (cell-size)
+  (loop for column in '(10 20 30)
+        for color in '(#(255 0 0 255) #(0 255 0 255) #(0 0 255 255))
+        collect (list (list (* (1- column) (first cell-size)) (* 11 (second cell-size)) 16 16) color)))
+
+(defun rgb-placement-marker-bits (nonce)
+  (list* nil t (loop for bit from 63 downto 0 collect (logbitp bit nonce))))
+
+(defun rgb-placement-marker-region (cell-size)
+  (cell-region-pixels '(:cells 18 1 18 66) cell-size))
+
+(defun rgb-placement-marker-colors (image cell-size nonce)
+  (destructuring-bind (cw ch) cell-size
+    (let* ((y (* 17 ch)) (background (pixel-rgba image 0 y)) (foreground (pixel-rgba image cw y)))
+      (unless (and (= 255 (fourth background) (fourth foreground)) (not (equalp background foreground))
+                   (loop for bit in (rgb-placement-marker-bits nonce) for x from 0 by cw
+                         always (background-only-p image (if bit foreground background) (list x y cw ch))))
+        (error "RGB placement frame marker is missing, stale or not aligned to the measured grid"))
+      (values background foreground))))
+
+(defun pixel-in-rectangle-p (x y rectangle)
+  (destructuring-bind (left top width height) rectangle
+    (and (<= left x) (< x (+ left width)) (<= top y) (< y (+ top height)))))
+
+(defun compare-rgb-placement (reference actual cell-size background)
+  (let* ((boxes (rgb-placement-boxes cell-size)) (marker (rgb-placement-marker-region cell-size))
+         (a (pixel-image-rgba reference)) (b (pixel-image-rgba actual))
+         (inside (list 0 0 0)) (outside 0) (changed 0))
+    (unless (and (pixel-image-size-equal-p reference actual)
+                 (loop for (region color) in boxes
+                       always (and (not (equal background (coerce color 'list))) (background-only-p reference background region))))
+      (error "RGB placement reference is not clean or its dimensions or colors are ambiguous"))
+    (loop for y below (pixel-image-height actual) do
+      (loop for x below (pixel-image-width actual)
+            for offset = (* 4 (+ x (* y (pixel-image-width actual))))
+            unless (pixel-in-rectangle-p x y marker) do
+              (let ((box (position-if (lambda (entry) (pixel-in-rectangle-p x y (first entry))) boxes))
+                    (same (rgba-at-equal-p a b offset)))
+                (unless same (incf changed))
+                (if box
+                    (unless (rgba-at-equal-p b (second (nth box boxes)) offset 0)
+                      (incf (nth box inside)))
+                    (unless same (incf outside))))))
+    (values inside outside changed)))
+
+(defun rgb-placement-presentation-p (proof presentation size background)
+  (let ((marker (rgb-placement-marker-region size))
+        (a (pixel-image-rgba proof)) (b (pixel-image-rgba presentation)))
+    (and (pixel-image-size-equal-p proof presentation)
+         (background-only-p presentation background marker)
+         (loop for y below (pixel-image-height proof)
+               always (loop for x below (pixel-image-width proof)
+                            for offset = (* 4 (+ x (* y (pixel-image-width proof))))
+                            always (or (pixel-in-rectangle-p x y marker) (rgba-at-equal-p a b offset)))))))

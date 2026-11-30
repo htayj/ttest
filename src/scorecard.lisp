@@ -842,9 +842,11 @@
       (:no-screen-readback "the test could not read the screen to check this")
       (:no-attribute-readback "the test could not read the screen attributes this check needs")
       (:no-glyph-observer "the test could not determine which glyph the terminal drew")
-      (:no-report-route (if (equal detail "printer byte observation is unavailable")
-                            "the test could not read the bytes sent to the printer"
-                            "the terminal could not report the setting this test checks"))
+      (:no-report-route (cond ((equal detail "printer byte observation is unavailable")
+                               "the test could not read the bytes sent to the printer")
+                              ((printer-form-detail-p detail)
+                               "the test could not tell which form this terminal's printer output takes, so the printer bytes were not checked")
+                              (t "the terminal could not report the setting this test checks")))
       (:no-link-readback "the test could not read the link attached to the cell")
       (:stimulus-undelivered "the test could not confirm delivery of the input this check needs")
       (:rows-incomplete "not all required rows were checked")
@@ -899,20 +901,42 @@
            "The row looks exactly like the pinned font at normal width, pixel for pixel, after it was seen double width in the same terminal, and not like the row left double width. Not scored: this comparison is observational until it is admitted.")
           (t "The rows together look exactly like the pinned font drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This does not check how the rows were drawn, which row drew which half, or how many columns the rows accept. Not scored: this comparison is observational until it is admitted."))))
 
+(defun rgb-placement-result-text (result)
+  (let ((observed (rest (result-observed result))))
+    (case (result-outcome result)
+      (:fail (destructuring-bind (red green blue) (getf observed :wrong-pixels-per-block)
+               (format nil "the three squares were not drawn exactly as placed: ~D of the 256 pixels of the red square, ~D of the green and ~D of the blue had the wrong colour, and ~D pixel~:P changed elsewhere on the screen"
+                       red green blue (getf observed :outside-changes))))
+      ((:unsupported :not-applicable)
+       "the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this")
+      (t (case (getf observed :query)
+           (:fenced-silence "the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew")
+           (:unexpected "the terminal's answer to the graphics question was not the expected one, so the squares were not scored")
+           (t (if (eq :reply-silent (first (effective-unobservable-reason result)))
+                  "the terminal did not answer a question the test needed to check this"
+                  "the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked")))))))
+
 (defun result-problem-inlines (result)
   (when (glyph-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-result-text result))))
   (when (glyph-scaled-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-scaled-result-text result))))
+  (when (and (rgb-placement-expected-p result)
+             (member (result-outcome result) '(:fail :unsupported :not-applicable :unobservable)))
+    (return-from result-problem-inlines (inlines (rgb-placement-result-text result))))
   (case (result-outcome result)
     ((:visual-match :visual-mismatch)
      (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))
     (:needs-interaction (inlines "the check needs a person to work the terminal"))
     (:fail (failure-inlines (result-expected result) (result-observed result)))
-    (:unsupported (inlines (if (and (consp (result-observed result))
-                                    (eq :ordered-replies (first (result-observed result))))
-                               (result-note result)
-                               "the terminal did not answer at all, so it does not support this")))
+    (:unsupported (inlines (cond ((and (consp (result-observed result))
+                                       (eq :ordered-replies (first (result-observed result))))
+                                  (result-note result))
+                                 ((and (consp (result-observed result))
+                                       (eq :osc8-delivered (first (result-observed result))))
+                                  (format nil "this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (~A) and saw the terminal answer a question sent straight after the link request, so the request did reach it"
+                                          (getf (rest (result-observed result)) :source)))
+                                 (t "the terminal did not answer at all, so it does not support this"))))
     ((:unobservable :visual-unconfirmed) (inlines (unobservable-reason-text result)))
     (:error (inlines "the test could not run"))
     (:deviant (inlines "the terminal deviates in a documented way"))
@@ -1183,15 +1207,17 @@
     (if (or (find #\/ name) (find #\\ name)) "recorded renderer" name)))
 
 (defun capture-environment-text (environment)
-  (if environment
-      (format nil "Capture: ~A; ~A; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
-              (getf environment :terminal)
-              (if (eq :common-term (getf environment :terminal))
-                  (format nil "~{~A~^ × ~} pixel bitmap cells" (getf environment :cell-size))
-                  (format nil "~A pt" (getf environment :font-size)))
-              (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
-              (getf environment :crop) (environment-fingerprint environment))
-      "Legacy capture: rendering environment unpinned."))
+  (cond ((null environment) "Legacy capture: rendering environment unpinned.")
+        ((pixel-less-environment-p environment)
+         (format nil "Capture: ~A; no window, so no picture was taken; grid ~{~A~^ × ~}; environment ~A."
+                 (getf environment :terminal) (getf environment :geometry) (environment-fingerprint environment)))
+        (t (format nil "Capture: ~A; ~A; renderer ~A; grid ~{~A~^ × ~}; crop ~{~A~^ ~}; environment ~A."
+                   (getf environment :terminal)
+                   (if (eq :common-term (getf environment :terminal))
+                       (format nil "~{~A~^ × ~} pixel bitmap cells" (getf environment :cell-size))
+                       (format nil "~A pt" (getf environment :font-size)))
+                   (public-renderer-name (getf environment :renderer)) (getf environment :geometry)
+                   (getf environment :crop) (environment-fingerprint environment)))))
 
 (defun run-kind-text (info directory)
   (let ((paired (getf (getf info :e2e) :paired-run)))
@@ -1342,6 +1368,10 @@
       (list (test-lines-block (mapcar (lambda (result) (list result (inlines (glyph-scaled-result-text result))))
                                       passes))))))
 
+(defun rgb-placement-card-blocks (results)
+  (when (some (lambda (result) (and (rgb-placement-expected-p result) (eq :pass (result-outcome result)))) results)
+    (list (list :paragraph (inlines "ttest took one picture just before the squares were drawn and one after, each with a fresh light-and-dark strip so that an old picture cannot pass for a new one. In the later picture every pixel of the three squares has exactly the colour that was sent, and no other pixel changed. No stored reference picture is used.")))))
+
 (defun scaled-class-label (entry)
   (let ((outcome (getf entry :scaled-class)))
     (when outcome
@@ -1377,8 +1407,11 @@
        (list (list :paragraph (inlines (row-coverage-text (getf entry :row-coverage))))))
      (glyph-card-blocks results)
      (glyph-scaled-card-blocks results)
+     (rgb-placement-card-blocks results)
      (visual-regression-blocks entry)
-     (when (and (eq :pass (getf entry :outcome)) (getf entry :visual) (notany #'glyph-family-observation results))
+     (when (and (eq :pass (getf entry :outcome)) (getf entry :visual)
+                (notany (lambda (result) (or (glyph-family-observation result) (rgb-placement-expected-p result)))
+                        results))
        (list (list :paragraph (inlines "This pass checks what the terminal stored and reported, not how the screen looks."))))
      (when (some (lambda (result) (some (lambda (item) (getf item :nondeterministic))
                                        (result-evidence result))) results)
@@ -1455,7 +1488,7 @@
     ((nil) nil)
     (t (format nil "found by ~(~A~)" source))))
 
-(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :policy :max-level))
+(defparameter *route-probe-keys* '(:decrqm :decrqss :decrqpsr :decrqcra :print :pane :native-dump :policy :max-level))
 
 (defun probe-route-plist (probe)
   (loop for (key value) on probe by #'cddr
@@ -1505,8 +1538,22 @@
   (member (getf score :backend) *engine-backends*))
 
 (defun alternate-screen-readback-p (probe)
-  (some (lambda (value) (or (eq value :calibrated) (calibrated-p value)))
-        (list (getf probe :print) (getf probe :pane))))
+  (or (some (lambda (value) (or (eq value :calibrated) (calibrated-p value)))
+            (list (getf probe :print) (getf probe :pane)))
+      (and (native-dump-route-sentence (getf probe :native-dump)) t)))
+
+(defun print-route-sentence (print)
+  (cond ((calibrated-p print)
+         (format nil "The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints~:[~;, with bold, underline, blink, reverse and invisible~]. A print shows printable ASCII only; blank cells, colour and protection do not appear in it."
+                 (getf (rest print) :attributes)))
+        ((and (consp print) (eq (first print) :uncalibrated))
+         "The terminal has a private print file, but its screen print did not reproduce a known screen on this instance, so screen contents were not read from prints.")))
+
+(defun pane-route-sentence (pane)
+  (cond ((calibrated-p pane)
+         "tmux keeps its own copy of the screen, and ttest read that copy out of band (capture-pane) after the terminal had answered a query that came after everything the test had written. On this instance ttest drew a known screen and checked that the capture reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents and the bold, underline, blink, reverse and invisible attributes were read from tmux's model, not from what xterm drew. A capture was used only when every character in it was printable ASCII, so other characters were not read this way; colours in the capture were ignored, and tmux keeps no record of protected cells.")
+        ((and (consp pane) (eq (first pane) :uncalibrated))
+         "tmux's own capture of the screen did not reproduce a known screen on this instance, so screen contents were not read from it.")))
 
 (defun glyph-route-sentence (score)
   (let ((results (loop for entry in (getf score :behaviours)
@@ -1518,6 +1565,15 @@
                     ((some (lambda (r) (getf (glyph-result-observation r) :anchored)) results)
                      "The comparisons did not yield a scored result.")
                     (t "These pictures have not been independently verified, so the comparisons are not scored."))))))
+
+(defun native-dump-route-sentence (terminal)
+  (let ((how (case terminal
+               (:kitty "kitty's remote-control command get-text, on a private socket of this instance")
+               (:wezterm "WezTerm's command cli get-text, on the private socket of this instance")
+               (:common-term "an observer in the packaged common-term that writes the cells of its running window to a private file"))))
+    (when how
+      (format nil "For the hyperlink checks ttest asked the terminal for a text copy of its own screen (~A). The copy carries the link stored on each cell. Before every read ttest wrote a fresh marker with its own link in the bottom-right corner, waited for the terminal to answer a query sent after it, and used the copy only if that marker and its link came back in place, so an old copy or another window's copy could not be used. The copy holds printable ASCII and links only; it does not show how a link looks on screen."
+              how))))
 
 (defun route-sentences (score)
   (let* ((probe (getf score :probe))
@@ -1537,6 +1593,9 @@
                      (checksum-route-sentence (getf probe :decrqcra) max-level
                                               (and (eq :tty (getf score :backend))
                                                    (alternate-screen-readback-p probe))))
+                   (print-route-sentence (getf probe :print))
+                   (pane-route-sentence (getf probe :pane))
+                   (native-dump-route-sentence (getf probe :native-dump))
                    (glyph-route-sentence score)
                    (and max-level
                         (format nil "This run was limited to what a genuine DEC Level ~D terminal can answer (--max-level ~D), whatever this terminal answers beyond that."
@@ -1573,6 +1632,9 @@
     (:decrqss . "setting report (DECRQSS)")
     (:decrqpsr . "cursor and tab-stop report (DECRQPSR)")
     (:decrqcra . "screen checksum (DECRQCRA)")
+    (:print . "screen print (Media Copy)")
+    (:pane . "tmux pane capture (capture-pane)")
+    (:native-dump . "terminal's own screen copy")
     (:policy . "xterm policy (OSC 60/61)")
     (:max-level . "level limit (--max-level)")))
 

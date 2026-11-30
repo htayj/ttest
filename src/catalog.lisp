@@ -463,7 +463,7 @@
 
 (defun observation-kinds () (mapcar #'car *observation-kinds*))
 
-(defparameter *step-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :decrqm :decrqss :decrqpsr :reply
+(defparameter *step-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :print :decrqm :decrqss :decrqpsr :reply
     :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels :glyph :glyph-scaled))
 
 (defparameter *step-mode-states*
@@ -726,7 +726,9 @@
                  thereis (and (glyph-via-step-p step) (some #'snapshot-step-p later)))
            "its final picture is taken after the glyph observer painted its comparison rows")
           ((snapshot-step-p (car (last steps))) nil)
-          (t "it ends neither with a snapshot nor with a glyph observation of the authored scene"))))
+          ((and (equal "kitty-graphics-protocol/graphics/opaque-rgb-placement#demo" (ttest-case-id test))
+                (equal '(:expect-rgb-placement) (car (last steps)))) nil)
+          (t "it ends neither with a snapshot nor with an observation of the authored scene"))))
 
 (defun snapshot-names (test)
   (loop for step-form in (case-steps test)
@@ -1000,7 +1002,8 @@
                              (typep (fourth args) '(or null string))))
           (:printer-mark (and (= 1 (length args)) (first args) (keywordp (first args))))
           (:expect-printer (and (input-expectation-p (first args) nil t)
-                                (recognized-plist-p (rest args) '(:since :timeout-ms))
+                                (recognized-plist-p (rest args) '(:since :timeout-ms :form))
+                                (member (getf (rest args) :form) '(nil :attributed :text))
                                 (getf (rest args) :since) (keywordp (getf (rest args) :since))
                                 (typep (getf (rest args) :timeout-ms 1000) '(integer 1 5000))))
           (:expect-width (and (member (length args) '(2 4)) (eq :sample (first args))

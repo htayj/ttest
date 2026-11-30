@@ -1,0 +1,197 @@
+(in-package #:ttest/tests)
+
+(defun rgb-fixture-paint (image rectangle color)
+  (destructuring-bind (left top width height) rectangle
+    (loop for y from top below (+ top height) do
+      (loop for x from left below (+ left width) do
+        (replace (t::pixel-image-rgba image) color
+                 :start1 (* 4 (+ x (* y (t::pixel-image-width image)))))))))
+
+(defun rgb-fixture-write (path image fault)
+  (ensure-directories-exist path)
+  (let ((raw (make-pathname :type "rgba" :defaults path)))
+    (report-write-octets raw (t::pixel-image-rgba image))
+    (unwind-protect
+         (uiop:run-program
+          (list "python3" "-I" "-c"
+                "import pathlib,struct,sys,zlib
+src,dst,w,h,fault=sys.argv[1:]; w,h=int(w),int(h)
+a=pathlib.Path(src).read_bytes(); s=4*w
+chunk=lambda t,v:struct.pack('>I',len(v))+t+v+struct.pack('>I',zlib.crc32(t+v))
+png=b'\\x89PNG\\r\\n\\x1a\\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))
+png+=chunk(b'IDAT',zlib.compress(b''.join(b'\\0'+a[y:y+s] for y in range(0,h*s,s))))+chunk(b'IEND',b'')
+pathlib.Path(dst).write_bytes(png[:20] if fault=='truncated' else b'bad png' if fault=='malformed' else png)"
+                (namestring raw) (namestring path) (write-to-string (t::pixel-image-width image))
+                (write-to-string (t::pixel-image-height image)) (string-downcase (symbol-name fault))))
+      (delete-file raw))))
+
+(defun rgb-fixture-image (fake size placements fault finalp)
+  (let* ((bg #(12 14 16 255)) (fg #(231 234 240 255))
+         (w (first size)) (h (second size))
+         (image (t::solid-pixel-image (* w 80) (* h 24) bg)))
+    (loop for col from 1 to 66 for cell = (fake-cell fake 18 col)
+          for reversed = (and cell (logbitp 5 (cdr cell)))
+          when (if (and finalp (eq fault :other-instance) (> col 2)) (not reversed) reversed)
+            do (rgb-fixture-paint image (list (* (1- col) w) (* 17 h) w h) fg))
+    (when (and (= 3 placements) (not (member fault '(:silence :missing :malformed-reply :truncated-reply))))
+      (loop for (rectangle color) in (t::rgb-placement-boxes size) for index from 0 do
+        (let ((box (copy-list rectangle)))
+          (when (and (= index 0) (eq fault :misaligned)) (incf (first box)))
+          (when (and (= index 1) (eq fault :scaled)) (incf (third box)))
+          (rgb-fixture-paint image box (if (and (= index 2) (eq fault :translucent)) #(0 0 255 128) color)))))
+    (when (and (= 3 placements) (eq fault :spill)) (rgb-fixture-paint image '(0 0 1 1) #(255 0 0 255)))
+    image))
+
+(defvar *rgb-fixture-catalog* nil)
+
+(defun selected-rgb-fixture (fault &key (slug "scored") (standard "kitty-graphics-protocol"))
+  (with-capture-directory (directory)
+    (let* ((fake (make-fake-terminal :da1 "?62c"))
+           (parser (t::make-reply-parser)) (query nil) (placements 0) (reference nil)
+           (run "2026-11-29T000000Z-b10c") (size '(4 4)) (crop '(0 0 320 96))
+           (config '(:schema 1))
+           (environment (pixel-environment-fixture))
+           (controller (t::%make-controller :run (if (eq fault :wrong-scope) "other" run)
+                                            :capabilities '(:screenshot t)))
+           (transport
+             (make-instance 't::scripted-transport :responder
+               (lambda (bytes)
+                 (let ((replies (fake-respond fake bytes)))
+                   (dolist (control (t::feed-parser parser bytes))
+                     (let ((payload (t::control-payload control)))
+                       (cond
+                         ((and (eq :apc (t::control-kind control)) (uiop:string-prefix-p "Ga=q," payload))
+                          (setf query t)
+                          (let* ((start (+ 3 (search ",i=" payload))) (end (position #\, payload :start start))
+                                 (id (subseq payload start end)))
+                            (setf replies
+                                  (case fault
+                                    ((:silence :no-sentinel :draw-without-reply) (t::empty-octets))
+                                    (:malformed-reply (t::encode-form '(:apc "Gi=0;OK")))
+                                    (:truncated-reply (t::encode-form '(:bytes 27 95 71 105 61)))
+                                    (otherwise (t::encode-form (list :apc (format nil "Gi=~A;OK" id))))))))
+                         ((and query (t::match-reply '(:csi :final #\c) control))
+                          (setf query nil)
+                          (when (eq fault :no-sentinel) (setf replies (t::empty-octets))))
+                         ((and (eq :apc (t::control-kind control))
+                               (or (uiop:string-prefix-p "Ga=T," payload) (uiop:string-prefix-p "Ga=p," payload)))
+                          (incf placements)))))
+                   replies))))
+           (session (make-instance 't::session :transport transport :controller controller :timeout 0.01
+                                   :capture (t::make-capture :run-file (merge-pathnames "run.lisp" directory)))))
+      (setf (getf environment :semantic-config-sha256) (t::semantic-config-fingerprint config)
+            (getf environment :geometry) '(24 80)
+            (getf environment :cell-size) size (getf environment :crop) crop)
+      (when (eq fault :wrong-geometry) (setf (getf environment :geometry) '(25 80)))
+      (t::transport-open transport)
+      (with-test-function (t::control-request
+                           (lambda (connection operation request &key timeout)
+                             (declare (ignore timeout))
+                             (assert (eq connection controller))
+                             (case operation
+                               (:finish-case '(:status :ok))
+                               (:screenshot
+                                (let* ((name (getf request :name))
+                                       (finalp (uiop:string-suffix-p name "-rgb-proof"))
+                                       (image (if (and finalp (eq fault :stale)) reference
+                                                  (rgb-fixture-image fake size placements fault finalp)))
+                                       (relative (format nil "captures/~A.png" name))
+                                       (path (merge-pathnames relative directory)))
+                                  (when (uiop:string-suffix-p name "-rgb-reference") (setf reference image))
+                                  (rgb-fixture-write path image (and finalp fault))
+                                  (list :status :ok :observed
+                                        (list :path relative :crop crop
+                                              :geometry-epoch (if (and finalp (eq fault :wrong-epoch)) 1 0)
+                                              :sha256 (t::media-sha256 path)
+                                              :rgba-sha256 (t::pixels-fingerprint image)))))
+                               (otherwise (error "Unexpected fixture controller operation ~S" operation)))))
+        (let ((run (t::run-selected-case
+                    (rgb-fixture-catalog) "kitty" standard session
+                    (format nil "kitty-graphics-protocol/graphics/opaque-rgb-placement#~A" slug)
+                    :environment environment :semantic-config config :e2e '(:schema 1)
+                    :run-id run :include-draft t :nixpkgs "fixture" :catalog-rev "fixture")))
+          (values (first (t::run-results run)) run))))))
+
+(defun rgb-fixture-catalog ()
+  (or *rgb-fixture-catalog* (setf *rgb-fixture-catalog* (t::load-catalog (t::system-root)))))
+
+(defun rgb-fixture-stems (items)
+  (mapcar (lambda (item) (subseq (pathname-name (getf item :path)) (+ 2 (search "--" (pathname-name (getf item :path))))))
+          items))
+
+(defun rgb-fixture-text (inlines)
+  (with-output-to-string (stream)
+    (labels ((walk (node) (cond ((stringp node) (write-string node stream)) ((consp node) (mapc #'walk node)))))
+      (walk inlines))))
+
+(define-test rgb-placement-selected-case :parent runner
+  (dolist (slug '("scored" "demo"))
+    (let ((result (selected-rgb-fixture nil :slug slug)))
+      (is eq :pass (t::result-outcome result))
+      (is = 4 (t::result-tier result))
+      (is equal '(0 0 0) (getf (rest (t::result-observed result)) :wrong-pixels-per-block))
+      (is = 4 (length (t::result-evidence result)))
+      (is = 1 (length (t::presentation-evidence result)))))
+  (is eq :unsupported (t::result-outcome (selected-rgb-fixture :silence)))
+  (dolist (fault '(:missing :misaligned :scaled :translucent :spill))
+    (is eq :fail (t::result-outcome (selected-rgb-fixture fault))))
+  (dolist (fault '(:wrong-scope :wrong-geometry :wrong-epoch :stale :other-instance :truncated :malformed
+                   :malformed-reply :truncated-reply :no-sentinel :draw-without-reply))
+    (is eq :unobservable (t::result-outcome (selected-rgb-fixture fault)))))
+
+(define-test rgb-placement-keeps-its-frames-on-every-outcome :parent runner
+  (let ((plan (first (t::e2e-resolve-cases (rgb-fixture-catalog) "kitty-graphics-protocol" :include-draft t
+                                           :selected '("kitty-graphics-protocol/graphics/opaque-rgb-placement#scored")))))
+    (is equal '("placement-checkpoint" "rgb-blocks") (getf plan :snapshots))
+    (dolist (fault '(nil :silence :missing :wrong-epoch :stale :other-instance :truncated :malformed
+                     :malformed-reply :no-sentinel :draw-without-reply))
+      (multiple-value-bind (result run) (selected-rgb-fixture fault)
+        (is eq run (t::e2e-check-snapshot-obligations run plan) "~S keeps its authored final frame" fault)
+        (is equal '("scored-rgb-blocks") (rgb-fixture-stems (t::presentation-evidence result))
+            "~S presents only the final frame" fault)
+        (is eq (not (eq fault :no-sentinel))
+            (and (member "scored-rgb-reference" (rgb-fixture-stems (t::result-evidence result)) :test #'equal) t)
+            "~S keeps the challenged reference as evidence" fault)))
+    (multiple-value-bind (result run) (selected-rgb-fixture :wrong-scope)
+      (is eq :unobservable (t::result-outcome result))
+      (fail (t::e2e-check-snapshot-obligations run plan) 't::protocol-error))))
+
+(define-test rgb-placement-scores-in-the-kitty-emulator-scope :parent runner
+  (is equal '("kitty-graphics-protocol/graphics/opaque-rgb-placement#scored"
+               "kitty-graphics-protocol/graphics/opaque-rgb-placement#demo")
+      (mapcar (lambda (plan) (getf plan :id))
+              (t::e2e-resolve-cases (rgb-fixture-catalog) "kitty" :include-draft t
+                                    :selected '("kitty-graphics-protocol/graphics/opaque-rgb-placement#scored"))))
+  (dolist (slug '("scored" "demo"))
+    (multiple-value-bind (result run) (selected-rgb-fixture nil :slug slug :standard "kitty")
+      (is eq :pass (t::result-outcome result))
+      (is equal "kitty" (t::catalog-id (t::run-standard-id run)))))
+  (is eq :fail (t::result-outcome (selected-rgb-fixture :missing :standard "kitty"))))
+
+(define-test rgb-placement-silence-is-unsupported-only-when-required :parent runner
+  (let ((behaviour (t::find-behaviour (rgb-fixture-catalog) "kitty-graphics-protocol/graphics/opaque-rgb-placement")))
+    (is eq t (t::behaviour-required behaviour))
+    (unwind-protect
+         (progn (setf (t::behaviour-required behaviour) nil)
+                (is eq :not-applicable (t::result-outcome (selected-rgb-fixture :silence)))
+                (is eq :unobservable (t::result-outcome (selected-rgb-fixture :draw-without-reply))))
+      (setf (t::behaviour-required behaviour) t))))
+
+(define-test rgb-placement-card-sentences :parent runner
+  (flet ((text (fault) (rgb-fixture-text (t::result-problem-inlines (selected-rgb-fixture fault)))))
+    (let ((missing (text :missing)) (spill (text :spill)) (silence (text :silence)))
+      (true (search "256 of the 256 pixels of the red square, 256 of the green and 256 of the blue" missing))
+      (true (search "0 of the 256 pixels of the red square, 0 of the green and 0 of the blue had the wrong colour, and 1 pixel changed elsewhere" spill))
+      (true (search "did not answer the graphics question, answered the ordinary status question" silence))
+      (false (search "did not answer at all" silence)))
+    (true (search "but the screen changed" (text :draw-without-reply)))
+    (true (search "was not the expected one" (text :malformed-reply)))
+    (true (search "did not answer a question the test needed" (text :no-sentinel)))
+    (let ((pass (rgb-fixture-text (t::rgb-placement-card-blocks (list (selected-rgb-fixture nil))))))
+      (true (search "every pixel of the three squares has exactly the colour that was sent" pass)))
+    (dolist (fault '(:missing :silence :stale))
+      (false (t::rgb-placement-card-blocks (list (selected-rgb-fixture fault))) "~S" fault))
+    (dolist (fault '(:stale :wrong-epoch :wrong-scope))
+      (let ((sentence (text fault)))
+        (true (search "could not take trustworthy pictures" sentence) "~S" fault)
+        (false (search "approved picture" sentence) "~S" fault)))))

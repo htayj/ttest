@@ -1,0 +1,7 @@
+(require :asdf)
+(destructuring-bind (root &rest arguments) (uiop:command-line-arguments)
+  (asdf:load-asd (merge-pathnames "ttest.asd" (uiop:ensure-directory-pathname root)))
+  (let ((*standard-output* (make-broadcast-stream)))
+    (asdf:load-system "ttest/e2e-route-fixtures"))
+  (setf (symbol-value (uiop:find-symbol* '#:*core-source-root* '#:ttest)) (truename (uiop:ensure-directory-pathname root)))
+  (sb-ext:exit :code (uiop:symbol-call '#:ttest '#:script-main arguments)))

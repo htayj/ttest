@@ -65,7 +65,8 @@ common-term, a Common Lisp terminal, running on a private display with its built
                   "env" "-u" "ASDF_OUTPUT_TRANSLATIONS" "ASDF=/fixture/asdf.fasl"
                   "CL_SOURCE_REGISTRY=/fixture/registry//:" "PATH=/fixture/bin" "runner" "arg")
           (getf spec :argv))
-      (is equal (append (t::e2e-owned-environment context) (list (cons "LISPTERM_FONT_EVIDENCE" evidence)))
+      (is equal (append (t::e2e-owned-environment context) (list (cons "LISPTERM_FONT_EVIDENCE" evidence)
+                                                                 (cons "TTEST_COMMON_TERM_LINK_DUMP" "0")))
           (getf spec :env))
       (is = 1 (count "LISPTERM_FONT_EVIDENCE" (getf spec :env) :key #'car :test #'equal))
       (is equal '(:pid :owned-process :class "PolicyTest") (getf spec :discovery))
@@ -75,7 +76,15 @@ common-term, a Common Lisp terminal, running on a private display with its built
       (is eq :shift-insert (t::e2e-context-value context :x11-paste))
       (is equal '(0 0 0 0) (t::e2e-context-value context :insets))
       (is eq :18t (getf (t::find-e2e-adapter :common-term) :geometry-policy))
-      (is eq :x11 (getf (t::find-e2e-adapter :common-term) :display)))))
+      (is eq :x11 (getf (t::find-e2e-adapter :common-term) :display))
+      (flet ((observer (standard case)
+               (cdr (assoc "TTEST_COMMON_TERM_LINK_DUMP"
+                           (getf (t::e2e-launch-spec :common-term nil context (list "runner" "--standard" standard "--case" case)) :env)
+                           :test #'equal))))
+        (is equal "1" (observer "osc8-hyperlinks" "osc8-hyperlinks/cells/overwrite-clears-link#demo"))
+        (is equal "1" (observer "osc8-hyperlinks" "osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored"))
+        (is equal "0" (observer "ecma-48" "osc8-hyperlinks/cells/overwrite-clears-link#demo"))
+        (is equal "0" (observer "osc8-hyperlinks" "ecma-48/reports/cpr-reply#answered"))))))
 
 (define-test common-term-launch-refusals
   :parent common-term-adapter
@@ -122,8 +131,12 @@ common-term, a Common Lisp terminal, running on a private display with its built
                     (symbol-function 't::e2e-x11-window-geometry)
                     (lambda (context id) (declare (ignore context id)) '(0 0 640 384))
                     (symbol-function 't::e2e-x11-request)
-                    (lambda (context args &optional deadline) (declare (ignore context deadline))
-                      (if (equal (first args) "viewable") "yes" (error "Unexpected helper request ~S" args)))
+                    (lambda (context args &optional deadline) (declare (ignore deadline))
+                      (if (equal (first args) "check-window")
+                          (destructuring-bind (id pid name) (rest args)
+                            (if (and (eql pid (t::e2e-x11-window-pid context id)) (t::e2e-x11-class-p context id name))
+                                "yes" "no"))
+                          (error "Unexpected helper request ~S" args)))
                     (symbol-function 't::common-term-xres-pid)
                     (lambda (context id) (declare (ignore context))
                       (let ((window (assoc id ,windows :test #'equal)))
@@ -342,6 +355,32 @@ common-term, a Common Lisp terminal, running on a private display with its built
             (is equal "—" (t::format-det-score row))
             (is equal "—" (t::format-coverage row)))))
       (true (t::acquisition-documents catalog root)))))
+
+(define-test common-term-read-memo-shares-policy-content
+  :parent common-term-adapter
+  (let ((catalog (gate-catalog)))
+    (with-results-directory (root)
+      (let* ((path (gate-pair root catalog))
+             (policies (directory (merge-pathnames "run.lisp.evidence/**/semantic-config.lisp"
+                                                   (uiop:pathname-directory-pathname path)))))
+        (flet ((markdown ()
+                 (t::scorecard-markdown
+                  (getf (find "common-term" (t::current-scorecards catalog root)
+                              :key (lambda (card) (t::run-subject (getf card :run))) :test #'string=)
+                        :score))))
+          (let ((plain (markdown)))
+            (true (< 2 (length policies)))
+            (sleep 2.2)
+            (t::with-read-memo
+              (is equal plain (markdown))
+              (is equal plain (markdown))
+              (is = 1 (hash-table-count (t::read-memo-contents t::*read-memo*)))
+              (rewrite-same-size (first policies))
+              (let ((memoised (read-run-failure path)))
+                (true memoised)
+                (is equal (let ((t::*read-memo* nil)) (read-run-failure path)) memoised))
+              (rewrite-same-size (first policies))
+              (is equal plain (markdown)))))))))
 
 (define-test common-term-publication-gate-refuses-a-stale-pin
   :parent common-term-adapter

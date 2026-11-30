@@ -285,7 +285,7 @@
                      '("nonce" "pid" "geometry" "capabilities" "geometry_epoch" "op" "action"
                        "target" "rows" "cols" "name" "settle" "animation" "offset" "timeout_ms"
                        "max_bytes" "status" "observed" "elapsed_ms" "reason" "exit" "result"
-                       "step" "transitions" "token" "sequence" "stage" "data"))
+                       "step" "transitions" "token" "sequence" "stage" "data" "policy"))
   (unless (eql 1 (gethash "v" message)) (control-fail "Wrong control protocol version"))
   (control-json-string (gethash "run" message) 256)
   (control-json-integer (gethash "id" message) 0 (1- (expt 2 53)))
@@ -303,6 +303,12 @@
           ((equal type "preflight-start")
            (keys nil)
            (unless (zerop (gethash "id" message)) (control-fail "Preflight id is not zero")))
+          ((equal type "admission")
+           (keys '("sequence" "policy" "data"))
+           (unless (zerop (gethash "id" message)) (control-fail "Admission id is not zero"))
+           (control-json-integer (gethash "sequence" message) 1 64)
+           (control-json-string (gethash "policy" message) 64)
+           (unless (hash-table-p (gethash "data" message)) (control-fail "Admission data is not an object")))
           ((member type '("preflight" "preflight-ack") :test #'equal)
            (keys (if (equal type "preflight") '("sequence" "stage" "data") '("sequence" "stage")))
            (unless (zerop (gethash "id" message)) (control-fail "Preflight id is not zero"))

@@ -80,8 +80,9 @@ class DispatchTests(unittest.TestCase):
             raise InterruptedError
 
         real = pathlib.Path.read_text
-        for load, psi in [('4', '0'), ('0', '10')]:
-            gauges = {'/proc/loadavg': load, '/proc/pressure/cpu': f'some avg10={psi}'}
+        for load, psi, io in [('4', '0', '0'), ('0', '10', '0'), ('0', '0', '8')]:
+            gauges = {'/proc/loadavg': load, '/proc/pressure/cpu': f'some avg10={psi}',
+                      '/proc/pressure/io': f'some avg10={io} avg60=0'}
             def gauge(path, *args, gauges=gauges):
                 return gauges.get(str(path)) or real(path, *args)
             with mock.patch.object(pathlib.Path, 'read_text', autospec=True, side_effect=gauge), \
@@ -118,6 +119,21 @@ class ManifestTests(unittest.TestCase):
         for bad in (0, -1, 1.5, True, '4500', None):
             with self.assertRaises(ValueError):
                 load(watchdog=bad)
+
+
+class MatrixEnvironmentTests(unittest.TestCase):
+    def test_shell_environment_is_loaded_without_operator_display(self):
+        for profile, prefix in ((None, [str(scripts / 'dev-env'), '--']),
+                                (pathlib.Path('/pinned'), ['nix', 'develop', '--offline', '/pinned', '-c'])):
+            with mock.patch.dict(os.environ, {'PATH': '/caller', 'DISPLAY': ':0'}, clear=True), \
+                 mock.patch('subprocess.check_output', return_value=b'PATH=/pinned\0TEST=a=b\n\0DISPLAY=:1\0') as run:
+                self.assertEqual(matrix['matrix_environment'](profile), {'PATH': '/pinned', 'TEST': 'a=b\n'})
+                run.assert_called_once_with([*prefix, 'env', '-0'], cwd=scripts.parent, env={'PATH': '/caller'})
+
+    def test_shell_failure_does_not_return_an_ambient_environment(self):
+        with mock.patch('subprocess.check_output', side_effect=subprocess.CalledProcessError(1, 'nix')):
+            with self.assertRaises(subprocess.CalledProcessError):
+                matrix['matrix_environment'](None)
 
 
 if __name__ == '__main__':

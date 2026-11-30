@@ -157,7 +157,7 @@
   forced-routes
   detection)
 
-(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
+(defparameter *runner-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :print :decrqm :decrqss :decrqpsr :reply :glyph :glyph-scaled))
 
 (defparameter *report-route-keys* '(:decrqm :decrqss :decrqpsr))
 
@@ -168,19 +168,25 @@
   (let ((max-level (getf probe :max-level)))
     (or (null max-level) (>= max-level minimum))))
 
-(defun session-routes (session &optional (probe (session-probe-result session)))
+(defgeneric session-routes (session &optional probe))
+
+(defmethod session-routes ((session session) &optional (probe (session-probe-result session)))
   (when (typep (session-transport session) 'transcript-transport)
     (return-from session-routes (transcript-routes (session-transport session))))
   (append '(:cpr)
-          (let ((grid (transport-grid (session-transport session))))
-            (when grid (if (grid-attributes grid) '(:grid :grid-attributes) '(:grid))))
+          (transport-grid-routes (session-transport session) probe)
           (and (decrqcra-calibration probe) (probe-level-allows-p probe 4) '(:checksum))
+          (and (print-calibration probe) '(:print))
           (loop for route in *report-route-keys*
                 when (and (eq :answered (getf probe route)) (probe-level-allows-p probe 3))
                   collect route)
           '(:reply)
           (when (glyph-calibration) '(:glyph))
           (when (glyph-scaled-calibration) '(:glyph-scaled))))
+
+(defmethod session-routes ((session no-report-session) &optional probe)
+  (declare (ignore probe))
+  nil)
 
 (defun route-spec-routes (spec)
   (if (listp spec) spec (list spec)))
@@ -366,22 +372,32 @@
                (not (probe-level-allows-p probe 4))
                (getf probe :max-level))))
 
-(defun grid-step-route (clauses env)
+(defun print-route-reason (session clauses env)
+  (or (print-route-refusal session)
+      (print-unreadable-note session clauses (print-calibration (env-probe env)))))
+
+(defun grid-step-route (session clauses env)
   (let ((routes (env-routes env))
         (forced (env-forced-routes env)))
     (flet ((checksum-or-reason ()
              (let ((reason (checksum-unreadable-note clauses (decrqcra-calibration (env-probe env)))))
-               (if reason (values nil reason) :checksum))))
+               (if reason (values nil reason) :checksum)))
+           (print-or-reason ()
+             (let ((reason (print-route-reason session clauses env)))
+               (if reason (values nil reason) :print))))
       (cond ((member :grid-attributes forced) :grid-attributes)
             ((member :grid forced) :grid)
             ((member :checksum forced) (checksum-or-reason))
+            ((member :print forced) (print-or-reason))
             (forced (if (member :grid routes) :grid nil))
             ((and (member :grid-attributes routes) (some #'clause-attributes-tail-p clauses)) :grid-attributes)
             ((member :grid routes) :grid)
             ((member :checksum routes) (checksum-or-reason))
+            ((and (member :print routes) (null (print-route-reason session clauses env))) :print)
             ((route-refused-p :checksum (env-probe env))
              (values nil "grid assertions skipped: the terminal's policy refuses DECRQCRA"
                      :refused-by-policy))
+            ((member :print routes) (print-or-reason))
             (t nil)))))
 
 (defun grid-observed-clauses (grid clauses)
@@ -415,8 +431,8 @@
     (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
                arguments))
   (let ((clauses (mapcar (lambda (clause) (resolve-grid-clause clause (env-geometry env))) arguments)))
-    (multiple-value-bind (route reason skip-outcome) (grid-step-route clauses env)
-      (cond ((and (null route) (intersection '(:grid :checksum) (env-forced-routes env)))
+    (multiple-value-bind (route reason skip-outcome) (grid-step-route session clauses env)
+      (cond ((and (null route) (intersection '(:grid :checksum :print) (env-forced-routes env)))
              (values :unobservable nil (cons :grid clauses) reason))
             ((null route)
              (values (if (eq skip-outcome :refused-by-policy) :no-grid-refused :no-grid)
@@ -424,25 +440,32 @@
             ((notevery #'grid-clause-resolved-p clauses)
              (values :unobservable nil (cons :grid arguments)
                      "the probe found no geometry to resolve the expected positions"))
-            ((eq route :grid-attributes)
-             (let* ((grid (transport-grid (session-transport session)))
-                    (observed (and grid (grid-attribute-clauses grid clauses))))
-               (if observed
-                   (values (if (equal observed clauses) :pass :fail)
-                           (cons :grid observed) (cons :grid clauses) nil 2)
-                   (values :unobservable nil (cons :grid clauses)
-                           "the grid backend has no attributes for the requested cells"))))
-            ((eq route :grid)
-             (let* ((grid (transport-grid (session-transport session)))
-                    (plain (mapcar #'clause-without-attributes clauses))
-                    (observed (grid-observed-clauses grid plain)))
-               (values (if (equal observed plain) :pass :fail)
-                       (cons :grid observed)
-                       (cons :grid plain)
-                       nil
-                       2
-                       (and (some #'clause-attributes-tail-p clauses)
-                            "attribute expectations skipped: the grid backend reports no attributes"))))
+            ((and (member route '(:grid :grid-attributes))
+                  (transport-grid-refusal (session-transport session) clauses))
+             (let ((reason (transport-grid-refusal (session-transport session) clauses)))
+               (if (env-forced-routes env)
+                   (values :unobservable nil (cons :grid clauses) reason)
+                   (values :no-grid nil nil reason))))
+            ((member route '(:grid :grid-attributes))
+             (multiple-value-bind (grid problem) (session-read-grid session)
+               (cond (problem (values :unobservable nil (cons :grid clauses) problem))
+                     ((eq route :grid-attributes)
+                      (let ((observed (and grid (grid-attribute-clauses grid clauses))))
+                        (if observed
+                            (values (if (equal observed clauses) :pass :fail)
+                                    (cons :grid observed) (cons :grid clauses) nil 2)
+                            (values :unobservable nil (cons :grid clauses)
+                                    "the grid backend has no attributes for the requested cells"))))
+                     (t (let* ((plain (mapcar #'clause-without-attributes clauses))
+                               (observed (grid-observed-clauses grid plain)))
+                          (values (if (equal observed plain) :pass :fail)
+                                  (cons :grid observed)
+                                  (cons :grid plain)
+                                  nil
+                                  2
+                                  (and (some #'clause-attributes-tail-p clauses)
+                                       "attribute expectations skipped: the grid backend reports no attributes")))))))
+            ((eq route :print) (expect-print-grid session clauses env))
             (t (expect-checksum-grid session clauses env))))))
 
 (defparameter *relative-cursor-note*
@@ -475,6 +498,25 @@
                         (and (eq outcome :fail) alternatives
                              (join-notes (mapcar #'checksum-alternative-text alternatives)))
                         2 notes)))))))
+
+(defun expect-print-grid (session clauses env)
+  (let* ((cursor-readable (or (notany #'cursor-clause-p clauses)
+                              (if (member :decrqm (env-routes env))
+                                  (origin-mode-reset-p session env)
+                                  (not (print-origin-set-p session)))))
+         (queried (if cursor-readable clauses (remove-if #'cursor-clause-p clauses)))
+         (notes (join-notes (list (route-note :print) (unless cursor-readable *print-relative-cursor-note*)))))
+    (if (null queried)
+        (if (env-forced-routes env)
+            (values :unobservable nil (cons :grid clauses) *print-relative-cursor-note*)
+            (values :no-grid nil nil *print-relative-cursor-note*))
+        (multiple-value-bind (observed problem)
+            (print-grid session queried (print-calibration (env-probe env)) (first (env-geometry env)))
+          (cond ((and problem (env-forced-routes env))
+                 (values :unobservable nil (cons :grid queried) problem nil notes))
+                (problem (values :no-grid nil nil problem nil notes))
+                (t (values (if (equal observed queried) :pass :fail)
+                           (cons :grid observed) (cons :grid queried) nil 2 notes)))))))
 
 (defparameter *mode-state-codes*
   '((0 . :not-recognised) (1 . :set) (2 . :reset) (3 . :permanently-set) (4 . :permanently-reset)))
@@ -852,6 +894,54 @@
   (and (subsetp (route-spec-routes (first group)) (env-routes env))
        (checksum-group-readable-p group env)))
 
+(defun print-substitute-group-p (group env)
+  (and (member :print (env-routes env))
+       (not (member :print (route-spec-routes (first group))))
+       (subsetp (route-spec-routes (first group)) '(:grid :grid-attributes :checksum))
+       (rest group)
+       (every (lambda (test-step) (and (consp test-step) (eq :expect-grid (first test-step))))
+              (rest group))))
+
+(defun perform-print-substitute (session group env unavailable)
+  (let ((inner (copy-step-env env)))
+    (setf (env-forced-routes inner) '(:print))
+    (let* ((result (perform-step-list session (rest group) inner))
+           (note (format nil "~A read through the screen print route" (route-note (first group)))))
+      (values (step-result-outcome result)
+              (step-result-observed result)
+              (step-result-expected result)
+              (join-notes (append (reverse unavailable) (list note (step-result-note result))))
+              (step-result-tier result)
+              (join-notes (remove-duplicates
+                           (append (reverse unavailable) (list note (route-note :print))
+                                   (step-result-routes result))
+                           :test #'equal :from-end t))))))
+
+(defun pane-substitute-group-p (session group env)
+  (and (typep (session-transport session) 'tmux-pane-mixin)
+       (pane-calibration (env-probe env))
+       (member :grid-attributes (env-routes env))
+       (not (via-group-available-p group env))
+       (equal '(:checksum) (route-spec-routes (first group)))
+       (rest group)
+       (every (lambda (test-step) (and (consp test-step) (eq :expect-grid (first test-step))))
+              (rest group))))
+
+(defun perform-pane-substitute (session group env unavailable)
+  (let ((inner (copy-step-env env)))
+    (setf (env-forced-routes inner) '(:grid-attributes))
+    (let* ((result (perform-step-list session (rest group) inner))
+           (note (format nil "~A read through the tmux pane capture" (route-note (first group)))))
+      (values (step-result-outcome result)
+              (step-result-observed result)
+              (step-result-expected result)
+              (join-notes (append (reverse unavailable) (list note (step-result-note result))))
+              (step-result-tier result)
+              (join-notes (remove-duplicates
+                           (append (reverse unavailable) (list note (route-note :grid-attributes))
+                                   (step-result-routes result))
+                           :test #'equal :from-end t))))))
+
 (defun perform-via (session groups env)
   (unless (and groups (every #'via-group-p groups))
     (step-fail ":via takes (ROUTE-SPEC STEP…) groups with routes among ~{~(~S~)~^ ~} and no nested :via, :snapshot, :show-observation or :detect, not ~S"
@@ -885,6 +975,17 @@
                                                (list (route-note (first group)))
                                                (step-result-routes result))
                                        :test #'equal :from-end t)))))))))
+    (let* ((candidates (remove-if-not (lambda (group) (and (not (via-group-available-p group env))
+                                                           (print-substitute-group-p group env)))
+                                      groups))
+           (substitute (or (find-if (lambda (group) (member :grid-attributes (route-spec-routes (first group))))
+                                    candidates)
+                           (first candidates))))
+      (when substitute
+        (return-from perform-via (perform-print-substitute session substitute env unavailable))))
+    (let ((pane (find-if (lambda (group) (pane-substitute-group-p session group env)) groups)))
+      (when pane
+        (return-from perform-via (perform-pane-substitute session pane env unavailable))))
     (when (and (equal specs '(:glyph-scaled)) (null unavailable))
       (let ((record (glyph-scaled-fixture-mark
                      (or *glyph-scaled-absence* (glyph-scaled-absent ":glyph-scaled is not advertised")))))
@@ -954,7 +1055,13 @@
                   (match-reply '(:csi :intermediate "\"" :final #\p) control)))
             (feed-parser (make-reply-parser) (encode-form form)))))
 
-(defun resync-after-reset (session)
+(defgeneric resync-after-reset (session))
+
+(defmethod resync-after-reset ((session no-report-session))
+  (unless (nth-value 1 (session-collect-sentinel session nil))
+    (step-fail "terminal did not resynchronize after reset")))
+
+(defmethod resync-after-reset ((session session))
   (let ((deadline (deadline-after *reset-resync-timeout*)))
     (loop while (plusp (seconds-until deadline))
           do (multiple-value-bind (replies seen)
@@ -1203,6 +1310,14 @@
   (lambda (step) (when (rest step) (format nil "~S takes no arguments" step)))
   (lambda (session arguments env) (declare (ignore env)) (expect-no-reply session arguments)))
 
+(defun printer-form-skip-note (form probe)
+  (when form
+    (let ((actual (getf (print-calibration probe) :format)))
+      (cond ((null actual)
+             "printer byte form unknown: this instance's screen print was not calibrated")
+            ((not (eq form actual))
+             (format nil "printer byte form ~(~A~) is not this terminal's (~(~A~))" form actual))))))
+
 (defun perform-step (session test-step env)
   (unless (and (consp test-step) (keywordp (first test-step)) (well-formed-list-p test-step))
     (step-fail "~S is not a test step" test-step))
@@ -1215,17 +1330,18 @@
         (:input (perform-input-block session arguments env))
         (:printer-mark (session-mark-printer session (first arguments)))
         (:expect-printer
-         (destructuring-bind (expectation &key since (timeout-ms 1000)) arguments
-           (multiple-value-bind (bytes available reason) (session-read-printer session since timeout-ms)
-             (values (if available (if (match-input expectation bytes) :pass :fail) :unobservable)
-                     (list :printer :bytes bytes :available available :reason reason)
-                     (list :printer expectation) reason 1))))
+         (destructuring-bind (expectation &key since (timeout-ms 1000) form) arguments
+           (let ((form-note (and (not (eq :unavailable (gethash since (session-printer-marks session))))
+                                 (printer-form-skip-note form (env-probe env)))))
+             (if form-note
+                 (values :no-grid nil nil form-note)
+                 (multiple-value-bind (bytes available reason) (session-read-printer session since timeout-ms)
+                   (values (if available (if (match-input expectation bytes) :pass :fail) :unobservable)
+                           (list :printer :bytes bytes :available available :reason reason)
+                           (list :printer expectation) reason 1))))))
         (:expect-link
          (destructuring-bind (row col &key uri) arguments
-           (multiple-value-bind (actual available) (transport-cell-link (session-transport session) row col)
-             (values (if available (if (equal actual uri) :pass :fail) :unobservable)
-                     (list :link row col :uri actual) (list :link row col :uri uri)
-                     (unless available "cell hyperlink metadata is unavailable") 2))))
+           (expect-cell-link session row col uri (env-required env))))
         (:expect-width (expect-width session arguments geometry))
         (:expect-cursor (expect-cursor session arguments geometry))
         (:expect-reply (expect-reply session arguments (env-required env)))
@@ -1382,6 +1498,13 @@
 (defvar *executing-case-id* nil)
 (defvar *case-evidence* nil)
 (defvar *case-visual* nil)
+(defvar *rgb-placement-environment* nil)
+(defvar *rgb-placement-reference* nil)
+(defvar *rgb-placement-evidence* nil)
+(defvar *rgb-placement-presentation* nil)
+(defvar *rgb-placement-unobservable-reason* nil)
+
+(declaim (ftype function rgb-placement-case-p rgb-placement-scope))
 
 (defun perform-steps (session steps geometry required &optional case
                       (env (default-step-env session geometry required (list :geometry geometry))))
@@ -1441,7 +1564,8 @@
       (when (and case (glyph-demo-test-p case) (not (glyph-scene-capture (glyph-observed-record observed))))
         (snapshot nil)
         (setf *case-evidence* evidence *case-visual* (reverse visual))))
-    (setf evidence (append evidence *glyph-case-evidence*))
+    (when *rgb-placement-presentation* (push *rgb-placement-presentation* visual))
+    (setf evidence (append evidence *glyph-case-evidence* (reverse *rgb-placement-evidence*)))
     (let ((capture-note (join-notes (reverse capture-notes)))
           (route-notes (join-notes (reverse routes))))
       (if (and skipped (eq outcome :pass) (null expected))
@@ -1579,7 +1703,9 @@
 
 (defun run-case (session case probe &key (required t) context detection)
   (let ((start (get-internal-real-time)) (*input-cleanup-leaked* nil) (*executing-case-id* (ttest-case-id case))
-        (*case-evidence* nil) (*case-visual* nil))
+        (*case-evidence* nil) (*case-visual* nil)
+        (*rgb-placement-reference* nil) (*rgb-placement-evidence* nil)
+        (*rgb-placement-presentation* nil) (*rgb-placement-unobservable-reason* nil))
     (session-clear-transcript session)
     (clrhash (session-printer-marks session))
     (let ((problem (glyph-scaled-case-problem case)))
@@ -1612,6 +1738,9 @@
                                               (list :outcome :error :tier tier) conformance)
                              :visual visual
                              :io (session-ordered-io session)
+                             :unobservable-reason (and (eq outcome :unobservable)
+                                                       (not (or restore-failed *input-cleanup-leaked*))
+                                                       *rgb-placement-unobservable-reason*)
                              :evidence evidence))
                 probe-after)))))
 
@@ -1912,7 +2041,16 @@
                    (not (nth-value 1 (gethash (car pair) outcomes))))
         (step-fail "invalid or duplicate prerequisite outcome ~S" pair))
       (setf (gethash (car pair) outcomes) (cdr pair)))
-    (let* ((*kitty-tap-terminfo* (getf e2e :terminfo))
+    (let* ((*rgb-placement-environment* (and (rgb-placement-case-p case-id)
+                                               (rgb-placement-scope run-id session environment semantic-config e2e)))
+           (*selected-link-observer* (selected-link-observer (subject-id subject) (catalog-id standard-id)
+                                                            (behaviour-id behaviour) max-level probe environment semantic-config))
+           (*selected-link-session* (and *selected-link-observer* session))
+           (*selected-link-grid* (and (native-link-observer-p)
+                                      (equal (behaviour-id behaviour) "osc8-hyperlinks/parser/st-keeps-control-text-invisible")))
+           (*selected-link-stimulus* (and (third *selected-link-observer*)
+                                          (selected-link-stimulus (first (resolved-tests entry)) session)))
+           (*kitty-tap-terminfo* (getf e2e :terminfo))
            (*press-only-observation*
              (press-only-observation semantic-config (behaviour-id behaviour)
                                      (and (eq :core-press-only (getf (getf semantic-config :input-policy) :key-selection))
@@ -1945,7 +2083,8 @@
                                   '(:glyph))
                                 (when (some (lambda (result) (getf (glyph-scaled-result-observation result) :executed)) results)
                                   '(:glyph-scaled)))
-                :probe (remove-plist-key probe :da1-control)
+                :probe (append (remove-plist-key probe :da1-control)
+                               (when (native-link-observer-p) (list :native-dump (first *selected-link-observer*))))
                 :standard-id (standard-id (find-standard catalog standard-id))
                 :environment environment :e2e e2e :results results))))
 

@@ -129,13 +129,86 @@
           :discovery (list :pid :owned-process :class (or (e2e-context-value context :x11-class) name))
           :capabilities (e2e-ready-capabilities context))))
 
+(defun e2e-native-dump-spec (spec context runner-argv &optional (enabled (link-observer-argv-p runner-argv)))
+  (when enabled
+    (let* ((control (second (member "--control" runner-argv :test #'equal)))
+           (alias (and control (uiop:string-prefix-p "unix:/proc/" control)
+                       (uiop:pathname-directory-pathname (subseq control 5))))
+           (work (e2e-context-value context :work-directory)))
+      (unless (and alias (equal (truename alias) (truename work)))
+        (control-fail "Native readback requires the control listener in this instance directory"))
+      (setf (cdr (assoc "XDG_RUNTIME_DIR" (getf spec :env) :test #'equal))
+            (namestring (merge-pathnames "runtime/" alias)))))
+  spec)
+
+(defun e2e-scope-pin (key observe)
+  (let ((pins (e2e-context-value *e2e-display-scope* :pins))
+        (current (funcall observe)))
+    (unless current (control-fail "Missing display admission pin ~S" key))
+    (multiple-value-bind (entry present) (gethash key pins)
+      (if present
+          (unless (equal current (cdr entry)) (control-fail "Display admission pin changed: ~S" key))
+          (setf (gethash key pins) (cons observe current))))
+    current))
+
+(defun e2e-verify-display-scope ()
+  (when *e2e-display-scope*
+    (maphash (lambda (key entry) (e2e-scope-pin key (car entry)))
+             (e2e-context-value *e2e-display-scope* :pins))))
+
+(defun e2e-display-value (key function)
+  (if *e2e-display-scope*
+      (let ((values (e2e-context-value *e2e-display-scope* :values)))
+        (multiple-value-bind (value present) (gethash key values)
+          (if present value (setf (gethash key values) (funcall function)))))
+      (funcall function)))
+
+(defun e2e-scope-file-id (file)
+  (let* ((path (truename file)) (stat (sb-posix:stat path)))
+    (list (namestring path) (sb-posix:stat-dev stat) (sb-posix:stat-ino stat) (sb-posix:stat-size stat))))
+
+(defun e2e-scope-live-id (pid)
+  (let ((id (e2e-process-identity pid)))
+    (unless (e2e-process-live-p id) (control-fail "Display admission process ~D is gone" pid))
+    (list pid (getf id :start) (namestring (truename (format nil "/proc/~D/exe" pid))))))
+
+(defun e2e-scope-program-id (program pid)
+  (let ((id (e2e-scope-live-id pid)))
+    (unless (equal (third id) (getf (e2e-display-helper-pin program) :file))
+      (control-fail "Display admission process ~D is not the pinned ~A" pid program))
+    id))
+
+(defun e2e-stop-receiver (process)
+  (when process
+    (unwind-protect (e2e-stop-process process)
+      (let ((input (uiop:process-info-input process)))
+        (when input (close input :abort t))))))
+
+(defun e2e-x11-server-id ()
+  (let ((display (uiop:getenv "DISPLAY")))
+    (unless (and display (= 4 (length display)) (string= ":31" display :end2 3) (digit-char-p (char display 3)))
+      (control-fail "Display admission is outside the leased range"))
+    (let ((n (subseq display 1)))
+      (list display (e2e-scope-file-id (format nil "/tmp/.X11-unix/X~A" n))
+            (e2e-scope-live-id (e2e-x11-number (uiop:read-file-string (format nil "/tmp/.X~A-lock" n))))))))
+
+(defun e2e-x11-screen-metrics ()
+  (let* ((lines (mapcar (lambda (s) (string-trim " " s))
+                        (e2e-x11-lines (e2e-x11-command '("xwininfo" "-root" "-metric" "-stats")))))
+         (metrics (loop for prefix in '("Width:" "Height:" "Depth:") collect
+                    (or (find-if (lambda (line) (uiop:string-prefix-p prefix line)) lines)
+                        (control-fail "Missing X11 screen metric ~A" prefix)))))
+    (unless (every (lambda (line) (search "mm" line)) (subseq metrics 0 2))
+      (control-fail "Missing physical screen dimensions"))
+    metrics))
+
 (defun e2e-x11-helper-pin (context)
   (let ((name "ttest-e2e-xinput"))
     (if (e2e-context-value context :render-policy)
         (or (find name (getf (e2e-policy-data context) :helper-pins)
                   :key (lambda (pin) (getf pin :program)) :test #'equal)
             (control-fail "X11 helper missing from render policy"))
-        (e2e-program-pin name))))
+        (e2e-display-helper-pin name))))
 
 (defun e2e-x11-stop-helper (context)
   (let ((process (e2e-context-value context :xinput-process)))
@@ -147,15 +220,18 @@
         (setf (e2e-context-value context :xinput-process) nil)))))
 
 (defun e2e-x11-request (context args &optional (deadline (deadline-after 5)))
-  (let ((owner (or (e2e-context-value context :xinput-owner) context)))
+  (let* ((scope (unless (member (first args) '("capture" "capture-stable") :test #'equal) *e2e-display-scope*))
+         (owner (or scope (e2e-context-value context :xinput-owner) context)))
     (when (e2e-context-value owner :xinput-failure)
       (control-fail "Instance X11 helper failed: ~A" (e2e-context-value owner :xinput-failure)))
     (let* ((process (or (e2e-context-value owner :xinput-process)
                         (let ((pin (e2e-x11-helper-pin owner)) (work (e2e-context-value owner :work-directory)))
                           (setf (e2e-context-value owner :xinput-process)
                                 (e2e-launch-owned-program
-                                 (cons (getf pin :file) (when work (list (namestring (merge-pathnames "captures/.xinput-frame" work)))))
-                                 :input :stream :output :stream :error-output :interactive)))))
+                                 (cons (getf pin :file)
+                                       (when (and work (not scope))
+                                         (list (namestring (merge-pathnames "captures/.xinput-frame" work)))))
+                                 :context scope :input :stream :output :stream :error-output :interactive)))))
            (input (uiop:process-info-input process)) (remaining (seconds-until deadline)) (completed nil) failure)
       (unwind-protect
            (handler-case
@@ -188,12 +264,15 @@
     (control-fail "Invalid X11 window class"))
   (equal "yes" (e2e-x11-request context (list "class" id name))))
 
+(defun e2e-x11-window-matches-p (context id pid name)
+  (unless (and (plusp (length name)) (every (lambda (c) (or (alphanumericp c) (find c "._-"))) name))
+    (control-fail "Invalid X11 window class"))
+  (equal "yes" (e2e-x11-request context (list "check-window" id pid name))))
+
 (defun e2e-x11-check-window (context)
   (let* ((window (e2e-context-value context :window)) (id (getf window :id)))
-    (unless (and window (= (getf window :pid) (e2e-context-value context :pid))
-                 (= (e2e-x11-window-pid context id) (getf window :pid))
-                 (e2e-x11-class-p context id (getf window :class))
-                 (equal "yes" (e2e-x11-request context (list "viewable" id))))
+    (unless (and window (typep (getf window :pid) '(integer 1)) (= (getf window :pid) (e2e-context-value context :pid))
+                 (e2e-x11-window-matches-p context id (getf window :pid) (getf window :class)))
       (control-fail "Owned X11 window identity or mapping changed"))
     (if (e2e-context-value context :xgeometry-process)
         (e2e-xgeometry-pump context)
@@ -219,7 +298,7 @@
                                :global geometry :scale 1 :mapped t :evidence
                                (if verify-owner (funcall verify-owner context id pid) '(:identity :pid-and-class)))))
             (setf (e2e-context-value context :window) window)
-            (when observe-events
+            (when (and observe-events (not (e2e-context-value context :xgeometry-planned)))
               (setf (e2e-context-value context :x11-event-buffer) ""
                     (e2e-context-value context :x11-events)
                     (e2e-launch-owned-program (list "stdbuf" "-oL" "xev" "-id" id "-event" "structure")
@@ -539,6 +618,25 @@
     (unless (sha256-string-p digest) (control-fail "Invalid capture helper reply"))
     digest))
 
+(defun e2e-x11-capture-stable (context id crop deadline)
+  (let* ((budget (floor (* 1000 (seconds-until deadline))))
+         (window (e2e-context-value context :window))
+         (args (append (list "capture-stable" id) crop (list budget (getf window :pid) (getf window :class))))
+         (reply (uiop:split-string (e2e-x11-request context args deadline)))
+         (frames (and (= 2 (length reply)) (plusp (length (second reply))) (every #'digit-char-p (second reply))
+                     (parse-integer (second reply)))))
+    (unless frames (control-fail "Invalid capture helper reply"))
+    (cond ((sha256-string-p (first reply))
+           (unless (>= frames 3) (control-fail "Invalid capture helper reply"))
+           (values (first reply) frames))
+          ((equal "window" (first reply))
+           (e2e-x11-check-window context)
+           (control-fail "Owned X11 window changed during capture"))
+          ((equal "unstable" (first reply))
+           (e2e-x11-check-window context)
+           (control-fail "X11 capture did not stabilize"))
+          (t (control-fail "Invalid capture helper reply")))))
+
 (defun e2e-x11-capture (context request)
   (when (getf request :animation) (return-from e2e-x11-capture (e2e-x11-animation context request)))
   (let* ((name (e2e-x11-safe-name (getf request :name)))
@@ -547,27 +645,24 @@
          (sample (merge-pathnames ".xinput-frame" (uiop:pathname-directory-pathname path)))
          (rect (e2e-context-value context :text-rectangle))
          (crop (list (getf rect :x) (getf rect :y) (getf rect :width) (getf rect :height)))
-         (deadline (deadline-after 2)) (previous nil) (equal-count 0) (attempts 0) (hash nil)
+         (deadline (deadline-after 2)) (attempts 1) (hash nil)
          (start (get-internal-real-time)))
     (ensure-directories-exist path)
     (when (probe-file path) (control-fail "Capture name already exists"))
-    (loop
-      (incf attempts)
-      (setf hash (e2e-x11-capture-frame context (e2e-x11-check-window context) crop deadline)
-            equal-count (if (equal hash previous) (1+ equal-count) 1) previous hash)
-      (when (or (eq (getf request :settle) :immediate)
-                (and (>= equal-count 3)
-                     (>= (/ (- (get-internal-real-time) start) internal-time-units-per-second) 0.2)))
-        (rename-file sample path)
-        (e2e-register-capture-file context relative)
-        (return (list :path relative :crop crop :geometry-epoch (e2e-context-value context :geometry-epoch 0)
-                      :sha256 (e2e-sha256-file path) :rgba-sha256 hash
-                      :capture (list :elapsed-ms (round (* 1000 (/ (- (get-internal-real-time) start)
-                                                                    internal-time-units-per-second)))
-                                     :retry-count (1- attempts) :crop crop))))
-      (delete-file sample)
-      (when (zerop (seconds-until deadline)) (control-fail "X11 capture did not stabilize"))
-      (sleep 0.05))))
+    (let ((id (e2e-x11-check-window context)))
+      (if (eq (getf request :settle) :immediate)
+          (setf hash (e2e-x11-capture-frame context id crop deadline))
+          (progn
+            (multiple-value-setq (hash attempts) (e2e-x11-capture-stable context id crop deadline))
+            (handler-case (e2e-x11-check-window context)
+              (error (condition) (delete-file sample) (error condition))))))
+    (rename-file sample path)
+    (e2e-register-capture-file context relative)
+    (list :path relative :crop crop :geometry-epoch (e2e-context-value context :geometry-epoch 0)
+          :sha256 (e2e-sha256-file path) :rgba-sha256 hash
+          :capture (list :elapsed-ms (round (* 1000 (/ (- (get-internal-real-time) start)
+                                                        internal-time-units-per-second)))
+                         :retry-count (1- attempts) :crop crop))))
 
 (defun e2e-x11-release-at-stop (context)
   (let ((locks (e2e-context-value context :pending-lock-restore)))
@@ -638,6 +733,26 @@
             (control-fail "Truncated printer suffix"))
           (list :status :ok :observed (list :bytes bytes :offset size)))))))
 
+(defun e2e-printer-action (adapter context action)
+  (declare (ignore adapter))
+  (e2e-x11-check-window context)
+  (e2e-xterm-printer context action))
+
+(defun e2e-printer-helper-path ()
+  (merge-pathnames "scripts/e2e-printer.sh" (system-root)))
+
+(defun e2e-make-printer-sink (context)
+  (let ((sink (merge-pathnames "printer/sink" (e2e-context-value context :work-directory))))
+    (ensure-directories-exist sink)
+    (with-open-file (out sink :direction :output :if-exists :error) (finish-output out))
+    (setf (e2e-context-value context :xterm-printer) sink)
+    sink))
+
+(defun e2e-printer-command-resource (adapter context)
+  (format nil "~A: bash ~A ~A" (ecase adapter (:xterm "*printerCommand") (:urxvt "URxvt.print-pipe"))
+          (uiop:escape-sh-token (namestring (e2e-printer-helper-path)))
+          (uiop:escape-sh-token (namestring (e2e-context-value context :xterm-printer)))))
+
 (defun e2e-xterm-subject-resources (config)
   (let ((resources (getf config :xrm)) (names nil))
     (dolist (resource resources)
@@ -685,15 +800,12 @@
                           (format nil "*decTerminalID: ~D" (or id 420)))))
     (loop for color in (e2e-policy-value context :palette *e2e-x11-palette*) for n from 0 do
       (push (format nil "*color~D: #~A" n color) resources))
-    (let ((sink (merge-pathnames "printer/sink" (e2e-context-value context :work-directory)))
-          (helper (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
-      (ensure-directories-exist sink)
-      (with-open-file (out sink :direction :output :if-exists :error) (finish-output out))
-      (setf (e2e-context-value context :xterm-printer) sink)
-      (push (format nil "*printerCommand: bash ~A ~A" (uiop:escape-sh-token (namestring helper))
-                    (uiop:escape-sh-token (namestring sink))) resources)
-      (push "*printAttributes: 0" resources)
-      (push "*printerFormFeed: false" resources))
+    (e2e-make-printer-sink context)
+    (push (e2e-printer-command-resource :xterm context) resources)
+    (push "*printAttributes: 1" resources)
+    (push "*printerFormFeed: false" resources)
+    (push "*printerExtent: true" resources)
+    (push "*printRawChars: true" resources)
     (glyph-scaled-launch-resources
      (append resources (when (eq profile :m4-glyph) (list "*forceBoxChars: false" "*fontDoublesize: true"))
              subject-resources))))
@@ -713,7 +825,7 @@
   (e2e-x11-text-rectangle context probe))
 (defmethod e2e-action ((adapter (eql :xterm)) context action)
   (if (member (getf action :kind) '(:printer-mark :printer-read))
-      (progn (e2e-x11-check-window context) (e2e-xterm-printer context action))
+      (e2e-printer-action adapter context action)
       (e2e-x11-action adapter context action)))
 (defmethod e2e-capture ((adapter (eql :xterm)) context request)
   (e2e-x11-capture context request))
@@ -727,28 +839,46 @@
           (e2e-context-value context :environment) (getf (e2e-context-value context :admission) :environment)
           (e2e-context-value context :admitted) t)))
 
-(defun e2e-xevent-records (file)
+(defun e2e-xevent-records (file &optional (offset 0))
   (when (probe-file file)
-    (let* ((text (uiop:read-file-string file))
+    (let* ((text (with-open-file (in file)
+                   (unless (file-position in offset) (control-fail "Invalid receiver event offset"))
+                   (uiop:slurp-stream-string in)))
            (end (position #\Newline text :from-end t))
            (*read-eval* nil))
       (when end
         (mapcar #'read-from-string (e2e-x11-lines (subseq text 0 (1+ end))))))))
 
-(defun e2e-xevent-calibrate (context)
+(defun e2e-xevent-calibrate (context &optional (delivery-proof #'e2e-x11-delivery-proof))
   (let* ((work (merge-pathnames "receiver/" (e2e-context-value context :work-directory)))
-         (log (merge-pathnames "events.lisp" work))
-         (name (concatenate 'string (e2e-context-value context :window-class) "Receiver"))
+         (scope *e2e-display-scope*)
+         (prior (and scope (e2e-context-value scope :receiver)))
+         (log (merge-pathnames "events.lisp" (if scope (e2e-context-value scope :work-directory) work)))
+         (name (if prior (getf prior :class) (concatenate 'string (e2e-context-value context :window-class) "Receiver")))
          (receiver (make-e2e-context :xinput-owner context :work-directory work :window-class name
                                     :x11-paste (e2e-context-value context :x11-paste)
                                     :geometry '(24 80) :startup-geometry '(24 80)))
-         (process nil) (proofs nil))
+         (process nil) (proofs (and prior (copy-tree (e2e-context-value scope :base-proofs))))
+         (mark (if prior (with-open-file (in log) (file-length in)) 0)))
+    (ensure-directories-exist work)
     (ensure-directories-exist log)
     (unwind-protect
          (progn
-           (setf process (e2e-launch-owned-program (list "ttest-e2e-xevent" name) :context receiver
-                                                   :output log :error-output (merge-pathnames "stderr.log" work)))
-           (e2e-x11-discover receiver :observe-events nil)
+           (when scope
+             (e2e-verify-display-scope)
+             (e2e-scope-pin :receiver-paste-policy (lambda () (e2e-context-value context :x11-paste))))
+           (if prior
+               (progn
+                 (setf (e2e-context-value receiver :pid) (getf prior :pid)
+                       (e2e-context-value receiver :window) prior)
+                 (e2e-x11-command (list "xdotool" "windowraise" (getf prior :id))))
+               (progn
+                 (setf process (apply #'e2e-launch-owned-program
+                                      (list* "ttest-e2e-xevent" name (when scope '("--until-eof")))
+                                      :context receiver :output log
+                                      :error-output (merge-pathnames "stderr.log" (uiop:pathname-directory-pathname log))
+                                      (when scope '(:input :stream))))
+                 (e2e-x11-discover receiver :observe-events nil)))
            (setf (e2e-context-value receiver :text-rectangle)
                  (e2e-x11-text-rectangle receiver '(:geometry (24 80)))
                  (e2e-context-value receiver :x11-focus-sink)
@@ -766,48 +896,51 @@
                      (lambda () (find-if (lambda (event) (and (eq kind (first event))
                                                              (not (getf (rest event) :synthetic))
                                                              (funcall predicate (rest event))))
-                                        (e2e-xevent-records log))) 5)))
+                                        (e2e-xevent-records log mark))) 5)))
              (action '(:kind :focus :target :terminal))
-             (let* ((ack (action '(:kind :press :key :a :mods () :event :tap)))
-                    (down (observed :key (lambda (event) (and (eq :down (getf event :event)) (= 97 (getf event :keysym))))))
-                    (up (observed :key (lambda (event) (and (eq :up (getf event :event)) (= 97 (getf event :keysym)))))))
-               (setf (getf proofs :key) (list down up (list :delivery (getf (getf ack :observed) :delivery)))))
-             (dolist (probe '((:kp-1 65436 nil) (:kp-enter 65421 nil) (:f6 65475 (:shift))))
-               (destructuring-bind (key keysym mods) probe
-                 (action (list :kind :press :key key :mods mods :event :tap))
-                 (let ((events
-                         (loop for direction in '(:down :up) collect
-                           (observed :key (lambda (event)
-                                            (and (eq direction (getf event :event))
-                                                 (= keysym (getf event :keysym))
-                                                 (= (if mods 1 0) (getf event :state))))))))
-                   (setf (getf proofs :key)
-                         (append (getf proofs :key)
-                                 (list (list :gesture key :mods mods :events events
-                                             :locks (e2e-context-value receiver :x11-lock-restoration))))))))
-             (action '(:kind :mouse :event :click :button :left :at (:pixel 35 28) :mods ()))
-             (let ((motion (observed :motion (lambda (event) (and (= 35 (getf event :x)) (= 28 (getf event :y))))))
-                   (down (observed :button (lambda (event) (and (= 1 (getf event :button)) (eq :down (getf event :event))))))
-                   (up (observed :button (lambda (event) (and (= 1 (getf event :button)) (eq :up (getf event :event)))))))
-               (setf (getf proofs :mouse) (list motion down up)
-                     (getf proofs :mouse-pixel) (list motion down up)))
-             (action '(:kind :paste :text "calibration-primary" :selection :primary))
-             (setf (getf proofs :paste-primary)
-                   (list (observed :selection (lambda (event)
-                                                (equal (getf event :hex)
-                                                       (ironclad:byte-array-to-hex-string
-                                                        (sb-ext:string-to-octets "calibration-primary" :external-format :utf-8)))))))
-             (action '(:kind :finish-input))
+             (when prior (action '(:kind :mouse :event :move :at (:pixel 35 28) :mods ())))
+             (unless prior
+               (let* ((ack (action '(:kind :press :key :a :mods () :event :tap)))
+                      (down (observed :key (lambda (event) (and (eq :down (getf event :event)) (= 97 (getf event :keysym))))))
+                      (up (observed :key (lambda (event) (and (eq :up (getf event :event)) (= 97 (getf event :keysym)))))))
+                 (setf (getf proofs :key) (list down up (list :delivery (getf (getf ack :observed) :delivery)))))
+               (dolist (probe '((:kp-1 65436 nil) (:kp-enter 65421 nil) (:f6 65475 (:shift))))
+                 (destructuring-bind (key keysym mods) probe
+                   (action (list :kind :press :key key :mods mods :event :tap))
+                   (let ((events
+                           (loop for direction in '(:down :up) collect
+                             (observed :key (lambda (event)
+                                              (and (eq direction (getf event :event))
+                                                   (= keysym (getf event :keysym))
+                                                   (= (if mods 1 0) (getf event :state))))))))
+                     (setf (getf proofs :key)
+                           (append (getf proofs :key)
+                                   (list (list :gesture key :mods mods :events events
+                                               :locks (e2e-context-value receiver :x11-lock-restoration))))))))
+               (action '(:kind :mouse :event :click :button :left :at (:pixel 35 28) :mods ()))
+               (let ((motion (observed :motion (lambda (event) (and (= 35 (getf event :x)) (= 28 (getf event :y))))))
+                     (down (observed :button (lambda (event) (and (= 1 (getf event :button)) (eq :down (getf event :event))))))
+                     (up (observed :button (lambda (event) (and (= 1 (getf event :button)) (eq :up (getf event :event)))))))
+                 (setf (getf proofs :mouse) (list motion down up)
+                       (getf proofs :mouse-pixel) (list motion down up)))
+               (action '(:kind :paste :text "calibration-primary" :selection :primary))
+               (setf (getf proofs :paste-primary)
+                     (list (observed :selection (lambda (event)
+                                                  (equal (getf event :hex)
+                                                         (ironclad:byte-array-to-hex-string
+                                                          (sb-ext:string-to-octets "calibration-primary" :external-format :utf-8)))))))
+               (action '(:kind :finish-input))
+               (action '(:kind :resize :rows 24 :cols 81))
+               (let ((changed (observed :configure (lambda (event) (= 810 (getf event :width))))))
+                 (action '(:kind :resize :rows 24 :cols 80))
+                 (setf (getf proofs :resize)
+                       (list changed (observed :configure (lambda (event) (= 800 (getf event :width)))))))
+               (when scope (setf (e2e-context-value scope :base-proofs) (copy-tree proofs))))
              (action '(:kind :focus :target :sink))
              (let ((out (observed :focus (lambda (event) (eq :out (getf event :event))))))
                (action '(:kind :focus :target :terminal))
                (setf (getf proofs :focus)
                      (list out (observed :focus (lambda (event) (eq :in (getf event :event)))))))
-             (action '(:kind :resize :rows 24 :cols 81))
-             (let ((changed (observed :configure (lambda (event) (= 810 (getf event :width))))))
-               (action '(:kind :resize :rows 24 :cols 80))
-               (setf (getf proofs :resize)
-                     (list changed (observed :configure (lambda (event) (= 800 (getf event :width)))))))
              (setf (getf proofs :key)
                    (append (getf proofs :key)
                            (list (list :calibration (e2e-x11-calibrate-case-keys receiver log)))))
@@ -818,10 +951,29 @@
              (action '(:kind :focus :target :sink))
              (setf (getf proofs :key)
                    (append (getf proofs :key)
-                           (list (e2e-x11-delivery-proof context receiver #'action)))))
-           (setf (e2e-context-value context :x11-focus-sink) (getf (e2e-context-value receiver :window) :id)
-                 (e2e-context-value context :x11-focus-sink-process) process
-                 process nil)
+                           (list (funcall delivery-proof context receiver #'action)))))
+           (setf (e2e-context-value context :x11-focus-sink) (getf (e2e-context-value receiver :window) :id))
+           (unless prior
+             (setf (e2e-context-value (or scope context) :x11-focus-sink-process) process process nil)
+             (when scope
+               (setf (e2e-context-value scope :receiver) (e2e-context-value receiver :window))
+               (e2e-scope-pin :receiver (lambda () (e2e-scope-program-id "ttest-e2e-xevent"
+                                                                         (e2e-context-value receiver :pid))))
+               (e2e-scope-pin :receiver-window
+                              (lambda () (let ((id (e2e-x11-check-window receiver)))
+                                           (cons id (e2e-x11-window-geometry receiver id)))))))
+           (when scope
+             (unless prior
+               (let ((file (merge-pathnames "base.lisp" (e2e-context-value scope :work-directory))))
+                 (write-data-forms (list (list :scope :display :window (getf (e2e-context-value scope :receiver) :id)
+                                               :pins (loop for key being the hash-keys of (e2e-context-value scope :pins)
+                                                           using (hash-value entry) collect (list key (cdr entry)))
+                                               :proofs (e2e-context-value scope :base-proofs))) file :if-exists :error)
+                 (setf (e2e-context-value scope :base-hash) (e2e-scope-pin :base-record (lambda () (media-sha256 file))))))
+             (setf (e2e-context-value context :display-proof)
+                   (list :scope :display :base-sha256 (e2e-context-value scope :base-hash)
+                         :receiver (e2e-context-value context :x11-focus-sink) :receiver-log-start mark
+                         :instance-window (getf (e2e-context-value context :window) :id))))
            (e2e-capability-records proofs))
       (with-e2e-cleanup-attempts (attempt)
         (attempt (when (e2e-context-value receiver :xgeometry-process)
@@ -829,20 +981,50 @@
         (attempt (write-data-forms (list (reverse (e2e-context-value receiver :xgeometry-records)))
                                    (merge-pathnames "geometry-events.lisp" work) :if-exists :error))
         (attempt (e2e-x11-stop receiver))
-        (attempt (when process (e2e-stop-process process)))))))
+        (attempt (e2e-stop-receiver process))))))
+
+(defun e2e-program-path (program)
+  (or (loop for directory in (uiop:split-string (uiop:getenv "PATH") :separator ":")
+            for path = (merge-pathnames program (uiop:ensure-directory-pathname directory))
+            when (probe-file path) return (truename path))
+      (control-fail "Missing calibration helper ~A" program)))
+
+(defun e2e-display-helper-pin (program)
+  (if *e2e-display-scope*
+      (let ((id (e2e-scope-pin (list :program program) (lambda () (e2e-scope-file-id (e2e-program-path program))))))
+        (e2e-file-program-pin program (first id) id))
+      (e2e-program-pin program)))
 
 (defun e2e-program-pin (program)
-  (let* ((path (or (loop for directory in (uiop:split-string (uiop:getenv "PATH") :separator ":")
-                         for path = (merge-pathnames program (uiop:ensure-directory-pathname directory))
-                         when (probe-file path) return (truename path))
-                   (control-fail "Missing calibration helper ~A" program)))
-         (text (namestring path))
+  (e2e-file-program-pin program (e2e-program-path program) nil))
+
+(defun e2e-file-program-pin (program path id)
+  (let* ((text (namestring path))
          (end (and (uiop:string-prefix-p "/nix/store/" text) (position #\/ text :start 11)))
          (store (and end (subseq text 0 end))))
     (unless store (control-fail "Helper is not store pinned: ~A" program))
-    (list :program program :file text :store store :package (subseq store 44) :sha256 (media-sha256 path))))
+    (list :program program :file text :store store :package (subseq store 44)
+          :sha256 (if id (e2e-display-value (list :store id) (lambda () (e2e-store-sha256 path id)))
+                      (e2e-store-sha256 path)))))
 
-(defun e2e-observed-fonts (adapter context)
+(defun e2e-read-pinned-sha256 (id)
+  (with-open-file (stream (first id) :element-type '(unsigned-byte 8))
+    (flet ((check-id ()
+             (let ((stat (sb-posix:fstat (sb-sys:fd-stream-fd stream))))
+               (unless (equal (rest id) (list (sb-posix:stat-dev stat) (sb-posix:stat-ino stat) (sb-posix:stat-size stat)))
+                 (control-fail "File identity changed while pinning ~A" (first id))))))
+      (check-id)
+      (multiple-value-prog1 (ironclad:byte-array-to-hex-string (ironclad:digest-stream :sha256 stream))
+        (check-id)))))
+
+(defun e2e-store-sha256 (path &optional display-id)
+  (let ((id (or display-id (and *e2e-store-hashes* (e2e-scope-file-id path)))))
+    (cond ((not (and id (uiop:string-prefix-p "/nix/store/" (first id)))) (media-sha256 path))
+          ((null *e2e-store-hashes*) (e2e-read-pinned-sha256 id))
+          (t (or (gethash id *e2e-store-hashes*)
+                 (setf (gethash id *e2e-store-hashes*) (e2e-read-pinned-sha256 id)))))))
+
+(defun e2e-probe-fonts (adapter context)
   (let* ((command (list "fc-list" "-f" (format nil "%{file}~%")))
          (output (if (eq adapter :foot) (e2e-wayland-run context command) (e2e-x11-command command)))
          (files (sort (remove-duplicates (e2e-x11-lines output) :test #'equal)
@@ -851,7 +1033,43 @@
     (unless (equal names '("DejaVuSansMono-Bold.ttf" "DejaVuSansMono-BoldOblique.ttf"
                            "DejaVuSansMono-Oblique.ttf" "DejaVuSansMono.ttf"))
       (control-fail "Fontconfig exposes other than the four pinned faces: ~S" names))
-    (values (mapcar (lambda (file) (list (file-namestring file) (media-sha256 file))) files) files)))
+    (flet ((pin (path)
+             (let ((id (when *e2e-display-scope*
+                         (e2e-scope-pin (list :font path) (lambda () (e2e-scope-file-id path))))))
+               (when (and id (not (uiop:string-prefix-p "/nix/store/" (first id))))
+                 (control-fail "Display-scoped font is not immutable: ~A" path))
+               (list (file-namestring path) (e2e-store-sha256 path id)))))
+      (list (mapcar #'pin files) files))))
+
+(defun e2e-closed-fontconfig-p ()
+  (let ((fonts (uiop:getenv "TTEST_E2E_FONT_DIR")) (file (truename (uiop:getenv "FONTCONFIG_FILE"))))
+    (and fonts (uiop:string-prefix-p "/nix/store/" (namestring (truename fonts)))
+         (not (uiop:getenv "FONTCONFIG_SYSROOT"))
+         (or (some (lambda (name)
+                     (let ((path (uiop:getenv name)))
+                       (and path (uiop:string-prefix-p "/nix/store/" (namestring file)) (equal file (truename path)))))
+                   '("TTEST_E2E_FONTCONFIG" "TTEST_E2E_GLYPH_FONTCONFIG"))
+             (string= (uiop:read-file-string file)
+                      (format nil "<?xml version=\"1.0\"?><!DOCTYPE fontconfig SYSTEM \"urn:fontconfig:fonts.dtd\"><fontconfig><dir>~A</dir><cachedir>~A</cachedir></fontconfig>"
+                              (xml-escape fonts) (xml-escape (namestring (merge-pathnames "font-cache/" (uiop:pathname-directory-pathname file))))))))))
+
+(defun e2e-observed-fonts (adapter context)
+  (when (and *e2e-display-scope* (eq adapter :foot))
+    (control-fail "A new Wayland compositor cannot use an X11 admission"))
+  (values-list (if (and *e2e-display-scope* (e2e-closed-fontconfig-p))
+                   (copy-tree (e2e-display-value :fonts (lambda () (e2e-probe-fonts adapter context))))
+                   (e2e-probe-fonts adapter context))))
+
+(defun e2e-glxinfo ()
+  (when *e2e-display-scope*
+    (e2e-scope-pin :driver (lambda () (e2e-scope-file-id "/run/opengl-driver/"))))
+  (e2e-display-value :glxinfo (lambda () (e2e-x11-command '("glxinfo" "-B")))))
+
+(defun e2e-display-flake-lock ()
+  (let ((path (merge-pathnames "flake.lock" (system-root))))
+    (when *e2e-display-scope*
+      (e2e-scope-pin :flake-lock (lambda () (media-sha256 path))))
+    (e2e-display-value :flake-lock (lambda () (com.inuoe.jzon:parse path)))))
 
 (defun e2e-semantic-launch (adapter context)
   (let ((argv (copy-list (e2e-context-value context :launch-prefix)))
@@ -876,16 +1094,18 @@
         ((and (eq adapter :foot) (uiop:string-prefix-p "--app-id=" arg))
          (unless (equal (subseq arg 9) (foot-e2e-app-id context)) (control-fail "Unknown foot identity"))
          (push (list "--app-id" :app-id) result))
-        ((and (eq adapter :xterm) (equal arg "-xrm"))
+        ((and (member adapter '(:xterm :urxvt)) (equal arg "-xrm"))
          (let ((resource (pop argv)))
-           (if (uiop:string-prefix-p "*printerCommand:" resource)
-               (let* ((helper (merge-pathnames "scripts/e2e-printer.sh" (system-root)))
-                      (expected (format nil "*printerCommand: bash ~A ~A"
-                                        (uiop:escape-sh-token (namestring helper))
-                                        (uiop:escape-sh-token (namestring (e2e-context-value context :xterm-printer))))))
-                 (unless (equal expected resource) (control-fail "Unknown printer command"))
-                 (push (list "-xrm" :printer-helper (media-sha256 helper) :printer-sink) result))
+           (if (or (uiop:string-prefix-p "*printerCommand:" resource) (uiop:string-prefix-p "URxvt.print-pipe:" resource))
+               (progn
+                 (unless (equal (e2e-printer-command-resource adapter context) resource)
+                   (control-fail "Unknown printer command"))
+                 (push (list "-xrm" :printer-helper (media-sha256 (e2e-printer-helper-path)) :printer-sink) result))
                (push (list "-xrm" resource) result))))
+        ((and (eq adapter :st) (equal arg "-o"))
+         (unless (equal (pop argv) (namestring (e2e-context-value context :xterm-printer)))
+           (control-fail "Unknown printer sink"))
+         (push (list "-o" :printer-sink) result))
         (t (push arg result))))
     (nreverse result)))
 
@@ -913,6 +1133,24 @@
                        when (and start (search name line)) collect (subseq line start)) :test #'equal)))
     (unless (= 1 (length paths)) (control-fail "Renderer library ~A not uniquely observed" name))
     (list :file (first paths) :sha256 (media-sha256 (first paths)))))
+
+(defparameter *e2e-xterm-printer-policy*
+  '(:enabled t :attributes 1 :form-feed nil :extent t :raw-chars t))
+
+(defparameter *e2e-printer-policies*
+  (list :xterm *e2e-xterm-printer-policy*
+        :st '(:enabled t :sink :io-file :dump :text)
+        :urxvt '(:enabled t :sink :print-pipe :dump :text)))
+
+(defun e2e-x11-printer-policy (adapter)
+  (or (getf *e2e-printer-policies* adapter) '(:enabled nil)))
+
+(defun e2e-printer-adapter-p (adapter)
+  (getf (e2e-x11-printer-policy adapter) :enabled))
+
+(defun e2e-x11-printer-helper (adapter)
+  (when (member adapter '(:xterm :urxvt))
+    (media-sha256 (e2e-printer-helper-path))))
 
 (defun e2e-x11-template-policy (adapter subject)
   (ecase adapter
@@ -946,6 +1184,12 @@
 
 (defun e2e-x11-paste-policy (adapter)
   (if (member adapter '(:xterm :urxvt :st :contour)) :middle :shift-insert))
+
+(defun e2e-x11-terminal-flags (adapter subject context)
+  (let ((flags (copy-list (e2e-x11-template-policy adapter subject))))
+    (when (and (eq adapter :kitty) (e2e-context-value context :native-readback))
+      (setf (getf flags :remote-control) :socket-only))
+    flags))
 
 (defparameter *e2e-confined-homes*
   '("HOME" "TMPDIR" "XDG_CONFIG_HOME" "XDG_DATA_HOME" "XDG_STATE_HOME" "XDG_RUNTIME_DIR"))
@@ -1042,7 +1286,7 @@
       (setf (e2e-context-value context :glyph-raster-profile) profile
             (getf data :glyph-profile-sha256) (canonical-fingerprint
                                                (list :atlas atlas :fontconfig config
-                                                     :raster-helper (e2e-program-pin "ttest-e2e-glyph-raster"))))))
+                                                     :raster-helper (e2e-display-helper-pin "ttest-e2e-glyph-raster"))))))
   data)
 
 (defun e2e-glyph-environment (adapter context policy)
@@ -1071,7 +1315,8 @@
 
 (defun e2e-x11-policy-sources (adapter)
   (loop for relative in (remove-duplicates
-           (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
+           (append (when (member adapter '(:kitty :wezterm :xterm :st :urxvt)) '("src/link-readback.lisp"))
+                   (list "src/e2e/adapter.lisp" "src/e2e/adapters/xterm.lisp"
                  "src/e2e/preflight.lisp" "src/e2e/protocol.lisp" "src/e2e/display.lisp"
                  "src/e2e/harness.lisp" "src/control.lisp" "src/cli.lisp"
                  (format nil "src/e2e/adapters/~(~A~).lisp" adapter)
@@ -1080,11 +1325,11 @@
                  "scripts/e2e-xevent.c" "scripts/e2e-xgeometry.c" "scripts/e2e-xinput.c"
                  "src/e2e/x11-input.lisp" "scripts/e2e-xrecord.c" "scripts/xkb/symbols/ttest"
                  "scripts/xkb/keymap/hyper-meta.xkb" "scripts/xkb/keymap/second-group.xkb"
-                 "scripts/capture-animation.sh") :test #'equal)
+                 "scripts/capture-animation.sh")) :test #'equal)
         collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
 
 (defun e2e-x11-helper-pins ()
-  (mapcar #'e2e-program-pin
+  (mapcar #'e2e-display-helper-pin
           '("Xvfb" "xvfb-run" "xauth" "dbus-daemon" "ttest-e2e-supervisor"
             "xdotool" "xclip" "import" "magick" "fc-list" "ttest-e2e-xevent"
             "ttest-e2e-xgeometry" "ttest-e2e-xinput" "ttest-e2e-xrecord" "xkbcomp" "setxkbmap"
@@ -1108,7 +1353,7 @@
                        :foreground (if (eq adapter :st) "e5e5e5" "ffffff") :background "000000"
                        :geometry '(24 80) :locale "C.UTF-8" :keyboard-layout "us"
                        :render-profile (e2e-context-value context :render-profile :m3-static)
-                       :terminal-flags (e2e-x11-template-policy adapter subject)
+                       :terminal-flags (e2e-x11-terminal-flags adapter subject context)
                        :render-policy (list :font-family "DejaVu Sans Mono" :sources sources
                                             :terminal-package (e2e-program-pin (string-downcase (symbol-name adapter)))
                                             :renderer (e2e-x11-renderer-policy adapter)
@@ -1117,9 +1362,8 @@
                                             :bus '(:scope :private-session :activation nil :address :abstract))
                        :input-policy (list :paste (e2e-x11-paste-policy adapter)
                                            :repeat nil :layout :us :caps-lock nil :num-lock nil)
-                       :printer-policy (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil))
-                       :printer-helper (when (eq adapter :xterm)
-                                         (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
+                       :printer-policy (e2e-x11-printer-policy adapter)
+                       :printer-helper (e2e-x11-printer-helper adapter)
                        :helper-pins helpers)))
       (setf data (e2e-portable-policy-data (e2e-pin-glyph-profile data context))
             (e2e-context-value context :render-policy)
@@ -1145,7 +1389,7 @@
                  (every (lambda (field) (member field data))
                         (set-difference *semantic-config-fields* *semantic-transient-fields*))
                  (sha256-string-p (getf data :adapter-rev)) (sha256-string-p (getf data :template-rev))
-                 (equal (getf data :terminal-flags) (e2e-x11-template-policy adapter subject))
+                 (equal (getf data :terminal-flags) (e2e-x11-terminal-flags adapter subject context))
                  (equal (getf data :font-faces) '("Book" "Bold" "Oblique" "Bold Oblique"))
                  (typep (getf data :font-size) '(integer 1 96))
                  (eql 96 (getf data :dpi)) (eql 1 (getf data :scale))
@@ -1171,8 +1415,10 @@
                  (equal (getf render :display) '(:server :xvfb :screen (1920 1200 24) :dpi 96 :tcp nil
                                                 :authentication :private-cookie :reset nil :lease :exclusive))
                  (equal (getf render :bus) '(:scope :private-session :activation nil :address :abstract))
-                 (equal printer (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil)))
-                 (if (eq adapter :xterm) (sha256-string-p (getf data :printer-helper)) (null (getf data :printer-helper))))
+                 (equal printer (e2e-x11-printer-policy adapter))
+                 (if (e2e-x11-printer-helper adapter)
+                     (sha256-string-p (getf data :printer-helper))
+                     (null (getf data :printer-helper))))
       (control-fail "Unsupported or incomplete typed X11 policy"))
     (let ((palette (getf data :palette)) (fonts (getf data :font-files)))
       (unless (and (proper-list-p palette) (= 16 (length palette))
@@ -1201,7 +1447,7 @@
            (rect (e2e-context-value context :text-rectangle))
            (terminal (e2e-program-pin (first (e2e-context-value context :launch-prefix))))
            (wayland (eq adapter :foot))
-           (server (e2e-program-pin (if wayland "sway" "Xvfb")))
+           (server (e2e-display-helper-pin (if wayland "sway" "Xvfb")))
            (api (getf (e2e-x11-renderer-policy adapter) :api))
            (gpu (eq api :opengl))
            (render-library (unless gpu (e2e-mapped-render-library context (cond (wayland "libpixman-1.so")
@@ -1212,7 +1458,7 @@
                                  (remove-if-not (lambda (line)
                                                   (or (uiop:string-prefix-p "OpenGL renderer string:" line)
                                                       (uiop:string-prefix-p "OpenGL version string:" line)))
-                                                (e2e-x11-lines (e2e-x11-command '("glxinfo" "-B")))))
+                                                (e2e-x11-lines (e2e-glxinfo))))
                          (format nil "~A; mapped ~A; sha256 ~A"
                                  (cond (wayland "CPU pixman") ((eq api :vulkan) "Vulkan lavapipe") (t "X11 Xft"))
                                  (getf render-library :file) (getf render-library :sha256))))
@@ -1225,7 +1471,7 @@
                           collect (list relative (media-sha256 (merge-pathnames relative (system-root))))))
            (policy (when (e2e-context-value context :render-policy) (e2e-policy-data context)))
            (revision (if policy (getf policy :adapter-rev) (canonical-fingerprint sources)))
-           (helpers (mapcar #'e2e-program-pin
+           (helpers (mapcar #'e2e-display-helper-pin
                             (if wayland '("wtype" "wl-copy" "wl-paste" "grim" "swaymsg" "fc-list" "bash")
                                 '("xdotool" "xclip" "import" "fc-list" "ttest-e2e-xevent" "bash"))))
            (palette (e2e-context-value context :observed-palette))
@@ -1238,11 +1484,11 @@
                            :render-policy (list :files (e2e-semantic-files adapter context)
                                                 :insets (e2e-context-value context :insets))
                            :input-policy (list :paste (if wayland :shift-insert (e2e-context-value context :x11-paste)) :repeat nil)
-                           :printer-policy (if (eq adapter :xterm) '(:enabled t :attributes 0 :form-feed nil) '(:enabled nil))
-                           :printer-helper (when (eq adapter :xterm) (media-sha256 (merge-pathnames "scripts/e2e-printer.sh" (system-root))))
+                           :printer-policy (e2e-x11-printer-policy adapter)
+                           :printer-helper (e2e-x11-printer-helper adapter)
                            :helper-pins helpers :window-class (e2e-context-value context :window-class)
                            :work-root (namestring work))))
-           (lock (com.inuoe.jzon:parse (merge-pathnames "flake.lock" (system-root))))
+           (lock (e2e-display-flake-lock))
            (environment (list :schema 1 :terminal adapter :version (getf terminal :package)
                               :package-store (getf terminal :store)
                               :nixpkgs (gethash "rev" (gethash "locked" (gethash "nixpkgs" (gethash "nodes" lock))))
@@ -1300,12 +1546,17 @@
           :cell-size (list cw ch) :crop (list (getf rect :x) (getf rect :y) (* 80 cw) (* 24 ch)))))
 
 (defun e2e-calibration-child-argv (context)
-  (let ((work (e2e-context-value context :work-directory)))
-    (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
-          (namestring (merge-pathnames "child.exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"
-          "sbcl" "--noinform" "--non-interactive" "--eval" "(require :asdf)"
-          "--eval" (format nil "(asdf:load-asd ~S)" (merge-pathnames "ttest.asd" (system-root)))
-          "--eval" "(asdf:load-system :ttest/e2e)" "--eval" "(ttest::e2e-calibration-child)")))
+  (let ((work (e2e-context-value context :work-directory))
+        (root (system-root)))
+    (append (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" root))
+                  (namestring (merge-pathnames "child.exit" work))
+                  (namestring (merge-pathnames "child.stderr" work)) "--")
+            (if *core-helper-store*
+                (list (concatenate 'string *core-helper-store* "/bin/ttest-core")
+                      (namestring root) "--calibration-child")
+                (list "sbcl" "--noinform" "--non-interactive" "--eval" "(require :asdf)"
+                      "--eval" (format nil "(asdf:load-asd ~S)" (merge-pathnames "ttest.asd" root))
+                      "--eval" "(asdf:load-system :ttest/e2e)" "--eval" "(ttest::e2e-calibration-child)")))))
 
 (defun e2e-serve-calibration (adapter context process independent)
   (let ((work (e2e-context-value context :work-directory))
@@ -1382,6 +1633,8 @@
                             (getf spec :argv))
                     :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work))))
            (e2e-discover-window adapter context)
+           (e2e-x11-start-record context)
+           (e2e-x11-check-keyboard-baseline context)
            (setf (e2e-context-value context :text-rectangle) (e2e-text-rectangle adapter context '(:geometry (24 80)))
                  (e2e-context-value context :geometry) '(24 80)
                  (e2e-context-value context :startup-geometry) '(24 80))
@@ -1408,7 +1661,7 @@
       (let ((changed (copy-tree original)) (mutated (copy-tree environment)))
         (setf (getf changed field)
               (ecase field (:font-size 13) (:palette (cons "010101" (rest (getf original :palette))))
-                     (:printer-policy '(:enabled t :attributes 1 :form-feed t))))
+                     (:printer-policy '(:enabled t :attributes 0 :form-feed t :extent nil :raw-chars nil))))
         (setf (getf mutated :semantic-config-sha256) (semantic-config-fingerprint changed))
         (assert (not (equal (environment-fingerprint environment) (environment-fingerprint mutated))))
         (list :field field :fingerprint (environment-fingerprint mutated))))))

@@ -352,6 +352,78 @@
                               '("generation.lisp" "generation.lisp.repeat.lisp"))
       (fail (t::read-run repeat) t::protocol-error))))
 
+(defun read-run-failure (path)
+  (handler-case (progn (t::read-run path) nil)
+    (error (condition) (list (type-of condition) (princ-to-string condition)))))
+
+(defun rewrite-same-size (path)
+  (let ((bytes (t::read-octets path)))
+    (let ((index (position-if (lambda (byte) (or (<= 65 byte 90) (<= 97 byte 122))) bytes :from-end t)))
+      (setf (aref bytes index) (logxor 32 (aref bytes index))))
+    (with-open-file (stream path :direction :output :if-exists :overwrite :element-type '(unsigned-byte 8))
+      (write-sequence bytes stream))))
+
+(define-test read-memo-relative-run-paths
+  :parent "results"
+  (with-results-directory (directory)
+    (let ((left (merge-pathnames "left/" directory)) (right (merge-pathnames "right/" directory))
+          (path #p"ttest.asd") (run (results-sample-run)))
+      (ensure-directories-exist left)
+      (ensure-directories-exist right)
+      (t::write-run run (merge-pathnames path left))
+      (setf (t::run-id run) "right" (t::run-results run) nil
+            (t::run-probe run) (list :packet (make-array 32 :initial-element 42)))
+      (t::write-run run (merge-pathnames path right))
+      (sleep 2.2)
+      (t::with-read-memo
+        (let ((*default-pathname-defaults* left)) (t::read-run path))
+        (let* ((*default-pathname-defaults* right) (first (t::read-run path))
+               (packet (getf (t::run-probe first) :packet)))
+          (is equal "right" (t::run-id first))
+          (true (typep packet 'simple-vector))
+          (setf (aref packet 0) 0)
+          (is = 42 (aref (getf (t::run-probe (t::read-run path)) :packet) 0))
+          (setf (t::run-id run) "RIGHT")
+          (t::write-run run (merge-pathnames path right))
+          (is equal "RIGHT" (t::run-id (t::read-run path))))))))
+
+(define-test read-memo-rechecks-sealed-files
+  :parent "results"
+  (with-results-directory (directory)
+    (let* ((path (merge-pathnames "run.lisp" directory))
+           (evidence (merge-pathnames "capture.txt" directory))
+           (run (t::make-run :id "memo" :subject "s" :standard-id "s" :e2e '(:schema 1)
+                             :results (list (t::make-result :test-id "s/g/b#one" :behaviour-id "s/g/b"
+                                                          :subject "s" :run-id "memo" :outcome :fail
+                                                          :evidence '((:kind :txt :path "capture.txt")))))))
+      (t::write-text-file evidence "first capture")
+      (t::write-run run path)
+      (t:e2e-write-completion path "memo" '("s/g/b#one") '("run.lisp" "capture.txt"))
+      (sleep 2.2)
+      (t::with-read-memo
+        (let ((cached (t::read-run path)))
+          (let ((digest (t::media-sha256 evidence)))
+            (is equal digest (t::e2e-sha256-file evidence))
+            (setf (char digest 0) #\x)
+            (is equal (t::raw-file-sha256 evidence) (t::media-sha256 evidence)))
+          (is = 2 (hash-table-count (t::read-memo-hashes t::*read-memo*)))
+          (is = 1 (hash-table-count (t::read-memo-forms t::*read-memo*)))
+          (is = 1 (hash-table-count (t::read-memo-runs t::*read-memo*)))
+          (setf (char (getf (t:e2e-read-completion path) :run) 0) #\X
+                (char (t::run-id cached) 0) #\X
+                (char (getf (first (t::result-evidence (first (t::run-results cached)))) :path) 0) #\X
+                (t::result-outcome (first (t::run-results cached))) :pass (t::run-results cached) nil))
+        (is eq :fail (t::result-outcome (first (t::run-results (t::read-run path)))))
+        (dolist (file (list evidence path (t::e2e-completion-path path)))
+          (rewrite-same-size file)
+          (let ((memoised (read-run-failure path)))
+            (true memoised)
+            (is equal (let ((t::*read-memo* nil)) (read-run-failure path)) memoised))
+          (rewrite-same-size file)
+          (is equal "memo" (t::run-id (t::read-run path))))
+        (rewrite-same-size evidence)
+        (is equal '(t::protocol-error "Completion file missing or hash/size changed") (read-run-failure path))))))
+
 (defun ratchet-fixture ()
   (let* ((catalog (catalog-of (standard-form :a) '(subject :id :s :declared-claims (:a))
                               (behaviour-form "a/g/root")

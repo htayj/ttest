@@ -110,12 +110,24 @@ def remaining_reservation(directory, budget):
     return max(0, budget - current)
 
 
+def without_display(environment):
+    return {key: value for key, value in environment.items()
+            if key not in ('DISPLAY', 'WAYLAND_DISPLAY', 'SWAYSOCK', 'DBUS_SESSION_BUS_ADDRESS', 'XAUTHORITY')}
+
+
+def matrix_environment(dev_shell):
+    if dev_shell is None:
+        command = [str(ROOT / 'scripts/dev-env'), '--']
+    else:
+        command = ['nix', 'develop', '--offline', str(dev_shell), '-c']
+    raw = subprocess.check_output([*command, 'env', '-0'], cwd=ROOT, env=without_display(os.environ))
+    return without_display(dict(os.fsdecode(entry).split('=', 1) for entry in raw.split(b'\0') if entry))
+
+
 def run_matrix(args, jobs):
     args.out.mkdir(parents=True)
     args.cache.mkdir(parents=True, exist_ok=True)
-    worker_env = dict(os.environ)
-    for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'SWAYSOCK', 'DBUS_SESSION_BUS_ADDRESS', 'XAUTHORITY'):
-        worker_env.pop(key, None)
+    worker_env = matrix_environment(args.dev_shell)
     pending = collections.deque(jobs)
     running = {}
     completed = []
@@ -155,9 +167,8 @@ def run_matrix(args, jobs):
                     env = dict(worker_env, XDG_CACHE_HOME=str(cache))
                     command = ['ttest-e2e-supervisor', '--parent', str(os.getpid()), '--',
                                'agent-job', '--memory-high', f'{args.memory_high}M', '--memory-max',
-                               f'{args.memory_max}M', '--swap-max', '0', '--', 'nix', 'develop', '--offline',
-                               *([str(args.dev_shell)] if args.dev_shell else []),
-                               '-c', 'python3', '-I', str(DISPATCH), '--runners', '1', '--',
+                               f'{args.memory_max}M', '--swap-max', '0', '--',
+                               'python3', '-I', str(DISPATCH), '--runners', '1', '--',
                                'python3', '-I', __file__, '_worker', str(directory), *argv]
                     with (directory / 'tool.log').open('w') as log:
                         process = subprocess.Popen(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,

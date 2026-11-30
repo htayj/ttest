@@ -23,17 +23,16 @@ def fixture(route):
     for phase in legacy.PHASES:
         reply = list(b'\x1b[4;19R' if phase == 'marker' else b'\x1b[1;1R')
         child = dict(phase=phase, generation=generation, pid=100, geometry=[24, 80], reply=reply)
+        rows = [''] * 24
+        if phase == 'marker':
+            rows[3] = '  ' + marker
+        child.update(rows=list(rows), cursor=[4, 19] if phase == 'marker' else [1, 1])
         if route == 'ghostty-vt':
-            child.update(observer='library-grid', rows=[''] * 24, cursor=[4, 19] if phase == 'marker' else [1, 1])
-            if phase == 'marker':
-                child['rows'][3] = '  ' + marker
+            child.update(observer='library-grid')
             host = dict(mapped='/pinned/library', process=100)
             owners = [100]
         else:
-            child.update(observer='tty', rows=[], cursor=[])
-            rows = [''] * 24
-            if phase == 'marker':
-                rows[3] = '  ' + marker
+            child.update(observer='pane-capture')
             host = dict(pane='%0', server=101, client=102, window_owner=103, rows=rows)
             owners = [100, 101, 102, 103]
         phases.append(dict(child=child, host=host))
@@ -100,6 +99,19 @@ class Admission(unittest.TestCase):
                 bad = dict(good, **{key: value})
                 with self.assertRaises(ValueError):
                     legacy.check_message(bad, 'ghostty-vt', generation, marker, 'marker', 100)
+
+    def test_multiplexer_child_messages(self):
+        marker, generation = '3' * 16, '4' * 32
+        record, _ = fixture('tmux-in-xterm')
+        good = record['phases'][1]['child']
+        legacy.check_message(good, 'tmux-in-xterm', generation, marker, 'marker', 100)
+        for key, value in [('observer', 'tty'), ('observer', 'library-grid'), ('cursor', [4, 18]), ('cursor', []),
+                           ('rows', []), ('rows', [''] * 4 + ['  ' + marker] + [''] * 19),
+                           ('rows', [''] * 24)]:
+            with self.subTest(key=key, value=value):
+                bad = dict(good, **{key: value})
+                with self.assertRaises(ValueError):
+                    legacy.check_message(bad, 'tmux-in-xterm', generation, marker, 'marker', 100)
 
 
 class Pane(unittest.TestCase):
@@ -251,8 +263,7 @@ class Roster(unittest.TestCase):
 
     def test_refusals(self):
         cases = [dict(id='root', assumes=['cpr#a']), dict(id='cpr#a', assumes=[])]
-        for name, change, plan in [('multiplexer route', dict(route='tmux-in-xterm'), []),
-                                   ('relative output', dict(out=Path('pair/run.lisp')), []),
+        for name, change, plan in [('relative output', dict(out=Path('pair/run.lisp')), []),
                                    ('missing output', dict(out=None), []),
                                    ('dependent before its prerequisite', {}, cases),
                                    ('plan without the root', {}, [dict(id='other', assumes=[])]),
@@ -272,6 +283,56 @@ class Roster(unittest.TestCase):
                             legacy.roster(self.args(**change))
                     else:
                         self.acquire(plan, **change)
+
+    def test_multiplexer_cases_each_get_their_own_display_run(self):
+        cases = [dict(id='cpr#a', assumes=[]), dict(id='root', assumes=['cpr#a'])]
+        launched = self.acquire(cases, route='tmux-in-xterm', standard='dec-vt102')
+        self.assertEqual(self.calls, ['plan', 'publish'])
+        self.assertEqual([(args.route, args.case, args.position[1:3], args.inside) for args in launched],
+                         [('tmux-in-xterm', case['id'], [str(replay), str(ordinal)], False)
+                          for replay in (1, 2) for ordinal, case in enumerate(cases, 1)])
+        instances = self.base / 'work/instances/1'
+        self.assertEqual(launched[1].position[3:], [str(instances / '1/selected')])
+
+    def test_multiplexer_plan_for_another_route_is_refused(self):
+        with mock.patch.object(legacy, 'pinned', lambda path: '/nix/store/sbcl'), \
+             mock.patch.object(legacy.shutil, 'which', lambda name: name), \
+             mock.patch.object(legacy.subprocess, 'run',
+                               lambda argv, **kwargs: Path(argv[4] + '.json').write_text(json.dumps(
+                                   dict(run='r', route='ghostty-vt', standard='dec-vt102',
+                                        cases=[dict(id='root', assumes=[])])))), \
+             mock.patch.object(legacy, 'run', lambda args: None):
+            with self.assertRaises(ValueError):
+                legacy.roster(self.args(route='tmux-in-xterm', standard='dec-vt102'))
+
+    def test_display_launch_passes_the_roster_position_inside(self):
+        launched = []
+
+        def record(argv, **kwargs):
+            launched.append(argv)
+            raise RuntimeError('stop before the display')
+        position = ['/plan.lisp', '2', '3', '/dir/1', '/dir/2']
+        args = legacy.argparse.Namespace(route='tmux-in-xterm', work=self.base / 'one', standard='dec-vt102',
+                                         case='root', inside=False, position=position)
+        with mock.patch.dict(os.environ, {'TTEST_E2E_FONTCONFIG': '/fonts'}), \
+             mock.patch.object(legacy.subprocess, 'run', record):
+            with self.assertRaises(RuntimeError):
+                legacy.run(args)
+        command = launched[0]
+        inside = command.index('--inside')
+        self.assertEqual(command[inside:], ['--inside', 'tmux-in-xterm', str(self.base / 'one'), 'dec-vt102', 'root',
+                                            *position])
+
+    def test_inside_invocation_splits_the_case_from_its_roster_position(self):
+        seen = []
+        argv = ['e2e-legacy.py', '--inside', 'tmux-in-xterm', str(self.base / 'w'), 'dec-vt102', 'root',
+                '/plan.lisp', '1', '2', '/dir/1']
+        with mock.patch.object(legacy.sys, 'argv', argv), \
+             mock.patch.object(legacy.subprocess, 'run', lambda *a, **k: None), \
+             mock.patch.object(legacy.os, 'chdir', lambda path: None), \
+             mock.patch.object(legacy, 'run', lambda args: seen.append((args.case, args.position))):
+            legacy.main()
+        self.assertEqual(seen, [('root', ['/plan.lisp', '1', '2', '/dir/1'])])
 
     def test_standalone_selects_one_case(self):
         for argv in (['ghostty-vt', str(self.base / 'w'), 'dec-vt520', 'a', 'b'],

@@ -1,5 +1,8 @@
 (in-package #:ttest)
 
+(defvar *e2e-display-scope* nil)
+(defvar *e2e-store-hashes* nil)
+
 (defun e2e-register-capture-file (context relative)
   (let ((path (e2e-owned-file (e2e-context-value context :work-directory) relative)))
     (pushnew relative (gethash :created-media context) :test #'equal)
@@ -335,12 +338,49 @@
       (control-fail "Child shard does not match its immutable plan"))
     run))
 
+(defgeneric e2e-build-route-policy (display adapter subject context job))
+
+(defmethod e2e-build-route-policy ((display (eql :x11)) adapter subject context job)
+  (declare (ignore job))
+  (e2e-build-x11-policy adapter subject context))
+
+(defmethod e2e-build-route-policy ((display (eql :wayland)) adapter subject context job)
+  (declare (ignore adapter subject))
+  (setf (e2e-context-value context :fontconfig) (getf job :fontconfig))
+  (e2e-start-wayland context))
+
+(defmethod e2e-build-route-policy (display adapter subject context job)
+  (declare (ignore subject context job))
+  (control-fail "No route policy builder for ~S on display ~S" adapter display))
+
+(defun e2e-descendant-p (pid ancestor)
+  (loop for identity = (e2e-process-identity pid) then (e2e-process-identity (getf identity :parent))
+        repeat 64
+        while (and identity (> (getf identity :pid) 1))
+        when (and (/= (getf identity :pid) pid) (= (getf identity :pid) ancestor)) return t))
+
+(defun e2e-route-owned-window (adapter context candidates)
+  (let ((launched (e2e-context-value context :pid))
+        (rule (getf (e2e-route (e2e-adapter-route adapter)) :window-owner)))
+    (unless (and (typep launched '(integer 2)) (proper-list-p candidates)
+                 (every (lambda (candidate)
+                          (let ((owner (getf candidate :pid)))
+                            (and (typep owner '(integer 2))
+                                 (ecase rule
+                                   (:launched (= owner launched))
+                                   (:launcher-descendant (e2e-descendant-p owner launched))))))
+                        candidates))
+      (control-fail "A candidate window is not owned by the launched route"))
+    (unless (= 1 (length candidates)) (control-fail "Expected exactly one owned window, found ~D" (length candidates)))
+    (first candidates)))
+
 (defgeneric e2e-prepare-instance (adapter subject context))
 
 (defmethod e2e-prepare-instance (adapter subject context)
   (declare (ignore subject))
   (unless (eq :x11 (getf (find-e2e-adapter adapter) :display))
     (control-fail "Selected-case display bridge is not implemented for this adapter"))
+  (setf (e2e-context-value context :xgeometry-planned) t)
   (e2e-discover-window adapter context)
   (e2e-x11-start-record context)
   (e2e-x11-check-keyboard-baseline context)
@@ -378,8 +418,10 @@
             (control-fail "Selected case did not acquire its authored snapshot ~S" name))))))
   shard)
 
-(defun e2e-execute-instance (job case plan)
+(defun e2e-execute-instance (job case plan catalog)
+  (e2e-verify-display-scope)
   (let* ((adapter (getf job :adapter))
+         (display (getf (find-e2e-adapter adapter) :display))
          (work (merge-pathnames (format nil "instances/~D/~D/" (getf plan :replay) (getf plan :ordinal))
                                (getf job :work)))
          (context (make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
@@ -391,7 +433,6 @@
                                    :x11-case-stimuli (getf case :key-stimuli)
                                    :keyboard-baseline (merge-pathnames "keyboard-baseline.lisp" (getf job :work))))
          (options (getf job :options))
-         (catalog (load-catalog (getf job :catalog-root)))
          (subject (find-subject catalog (getf options :subject)))
          (plan-path (merge-pathnames "plan.lisp" work))
          (shard-path (merge-pathnames "shard.lisp" work))
@@ -401,11 +442,7 @@
     (trace-mark :instance-start)
     (unwind-protect
          (progn
-           (if (eq :x11 (getf (find-e2e-adapter adapter) :display))
-               (e2e-build-x11-policy adapter subject context)
-               (progn
-                 (setf (e2e-context-value context :fontconfig) (getf job :fontconfig))
-                 (e2e-start-wayland context)))
+           (e2e-build-route-policy display adapter subject context job)
            (let* ((argv (append (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
                                      (namestring (merge-pathnames "exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"
                                      (namestring (merge-pathnames "bin/ttest" (system-root))) "run"
@@ -431,7 +468,7 @@
                                                  (format nil "TTEST_E2E_PLAN_SHA256=~A" (e2e-sha256-file plan-path)))
                                            (loop for (key . value) in (getf spec :env) collect (format nil "~A=~A" key value))
                                            (getf spec :argv))))
-                      (if (eq adapter :foot) (e2e-wayland-command context command) command))
+                      (if (eq display :wayland) (e2e-wayland-command context command) command))
                     :directory (getf spec :working-directory)
                     :context context :output (merge-pathnames "stdout.log" work) :error-output (merge-pathnames "stderr.log" work))))
            (write-data-forms (list (e2e-context-value context :pid)) (merge-pathnames "terminal.pid" work))
@@ -478,11 +515,12 @@
       (unwind-protect
            (when process
              (e2e-cleanup-instance adapter context process)
+             (e2e-verify-display-scope)
              (write-data-forms (list (list :instance (getf plan :instance) :cleanup :verified
                                            :cleanup-scope '(:processes :windows :mounts :devices :selections)))
                                (merge-pathnames "cleanup.lisp" work) :if-exists :error))
         (unwind-protect
-             (when (eq adapter :foot) (e2e-stop-wayland context))
+             (when (eq display :wayland) (e2e-stop-wayland context))
           (close-e2e-listener listener))))
     (setf (getf receipt :cleanup) :verified)
     (dolist (result (run-results shard))
@@ -508,7 +546,37 @@
     (control-fail "Selected-case input or cleanup failed; scheduler aborted"))
   shard)
 
+(defun e2e-call-with-display-scope (work function)
+  (let* ((directory (merge-pathnames "display-admission/" work))
+         (*e2e-display-scope* (make-e2e-context :work-directory directory :pins (make-hash-table :test #'equal)
+                                               :values (make-hash-table :test #'equal))))
+    (ensure-directories-exist directory)
+    (unwind-protect
+         (progn
+           (e2e-scope-pin :server #'e2e-x11-server-id)
+           (e2e-scope-pin :screen #'e2e-x11-screen-metrics)
+           (e2e-scope-pin :fontconfig (lambda () (let ((path (uiop:getenv "FONTCONFIG_FILE")))
+                                                   (list (e2e-scope-file-id path) (media-sha256 path)
+                                                         (uiop:getenv "FONTCONFIG_PATH") (uiop:getenv "FONTCONFIG_SYSROOT")
+                                                         (e2e-scope-file-id (uiop:getenv "TTEST_E2E_FONT_DIR"))))))
+           (e2e-x11-lock-state *e2e-display-scope*)
+           (e2e-scope-pin :input-helper (lambda () (e2e-scope-program-id "ttest-e2e-xinput"
+                                                                         (e2e-context-value *e2e-display-scope* :pid))))
+           (e2e-scope-pin :keymap (lambda () (list (e2e-x11-keyboard-digest *e2e-display-scope*)
+                                                   (getf (e2e-x11-xkb-state *e2e-display-scope*) :num-lock-mask))))
+           (multiple-value-prog1 (funcall function) (e2e-verify-display-scope)))
+      (with-e2e-cleanup-attempts (attempt)
+        (attempt (e2e-stop-receiver (e2e-context-value *e2e-display-scope* :x11-focus-sink-process)))
+        (attempt (e2e-x11-stop-helper *e2e-display-scope*))))))
+
 (defun e2e-run-job (job)
+  (let ((entry (find-e2e-adapter (getf job :adapter)))
+        (*e2e-store-hashes* (make-hash-table :test #'equal)))
+    (if (and (eq :x11 (getf entry :display)) (eq :vt (getf entry :admission-policy)))
+        (e2e-call-with-display-scope (getf job :work) (lambda () (e2e-run-cold-instances job)))
+        (e2e-run-cold-instances job))))
+
+(defun e2e-run-cold-instances (job)
   (let* ((options (getf job :options))
          (catalog (load-catalog (getf job :catalog-root)))
          (subject (find-subject catalog (getf options :subject)))
@@ -525,7 +593,7 @@
                                        (mapcar (lambda (id) (or (gethash id completed)
                                                                (control-fail "Missing prerequisite"))) (getf case :assumes)))
               do (handler-case
-                     (multiple-value-bind (receipt shard) (e2e-execute-instance job case plan)
+                     (multiple-value-bind (receipt shard) (e2e-execute-instance job case plan catalog)
                        (e2e-check-case-health shard)
                        (setf (gethash (getf case :id) completed) receipt)
                        (push receipt receipts)
