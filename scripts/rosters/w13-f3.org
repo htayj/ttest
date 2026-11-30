@@ -1,0 +1,70 @@
+#+title: F3 simulator RIS timing diagnostic roster
+
+Diagnostic only; never include these roots in production or use them to score the old RIS case. Subject =terminal-simulator-vt100=, terminal adapter =vt100=, requested standard =dec-vt100=, no level cap, drafts included, profile =m4-glyph=. Not run on =51c6fae77=: the timing observer and its draft are not part of that pin, and the resolver refuses the five roots there.
+
+* Selection check (no launch)
+
+On integrated master, first require a positive F1 disposition and the reviewed observer and catalogue. Use =e2e-selected-cases= on =e2e-resolve-cases= with five explicit roots:
+
+#+begin_example
+dec-vt100/reset/ris-reply-timing#immediate-control
+dec-vt100/reset/ris-reply-timing#immediate
+dec-vt100/reset/ris-reply-timing#delayed-control
+dec-vt100/reset/ris-reply-timing#delayed
+dec-vt100/reset/ris-reply-timing#demo
+#+end_example
+
+The reviewed selection adds four cases each of =ecma-48/reports/cpr-reply=, =dec-vt100/cursor/cup-clamps-to-screen= and =dec-vt100/cursor/cuu-stops-at-top-margin=: 17 instances in primary and 17 in repeat, in the order listed at the end. Without =:include-draft= the resolver must refuse the roots. Stop on a selection or policy mismatch. A roster alone does not authorize a launch.
+
+* Preflight (no launch)
+
+- Verify the offline, GC-rooted flat simulator's =bin/vt100= SHA-256 is =c61e087ebf37e4d51f8dec4b3aeafb46cb2f5e207838ebe4232022ad2dbc5f75= and compare its installed flat shader byte for byte with =nix/terminal-simulator-flat.shader=. Do not fetch or rebuild a missing simulator.
+- Rebuild the flat policy at the acquisition pin with =e2e-build-vt100-policy= and =e2e-validate-vt100-policy=. Its fingerprint must equal the latest reviewed admission of that policy: =a641376c22789f6d32abec5b388533c815c569479e982115f87758e3acefb842= while no reviewed input of the policy has moved.
+- Watchdog, in seconds: =max(1800, ceil(1.5 × max(M, 2 × 17 × r)))=, where =M= is the accepted F1 generation wall and =r= its wall per instance, plus the existing animation allowance if the resolved plan holds an animation. With F1's recorded 1831 and 45.775 this is 2747; recompute it if the accepted figures differ. Per-instance deadlines are unchanged.
+
+* Acquisition recipe
+
+From the pinned worktree, set =BINARY= to the validated executable, =CACHE= and a not-yet-existing =WORK= to paths in a new mode-0700 directory on tmpfs, =WATCHDOG= to the value above and =OUT= to a new run path in private ignored storage. Reserve the host slot and dispatch once.
+
+#+begin_src sh
+XDG_CACHE_HOME="$CACHE" agent-job -- scripts/dev-env -- python3 -I scripts/e2e-dispatch.py --runners 1 -- \
+  env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY TTEST_CORE= TTEST_E2E_VT100="$BINARY" \
+  bin/ttest e2e --terminal vt100 --subject terminal-simulator-vt100 \
+  --standard dec-vt100 --include-draft --render-profile m4-glyph --repeat-captures 2 \
+  --display-base 310 --watchdog "$WATCHDOG" --work-dir "$WORK" --out "$OUT" \
+  --case 'dec-vt100/reset/ris-reply-timing#immediate-control' \
+  --case 'dec-vt100/reset/ris-reply-timing#immediate' \
+  --case 'dec-vt100/reset/ris-reply-timing#delayed-control' \
+  --case 'dec-vt100/reset/ris-reply-timing#delayed' \
+  --case 'dec-vt100/reset/ris-reply-timing#demo'
+#+end_src
+
+The integrated diagnostic ran once with the 2747 s watchdog. The cleanup rules can end a generation early: a result that ends in error, such as a terminal still silent when its case is cleaned up or a byte inside the quiet period, stops the scheduler. Keep such a generation as an abort diagnostic. A second observation needs the coordinator's prior declaration and is a second diagnostic, never the missing half of a pair. Never rerun a generation to change its result.
+
+* Receipt check
+
+In each cold role retain the two no-reset controls, first CPR time or measured silence, sent requests and accounted, late and unaccounted replies, quiet boundary and final cursor reads (or why withheld). Distinguish a missing role from measured silence. An aborted generation is not one half of a sealed pair. No import, production verdict or old RIS vote. On this route the tty has flow control on, so the kernel consumes XON and XOFF and none is recorded; a request's time is when its write returned.
+
+* Expected order: case ID, source SHA-256
+
+Verified against both cold roles on =33ef10179=. Match the order and every hash before use.
+
+#+begin_example
+ecma-48/reports/cpr-reply#answered	1aeb89df9baa52fc4a6ab042b7b34de51b5a3d3f1fb0acdc894fb9d648c31048
+ecma-48/reports/cpr-reply#home-is-one-one	80318aa08be3a52905a5eda7fe4625c96a39e9c518559ef6485760216818adbb
+ecma-48/reports/cpr-reply#reports-position	b923f5065acf517216a1eba668810302bc26f780f37b4aa16f3f4cdcee22539a
+ecma-48/reports/cpr-reply#demo	ee90e373f6e008665fb13a52eb718b574b3d393b0d5db5ede4c9bfc8141c233b
+dec-vt100/cursor/cup-clamps-to-screen#row-overflow	4039462f2b9bd1c292254bee3695d705ee95833c2a14f148055664c6a9cc424e
+dec-vt100/cursor/cup-clamps-to-screen#col-overflow	a29b0fa6f2ab4e3f029e9becd29628fc519d6a9fdda536fb089b522cb319f8bc
+dec-vt100/cursor/cup-clamps-to-screen#both-overflow	91b293681222f6c157f7eabb98be560360c0066f65963cf63023c092620a7147
+dec-vt100/cursor/cup-clamps-to-screen#demo	02e5cba53f5d1c848baa6b240383b6835f191e6b0b9ef8177595de9c3c80109e
+dec-vt100/cursor/cuu-stops-at-top-margin#inside-region	325d9d0c72be36647dde2bc81e2619810f89d282864fafef22e845f2520877f2
+dec-vt100/cursor/cuu-stops-at-top-margin#screen-top	f04aac827602ef29b7844110d6f006c7ffdf5f8278b97d3b277d16318c5b5790
+dec-vt100/cursor/cuu-stops-at-top-margin#above-region	1edd56a8eaaa1039141b3ea0527dd8f1c9f551e97af08b58aba2a289f7536a18
+dec-vt100/cursor/cuu-stops-at-top-margin#demo	363511f835f754aa40bf846b85d41617e1ba5fb4328f3e0f8c211d789cb58fd8
+dec-vt100/reset/ris-reply-timing#immediate-control	aaaf82bb5a585a38d576d4d2ad95ef29777f6645b5b4a9bcfcaff0946294198a
+dec-vt100/reset/ris-reply-timing#immediate	98087781711c704e2af6cd690f3d4616c790ce3a3d92b785b6275497b696124a
+dec-vt100/reset/ris-reply-timing#delayed-control	ca8b85045f9dee47ba2beeedf4a489ae2e5e6fa9a0b73da349c6da0ef52961f1
+dec-vt100/reset/ris-reply-timing#delayed	6030e25f11e98691e46180c387b9e45bbd60ade5e3e6863aafbc0f1f4222c000
+dec-vt100/reset/ris-reply-timing#demo	b148a7389fee586f7720e63a184c58b9566ca7858c1614eed25a2f6086bad910
+#+end_example
