@@ -39,7 +39,7 @@ XDG_CACHE_HOME="$CACHE" agent-job -- scripts/dev-env -- python3 -I scripts/e2e-d
   --case 'dec-vt100/reset/ris-reply-timing#demo'
 #+end_src
 
-This command has not been run. Read from the code, the existing cleanup rules can end the generation early: a result that ends in error, such as a terminal still silent when its case is cleaned up or a byte inside the quiet period, stops the scheduler. Keep such a generation as an abort diagnostic. A second observation needs the coordinator's prior declaration and is a second diagnostic, never the missing half of a pair. Never rerun a generation to change its result.
+The integrated diagnostic ran once with the 2747 s watchdog. The cleanup rules can end a generation early: a result that ends in error, such as a terminal still silent when its case is cleaned up or a byte inside the quiet period, stops the scheduler. Keep such a generation as an abort diagnostic. A second observation needs the coordinator's prior declaration and is a second diagnostic, never the missing half of a pair. Never rerun a generation to change its result.
 
 * Receipt check
 
@@ -47,7 +47,7 @@ In each cold role retain the two no-reset controls, first CPR time or measured s
 
 * Expected order: case ID, source SHA-256
 
-Resolved without a launch on the reviewed code branch before integration. Match the order and re-match every hash at the acquisition pin.
+Verified against both cold roles on =33ef10179=. Match the order and every hash before use.
 
 #+begin_example
 ecma-48/reports/cpr-reply#answered	1aeb89df9baa52fc4a6ab042b7b34de51b5a3d3f1fb0acdc894fb9d648c31048
