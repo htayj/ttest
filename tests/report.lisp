@@ -372,7 +372,7 @@
           (true (<= (or (cdr (assoc id sources :test #'string=)) 0) rows) "~A" id)
           (dolist (source sources)
             (true (search (format nil "<a id=\"~A\"></a>" (car source)) index) "~A takes from ~A, which has no section" id (car source))))))
-    (true (search "DEC VT102 (DEC Level 1) has 128 behaviours in all: 16 of its own, listed below, and 112 it takes from [VT100](README.md#dec-vt100) (58), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10)."
+    (true (search "DEC VT102 (DEC Level 1) has 129 behaviours in all: 16 of its own, listed below, and 113 it takes from [VT100](README.md#dec-vt100) (59), [ECMA-48](README.md#ecma-48) (36), [ECMA-35](README.md#ecma-35) (8) and [VT52](README.md#dec-vt52) (10)."
                   index))
     (dolist (fragment (markdown-fragments index "README.md"))
       (true (search (format nil "<a id=\"~A\"></a>" fragment) index) "#~A has no section" fragment))))
@@ -1308,13 +1308,13 @@ Related, not counted above: its documents say it can emulate left.
 
 <sub>`dec-vt220` · hardware terminal · draft</sub>
 
-163 behaviours in all: 32 of its own and 131 taken in through the 5 other standards below.
+164 behaviours in all: 32 of its own and 132 taken in through the 5 other standards below.
 
 | part | adds | already admitted above |
 |---|--:|--:|
 | [its own behaviours](README.md#dec-vt220) | 32 |  |
 | ↳ [DEC VT102 (DEC Level 1)](#dec-vt102) | 15 |  |
-|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 59 |  |
+|  ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out [Asking the terminal for its line settings](dec-vt100/reports/decreqtparm-reply-shape/README.md)</sub> | 60 |  |
 |   ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
 |   ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
 |   ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 10 |  |
@@ -1385,8 +1385,8 @@ Related, not counted above: its documents say it can emulate left.
          (markdown (t::render-markdown (t::made-of-document catalog '()) '("library"))))
     (is string= *made-of-dec-vt220-section* (made-of-section markdown "dec-vt220"))
     (let ((linux (made-of-section markdown "linux-console")))
-      (dolist (line '("linux-console-5.15: 125 behaviours" "linux-console-6.16: 128 behaviours"
-                      "linux-console-6.18: 131 behaviours" "linux-console-7.1: 133 behaviours"))
+      (dolist (line '("linux-console-5.15: 126 behaviours" "linux-console-6.16: 129 behaviours"
+                      "linux-console-6.18: 132 behaviours" "linux-console-7.1: 134 behaviours"))
         (true (search line linux) "~A" line)))
     (false (search "each scored on its own" (made-of-section markdown "linux-console")))
     (true (search "it adopts xterm mouse, alt screen (with kernel 6.18 or later) and bracketed paste (with kernel 6.16 or later); it deliberately differs from"

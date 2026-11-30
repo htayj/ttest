@@ -845,6 +845,7 @@
                                          (member form '((:csi "?6" #\l) (:esc "c") (:esc "#8") (:csi "!" #\p))
                                                  :test #'equal))
                                      (setf origin nil)))))
+                     (:expect-reset-timing (when (getf (rest step) :reset) (setf origin nil)))
                      (:expect-cursor (when origin (return t))))))))
       (loop for standard being the hash-keys of (t::catalog-standards catalog)
               using (hash-value definition)
