@@ -1,0 +1,51 @@
+#+title: F1 simulator pilot roster
+
+This is a diagnostic-only generation on =51c6fae77=, not a production run or a source of reference evidence. Its scope is =terminal-simulator-vt100= / requested =ecma-35=, no level cap, drafts included, =m4-glyph=. Record the actual observed level; do not infer it from the requested standard. Every row is an unfiltered root, run once in the primary role and once in the repeat role with a fresh simulator each time. There are no extra prerequisite instances in this selection.
+
+* Preflight (no launch)
+
+- Verify the offline, GC-rooted flat simulator's =bin/vt100= SHA-256 is =c61e087ebf37e4d51f8dec4b3aeafb46cb2f5e207838ebe4232022ad2dbc5f75=. Compare its installed flat shader byte for byte with =nix/terminal-simulator-flat.shader=. Do not fetch or rebuild a missing simulator.
+- At the acquisition pin call =e2e-selected-cases= with a nil filter on =e2e-resolve-cases= for =ecma-35=, the simulator subject, and =:include-draft t=. Match the ordered IDs and =:source-hash= values below; expect 12 without drafts. Rebuild the flat policy with the pinned development shell and Xvfb path from =xvfb-run=, using =e2e-build-vt100-policy= and =e2e-validate-vt100-policy=. The runtime policy must also equal the measured E1 row 29 fingerprint =a641376c22789f6d32abec5b388533c815c569479e982115f87758e3acefb842=.
+- Check the archived VT52 Identify primary and repeat with =read-run=, including both completion manifests and their pairing. In each role check the pinned binary digest, exact case, and wire order: enter ANSI, DA1 and its reply; enter VT52, Identify, return to ANSI, DA1; =ESC / Z= then the DA1 sentinel with no surplus bytes. This does not test DA1 while still in VT52 mode. Do not treat the historical policy or result as ECMA-35 admission.
+
+* Acquisition recipe
+
+From the pinned worktree, set =BINARY= to the validated GC-rooted executable, =DEV_PROFILE= to the store target of the pinned =scripts/dev-env= shell profile, =PRIVATE_TMPFS= to a new mode-0700 directory on tmpfs, and =OUT= to a new run path in private ignored storage. Set =CACHE= to the dedicated cache below =PRIVATE_TMPFS=; =WORK= is a not-yet-existing child there. Reserve the quiet host slot and dispatch once. The 4100 s outer watchdog is the reviewed pilot allowance; per-instance deadlines are unchanged.
+
+#+begin_src sh
+XDG_CACHE_HOME="$CACHE" agent-job -- nix develop --offline "$DEV_PROFILE" -c \
+  scripts/dev-env -- python3 -I scripts/e2e-dispatch.py --runners 1 -- \
+  env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY TTEST_CORE= TTEST_E2E_VT100="$BINARY" \
+  bin/ttest e2e --terminal vt100 --subject terminal-simulator-vt100 \
+  --standard ecma-35 --include-draft --render-profile m4-glyph --repeat-captures 2 \
+  --display-base 310 --watchdog 4100 --work-dir "$WORK" --out "$OUT"
+#+end_src
+
+* Acceptance
+
+Verify plan, admission, child seal, semantic policy and cleanup for each scheduled instance. Verify both aggregate seals with =read-run=, including the repeat's binding to the primary. Confirm that each role covers the roster exactly once, and that neither the runtime admission nor the seal was inferred from resolved selection or case verdict. Record generation wall and per-instance =launch= to host =ready= and child =ready= to =case-finished= using the boottime trace marks. Preserve a failure as a diagnostic, not an accepted pair. Do not rerun, import, add a supersession, publish, or retain simulator state.
+
+* Ordered roster: case ID, source SHA-256
+
+#+begin_example
+ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics	ccaba451c6ce5507644a16279be276462f1410e1e8c3e090328543801259e99b
+ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again	75174aa829fc9439372dc62c8076b1cd89abf63e2f621250373a1ab9c15d135d
+ecma-35/designation/scs-into-g0-takes-effect-at-once#demo	70fb05b2bb52dc7bd4da06720d81a77e10b5d1968b58b1a98412792da8318c6d
+ecma-35/designation/scs-into-g1-waits-for-shift-out#no-effect-before-so	ade0bc965b10548603fd0cce02a9a67ca4a32a3251905dfe29ea53ed03af822f
+ecma-35/designation/scs-into-g1-waits-for-shift-out#effect-after-so	ed60a98511152267b740d2f585745f1f616f2fd15f630581444df1c32a247384
+ecma-35/designation/scs-into-g1-waits-for-shift-out#demo	44e7747b2225ccc6dfd35d22a20a756793af928c531794cbab4781552341eb75
+ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si	af544a9d318e1648d8a9889e7bdf2fe3439b6da89aa8b3ff7bfce777eaa50b30
+ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts	2d5ef75f700a12795d340889bdadbbfa2c805ba315c54d47c349cf3c6fba8034
+ecma-35/designation/locking-shifts-invoke-g0-and-g1#demo	15c939ca8bba9a2b800484eefa8c4c801662c8d0e7c43d8c916996aa0bf2ad82
+ecma-35/designation/designation-survives-locking-shifts#after-several-shifts	c05f39e155b354e3511542636da438dce5a8ee5a3cbcc5d0f3ede74890bbda94
+ecma-35/designation/designation-survives-locking-shifts#until-redesignated	8d95a766fd1824f34828165626323a54c2eef781d61ea3eebe668d8d210bb384
+ecma-35/designation/designation-survives-locking-shifts#demo	73e91dcf5bec955d1799d159fa791674ec1511c2a9960717a3c4580779a0a54c
+ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored	2006f472456c3dda87c695628c03f310326baae85ceb23ecbf3d463f60b92f8a
+ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo	8132ba397a4b44e674b80139539375d40fe99037c107e9f51d70da0d362b4967
+ecma-35/invocation/ss2-invokes-g2-for-one-character#scored	7eab092748f1748211a221c7c6b3caa891cc34d9202d2916bf2dd0caa108c48b
+ecma-35/invocation/ss2-invokes-g2-for-one-character#demo	17ebcdf47a23d8e272fda83cb46327212f333e9f345376623a1ef4ebef6f41de
+ecma-35/invocation/ls3-invokes-g3-until-shift-in#scored	129adfa3084374f37777da4a423341a90addcf203446285b46816ddb2823f773
+ecma-35/invocation/ls3-invokes-g3-until-shift-in#demo	69595f4a8aec5e2a5f9bfb4e125cf5ec3f119bfd8d454e41075b26a49cc66792
+ecma-35/invocation/ss3-invokes-g3-for-one-character#scored	9a74262acf6ad23ba28902b6964a521413f216a02f3f11b4e19e21a34ce3e61a
+ecma-35/invocation/ss3-invokes-g3-for-one-character#demo	f2251a4cf8dc686652d498f847041bcd551da5361966d58368f981e5e32f8a3a
+#+end_example
