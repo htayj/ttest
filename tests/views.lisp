@@ -427,7 +427,7 @@
         :score (list :behaviours
                      (loop for (id outcome . more) in entries
                            collect (list* :id id :outcome outcome :status (getf more :status :draft) :required t
-                                          :overridden-in (getf more :in)
+                                          :overridden-in (getf more :in) :decided-failure (getf more :decided-failure)
                                           :results (list (t::make-result :behaviour-id id :outcome outcome))
                                           (and (getf more :partial) (list :partial-family t)))))))
 

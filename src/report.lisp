@@ -789,11 +789,21 @@
                              (when empty
                                (list (empty-stubs-block catalog empty)))))))))
 
+(defun has-documented-behaviour-p (catalog standard-id &optional edges excluded)
+  (or (some (lambda (behaviour)
+              (every (lambda (edge) (edge-admits-p edge behaviour)) edges))
+            (own-behaviours catalog standard-id))
+      (some (lambda (edge)
+              (let ((below (append (edge-without edge) excluded)))
+                (and (not (member (edge-target edge) below :test #'string=))
+                     (has-documented-behaviour-p catalog (edge-target edge) (cons edge edges) below))))
+            (standard-includes (find-standard catalog standard-id)))))
+
 (defun empty-stub-standard-p (catalog standard-id)
-  (and (eq :stub (standard-status (gethash standard-id (catalog-standards catalog))))
-       (null (own-behaviours catalog standard-id))
+  (and (eq :stub (standard-status (find-standard catalog standard-id)))
        (null (gethash standard-id (catalog-overrides catalog)))
-       (member (effective-count catalog standard-id) '(nil 0))))
+       (eql 0 (effective-count catalog standard-id))
+       (not (has-documented-behaviour-p catalog standard-id))))
 
 (defun empty-stubs-block (catalog ids)
   (list :about
@@ -2365,7 +2375,7 @@
               (list :paragraph
                     (inlines "Only results that count toward the scores on the "
                              '(:link (:overview) "overview")
-                             " are used. A result that could not be decided, was measured only in part or rests on a disputed rule is left out here too. When a standard changes a behaviour for itself, only results for the same version of the behaviour are compared."))
+                             " are used. A partly measured behaviour can count as a failure if a measured step already proves it fails. It cannot count as a pass. Undecided results and disputed rules are left out. When a standard changes a behaviour for itself, only results for the same version of the behaviour are compared."))
               (list :paragraph
                     (inlines "Behaviours are grouped by the feature they belong to. Each protocol and each terminal's own set of extensions is a group of its own; the formal standards and the DEC terminals built on them form one group, core VT, and the rules for how wide a character is on screen form another.")))
         (when cards (gap-subjects-blocks catalog cards))
