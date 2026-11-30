@@ -5,8 +5,11 @@
 (defparameter *scaled-class-row-label* "scaled glyph class")
 
 (defparameter *score-sets*
-  '((:headline "headline" (:verified))
-    (:provisional "provisional" (:verified :verified-provisional :draft))))
+  '((:provisional "measured" (:verified :verified-provisional :awaiting-reverification :draft))
+    (:headline "verified-only" (:verified))))
+
+(defun score-set-statuses (set)
+  (third (assoc set *score-sets*)))
 
 (defparameter *tallied-outcomes*
   '(:pass :fail :deviant :unsupported :refused-by-policy :unobservable :needs-interaction :error))
@@ -253,8 +256,9 @@
   (when (run-e2e run)
     (let ((subject (gethash (run-subject run) (catalog-subjects catalog))))
       (if (and subject
-               (some (lambda (claim) (member (run-standard-id run) (linearize catalog claim) :test #'equal))
-                     (subject-declared-claims subject)))
+               (or (persona-default-p (run-standard-id run) (run-subject run))
+                   (some (lambda (claim) (member (run-standard-id run) (linearize catalog claim) :test #'equal))
+                         (subject-declared-claims subject))))
           :declared :cross-check))))
 
 (defun check-run-backend (run catalog)
@@ -284,7 +288,8 @@
 
 (defun entry-uncounted-reason (entry)
   (cond ((and (getf entry :partial-family) (not (getf entry :decided-failure))) :partial-family)
-        ((every #'uncounted-scaled-result-p (getf entry :results)) :observation)))
+        ((every #'uncounted-scaled-result-p (getf entry :results)) :observation)
+        ((not (member (getf entry :status) (score-set-statuses :provisional))) :status)))
 
 (defun counted-scorecard-entries (behaviours)
   (remove-if #'entry-uncounted-reason behaviours))
@@ -294,6 +299,7 @@
 
 (defun uncounted-note (reason)
   (case reason
+    (:status (list :sub " · not counted: the rule itself is disputed or unsettled"))
     (:partial-family (list :sub " · not counted: the runs did not measure every required step"))
     (:observation (list :sub " · not counted: only an observation the card does not score"))))
 
@@ -305,7 +311,7 @@
           (partial "the runs did not measure every required step")
           (observation "the runs recorded only an observation that is not scored"))))
 
-(defun uncounted-sentence (reasons)
+(defun measurement-uncounted-sentence (reasons)
   (let ((partial (count :partial-family reasons))
         (observation (count :observation reasons)))
     (cond ((and (plusp partial) (plusp observation))
@@ -316,6 +322,13 @@
           ((plusp observation)
            (format nil "~D more ~:*~[have~;has~:;have~] only an observation the card does not score and ~:*~[are~;is~:;are~] not counted."
                    observation)))))
+
+(defun uncounted-sentence (reasons)
+  (let ((status (count :status reasons)))
+    (format nil "~{~A~^ ~}"
+            (remove nil (list (measurement-uncounted-sentence reasons)
+                              (when (plusp status)
+                                (format nil "~D more ~:*~[rest~;rests~:;rest~] on a rule that is disputed or unsettled and ~:*~[are~;is~:;are~] not counted." status)))))))
 
 (defun score-run (run catalog &key sources)
   (check-run-backend run catalog)
@@ -445,7 +458,7 @@
 (defparameter *measure-explanations*
   '(((:strong "Det-score") " is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.")
     ((:strong "Coverage") " is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.")
-    ("The " (:strong "headline set") " counts only behaviours whose sources have been checked and verified; the " (:strong "provisional set") " also counts behaviours still being verified, so it is less certain. Neither set counts behaviours awaiting re-verification.")
+    ("The " (:strong "measured set") " counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The " (:strong "verified-only set") " counts only the behaviours whose rule is verified today.")
     ("Each table has one row for the whole standard and one row per standard its behaviours come from; " (:em "(own)") " marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: " (:em "n") " in the set, then " (:em "pass") ", " (:em "fail") ", " (:em "dev") " (deviates in a documented way), " (:em "unsup") " (a required feature is missing), " (:em "unobs") " (could not be observed), " (:em "n/a") " (does not apply to this terminal) and " (:em "err") " (the test could not run).")
     ("The " (:strong "probe") " records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.")))
 
@@ -792,6 +805,34 @@
            (inlines "expected " (expectation-inlines wanted) "; " (plain-observation-inlines found))))
         (t (inlines "expected " (expectation-inlines expected) "; " (plain-observation-inlines observed)))))
 
+(defparameter *route-display-labels*
+  '((":transcript" . "recorded transcript") (":child-input" . "child input")
+    (":cpr" . "cursor position report (CPR)") (":grid" . "screen grid")
+    (":grid-attributes" . "screen grid attributes") (":checksum" . "screen checksum (DECRQCRA)")
+    (":decrqm" . "mode report (DECRQM)") (":decrqss" . "setting report (DECRQSS)")
+    (":decrqpsr" . "cursor-state and tab-stop report (DECRQPSR)") (":reply" . "terminal reply")
+    (":glyph" . "glyph comparison") (":glyph-scaled" . "scaled glyph comparison")
+    (":print" . "printed screen contents") (":pane" . "pane contents")))
+
+(defun readable-route-note (part)
+  (let ((start (length "(:route ")))
+    (unless (uiop:string-prefix-p "(:route " part)
+      (return-from readable-route-note part))
+    (let* ((group (and (< start (length part)) (char= #\( (char part start))))
+           (end (position #\) part :start start))
+           (after (and end (+ end (if group 2 1)))))
+      (unless (and after (<= after (length part)) (char= #\) (char part (1- after))))
+        (return-from readable-route-note part))
+      (let ((labels (loop for route in (uiop:split-string (subseq part (if group (1+ start) start) end)
+                                                         :separator '(#\Space))
+                          collect (cdr (assoc route *route-display-labels* :test #'string-equal)))))
+        (if (and labels (every #'identity labels))
+            (format nil "Readback: ~{~A~^ and ~}~A" labels (subseq part after))
+            part)))))
+
+(defun readable-result-note (note)
+  (join-notes (mapcar #'readable-route-note (note-parts note))))
+
 (defun route-diagnostic-p (part)
   (or (search "no route" part) (search "(:route " part)))
 
@@ -880,7 +921,7 @@
 
 (defun note-about-items (entry)
   (loop for result in (getf entry :results)
-        for note = (note-without-assumption (result-display-note result))
+        for note = (readable-result-note (note-without-assumption (result-display-note result)))
         when note
           collect (inlines "Note from test " (list :code (result-test-id result)) ": " note)))
 
@@ -1374,7 +1415,14 @@
   (let ((reasons (remove nil (mapcar #'entry-uncounted-reason behaviours))))
     (format nil "~A~@[ ~A~]"
             (outcome-count-sentence (counted-scorecard-entries behaviours) composite (and reasons t))
-            (uncounted-sentence reasons))))
+            (and reasons (uncounted-sentence reasons)))))
+
+(defun verification-breakdown-sentence (behaviours)
+  (format nil "Verification of the rules themselves: ~{~A~^; ~}."
+          (loop for status in '(:verified :verified-provisional :awaiting-reverification :draft
+                                :disputed :misattributed :stub :unknown)
+                for n = (count status behaviours :key (lambda (entry) (getf entry :status)))
+                when (plusp n) collect (format nil "~D ~(~A~)" n (status-label status)))))
 
 (defun summary-blocks (behaviours)
   (list (list :heading 2 (inlines "Summary"))
@@ -1436,7 +1484,7 @@
      (format nil "The terminal does not answer ~A, so ~A used other routes where a test offers one and were otherwise not scored."
              mnemonic checks))))
 
-(defun checksum-route-sentence (decrqcra max-level)
+(defun checksum-route-sentence (decrqcra max-level &optional other-screen-readback)
   (cond ((and (calibrated-p decrqcra) (level-allows-p max-level 4))
          "The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.")
         ((calibrated-p decrqcra)
@@ -1447,7 +1495,18 @@
         ((or (eq decrqcra :uncalibrated) (and (consp decrqcra) (eq (first decrqcra) :uncalibrated)))
          "The terminal answers DECRQCRA checksums, but not with a recipe ttest can decode, so screen contents were not read back through them.")
         ((eq decrqcra :unanswered)
-         "The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.")))
+         (if other-screen-readback
+             "The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums."
+             "The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it."))))
+
+(defparameter *engine-backends* '(:ghostty-vt :common-term-engine))
+
+(defun engine-screen-readback-p (score)
+  (member (getf score :backend) *engine-backends*))
+
+(defun alternate-screen-readback-p (probe)
+  (some (lambda (value) (or (eq value :calibrated) (calibrated-p value)))
+        (list (getf probe :print) (getf probe :pane))))
 
 (defun glyph-route-sentence (score)
   (let ((results (loop for entry in (getf score :behaviours)
@@ -1474,7 +1533,10 @@
                         "ttest reads the screen contents from common-term's engine over a byte and grid protocol, so screen-content checks need no report from the terminal; keys, mouse, paste, focus, resizing and pixels are not delivered to the engine, so checks that need them are unobservable."))
              (loop for (key mnemonic checks level) in *report-routes*
                    collect (report-route-sentence mnemonic checks (getf probe key) max-level level))
-             (list (checksum-route-sentence (getf probe :decrqcra) max-level)
+             (list (unless (engine-screen-readback-p score)
+                     (checksum-route-sentence (getf probe :decrqcra) max-level
+                                              (and (eq :tty (getf score :backend))
+                                                   (alternate-screen-readback-p probe))))
                    (glyph-route-sentence score)
                    (and max-level
                         (format nil "This run was limited to what a genuine DEC Level ~D terminal can answer (--max-level ~D), whatever this terminal answers beyond that."
@@ -1490,7 +1552,8 @@
      (when sentences
        (list (list :paragraph (inlines (list :strong "How ttest looked at the terminal")))
              (list :list (mapcar #'inlines sentences))))
-     (when (and (calibrated-p (getf probe :decrqcra))
+     (when (and (not (engine-screen-readback-p score))
+                (calibrated-p (getf probe :decrqcra))
                 (level-allows-p (getf probe :max-level) 4))
        (list (list :paragraph (inlines (list :sub *checksum-limits*))))))))
 
@@ -1572,7 +1635,8 @@
      (loop for (label value) in (capture-probe-rows info)
            collect (inlines label ": " value))
      (mapcar #'inlines (route-sentences info))
-     (when (and (calibrated-p (getf probe :decrqcra))
+     (when (and (not (engine-screen-readback-p info))
+                (calibrated-p (getf probe :decrqcra))
                 (level-allows-p max-level 4))
        (list (inlines *checksum-limits*))))))
 
@@ -1660,8 +1724,10 @@
       (engine-disclosure-blocks score)
       (when (getf score :subject-explain)
         (list (list :paragraph (inlines (getf score :subject-explain)))))
-      (list (list :paragraph (inlines (card-count-sentences behaviours (getf score :sources))))
-            (list :paragraph
+      (list (list :paragraph (inlines (card-count-sentences behaviours (getf score :sources)))))
+      (when behaviours
+        (list (list :paragraph (inlines (list :sub (verification-breakdown-sentence behaviours))))))
+      (list (list :paragraph
                   (inlines (list* :sub (inlines "ttest scorecard · terminal " (list :code subject)
                                                 (and (getf score :version) (inlines " " (getf score :version)))
                                                 " · standard " (list :code (getf score :standard)))))))

@@ -40,7 +40,7 @@
         (when (and (ecase projection
                      ((:direct :closure) t)
                      (:own (equal id (or override (behaviour-home behaviour)))))
-                   (or (eq statuses :all) (member (effective-status catalog behaviour override) statuses)))
+                   (member (effective-status catalog behaviour override) statuses))
           (incf selected)
           (let ((entry (gethash (behaviour-id behaviour) by-id)))
             (when entry
@@ -51,7 +51,7 @@
     (let* ((row (score-row id measured))
            (n (getf row :n)) (na (getf row :not-applicable)) (definite (getf row :determinable))
            (outside (loop for entry being the hash-values of by-id
-                          count (and (or (eq statuses :all) (member (getf entry :status) statuses))
+                          count (and (member (getf entry :status) statuses)
                                      (or (not (eq projection :own)) (equal id (getf entry :row)))
                                      (not (entry-uncounted-reason entry))))))
       (values (list :selected selected :not-applicable na :never-run (- selected n)
@@ -63,16 +63,21 @@
   (ratio-or-nil (getf accounting :definite)
                 (- (getf accounting :selected) (getf accounting :not-applicable))))
 
-(defun target-coverage (catalog subject standard-id entries)
-  "How much of the bound target, whatever the status, a card's entries cover, counted as its outcome sentence counts them."
-  (multiple-value-bind (accounting reasons) (target-accounting catalog subject standard-id :direct :all entries)
-    (let* ((counted (length (counted-scorecard-entries entries)))
-           (outside (getf accounting :outside-target))
-           (covered (- counted outside))
-           (selected (getf accounting :selected))
-           (never-run (getf accounting :never-run)))
-      (list :selected selected :counted counted :covered covered :outside outside
-            :uncounted (- selected never-run covered) :never-run never-run :uncounted-reasons reasons))))
+(defun target-coverage (catalog subject standard-id entries
+                        &optional (projection (or (nth-value 1 (standard-role catalog standard-id)) :direct)))
+  (let* ((id (catalog-id standard-id))
+         (projected (if (eq projection :own)
+                        (remove id entries :test-not #'equal :key (lambda (entry) (getf entry :row)))
+                        entries)))
+    (multiple-value-bind (accounting reasons)
+        (target-accounting catalog subject id projection (score-set-statuses :provisional) projected)
+      (let* ((counted (length (counted-scorecard-entries projected)))
+             (outside (getf accounting :outside-target))
+             (covered (- counted outside))
+             (selected (getf accounting :selected))
+             (never-run (getf accounting :never-run)))
+        (list :selected selected :counted counted :covered covered :outside outside
+              :uncounted (- selected never-run covered) :never-run never-run :uncounted-reasons reasons)))))
 
 (defun closure-sources (catalog standard-id)
   "The unbound closure of STANDARD-ID per standard whose library section lists each behaviour, in linearisation order."
@@ -477,6 +482,75 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
           (third memo)
           (third (setf (gethash catalog *persona-cells-memo*)
                        (list key cards (compute-persona-cells catalog root cards))))))))
+
+(defparameter *configured-subject-settings* '(:identity-standard :xrm :wezterm-config))
+
+(defun subject-left-out-reason (catalog subject-id)
+  (let* ((subject (gethash subject-id (catalog-subjects catalog)))
+         (config (and subject (subject-config subject))))
+    (cond ((null subject) :unknown)
+          ((subject-reference subject) :emulated)
+          ((member (getf config :backend) *engine-backends*) :engine)
+          ((some (lambda (key) (getf config key)) *configured-subject-settings*) :configured))))
+
+(defun default-terminal-subject-p (catalog subject-id)
+  (null (subject-left-out-reason catalog subject-id)))
+
+(defun gap-area (catalog standard-id)
+  (let* ((standard (find-standard catalog standard-id))
+         (tier (standard-tier standard)))
+    (cond ((and (member (standard-kind standard) '(:spec :hardware)) (member tier '(0 1))) :core)
+          ((eql tier 5) :unicode)
+          (t (standard-id standard)))))
+
+(defparameter *gap-outcomes* '(:pass :fail :unsupported))
+
+(defun compatibility-gaps (catalog cards)
+  "Rules on which one default terminal passed and another failed or lacked the feature, from counted entries.
+Returns the gap rows and the areas in which at least two default terminals had a counted definite result."
+  (let ((rules (make-hash-table :test 'equal)) (order '()))
+    (dolist (card cards)
+      (let* ((run (getf card :run))
+             (subject (run-subject run)))
+        (when (default-terminal-subject-p catalog subject)
+          (dolist (entry (counted-scorecard-entries (getf (getf card :score) :behaviours)))
+            (let ((outcome (getf entry :outcome)))
+              (when (member outcome *gap-outcomes*)
+                (let* ((key (list (getf entry :id) (getf entry :overridden-in)))
+                       (home (or (getf entry :overridden-in)
+                                 (behaviour-home (find-behaviour catalog (getf entry :id)))))
+                       (seen (or (gethash key rules) (progn (push key order) (setf (gethash key rules) (list nil)))))
+                       (cell (assoc (cons subject outcome) (car seen) :test #'equal)))
+                  (cond ((null cell) (push (cons (cons subject outcome) card) (car seen)))
+                        ((and (string= home (run-standard-id run))
+                              (string/= home (run-standard-id (getf (cdr cell) :run))))
+                         (setf (cdr cell) card))))))))))
+    (let ((gaps '()) (measured '()))
+      (dolist (key (reverse order))
+        (destructuring-bind (id overridden-in) key
+          (let* ((items (car (gethash key rules)))
+                 (behaviour (find-behaviour catalog id))
+                 (area (gap-area catalog (behaviour-home behaviour)))
+                 (subjects (remove-duplicates (mapcar #'caar items) :test #'string=))
+                 (passes (remove :pass items :key #'cdar :test-not #'eq))
+                 (failures (remove :pass items :key #'cdar)))
+            (when (cdr subjects)
+              (pushnew area measured :test #'equal))
+            (when (some (lambda (pass)
+                          (find (caar pass) failures :key #'caar :test #'string/=))
+                        passes)
+              (flet ((ordered (items)
+                       (sort (copy-list items) #'string-lessp :key (lambda (item) (subject-short-name (caar item))))))
+                (push (list :id id :overridden-in overridden-in :area area :behaviour behaviour
+                            :passes (ordered passes) :failures (ordered failures))
+                      gaps))))))
+      (let ((index (make-id-table)))
+        (loop for behaviour in (all-behaviours catalog)
+              for position from 0
+              do (setf (gethash (behaviour-id behaviour) index) position))
+        (values (stable-sort (nreverse gaps) #'<
+                             :key (lambda (gap) (+ (* 2 (gethash (getf gap :id) index)) (if (getf gap :overridden-in) 1 0))))
+                (nreverse measured))))))
 
 (defun find-persona-cell (cells subject-id persona-id)
   (find-if (lambda (cell) (and (string= (getf cell :subject) subject-id) (string= (getf cell :persona) persona-id)))

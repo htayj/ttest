@@ -539,7 +539,7 @@
 
 (defun verification-freshness-block ()
   (list :paragraph
-        (inlines "Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. You can still see the results, but a rule with this label counts toward neither score set.")))
+        (inlines "Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.")))
 
 (defun behaviour-document (catalog behaviour runs library-directory
                            &optional acquisition-groups (root (catalog-root catalog)))
@@ -736,7 +736,7 @@
 
 (defun standards-table (catalog standard-ids root)
   (list :table
-        (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "own behaviours by verification status (excluding overrides)" "how we know" "summary"))
+        (mapcar #'inlines '("standard" "id" "kind" "tier" "status" "own" "effective" "how we know" "summary"))
         (loop for standard-id in standard-ids
               for standard = (gethash standard-id (catalog-standards catalog))
               for overrides = (gethash standard-id (catalog-overrides catalog))
@@ -751,10 +751,9 @@
                                 (inlines (list :link (list :library standard-id) (list :verbatim (format nil "~D" own))))
                                 (inlines "0"))
                             (verbatim "~:[—~;~:*~D~]" (effective-count catalog standard-id))
-                            (inlines (status-summary catalog (own-behaviours catalog standard-id)))
                             (standard-basis-inlines catalog root standard-id (or (plusp own) overrides))
                             (inlines (or (standard-summary standard) ""))))
-        :align '(:left :left :left :right :left :right :right :left :left :left)))
+        :align '(:left :left :left :right :left :right :right :left :left)))
 
 (defun standards-document (catalog &optional (root (catalog-root catalog)))
   (let ((order (tier-order catalog)))
@@ -769,7 +768,7 @@
                       '(:em "Kind") " says in plain words what each one is; " '(:em "tier")
                       " groups standards by family, from the formal standards and the DEC terminals built on them through to emulator families and protocols; "
                       '(:em "status")
-                      " is how far its description has got (a stub is named but has no behaviours of its own yet). "
+                      " is how far its description has got (a stub is named but has no behaviours of its own yet; stubs with no behaviours at all, of their own or from the standards they include, are folded away under each table). "
                       '(:em "Own")
                       " counts the behaviours that live in the standard plus those it changes for itself (overrides), as the scorecards' "
                       '(:em "(own)") " rows do; " '(:em "effective")
@@ -781,10 +780,41 @@
                                  '(:link (:overview) "overview"))))
       (loop for (role heading explanation) in *standards-groups*
             for ids = (remove-if-not (lambda (id) (eq role (standard-role catalog id))) order)
+            for empty = (remove-if-not (lambda (id) (empty-stub-standard-p catalog id)) ids)
+            for active = (remove-if (lambda (id) (member id empty :test #'string=)) ids)
             when ids
-              append (list (list :heading 2 (inlines heading))
-                           (list :paragraph (inlines explanation))
-                           (standards-table catalog ids root)))))))
+              append (append (list (list :heading 2 (inlines heading))
+                                   (list :paragraph (inlines explanation)))
+                             (when active (list (standards-table catalog active root)))
+                             (when empty
+                               (list (empty-stubs-block catalog empty)))))))))
+
+(defun has-documented-behaviour-p (catalog standard-id &optional edges excluded)
+  (or (some (lambda (behaviour)
+              (every (lambda (edge) (edge-admits-p edge behaviour)) edges))
+            (own-behaviours catalog standard-id))
+      (some (lambda (edge)
+              (let ((below (append (edge-without edge) excluded)))
+                (and (not (member (edge-target edge) below :test #'string=))
+                     (has-documented-behaviour-p catalog (edge-target edge) (cons edge edges) below))))
+            (standard-includes (find-standard catalog standard-id)))))
+
+(defun empty-stub-standard-p (catalog standard-id)
+  (and (eq :stub (standard-status (find-standard catalog standard-id)))
+       (null (gethash standard-id (catalog-overrides catalog)))
+       (eql 0 (effective-count catalog standard-id))
+       (not (has-documented-behaviour-p catalog standard-id))))
+
+(defun empty-stubs-block (catalog ids)
+  (list :about
+        (inlines (format nil "~D more ~:*~[are~;is~:;are~] only named so far, with no behaviours yet" (length ids)))
+        (loop for id in ids
+              for standard = (gethash id (catalog-standards catalog))
+              collect (inlines (list :anchor (standard-row-anchor id))
+                               (list :strong (or (standard-name standard) id))
+                               " " (list :sub (list :code id))
+                               " — " (standard-kind-inlines catalog standard)
+                               (when (standard-summary standard) (inlines ". " (standard-summary standard)))))))
 
 (defparameter *made-of-indent* (string (code-char #x2003)))
 
@@ -1414,13 +1444,19 @@
   (let* ((run (getf scored :run))
          (subject-id (run-subject run))
          (standard-id (run-standard-id run))
-         (coverage (target-coverage catalog (or (gethash subject-id (catalog-subjects catalog)) (make-subject))
-                                    standard-id (getf (getf scored :score) :behaviours)))
+         (subject (or (gethash subject-id (catalog-subjects catalog)) (make-subject)))
+         (entries (getf (getf scored :score) :behaviours))
+         (own (eq :own (nth-value 1 (standard-role catalog standard-id))))
+         (target (target-coverage catalog subject standard-id entries))
+         (coverage (if own (target-coverage catalog subject standard-id entries :closure) target))
          (selected (getf coverage :selected))
          (covered (getf coverage :covered))
          (uncounted (getf coverage :uncounted))
          (never-run (getf coverage :never-run))
          (outside (getf coverage :outside))
+         (unscored (- (length (effective-behaviours catalog standard-id
+                                                    :bindings (subject-claim-bindings subject standard-id)))
+                      selected))
          (name (standard-display-name catalog standard-id))
          (cell (find-persona-cell cells subject-id standard-id))
          (lent (if cell (getf (getf (getf cell :accounting) :provisional) :lent) 0)))
@@ -1431,12 +1467,21 @@
                        (format nil "This card covers ~[~;the only behaviour~:;all ~:*~D behaviours~] in " selected)
                        (format nil "This card covers ~D of the ~D behaviour~:P in " covered selected))
                    (list :link (card-standard-target catalog standard-id sections) name)
-                   "."
+                   (if (plusp unscored)
+                       (format nil " that can be scored. ~[~;One more behaviour there has~:;~:*~D more behaviours there have~] a disputed or unsettled rule and ~:*~[~;is~:;are~] never scored."
+                               unscored)
+                       ".")
                    (when (plusp uncounted)
                      (format nil " ~A" (uncounted-sentence (getf coverage :uncounted-reasons))))
                    (when (plusp never-run)
                      (format nil " The ~:[other~;remaining~] ~[~;one has~:;~:*~D have~] not been run on ~A for this card."
                              (plusp uncounted) never-run (subject-plain-name catalog subject-id)))
+                   (when (and own (plusp (getf target :selected)))
+                     (format nil " The overview compares only this standard's own rules; this card covers ~A."
+                             (cond ((/= (getf target :covered) (getf target :selected))
+                                    (format nil "~D of those ~D" (getf target :covered) (getf target :selected)))
+                                   ((= 1 (getf target :selected)) "the only one")
+                                   (t (format nil "all ~D of them" (getf target :selected))))))
                    (when (plusp lent)
                      (inlines (format nil " For ~D of those, the overview's score for this column~A uses results this terminal recorded for other targets; see "
                                       lent *derived-mark*)
@@ -1557,7 +1602,9 @@
                         (list "made-of.md" "library/made-of.html" '("library")
                           (made-of-document catalog cards) :terminals)
                         (list "coverage.md" "library/coverage.html" '("library")
-                              (coverage-document catalog cards root) :coverage))
+                              (coverage-document catalog cards root) :coverage)
+                        (list "gaps.md" "library/gaps.html" '("library")
+                              (gaps-document catalog cards) :gaps))
                   (derived-target-documents catalog cards root)
                   documents)
           #'string< :key #'first)))
@@ -1825,11 +1872,11 @@
           ((>= score 1/2) "some")
           (t "low"))))
 
-(defparameter *own-row-anchor* "provisional-own")
+(defparameter *own-row-anchor* "measured-own")
 
 (defun projected-card-target (scored projection)
   (if (and (eq projection :own) (getf scored :card))
-      (list :flavoured (card-target scored "provisional-set") (card-target scored *own-row-anchor*))
+      (list :flavoured (card-target scored "measured-set") (card-target scored *own-row-anchor*))
       (card-target scored)))
 
 (defun cross-check-counts (row)
@@ -1837,14 +1884,34 @@
           (loop for key in '(:deviant :unsupported :refused-by-policy :unobservable :needs-interaction :error)
                 for count = (getf row key) when (plusp count) collect (format nil "~D ~(~A~)" count key))))
 
-(defun matrix-cell (scored &optional (projection :direct))
+(defun incomplete-coverage-p (accounting)
+  (and accounting (< (getf accounting :definite)
+                     (- (getf accounting :selected) (getf accounting :not-applicable)))))
+
+(defparameter *incomplete-mark* "·")
+
+(defun incomplete-coverage-class (accounting)
+  (format nil " part part-~D" (floor (* 10 (target-measured-share accounting)))))
+
+(defun matrix-cell (scored &optional (projection :direct) accounting)
   (let* ((row (projected-score-row (getf scored :score) :provisional projection))
-         (hidden (getf row :hide-ratios)))
-    (inlines (list :span (list :class (format nil "score score-~A" (if hidden "none" (score-band row)))
-                               :title (if hidden "Cross-check only; no score is shown" (score-tooltip row)))
+         (hidden (getf row :hide-ratios))
+         (scored-p (plusp (getf row :determinable)))
+         (partial (and (not hidden) (incomplete-coverage-p accounting)))
+         (share (and partial (derived-share-text accounting))))
+    (inlines (list :span (list :class (format nil "score score-~A~@[~A~]" (if hidden "none" (score-band row))
+                                              (and partial scored-p (incomplete-coverage-class accounting)))
+                               :title (cond (hidden "Cross-check only; no score is shown")
+                                            (partial (format nil "~A; ~A" (score-tooltip row) share))
+                                            (t (score-tooltip row)))
+                               :label (and partial
+                                           (if scored-p
+                                               (format nil "~A passed; ~A" (score-fraction-text row) share)
+                                               (format nil "No score yet; ~A" share))))
                    (list :link (projected-card-target scored projection)
-                         (if (and hidden (plusp (getf row :determinable)))
-                             (cross-check-counts row) (score-fraction-text row)))))))
+                         (cond ((and hidden scored-p) (cross-check-counts row))
+                               ((and partial scored-p) (concatenate 'string (score-fraction-text row) *incomplete-mark*))
+                               (t (score-fraction-text row))))))))
 
 (defun subject-anchor (subject-id)
   (format nil "terminal-~A" subject-id))
@@ -1905,14 +1972,17 @@
 
 (defun derived-matrix-cell (cell)
   (let* ((accounting (getf (getf cell :accounting) :provisional))
-         (row (getf accounting :row)))
-    (inlines (list :span (list :class (format nil "score score-~A" (score-band row))
+         (row (getf accounting :row))
+         (partial (and (plusp (getf row :determinable)) (incomplete-coverage-p accounting))))
+    (inlines (list :span (list :class (format nil "score score-~A~@[~A~]" (score-band row)
+                                              (and partial (incomplete-coverage-class accounting)))
                                :title (format nil "~A. Put together from several runs; ~A."
                                               (score-tooltip row) (derived-share-text accounting))
                                :label (format nil "~A~A, put together from several runs; ~A"
                                               (score-fraction-text row) *derived-mark* (derived-share-text accounting)))
                    (list :link (list :target (getf cell :persona) (getf cell :subject))
-                         (concatenate 'string (score-fraction-text row) *derived-mark*))))))
+                         (concatenate 'string (score-fraction-text row) *derived-mark*
+                                      (if partial *incomplete-mark* "")))))))
 
 (defun derived-caption ()
   (inlines *derived-mark* " Put together from this terminal's run of that target and from results it recorded for other targets whose tests are exactly the same, each checked against a direct run of the same test; part of the target may have no result. Open the cell for the count."))
@@ -1941,7 +2011,8 @@
                                         (let ((scored (find-scored runs subject standard))
                                               (cell (find-persona-cell cells subject standard)))
                                           (cond (cell (derived-matrix-cell cell))
-                                                (scored (matrix-cell scored (nth-value 1 (standard-role catalog standard)))))))
+                                                (scored (let ((projection (nth-value 1 (standard-role catalog standard))))
+                                                          (matrix-cell scored projection (coverage-accounting catalog scored projection :provisional)))))))
                                       standards)))
           :class "matrix" :row-headers t)))
 
@@ -1970,7 +2041,11 @@
          (list (list :paragraph
                      (inlines "Scores are "
                               '(:strong "passed/total")
-                              " for behaviours with a definite result, including those still being verified. The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows."
+                              " for behaviours with a definite result, including drafts and rules awaiting re-verification. A dot (·) after a score means part of that target has no definite result yet"
+                              (if repository
+                                  "."
+                                  "; the line under the score shows how much of the target does.")
+                              " The first table asks whether a terminal can stand in for another, whole terminal; the second asks which standards and protocols it follows."
                               (unless repository
                                 " Hover a score for details or a column for the full name."))))
          (overview-table-blocks
@@ -2014,6 +2089,8 @@
                                      " — every behaviour in plain language, with its original exemplar.")
                             (inlines '(:link (:standards) "Standards")
                                      " — every standard, terminal and protocol in the catalog.")
+                            (inlines '(:link (:gaps) "Where terminals disagree")
+                                     " — for people writing programs that run in a terminal: the behaviours on which terminals as they ship give different results.")
                             (inlines '(:link (:coverage) "Test coverage")
                                      " — for people working on ttest: how much of each scorecard has been measured so far."))))
     (when repository
@@ -2061,9 +2138,6 @@
     (when (plusp outside)
       (format nil "The score also counts ~D result~:P for behaviour~:P this target no longer selects; ~[~;it is~:;they are~] not in the other columns."
               outside outside))))
-
-(defun score-set-statuses (set)
-  (third (assoc set *score-sets*)))
 
 (defun coverage-accounting (catalog scored projection set)
   (let ((score (getf scored :score))
@@ -2204,7 +2278,7 @@
                          '(:em "measured")
                          " when it passes, fails, deviates in a documented way, or shows that a required feature is missing. The scores on the "
                          '(:link (:overview) "overview")
-                         " are the " '(:em "passed") " column, which includes behaviours still being verified and draft tests."))
+                         " are the " '(:em "passed") " column, which includes provisional rules, rules awaiting re-verification and drafts."))
           (list :paragraph (inlines "See also: " '(:link (:overview) "overview") " · "
                                     '(:link (:library) "behaviour library") " · "
                                     '(:link (:standards) "all standards")))
@@ -2219,7 +2293,7 @@
                 (inlines "Each scorecard uses the newest result recorded for each behaviour on that terminal, whichever test run it came from."))
           (list :paragraph
                 (inlines "Each row is one cell of the overview, counted the same way. "
-                         '(:em "Selected") " is every behaviour the catalogue gives that target on that terminal (verified, still being verified or draft), whether or not it has been run. Of those, "
+                         '(:em "Selected") " is every behaviour the catalogue gives that target on that terminal (verified, provisional, awaiting re-verification or draft), whether or not it has been run. Of those, "
                          '(:em "do not apply") " are left out of every share; "
                          '(:em "never run") " have no result yet; "
                          '(:em "could not be decided") " were run but could not be observed, need a person, or hit an error. "
@@ -2231,6 +2305,108 @@
         (coverage-group-blocks catalog runs))
     (basis-audit-blocks catalog root)
     (basis-findings-blocks catalog root))))
+
+(defun gap-area-title (catalog area)
+  (case area
+    (:core "Core VT: the formal standards and the DEC terminals")
+    (:unicode "Unicode character width")
+    (otherwise (standard-display-name catalog area))))
+
+(defun gap-area-rank (catalog area)
+  (loop for id in (catalog-standard-order catalog)
+        for rank from 0
+        when (equal area (gap-area catalog id)) minimize rank))
+
+(defun gap-behaviour-inlines (catalog gap)
+  (let* ((id (getf gap :id))
+         (in (getf gap :overridden-in))
+         (override (and in (find id (gethash in (catalog-overrides catalog)) :key #'override-of :test #'string=))))
+    (inlines (list :link (list :behaviour id (and in (override-anchor in)))
+                   (getf (plain-fields (getf gap :behaviour) override) :plain-title))
+             '(:br)
+             (list* :sub (inlines (list :code id)
+                                  (when in (inlines " · as " (standard-display-name catalog in) " changes it")))))))
+
+(defun gap-terminal-inlines (id items)
+  (join-inlines (loop for ((subject . outcome) . card) in items
+                      collect (inlines (list :span '(:class "terminal")
+                                             (list :link (card-target card (behaviour-anchor id)) (subject-short-name subject))
+                                             (if (eq outcome :unsupported) " (not supported)" ""))))
+                ", "))
+
+(defparameter *gap-left-out-reasons*
+  '((:configured "Set up to act as another terminal, or with a feature switched on")
+    (:engine "Terminal engines run without a window")
+    (:emulated "Emulators of hardware terminals")))
+
+(defun gap-subjects-blocks (catalog cards)
+  (let* ((subjects (run-subjects cards))
+         (compared (sort (remove-if-not (lambda (id) (default-terminal-subject-p catalog id)) subjects)
+                         #'string-lessp :key #'subject-short-name))
+         (left-out (loop for (reason text) in *gap-left-out-reasons*
+                         for ids = (remove reason subjects :key (lambda (id) (subject-left-out-reason catalog id))
+                                                           :test-not #'eq)
+                         when ids
+                           collect (inlines text ": "
+                                            (and-inlines (mapcar (lambda (id) (inlines (subject-plain-name catalog id))) ids))
+                                            "."))))
+    (append
+     (list (list :paragraph
+                 (inlines "Compared: "
+                          (and-inlines (mapcar (lambda (id) (inlines (subject-short-name id))) compared))
+                          ". These are the terminals as they ship, in their default settings."
+                          (when left-out " Left out, because they do not show a terminal as it ships:"))))
+     (when left-out (list (list :list left-out))))))
+
+(defun gaps-document (catalog cards)
+  (multiple-value-bind (gaps measured) (compatibility-gaps catalog cards)
+    (let ((areas (sort (remove-duplicates (append (mapcar (lambda (gap) (getf gap :area)) gaps) measured)
+                                          :test #'equal)
+                       #'< :key (lambda (area) (gap-area-rank catalog area)))))
+      (make-document
+       :title "Where terminals disagree"
+       :blocks
+       (append
+        (list (list :heading 1 (inlines "Where terminals disagree"))
+              (list :paragraph
+                    (inlines "For people writing programs that run in a terminal. Each row is one behaviour on which the terminals below do not agree: at least one of them passed it and at least one other failed it or does not support the feature it needs, so a program that relies on it will not work the same everywhere. Each terminal's name opens its scorecard at that behaviour; the behaviour's name opens its page in the "
+                             '(:link (:library) "behaviour library")
+                             ", which explains it and shows how every terminal did."))
+              (list :paragraph
+                    (inlines "Only results that count toward the scores on the "
+                             '(:link (:overview) "overview")
+                             " are used. A partly measured behaviour can count as a failure if a measured step already proves it fails. It cannot count as a pass. Undecided results and disputed rules are left out. When a standard changes a behaviour for itself, only results for the same version of the behaviour are compared."))
+              (list :paragraph
+                    (inlines "Behaviours are grouped by the feature they belong to. Each protocol and each terminal's own set of extensions is a group of its own; the formal standards and the DEC terminals built on them form one group, core VT, and the rules for how wide a character is on screen form another.")))
+        (when cards (gap-subjects-blocks catalog cards))
+        (if (null gaps)
+            (list (list :paragraph (inlines "No two compared terminals disagree on any counted behaviour yet.")))
+            (list (list :paragraph
+                        (inlines (format nil "Disagreements: ~D behaviour~:P in ~D group~:P."
+                                         (length gaps)
+                                         (length (remove-duplicates (mapcar (lambda (gap) (getf gap :area)) gaps)
+                                                                    :test #'equal)))))))
+        (loop for area in areas
+              for rows = (remove area gaps :key (lambda (gap) (getf gap :area)) :test-not #'equal)
+              when rows
+                append (list (list :heading 2 (inlines (gap-area-title catalog area) " "
+                                                       (list :sub (format nil "~D behaviour~:P" (length rows)))))
+                             (list :table (mapcar #'inlines '("behaviour" "passes" "fails or lacks it"))
+                                   (loop for gap in rows
+                                         collect (list (gap-behaviour-inlines catalog gap)
+                                                       (gap-terminal-inlines (getf gap :id) (getf gap :passes))
+                                                       (gap-terminal-inlines (getf gap :id) (getf gap :failures))))
+                                   :class "gaps")))
+        (let ((agreed (remove-if (lambda (area) (find area gaps :key (lambda (gap) (getf gap :area)) :test #'equal))
+                                 areas)))
+          (when agreed
+            (list (list :heading 2 (inlines "No disagreement yet"))
+                  (list :paragraph
+                        (inlines "In these groups at least two compared terminals have a counted result, and none of them disagree:"))
+                  (list :list (mapcar (lambda (area) (inlines (gap-area-title catalog area))) agreed)))))
+        (list (list :paragraph (inlines "See also: " '(:link (:overview) "overview") " · "
+                                        '(:link (:library) "behaviour library") " · "
+                                        '(:link (:coverage) "test coverage")))))))))
 
 (defun readme-text (catalog root &optional (cards (current-scorecards catalog root)))
   (render-markdown (overview-document catalog cards :repository t) '()))
