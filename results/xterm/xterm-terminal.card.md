@@ -10,7 +10,7 @@ The newest results counted 271 behaviours: 249 pass, 12 fail, 7 unobservable, 3 
 
 Scope: declared claim.
 
-This card covers 271 of the 272 behaviours in [xterm, the terminal (default VT420 personality plus its own extensions)](../../library/made-of.md#xterm-terminal) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other one has not been run on Native xterm in an isolated X11 window for this card.
+This card covers 271 of the 273 behaviours in [xterm, the terminal (default VT420 personality plus its own extensions)](../../library/made-of.md#xterm-terminal) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 2 have not been run on Native xterm in an isolated X11 window for this card.
 
 ## Summary
 

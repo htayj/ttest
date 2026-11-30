@@ -10,7 +10,7 @@ The newest results counted 181 behaviours: 115 pass, 29 fail, 7 unsupported, 30 
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 180 of the 183 behaviours in [DEC VT320 (DEC Level 3)](../../library/README.md#dec-vt320) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 3 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 181 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 180 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../library/README.md#dec-vt320) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 4 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 181 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 

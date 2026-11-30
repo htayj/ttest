@@ -10,7 +10,7 @@ The newest results recorded outcomes for 110 behaviours: 81 pass, 6 fail, 22 uno
 
 Scope: declared claim.
 
-This card covers 109 of the 110 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other one has not been run on xterm acting as a VT102 for this card. The card has 110 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 109 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 2 have not been run on xterm acting as a VT102 for this card. The card has 110 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 

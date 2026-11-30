@@ -10,7 +10,7 @@ The newest results recorded outcomes for 4 behaviours: 4 pass.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 4 of the 110 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 106 have not been run on Native xterm in an isolated X11 window for this card.
+This card covers 4 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 107 have not been run on Native xterm in an isolated X11 window for this card.
 
 ## Summary
 

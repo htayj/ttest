@@ -8,7 +8,7 @@ The newest results recorded outcomes for 106 behaviours: 48 pass, 14 fail, 1 uns
 
 <sub>ttest scorecard · terminal `tmux-in-xterm` 3.8 · standard `dec-vt102`</sub>
 
-This card covers 106 of the 128 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 22 have not been run on tmux inside xterm for this card.
+This card covers 106 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 23 have not been run on tmux inside xterm for this card.
 
 ## Summary
 
