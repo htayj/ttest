@@ -10,7 +10,7 @@ The newest results recorded outcomes for 98 behaviours: 69 pass, 1 fail, 28 unob
 
 Scope: declared claim.
 
-This card covers 97 of the 110 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 13 have not been run on Genuine VT100 firmware (emulated) for this card. The card has 98 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 97 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 14 have not been run on Genuine VT100 firmware (emulated) for this card. The card has 98 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 

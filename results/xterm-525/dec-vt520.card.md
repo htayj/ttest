@@ -10,7 +10,7 @@ The newest results counted 238 behaviours: 155 pass, 13 fail, 1 unsupported, 49 
 
 Scope: declared claim.
 
-This card covers 237 of the 240 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 3 have not been run on xterm acting as a colour VT525 for this card. The card has 238 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 237 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 4 have not been run on xterm acting as a colour VT525 for this card. The card has 238 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 

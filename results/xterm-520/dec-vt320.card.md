@@ -10,7 +10,7 @@ The newest results recorded outcomes for 148 behaviours: 141 pass, 3 fail, 1 uno
 
 Scope: declared claim.
 
-This card covers 148 of the 183 behaviours in [DEC VT320 (DEC Level 3)](../../library/README.md#dec-vt320) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 35 have not been run on xterm acting as a VT520 for this card.
+This card covers 148 of the 184 behaviours in [DEC VT320 (DEC Level 3)](../../library/README.md#dec-vt320) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 36 have not been run on xterm acting as a VT520 for this card.
 
 ## Summary
 

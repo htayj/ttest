@@ -32,7 +32,7 @@
 (defun read-loose-report-run (path root)
   (let ((run (read-run path)))
     (refuse-unpublishable-common-term-run run nil path root)
-    run))
+    (refuse-dev-run run path)))
 
 (defun latest-runs (catalog root)
   (let ((latest (make-hash-table :test 'equal)))
@@ -1307,6 +1307,7 @@
 
 (defun result-candidate (root run path &key indexed catalog repeat)
   (refuse-dev-run run path)
+  (when repeat (refuse-dev-run repeat (sibling-pathname path ".repeat.lisp")))
   (let* ((card (sibling-pathname path ".card.md"))
          (card (and (probe-file card) (root-relative card root)))
          (incomplete
@@ -1314,7 +1315,7 @@
              (loop for id in (remove-duplicates (mapcar #'result-behaviour-id (run-results run)) :test #'equal)
                    for behaviour = (gethash id (catalog-behaviours catalog))
                    when (and behaviour (behaviour-required-rows behaviour)
-                             (not (and (or repeat (setf repeat (ignore-errors (read-run (sibling-pathname path ".repeat.lisp")))))
+                             (not (and (or repeat (setf repeat (read-reference-run (sibling-pathname path ".repeat.lisp"))))
                                        (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))))
     (list* :incomplete-families incomplete
            :decided-failures (and incomplete (decided-failures catalog run repeat incomplete))
@@ -1639,7 +1640,7 @@
                                                (and catalog (reference-run-pathnames catalog root)))
                                        :test #'equal :key #'scored-run-key)
         for directory = (uiop:pathname-directory-pathname path)
-        append (loop for result in (run-results (read-run path))
+        append (loop for result in (run-results (refuse-dev-run (read-run path) path))
                      append (mapcar (lambda (missing) (root-relative (merge-pathnames missing directory) root))
                                     (missing-file-paths directory (result-evidence result))))))
 
@@ -2463,7 +2464,8 @@
                (check-storage-admission (getf storage-admission :new-unique-bytes)
                                         (getf storage-admission :site-bytes)))
     (error "Measured storage admission is required before baseline import"))
-  (let* ((run (read-run run-path)) (repeat (read-run repeat-path))
+  (let* ((run (refuse-dev-run (read-run run-path) run-path))
+         (repeat (refuse-dev-run (read-run repeat-path) repeat-path))
          (environment-id (environment-fingerprint (run-environment run)))
          (item (paired-static-evidence run test-id snapshot))
          (other (paired-static-evidence repeat test-id snapshot))
@@ -2761,6 +2763,9 @@
                        (multiple-value-bind (refined reason) (plan-glyph clauses geometry size s0 bg :s1 s1)
                          (unless refined (return-from observe (failure reason)))
                          (setf plan refined))
+                       (let ((neutral (glyph-neutral-bytes (glyph-text-encoding))))
+                         (when (and neutral (not (equal (glyph-neutralize session neutral) (glyph-plan-park plan))))
+                           (return-from observe (failure :parked))))
                        (let* ((cprs (loop for block in (glyph-plan-blocks plan)
                                           collect (loop for (nil . candidate) in (glyph-block-controls block)
                                                         collect (mapcar (lambda (write) (glyph-draw-write session write))
