@@ -109,9 +109,10 @@
           for (relative kind purpose) = entry
           for parts = (split-path relative)
           for path = (e2e-owned-file base relative)
-          for run = (read-run path)
+          for run = (refuse-dev-run (read-run path) path)
           for repeat = (when (eq kind :pair)
-                         (read-run (sibling-pathname path ".repeat.lisp")))
+                         (let ((repeat-path (sibling-pathname path ".repeat.lisp")))
+                           (refuse-dev-run (read-run repeat-path) repeat-path)))
           do (unless (and (= 4 (length parts))
                           (cond ((equal (second parts) "pairs")
                                  (and (= (length entry) 3) (eq kind :pair)

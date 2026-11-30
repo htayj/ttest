@@ -130,7 +130,7 @@
        (or (<= (getf entry :tier) 2)
            (and catalog record (getf entry :glyph-anchor)
                 (let* ((path (run-file-for (catalog-root catalog) entry))
-                       (run (and path (ignore-errors (read-run path))))
+                       (run (and path (read-reference-run path)))
                        (derived (and run (second (assoc (verification-record-behaviour record)
                                                         (reference-entries-from-run run (getf entry :run)) :test #'equal)))))
                   (and (getf derived :glyph-anchor) (equal (run-subject run) (getf entry :subject))
@@ -190,7 +190,7 @@
   (let ((root (catalog-root catalog)))
     (and root (not (probe-file (merge-pathnames "results/" root))))))
 
-(defun record-supported-status (catalog record &optional (read-reference (lambda (p) (ignore-errors (read-run p)))))
+(defun record-supported-status (catalog record &optional (read-reference #'read-reference-run))
   (let* ((audit (verification-record-source-audit record))
          (audit-ok (and audit (member (getf audit :result) *audit-passing-results*)))
          (disputes (remove-if-not (lambda (entry) (null (getf entry :agrees)))
@@ -348,7 +348,7 @@
 (defun print-reference-entries (run-pathnames stream)
   (let ((by-behaviour '()))
     (dolist (pathname run-pathnames)
-      (let ((run (read-run pathname)))
+      (let ((run (refuse-dev-run (read-run pathname) (uiop:native-namestring pathname))))
         (when (eq :common-term-engine (run-backend run))
           (error 'ttest-error
                  :message (format nil "~A is a common-term engine run; engine results are never reference evidence"
@@ -486,7 +486,7 @@
         (hashes (make-hash-table :test #'equal)))
     (labels ((read-reference (path)
                (multiple-value-bind (run presentp) (gethash path runs)
-                 (if presentp run (setf (gethash path runs) (ignore-errors (read-run path))))))
+                 (if presentp run (setf (gethash path runs) (read-reference-run path)))))
              (hash-file (relative method)
                (let ((key (list relative method)))
                  (or (gethash key hashes)

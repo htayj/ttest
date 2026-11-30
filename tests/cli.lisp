@@ -272,22 +272,23 @@
 
 (define-test command-table
   :parent cli
-  (let ((t::*commands* t::*commands*) (*standard-output* (make-broadcast-stream)) (*error-output* (make-broadcast-stream)))
-    (is equal '("run" "dev" "e2e" "validate" "index" "score" "known" "library" "glyph-counts" "glyph-atlas"
-                "vt100-chart" "e2e-baseline" "report" "prune-runs" "site" "functions" "verify")
+  (let ((t::*commands* t::*commands*) (*standard-output* (make-broadcast-stream)) (*error-output* (make-broadcast-stream))
+        (base (format nil "~A~%~A" t::*usage* t::*check-usage*)))
+    (is equal '("run" "dev" "validate" "index" "score" "known" "library" "glyph-counts" "glyph-atlas"
+                "vt100-chart" "e2e-baseline" "report" "prune-runs" "site" "functions" "verify" "check" "e2e")
         (mapcar #'car t::*commands*))
     (is = 0 (t:main '("help")))
     (is = 2 (t:main '("serve")))
     (t::register-command "serve" (lambda (arguments) (length arguments)))
     (is = 3 (t:main '("serve" "a" "b" "c")))
-    (is string= t::*usage* (t::usage-text))
+    (is string= base (t::usage-text))
     (let ((t::*command-usage* t::*command-usage*))
       (t::register-command "serve" (lambda (arguments) (length arguments)) :usage "       ttest serve --protocol NAME")
-      (is string= (format nil "~A~%       ttest serve --protocol NAME" t::*usage*) (t::usage-text))
+      (is string= (format nil "~A~%       ttest serve --protocol NAME" base) (t::usage-text))
       (true (search "ttest serve --protocol NAME"
                     (with-output-to-string (*standard-output*) (t:main '("help")))))
       (t::register-command "serve" 'identity)
-      (is string= t::*usage* (t::usage-text))
+      (is string= base (t::usage-text))
       (fail (t::register-command "serve" 'identity :usage "")))
     (fail (t::register-command "help" 'identity))
     (fail (t::register-command "" 'identity)))
