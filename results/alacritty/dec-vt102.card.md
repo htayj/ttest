@@ -10,7 +10,7 @@ The newest results recorded outcomes for 12 behaviours: 1 pass, 11 unobservable.
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 12 of the 128 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 116 have not been run on Alacritty in an isolated X11 window for this card.
+This card covers 12 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 117 have not been run on Alacritty in an isolated X11 window for this card.
 
 ## Summary
 

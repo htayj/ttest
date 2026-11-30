@@ -10,7 +10,7 @@ The newest results recorded outcomes for 122 behaviours: 57 pass, 13 fail, 52 un
 
 Scope: declared claim.
 
-This card covers 122 of the 128 behaviours in [rxvt-unicode (urxvt) own extensions](../../library/made-of.md#rxvt-unicode). The other 6 have not been run on rxvt-unicode in an isolated X11 window for this card.
+This card covers 122 of the 129 behaviours in [rxvt-unicode (urxvt) own extensions](../../library/made-of.md#rxvt-unicode). The other 7 have not been run on rxvt-unicode in an isolated X11 window for this card.
 
 ## Summary
 

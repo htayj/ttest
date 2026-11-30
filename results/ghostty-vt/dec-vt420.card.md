@@ -10,7 +10,7 @@ The newest results counted 218 behaviours: 130 pass, 42 fail, 9 unsupported, 37 
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 217 of the 220 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 3 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 218 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 217 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 4 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 218 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 

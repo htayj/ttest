@@ -1000,6 +1000,10 @@
     (session-send session (cons :bytes (coerce (subseq bytes 0 (- (length bytes) 4)) 'list)))
     (multiple-value-list (session-cpr session))))
 
+(defun glyph-neutralize (session bytes)
+  (session-send session (cons :bytes (coerce bytes 'list)))
+  (multiple-value-list (session-cpr session)))
+
 (defun glyph-draw-fiducial (session cell)
   (session-send session (glyph-cup-form cell) '(:csi "7" #\m) '(:text " ") '(:csi "0" #\m))
   (multiple-value-list (session-cpr session)))

@@ -10,7 +10,7 @@ The newest results recorded outcomes for 106 behaviours: 77 pass, 3 fail, 25 uno
 
 Scope: declared claim.
 
-This card covers 106 of the 128 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 22 have not been run on xterm acting as a VT220 for this card.
+This card covers 106 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 23 have not been run on xterm acting as a VT220 for this card.
 
 ## Summary
 

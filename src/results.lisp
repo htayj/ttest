@@ -220,20 +220,44 @@
          (data-fail file form ":engine provenance belongs only to the common-term-engine backend")))
   engine)
 
+(defstruct (dev-run (:include run) (:predicate nil)))
+
+(defun dev-run-from (run)
+  (let ((dev (make-dev-run)))
+    (dolist (slot (sb-mop:class-slots (find-class 'run)) dev)
+      (let ((name (sb-mop:slot-definition-name slot)))
+        (setf (slot-value dev name) (slot-value run name))))))
+
 (defun dev-run-p (run)
-  (and (eq :common-term-engine (run-backend run))
-       (or (getf (run-engine run) :dev) (eq :checkout (getf (run-engine run) :source)))))
+  (or (typep run 'dev-run)
+      (and (eq :common-term-engine (run-backend run))
+           (or (getf (run-engine run) :dev) (eq :checkout (getf (run-engine run) :source))))))
+
+(define-condition dev-run-refused (ttest-error) ())
 
 (defun refuse-dev-run (run path)
   (when (dev-run-p run)
-    (error 'ttest-error
-           :message (format nil "~A is a ttest dev run of the common-term engine; dev runs stay in scratch and are never scored, compared or published from results/"
-                            path))))
+    (error 'dev-run-refused
+           :message (if (typep run 'dev-run)
+                        (format nil "~A is a development run (:dev t); dev runs stay in scratch and are never scored, compared, verified, imported or published from results/"
+                                path)
+                        (format nil "~A is a ttest dev run of the common-term engine; dev runs stay in scratch and are never scored, compared or published from results/"
+                                path))))
+  run)
+
+(defun read-reference-run (path)
+  (let ((run (handler-case (read-run path)
+               (dev-run-refused (condition) (error condition))
+               (error () nil))))
+    (and run (refuse-dev-run run path))))
 
 (defun run-form (run)
   (validate-run-engine (run-backend run) (run-engine run) nil nil)
   (validate-run-environment (run-environment run) nil nil)
+  (when (and (typep run 'dev-run) (run-e2e run))
+    (error 'ttest-error :message "a development run cannot carry E2E publication data"))
   `(run :id ,(run-id run)
+        ,@(when (typep run 'dev-run) (list :dev t))
         :subject ,(data-keyword (run-subject run))
         :version ,(run-version run)
         :nixpkgs ,(run-nixpkgs run)
@@ -790,14 +814,18 @@
   (let ((plist (data-form-plist form "RUN" file)))
     (check-plist plist '(:id :subject :version :nixpkgs :catalog-rev :max-level :routes :backend
                          :engine :capture-command :probe :standard :environment :e2e
-                         :declaration-scopes :include-draft)
+                         :declaration-scopes :include-draft :dev)
                  file form)
     (require-keys plist '(:id :subject :standard) file form)
     (validate-run-engine (getf plist :backend) (getf plist :engine) file form)
     (multiple-value-bind (key value) (get-properties plist '(:include-draft))
       (when (and key (or (not (typep value 'boolean)) (getf plist :e2e)))
         (data-fail file form ":include-draft must be boolean; E2E runs record it in their pins")))
-    (make-run :id (getf plist :id)
+    (multiple-value-bind (key value) (get-properties plist '(:dev))
+      (when (and key (or (not (eq t value)) (getf plist :e2e)))
+        (data-fail file form ":dev is written only as t, and a development run carries no E2E publication data")))
+    (funcall (if (getf plist :dev) #'make-dev-run #'make-run)
+              :id (getf plist :id)
               :include-draft (getf plist :include-draft :unrecorded)
               :subject (data-id (getf plist :subject) file form)
               :version (getf plist :version)
@@ -1112,6 +1140,7 @@
                  (copy-read-value (memo-file-value (read-memo-runs *read-memo*) pathname
                                                    (lambda () (private-run-snapshot pathname))))
                  (read-unpublished-run pathname))))
+    (when (typep run 'dev-run) (refuse-dev-run run pathname))
     (validate-run-completion pathname run)
     run))
 

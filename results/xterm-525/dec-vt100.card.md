@@ -10,7 +10,7 @@ The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 Scope: declared claim.
 
-This card covers 5 of the 110 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 105 have not been run on xterm acting as a colour VT525 for this card.
+This card covers 5 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 106 have not been run on xterm acting as a colour VT525 for this card.
 
 ## Summary
 

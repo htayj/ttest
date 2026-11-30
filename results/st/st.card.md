@@ -10,7 +10,7 @@ The newest results recorded outcomes for 105 behaviours: 48 pass, 9 fail, 48 uno
 
 Scope: declared claim.
 
-This card covers 105 of the 108 behaviours in [st (suckless simple terminal)](../../library/made-of.md#st). The other 3 have not been run on st in an isolated X11 window for this card.
+This card covers 105 of the 109 behaviours in [st (suckless simple terminal)](../../library/made-of.md#st). The other 4 have not been run on st in an isolated X11 window for this card.
 
 ## Summary
 
