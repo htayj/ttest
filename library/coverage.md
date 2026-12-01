@@ -31,11 +31,11 @@ Whole terminals, as in the overview's first table. Each row counts everything th
 | libghostty-vt, Ghostty's terminal library (no window) | [VT420](../results/ghostty-vt/dec-vt420.card.md) | 221 | 0 | 3 | 37 | 181 of 221 (81.9%) | 131 of 182 passed (72.0%)<br>The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns. | no verified behaviours yet |
 | libghostty-vt, Ghostty's terminal library (no window) | [VT520](../results/ghostty-vt/dec-vt520.card.md) | 241 | 0 | 3 | 41 | 197 of 241 (81.7%) | 143 of 198 passed (72.2%)<br>The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns. | no verified behaviours yet |
 | kitty in an isolated X11 window | [VT102](../results/kitty/dec-vt102.card.md) | 129 | 0 | 117 | 11 | 1 of 129 (0.8%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
-| st in an isolated X11 window | [st](../results/st/st.card.md) | 109 | 0 | 4 | 48 | 57 of 109 (52.3%) | 48 of 57 passed (84.2%) | no verified behaviours yet |
+| st in an isolated X11 window | [st](../results/st/st.card.md) | 109 | 0 | 3 | 28 | 78 of 109 (71.6%) | 68 of 78 passed (87.2%) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [VT52](../results/terminal-simulator-vt100/dec-vt52.card.md) | 10 | 0 | 0 | 2 | 8 of 10 (80%) | 8 of 8 passed (too few for a percentage) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [VT100](../results/terminal-simulator-vt100/dec-vt100.card.md) | 111 | 0 | 14 | 27 | 70 of 111 (63.1%) | 69 of 70 passed (98.6%)<br>The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns. | no verified behaviours yet |
 | tmux inside xterm | [VT102](../results/tmux-in-xterm/dec-vt102.card.md) | 129 | 0 | 23 | 43 | 63 of 129 (48.8%) | 48 of 63 passed (76.2%) | no verified behaviours yet |
-| rxvt-unicode in an isolated X11 window | [urxvt](../results/urxvt/rxvt-unicode.card.md) | 129 | 0 | 7 | 52 | 70 of 129 (54.3%) | 57 of 70 passed (81.4%) | no verified behaviours yet |
+| rxvt-unicode in an isolated X11 window | [urxvt](../results/urxvt/rxvt-unicode.card.md) | 129 | 0 | 6 | 30 | 93 of 129 (72.1%) | 75 of 93 passed (80.6%) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [VT102](../results/wezterm/dec-vt102.card.md) | 129 | 0 | 117 | 11 | 1 of 129 (0.8%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [VT100](../results/xterm/dec-vt100.card.md) | 111 | 0 | 107 | 0 | 4 of 111 (3.6%) | 4 of 4 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [VT420](../results/xterm/dec-vt420.card.md) | 221 | 0 | 208 | 2 | 11 of 221 (5.0%) | 10 of 11 passed (90.9%) | no verified behaviours yet |
@@ -160,7 +160,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | st in an isolated X11 window | [kitty graphics](../results/st/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | st in an isolated X11 window | [sync output](../results/st/synchronized-output-2026.card.md) | 3 | 0 | 0 | 3 | 0 of 3 (0%) | none passed or failed yet | no verified behaviours yet |
 | st in an isolated X11 window | [in-band resize](../results/st/in-band-resize-2048.card.md) | 5 | 0 | 0 | 3 | 2 of 5 (40%) | 0 of 2 passed (too few for a percentage) | no verified behaviours yet |
-| st in an isolated X11 window | [hyperlinks](../results/st/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 5 | 0 of 5 (0%) | none passed or failed yet | no verified behaviours yet |
+| st in an isolated X11 window | [hyperlinks](../results/st/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 1 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | st in an isolated X11 window | [wcwidth](../results/st/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 7 of 12 passed (58.3%) | no verified behaviours yet |
 | st in an isolated X11 window | [Unicode core](../results/st/terminal-unicode-core.card.md) | 7 | 0 | 0 | 7 | 0 of 7 (0%) | none passed or failed yet | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [ECMA-48](../results/terminal-simulator-vt100/ecma-48.card.md) | 51 | 0 | 0 | 21 | 30 of 51 (58.8%) | 21 of 30 passed (70%) | no verified behaviours yet |
@@ -173,7 +173,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | rxvt-unicode in an isolated X11 window | [kitty graphics](../results/urxvt/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 1 | 7 of 8 (87.5%) | 0 of 7 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | rxvt-unicode in an isolated X11 window | [sync output](../results/urxvt/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | rxvt-unicode in an isolated X11 window | [in-band resize](../results/urxvt/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
-| rxvt-unicode in an isolated X11 window | [hyperlinks](../results/urxvt/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 5 | 0 of 5 (0%) | none passed or failed yet | no verified behaviours yet |
+| rxvt-unicode in an isolated X11 window | [hyperlinks](../results/urxvt/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 1 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | rxvt-unicode in an isolated X11 window | [wcwidth](../results/urxvt/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 4 of 12 passed (33.3%) | no verified behaviours yet |
 | rxvt-unicode in an isolated X11 window | [Unicode core](../results/urxvt/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [xterm mouse](../results/wezterm/xterm-mouse.card.md) | 13 | 0 | 0 | 0 | 13 of 13 (100%) | 9 of 13 passed (69.2%) | measured 9 of 9 (100%); 7 of 9 passed (too few for a percentage) |
