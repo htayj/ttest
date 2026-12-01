@@ -1305,6 +1305,58 @@
                               (behaviour-required-rows behaviour)))
                 collect id)))))
 
+(defparameter *esc-y-pair-completions*
+  '(("2026-12-01T054527Z-93f2" "dec-vt100" "10b05defcfd8fd2d7b4487dd7906d7bf4515aaccc811908a00ee0d7d83eb033f")
+    ("2026-12-01T055221Z-53f7" "dec-vt102" "2cd26ce1f641e70288e75e94ac36e3f8f54e2212550e42185f5e65a95ce9096e")
+    ("2026-12-01T055420Z-8aaf" "dec-vt220" "e92352be60d2680379aa96d07bd2f201cf97072df9a8438364707630b75873c5")
+    ("2026-12-01T055909Z-07fa" "dec-vt320" "7fd46f552a8c2f7f84cc6cc37c15d8f4b654f68df22ccb8814c7e97db7a2b644")
+    ("2026-12-01T060347Z-aa68" "dec-vt420" "a81e7f5a8826d2d3424c94d10b65ed8b2e427a62bb5b8dafc75a51722e5b7479")
+    ("2026-12-01T061116Z-e9e2" "dec-vt52" "78b47d53a3ea44e994f45d7add6b8cfe80223c5b205788c368daca090c3253ce")
+    ("2026-12-01T061159Z-6058" "dec-vt520" "41efc7792b052b2eb973a42230af14b3db2789a6c0aad27e6a9f7c89f5b746df")))
+
+(defparameter *esc-y-address-behaviour* "dec-vt52/cursor/esc-y-addresses-line-and-column")
+
+(defparameter *esc-y-source* "libghostty-vt 22d13172, src/terminal/stream.zig:escDispatch has no final Y")
+
+(defparameter *esc-y-address-cases*
+  '(("middle" (27 89 36 51) "1;3") ("home-with-spaces" (27 89 32 32) "9;11")
+    ("bottom-right" (27 89 55 111) "1;3") ("demo" (27 89 36 51 65 27 89 43 71 66 27 89 49 101) "19;79")))
+
+(defun esc-y-delivery-p (io addresses position)
+  (let ((query (append '(27 91 63 50 108) addresses '(27 60 27 91 54 110 27 91 99)))
+        (reply (concatenate 'vector #(27 91) (map 'vector #'char-code position) #(82 27 91 63 54 50 59 50 50 99)))
+        (sent nil))
+    (loop for event in io while (eq nil (getf event :cleanup :missing))
+          do (ecase (getf event :direction)
+               (:tx (loop for byte across (getf event :octets) do (push byte sent)))
+               (:rx (when (and (<= (length query) (length sent))
+                               (equal query (reverse (subseq sent 0 (length query))))
+                               (equalp reply (getf event :octets)))
+                      (return t))
+                    (setf sent nil))))))
+
+(defun reviewed-esc-y-cases (run repeat path)
+  (let ((receipt (assoc (run-id run) *esc-y-pair-completions* :test #'equal)))
+    (when (and receipt repeat
+               (equal (run-id run) (getf (run-e2e repeat) :paired-run))
+               (every (lambda (role)
+                        (and (equal "ghostty-vt" (run-subject role)) (eq :ghostty-vt (run-backend role))
+                             (equal (second receipt) (run-standard-id role)) (not (run-level role))
+                             (eql 2 (wire-level (run-probe role)))
+                             (equal "0.1.0-unstable-2026-08-06" (run-version role))
+                             (equal "d5cc6833999746cffdfe0598f7bc801a57b887a9" (run-nixpkgs role))))
+                      (list run repeat))
+               (equal (third receipt) (media-sha256 (e2e-completion-path path))))
+      (loop for (slug address position) in *esc-y-address-cases*
+            for id = (format nil "~A#~A" *esc-y-address-behaviour* slug)
+            when (every (lambda (role)
+                          (let ((result (find id (run-results role) :key #'result-test-id :test #'equal)))
+                            (and result (equal *esc-y-address-behaviour* (result-behaviour-id result))
+                                 (eq :fail (result-conformance-outcome result))
+                                 (esc-y-delivery-p (result-io result) address position))))
+                        (list run repeat))
+              collect id))))
+
 (defun result-candidate (root run path &key indexed catalog repeat)
   (refuse-dev-run run path)
   (when repeat (refuse-dev-run repeat (sibling-pathname path ".repeat.lisp")))
@@ -1317,7 +1369,8 @@
                    when (and behaviour (behaviour-required-rows behaviour)
                              (not (and (or repeat (setf repeat (read-reference-run (sibling-pathname path ".repeat.lisp"))))
                                        (row-family-pair-p behaviour run repeat :require-match nil)))) collect id))))
-    (list* :incomplete-families incomplete
+    (list* :reviewed-esc-y (and indexed (reviewed-esc-y-cases run repeat path))
+           :incomplete-families incomplete
            :decided-failures (and incomplete (decided-failures catalog run repeat incomplete))
            :row-notes
            (when (and catalog (some (lambda (r)
@@ -1395,6 +1448,11 @@
           do (push id (gethash current loaded)))
     (loop for candidate being the hash-keys of loaded using (hash-value ids)
           do (let ((run (read-run (getf candidate :path))))
+               (dolist (result (run-results run))
+                 (when (member (result-test-id result) (getf candidate :reviewed-esc-y) :test #'equal)
+                   (setf (result-conformance result) (list :outcome :unsupported :tier (result-conformance-tier result))
+                         (result-observed result) (list :esc-y-delivered :source *esc-y-source* :measured (result-observed result)))
+                   (project-result result)))
                (setf (run-results run)
                      (remove-if-not (lambda (result) (member (result-behaviour-id result) ids :test #'equal))
                                     (run-results run))
