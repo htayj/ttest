@@ -2,7 +2,7 @@
 
 xterm set to identify itself as a DEC VT220, in an 80×24 window, with UTF-8 disabled so raw eight-bit control bytes work. It stands in for a real VT220, which ttest cannot run.
 
-The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobservable.
+The newest results recorded outcomes for 8 behaviours: 8 unsupported.
 
 <sub>Verification of the rules themselves: 7 verified; 1 draft.</sub>
 
@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| 🚫 unsupported | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,34 +27,50 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ❔ Red, green and blue squares at the labelled positions
+## 🚫 Red, green and blue squares at the labelled positions
 
 Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T115325Z-2ab6/run.lisp.evidence/2026-11-18T115325Z-2ab6/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test scored)](pairs/2026-12-01T023132Z-a6c5/run.lisp.evidence/2026-12-01T023132Z-a6c5/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
 
-![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-11-18T115325Z-2ab6/run.lisp.evidence/2026-11-18T115325Z-2ab6/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test scored)](pairs/2026-12-01T023132Z-a6c5/run.lisp.evidence/2026-12-01T023132Z-a6c5/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
 
-**Why this could not be scored**
+![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test scored)](pairs/2026-12-01T023132Z-a6c5/run.lisp.evidence/2026-12-01T023132Z-a6c5/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test scored)](pairs/2026-12-01T023132Z-a6c5/run.lisp.evidence/2026-12-01T023132Z-a6c5/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
 
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-12-01T023132Z-a6c5/run.lisp.evidence/2026-12-01T023132Z-a6c5/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+
+![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-12-01T023132Z-a6c5/run.lisp.evidence/2026-12-01T023132Z-a6c5/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+
+![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-12-01T023132Z-a6c5/run.lisp.evidence/2026-12-01T023132Z-a6c5/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+
+![Red, green and blue squares at the labelled positions on xterm acting as an eight-bit VT220 (test demo)](pairs/2026-12-01T023132Z-a6c5/run.lisp.evidence/2026-12-01T023132Z-a6c5/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+
+**What went wrong**
+
+- Test *scored*: the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this
+- Test *demo*: the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` incomparable</sub>
+<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` 🚫, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T115325Z-2ab6`, primary cold run of a paired acquisition, recorded 2026-11-18T11:53:25Z, level limit 2.
-- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment aa925d49c1cb7a392847595eac7f97778d20a185b8a3fa02067e01b2c2e01050.
+- Run `2026-12-01T023132Z-a6c5`, primary cold run of a paired acquisition, recorded 2026-12-01T02:31:32Z, level limit 2.
+- Terminal `xterm-220-8bit 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 79dfe27056644abf673ee004b75985d0052dd146e0c47339e124f118c0b1ae5a.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
+- Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 
 </details>
 
@@ -286,8 +302,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-graphics-protocol | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
-| kitty-graphics-protocol (own) | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
+| kitty-graphics-protocol | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| kitty-graphics-protocol (own) | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -304,6 +320,26 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-01T023132Z-a6c5`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
+- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
+- secondary device attributes (DA2): `>1;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- level limit (--max-level): `2`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
+- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
 - Run `2026-11-18T115909Z-1ce4`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
@@ -413,24 +449,6 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
 - Run `2026-11-18T115414Z-77da`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T115325Z-2ab6`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
 - device attributes (DA1): `?62;1;2;6;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
