@@ -123,6 +123,9 @@ def expected_sources(paths):
     for row in rows(os.path.join(base, "references.tsv")):
         if row["stale_reason"] == "nil" or row["superseded_by"] != "nil":
             continue
+        if row["behaviour"].startswith("osc8-hyperlinks/") and row["subject"] in ("ghostty-vt", "ghostty", "xterm"):
+            add(f"freeze-ref:{row['behaviour']}|{row['subject']}|{row['run']}", row["subject"], row["run_standard"],
+                row["run_level"], row["behaviour"], {"behaviour"})
         if (row["behaviour"].rsplit("/", 1)[1] in slugs or
                 (row["subject"].startswith("xterm") and row["behaviour"].startswith("dec-vt102/printer/"))):
             add(f"Ru-ref:{row['behaviour']}|{row['subject']}|{row['run']}", row["subject"], row["run_standard"],
@@ -149,6 +152,11 @@ def expected_sources(paths):
                   if "/printer/" in r["case"]}
     for row in cards:
         tail = row["behaviour"].rsplit("/", 1)[1]
+        if (row["subject"], row["standard"], tail) == ("xterm-220", "dec-vt220", "decstr-resets-character-sets"):
+            add("freeze-exemplar:" + row["behaviour"], row["subject"], row["standard"], row["cap"], row["behaviour"], {"behaviour"})
+        if row["subject"] == "ghostty-vt" and row["behaviour"] == "dec-vt220/reset/decstr-resets-character-sets":
+            add(f"freeze-card:{row['subject']}/{row['standard']}/{row['case']}", row["subject"], row["standard"],
+                row["cap"], row["case"], {"root"})
         if row["subject"] == "ghostty-vt" and tail in protection and "/2026-11-19T" in row["run"]:
             add(f"Ru-protection:{row['subject']}/{row['standard']}/{row['behaviour']}", row["subject"], row["standard"],
                 row["cap"], row["behaviour"], {"behaviour"})
@@ -216,7 +224,7 @@ def completeness(ledger, paths):
         selectable[scopes[r["scope"]]].add(r["case"])
     targets = {(row["generation"] + ":" + row["case"]): row for row in ledger.cases}
     hard = {"uncapped-xterm-420-dec-vt100", "G3-eight-bit", "xterm-102-pound-no-match", "level-2-behaviour-on-level-1-card",
-            "upstream-blocked-by-real-fail", "upstream-S1-M3", "B4-simulator-route", "pending-f3-code", "no-owner", "F0-legacy-simulator",
+            "upstream-blocked-by-real-fail", "upstream-S1-M3", "B4-simulator-route", "f3-diagnostic-only", "no-owner", "F0-legacy-simulator",
             "printer-reference-outside-roster", "not-selectable", "unassigned", "prerequisite-not-needed"}
     for sid, (subject, standard, cap, case, roles) in expected.items():
         if sid not in recorded:

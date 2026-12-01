@@ -57,3 +57,11 @@
   :evidence ((:doc :dec-std-070 :where "Appendix A, Reverse Line Feed, p. A-33, description and algorithm" :states "At the first line, ESC I shifts the screen contents down, discards the bottom line, blanks the first line and leaves the cursor in place."))
   :notes "The later DEC STD 070 Video Systems Reference Manual spells out the scroll for VT52 emulation."
   :audit (:date "2026-11-27" :by "V5 Sol draft; Astra review"))
+
+(basis :of dec-vt52/native/identify :basis :documented
+  :evidence ((:doc :dec-vt52-doc :where "Printed p. 22, item 15" :states "A VT52 answers ESC Z with ESC / K or ESC / L according to copier configuration."))
+  :audit (:date "2026-11-30" :by "CF-F manual review"))
+
+(basis :of dec-vt52/native/address-and-erase-line :basis :documented
+  :evidence ((:doc :dec-vt52-doc :where "Printed pp. 20–21, items 11 and 12" :states "The two address bytes select line then column, starting at octal 040. Erase to end of line includes that cell and stops at the line boundary."))
+  :audit (:date "2026-11-30" :by "CF-F manual review"))
