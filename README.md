@@ -15,7 +15,7 @@ Each column is a whole terminal: its own behaviour and what it takes from older 
 | [Alacritty](#terminal-alacritty) |  |  | [1/1·](results/alacritty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
 | [foot](#terminal-foot) |  |  | [1/1·](results/foot/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
 | [Ghostty](#terminal-ghostty) |  |  | [1/1·](results/ghostty/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
-| [libghostty-vt](#terminal-ghostty-vt) | [0/8·](results/ghostty-vt/dec-vt52.card.md) | [85/101·](results/ghostty-vt/dec-vt100.card.md) | [98/115·](results/ghostty-vt/dec-vt102.card.md) | [112/143·](results/ghostty-vt/dec-vt220.card.md) | [115/151·](results/ghostty-vt/dec-vt320.card.md) | [130/181·](results/ghostty-vt/dec-vt420.card.md) | [142/197·](results/ghostty-vt/dec-vt520.card.md) |  |  |  |  |
+| [libghostty-vt](#terminal-ghostty-vt) | [0/8·](results/ghostty-vt/dec-vt52.card.md) | [86/102·](results/ghostty-vt/dec-vt100.card.md) | [99/116·](results/ghostty-vt/dec-vt102.card.md) | [113/144·](results/ghostty-vt/dec-vt220.card.md) | [116/152·](results/ghostty-vt/dec-vt320.card.md) | [131/182·](results/ghostty-vt/dec-vt420.card.md) | [143/198·](results/ghostty-vt/dec-vt520.card.md) |  |  |  |  |
 | [kitty](#terminal-kitty) |  |  | [1/1·](results/kitty/dec-vt102.card.md) |  |  |  |  |  |  |  | [36/42†·](library/targets/kitty-terminal/kitty.md) |
 | [st](#terminal-st) |  |  |  |  |  |  |  |  |  | [48/57·](results/st/st.card.md) |  |
 | [VT100 (emulated)](#terminal-terminal-simulator-vt100) | [8/8·](results/terminal-simulator-vt100/dec-vt52.card.md) | [69/70·](results/terminal-simulator-vt100/dec-vt100.card.md) |  |  |  |  |  |  |  |  |  |

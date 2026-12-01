@@ -8,6 +8,8 @@ The newest results recorded outcomes for 10 behaviours: 7 fail, 1 unsupported, 2
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt52`</sub>
 
+Scope: cross-check only; this terminal does not declare this claim.
+
 This card covers all 10 behaviours in [DEC VT52 DECscope](../../library/README.md#dec-vt52).
 
 ## Summary
@@ -179,7 +181,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-20T195756Z-f32b/run.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
+![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T061116Z-e9e2/run.lisp.evidence/instances/1/4/run.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -232,8 +234,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T195756Z-f32b`, reference run, recorded 2026-11-20T19:57:56Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
+- Run `2026-12-01T061116Z-e9e2`, primary cold run of a paired acquisition, recorded 2026-12-01T06:11:16Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 2
@@ -759,7 +761,22 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-20T195756Z-f32b`: reference run · no level limit · 10 behaviours
+- Run `2026-12-01T061116Z-e9e2`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;22c`
+- secondary device attributes (DA2): `>1;0;0c`
+- version (XTVERSION): `libghostty`
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- Run `2026-11-20T195756Z-f32b`: reference run · no level limit · 9 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

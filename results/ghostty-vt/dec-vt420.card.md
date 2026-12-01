@@ -2,15 +2,15 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results counted 218 behaviours: 130 pass, 42 fail, 9 unsupported, 37 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted.
+The newest results counted 219 behaviours: 131 pass, 42 fail, 9 unsupported, 37 unobservable. 1 more rests on a rule that is disputed or unsettled and is not counted.
 
-<sub>Verification of the rules themselves: 1 verified-provisional; 183 awaiting re-verification; 34 draft; 1 disputed.</sub>
+<sub>Verification of the rules themselves: 1 verified-provisional; 183 awaiting re-verification; 35 draft; 1 disputed.</sub>
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt420`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 217 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 4 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 218 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 218 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 3 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 219 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 
@@ -117,6 +117,7 @@ This card covers 217 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../li
 | ✅ pass | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
 | ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
+| ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
 | ✅ pass | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region) | The smallest scrolling region a DEC terminal accepts is two rows. |
 | ✅ pass | [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. |
 | ✅ pass | [Index: moving down one row](#dec-vt100-scroll-ind-moves-down-one-line) | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. |
@@ -1765,7 +1766,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/4/run.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
+![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/4/run.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1813,8 +1814,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -2924,7 +2925,7 @@ A terminal has a few slots for character sets, and the one in use for ordinary t
 
 **What you should see:** Row 6 shows a horizontal line of line-drawing segments followed by the word ascii in ordinary letters: the line was written as the letter q after the line-drawing set was put into G0, and ascii after ASCII was put back. When the switch is ignored, row 6 reads qqqqqqqqqqascii; when it is not undone, the word ascii is garbled into line pieces.
 
-![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
+![Switching the main character set on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/38/run.lisp.evidence/ecma-35/designation/scs-into-g0-takes-effect-at-once--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -2972,8 +2973,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-special-graphics`: Readback: screen grid
 - Note from test `ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again`: Readback: screen grid
@@ -3054,7 +3055,7 @@ With ordinary letters in the first slot (G0) and line drawing in the second (G1)
 
 **What you should see:** Row 6 alternates: a short line, the word text, another short line, the word text. Each line was written as q's after shift-out and each word after shift-in, with line drawing in G1 and ASCII in G0. When the shifts are ignored, the row reads qqqqtextqqqqtext; when shift-in does not switch back, the words are garbled into line pieces.
 
-![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
+![Flipping between the two character sets on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/41/run.lisp.evidence/ecma-35/designation/locking-shifts-invoke-g0-and-g1--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3102,8 +3103,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si`: Readback: screen grid
 - Note from test `ecma-35/designation/locking-shifts-invoke-g0-and-g1#shift-lasts`: Readback: screen grid
@@ -3590,7 +3591,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
+![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/65/run.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3643,8 +3644,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 2
@@ -4207,7 +4208,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
+![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/46/run.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -4219,9 +4220,9 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 |The British character set shows a pound sign for #                              |
 |                                                                                |
 |The next line was written with the British (United Kingdom) set selected,       |
-|using # for the pound sign. It should read: Price: (pound sign)5                |
+|using # for the pound sign. It should read: (pound sign)1ABC                    |
 |                                                                                |
-|Price: £5   (ABC unchanged)                                                     |
+|£1ABC                                                                           |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -4255,8 +4256,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid
 - Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid
@@ -6457,7 +6458,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.svg)
+![Cursor reports inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/50/run.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6505,8 +6506,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6844,7 +6845,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.svg)
+![Setting a scrolling region sends the cursor home on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/6/run.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6854,10 +6855,10 @@ A program can set aside a band of rows as a scrolling region, so that only those
 24 rows x 80 columns; cursor at row 16, column 1
 +--------------------------------------------------------------------------------+
 |H  Setting a scrolling region sends the cursor home                             |
-|^ H belongs on this dot: the first region was set from near the bottom          |
+|^ H belongs on this dot: the region was set from near the bottom                |
 |                                                                                |
 |======================= scrolling region: rows 5 to 10 =======================  |
-|O  <- O belongs here: the region was set again with origin mode on              |
+|                                                                                |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -6865,7 +6866,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 |                                                                                |
 |======================= end of the scrolling region ==========================  |
 |                                                                                |
-|Before each region was set, the cursor was near the bottom-right corner.        |
+|Before the region was set, the cursor was near the bottom-right corner.         |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -6888,12 +6889,75 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
+- Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode"></a>
+
+## ✅ Setting a scrolling region with origin mode on sends the cursor to the top of the region
+
+Origin mode makes the screen act as if it started at the top of the scrolling region. Setting the region while it is on puts the cursor at the top-left of the region, and the terminal's cursor report then counts rows from the top of the region, so the cursor reads as row 1, column 1 even though it sits on a lower row of the screen.
+
+**What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
+
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/52/run.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 16, column 1
++--------------------------------------------------------------------------------+
+|Setting a scrolling region with origin mode on                                  |
+|                                                                                |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|O  <- O belongs here: the region was set with origin mode on                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|Before the region was set, the cursor was near the bottom-right corner.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
+
+<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -7413,7 +7477,7 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Text styles add up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/14/run.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.svg)
+![Text styles add up on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/55/run.lisp.evidence/dec-vt100/sgr/sgr-attributes-combine--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7461,8 +7525,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes
@@ -7479,7 +7543,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/17/run.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.svg)
+![A text style stays on when the cursor moves on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/58/run.lisp.evidence/dec-vt100/sgr/sgr-persists-across-cursor-moves--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7527,8 +7591,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes
@@ -7544,7 +7608,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/11/run.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.svg)
+![Erasing leaves plain blanks, whatever the style on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/61/run.lisp.evidence/dec-vt100/sgr/erase-leaves-cells-unattributed--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -7592,8 +7656,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes
@@ -9049,7 +9113,7 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 **What you should see:** The title, the explanation and the form labels "Name:" and "City:" were written as protected text; the answers after them were written unprotected. Then the whole screen was selectively erased. Everything protected is still there and the answers are gone, so the two labels stand alone with nothing after the colons. If the answers "Ada Lovelace" and "London" are still visible, the terminal ignored the selective erase; if the screen is blank, it erased the protected text too.
 
-![Selective erase of the screen spares protected text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt220/erase/decsed-skips-protected-cells--demo.svg)
+![Selective erase of the screen spares protected text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/16/run.lisp.evidence/dec-vt220/erase/decsed-skips-protected-cells--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -9097,13 +9161,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: attribute expectations skipped: the grid backend reports no attributes
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: attribute expectations skipped: the grid backend reports no attributes
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: attribute expectations skipped: the grid backend reports no attributes
-- Note from test `dec-vt220/erase/decsed-skips-protected-cells#demo`: attribute expectations skipped: the grid backend reports no attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -9116,7 +9176,7 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 **What you should see:** Rows 6 and 7 each hold a protected label and an unprotected answer. Only row 6 was selectively erased. Row 6 must show just "Name:" and the protected "(required)" after the gap where the answer was; row 7 must still read "City: London", because erasing a line must not touch other lines. If "Ada Lovelace" is still on row 6, the erase did nothing; if "Name:" or "(required)" is gone, it erased protected text; if "London" is gone, it erased more than one line.
 
-![Selective erase of a line spares protected text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt220/erase/decsel-skips-protected-cells--demo.svg)
+![Selective erase of a line spares protected text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/32/run.lisp.evidence/dec-vt220/erase/decsel-skips-protected-cells--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -9164,13 +9224,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: attribute expectations skipped: the grid backend reports no attributes
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: attribute expectations skipped: the grid backend reports no attributes
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: attribute expectations skipped: the grid backend reports no attributes
-- Note from test `dec-vt220/erase/decsel-skips-protected-cells#demo`: attribute expectations skipped: the grid backend reports no attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -9246,7 +9302,7 @@ When a program saves the cursor, the terminal also remembers whether text writte
 
 **What you should see:** Two words were written after restoring a saved cursor: KEPT on row 6, where protection was on when the cursor was saved, and "gone" on row 8, where it was off. After a selective erase of both rows, row 6 must still read KEPT and row 8 must be empty. If KEPT vanished, restoring the cursor did not bring protection back; if "gone" is still there, restoring the cursor left protection switched on.
 
-![Saving the cursor also saves whether new text is protected on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt220/erase/decsc-saves-protection-state--demo.svg)
+![Saving the cursor also saves whether new text is protected on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/35/run.lisp.evidence/dec-vt220/erase/decsc-saves-protection-state--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -9294,11 +9350,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt220/erase/decsc-saves-protection-state#protection-restored`: attribute expectations skipped: the grid backend reports no attributes
-- Note from test `dec-vt220/erase/decsc-saves-protection-state#demo`: attribute expectations skipped: the grid backend reports no attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -11068,64 +11122,26 @@ Terminals can switch to a line-drawing alphabet, in which letters such as q and 
 
 **What you should see:** Row 2 contains a small box top: the letters lqqk as they look while the line-drawing alphabet is on, before any reset. Rows 4 and 5 must both show the plain letters lqqk. Row 4 was typed after a soft reset that followed redefining the normal alphabet; row 5 after another soft reset that followed switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 4 or row 5 instead.
 
-![A soft reset brings back ordinary letters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt220/reset/decstr-resets-character-sets--demo-before-reset.svg)
-
-*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
-
-![A soft reset brings back ordinary letters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt220/reset/decstr-resets-character-sets--demo-after-reset.svg)
+![A soft reset brings back ordinary letters on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/44/run.lisp.evidence/dec-vt220/reset/decstr-resets-character-sets--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
 <details><summary>The screen as text (test demo)</summary>
 
 ```
-24 rows x 80 columns; cursor at row 6, column 26
+24 rows x 80 columns; cursor at row 5, column 5
 +--------------------------------------------------------------------------------+
 |A soft reset brings back ordinary letters                                       |
+|With line drawing on, lqqk draws ┌──┐. Rows 4 and 5: lqqk typed after a reset.  |
 |                                                                                |
-|The line-drawing alphabet turns the letters lqqk into the top of a box:         |
-|                                                                                |
-|                                                                                |
-|Line drawing on:     ┌──┐                                                       |
-|                                                                                |
+|┌──┐                                                                            |
+|┌──┐                                                                            |
 |                                                                                |
 |                                                                                |
 |                                                                                |
 |                                                                                |
 |                                                                                |
 |                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
-
-</details>
-
-<details><summary>The screen as text (test demo)</summary>
-
-```
-24 rows x 80 columns; cursor at row 13, column 1
-+--------------------------------------------------------------------------------+
-|A soft reset brings back ordinary letters                                       |
-|                                                                                |
-|The line-drawing alphabet turns the letters lqqk into the top of a box:         |
-|                                                                                |
-|                                                                                |
-|Line drawing on:     ┌──┐                                                       |
-|                                                                                |
-|After a soft reset:  ┌──┐                                                       |
-|A±▒␋┼, ⎺┼ ⎼⎺┬ 9:     ┌──┐                                                       |
-|                                                                                |
-|R⎺┬⎽ 8 ▒┼␍ 9 └┤⎽├ ␊┼␍ ␋┼ ├␤␊ ⎻┌▒␋┼ ┌␊├├␊⎼⎽ ┌──┐, ┼⎺├ ␋┼ ␉⎺│ ⎻␋␊␌␊⎽.             |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -11148,7 +11164,7 @@ Terminals can switch to a line-drawing alphabet, in which letters such as q and 
 
 - Test *g0-designation*: expected row 3 to read “qx”; row 3 read “─│”
 - Test *locking-shift*: expected row 3 to read “qx”; row 3 read “─│”
-- Test *demo*: expected row 8 to read “After a soft reset:  lqqk”; row 8 read “After a soft reset:  ┌──┐”; expected row 9 to read “Again, on row 9:     lqqk”; row 9 read “A±▒␋┼, ⎺┼ ⎼⎺┬ 9:     ┌──┐”
+- Test *demo*: expected row 4 to read “lqqk”; row 4 read “┌──┐”; expected row 5 to read “lqqk”; row 5 read “┌──┐”
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -11158,16 +11174,13 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt220/reset/decstr-resets-character-sets#g0-designation`: Readback: screen grid
 - Note from test `dec-vt220/reset/decstr-resets-character-sets#locking-shift`: Readback: screen grid
 - Note from test `dec-vt220/reset/decstr-resets-character-sets#demo`: Readback: screen grid
-- Picture check for snapshot before-reset: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot before-reset: visual-unconfirmed (capture has no reviewed regression comparison).
-- Picture check for snapshot after-reset: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot after-reset: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -14073,7 +14086,7 @@ A program can ask the terminal to copy a rectangular block of the screen to anot
 
 **What you should see:** Two identical small boxes, each a frame of + - and | around the letters ABCDE: the one on the left was drawn, the one on the right was copied from it onto a patch of dots. No dots may remain on the right. If the copy did not happen, the right side still shows three rows of dots; if it landed in the wrong place, the dots show around a misplaced box.
 
-![Copying a block of text to another place on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/rectangles/deccra-copies-rectangle--demo.svg)
+![Copying a block of text to another place on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/8/run.lisp.evidence/dec-vt420/rectangles/deccra-copies-rectangle--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14124,8 +14137,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -14139,7 +14152,7 @@ A program can ask the terminal to fill a rectangular block of the screen with on
 
 **What you should see:** A frame of + - and | characters is filled solid with # signs, from edge to edge and top to bottom. Before the fill, the inside of the frame held rows of dots; any dot still visible, or # signs outside the frame, means the fill missed its rectangle.
 
-![Filling a block of the screen with one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/rectangles/decfra-fills-rectangle--demo.svg)
+![Filling a block of the screen with one character on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/10/run.lisp.evidence/dec-vt420/rectangles/decfra-fills-rectangle--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14190,8 +14203,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -14205,7 +14218,7 @@ A program can blank out a rectangular block of the screen, such as the inside of
 
 **What you should see:** A hollow frame of # signs: a solid block of # signs, 41 columns wide and 5 rows high, was drawn and its middle then erased, so a border of # signs ten columns thick at the sides and one row deep at the top and bottom surrounds a blank middle. If the erase did not happen, the block is still solid; if it hit the wrong place, the blank part is off centre or the border is broken.
 
-![Erasing a block of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/rectangles/decera-erases-rectangle--demo.svg)
+![Erasing a block of the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/12/run.lisp.evidence/dec-vt420/rectangles/decera-erases-rectangle--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14256,8 +14269,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -14271,7 +14284,7 @@ Text can be marked as protected when it is written. A selective block erase then
 
 **What you should see:** Row 8 shows only the words THESE WORDS WERE PROTECTED; the rows of x's on rows 8 and 10 have been erased. The words were written as protected text between unprotected x's, and the whole area was then selectively erased. If the protected words are gone too, protection was ignored; if x's remain, the erase did not happen.
 
-![Erasing a block but keeping protected text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004326Z-c3a7/dec-vt420.lisp.evidence/dec-vt420/rectangles/decsera-skips-protected-cells--demo.svg)
+![Erasing a block but keeping protected text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/18/run.lisp.evidence/dec-vt420/rectangles/decsera-skips-protected-cells--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14322,11 +14335,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004326Z-c3a7`, reference run, recorded 2026-11-19T00:43:26Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
-- Note from test `dec-vt420/rectangles/decsera-skips-protected-cells#selective`: attribute expectations skipped: the grid backend reports no attributes
-- Note from test `dec-vt420/rectangles/decsera-skips-protected-cells#demo`: attribute expectations skipped: the grid backend reports no attributes
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -14341,7 +14352,7 @@ A program can make text that is already on the screen bold, underlined, blinking
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Highlighting a block of text that is already on the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/21/run.lisp.evidence/dec-vt420/rectangles/deccara-changes-attributes--demo.svg)
+![Highlighting a block of text that is already on the screen on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/22/run.lisp.evidence/dec-vt420/rectangles/deccara-changes-attributes--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14394,8 +14405,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen grid attributes
@@ -14415,7 +14426,7 @@ A program can flip an effect such as bold or reverse video over a block of the s
 
 No pixel animation available; drawn by ttest. Animation unobservable; cell attributes are unavailable.
 
-![Flipping highlighting on and off over a block of text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/24/run.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.svg)
+![Flipping highlighting on and off over a block of text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/25/run.lisp.evidence/dec-vt420/rectangles/decrara-reverses-attributes--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14467,8 +14478,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen grid attributes
@@ -14485,7 +14496,7 @@ When a program highlights a block of text that is already on the screen, it can 
 
 **What you should see:** Two blocks of three rows of letters, the left one higher up than the right one. In the left block a rectangle in the middle, the same width on all three rows, is in reverse video. In the right block the reverse video starts in the middle of the first row, covers the whole second row, and stops in the middle of the third row, like a selected passage. If both blocks show a rectangle, or both a passage, the choice was ignored.
 
-![Highlighting a rectangle or a run of text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213734Z-792e/run.lisp.evidence/instances/1/27/run.lisp.evidence/dec-vt420/rectangles/decsace-selects-rectangle-or-stream--demo.svg)
+![Highlighting a rectangle or a run of text on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T060347Z-aa68/run.lisp.evidence/instances/1/28/run.lisp.evidence/dec-vt420/rectangles/decsace-selects-rectangle-or-stream--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -14537,8 +14548,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T213734Z-792e`, primary cold run of a paired acquisition, recorded 2026-11-28T21:37:34Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
+- Run `2026-12-01T060347Z-aa68`, primary cold run of a paired acquisition, recorded 2026-12-01T06:03:47Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Readback: screen grid attributes
 - Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Readback: screen grid attributes
@@ -14900,12 +14911,12 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 71.8% (130/181) | 83.0% (181/218) | 218 | 130 | 42 | 0 | 9 | 37 | 0 | 0 |
+| dec-vt420 | 72.0% (131/182) | 83.1% (182/219) | 219 | 131 | 42 | 0 | 9 | 37 | 0 | 0 |
 | dec-vt420 (own) | 42.9% (12/28) | 77.8% (28/36) | 36 | 12 | 14 | 0 | 2 | 8 | 0 | 0 |
 | dec-vt320 (own) | — (4/8, n<10) | 42.1% (8/19) | 19 | 4 | 2 | 0 | 2 | 11 | 0 | 0 |
 | dec-vt220 (own) | 42.3% (11/26) | 81.3% (26/32) | 32 | 11 | 12 | 0 | 3 | 6 | 0 | 0 |
 | dec-vt102 (own) | 90% (9/10) | 66.7% (10/15) | 15 | 9 | 1 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | 88.2% (45/51) | 91.1% (51/56) | 56 | 45 | 5 | 0 | 1 | 5 | 0 | 0 |
+| dec-vt100 (own) | 88.5% (46/52) | 91.2% (52/57) | 57 | 46 | 5 | 0 | 1 | 5 | 0 | 0 |
 | ecma-48 (own) | 97.6% (41/42) | 100% (42/42) | 42 | 41 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
@@ -14914,11 +14925,11 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 85.1% (97/114) | 90.5% (114/126) | 126 | 97 | 15 | 0 | 2 | 12 | 0 | 0 |
+| L1 dec-vt102 | 85.2% (98/115) | 90.6% (115/127) | 127 | 98 | 15 | 0 | 2 | 12 | 0 | 0 |
 | L2 dec-vt220 | 48.3% (14/29) | 82.9% (29/35) | 35 | 14 | 12 | 0 | 3 | 6 | 0 | 0 |
 | L3 dec-vt320 (not claimed on the wire) | — (4/8, n<10) | 40% (8/20) | 20 | 4 | 2 | 0 | 2 | 12 | 0 | 0 |
 | L4 dec-vt420 (not claimed on the wire) | 50% (15/30) | 81.1% (30/37) | 37 | 15 | 13 | 0 | 2 | 7 | 0 | 0 |
-| cumulative L1–L4 | 71.8% (130/181) | 83.0% (181/218) | 218 | 130 | 42 | 0 | 9 | 37 | 0 | 0 |
+| cumulative L1–L4 | 72.0% (131/182) | 83.1% (182/219) | 219 | 131 | 42 | 0 | 9 | 37 | 0 | 0 |
 
 ### Verified-only set
 
@@ -14945,7 +14956,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-28T213734Z-792e`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- Run `2026-12-01T060347Z-aa68`: primary cold run of a paired acquisition · no level limit · 22 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`
@@ -14960,7 +14971,22 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- Run `2026-11-19T004326Z-c3a7`: reference run · no level limit · 210 behaviours
+- Run `2026-11-28T213734Z-792e`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;22c`
+- secondary device attributes (DA2): `>1;0;0c`
+- version (XTVERSION): `libghostty`
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- Run `2026-11-19T004326Z-c3a7`: reference run · no level limit · 196 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`

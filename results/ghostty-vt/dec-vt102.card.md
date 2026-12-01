@@ -2,15 +2,15 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results recorded outcomes for 127 behaviours: 98 pass, 15 fail, 2 unsupported, 12 unobservable.
+The newest results recorded outcomes for 128 behaviours: 99 pass, 15 fail, 2 unsupported, 12 unobservable.
 
-<sub>Verification of the rules themselves: 108 awaiting re-verification; 19 draft.</sub>
+<sub>Verification of the rules themselves: 108 awaiting re-verification; 20 draft.</sub>
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt102`</sub>
 
 Scope: cross-check only; this terminal does not declare this claim.
 
-This card covers 125 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 4 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 127 recorded outcomes in all, including 2 for behaviours outside this standard.
+This card covers 126 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../library/README.md#dec-vt102). The other 3 have not been run on libghostty-vt, Ghostty's terminal library (no window) for this card. The card has 128 recorded outcomes in all, including 2 for behaviours outside this standard.
 
 ## Summary
 
@@ -112,6 +112,7 @@ This card covers 125 of the 129 behaviours in [DEC VT102 (DEC Level 1)](../../li
 | ✅ pass | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
 | ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
+| ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
 | ✅ pass | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region) | The smallest scrolling region a DEC terminal accepts is two rows. |
 | ✅ pass | [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. |
 | ✅ pass | [Index: moving down one row](#dec-vt100-scroll-ind-moves-down-one-line) | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. |
@@ -1544,7 +1545,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-11-28T213145Z-65c9/run.lisp.evidence/instances/1/4/run.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
+![Asking the terminal where the cursor is on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T055221Z-53f7/run.lisp.evidence/instances/1/4/run.lisp.evidence/ecma-48/reports/cpr-reply--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -1592,8 +1593,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T213145Z-65c9`, primary cold run of a paired acquisition, recorded 2026-11-28T21:31:45Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `ec5a8ec463165ac3c983449b3a5f4231c193a7c5`
+- Run `2026-12-01T055221Z-53f7`, primary cold run of a paired acquisition, recorded 2026-12-01T05:52:21Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -3173,7 +3174,7 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What you should see:** The letters A, B and C cover the dots at row 5, column 20; row 12, column 40; and row 18, column 70. Each was written after a VT52 jump to that position. When the jump is ignored, the letters appear one after another wherever the cursor was, and stray punctuation characters may appear too.
 
-![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
+![The VT52 jump to a row and column on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T055221Z-53f7/run.lisp.evidence/instances/1/18/run.lisp.evidence/dec-vt52/cursor/esc-y-addresses-line-and-column--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3226,8 +3227,8 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T055221Z-53f7`, primary cold run of a paired acquisition, recorded 2026-12-01T05:52:21Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#middle`: reprobed after DECSCL: level 2
 - Note from test `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces`: reprobed after DECSCL: level 2
@@ -3790,7 +3791,7 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
+![The British character set shows a pound sign for # on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T055221Z-53f7/run.lisp.evidence/instances/1/8/run.lisp.evidence/dec-vt100/charset/scs-uk-set-shows-pound--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -3802,9 +3803,9 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 |The British character set shows a pound sign for #                              |
 |                                                                                |
 |The next line was written with the British (United Kingdom) set selected,       |
-|using # for the pound sign. It should read: Price: (pound sign)5                |
+|using # for the pound sign. It should read: (pound sign)1ABC                    |
 |                                                                                |
-|Price: £5   (ABC unchanged)                                                     |
+|£1ABC                                                                           |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -3838,8 +3839,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T055221Z-53f7`, primary cold run of a paired acquisition, recorded 2026-12-01T05:52:21Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: screen grid
 - Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: screen grid
@@ -6040,7 +6041,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.svg)
+![Cursor reports inside a scrolling region (origin mode) on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T055221Z-53f7/run.lisp.evidence/instances/1/12/run.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6088,8 +6089,8 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T055221Z-53f7`, primary cold run of a paired acquisition, recorded 2026-12-01T05:52:21Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -6427,7 +6428,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on libghostty-vt, Ghostty's terminal library (no window) (test demo)](references/2026-11-19T004310Z-7532/dec-vt102.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.svg)
+![Setting a scrolling region sends the cursor home on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T055221Z-53f7/run.lisp.evidence/instances/1/6/run.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.svg)
 
 *Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
 
@@ -6437,10 +6438,10 @@ A program can set aside a band of rows as a scrolling region, so that only those
 24 rows x 80 columns; cursor at row 16, column 1
 +--------------------------------------------------------------------------------+
 |H  Setting a scrolling region sends the cursor home                             |
-|^ H belongs on this dot: the first region was set from near the bottom          |
+|^ H belongs on this dot: the region was set from near the bottom                |
 |                                                                                |
 |======================= scrolling region: rows 5 to 10 =======================  |
-|O  <- O belongs here: the region was set again with origin mode on              |
+|                                                                                |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -6448,7 +6449,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 |                                                                                |
 |======================= end of the scrolling region ==========================  |
 |                                                                                |
-|Before each region was set, the cursor was near the bottom-right corner.        |
+|Before the region was set, the cursor was near the bottom-right corner.         |
 |                                                                                |
 |                                                                                |
 |                                                                                |
@@ -6471,12 +6472,75 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-19T004310Z-7532`, reference run, recorded 2026-11-19T00:43:10Z.
-- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `2a71e93659d214ab482bdb508ce48159185eabf9`
+- Run `2026-12-01T055221Z-53f7`, primary cold run of a paired acquisition, recorded 2026-12-01T05:52:21Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
+- Legacy capture: rendering environment unpinned.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode"></a>
+
+## ✅ Setting a scrolling region with origin mode on sends the cursor to the top of the region
+
+Origin mode makes the screen act as if it started at the top of the scrolling region. Setting the region while it is on puts the cursor at the top-left of the region, and the terminal's cursor report then counts rows from the top of the region, so the cursor reads as row 1, column 1 even though it sits on a lower row of the screen.
+
+**What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
+
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region on libghostty-vt, Ghostty's terminal library (no window) (test demo)](pairs/2026-12-01T055221Z-53f7/run.lisp.evidence/instances/1/14/run.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode--demo.svg)
+
+*Drawn by ttest from the terminal's screen contents (there is no window), not a screenshot.*
+
+<details><summary>The screen as text (test demo)</summary>
+
+```
+24 rows x 80 columns; cursor at row 16, column 1
++--------------------------------------------------------------------------------+
+|Setting a scrolling region with origin mode on                                  |
+|                                                                                |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|O  <- O belongs here: the region was set with origin mode on                    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|Before the region was set, the cursor was near the bottom-right corner.         |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
+```
+
+</details>
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
+
+<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-01T055221Z-53f7`, primary cold run of a paired acquisition, recorded 2026-12-01T05:52:21Z.
+- Terminal `ghostty-vt 0.1.0-unstable-2026-08-06` · backend `ghostty-vt` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `3f35c94c808858ea06cc6a864a9ca3253c1191e0`
 - Legacy capture: rendering environment unpinned.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -8516,9 +8580,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | 85.2% (98/115) | 90.6% (115/127) | 127 | 98 | 15 | 0 | 2 | 12 | 0 | 0 |
+| dec-vt102 | 85.3% (99/116) | 90.6% (116/128) | 128 | 99 | 15 | 0 | 2 | 12 | 0 | 0 |
 | dec-vt102 (own) | 81.8% (9/11) | 68.8% (11/16) | 16 | 9 | 2 | 0 | 0 | 5 | 0 | 0 |
-| dec-vt100 (own) | 88.2% (45/51) | 91.1% (51/56) | 56 | 45 | 5 | 0 | 1 | 5 | 0 | 0 |
+| dec-vt100 (own) | 88.5% (46/52) | 91.2% (52/57) | 57 | 46 | 5 | 0 | 1 | 5 | 0 | 0 |
 | ecma-48 (own) | 97.3% (36/37) | 100% (37/37) | 37 | 36 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
@@ -8527,9 +8591,9 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 85.1% (97/114) | 90.5% (114/126) | 126 | 97 | 15 | 0 | 2 | 12 | 0 | 0 |
+| L1 dec-vt102 | 85.2% (98/115) | 90.6% (115/127) | 127 | 98 | 15 | 0 | 2 | 12 | 0 | 0 |
 | L2 dec-vt220 | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L2 | 85.2% (98/115) | 90.6% (115/127) | 127 | 98 | 15 | 0 | 2 | 12 | 0 | 0 |
+| cumulative L1–L2 | 85.3% (99/116) | 90.6% (116/128) | 128 | 99 | 15 | 0 | 2 | 12 | 0 | 0 |
 
 ### Verified-only set
 
@@ -8554,7 +8618,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-28T213145Z-65c9`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-01T055221Z-53f7`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`
@@ -8569,7 +8633,22 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- Run `2026-11-19T004310Z-7532`: reference run · no level limit · 120 behaviours
+- Run `2026-11-28T213145Z-65c9`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- device attributes (DA1): `?62;22c`
+- secondary device attributes (DA2): `>1;0;0c`
+- version (XTVERSION): `libghostty`
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- ttest reads the screen contents straight from the terminal library, so screen-content checks need no report from the terminal.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- Run `2026-11-19T004310Z-7532`: reference run · no level limit · 116 behaviours
 - device attributes (DA1): `?62;22c`
 - secondary device attributes (DA2): `>1;0;0c`
 - version (XTVERSION): `libghostty`
