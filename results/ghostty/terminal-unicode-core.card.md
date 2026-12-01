@@ -123,7 +123,7 @@ With the cluster switch on, an accented a is drawn and the cursor is moved back 
 
 **What you should see:** A single B should appear at row 10 column 10, below ruler position 0, without the old accent. The cursor should end at row 10 column 11.
 
-![Moving back replaces a cluster instead of extending it on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-20T191011Z-358f/run.lisp.evidence/2026-11-20T191011Z-358f/1/8/captures/terminal-unicode-core-width-overwrite--demo.png)
+![Moving back replaces a cluster instead of extending it on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T140551Z-1425/run.lisp.evidence/2026-12-01T140551Z-1425/1/2/captures/terminal-unicode-core-width-overwrite--demo.png)
 
 **Why this could not be scored**
 
@@ -140,9 +140,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-20T191011Z-358f`, primary cold run of a paired acquisition, recorded 2026-11-20T19:10:11Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `fb15ffbb33a5f3fae8afcbb73449ec4a941aea3f`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment ba2551bfd37ba87ce459e69b3f227fa1fe7d2a8cb3b62e986b7401b561763c4b.
+- Run `2026-12-01T140551Z-1425`, primary cold run of a paired acquisition, recorded 2026-12-01T14:05:51Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
 - Note from test `terminal-unicode-core/width/overwrite#scored`: no route: needs one of :grid
 - Note from test `terminal-unicode-core/width/overwrite#demo`: no route: needs one of :grid
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -269,7 +269,24 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-20T191011Z-358f`: primary cold run of a paired acquisition · no level limit · 7 behaviours
+- Run `2026-12-01T140551Z-1425`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?62;22;52c`
+- secondary device attributes (DA2): `>1;10;0c`
+- version (XTVERSION): `ghostty 1.4.0`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-11-20T191011Z-358f`: primary cold run of a paired acquisition · no level limit · 6 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

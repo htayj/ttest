@@ -30,22 +30,29 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-*No screenshot was captured for this behaviour in this run.*
+![Closing a link twice leaves ordinary text on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T135042Z-18dc/run.lisp.evidence/2026-12-01T135042Z-18dc/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
 
 **Why this could not be scored**
 
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
 - Test *scored*: the test could not read the link attached to the cell
+- Test *demo*: the test could not read the link attached to the cell
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/close-already-closed/README.md)
 
-<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#scored` ❔</sub>
+<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#scored` ❔, `osc8-hyperlinks/cells/close-already-closed#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T102224Z-ea23`, primary cold run of a paired acquisition, recorded 2026-11-17T10:22:24Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+- Run `2026-12-01T135042Z-18dc`, primary cold run of a paired acquisition, recorded 2026-12-01T13:50:42Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a80bdd1e563941f71665a0d8608f8d28841e0223244455ab225c6a86166194da.
 - Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: cell hyperlink metadata is unavailable
+- Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -57,25 +64,27 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T205203Z-2671/run.lisp.evidence/2026-11-16T205203Z-2671/1/1/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+![Switching directly to a different link on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T135042Z-18dc/run.lisp.evidence/2026-12-01T135042Z-18dc/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
+- Test *scored*: the test could not read the link attached to the cell
 - Test *demo*: the test could not read the link attached to the cell
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/direct-switch-changes-target/README.md)
 
-<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#scored` ❔, `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T205203Z-2671`, primary cold run of a paired acquisition, recorded 2026-11-16T20:52:03Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-01T135042Z-18dc`, primary cold run of a paired acquisition, recorded 2026-12-01T13:50:42Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a80bdd1e563941f71665a0d8608f8d28841e0223244455ab225c6a86166194da.
+- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -89,25 +98,27 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T205231Z-4986/run.lisp.evidence/2026-11-16T205231Z-4986/1/1/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+![A link stops before the next letter on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T135042Z-18dc/run.lisp.evidence/2026-12-01T135042Z-18dc/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
+- Test *scored*: the test could not read the link attached to the cell
 - Test *demo*: the test could not read the link attached to the cell
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor/README.md)
 
-<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` ❔, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T205231Z-4986`, primary cold run of a paired acquisition, recorded 2026-11-16T20:52:31Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-01T135042Z-18dc`, primary cold run of a paired acquisition, recorded 2026-12-01T13:50:42Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a80bdd1e563941f71665a0d8608f8d28841e0223244455ab225c6a86166194da.
+- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -121,25 +132,27 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on Alacritty in an isolated X11 window (test demo)](pairs/2026-11-16T205229Z-1f9c/run.lisp.evidence/2026-11-16T205229Z-1f9c/1/1/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+![Replacing a letter removes its old link on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T135042Z-18dc/run.lisp.evidence/2026-12-01T135042Z-18dc/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
+- Test *scored*: the test could not read the link attached to the cell
 - Test *demo*: the test could not read the link attached to the cell
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/overwrite-clears-link/README.md)
 
-<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#scored` ❔, `osc8-hyperlinks/cells/overwrite-clears-link#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T205229Z-1f9c`, primary cold run of a paired acquisition, recorded 2026-11-16T20:52:29Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9318f6762217a6a71c7bce79f7de0dd27cc0a6bb51305744ccbc4ad096dbdd1e.
+- Run `2026-12-01T135042Z-18dc`, primary cold run of a paired acquisition, recorded 2026-12-01T13:50:42Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a80bdd1e563941f71665a0d8608f8d28841e0223244455ab225c6a86166194da.
+- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -153,22 +166,29 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-*No screenshot was captured for this behaviour in this run.*
+![Link instructions stay invisible on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T135042Z-18dc/run.lisp.evidence/2026-12-01T135042Z-18dc/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
 
 **Why this could not be scored**
 
+The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+
 - Test *scored*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/parser/st-keeps-control-text-invisible/README.md)
 
-<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ❔</sub>
+<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ❔, `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T102019Z-a33b`, primary cold run of a paired acquisition, recorded 2026-11-17T10:20:19Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+- Run `2026-12-01T135042Z-18dc`, primary cold run of a paired acquisition, recorded 2026-12-01T13:50:42Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a80bdd1e563941f71665a0d8608f8d28841e0223244455ab225c6a86166194da.
 - Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -208,71 +228,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T102224Z-ea23`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-17T102019Z-a33b`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T205231Z-4986`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T205229Z-1f9c`: primary cold run of a paired acquisition · no level limit · 1 behaviour
-- device attributes (DA1): `?6c`
-- secondary device attributes (DA2): `>0;2600;1c`
-- version (XTVERSION): —
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 1
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:unanswered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `nil`
-- screen checksum (DECRQCRA): `:unanswered`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, so mode checks were read back directly.
-- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- Run `2026-11-16T205203Z-2671`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-01T135042Z-18dc`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —

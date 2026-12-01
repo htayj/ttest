@@ -149,7 +149,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | kitty in an isolated X11 window | [kitty graphics](../results/kitty/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 7 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 7 of 7 passed (too few for a percentage) |
 | kitty in an isolated X11 window | [sync output](../results/kitty/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | kitty in an isolated X11 window | [in-band resize](../results/kitty/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
-| kitty in an isolated X11 window | [hyperlinks](../results/kitty/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 5 | 0 of 5 (0%) | none passed or failed yet | no verified behaviours yet |
+| kitty in an isolated X11 window | [hyperlinks](../results/kitty/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | kitty in an isolated X11 window | [wcwidth](../results/kitty/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 3 of 12 passed (25%) | no verified behaviours yet |
 | kitty in an isolated X11 window | [Unicode core](../results/kitty/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | Rio in an isolated X11 window | [kitty keyboard](../results/rio/kitty-keyboard-protocol.card.md) | 39 | 1 | 0 | 4 | 34 of 38 (89.5%) | 23 of 34 passed (67.6%) | measured 23 of 24 (95.8%); 22 of 23 passed (95.7%) |
@@ -183,7 +183,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | WezTerm in an isolated X11 window | [kitty graphics](../results/wezterm/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 2 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 1 of 7 passed (too few for a percentage) |
 | WezTerm in an isolated X11 window | [sync output](../results/wezterm/synchronized-output-2026.card.md) | 3 | 0 | 1 | 2 | 0 of 3 (0%) | none passed or failed yet | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [in-band resize](../results/wezterm/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
-| WezTerm in an isolated X11 window | [hyperlinks](../results/wezterm/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 5 | 0 of 5 (0%) | none passed or failed yet | no verified behaviours yet |
+| WezTerm in an isolated X11 window | [hyperlinks](../results/wezterm/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 5 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [wcwidth](../results/wezterm/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 10 of 12 passed (83.3%) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [Unicode core](../results/wezterm/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | WezTerm with the kitty keyboard protocol turned on | [kitty keyboard](../results/wezterm-kitty-keyboard/kitty-keyboard-protocol.card.md) | 39 | 0 | 22 | 0 | 17 of 39 (43.6%) | 2 of 17 passed (11.8%) | measured 5 of 24 (20.8%); 2 of 5 passed (too few for a percentage) |
@@ -197,7 +197,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | Native xterm in an isolated X11 window | [kitty graphics](../results/xterm/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | Native xterm in an isolated X11 window | [sync output](../results/xterm/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [in-band resize](../results/xterm/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
-| Native xterm in an isolated X11 window | [hyperlinks](../results/xterm/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 4 | 1 of 5 (20%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
+| Native xterm in an isolated X11 window | [hyperlinks](../results/xterm/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 1 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [wcwidth](../results/xterm/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 4 of 12 passed (33.3%) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [Unicode core](../results/xterm/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT102 | [ECMA-48](../results/xterm-102/ecma-48.card.md) | 51 | 0 | 0 | 15 | 36 of 51 (70.6%) | 36 of 36 passed (100%) | no verified behaviours yet |
@@ -272,7 +272,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | xterm acting as a VT420 | [kitty graphics](../results/xterm-420/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a VT420 | [sync output](../results/xterm-420/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT420 | [in-band resize](../results/xterm-420/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
-| xterm acting as a VT420 | [hyperlinks](../results/xterm-420/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 4 | 1 of 5 (20%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
+| xterm acting as a VT420 | [hyperlinks](../results/xterm-420/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 1 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT420 | [wcwidth](../results/xterm-420/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 8 of 12 passed (66.7%) | no verified behaviours yet |
 | xterm acting as a VT420 | [Unicode core](../results/xterm-420/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT520 | [ECMA-48](../results/xterm-520/ecma-48.card.md) | 51 | 0 | 0 | 0 | 51 of 51 (100%) | 51 of 51 passed (100%) | no verified behaviours yet |
@@ -284,7 +284,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | xterm acting as a VT520 | [kitty graphics](../results/xterm-520/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a VT520 | [sync output](../results/xterm-520/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT520 | [in-band resize](../results/xterm-520/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
-| xterm acting as a VT520 | [hyperlinks](../results/xterm-520/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 4 | 1 of 5 (20%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
+| xterm acting as a VT520 | [hyperlinks](../results/xterm-520/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 1 of 5 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a VT520 | [wcwidth](../results/xterm-520/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 8 of 12 passed (66.7%) | no verified behaviours yet |
 | xterm acting as a VT520 | [Unicode core](../results/xterm-520/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a colour VT525 | [ECMA-48](../results/xterm-525/ecma-48.card.md) | 51 | 0 | 50 | 0 | 1 of 51 (2.0%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
@@ -296,7 +296,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | xterm acting as a colour VT525 | [kitty graphics](../results/xterm-525/kitty-graphics-protocol.card.md) | 8 | 0 | 0 | 0 | 8 of 8 (100%) | 0 of 8 passed (too few for a percentage) | measured 7 of 7 (100%); 0 of 7 passed (too few for a percentage) |
 | xterm acting as a colour VT525 | [sync output](../results/xterm-525/synchronized-output-2026.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 0 of 3 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a colour VT525 | [in-band resize](../results/xterm-525/in-band-resize-2048.card.md) | 5 | 0 | 0 | 0 | 5 of 5 (100%) | 0 of 5 passed (too few for a percentage) | no verified behaviours yet |
-| xterm acting as a colour VT525 | [hyperlinks](../results/xterm-525/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 5 | 0 of 5 (0%) | none passed or failed yet | no verified behaviours yet |
+| xterm acting as a colour VT525 | [hyperlinks](../results/xterm-525/osc8-hyperlinks.card.md) | 5 | 0 | 0 | 1 | 4 of 5 (80%) | 0 of 4 passed (too few for a percentage) | no verified behaviours yet |
 | xterm acting as a colour VT525 | [wcwidth](../results/xterm-525/wcwidth-spec.card.md) | 12 | 0 | 0 | 0 | 12 of 12 (100%) | 8 of 12 passed (66.7%) | no verified behaviours yet |
 | xterm acting as a colour VT525 | [Unicode core](../results/xterm-525/terminal-unicode-core.card.md) | 7 | 0 | 0 | 0 | 7 of 7 (100%) | 0 of 7 passed (too few for a percentage) | no verified behaviours yet |
 

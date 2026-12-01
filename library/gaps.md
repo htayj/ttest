@@ -12,7 +12,7 @@ Compared: Alacritty, common-term, contour, foot, Ghostty, kitty, rio, rxvt-unico
 - Terminal engines run without a window: libghostty-vt, Ghostty's terminal library (no window).
 - Emulators of hardware terminals: Genuine VT100 firmware (emulated).
 
-Disagreements: 96 behaviours in 8 groups.
+Disagreements: 100 behaviours in 9 groups.
 
 ## Core VT: the formal standards and the DEC terminals <sub>28 behaviours</sub>
 
@@ -128,6 +128,15 @@ Disagreements: 96 behaviours in 8 groups.
 | [Resizing the window sends its completed new size](in-band-resize-2048/reports/resize-completion-notifies/README.md)<br><sub>`in-band-resize-2048/reports/resize-completion-notifies`</sub> | [foot](../results/foot/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-completion-notifies), [Ghostty](../results/ghostty/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-completion-notifies), [kitty](../results/kitty/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-completion-notifies) | [Alacritty](../results/alacritty/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-completion-notifies), [common-term](../results/common-term/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-completion-notifies), [rxvt-unicode](../results/urxvt/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-completion-notifies), [WezTerm](../results/wezterm/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-completion-notifies), [xterm](../results/xterm/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-completion-notifies) |
 | [Turning size messages off stops automatic updates](in-band-resize-2048/reports/resize-reset-suppresses/README.md)<br><sub>`in-band-resize-2048/reports/resize-reset-suppresses`</sub> | [foot](../results/foot/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-reset-suppresses), [Ghostty](../results/ghostty/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-reset-suppresses), [kitty](../results/kitty/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-reset-suppresses) | [Alacritty](../results/alacritty/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-reset-suppresses), [common-term](../results/common-term/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-reset-suppresses), [rxvt-unicode](../results/urxvt/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-reset-suppresses), [WezTerm](../results/wezterm/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-reset-suppresses), [xterm](../results/xterm/in-band-resize-2048.card.md#in-band-resize-2048-reports-resize-reset-suppresses) |
 
+## OSC 8 hyperlinks <sub>4 behaviours</sub>
+
+| behaviour | passes | fails or lacks it |
+|---|---|---|
+| [Closing a link twice leaves ordinary text](osc8-hyperlinks/cells/close-already-closed/README.md)<br><sub>`osc8-hyperlinks/cells/close-already-closed`</sub> | [kitty](../results/kitty/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-close-already-closed), [WezTerm](../results/wezterm/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-close-already-closed) | [rxvt-unicode](../results/urxvt/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-close-already-closed) (not supported), [st](../results/st/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-close-already-closed) (not supported), [xterm](../results/xterm/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-close-already-closed) (not supported) |
+| [Switching directly to a different link](osc8-hyperlinks/cells/direct-switch-changes-target/README.md)<br><sub>`osc8-hyperlinks/cells/direct-switch-changes-target`</sub> | [kitty](../results/kitty/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-direct-switch-changes-target), [WezTerm](../results/wezterm/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-direct-switch-changes-target) | [rxvt-unicode](../results/urxvt/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-direct-switch-changes-target) (not supported), [st](../results/st/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-direct-switch-changes-target) (not supported), [xterm](../results/xterm/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-direct-switch-changes-target) (not supported) |
+| [A link stops before the next letter](osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor/README.md)<br><sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor`</sub> | [kitty](../results/kitty/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor), [WezTerm](../results/wezterm/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | [rxvt-unicode](../results/urxvt/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) (not supported), [st](../results/st/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) (not supported), [xterm](../results/xterm/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) (not supported) |
+| [Replacing a letter removes its old link](osc8-hyperlinks/cells/overwrite-clears-link/README.md)<br><sub>`osc8-hyperlinks/cells/overwrite-clears-link`</sub> | [kitty](../results/kitty/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-overwrite-clears-link), [WezTerm](../results/wezterm/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-overwrite-clears-link) | [rxvt-unicode](../results/urxvt/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-overwrite-clears-link) (not supported), [st](../results/st/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-overwrite-clears-link) (not supported), [xterm](../results/xterm/osc8-hyperlinks.card.md#osc8-hyperlinks-cells-overwrite-clears-link) (not supported) |
+
 ## Unicode character width <sub>17 behaviours</sub>
 
 | behaviour | passes | fails or lacks it |
@@ -155,6 +164,5 @@ Disagreements: 96 behaviours in 8 groups.
 In these groups at least two compared terminals have a counted result, and none of them disagree:
 
 - Bracketed paste (DECSET 2004) and xterm readline paste modes
-- OSC 8 hyperlinks
 
 See also: [overview](../README.md) · [behaviour library](README.md) · [test coverage](coverage.md)

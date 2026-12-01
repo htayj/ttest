@@ -2,7 +2,7 @@
 
 kitty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 5 behaviours: 5 unobservable.
+The newest results recorded outcomes for 5 behaviours: 5 pass.
 
 <sub>Verification of the rules themselves: 5 draft.</sub>
 
@@ -16,178 +16,143 @@ This card covers all 5 behaviours in [OSC 8 hyperlinks](../../library/README.md#
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X. |
-| ❔ unobservable | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting. |
-| ❔ unobservable | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it. |
-| ❔ unobservable | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. |
-| ❔ unobservable | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C. |
+| ✅ pass | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X. |
+| ✅ pass | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting. |
+| ✅ pass | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it. |
+| ✅ pass | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. |
+| ✅ pass | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C. |
 
 <a id="osc8-hyperlinks-cells-close-already-closed"></a>
 
-## ❔ Closing a link twice leaves ordinary text
+## ✅ Closing a link twice leaves ordinary text
 
 The demo closes the link setting twice, then prints X. X should be ordinary text, with no stored destination.
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T104642Z-db6c/run.lisp.evidence/2026-11-17T104642Z-db6c/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: the test could not read the link attached to the cell
-- Test *demo*: the test could not read the link attached to the cell
+![Closing a link twice leaves ordinary text on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/cells/close-already-closed/README.md)
 
-<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#scored` ❔, `osc8-hyperlinks/cells/close-already-closed#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#scored` ✅, `osc8-hyperlinks/cells/close-already-closed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T104642Z-db6c`, primary cold run of a paired acquisition, recorded 2026-11-17T10:46:42Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9378276076ec3d485f60bd54062638a59c8eaa6ba92a075f6eb9945178dce142.
-- Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-01T140852Z-ddd0`, primary cold run of a paired acquisition, recorded 2026-12-01T14:08:52Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment fb673e0afe2d62a1642f0d4005d3cdc96cc9d1a95092fc5dd10c8f227ea165af.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-direct-switch-changes-target"></a>
 
-## ❔ Switching directly to a different link
+## ✅ Switching directly to a different link
 
 The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T104642Z-db6c/run.lisp.evidence/2026-11-17T104642Z-db6c/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: the test could not read the link attached to the cell
-- Test *demo*: the test could not read the link attached to the cell
+![Switching directly to a different link on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/cells/direct-switch-changes-target/README.md)
 
-<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#scored` ❔, `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#scored` ✅, `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T104642Z-db6c`, primary cold run of a paired acquisition, recorded 2026-11-17T10:46:42Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9378276076ec3d485f60bd54062638a59c8eaa6ba92a075f6eb9945178dce142.
-- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-01T140852Z-ddd0`, primary cold run of a paired acquisition, recorded 2026-12-01T14:08:52Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment fb673e0afe2d62a1642f0d4005d3cdc96cc9d1a95092fc5dd10c8f227ea165af.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor"></a>
 
-## ❔ A link stops before the next letter
+## ✅ A link stops before the next letter
 
 The demo prints a linked A, closes the link setting, and prints B immediately next to it. A points to the reserved example address and B has no link.
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T104642Z-db6c/run.lisp.evidence/2026-11-17T104642Z-db6c/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: the test could not read the link attached to the cell
-- Test *demo*: the test could not read the link attached to the cell
+![A link stops before the next letter on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor/README.md)
 
-<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` ❔, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` ✅, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T104642Z-db6c`, primary cold run of a paired acquisition, recorded 2026-11-17T10:46:42Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9378276076ec3d485f60bd54062638a59c8eaa6ba92a075f6eb9945178dce142.
-- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-01T140852Z-ddd0`, primary cold run of a paired acquisition, recorded 2026-12-01T14:08:52Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment fb673e0afe2d62a1642f0d4005d3cdc96cc9d1a95092fc5dd10c8f227ea165af.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-overwrite-clears-link"></a>
 
-## ❔ Replacing a letter removes its old link
+## ✅ Replacing a letter removes its old link
 
 The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. B is left untouched.
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T104642Z-db6c/run.lisp.evidence/2026-11-17T104642Z-db6c/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: the test could not read the link attached to the cell
-- Test *demo*: the test could not read the link attached to the cell
+![Replacing a letter removes its old link on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/cells/overwrite-clears-link/README.md)
 
-<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#scored` ❔, `osc8-hyperlinks/cells/overwrite-clears-link#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#scored` ✅, `osc8-hyperlinks/cells/overwrite-clears-link#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T104642Z-db6c`, primary cold run of a paired acquisition, recorded 2026-11-17T10:46:42Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9378276076ec3d485f60bd54062638a59c8eaa6ba92a075f6eb9945178dce142.
-- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: cell hyperlink metadata is unavailable
-- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-01T140852Z-ddd0`, primary cold run of a paired acquisition, recorded 2026-12-01T14:08:52Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment fb673e0afe2d62a1642f0d4005d3cdc96cc9d1a95092fc5dd10c8f227ea165af.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-parser-st-keeps-control-text-invisible"></a>
 
-## ❔ Link instructions stay invisible
+## ✅ Link instructions stay invisible
 
 The demo writes A, asks for a link on B, then closes the link setting and writes C. The address and the invisible instructions must not appear as extra text, even if the terminal ignores the link request.
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on kitty in an isolated X11 window (test demo)](pairs/2026-11-17T104642Z-db6c/run.lisp.evidence/2026-11-17T104642Z-db6c/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *scored*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+![Link instructions stay invisible on kitty in an isolated X11 window (test demo)](pairs/2026-12-01T140852Z-ddd0/run.lisp.evidence/2026-12-01T140852Z-ddd0/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/parser/st-keeps-control-text-invisible/README.md)
 
-<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ❔, `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ❔</sub>
+<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ✅, `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T104642Z-db6c`, primary cold run of a paired acquisition, recorded 2026-11-17T10:46:42Z.
-- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 9378276076ec3d485f60bd54062638a59c8eaa6ba92a075f6eb9945178dce142.
-- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-01T140852Z-ddd0`, primary cold run of a paired acquisition, recorded 2026-12-01T14:08:52Z.
+- Terminal `kitty 0.50.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: KITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment fb673e0afe2d62a1642f0d4005d3cdc96cc9d1a95092fc5dd10c8f227ea165af.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -210,8 +175,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc8-hyperlinks | — | 0% (0/5) | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| osc8-hyperlinks (own) | — | 0% (0/5) | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
+| osc8-hyperlinks | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| osc8-hyperlinks (own) | — (5/5, n<10) | 100% (5/5) | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -228,7 +193,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T104642Z-db6c`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-01T140852Z-ddd0`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?62;52;c`
 - secondary device attributes (DA2): `>1;4000;50c`
 - version (XTVERSION): `kitty(0.50.0)`
@@ -239,10 +204,12 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `nil`
 - screen checksum (DECRQCRA): `:unanswered`
+- terminal's own screen copy: `:kitty`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- For the hyperlink checks ttest asked the terminal for a text copy of its own screen (kitty's remote-control command get-text, on a private socket of this instance). The copy carries the link stored on each cell. Before every read ttest wrote a fresh marker with its own link in the bottom-right corner, waited for the terminal to answer a query sent after it, and used the copy only if that marker and its link came back in place, so an old copy or another window's copy could not be used. The copy holds printable ASCII and links only; it does not show how a link looks on screen.
 
 </details>

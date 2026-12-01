@@ -30,7 +30,7 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115026Z-9428/run.lisp.evidence/2026-11-17T115026Z-9428/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
+![Closing a link twice leaves ordinary text on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T140150Z-a7f7/run.lisp.evidence/2026-12-01T140150Z-a7f7/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
 
 **Why this could not be scored**
 
@@ -47,9 +47,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T115026Z-9428`, primary cold run of a paired acquisition, recorded 2026-11-17T11:50:26Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
+- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
 - Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -64,7 +64,7 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115026Z-9428/run.lisp.evidence/2026-11-17T115026Z-9428/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+![Switching directly to a different link on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T140150Z-a7f7/run.lisp.evidence/2026-12-01T140150Z-a7f7/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
 
 **Why this could not be scored**
 
@@ -81,9 +81,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T115026Z-9428`, primary cold run of a paired acquisition, recorded 2026-11-17T11:50:26Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
+- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -98,7 +98,7 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115026Z-9428/run.lisp.evidence/2026-11-17T115026Z-9428/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+![A link stops before the next letter on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T140150Z-a7f7/run.lisp.evidence/2026-12-01T140150Z-a7f7/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
 
 **Why this could not be scored**
 
@@ -115,9 +115,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T115026Z-9428`, primary cold run of a paired acquisition, recorded 2026-11-17T11:50:26Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
+- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -132,7 +132,7 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115026Z-9428/run.lisp.evidence/2026-11-17T115026Z-9428/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+![Replacing a letter removes its old link on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T140150Z-a7f7/run.lisp.evidence/2026-12-01T140150Z-a7f7/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
 
 **Why this could not be scored**
 
@@ -149,9 +149,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T115026Z-9428`, primary cold run of a paired acquisition, recorded 2026-11-17T11:50:26Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
+- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -166,7 +166,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-11-17T115026Z-9428/run.lisp.evidence/2026-11-17T115026Z-9428/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
+![Link instructions stay invisible on Ghostty GUI in an isolated X11 window (test demo)](pairs/2026-12-01T140150Z-a7f7/run.lisp.evidence/2026-12-01T140150Z-a7f7/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -178,9 +178,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T115026Z-9428`, primary cold run of a paired acquisition, recorded 2026-11-17T11:50:26Z.
-- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment b2a7d27385bf8247be180796660598ea5458cb6d1be08b77889304858cb47158.
+- Run `2026-12-01T140150Z-a7f7`, primary cold run of a paired acquisition, recorded 2026-12-01T14:01:50Z.
+- Terminal `ghostty 1.4.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: GHOSTTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment 2f54174dfced0ecf6fc5c3b081176598b5b0ec7f3a1b9dec1c9b4c5fec6f6f00.
 - Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: Readback: screen checksum (DECRQCRA)
 - Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -223,7 +223,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T115026Z-9428`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-01T140150Z-a7f7`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?62;22;52c`
 - secondary device attributes (DA2): `>1;10;0c`
 - version (XTVERSION): `ghostty 1.4.0`

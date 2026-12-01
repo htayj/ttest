@@ -30,7 +30,7 @@ The demo closes the link setting twice, then prints X. X should be ordinary text
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134823Z-3699/run.lisp.evidence/2026-11-17T134823Z-3699/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
+![Closing a link twice leaves ordinary text on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
 
 **Why this could not be scored**
 
@@ -47,9 +47,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T134823Z-3699`, primary cold run of a paired acquisition, recorded 2026-11-17T13:48:23Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 8662a9b05e7b9be52310de39384ee4c8e838df113cbc5e2ff5f17867100a2228.
+- Run `2026-12-01T135622Z-646e`, primary cold run of a paired acquisition, recorded 2026-12-01T13:56:22Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 845f92aef5cd542148c7ee9e3d8b93ba7d8ed266ac075ca3bb9045d231392b6c.
 - Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -64,7 +64,7 @@ The demo prints A with one destination, changes directly to a second destination
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134823Z-3699/run.lisp.evidence/2026-11-17T134823Z-3699/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+![Switching directly to a different link on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
 
 **Why this could not be scored**
 
@@ -81,9 +81,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T134823Z-3699`, primary cold run of a paired acquisition, recorded 2026-11-17T13:48:23Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 8662a9b05e7b9be52310de39384ee4c8e838df113cbc5e2ff5f17867100a2228.
+- Run `2026-12-01T135622Z-646e`, primary cold run of a paired acquisition, recorded 2026-12-01T13:56:22Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 845f92aef5cd542148c7ee9e3d8b93ba7d8ed266ac075ca3bb9045d231392b6c.
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -98,7 +98,7 @@ The demo prints a linked A, closes the link setting, and prints B immediately ne
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134823Z-3699/run.lisp.evidence/2026-11-17T134823Z-3699/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+![A link stops before the next letter on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
 
 **Why this could not be scored**
 
@@ -115,9 +115,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T134823Z-3699`, primary cold run of a paired acquisition, recorded 2026-11-17T13:48:23Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 8662a9b05e7b9be52310de39384ee4c8e838df113cbc5e2ff5f17867100a2228.
+- Run `2026-12-01T135622Z-646e`, primary cold run of a paired acquisition, recorded 2026-12-01T13:56:22Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 845f92aef5cd542148c7ee9e3d8b93ba7d8ed266ac075ca3bb9045d231392b6c.
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -132,7 +132,7 @@ The demo paints linked AB, closes the link setting, moves back over A and replac
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134823Z-3699/run.lisp.evidence/2026-11-17T134823Z-3699/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+![Replacing a letter removes its old link on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
 
 **Why this could not be scored**
 
@@ -149,9 +149,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T134823Z-3699`, primary cold run of a paired acquisition, recorded 2026-11-17T13:48:23Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 8662a9b05e7b9be52310de39384ee4c8e838df113cbc5e2ff5f17867100a2228.
+- Run `2026-12-01T135622Z-646e`, primary cold run of a paired acquisition, recorded 2026-12-01T13:56:22Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 845f92aef5cd542148c7ee9e3d8b93ba7d8ed266ac075ca3bb9045d231392b6c.
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: cell hyperlink metadata is unavailable
 - Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -166,7 +166,7 @@ The demo writes A, asks for a link on B, then closes the link setting and writes
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on foot on an isolated Wayland display (test demo)](pairs/2026-11-17T134823Z-3699/run.lisp.evidence/2026-11-17T134823Z-3699/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
+![Link instructions stay invisible on foot on an isolated Wayland display (test demo)](pairs/2026-12-01T135622Z-646e/run.lisp.evidence/2026-12-01T135622Z-646e/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
 
 **Why this could not be scored**
 
@@ -183,9 +183,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T134823Z-3699`, primary cold run of a paired acquisition, recorded 2026-11-17T13:48:23Z.
-- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 8662a9b05e7b9be52310de39384ee4c8e838df113cbc5e2ff5f17867100a2228.
+- Run `2026-12-01T135622Z-646e`, primary cold run of a paired acquisition, recorded 2026-12-01T13:56:22Z.
+- Terminal `foot 1.28.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `bff5491505e027923a9441e818704991aac416fb`
+- Capture: FOOT; 12 pt; renderer CPU pixman; grid 24 × 80; crop 0 0 800 456; environment 845f92aef5cd542148c7ee9e3d8b93ba7d8ed266ac075ca3bb9045d231392b6c.
 - Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -228,7 +228,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T134823Z-3699`: primary cold run of a paired acquisition · no level limit · 5 behaviours
+- Run `2026-12-01T135622Z-646e`: primary cold run of a paired acquisition · no level limit · 5 behaviours
 - device attributes (DA1): `?62;4;22;28;52c`
 - secondary device attributes (DA2): `>1;012800;0c`
 - version (XTVERSION): `foot(1.28.0)`
