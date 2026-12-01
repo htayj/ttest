@@ -933,6 +933,12 @@
                                        (eq :ordered-replies (first (result-observed result))))
                                   (result-note result))
                                  ((and (consp (result-observed result))
+                                       (eq :esc-y-delivered (first (result-observed result))))
+                                  (format nil "this version of the terminal has no code for the VT52 jump, so it does not support this. ttest checked the terminal's source (~A) and saw the terminal answer a question sent straight after the jump in both runs, so the request did reach it. It reported the cursor at ~A, not ~A"
+                                          (getf (rest (result-observed result)) :source)
+                                          (human-observation (getf (rest (result-observed result)) :measured))
+                                          (human-observation (result-expected result))))
+                                 ((and (consp (result-observed result))
                                        (eq :osc8-delivered (first (result-observed result))))
                                   (format nil "this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (~A) and saw the terminal answer a question sent straight after the link request, so the request did reach it"
                                           (getf (rest (result-observed result)) :source)))
