@@ -81,6 +81,7 @@ Each row records a selected case on two cold runs. Selections overlap and may in
 - [st--xterm-modified-keys](st--xterm-modified-keys.md)
 - [st--xterm-mouse](st--xterm-mouse.md)
 - [terminal-simulator-vt100--dec-vt100](terminal-simulator-vt100--dec-vt100.md)
+- [tmux-in-xterm--ecma-48](tmux-in-xterm--ecma-48.md)
 - [urxvt--bracketed-paste](urxvt--bracketed-paste.md)
 - [urxvt--in-band-resize-2048](urxvt--in-band-resize-2048.md)
 - [urxvt--kitty-graphics-protocol](urxvt--kitty-graphics-protocol.md)

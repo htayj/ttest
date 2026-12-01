@@ -165,7 +165,7 @@ Documents, protocols and extension sets, as in the overview's second table. Each
 | st in an isolated X11 window | [Unicode core](../results/st/terminal-unicode-core.card.md) | 7 | 0 | 0 | 7 | 0 of 7 (0%) | none passed or failed yet | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [ECMA-48](../results/terminal-simulator-vt100/ecma-48.card.md) | 51 | 0 | 0 | 21 | 30 of 51 (58.8%) | 21 of 30 passed (70%) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [ECMA-35](../results/terminal-simulator-vt100/ecma-35.card.md) | 8 | 0 | 4 | 4 | 0 of 8 (0%) | none passed or failed yet | no verified behaviours yet |
-| tmux inside xterm | [ECMA-48](../results/tmux-in-xterm/ecma-48.card.md) | 51 | 0 | 0 | 21 | 30 of 51 (58.8%) | 27 of 30 passed (90%) | no verified behaviours yet |
+| tmux inside xterm | [ECMA-48](../results/tmux-in-xterm/ecma-48.card.md) | 51 | 0 | 0 | 0 | 51 of 51 (100%) | 48 of 51 passed (94.1%) | no verified behaviours yet |
 | rxvt-unicode in an isolated X11 window | [xterm mouse](../results/urxvt/xterm-mouse.card.md) | 13 | 0 | 0 | 0 | 13 of 13 (100%) | 9 of 13 passed (69.2%) | measured 9 of 9 (100%); 6 of 9 passed (too few for a percentage) |
 | rxvt-unicode in an isolated X11 window | [xterm keys](../results/urxvt/xterm-modified-keys.card.md) | 5 | 0 | 0 | 1 | 4 of 5 (80%) | 0 of 4 passed (too few for a percentage) | measured 3 of 3 (100%); 0 of 3 passed (too few for a percentage) |
 | rxvt-unicode in an isolated X11 window | [bracketed paste](../results/urxvt/bracketed-paste.card.md) | 3 | 0 | 0 | 0 | 3 of 3 (100%) | 3 of 3 passed (too few for a percentage) | measured 2 of 2 (100%); 2 of 2 passed (too few for a percentage) |
