@@ -1,0 +1,40 @@
+ttest scorecard: tmux-in-xterm 3.8 against ecma-48
+run 2026-12-01T042923Z-e66c  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog e76775b3e191ef72f9b5b9e3e8e0e8e1eb66e018
+probe: DA1 ?1;2;4c  DA2 >84;0;0c  XTVERSION tmux 3.8  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?1;2;4c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered  pane (:calibrated :rows 24 :cols 80 :attributes (:bold :underline :blink :reverse :invisible) :pane "%0" :server 2904649)
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-48                      100% (23/23)       100% (23/23)        23    23     0     0     0     0     0     0
+  ecma-48 (own)                100% (23/23)       100% (23/23)        23    23     0     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-48                      —                  —                    0     0     0     0     0     0     0     0
+  ecma-48 (own)                —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/edit/ich-inserts-blank-characters          Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/dch-deletes-characters                Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/il-inserts-blank-lines                Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/dl-deletes-lines                      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/irm-inserts-written-characters        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-zero-erases-to-end-of-screen      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-one-erases-from-start-of-screen   Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-two-erases-whole-screen           Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-zero-erases-to-end-of-line        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-one-erases-from-start-of-line     Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-two-erases-whole-line             Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ech-erases-characters-at-cursor      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-48/scroll/su-moves-content-up                 Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/scroll/sd-moves-content-down               Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/scroll/su-sd-leave-cursor-in-place         Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-one-selects-bold                   Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-four-selects-underline             Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-five-selects-blink                 Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-seven-selects-negative-image       Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   Awaiting re-verification (recorded: verified-provisional)

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "6ac12f195c810fc804b0b6efeed67b50" :results ("ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before") :files ((:path "admission.json" :size 11106 :sha256 "d60ce726f8bd94835f85a9b8a579962c468b3e95884986f3629d6821d74552eb") (:path "run.lisp" :size 5269 :sha256 "2d0f5b340d7e036ea0b92ba446588c66ed493bbc60121175ac0c003a94879a78")))

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "72f86a1ed3bf7f169a40f95e10b1d323" :results ("ecma-48/edit/dl-deletes-lines#by-count") :files ((:path "admission.json" :size 11082 :sha256 "e0ce68e821289b3d25ebf1036325deea603016a8d857b1ae976c284c2d1abb4d") (:path "run.lisp" :size 3120 :sha256 "270f731676b3325623cf0a79aed0ae47c3446759a3c683b30194568ffef4e877")))

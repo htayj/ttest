@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "70b5270e115a71c243a46b60ad71ede8" :results ("ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up") :files ((:path "admission.json" :size 11096 :sha256 "f7beda1ab10be4bdec968023b816ec3b76f224649d4a0e6f21cd363e661efe13") (:path "run.lisp" :size 6479 :sha256 "55ba5538b21fdaf251cf199294ba9f9515d9b9609979e7d62385af9e3bdaecec")))

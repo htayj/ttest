@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "310ae3b8a9ecb740e84a858ef763777b" :results ("ecma-48/sgr/sgr-zero-cancels-all-renditions#zero-parameter") :files ((:path "admission.json" :size 11102 :sha256 "4d48d281b81a482f6ecf706b3373d14fe5d61f77c25fb563ed3b891affc67bd4") (:path "run.lisp" :size 3510 :sha256 "1f810ada4e4c003d3bd32599de71070f5ef2267a34ee56401b7229e3c73871b3")))
