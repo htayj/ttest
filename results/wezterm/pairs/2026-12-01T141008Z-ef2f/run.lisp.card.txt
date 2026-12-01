@@ -1,0 +1,29 @@
+ttest scorecard: wezterm 0-unstable-2026-11-08 against dec-vt102
+run 2026-12-01T141008Z-ef2f  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog bff5491505e027923a9441e818704991aac416fb
+probe: DA1 ?65;4;6;18;22;52c  DA2 >1;277;0c  XTVERSION WezTerm 0-unstable-2026-11-08  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;4;6;18;22;52c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt102                    — (1/1, n<10)      50% (1/2)            2     1     0     0     0     1     0     0
+  dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              —                  0% (0/1)             1     0     0     0     0     1     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (1/1, n<10)      50% (1/2)            2     1     0     0     0     1     0     0
+  cumulative L1                — (1/1, n<10)      50% (1/2)            2     1     0     0     0     1     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt102                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1                —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  unobservable     dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)

@@ -1,0 +1,21 @@
+ttest scorecard: xterm-525 412 against osc8-hyperlinks
+run 2026-12-01T141556Z-8573  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog bff5491505e027923a9441e818704991aac416fb
+probe: DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >65;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :refused  print (:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))  max-level 5
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  osc8-hyperlinks              — (0/4, n<10)      100% (4/4)           4     0     0     0     4     0     0     0
+  osc8-hyperlinks (own)        — (0/4, n<10)      100% (4/4)           4     0     0     0     4     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  osc8-hyperlinks              —                  —                    0     0     0     0     0     0     0     0
+  osc8-hyperlinks (own)        —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  unsupported      osc8-hyperlinks/cells/close-already-closed         draft
+  unsupported      osc8-hyperlinks/cells/direct-switch-changes-target draft
+  unsupported      osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor draft
+  unsupported      osc8-hyperlinks/cells/overwrite-clears-link        draft
