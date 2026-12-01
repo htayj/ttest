@@ -1,6 +1,7 @@
 (subject :id :mame-vt52 :program "mame-ttest" :version "master-a5bb8e9"
   :declared-claims (:dec-vt52)
   :config (:flake-package "mame-ttest"
+           :claim-bindings ((:dec-vt52 :vt52-personality "native"))
            :driver "vt52"
            :slot "eia"
            :requires-roms t

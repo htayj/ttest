@@ -10,7 +10,7 @@ Hardware terminals and software terminals described as a whole. On the overview 
 
 | standard | id | kind | tier | status | own | effective | how we know | summary |
 |---|---|---|--:|---|--:|--:|---|---|
-| DEC VT52 DECscope | `dec-vt52` | hardware terminal | 1 | draft | [10](README.md#dec-vt52) | 10 | [10 documented](README.md#dec-vt52) | The VT52 escape set, also reachable as the VT52 mode of later DEC terminals. |
+| DEC VT52 DECscope | `dec-vt52` | hardware terminal | 1 | draft | [12](README.md#dec-vt52) | 10 | [10 documented](README.md#dec-vt52) | The VT52 escape set, also reachable as the VT52 mode of later DEC terminals. |
 | <a id="standard-dec-vt55"></a>DEC VT55 DECgraphic Scope | `dec-vt55` | hardware terminal | 1 | stub | 0 | 10 | 10 documented |  |
 | <a id="standard-dec-vt61"></a>DEC VT61/VT62 DECscope (block-mode VT52 derivative) | `dec-vt61` | hardware terminal | 1 | stub | 0 | 10 | 10 documented |  |
 | DEC VT100 (strict; AVO optional) | `dec-vt100` | hardware terminal | 1 | draft | [61](README.md#dec-vt100) | 111 | [73 documented · 1 sources disagree · 37 not yet audited](README.md#dec-vt100) | The VT100 as documented, without the VT102 editing functions; the Advanced Video Option may be present. |

@@ -4,7 +4,7 @@ Terminals can switch to a line-drawing alphabet, in which letters such as q and 
 
 ## What you should see
 
-The before-reset picture shows the letters lqqk as the top of a small box on row 6; rows 8 and 9 are still blank. In after-reset, row 6 still shows the box top, while rows 8 and 9 must show the plain letters lqqk. Row 8 tries a soft reset after redefining the normal alphabet; row 9 tries another reset after switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 8 or row 9 instead.
+Row 2 contains a small box top: the letters lqqk as they look while the line-drawing alphabet is on, before any reset. Rows 4 and 5 must both show the plain letters lqqk. Row 4 was typed after a soft reset that followed redefining the normal alphabet; row 5 after another soft reset that followed switching to a second alphabet. A terminal that keeps the line-drawing alphabet draws box pieces on row 4 or row 5 instead.
 
 ## The original
 

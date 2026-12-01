@@ -33,36 +33,44 @@ Programs can draw pictures at the text cursor. This page puts one solid red, one
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
 
-![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-11-17T083054Z-cb2a/urxvt-lowmem-kitty-graphics-protocol.lisp.evidence/2026-11-17T083054Z-cb2a/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test scored)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+
+![Red, green and blue squares at the labelled positions on rxvt-unicode in an isolated X11 window (test demo)](pairs/2026-12-01T022940Z-ce07/run.lisp.evidence/2026-12-01T022940Z-ce07/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
-- Test *demo*: The picture has not been compared with an approved picture for this terminal.
+- Test *scored*: the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked
+- Test *demo*: the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` incomparable, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` incomparable</sub>
+<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` ❔, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T083054Z-cb2a`, primary cold run of a paired acquisition, recorded 2026-11-17T08:30:54Z.
-- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5c2b9ef86acdab989c91098a1dbe5fa210ecf2a56edc123b5fec54439beaf534.
+- Run `2026-12-01T022940Z-ce07`, primary cold run of a paired acquisition, recorded 2026-12-01T02:29:40Z.
+- Terminal `urxvt 9.31` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
+- Capture: URXVT; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment b485ae55b8d6c6f616353bba3719a79abca9aac5f6a040b9fbd63f01d0e9b306.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: RGB placement unobservable: RGB placement frames disagree in geometry, fiducials or final presentation
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: RGB placement unobservable: RGB placement frames disagree in geometry, fiducials or final presentation
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (capture has no reviewed regression comparison).
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -326,7 +334,25 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T083054Z-cb2a`: primary cold run of a paired acquisition · no level limit · 8 behaviours
+- Run `2026-12-01T022940Z-ce07`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- device attributes (DA1): `?1;2c`
+- secondary device attributes (DA2): `>85;95;0c`
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-11-17T083054Z-cb2a`: primary cold run of a paired acquisition · no level limit · 7 behaviours
 - device attributes (DA1): `?1;2c`
 - secondary device attributes (DA2): `>85;95;0c`
 - version (XTVERSION): —

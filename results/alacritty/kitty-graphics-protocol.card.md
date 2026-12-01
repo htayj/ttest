@@ -2,7 +2,7 @@
 
 Alacritty running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobservable.
+The newest results recorded outcomes for 8 behaviours: 8 unsupported.
 
 <sub>Verification of the rules themselves: 7 verified; 1 draft.</sub>
 
@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| 🚫 unsupported | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -27,34 +27,50 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ❔ Red, green and blue squares at the labelled positions
+## 🚫 Red, green and blue squares at the labelled positions
 
 Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
 
 **What you should see:** In the final rgb-blocks picture, below RED, GREEN and BLUE are opaque red, green and blue squares, each exactly 16 pixels wide and 16 pixels high. Their top-left corners are at row 12, columns 10, 20 and 30 respectively. There should be no picture elsewhere. The line below the squares warns that replies alone do not prove they appeared. The scoring frames contain a light-and-dark freshness strip that is removed from the final picture. The earlier placement-checkpoint capture is preparation evidence; the squares may not have appeared yet.
 
-![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test scored)](pairs/2026-11-17T102158Z-8984/run.lisp.evidence/2026-11-17T102158Z-8984/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
+![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test scored)](pairs/2026-12-01T022448Z-9d2a/run.lisp.evidence/2026-12-01T022448Z-9d2a/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-placement-checkpoint.png)
 
-![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test scored)](pairs/2026-11-17T102158Z-8984/run.lisp.evidence/2026-11-17T102158Z-8984/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
+![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test scored)](pairs/2026-12-01T022448Z-9d2a/run.lisp.evidence/2026-12-01T022448Z-9d2a/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-reference.png)
 
-**Why this could not be scored**
+![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test scored)](pairs/2026-12-01T022448Z-9d2a/run.lisp.evidence/2026-12-01T022448Z-9d2a/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-proof.png)
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test scored)](pairs/2026-12-01T022448Z-9d2a/run.lisp.evidence/2026-12-01T022448Z-9d2a/1/1/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--scored-rgb-blocks.png)
 
-- Test *scored*: The picture has not been compared with an approved picture for this terminal.
+![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T022448Z-9d2a/run.lisp.evidence/2026-12-01T022448Z-9d2a/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-placement-checkpoint.png)
+
+![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T022448Z-9d2a/run.lisp.evidence/2026-12-01T022448Z-9d2a/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-reference.png)
+
+![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T022448Z-9d2a/run.lisp.evidence/2026-12-01T022448Z-9d2a/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-proof.png)
+
+![Red, green and blue squares at the labelled positions on Alacritty in an isolated X11 window (test demo)](pairs/2026-12-01T022448Z-9d2a/run.lisp.evidence/2026-12-01T022448Z-9d2a/1/2/captures/kitty-graphics-protocol-graphics-opaque-rgb-placement--demo-rgb-blocks.png)
+
+**What went wrong**
+
+- Test *scored*: the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this
+- Test *demo*: the terminal did not answer the graphics question, answered the ordinary status question sent straight after it, and nothing on the screen changed, so it does not support this
+
+The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/kitty-graphics-protocol/graphics/opaque-rgb-placement/README.md)
 
-<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` incomparable</sub>
+<sub>`kitty-graphics-protocol/graphics/opaque-rgb-placement` · status draft · tests `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored` 🚫, `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-17T102158Z-8984`, primary cold run of a paired acquisition, recorded 2026-11-17T10:21:58Z.
-- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment d5cc63e047d4aea0f6ccc2e5963699b34e5e5741f82437adae3ce7e7524d23b3.
+- Run `2026-12-01T022448Z-9d2a`, primary cold run of a paired acquisition, recorded 2026-12-01T02:24:48Z.
+- Terminal `alacritty 0.17.0` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f8b636303a457ab1696bf54fe943ba1363786484`
+- Capture: ALACRITTY; 12 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 0 0 800 456; environment a80bdd1e563941f71665a0d8608f8d28841e0223244455ab225c6a86166194da.
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#scored`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
+- Note from test `kitty-graphics-protocol/graphics/opaque-rgb-placement#demo`: No placement pixels changed and no graphics reply preceded the answered DA1 sentinel
 - Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (Baseline or capture unavailable, incompatible or invalid; no visual verdict.).
-- Picture check for snapshot rgb-blocks: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
+- Picture check for snapshot placement-checkpoint: visual-unconfirmed (capture has no reviewed regression comparison).
+- Picture check for snapshot rgb-blocks: visual-unconfirmed (The placement is scored against exact RGB rectangles, not against a stored picture.).
 
 </details>
 
@@ -283,8 +299,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| kitty-graphics-protocol | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
-| kitty-graphics-protocol (own) | — (0/7, n<10) | 87.5% (7/8) | 8 | 0 | 0 | 0 | 7 | 1 | 0 | 0 |
+| kitty-graphics-protocol | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| kitty-graphics-protocol (own) | — (0/8, n<10) | 100% (8/8) | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -301,7 +317,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-17T102158Z-8984`: primary cold run of a paired acquisition · no level limit · 1 behaviour
+- Run `2026-12-01T022448Z-9d2a`: primary cold run of a paired acquisition · no level limit · 1 behaviour
 - device attributes (DA1): `?6c`
 - secondary device attributes (DA2): `>0;2600;1c`
 - version (XTVERSION): —

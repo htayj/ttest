@@ -14,7 +14,11 @@ No exemplar has been captured yet; it will come from **Genuine VT100 firmware (e
 
 ## How scored terminals did
 
-No whole-standard score is shown for this behaviour.
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [xterm acting as a VT420](../../../../results/xterm-420/dec-vt100.card.md#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | DEC VT100 (strict; AVO optional) | ✅ pass | <a href="../../../../results/xterm-420/dec-vt100.card.md#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode"><img src="../../../../results/xterm-420/pairs/2026-12-01T005208Z-23d7/run.lisp.evidence/2026-12-01T005208Z-23d7/1/33/captures/dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode--demo.png" alt="screenshot demo" width="240"></a> |
+
+Selected cold-run evidence: [xterm-420--dec-vt100](../../../../results/matrix/xterm-420--dec-vt100.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## How we know
 

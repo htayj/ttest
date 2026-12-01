@@ -9,3 +9,4 @@
 ("results/common-term/pairs/2026-11-25T034410Z-8ed2/run.lisp" :lock-sha256 "495c93b6a90b62f0cbbbaed9b21cb5f0e54df217b48bd51717c441ba8d06300b" :completion-sha256 "d2b693f395bab08e9ea2b8bbfa2937913eb4e1b3d9e2696530fb314f5010f321")
 ("results/common-term/pairs/2026-11-25T035248Z-65c8/run.lisp" :lock-sha256 "495c93b6a90b62f0cbbbaed9b21cb5f0e54df217b48bd51717c441ba8d06300b" :completion-sha256 "b419d910725b94e4e6458f86977c470857a482408ab4fec0d74527fa42aefc94")
 ("results/common-term/pairs/2026-11-25T045134Z-b0d3/run.lisp" :lock-sha256 "495c93b6a90b62f0cbbbaed9b21cb5f0e54df217b48bd51717c441ba8d06300b" :completion-sha256 "37f526ccc6064b13f981ff0d3d42e519b480cc49dfe19d471616c8bc4a1a4118")
+("results/common-term/pairs/2026-12-01T022510Z-33d9/run.lisp" :lock-sha256 "495c93b6a90b62f0cbbbaed9b21cb5f0e54df217b48bd51717c441ba8d06300b" :completion-sha256 "d287a979933231cb8f2fb18f91ffc4e631b640e6fe0771b5f59a674f2e1eb481")
