@@ -1,0 +1,19 @@
+ttest scorecard: kitty 0.50.0 against kitty-terminal
+run 2026-12-01T022855Z-45e8  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog f8b636303a457ab1696bf54fe943ba1363786484
+probe: DA1 ?62;52;c  DA2 >1;4000;50c  XTVERSION kitty(0.50.0)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;52;c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               — (0/1, n<10)      100% (1/1)           1     0     1     0     0     0     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+  kitty-graphics-protocol (own) — (0/1, n<10)      100% (1/1)           1     0     1     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  kitty-terminal               —                  —                    0     0     0     0     0     0     0     0
+  kitty-terminal (own)         —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  fail             kitty-graphics-protocol/graphics/opaque-rgb-placement draft
