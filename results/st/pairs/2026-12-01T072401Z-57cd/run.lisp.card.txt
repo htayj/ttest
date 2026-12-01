@@ -1,0 +1,22 @@
+ttest scorecard: st 0.9.3 against osc8-hyperlinks
+run 2026-12-01T072401Z-57cd  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 2d1b34bce7be16f8f33698dbc625e51991cab608
+probe: DA1 ?6c  DA2 none  XTVERSION none  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
+routes: decrqm :unanswered  decrqss :unanswered  decrqpsr :unanswered  policy nil  decrqcra :unanswered  print (:calibrated :format :text :attributes nil :rows 24 :dumps ("c573d73f0c30b96dba7a825b403265d7ffb2aeff68b365e47bd53aba10c8a8f7" "d6b1220615917165143db37782fc203ba60bc2c376d685b5f0be615f2bed0e02"))
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  osc8-hyperlinks              — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
+  osc8-hyperlinks (own)        — (1/5, n<10)      100% (5/5)           5     1     0     0     4     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  osc8-hyperlinks              —                  —                    0     0     0     0     0     0     0     0
+  osc8-hyperlinks (own)        —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  unsupported      osc8-hyperlinks/cells/close-already-closed         draft
+  unsupported      osc8-hyperlinks/cells/direct-switch-changes-target draft
+  unsupported      osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor draft
+  unsupported      osc8-hyperlinks/cells/overwrite-clears-link        draft
+  pass             osc8-hyperlinks/parser/st-keeps-control-text-invisible draft

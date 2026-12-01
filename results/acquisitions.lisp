@@ -5875,3 +5875,7 @@
 ("ghostty-vt/pairs/2026-12-01T061116Z-e9e2/run.lisp" :pair :cross-check)
 ("ghostty-vt/pairs/2026-12-01T061159Z-6058/run.lisp" :pair :cross-check)
 ("ghostty-vt/pairs/2026-12-01T061806Z-641b/run.lisp" :pair :cross-check)
+("st/pairs/2026-12-01T072401Z-57cd/run.lisp" :pair :cross-check)
+("st/pairs/2026-12-01T072515Z-0b5a/run.lisp" :pair :cross-check)
+("urxvt/pairs/2026-12-01T074149Z-fc34/run.lisp" :pair :cross-check)
+("urxvt/pairs/2026-12-01T074308Z-d9b7/run.lisp" :pair :cross-check)
