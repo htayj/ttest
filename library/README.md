@@ -88,7 +88,7 @@ ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th ed
 
 ## DEC VT52 DECscope <sub>`dec-vt52`</sub>
 
-DEC VT52 DECscope has 10 behaviours, all of its own, listed below.
+DEC VT52 DECscope has 10 behaviours, all of its own, listed below. 2 more listed below apply only to some versions or settings and are not in that count.
 
 | behaviour | what it is | exemplar |
 |---|---|---|
@@ -100,6 +100,8 @@ DEC VT52 DECscope has 10 behaviours, all of its own, listed below.
 | [The VT52 erase to the end of the screen](dec-vt52/erase/esc-j-erases-to-end-of-screen/README.md) <sub>`dec-vt52/erase/esc-j-erases-to-end-of-screen` · draft · documented</sub> | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. | Genuine VT100 firmware (emulated) (stand-in) |
 | [The VT52 erase to the end of the line](dec-vt52/erase/esc-k-erases-to-end-of-line/README.md) <sub>`dec-vt52/erase/esc-k-erases-to-end-of-line` · draft · documented</sub> | The VT52 clears the rest of the current line with one command and leaves the cursor in place, ready to write a new ending. | Genuine VT100 firmware (emulated) (stand-in) |
 | [Leaving VT52 mode](dec-vt52/modes/esc-less-than-returns-to-ansi-mode/README.md) <sub>`dec-vt52/modes/esc-less-than-returns-to-ansi-mode` · Awaiting re-verification (recorded: verified-provisional) · documented</sub> | A terminal in VT52 mode returns to its normal command set when it receives a short "enter ANSI mode" command. | Genuine VT100 firmware (emulated) (stand-in) |
+| [Asking a VT52 to identify itself](dec-vt52/native/identify/README.md) <sub>`dec-vt52/native/identify` · draft · documented</sub> | A program can ask a terminal which model it is. | DEC VT52 (emulated by MAME, needs your own ROMs) (not captured yet) |
+| [Clearing part of a line on a VT52](dec-vt52/native/address-and-erase-line/README.md) <sub>`dec-vt52/native/address-and-erase-line` · draft · documented</sub> | A program can jump to a spot in a line and clear just the rest of that line. | DEC VT52 (emulated by MAME, needs your own ROMs) (not captured yet) |
 | [Identifying VT52 compatibility mode](dec-vt52/reports/esc-z-identifies-as-vt52/README.md) <sub>`dec-vt52/reports/esc-z-identifies-as-vt52` · Awaiting re-verification (recorded: verified-provisional) · documented</sub> | A program can ask whether a terminal is using the older VT52 commands. | Genuine VT100 firmware (emulated) (stand-in) |
 | [The VT52 reverse line feed scrolls back at the top](dec-vt52/scroll/esc-i-at-top-scrolls-down/README.md) <sub>`dec-vt52/scroll/esc-i-at-top-scrolls-down` · Awaiting re-verification (recorded: verified-provisional) · documented</sub> | On the top row, the VT52's reverse line feed pushes the whole screen down one row and opens an empty row at the top, keeping the cursor there. | Genuine VT100 firmware (emulated) (stand-in) |
 

@@ -10,7 +10,7 @@ The top rows explain the check: rows 5 to 10 were a scrolling region with origin
 
 No exemplar has been captured yet; it will come from **Genuine VT100 firmware (emulated)**.
 
-*Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. This diagnostic has not been run yet, so no picture exists.
+*Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. In two cold diagnostic runs the immediate schedule missed one reply; after the ten-second wait all three replies arrived. This is not a measurement on physical hardware or an exemplar of reset conformance.
 
 ## How scored terminals did
 

@@ -47,6 +47,10 @@ The VT52 escape set, also reachable as the VT52 mode of later DEC terminals.
 |---|--:|--:|
 | [its own behaviours](README.md#dec-vt52) | 10 |  |
 
+The table leaves out behaviours that apply only to some versions or settings. Counting those, each configuration ttest runs has:
+
+- mame-vt52: 12 behaviours
+
 <a id="dec-vt100"></a>
 
 ## DEC VT100 (strict; AVO optional)
