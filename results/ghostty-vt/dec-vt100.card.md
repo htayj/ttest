@@ -2,7 +2,7 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results recorded outcomes for 109 behaviours: 86 pass, 14 fail, 2 unsupported, 7 unobservable.
+The newest results recorded outcomes for 109 behaviours: 86 pass, 13 fail, 3 unsupported, 7 unobservable.
 
 <sub>Verification of the rules themselves: 96 awaiting re-verification; 13 draft.</sub>
 
@@ -59,7 +59,7 @@ This card covers 108 of the 111 behaviours in [DEC VT100 (strict; AVO optional)]
 | ✅ pass | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
 | ❌ fail | [VT52 arrow commands move one step and stop at the edge](#dec-vt52-cursor-cursor-moves-stop-at-edges) | The VT52 moves the cursor one step at a time with four short commands, one per direction, the same codes its arrow keys send. |
 | ❌ fail | [The VT52 home command](#dec-vt52-cursor-esc-h-homes-cursor) | The VT52 has a one-step command that sends the cursor to the top-left corner of the screen. |
-| ❌ fail | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
+| 🚫 unsupported | [The VT52 jump to a row and column](#dec-vt52-cursor-esc-y-addresses-line-and-column) | The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. |
 | ❔ unobservable | [A VT52 jump past the edge keeps that coordinate](#dec-vt52-cursor-esc-y-ignores-out-of-range-values) | If a VT52 program asks for a row or column that does not exist, the terminal ignores just that number: a row past the bottom leaves the cursor on its current row but still changes its column, and the other way round. |
 | ❌ fail | [The VT52 reverse line feed moves up a row](#dec-vt52-cursor-esc-i-moves-cursor-up) | The VT52's reverse line feed moves the cursor up one row, keeping its column; it differs from the plain "cursor up" command only at the top of the screen, where it scrolls instead of stopping. |
 | ❌ fail | [The VT52 erase to the end of the screen](#dec-vt52-erase-esc-j-erases-to-end-of-screen) | The VT52 clears the rest of the screen from the cursor onwards with one command, leaving everything before the cursor in place, and leaves the cursor where it was. |
@@ -2891,7 +2891,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt52-cursor-esc-y-addresses-line-and-column"></a>
 
-## ❌ The VT52 jump to a row and column
+## 🚫 The VT52 jump to a row and column
 
 The VT52 moves the cursor to a given row and column with ESC Y followed by two characters standing for the numbers: the character's code minus 31, so a space means 1, an exclamation mark 2, and so on. Every full-screen VT52 program relies on it.
 
@@ -2937,16 +2937,16 @@ The VT52 moves the cursor to a given row and column with ESC Y followed by two c
 
 **What went wrong**
 
-- Test *middle*: expected the terminal to report the cursor at row 5, column 20; it reported row 1, column 3
-- Test *home-with-spaces*: expected the terminal to report the cursor at row 1, column 1; it reported row 9, column 11
-- Test *bottom-right*: expected the terminal to report the cursor at row 24, column 80; it reported row 1, column 3
-- Test *demo*: expected the terminal to report the cursor at row 18, column 70; it reported row 19, column 79
+- Test *middle*: this version of the terminal has no code for the VT52 jump, so it does not support this. ttest checked the terminal's source (libghostty-vt 22d13172, src/terminal/stream.zig:escDispatch has no final Y) and saw the terminal answer a question sent straight after the jump in both runs, so the request did reach it. It reported the cursor at row 1, column 3, not row 5, column 20
+- Test *home-with-spaces*: this version of the terminal has no code for the VT52 jump, so it does not support this. ttest checked the terminal's source (libghostty-vt 22d13172, src/terminal/stream.zig:escDispatch has no final Y) and saw the terminal answer a question sent straight after the jump in both runs, so the request did reach it. It reported the cursor at row 9, column 11, not row 1, column 1
+- Test *bottom-right*: this version of the terminal has no code for the VT52 jump, so it does not support this. ttest checked the terminal's source (libghostty-vt 22d13172, src/terminal/stream.zig:escDispatch has no final Y) and saw the terminal answer a question sent straight after the jump in both runs, so the request did reach it. It reported the cursor at row 1, column 3, not row 24, column 80
+- Test *demo*: this version of the terminal has no code for the VT52 jump, so it does not support this. ttest checked the terminal's source (libghostty-vt 22d13172, src/terminal/stream.zig:escDispatch has no final Y) and saw the terminal answer a question sent straight after the jump in both runs, so the request did reach it. It reported the cursor at row 19, column 79, not row 18, column 70
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt52/cursor/esc-y-addresses-line-and-column/README.md)
 
-<sub>`dec-vt52/cursor/esc-y-addresses-line-and-column` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-addresses-line-and-column#middle` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right` ❌, `dec-vt52/cursor/esc-y-addresses-line-and-column#demo` ❌</sub>
+<sub>`dec-vt52/cursor/esc-y-addresses-line-and-column` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt52/cursor/esc-y-addresses-line-and-column#middle` 🚫, `dec-vt52/cursor/esc-y-addresses-line-and-column#home-with-spaces` 🚫, `dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right` 🚫, `dec-vt52/cursor/esc-y-addresses-line-and-column#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3009,7 +3009,7 @@ If a VT52 program asks for a row or column that does not exist, the terminal ign
 
 **Why this could not be scored**
 
-It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal when this check ran (its newest result is unsupported), so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
@@ -3285,7 +3285,7 @@ A terminal in VT52 mode returns to its normal command set when it receives a sho
 
 **Why this could not be scored**
 
-It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal, so its own checks could not be trusted and were not scored.
+It depends on [“The VT52 jump to a row and column”](#dec-vt52-cursor-esc-y-addresses-line-and-column), which came out fail on this terminal when this check ran (its newest result is unsupported), so its own checks could not be trusted and were not scored.
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
@@ -7307,11 +7307,11 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 84.3% (86/102) | 93.6% (102/109) | 109 | 86 | 14 | 0 | 2 | 7 | 0 | 0 |
+| dec-vt100 | 84.3% (86/102) | 93.6% (102/109) | 109 | 86 | 13 | 0 | 3 | 7 | 0 | 0 |
 | dec-vt100 (own) | 86.8% (46/53) | 91.4% (53/58) | 58 | 46 | 6 | 0 | 1 | 5 | 0 | 0 |
 | ecma-48 (own) | 97.0% (32/33) | 100% (33/33) | 33 | 32 | 1 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 7 | 0 | 1 | 2 | 0 | 0 |
+| dec-vt52 (own) | — (0/8, n<10) | 80% (8/10) | 10 | 0 | 6 | 0 | 2 | 2 | 0 | 0 |
 
 ### Verified-only set
 
