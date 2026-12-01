@@ -59,6 +59,7 @@
 
 (standard :id :dec-vt52 :kind :hardware :tier 1 :status :draft
   :name "DEC VT52 DECscope"
+  :parameters ((:vt52-personality :type :enum :values ("native")))
   :summary "The VT52 escape set, also reachable as the VT52 mode of later DEC terminals."
   :reference-impl (:subjects (:terminal-simulator-vt100) :stand-in t
                    :notes "The VT100 firmware's VT52 mode, not a VT52; MAME vt52 replaces it when ROMs exist.")

@@ -201,6 +201,15 @@ def source_rows_and_claims(inp):
     stale = [r for r in inp.refs if r["stale_reason"] != "nil" and r["superseded_by"] == "nil"]
     ru_all = {b for group in RU_BEHAVIOURS.values() for b in group}
     for r in stale:
+        if r["behaviour"].startswith("osc8-hyperlinks/") and r["subject"] in (GVT, "ghostty", "xterm"):
+            sid = source(f"freeze-ref:{r['behaviour']}|{r['subject']}|{r['run']}", "freeze-OSC8-reference",
+                         r["subject"], r["run_standard"], r["effective"], r["run_level"], r["behaviour"], r["run"])
+            owner = "gvt" if r["subject"] == GVT else "gui"
+            claims.append(Claim(sid, owner, "import", r["subject"], r["run_standard"], r["effective"], r["run_level"],
+                                "OSC 8 reference candidate for " + r["run"], roots=r["cases"].split(";")))
+            if r["draft"] == "unrecorded":
+                exclude(sid, "residual-old-key", "draft scope unrecorded; fresh entry only, no supersession")
+    for r in stale:
         if r["behaviour"] in PRINTERS and r["subject"].startswith("xterm"):
             sid = source(f"Ru-ref:{r['behaviour']}|{r['subject']}|{r['run']}", "Ru-printer-reference", r["subject"],
                          r["run_standard"], r["effective"], r["run_level"], r["behaviour"], r["stale_reason"])
@@ -331,6 +340,17 @@ def source_rows_and_claims(inp):
                  "library exemplar shows the old pound demo")
     claims.append(Claim(sid, "f2", "import", SIM, "dec-vt100", "1", "nil", "exemplar candidate", roots=[POUND + "#demo"]))
     for (subject, standard, behaviour), rows in sorted(inp.card_rows.items()):
+        if (subject, standard, behaviour) == ("xterm-220", "dec-vt220", DECSTR):
+            sid = source("freeze-exemplar:" + DECSTR, "freeze-DECSTR-exemplar", subject, standard, rows[0]["level"],
+                         rows[0]["cap"], behaviour, "declared xterm stand-in; current selection has no demo")
+            claims.append(Claim(sid, "glyph", "import", subject, standard, rows[0]["level"], rows[0]["cap"],
+                                "DECSTR stand-in exemplar candidate", behaviours=[behaviour]))
+        if subject == GVT and behaviour == DECSTR:
+            for row in rows:
+                sid = source(f"freeze-card:{subject}/{standard}/{row['case']}", "freeze-DECSTR-card", subject, standard,
+                             row["level"], row["cap"], row["case"], f"selected {row['run']} used the old demo")
+                claims.append(Claim(sid, "gvt", "import", subject, standard, row["level"], row["cap"],
+                                    "refresh the selected DECSTR cases together", roots=[row["case"]]))
         if subject == GVT and behaviour in PROTECTION and "2026-11-19" in rows[0]["run"]:
             sid = source(f"Ru-protection:{subject}/{standard}/{behaviour}", "Ru-protection", subject, standard,
                          rows[0]["level"], rows[0]["cap"], behaviour, f"selected {rows[0]['run']} skipped attributes")
@@ -414,8 +434,8 @@ def source_rows_and_claims(inp):
     sid = source("F1-pilot:ecma-35", "F1-pilot", SIM, "ecma-35", "1", "nil", "ecma-35 (full draft roster)")
     claims.append(Claim(sid, "f1", "pilot", SIM, "ecma-35", "1", "nil", "pilot: two roles, never imported", behaviours=["*"]))
     sid = source("F3-diagnostic", "F3-diagnostic", SIM, "dec-vt100", "1", "nil", "five F3 timing cases",
-                 "authored on f3-code (7453f8f98 port), not on master")
-    exclude(sid, "pending-f3-code", "case IDs do not exist on this pin; diagnostic only, excluded from every production roster")
+                 "measured on 33ef10179; two sealed diagnostic roles only")
+    exclude(sid, "f3-diagnostic-only", "measurement complete; no production import or RIS vote")
     for subject in (GVT, TMUX):
         sid = source(f"c11-admission:{subject}", "C11-admission", subject, "ecma-48", "2" if subject == GVT else "1",
                      "nil", CPR, "E1 template C, two separate leases; only for permitted digest-only drift")

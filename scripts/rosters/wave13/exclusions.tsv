@@ -1,4 +1,9 @@
 source_id	exclusion	reason
+freeze-ref:osc8-hyperlinks/cells/close-already-closed|ghostty-vt|references/2026-11-20T204346Z-b967/run	residual-old-key	draft scope unrecorded; fresh entry only, no supersession
+freeze-ref:osc8-hyperlinks/cells/direct-switch-changes-target|ghostty-vt|references/2026-11-20T204346Z-b967/run	residual-old-key	draft scope unrecorded; fresh entry only, no supersession
+freeze-ref:osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor|ghostty-vt|references/2026-11-20T204346Z-b967/run	residual-old-key	draft scope unrecorded; fresh entry only, no supersession
+freeze-ref:osc8-hyperlinks/cells/overwrite-clears-link|ghostty-vt|references/2026-11-20T204346Z-b967/run	residual-old-key	draft scope unrecorded; fresh entry only, no supersession
+freeze-ref:osc8-hyperlinks/parser/st-keeps-control-text-invisible|ghostty-vt|references/2026-11-20T204346Z-b967/run	residual-old-key	draft scope unrecorded; fresh entry only, no supersession
 Ru-ref:dec-vt100/charset/special-graphics-draws-lines|terminal-simulator-vt100|run-m2c1-lnm-final-2026-11-15T222100Z	residual-old-key	draft scope unrecorded: no supersession link is lawful; fresh entry beside, old key stays open
 Ru-ref:dec-vt100/charset/special-graphics-draws-lines|xterm-420|pairs/2026-11-21T091504Z-a134/run	uncapped-xterm-420-dec-vt100	only the b1x private comparator runs this scope; importing it would add an unrequested level-4 scope to the capped card; old key stays open
 Ru-ref:dec-vt100/charset/special-graphics-draws-lines|ghostty-vt|references/2026-11-23T173838Z-a173/run	residual-old-key	draft scope unrecorded: no supersession link is lawful; fresh entry beside, old key stays open
@@ -105,4 +110,4 @@ census:xterm-102/dec-vt100/1/nil/dec-vt100/charset/scs-uk-set-shows-pound	xterm-
 census:xterm-102/dec-vt102/1/1/ecma-48/sgr/sgr-cancel-codes-clear-one-rendition	level-2-behaviour-on-level-1-card	no roster can select a Level 2 behaviour at Level 1; needs a card decision, not a run (B1 review)
 census:xterm-102/dec-vt102/1/1/dec-vt100/charset/scs-uk-set-shows-pound	xterm-102-pound-no-match	fresh A1 pair at the current pin; hollow box matches neither reading; a terminal finding A1b cannot change
 census:xterm-220-8bit/dec-vt220/2/nil/dec-vt220/reset/decstr-resets-character-sets	G3-eight-bit	upstream is an ecma-35 glyph row on the eight-bit fixture; no eight-bit controls (G3)
-F3-diagnostic	pending-f3-code	case IDs do not exist on this pin; diagnostic only, excluded from every production roster
+F3-diagnostic	f3-diagnostic-only	measurement complete; no production import or RIS vote
