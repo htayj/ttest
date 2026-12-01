@@ -163,6 +163,72 @@
   (handler-case (progn (t::parse-pane-capture text rows cols) nil)
     (t::grid-readback-error (condition) (t::grid-readback-error-message condition))))
 
+(define-test pane-capture-requires-a-witness-for-a-split-attribute-reset
+  :parent runner
+  (flet ((frame (first last) (pane-capture-text (list (ansi first) "" (ansi last)) 3)))
+    (let ((text (frame "123{[7mX " "{[0my")))
+      (fail (t::parse-pane-capture text 3 10) 't::grid-readback-error)
+      (multiple-value-bind (rows styles) (t::parse-pane-capture text 3 10 :untrimmed t)
+        (is equal "X" (aref (aref rows 0) 3))
+        (is equal '(:reverse) (aref (aref styles 0) 4))
+        (is equal nil (aref (aref styles 0) 5))
+        (is equal nil (aref (aref styles 1) 0))
+        (is equal "y" (aref (aref rows 2) 0))
+        (is equal nil (aref (aref styles 2) 0))))
+    (dolist (bad '(("123{[7mXY" "") ("123{[7mXY" "{[0m") ("123{[7mXY" "y{[0m") ("123{[7mXY" "{[1my")
+                   ("12{[7mXY" "{[0my") ("12345678{[7mXY" "{[0my") ("12345{[7m" "{[0my")))
+      (fail (t::parse-pane-capture (apply #'frame bad) 3 10 :untrimmed t) 't::grid-readback-error)))
+  (multiple-value-bind (session fake transport) (make-fake-pane-session)
+    (declare (ignore session fake))
+    (t::tmux-pane-capture transport)
+    (is equal '(("capture-pane" "-p" "-e" "-N" "-t" "%0")) (pane-commands transport))))
+
+(defun recorded-pane-capture (&rest rows)
+  (pane-capture-text (loop for row from 1 to 24
+                           for (nil text padding) = (assoc row rows)
+                           collect (concatenate 'string (ansi (or text ""))
+                                                (make-string (or padding 0) :initial-element #\Space)))))
+
+(defun recorded-pane-problem (untrimmed &rest rows)
+  (handler-case (progn (t::parse-pane-capture (apply #'recorded-pane-capture rows) 24 80 :untrimmed untrimmed) nil)
+    (t::grid-readback-error (condition) (t::grid-readback-error-message condition))))
+
+(define-test pane-capture-parses-recorded-split-resets
+  :parent runner
+  (let ((demo '((1 "Saving and restoring the text style" 5)
+                (3 "Each word was written right after restoring a saved cursor; the style was" 7)
+                (4 "changed in between, so only the restore can bring the saved style back." 9)
+                (6 "saved with reverse video on  ->  {[7mREVERSE")
+                (8 "{[0msaved with no style          ->  normal" 1)))
+        (open '(5 "saved with reverse video on  ->  {[7mREVERSE"))
+        (plain '(7 "{[0mplain" 15)))
+    (flet ((cell (rows row col)
+             (multiple-value-bind (texts styles)
+                 (t::parse-pane-capture (apply #'recorded-pane-capture rows) 24 80 :untrimmed t)
+               (list (svref (svref texts (1- row)) (1- col)) (svref (svref styles (1- row)) (1- col))))))
+      (is equal "row 6 ends with an open attribute" (apply #'recorded-pane-problem nil demo))
+      (is equal '("R" (:reverse)) (cell demo 6 34))
+      (is equal '("E" (:reverse)) (cell demo 6 40))
+      (is equal '(" " ()) (cell demo 6 41))
+      (is equal '("s" ()) (cell demo 8 1))
+      (is equal '("n" ()) (cell demo 8 34))
+      (let ((quarter (list '(5 "abc          {[7mREVERSE") plain)))
+        (is equal '("E" (:reverse)) (cell quarter 5 20))
+        (is equal '(" " ()) (cell quarter 5 21)))
+      (let ((spaces (list '(5 "saved with reverse video on  ->  {[7mRE" 5) plain)))
+        (is equal '(" " (:reverse)) (cell spaces 5 40))
+        (is equal '(" " ()) (cell spaces 5 41)))
+      (let ((blank (list open '(6 "{[0m" 20) '(8 "plain" 15))))
+        (is equal '("E" (:reverse)) (cell blank 5 40))
+        (is equal '(" " ()) (cell blank 6 1))
+        (is equal '("p" ()) (cell blank 8 1)))
+      (dolist (refused (list (list '(5 "saved with reverse video on  ->  {[7mRE") '(7 "{[0mplain"))
+                             (list open '(6 "{[0m") '(8 "plain"))
+                             (list open)
+                             (list open '(7 "{[0;1mBOLD{[0m rest" 11))
+                             (list (list 5 (format nil "~73A{[7mREVERSE" "")) plain)))
+        (is equal "row 5 ends with an open attribute" (apply #'recorded-pane-problem t refused))))))
+
 (define-test pane-capture-refuses-untrusted-output
   :parent runner
   (flet ((refused (text fragment &optional (rows 3) (cols 10))
@@ -532,7 +598,7 @@
     (let ((transport (t::make-tmux-pane-transport
                       :program (pane-program-script directory "printf '%s|' \"$@\"")
                       :socket "/run/ns/selected.sock" :pane "%0" :server-pid 4100 :owner-pid 4200)))
-      (is equal "-S|/run/ns/selected.sock|capture-pane|-p|-e|-t|%0|" (t::tmux-pane-capture transport)))
+      (is equal "-S|/run/ns/selected.sock|capture-pane|-p|-e|-N|-t|%0|" (t::tmux-pane-capture transport)))
     (let ((transport (t::make-tmux-pane-transport
                       :program (pane-program-script directory "echo no server >&2; exit 1")
                       :socket "/s" :pane "%0" :server-pid 1 :owner-pid 2)))

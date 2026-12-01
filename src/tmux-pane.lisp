@@ -127,7 +127,7 @@
       (ignore-errors (delete-file output)))))
 
 (defun tmux-pane-capture (transport)
-  (tmux-pane-run transport (list "capture-pane" "-p" "-e" "-t" (tmux-pane-id transport))))
+  (tmux-pane-run transport (list "capture-pane" "-p" "-e" "-N" "-t" (tmux-pane-id transport))))
 
 (defparameter *pane-info-format*
   "#{pane_id} #{pane_pid} #{pid} #{pane_height} #{pane_width} #{cursor_y} #{cursor_x} #{pane_in_mode} #{socket_path}")
@@ -217,7 +217,7 @@
                          (push (pane-sgr-action value) actions))))))
     (nreverse actions)))
 
-(defun parse-pane-line (line cols row)
+(defun parse-pane-line (line cols row untrimmed)
   (let ((texts (make-array cols :initial-element " "))
         (styles (make-array cols :initial-element '()))
         (state '()) (column 0) (index 0) (size (length line)))
@@ -244,20 +244,31 @@
                       (incf column)
                       (incf index))
                      (t (grid-readback-fail "row ~D holds a character outside printable ASCII (code ~D)" row code)))))
-    (when state
+    ;; tmux can end its allocated part of a row at a quarter or half width.
+    ;; Only -N preserves every styled space up to that boundary.
+    (when (and state (not (and untrimmed (plusp column)
+                               (member column (list (floor cols 4) (floor cols 2)))
+                               (equal state (svref styles (1- column))))))
       (grid-readback-fail "row ~D ends with an open attribute" row))
-    (values texts styles)))
+    (values texts styles state)))
 
-(defun parse-pane-capture (text rows cols)
+(defun parse-pane-capture (text rows cols &key untrimmed)
   (unless (and (plusp (length text)) (char= #\Newline (char text (1- (length text)))))
     (grid-readback-fail "the capture does not end with a line feed"))
   (let ((lines (readback-split (subseq text 0 (1- (length text))) #\Newline)))
     (unless (= rows (length lines))
       (grid-readback-fail "the capture has ~D rows instead of ~D" (length lines) rows))
-    (let ((texts (make-array rows)) (styles (make-array rows)))
+    (let ((texts (make-array rows)) (styles (make-array rows)) (open-row nil)
+          (reset (format nil "~C[0m" #\Escape)))
       (loop for line in lines for row from 1
-            do (multiple-value-bind (row-texts row-styles) (parse-pane-line line cols row)
+            do (when (and open-row (plusp (length line))
+                          (not (and (uiop:string-prefix-p reset line) (> (length line) (length reset))
+                                    (<= 32 (char-code (char line (length reset))) 126))))
+                 (grid-readback-fail "row ~D ends with an open attribute" open-row))
+               (multiple-value-bind (row-texts row-styles open) (parse-pane-line line cols row untrimmed)
+                 (when (plusp (length line)) (setf open-row (and open row)))
                  (setf (svref texts (1- row)) row-texts (svref styles (1- row)) row-styles)))
+      (when open-row (grid-readback-fail "row ~D ends with an open attribute" open-row))
       (values texts styles))))
 
 (defun tmux-pane-grid-reading (transport)
@@ -266,7 +277,7 @@
          (after (tmux-pane-capture transport)))
     (unless (string= before after)
       (grid-readback-fail "the screen changed while it was being read"))
-    (multiple-value-bind (texts styles) (parse-pane-capture before (getf info :rows) (getf info :cols))
+    (multiple-value-bind (texts styles) (parse-pane-capture before (getf info :rows) (getf info :cols) :untrimmed t)
       (values (make-grid :rows texts :attributes styles :cursor (getf info :cursor))
               (list :pane-capture (getf info :pane) :server (getf info :server-pid) :cursor (getf info :cursor)
                     :bytes (map 'octet-vector #'char-code before))))))
