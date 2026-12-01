@@ -1,0 +1,61 @@
+ttest scorecard: ghostty-vt 0.1.0-unstable-2026-08-06 against dec-vt520
+run 2026-12-01T061159Z-6058  backend ghostty-vt  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 3f35c94c808858ea06cc6a864a9ca3253c1191e0
+probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    59.1% (13/22)      100% (22/22)        22    13     9     0     0     0     0     0
+  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt420 (own)              — (0/7, n<10)      100% (7/7)           7     0     7     0     0     0     0     0
+  dec-vt220 (own)              — (3/4, n<10)      100% (4/4)           4     3     1     0     0     0     0     0
+  dec-vt100 (own)              — (7/7, n<10)      100% (7/7)           7     7     0     0     0     0     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  ecma-35 (own)                — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  dec-vt52 (own)               — (0/1, n<10)      100% (1/1)           1     0     1     0     0     0     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 90.9% (10/11)      100% (11/11)        11    10     1     0     0     0     0     0
+  L2 dec-vt220                 — (3/4, n<10)      100% (4/4)           4     3     1     0     0     0     0     0
+  L3 dec-vt320 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420 (not claimed on the wire) — (0/7, n<10)      100% (7/7)           7     0     7     0     0     0     0     0
+  L5 dec-vt520 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             59.1% (13/22)      100% (22/22)        22    13     9     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
+  L5 dec-vt520 (not claimed on the wire) —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-35/designation/scs-into-g0-takes-effect-at-once Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-35/designation/locking-shifts-invoke-g0-and-g1 Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt52/cursor/esc-y-addresses-line-and-column    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/reports/cpr-honours-origin-mode          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-homes-cursor              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode draft
+  pass             dec-vt100/sgr/sgr-attributes-combine               Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/sgr/sgr-persists-across-cursor-moves     Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/sgr/erase-leaves-cells-unattributed      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/erase/decsed-skips-protected-cells       Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/erase/decsel-skips-protected-cells       Awaiting re-verification (recorded: verified)
+  pass             dec-vt220/erase/decsc-saves-protection-state       Awaiting re-verification (recorded: verified)
+  fail             dec-vt220/reset/decstr-resets-character-sets       draft
+  fail             dec-vt420/rectangles/deccra-copies-rectangle       Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt420/rectangles/decfra-fills-rectangle        Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt420/rectangles/decera-erases-rectangle       Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt420/rectangles/decsera-skips-protected-cells Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt420/rectangles/deccara-changes-attributes    Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt420/rectangles/decrara-reverses-attributes   Awaiting re-verification (recorded: verified-provisional)
+  fail             dec-vt420/rectangles/decsace-selects-rectangle-or-stream Awaiting re-verification (recorded: verified-provisional)

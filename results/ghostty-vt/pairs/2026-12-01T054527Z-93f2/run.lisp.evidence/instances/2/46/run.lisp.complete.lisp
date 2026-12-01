@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "f17718c89d175311707746b8111e2f6a" :results ("dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen") :files ((:path "admission.json" :size 10348 :sha256 "e156a5cd556763ea8b57396d50c59bda4168f0f88a5b3ff11da40314eecc72ee") (:path "run.lisp" :size 4737 :sha256 "d9f1e243623cbb69665e445b785320a2f6e61012f1f2c3eee2d1733b6a5954cd")))

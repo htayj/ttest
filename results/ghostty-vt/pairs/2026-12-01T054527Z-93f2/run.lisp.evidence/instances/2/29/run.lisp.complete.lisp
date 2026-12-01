@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "18fc43f49ecaaf5f4dc01d3e316a187d" :results ("dec-vt100/scroll/ind-moves-down-one-line#one-step") :files ((:path "admission.json" :size 10341 :sha256 "8592133091ce24e715a0fb126860c65cd9e3fb13d28a22ec1091151c804a2e5d") (:path "run.lisp" :size 4810 :sha256 "1e0775ffe20200c131da8bd6917a8379520b351177fd9dd4ff74163de84afb6c")))

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "fc0f8d3934b10603ece4518e48a430c9" :results ("dec-vt100/sgr/erase-leaves-cells-unattributed#ed") :files ((:path "admission.json" :size 10340 :sha256 "9e497dedcd25288f58589d5c871bb15e559891ed088c7fcffd0ab1d9eae3d39a") (:path "run.lisp" :size 4827 :sha256 "e4941204bb2b90191858dc2760e2e24845f4135089114b9dbb71c34c239c4fe1")))

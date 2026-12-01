@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "85d8ccd54e9224a46c20b500d5968dd4" :results ("dec-vt220/erase/decsc-saves-protection-state#protection-restored") :files ((:path "admission.json" :size 10356 :sha256 "7f27a31f1bcb4f578507a9dff79e5b7eb1c7ee749807c74e91378cd1e3bb041b") (:path "run.lisp" :size 5024 :sha256 "ee4c529ea24a8a391db2eb22d8dbcf3801091fa246e46b53c06f6c84ab1f329c")))

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "f572fa0b9acb23d68d0fb663bcccb9e3" :results ("dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink") :files ((:path "admission.json" :size 10355 :sha256 "745b31bbc31edc5ccae9957f6be33f15ecc4ef78a6895e75ae0ae9bcc6ddc64d") (:path "run.lisp" :size 3405 :sha256 "0846fceb41f8b81fc4fb86380027659d6dc4dee38ab52a7f7ef728ddf77478f4")))

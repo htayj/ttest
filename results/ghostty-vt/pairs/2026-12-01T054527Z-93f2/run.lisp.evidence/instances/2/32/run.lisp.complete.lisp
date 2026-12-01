@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "ef188b757408b4bee8029da7ba93a9b7" :results ("dec-vt100/scroll/ind-stays-on-bottom-margin#ind") :files ((:path "admission.json" :size 10339 :sha256 "b0be065e256ea12cd85e6e693be5c18e5a1a9d7a18491d570b2d2c8302344045") (:path "run.lisp" :size 4856 :sha256 "112b9bb229104a88bb59094f91d3a8a2b7941d24e7331dfa35cefbc28c869e19")))

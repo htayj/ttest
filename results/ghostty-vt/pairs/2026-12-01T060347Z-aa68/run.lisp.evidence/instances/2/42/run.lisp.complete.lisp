@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "a855de339ee34b5f7018fdefc733acc9" :results ("dec-vt220/reset/decstr-resets-character-sets#g0-designation") :files ((:path "admission.json" :size 10351 :sha256 "d26f6ffe51319db2322795ef3d67bf094b699e8df1ba80e5cffa1e1f5b64037c") (:path "run.lisp" :size 5871 :sha256 "7f55926abcd4aea45e6cbf29c87d6eef0e4649d4825b967428290ecf56c74314")))

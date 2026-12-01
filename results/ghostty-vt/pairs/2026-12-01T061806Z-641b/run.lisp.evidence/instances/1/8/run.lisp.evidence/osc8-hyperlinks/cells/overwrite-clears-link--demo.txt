@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 6, column 2
++--------------------------------------------------------------------------------+
+|Replacing a letter removes its old link                                         |
+|                                                                                |
+|OSC 8: no browser is opened; addresses are never retrieved.                     |
+|                                                                                |
+|                                                                                |
+|XB                                                                              |
+|                                                                                |
+|Expected X: no link                                                             |
+|Expected B: https://example.invalid/a                                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

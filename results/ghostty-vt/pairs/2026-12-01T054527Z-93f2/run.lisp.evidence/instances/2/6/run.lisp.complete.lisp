@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "324ac98112c1e523c903ec8354446c00" :results ("dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected") :files ((:path "admission.json" :size 10355 :sha256 "8f148df91dd58fb48b67f8419f7c702480e63a74c8aca74cee5e90c726ada74d") (:path "run.lisp" :size 4706 :sha256 "d623678aa79d7e72c6e9646d456c78dbd404e63bc7dfaa612997cc5a4b8d6016")))

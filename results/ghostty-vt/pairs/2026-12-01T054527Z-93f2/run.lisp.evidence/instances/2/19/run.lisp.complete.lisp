@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "693fc525c06db4fee32a364d22dd7944" :results ("dec-vt100/cursor/cud-stops-at-bottom-margin#screen-bottom") :files ((:path "admission.json" :size 10349 :sha256 "99f38e8742cf2b7cc8cff21b375893a5b4056f3af2c86826cdab46e928684666") (:path "run.lisp" :size 4850 :sha256 "23e10851e832965fef3bc3ae1522ed7e3a9446172406749dd1eb989658b614a1")))

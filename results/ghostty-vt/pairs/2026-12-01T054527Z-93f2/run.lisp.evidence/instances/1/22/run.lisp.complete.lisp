@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "90ed16720263291e3a862b7d361eee14" :results ("dec-vt100/scroll/decstbm-rejects-single-line-region#one-line") :files ((:path "admission.json" :size 10352 :sha256 "90694cc5be6c7cafe485ab3e61c5bda64cfe8237cce790a62192d460bbf05e85") (:path "run.lisp" :size 7613 :sha256 "fac8b08b2c84f3c9e50529fc5e3681975d9b11abfc60b365e0f769fd49707c59")))

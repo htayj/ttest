@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "197990d8362b6b1dbdc37ca79ff1ef15" :results ("dec-vt420/rectangles/decera-erases-rectangle#erase") :files ((:path "admission.json" :size 10342 :sha256 "7168a86a4adbcabe8f4cb1a3e9cf34af3e42b0cb13ab81c9c6f112ee7e0ad6d1") (:path "run.lisp" :size 3837 :sha256 "4cfafda86f92b2e93e901035f36792b08d7abd92424f27d29dc0b7b5ed6f883f")))

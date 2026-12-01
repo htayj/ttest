@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "3eb6fa7126cbc0105176ba696ec48919" :results ("dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse") :files ((:path "admission.json" :size 10358 :sha256 "f63aef12ea06040e56d3b1c3f596d501b64e6b4c0b2350150fc739e05173e0c2") (:path "run.lisp" :size 3613 :sha256 "57c05a2fc34899291f53fc0503f0f2562ca720a3770a6e68436341ca7593199c")))

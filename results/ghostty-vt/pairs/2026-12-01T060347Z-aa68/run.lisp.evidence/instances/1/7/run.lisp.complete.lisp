@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "319b1bc4ff2820489e064aefe365413f" :results ("dec-vt420/rectangles/deccra-copies-rectangle#copy") :files ((:path "admission.json" :size 10341 :sha256 "1b0934be9ed4c5e7e6313f14340de6e795daa2e63681736c20faf0a7f93eec3a") (:path "run.lisp" :size 3572 :sha256 "b7407e4a2a93e4655e45cbf67818200c666202a117d607624d509870cc67018d")))

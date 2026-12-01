@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "c61b3d5e9578db6213f98286a445923d" :results ("dec-vt100/charset/scs-uk-set-shows-pound#pound") :files ((:path "admission.json" :size 10338 :sha256 "e4907147d31a3b6bee7c9745da7a752ac57c79b92767af969350e347a2e458b1") (:path "run.lisp" :size 4664 :sha256 "adaac58050a28c99071d2dda36d69e6fa313a4c74b750c0a6e5feb747060395b")))
