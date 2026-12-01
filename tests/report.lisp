@@ -182,6 +182,121 @@
       (is equal stored (uiop:read-file-string path))
       (is equal '(:fail :fail :fail :fail) (mapcar #'t::result-outcome (t::run-results (t::read-run path)))))))
 
+(defun print-length-result (&key (nonce "55722b588454699c") (row3 "") (row4 "next row") (tail 21)
+                             (col 5) (count 99) (origin "?6;2$") (cpr "3;5") (marker nonce))
+  (let ((id "dec-vt102/edit/dch-clamps-at-line-end#past-line-end"))
+    (multiple-value-bind (frame begin end) (t::print-string-frame nonce #())
+      (declare (ignore begin))
+      (t::make-result
+       :test-id id :behaviour-id (subseq id 0 (position #\# id)) :subject "urxvt" :outcome :fail :tier 2
+       :conformance '(:outcome :fail :tier 2) :observed '(:grid (:row 3 "") (:row 4 "next row") (:cursor 3 5))
+       :expected '(:grid (:row 3 "ABCD") (:row 4 "next row") (:cursor 3 5))
+       :io (list (esc-y-event :tx (t::encode-forms `((:csi "3;1" #\H) (:text "ABCDEFGHIJ") (:csi "4;1" #\H) (:text "next row")
+                                                     (:csi ,(format nil "3;~D" col) #\H) (:csi ,(princ-to-string count) #\P)
+                                                     (:csi "?6$" #\p) (:csi "" #\c))))
+                 (esc-y-event :rx (t::encode-forms `((:csi ,origin #\y) (:csi "?1;2" #\c))))
+                 (esc-y-event :tx (t::encode-forms (append frame '((:csi "" #\c)))))
+                 (esc-y-event :rx (t::encode-forms '((:csi "?1;2" #\c))))
+                 (list :direction :control :ms 1 :cleanup nil :data
+                       (list :screen-print nonce :offset 404 :bytes
+                             (concatenate 't::octet-vector (t::print-string-octets :begin marker) #(10 10)
+                                          (t::utf8-octets row3) #(10) (t::utf8-octets row4) (make-list tail :initial-element 10) end)))
+                 (esc-y-event :tx (t::encode-forms '((:csi "6" #\n) (:csi "" #\c))))
+                 (esc-y-event :rx (t::encode-forms `((:csi ,cpr #\R) (:csi "?1;2" #\c)))))))))
+
+(define-test print-length-loss
+  :parent "report"
+  (flet ((loss (r) (t::print-length-lossy-p r (first t::*print-length-cases*))))
+    (true (loss (print-length-result)))
+    (dolist (args '((:count 2) (:col 4) (:row3 "A") (:row4 "other") (:origin "?6;1$") (:tail 20) (:tail 22)
+                    (:cpr "3;4") (:marker "other")))
+      (false (loss (apply #'print-length-result args))))
+    (loop for i below 7 do
+      (let* ((r (print-length-result)) (io (t::result-io r)) (e (nth i io)))
+        (setf (t::result-io r) (remove e io)) (false (loss r))
+        (setf (t::result-io r) io (getf e :cleanup) t) (false (loss r))
+        (remf (nth i io) :cleanup) (false (loss r))))
+    (let* ((r (print-length-result)) (io (t::result-io r)))
+      (dolist (extra (list (fifth io) (esc-y-event :tx #(88))))
+        (setf (t::result-io r) (append (subseq io 0 4) (list extra) (nthcdr 4 io))) (false (loss r)))
+      (setf (t::result-io r) io (getf (seventh io) :octets) (t::encode-form '(:csi "3;5" #\R))) (false (loss r)))
+    (let ((r (print-length-result)))
+      (setf (t::result-conformance r) '(:outcome :pass :tier 2)) (false (loss r))
+      (setf (t::result-conformance r) '(:outcome :fail :tier 2) (t::result-observed r) '(:grid (:row 3 "") (:row 4 "next row") (:cursor 3 6)))
+      (false (loss r)))
+    (let ((r (print-length-result))) (setf (t::result-behaviour-id r) "other") (false (loss r)))))
+
+(defun print-length-role (id &optional paired)
+  (let ((result (print-length-result)))
+    (setf (t::result-run-id result) id)
+    (t::make-run :id id :subject "urxvt" :backend :tty :standard-id "rxvt-unicode" :version "9.31"
+                 :nixpkgs "d5cc6833999746cffdfe0598f7bc801a57b887a9" :probe '(:da1 "?1;2c" :da1-pp 1 :level 1)
+                 :e2e (and paired (list :paired-run paired)) :results (list result))))
+
+(define-test print-length-reviewed-cases
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((path (merge-pathnames "results/urxvt/pairs/primary/run.lisp" root))
+           (other (merge-pathnames "results/urxvt/pairs/other/run.lisp" root)))
+      (t::write-text-file (t::e2e-completion-path path) "primary")
+      (t::write-text-file (t::e2e-completion-path other) "other")
+      (let ((t::*print-length-pair-completions* (list (list "primary" "rxvt-unicode" (t::media-sha256 (t::e2e-completion-path path)))))
+            (primary (print-length-role "primary")) (repeat (print-length-role "primary-repeat" "primary")))
+        (flet ((cases (p r &optional (file path)) (t::reviewed-print-length-cases p r file)))
+          (is equal (list (t::result-test-id (first (t::run-results primary)))) (cases primary repeat))
+          (false (cases primary nil)) (false (cases repeat primary)) (false (cases primary repeat other))
+          (false (cases primary (print-length-role "primary-repeat")))
+          (false (cases primary (print-length-role "foreign-repeat" "primary")))
+          (false (cases (print-length-role "other") (print-length-role "other-repeat" "other")))
+          (dolist (change (list (lambda (r) (setf (t::run-version r) "9.30")) (lambda (r) (setf (t::run-nixpkgs r) "other"))
+                                (lambda (r) (setf (t::run-subject r) "st")) (lambda (r) (setf (t::run-backend r) :ghostty-vt))
+                                (lambda (r) (setf (t::run-standard-id r) "osc8-hyperlinks")) (lambda (r) (setf (t::run-max-level r) 1))
+                                (lambda (r) (setf (t::run-probe r) '(:level 1 :max-level 1))) (lambda (r) (setf (t::run-probe r) '(:level 2)))
+                                (lambda (r) (setf (t::run-results r) nil)) (lambda (r) (setf (t::result-io (first (t::run-results r))) nil))))
+            (let ((p (print-length-role "primary")) (r (print-length-role "primary-repeat" "primary")))
+              (funcall change p) (false (cases p repeat)) (funcall change r) (false (cases primary r)) (false (cases p r)))))))))
+
+(define-test print-length-roster-receipts
+  :parent "report"
+  (let ((cases nil) (lossy 0) (case (first t::*print-length-cases*)) (receipt (first t::*print-length-pair-completions*)))
+    (dolist (line (rest (uiop:read-file-lines (merge-pathnames "scripts/rosters/wave13/st-print-length.tsv" (t::system-root)))))
+      (destructuring-bind (subject standard level cap id authored implementation primary repeat stimulus dump row before cursor count after left printed seal disposition pair)
+          (uiop:split-string line :separator '(#\Tab))
+        (declare (ignore cursor))
+        (pushnew id cases :test #'equal)
+        (is equal (list "urxvt" (second receipt) "1" "nil" (first receipt)) (list subject standard level cap pair))
+        (true (every #'t::sha256-string-p (list authored implementation primary repeat dump)))
+        (is = (max 0 (- (parse-integer before) (parse-integer count))) (parse-integer after))
+        (is equal printed after)
+        (if (equal disposition "unobservable")
+            (progn (incf lossy) (true (< (parse-integer after) (parse-integer left)))
+                   (is equal (list (getf case :id) (t::octets-hex (getf case :stimulus)) (t::sha256-octets (getf case :dump)) "3" (third receipt))
+                       (list id stimulus dump row seal)))
+            (is equal (list "-" after "retain pass: length exact") (list seal left disposition)))))
+    (is = 4 (length cases)) (is = 1 lossy)))
+
+(define-test print-length-projection
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((run (print-length-role "2026-12-01T000000Z-aaaa")) (r (first (t::run-results run))) (other (copy-structure r))
+           (beh (t::result-behaviour-id r)) (id (t::result-test-id r)))
+      (setf (t::result-test-id other) (concatenate 'string beh "#near-right-edge") (t::run-results run) (list r other))
+      (let* ((path (report-save-run root run "run-print")) (stored (uiop:read-file-string path)))
+        (flet ((load-results (&rest keys)
+                 (let* ((candidate (list* :run (t::run-stub run) :path path keys))
+                        (selected (t::load-selected-runs (list (list beh candidate nil)))))
+                   (t::run-results (getf (second (first selected)) :run)))))
+          (is equal '(:fail :fail) (mapcar #'t::result-outcome (load-results)))
+          (let* ((results (load-results :reviewed-print-length (list id))) (result (first results))
+                 (text (format nil "~S" (t::result-problem-inlines result))))
+            (is equal '(:unobservable :fail) (mapcar #'t::result-outcome results))
+            (is equal '(:outcome :unobservable :tier 2) (t::result-conformance result))
+            (is eq :grid (t::unobservable-class (t::effective-unobservable-reason result)))
+            (dolist (part (list "row 3" "ABCD" "printed copy fails" t::*print-length-source*)) (true (search part text)))
+            (dolist (part '("pass" "did not answer" "could not read the screen to check this")) (false (search part text))))
+          (is equal stored (uiop:read-file-string path))
+          (is equal '(:fail :fail) (mapcar #'t::result-outcome (t::run-results (t::read-run path)))))))))
+
 (define-test latest-runs
   :parent "report"
   (with-results-directory (root)

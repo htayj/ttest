@@ -924,6 +924,14 @@
   (when (and (rgb-placement-expected-p result)
              (member (result-outcome result) '(:fail :unsupported :not-applicable :unobservable)))
     (return-from result-problem-inlines (inlines (rgb-placement-result-text result))))
+  (when (and (eq :unobservable (result-outcome result)) (consp (result-observed result))
+             (eq :print-row-lossy (first (result-observed result))))
+    (let ((reading (rest (result-observed result))))
+      (return-from result-problem-inlines
+        (inlines "the test could not read this row. It asked the terminal to print the screen. This version prints only as far as it records the row as written. Deleting text shortens that record even when letters before the cursor stay in place. The print is therefore blank whether or not those letters are on screen. ttest checked the terminal's source ("
+                 (getf reading :source) "). Taken at face value the printed copy fails this check: "
+                 (failure-inlines (result-expected result) (getf reading :measured))
+                 ". The run keeps that reading, but it is not counted here"))))
   (case (result-outcome result)
     ((:visual-match :visual-mismatch)
      (inlines (cdr (assoc (result-outcome result) *visual-plain-text*))))
