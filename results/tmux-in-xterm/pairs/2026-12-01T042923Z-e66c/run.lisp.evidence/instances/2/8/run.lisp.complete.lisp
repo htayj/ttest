@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "e02c4f019796ea0024de6680017d9ac4" :results ("ecma-48/edit/ich-inserts-blank-characters#no-parameter") :files ((:path "admission.json" :size 11098 :sha256 "e8c32fb5bf24dfd56eb86f68edb911fa311a264651ea934370a1b8615e02df1e") (:path "run.lisp" :size 2965 :sha256 "6ef5ee837e118c78e9b5b613e7dd64972b662dc7fa5c35eb1e45265f6d840bf2")))

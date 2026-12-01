@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "69918f3b46a6f60fa7e2181db84ea8ff" :results ("ecma-48/erase/ed-two-erases-whole-screen#erases-all") :files ((:path "admission.json" :size 11095 :sha256 "4cf59c977f6c3bedbe0e81ef6fc81f6585c9064d54cc41dc064a325bf4547c09") (:path "run.lisp" :size 4919 :sha256 "77a6062c6d0602ffe065dfe3a97b90c2278dbd145ec55df7d3383c1a2a00dbe9")))

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "b1f75d792deb6a2f2a30451e45030023" :results ("ecma-48/sgr/sgr-five-selects-blink#sets-blink") :files ((:path "admission.json" :size 11089 :sha256 "13650163e52e7d073062c26dc8d8e95047efa8d62046999f2808b02ffa92d392") (:path "run.lisp" :size 3334 :sha256 "30cc9c128725ff3124d8e9d1b536fa6b5e39174c2e14daec38855a77b514969b")))

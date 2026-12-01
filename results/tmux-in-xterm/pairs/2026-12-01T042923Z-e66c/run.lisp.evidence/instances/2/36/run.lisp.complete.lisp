@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "604b3ee7d54929b3274b2c28f6b20792" :results ("ecma-48/erase/ech-erases-characters-at-cursor#by-count") :files ((:path "admission.json" :size 11098 :sha256 "c9e49cf023a827177994f739468a4dfc8ba1a53bb662af186569d1b19f49e2c0") (:path "run.lisp" :size 5309 :sha256 "3f718baf2297792423916663b69322c65aa14b9858b6bbe85c5977658c50f2da")))

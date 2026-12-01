@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "9246b0816662a4a7caa8fc16bdaea828" :results ("ecma-48/sgr/sgr-one-selects-bold#sets-bold") :files ((:path "admission.json" :size 11086 :sha256 "dbf0a140259b0b5527d11d185c830883319a62de61c41594b1dc8a1a9b113871") (:path "run.lisp" :size 3322 :sha256 "41ccf41950733743f706381b62645311963876f567bea31cd182e940d7021a7e")))

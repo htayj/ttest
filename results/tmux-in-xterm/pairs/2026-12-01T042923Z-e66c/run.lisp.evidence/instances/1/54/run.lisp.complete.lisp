@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "3861f6ac11251e8abd62ae4597dd90ce" :results ("ecma-48/sgr/sgr-seven-selects-negative-image#sets-negative-image") :files ((:path "admission.json" :size 11108 :sha256 "31f387591542bf47a8d73817ffc412b56d62c0de046739779245be47411cb9c9") (:path "run.lisp" :size 3396 :sha256 "38ad29e6f3b0255266106e8b70d50bda3affb2b8ecbb7b22fcdaf92446bb22c7")))

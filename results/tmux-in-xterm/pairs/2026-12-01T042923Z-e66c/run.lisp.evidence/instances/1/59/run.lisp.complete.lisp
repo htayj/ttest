@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "9e975cbcac2f133e587e14ed142fdcd0" :results ("ecma-48/sgr/sgr-cancel-codes-clear-one-rendition#code-22") :files ((:path "admission.json" :size 11100 :sha256 "c0de292cf441cfd7afab3037246037ec1b8ee1468eb9ebd9fd098da5c097332e") (:path "run.lisp" :size 3461 :sha256 "8b50c50729496afa1b1ed015bd86c7554fbc5bd19a332af10a0623d90b481500")))

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "e092882716885318696deaa48606c903" :results ("ecma-48/edit/dch-deletes-characters#no-parameter") :files ((:path "admission.json" :size 11092 :sha256 "6d55e34fbdf8a79601a6cd02e47c9f311c0d80432cdc0176b5d9fc814d7a3a5c") (:path "run.lisp" :size 2966 :sha256 "7092f0967cf072aba4b28a619db74d61cd10870152bae04e516751d9b5a10d71")))
