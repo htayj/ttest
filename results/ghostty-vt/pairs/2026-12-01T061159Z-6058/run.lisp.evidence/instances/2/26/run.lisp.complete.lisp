@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "c0decaa78cd4332400034482c422f9b0" :results ("dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle") :files ((:path "admission.json" :size 10358 :sha256 "1530319cdd77aa828bbcc5c82591e4b48cd388ad8e008ea772b7908c7f531457") (:path "run.lisp" :size 3778 :sha256 "575d856f04490160034b65b67f2445aaff9efffb6fe2d7e1cf532fc3854834d7")))

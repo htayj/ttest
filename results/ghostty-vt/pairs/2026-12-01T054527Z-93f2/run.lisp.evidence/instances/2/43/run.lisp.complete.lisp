@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "9f5ff9f008bcd5058f839ec213af6dd9" :results ("dec-vt100/scroll/ri-stays-on-top-margin#screen-top") :files ((:path "admission.json" :size 10342 :sha256 "170c67ebd0ed47741bc20e58635f97b9579cd9867e317d50cb6e096eda5330f1") (:path "run.lisp" :size 4796 :sha256 "c7521efd5866f07b92a0b81a2d675c3510ac23095726c4c89baec3bbcc981221")))

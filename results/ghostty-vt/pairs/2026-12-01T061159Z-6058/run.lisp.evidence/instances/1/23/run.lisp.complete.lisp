@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "6d2d6884a36b2a6beaf6f15aa7761856" :results ("dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink") :files ((:path "admission.json" :size 10353 :sha256 "9c0db4738bbb878962d061cbdbfe57f6b97b42ffac63e981f1ddfd0ae9b0a043") (:path "run.lisp" :size 3362 :sha256 "34f7a9174ba76183069344a4e34f313b69d8b77914d15812c3217a819d8e73ce")))

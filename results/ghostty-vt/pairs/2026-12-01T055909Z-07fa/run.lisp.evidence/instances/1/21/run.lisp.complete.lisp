@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "d150365d2e208c5f7eca0be626f929b1" :results ("ecma-35/designation/locking-shifts-invoke-g0-and-g1#so-then-si") :files ((:path "admission.json" :size 10354 :sha256 "29825868f71e7f02fb60aae1761546da6110922478ae208cd4e4631dcdf974bb") (:path "run.lisp" :size 3264 :sha256 "72ed8735393c92308790a83f6324526e5bbcfd8ccb523bb3dba2bf68df41f149")))

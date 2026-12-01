@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "bf73e19d09f17fb88d333d8328201999" :results ("dec-vt420/rectangles/decsera-skips-protected-cells#selective") :files ((:path "admission.json" :size 10352 :sha256 "f16694d105846c6570b95a7e6279aa4ca7e6ba71682d8798626584841926afc5") (:path "run.lisp" :size 5771 :sha256 "0dc428ed0bc74ef1015f6e75b79efa0b2287bd934aedb77bce5e602e831473ff")))

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "6afe4ddea5daa4ae20d881581cedcf20" :results ("osc8-hyperlinks/cells/close-already-closed#scored") :files ((:path "admission.json" :size 10347 :sha256 "bd8c3bee6fdb79523fd54ce64c1cf51f9fda00130c0800f9a30909a8970f4922") (:path "run.lisp" :size 3391 :sha256 "b38da46935dc892b09b92f7701c57c3b271acf1852539e14156d30fef4ae5ce0")))

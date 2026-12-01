@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "53119e9ec874e78c5fe1006c4ecd0cf8" :results ("dec-vt220/reset/decstr-resets-character-sets#locking-shift") :files ((:path "admission.json" :size 10350 :sha256 "e92570024ea3c6c180852165ab47b85b073a354145d72812dc69c73947f4c545") (:path "run.lisp" :size 6105 :sha256 "76e130da2c1916c289ce89164bd52d5874770f5bfc6f904063fbdca5d631cd47")))

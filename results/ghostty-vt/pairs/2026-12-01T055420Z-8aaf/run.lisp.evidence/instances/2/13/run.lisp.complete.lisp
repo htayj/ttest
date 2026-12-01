@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "3e767e2af068bb983b80a195cea199ae" :results ("ecma-35/designation/scs-into-g0-takes-effect-at-once#designate-ascii-again") :files ((:path "admission.json" :size 10366 :sha256 "54b27bb450615dbb06f7e24f0e00401f4ab892d6e3be7e661724b68004264aff") (:path "run.lisp" :size 3274 :sha256 "3425782249ccc96d76cb5f6106f11a138a02be0da2ce508a07e70c184c4b66a0")))

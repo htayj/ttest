@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "dc667c6119c9852f4f7f1ed1ba414d0d" :results ("dec-vt420/rectangles/decfra-fills-rectangle#fill") :files ((:path "admission.json" :size 10340 :sha256 "668f5aa3bb2b64a0955717a5d19dc94b12845b2e90bb1b61ba3158d4f643b26d") (:path "run.lisp" :size 3508 :sha256 "298990a775d5f3cd3f48e82044a08d562f9a0f799ebb67e6090959cf36e6a62d")))

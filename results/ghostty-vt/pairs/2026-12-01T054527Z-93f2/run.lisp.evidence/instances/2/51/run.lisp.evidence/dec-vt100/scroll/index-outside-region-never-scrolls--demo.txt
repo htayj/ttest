@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 18, column 1
++--------------------------------------------------------------------------------+
+|Outside the scrolling region nothing scrolls                         R <- R     |
+|Rows 5 to 10, between the bars, are the scrolling region.                       |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                                                                                |
+|                                                                                |
+|inside the region                                                               |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|L was written after a line feed on the bottom row and R after a reverse         |
+|index on the top row. Both rows are outside the region, so neither may          |
+|scroll: each letter should cover its dot.                                       |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|bottom row: must stay on row 24                                      L <- L     |
++--------------------------------------------------------------------------------+

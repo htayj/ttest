@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "da66d747d2a0725cf6a42c4bce30d22e" :results ("osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored") :files ((:path "admission.json" :size 10359 :sha256 "18745b98144929ad443628699801f5d79611b9ca9974f61b63f0787713bbeabd") (:path "run.lisp" :size 3639 :sha256 "b41c80fa268d54f4bfa7976805dc7a3d701476926d23723a146308d59d29ffed")))

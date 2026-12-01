@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "21d8dfb7b92f4d1df8588d9760591316" :results ("osc8-hyperlinks/cells/direct-switch-changes-target#scored") :files ((:path "admission.json" :size 10355 :sha256 "6dcd58decdfadca92ba5533ec0eb2292d88918edbe5162f762a3d86c34b1d962") (:path "run.lisp" :size 3887 :sha256 "4c5c364b65f05769eb9c09386d36f20c85436cadbcccfdb10f5bcaf6dee3c0b0")))

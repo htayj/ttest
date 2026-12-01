@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "afbf202686ee431dbf7dfeda6f8fd984" :results ("dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp") :files ((:path "admission.json" :size 10352 :sha256 "eb4c4d9ea146c5953db4518df7c89b4a95a195d9b4aa7b7d8c1bc84883286bd3") (:path "run.lisp" :size 5017 :sha256 "1de019fd3853a8b331d07531d22b9ec55425ec50fd6ae9a196c6b9837647b8ca")))

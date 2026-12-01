@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "61f6450a019ea8104a0144ddf56c5cd4" :results ("dec-vt220/erase/decsed-skips-protected-cells#above") :files ((:path "admission.json" :size 10342 :sha256 "b8f34fcd3f6cefdd00b483129bbbf29bde5ea84bc0642c90b0f063e71b62b245") (:path "run.lisp" :size 3612 :sha256 "bdebde448e5350f119250e7c4a4c0481c8a72ce7f0bc3086e63789edff80c75c")))

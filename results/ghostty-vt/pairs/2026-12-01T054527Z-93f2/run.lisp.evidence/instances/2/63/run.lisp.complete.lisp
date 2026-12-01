@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "333e7bf26cbcd8c8deaa3653db0aae8b" :results ("dec-vt52/cursor/esc-y-addresses-line-and-column#bottom-right") :files ((:path "admission.json" :size 10352 :sha256 "dd3794ff19530f9addec6d513e209a15d85ddf3a907be04c24367d2ff24edf38") (:path "run.lisp" :size 6223 :sha256 "58717e0eacd2c9134791e5acd8dc9d49154edb545f2c96e9069582a3a8186b06")))

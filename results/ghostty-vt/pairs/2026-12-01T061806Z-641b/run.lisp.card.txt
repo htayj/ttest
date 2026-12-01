@@ -1,0 +1,22 @@
+ttest scorecard: ghostty-vt 0.1.0-unstable-2026-08-06 against osc8-hyperlinks
+run 2026-12-01T061806Z-641b  backend ghostty-vt  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 3f35c94c808858ea06cc6a864a9ca3253c1191e0
+probe: DA1 ?62;22c  DA2 >1;0;0c  XTVERSION libghostty  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?62;22c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  osc8-hyperlinks              — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+  osc8-hyperlinks (own)        — (5/5, n<10)      100% (5/5)           5     5     0     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  osc8-hyperlinks              —                  —                    0     0     0     0     0     0     0     0
+  osc8-hyperlinks (own)        —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             osc8-hyperlinks/cells/close-already-closed         draft
+  pass             osc8-hyperlinks/cells/direct-switch-changes-target draft
+  pass             osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor draft
+  pass             osc8-hyperlinks/cells/overwrite-clears-link        draft
+  pass             osc8-hyperlinks/parser/st-keeps-control-text-invisible draft

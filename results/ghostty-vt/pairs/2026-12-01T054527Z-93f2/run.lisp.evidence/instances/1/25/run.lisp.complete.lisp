@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "a1b484ba840d9e679a704ad366055df7" :results ("dec-vt100/scroll/decstbm-defaults-to-full-screen#no-parameters") :files ((:path "admission.json" :size 10354 :sha256 "0f88240a45e52b4b2cb529757638368356aebcb71efaa23a6df2bf85969f4f99") (:path "run.lisp" :size 6498 :sha256 "b0531eca23eeb6b47df3d4b1bf561db9450b1eaead18cd8706da35825c5d3bfc")))
