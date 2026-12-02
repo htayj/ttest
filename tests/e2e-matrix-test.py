@@ -12,6 +12,9 @@ from unittest import mock
 scripts = pathlib.Path(__file__).resolve().parents[1] / 'scripts'
 matrix = runpy.run_path(str(scripts / 'e2e-matrix.py'))
 dispatch = runpy.run_path(str(scripts / 'e2e-dispatch.py'))
+# The dispatcher's lock lives on tmpfs (/tmp) and finds holders by /proc/locks
+# device; on btrfs that device differs from stat(), so keep fixture locks on tmpfs.
+LOCK_FILESYSTEM = '/dev/shm' if os.path.isdir('/dev/shm') else None
 
 
 def load(**fields):
@@ -25,7 +28,7 @@ def load(**fields):
 
 class DispatchTests(unittest.TestCase):
     def setUp(self):
-        temporary = self.enterContext(tempfile.TemporaryDirectory())
+        temporary = self.enterContext(tempfile.TemporaryDirectory(dir=LOCK_FILESYSTEM))
         root = pathlib.Path(temporary) / 'lease'
         self.bridge = pathlib.Path(temporary) / 'old.lock'
         self.bridge.touch()
