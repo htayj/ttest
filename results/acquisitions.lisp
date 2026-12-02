@@ -5881,6 +5881,7 @@
 ("urxvt/pairs/2026-12-01T074308Z-d9b7/run.lisp" :pair :cross-check)
 ("alacritty/pairs/2026-12-01T134918Z-f0e6/run.lisp" :pair :cross-check)
 ("alacritty/pairs/2026-12-01T135042Z-18dc/run.lisp" :pair :cross-check)
+("common-term/pairs/2026-12-01T135150Z-04d4/run.lisp" :pair :cross-check)
 ("foot/pairs/2026-12-01T135438Z-af73/run.lisp" :pair :cross-check)
 ("foot/pairs/2026-12-01T135622Z-646e/run.lisp" :pair :cross-check)
 ("foot/pairs/2026-12-01T135746Z-f085/run.lisp" :pair :cross-check)
