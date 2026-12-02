@@ -382,8 +382,8 @@
               cp -r "$src" source
               chmod -R u+w source
               cd source
-              sbcl --script bin/ttest site --out "$TMPDIR/site"
-              sbcl --script bin/ttest site --out "$TMPDIR/again" > /dev/null
+              sbcl --dynamic-space-size 6GB --script bin/ttest site --out "$TMPDIR/site"
+              sbcl --dynamic-space-size 6GB --script bin/ttest site --out "$TMPDIR/again" > /dev/null
               diff -r "$TMPDIR/site" "$TMPDIR/again" || {
                 echo "ttest site is not deterministic: two builds differ" >&2
                 exit 1
