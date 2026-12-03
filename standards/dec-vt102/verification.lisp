@@ -165,7 +165,8 @@
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT102 UG 5.5.2.23 specifies screen print, but explicitly requires CR LF after each printed line. The authored LF-only expectation is the declared xterm sink convention, not DEC firmware line-ending proof. xterm print.c printLine adds CR only with printAttributes, while printLines supplies LF; adapter uses printAttributes=0.")
   :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 0; xterm.man printAttributes/printerNewLine; print.c printLine and printLines" :agrees t))
-  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  :reference ((:subject :xterm-420 :run "pairs/2026-12-02T234127Z-50a9/run" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
   (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-16T200302Z-3900/run" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-16T200302Z-3900/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
@@ -176,13 +177,14 @@
               (:subject :xterm-102 :run "pairs/2026-11-16T200617Z-85b0/run" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-16T200617Z-85b0/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
   :status :draft
-  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. The documented raw line-ending difference is unresolved; retain draft.")
+  :notes "Historical LF-only references remain scoped to their original fixture. Current xterm screen-copy uses CR LF with line-size and SGR framing; the DEC manual specifies printable text with CR LF and without that framing. These are separate byte assertions, not evidence of equivalent firmware. No sink-only result proves the display assertion. The printer family remains draft.")
 
 (verification :behaviour dec-vt102/printer/mc-five-routes-to-printer
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT102 UG 5.5.2.23 printer-controller on routes received data without inserting line delimiters. RAW CR LF therefore differs from screen-copy LF; MC4 precedes any response query. The byte assertion does not independently assert screen absence.")
   :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 5/4; xterm.man printerControlMode" :agrees t))
-  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  :reference ((:subject :xterm-420 :run "pairs/2026-12-02T234127Z-50a9/run" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
   (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-16T200515Z-38c5/run" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-16T200515Z-38c5/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
@@ -193,43 +195,46 @@
               (:subject :xterm-102 :run "pairs/2026-11-16T200729Z-ec9e/run" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-16T200729Z-ec9e/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
   :status :draft
-  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. Both stand-in runs meet the exact raw controller-byte assertion, but the printer family retains its draft ceiling.")
+  :notes "Historical LF-only references remain scoped to their original fixture. Current xterm screen-copy uses CR LF with line-size and SGR framing; the DEC manual specifies printable text with CR LF and without that framing. These are separate byte assertions, not evidence of equivalent firmware. No sink-only result proves the display assertion. The printer family remains draft.")
 
 (verification :behaviour dec-vt102/printer/mc-four-resumes-display
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :tightened
                  :notes "VT102 UG 5.5.2.23 printer-controller off resumes display interpretation. The exact sink suffix excludes DISPLAY and an independent grid/checksum assertion checks its display placement. Moved the demo's printer observation before that grid assertion so the shown bytes are not overwritten by a different observation.")
   :cross-suite ((:suite :xterm-doc :where "ctlseqs MC 4/5; xterm.man printerControlMode" :agrees t))
-  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  :reference ((:subject :xterm-420 :run "pairs/2026-12-02T234127Z-50a9/run" :outcome :pass :tier 2)
+              (:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
   (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-17T144215Z-970d/run" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-17T144215Z-970d/run.lisp.repeat" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T083829Z-8360/run" :max-level 2 :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T083829Z-8360/run.lisp.repeat" :max-level 2 :outcome :unobservable :tier 1))
   :status :draft
-  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. Resumed display placement lacks grid readback; sink bytes alone cannot prove this rule.")
+  :notes "Historical LF-only references remain scoped to their original fixture. Current xterm screen-copy uses CR LF with line-size and SGR framing; the DEC manual specifies printable text with CR LF and without that framing. These are separate byte assertions, not evidence of equivalent firmware. No sink-only result proves the display assertion. The printer family remains draft.")
 
 (verification :behaviour dec-vt102/printer/decpex-selects-print-extent
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :confirmed
                  :notes "VT102 UG 5.5.2.24 and STD070 Chapter 7 DECPEX specify set=whole page, reset=scrolling region. OUT on row 1 is excluded by margins 2-3; IN on row 2 and blank row 3 are included. LF delimiters are explicitly the xterm stand-in convention, not VT102 CR LF.")
   :cross-suite ((:suite :xterm-doc :where "xterm.man printerExtent; ctlseqs mode 19; print.c xtermPrintScreen" :agrees t))
-  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  :reference ((:subject :xterm-420 :run "pairs/2026-12-02T234127Z-50a9/run" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
   (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T083912Z-8c12/run" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T083912Z-8c12/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T083953Z-2e8b/run" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T083953Z-2e8b/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
   :status :draft
-  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. The documented raw line-ending difference is unresolved; retain draft.")
+  :notes "Historical LF-only references remain scoped to their original fixture. Current xterm screen-copy uses CR LF with line-size and SGR framing; the DEC manual specifies printable text with CR LF and without that framing. These are separate byte assertions, not evidence of equivalent firmware. No sink-only result proves the display assertion. The printer family remains draft.")
 
 (verification :behaviour dec-vt102/printer/decpff-controls-form-feed
   :source-audit (:date "2026-11-16" :agent "gpt-6-astra / M3b V7" :result :tightened
                  :notes "VT102 UG 5.5.2.25 and STD070 Chapter 7 DECPFF specify a final FF only when mode 18 is set. Corrected notes: xterm's actual resource is printerFormFeed (default false), but the adapter currently emits unrecognized printFormFeed. No byte expectation was changed.")
   :cross-suite ((:suite :xterm-doc :where "xterm.man printerFormFeed and charproc.c XtNprinterFormFeed registration; ctlseqs mode 18" :agrees t))
-  :reference ((:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
+  :reference ((:subject :xterm-420 :run "pairs/2026-12-02T234127Z-50a9/run" :outcome :pass :tier 1)
+              (:subject :ghostty-vt :run "references/2026-11-16T173259Z-49bf/v7-ghostty-vt102" :outcome :error :tier 1 :superseded-by "references/2026-11-19T004310Z-7532/dec-vt102")
   (:subject :ghostty-vt :run "references/2026-11-19T004310Z-7532/dec-vt102" :outcome :unobservable :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T084036Z-4584/run" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T084036Z-4584/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T084117Z-3997/run" :max-level 2 :outcome :pass :tier 1)
               (:subject :xterm-102 :run "pairs/2026-11-18T084117Z-3997/run.lisp.repeat" :max-level 2 :outcome :pass :tier 1))
   :status :draft
-  :notes "The isolated xterm printer sink is admitted. The library has no corresponding measured sink result. Xterm screen-copy LF is not the DEC manual’s CR LF. The documented raw line-ending difference is unresolved; retain draft.")
+  :notes "Historical LF-only references remain scoped to their original fixture. Current xterm screen-copy uses CR LF with line-size and SGR framing; the DEC manual specifies printable text with CR LF and without that framing. These are separate byte assertions, not evidence of equivalent firmware. No sink-only result proves the display assertion. The printer family remains draft.")
