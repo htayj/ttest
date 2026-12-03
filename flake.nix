@@ -314,13 +314,13 @@
                 cp -r library/. "$generated/library/"
                 while IFS= read -r page; do rm "$page"; done < <(rg --files "$generated/library" -g '*.md')
               fi
-              sbcl --script bin/ttest library --out "$generated/library" > "$TMPDIR/library.txt" || {
+              sbcl --dynamic-space-size 6GB --script bin/ttest library --out "$generated/library" > "$TMPDIR/library.txt" || {
                 echo "ttest library failed (a page links to a picture that is not in the repository?):" >&2
                 cat "$TMPDIR/library.txt" >&2
                 exit 1
               }
-              sbcl --script bin/ttest report --out "$generated/README.md" > /dev/null
-              sbcl --script bin/ttest validate > "$TMPDIR/validate.txt" || {
+              sbcl --dynamic-space-size 6GB --script bin/ttest report --out "$generated/README.md" > /dev/null
+              sbcl --dynamic-space-size 6GB --script bin/ttest validate > "$TMPDIR/validate.txt" || {
                 cat "$TMPDIR/validate.txt" >&2
                 exit 1
               }
