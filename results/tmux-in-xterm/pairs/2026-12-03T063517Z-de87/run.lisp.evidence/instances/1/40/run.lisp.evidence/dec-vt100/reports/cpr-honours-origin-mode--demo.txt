@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 14, column 35
++--------------------------------------------------------------------------------+
+|Cursor reports inside a scrolling region (origin mode)                          |
+|Rows 5 to 10, between the bars, are the scrolling region; origin mode is on.    |
+|                                                                                |
+|======================= scrolling region: rows 5 to 10 =======================  |
+|                                                                                |
+|                                                                                |
+|  [ ]  <- the cursor was moved into this gap: region row 3, column 4            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|======================= end of the scrolling region ==========================  |
+|                                                                                |
+|Correct answer:      ESC [ 3 ; 4 R   (row 3 of the region, column 4)            |
+|Terminal answered:   ESC [ 7 ; 4 R                                              |
+|                                                                                |
+|Counting from the top of the screen instead gives ESC [ 7 ; 4 R.                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

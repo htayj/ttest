@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "c1d23471db9468b514f47bbefccf786d" :results ("dec-vt102/edit/dch-clamps-at-line-end#near-right-edge") :files ((:path "admission.json" :size 11099 :sha256 "a9ceb3a959dc89791407ad34adf3144d7bebd675d6e7aaa56960897bea1be98e") (:path "run.lisp" :size 5034 :sha256 "2dae026e89143f54a98a8917f43eb1825ee315a7c248684a0d5e671494da822e")))

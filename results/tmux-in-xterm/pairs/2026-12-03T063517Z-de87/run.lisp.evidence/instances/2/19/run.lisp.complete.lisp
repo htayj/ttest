@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "6be724fd13c0d1fed00875e74d9472ad" :results ("dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines") :files ((:path "admission.json" :size 11103 :sha256 "6497fa0dc0cf12b99d04dccda7364ea1e69db4ddfa8fa5a1060415ffe1fb4754") (:path "run.lisp" :size 4578 :sha256 "0edc541db48e9f2a63f82e26d58bbff9e35016aff7a6c9674b9392291bbc81a6")))

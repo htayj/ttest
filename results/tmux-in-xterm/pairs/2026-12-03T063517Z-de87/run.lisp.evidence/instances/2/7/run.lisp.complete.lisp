@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "d945c2e4ab1e4e67f795829dabd2e0ee" :results ("dec-vt100/cursor/cup-clamps-to-screen#row-overflow") :files ((:path "admission.json" :size 11096 :sha256 "eb1b72deda3e863770ba638a5c151c0f390dde82fd9e057edf924290da9b080c") (:path "run.lisp" :size 3883 :sha256 "4606af3b7682375b73668934f66f3946d6ac77da4b3d46c8243c2aca5a995369")))

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "efacf3e54a943e5f2c0f460e91950248" :results ("dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin") :files ((:path "admission.json" :size 11118 :sha256 "9cd48f87a478df13e13ceee99b828d42359270465e3bfff53bc9624ee15dbc78") (:path "run.lisp" :size 4130 :sha256 "d7fa826d51500c9b7bc7157a06363942e4bf5b78d9812d5d72f2b0569af86e3a")))

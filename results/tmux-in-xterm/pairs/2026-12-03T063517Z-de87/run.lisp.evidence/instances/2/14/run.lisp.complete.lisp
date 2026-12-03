@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "e95c9712cb2154b27576e227ac1fc16a" :results ("dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset") :files ((:path "admission.json" :size 11101 :sha256 "852bf61d055e04e8ef9f4a8c162e4ba81795071784963149b2f8b06648ed3482") (:path "run.lisp" :size 3828 :sha256 "89dc655202c641190cada5682396241a3167d667e90aea27110d4bbde6eeda06")))

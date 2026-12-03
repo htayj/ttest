@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "6bc538170583c368734d9a6ce6e524a5" :results ("ecma-48/sgr/sgr-four-selects-underline#sets-underline") :files ((:path "admission.json" :size 11099 :sha256 "e282c95c2d61a8b5d68544c38eefa3756cf560d776720a107ca55aacf539b2fb") (:path "run.lisp" :size 3395 :sha256 "8abe11945c7b898237e9bb2548b068ecb117351197990df72a25a170d8fa4923")))

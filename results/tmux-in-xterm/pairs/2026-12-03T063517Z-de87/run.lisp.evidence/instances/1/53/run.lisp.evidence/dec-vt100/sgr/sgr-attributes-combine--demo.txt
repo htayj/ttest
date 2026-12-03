@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 12, column 1
++--------------------------------------------------------------------------------+
+|Text styles add up                                                              |
+|                                                                                |
+|Bold, underline, blink and reverse video are separate switches.                 |
+|                                                                                |
+|                                                                                |
+|all four switched on at once     -> ALL                                         |
+|                                                                                |
+|bold, then underline switched on -> BU                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+
