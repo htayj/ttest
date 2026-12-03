@@ -4,7 +4,7 @@ xterm, the long-standing terminal for the X Window System, set to identify itsel
 
 The newest results recorded outcomes for 149 behaviours: 142 pass, 3 fail, 1 unobservable, 3 not-applicable.
 
-<sub>Verification of the rules themselves: 148 awaiting re-verification; 1 draft.</sub>
+<sub>Verification of the rules themselves: 23 verified; 8 verified-provisional; 117 awaiting re-verification; 1 draft.</sub>
 
 <sub>ttest scorecard · terminal `xterm-420` 412 · standard `dec-vt320`</sub>
 
@@ -178,7 +178,7 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
-<sub>`ecma-48/controls/bs-moves-back-one-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/bs-moves-back-one-position#interior` ✅, `ecma-48/controls/bs-moves-back-one-position#demo` ✅</sub>
+<sub>`ecma-48/controls/bs-moves-back-one-position` · status verified · tests `ecma-48/controls/bs-moves-back-one-position#interior` ✅, `ecma-48/controls/bs-moves-back-one-position#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -200,7 +200,7 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
-<sub>`ecma-48/controls/cr-moves-to-line-home` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/cr-moves-to-line-home#interior` ✅, `ecma-48/controls/cr-moves-to-line-home#demo` ✅</sub>
+<sub>`ecma-48/controls/cr-moves-to-line-home` · status verified · tests `ecma-48/controls/cr-moves-to-line-home#interior` ✅, `ecma-48/controls/cr-moves-to-line-home#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -222,7 +222,7 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 [Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
 
-<sub>`ecma-48/controls/lf-moves-to-following-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/lf-moves-to-following-line#interior` ✅, `ecma-48/controls/lf-moves-to-following-line#demo` ✅</sub>
+<sub>`ecma-48/controls/lf-moves-to-following-line` · status verified · tests `ecma-48/controls/lf-moves-to-following-line#interior` ✅, `ecma-48/controls/lf-moves-to-following-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -244,7 +244,7 @@ This old printer control asks for the next line tabulation stop. The character p
 
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
-<sub>`ecma-48/controls/vt-preserves-character-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/vt-preserves-character-position#column` ✅, `ecma-48/controls/vt-preserves-character-position#demo` ✅</sub>
+<sub>`ecma-48/controls/vt-preserves-character-position` · status verified · tests `ecma-48/controls/vt-preserves-character-position#column` ✅, `ecma-48/controls/vt-preserves-character-position#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -266,7 +266,7 @@ This old printer control asks for the page home line of the next form or page. T
 
 [Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
 
-<sub>`ecma-48/controls/ff-preserves-character-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/ff-preserves-character-position#column` ✅, `ecma-48/controls/ff-preserves-character-position#demo` ✅</sub>
+<sub>`ecma-48/controls/ff-preserves-character-position` · status verified · tests `ecma-48/controls/ff-preserves-character-position#column` ✅, `ecma-48/controls/ff-preserves-character-position#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -288,7 +288,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
-<sub>`ecma-48/cursor/cup` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup#positions` ✅, `ecma-48/cursor/cup#demo` ✅</sub>
+<sub>`ecma-48/cursor/cup` · status verified · tests `ecma-48/cursor/cup#positions` ✅, `ecma-48/cursor/cup#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -310,7 +310,7 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
-<sub>`ecma-48/cursor/cup-default-parameters` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup-default-parameters#no-parameters` ✅, `ecma-48/cursor/cup-default-parameters#empty-line` ✅, `ecma-48/cursor/cup-default-parameters#empty-column` ✅, `ecma-48/cursor/cup-default-parameters#trailing-column-omitted` ✅, `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
+<sub>`ecma-48/cursor/cup-default-parameters` · status verified · tests `ecma-48/cursor/cup-default-parameters#no-parameters` ✅, `ecma-48/cursor/cup-default-parameters#empty-line` ✅, `ecma-48/cursor/cup-default-parameters#empty-column` ✅, `ecma-48/cursor/cup-default-parameters#trailing-column-omitted` ✅, `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -332,7 +332,7 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
-<sub>`ecma-48/cursor/cuu-moves-cursor-up` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cuu-moves-cursor-up#by-count` ✅, `ecma-48/cursor/cuu-moves-cursor-up#no-parameter` ✅, `ecma-48/cursor/cuu-moves-cursor-up#demo` ✅</sub>
+<sub>`ecma-48/cursor/cuu-moves-cursor-up` · status verified · tests `ecma-48/cursor/cuu-moves-cursor-up#by-count` ✅, `ecma-48/cursor/cuu-moves-cursor-up#no-parameter` ✅, `ecma-48/cursor/cuu-moves-cursor-up#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -354,7 +354,7 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
-<sub>`ecma-48/cursor/cud-moves-cursor-down` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cud-moves-cursor-down#by-count` ✅, `ecma-48/cursor/cud-moves-cursor-down#no-parameter` ✅, `ecma-48/cursor/cud-moves-cursor-down#demo` ✅</sub>
+<sub>`ecma-48/cursor/cud-moves-cursor-down` · status verified · tests `ecma-48/cursor/cud-moves-cursor-down#by-count` ✅, `ecma-48/cursor/cud-moves-cursor-down#no-parameter` ✅, `ecma-48/cursor/cud-moves-cursor-down#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -376,7 +376,7 @@ A program can move the cursor a given number of columns to the right on the same
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
-<sub>`ecma-48/cursor/cuf-moves-cursor-right` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cuf-moves-cursor-right#by-count` ✅, `ecma-48/cursor/cuf-moves-cursor-right#no-parameter` ✅, `ecma-48/cursor/cuf-moves-cursor-right#demo` ✅</sub>
+<sub>`ecma-48/cursor/cuf-moves-cursor-right` · status verified · tests `ecma-48/cursor/cuf-moves-cursor-right#by-count` ✅, `ecma-48/cursor/cuf-moves-cursor-right#no-parameter` ✅, `ecma-48/cursor/cuf-moves-cursor-right#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -398,7 +398,7 @@ A program can move the cursor a given number of columns to the left on the same 
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
-<sub>`ecma-48/cursor/cub-moves-cursor-left` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cub-moves-cursor-left#by-count` ✅, `ecma-48/cursor/cub-moves-cursor-left#no-parameter` ✅, `ecma-48/cursor/cub-moves-cursor-left#demo` ✅</sub>
+<sub>`ecma-48/cursor/cub-moves-cursor-left` · status verified · tests `ecma-48/cursor/cub-moves-cursor-left#by-count` ✅, `ecma-48/cursor/cub-moves-cursor-left#no-parameter` ✅, `ecma-48/cursor/cub-moves-cursor-left#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -420,7 +420,7 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
-<sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#positions` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#no-parameters` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#empty-line` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#column-omitted` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#demo` ✅</sub>
+<sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status verified · tests `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#positions` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#no-parameters` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#empty-line` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#column-omitted` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -742,7 +742,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
 
-<sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
+<sub>`ecma-48/reports/cpr-reply` · status verified · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -765,7 +765,7 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
-<sub>`ecma-48/reports/da-request-answered` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/da-request-answered#no-parameter` ✅, `ecma-48/reports/da-request-answered#zero-parameter` ✅, `ecma-48/reports/da-request-answered#demo` ✅</sub>
+<sub>`ecma-48/reports/da-request-answered` · status verified · tests `ecma-48/reports/da-request-answered#no-parameter` ✅, `ecma-48/reports/da-request-answered#zero-parameter` ✅, `ecma-48/reports/da-request-answered#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -787,7 +787,7 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
-<sub>`ecma-48/reports/dsr-five-answered-with-status` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/dsr-five-answered-with-status#answered` ✅, `ecma-48/reports/dsr-five-answered-with-status#demo` ✅</sub>
+<sub>`ecma-48/reports/dsr-five-answered-with-status` · status verified · tests `ecma-48/reports/dsr-five-answered-with-status#answered` ✅, `ecma-48/reports/dsr-five-answered-with-status#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -809,7 +809,7 @@ A program can move the cursor to the start of the next row with a single code, d
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
-<sub>`ecma-48/scroll/nel-moves-to-start-of-next-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/scroll/nel-moves-to-start-of-next-line#one-step` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#two-steps` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#demo` ✅</sub>
+<sub>`ecma-48/scroll/nel-moves-to-start-of-next-line` · status verified · tests `ecma-48/scroll/nel-moves-to-start-of-next-line#one-step` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#two-steps` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -831,7 +831,7 @@ A program can step the cursor up one row in the same column with a single code, 
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
-<sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/scroll/ri-moves-cursor-up-one-line#one-step` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#three-steps` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#demo` ✅</sub>
+<sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status verified · tests `ecma-48/scroll/ri-moves-cursor-up-one-line#one-step` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#three-steps` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1007,7 +1007,7 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
-<sub>`ecma-48/tabs/hts-sets-tab-stop` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/hts-sets-tab-stop#tab-reaches-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#from-between-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#demo` ✅</sub>
+<sub>`ecma-48/tabs/hts-sets-tab-stop` · status verified · tests `ecma-48/tabs/hts-sets-tab-stop#tab-reaches-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#from-between-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1029,7 +1029,7 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
-<sub>`ecma-48/tabs/tbc-zero-clears-stop-at-cursor` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#zero-parameter` ✅, `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#demo` ✅</sub>
+<sub>`ecma-48/tabs/tbc-zero-clears-stop-at-cursor` · status verified · tests `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#zero-parameter` ✅, `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1051,7 +1051,7 @@ When a program sends the code for removing tab stops without a number, the termi
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
-<sub>`ecma-48/tabs/tbc-no-parameter-means-zero` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-no-parameter-means-zero#no-parameter` ✅, `ecma-48/tabs/tbc-no-parameter-means-zero#demo` ✅</sub>
+<sub>`ecma-48/tabs/tbc-no-parameter-means-zero` · status verified · tests `ecma-48/tabs/tbc-no-parameter-means-zero#no-parameter` ✅, `ecma-48/tabs/tbc-no-parameter-means-zero#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1073,7 +1073,7 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
-<sub>`ecma-48/tabs/tbc-three-clears-all-stops` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-three-clears-all-stops#only-new-stop-remains` ✅, `ecma-48/tabs/tbc-three-clears-all-stops#demo` ✅</sub>
+<sub>`ecma-48/tabs/tbc-three-clears-all-stops` · status verified · tests `ecma-48/tabs/tbc-three-clears-all-stops#only-new-stop-remains` ✅, `ecma-48/tabs/tbc-three-clears-all-stops#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1494,7 +1494,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1541,7 +1541,7 @@ This checks which character the terminal chose to draw, by comparing against the
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❌, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❌</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❌, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1590,7 +1590,7 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
 
-<sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-zero-parameter-means-one#both-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#line-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#column-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status verified · tests `dec-vt100/cursor/cup-zero-parameter-means-one#both-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#line-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#column-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1894,7 +1894,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2341,7 +2341,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status verified · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2487,7 +2487,7 @@ When text scrolls inside a scrolling region, only the rows of the region move up
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2537,7 +2537,7 @@ Reverse index at the top of a scrolling region pushes the region's rows down by 
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2589,7 +2589,7 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2614,7 +2614,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2639,7 +2639,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3918,17 +3918,19 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt320 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt320 | 100% (23/23) | 100% (23/23) | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt320 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | 100% (21/21) | 100% (21/21) | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Verified-only set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L1 dec-vt102 | 100% (23/23) | 100% (23/23) | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L2 dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | L3 dec-vt320 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L3 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cumulative L1–L3 | 100% (23/23) | 100% (23/23) | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

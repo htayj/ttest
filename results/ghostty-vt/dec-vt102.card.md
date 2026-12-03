@@ -4,7 +4,7 @@ The terminal-emulation library from the Ghostty project, driven directly by ttes
 
 The newest results recorded outcomes for 128 behaviours: 99 pass, 14 fail, 3 unsupported, 12 unobservable.
 
-<sub>Verification of the rules themselves: 108 awaiting re-verification; 20 draft.</sub>
+<sub>Verification of the rules themselves: 24 verified; 8 verified-provisional; 76 awaiting re-verification; 20 draft.</sub>
 
 <sub>ttest scorecard · terminal `ghostty-vt` 0.1.0-unstable-2026-08-06 · standard `dec-vt102`</sub>
 
@@ -197,7 +197,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
-<sub>`ecma-48/controls/bs-moves-back-one-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/bs-moves-back-one-position#interior` ✅, `ecma-48/controls/bs-moves-back-one-position#demo` ✅</sub>
+<sub>`ecma-48/controls/bs-moves-back-one-position` · status verified · tests `ecma-48/controls/bs-moves-back-one-position#interior` ✅, `ecma-48/controls/bs-moves-back-one-position#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -260,7 +260,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
-<sub>`ecma-48/controls/cr-moves-to-line-home` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/cr-moves-to-line-home#interior` ✅, `ecma-48/controls/cr-moves-to-line-home#demo` ✅</sub>
+<sub>`ecma-48/controls/cr-moves-to-line-home` · status verified · tests `ecma-48/controls/cr-moves-to-line-home#interior` ✅, `ecma-48/controls/cr-moves-to-line-home#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -323,7 +323,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
 
-<sub>`ecma-48/controls/lf-moves-to-following-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/lf-moves-to-following-line#interior` ✅, `ecma-48/controls/lf-moves-to-following-line#demo` ✅</sub>
+<sub>`ecma-48/controls/lf-moves-to-following-line` · status verified · tests `ecma-48/controls/lf-moves-to-following-line#interior` ✅, `ecma-48/controls/lf-moves-to-following-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -386,7 +386,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
-<sub>`ecma-48/controls/vt-preserves-character-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/vt-preserves-character-position#column` ✅, `ecma-48/controls/vt-preserves-character-position#demo` ✅</sub>
+<sub>`ecma-48/controls/vt-preserves-character-position` · status verified · tests `ecma-48/controls/vt-preserves-character-position#column` ✅, `ecma-48/controls/vt-preserves-character-position#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -449,7 +449,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
 
-<sub>`ecma-48/controls/ff-preserves-character-position` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/controls/ff-preserves-character-position#column` ✅, `ecma-48/controls/ff-preserves-character-position#demo` ✅</sub>
+<sub>`ecma-48/controls/ff-preserves-character-position` · status verified · tests `ecma-48/controls/ff-preserves-character-position#column` ✅, `ecma-48/controls/ff-preserves-character-position#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -512,7 +512,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
-<sub>`ecma-48/cursor/cup` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup#positions` ✅, `ecma-48/cursor/cup#demo` ✅</sub>
+<sub>`ecma-48/cursor/cup` · status verified · tests `ecma-48/cursor/cup#positions` ✅, `ecma-48/cursor/cup#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -575,7 +575,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
-<sub>`ecma-48/cursor/cup-default-parameters` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup-default-parameters#no-parameters` ✅, `ecma-48/cursor/cup-default-parameters#empty-line` ✅, `ecma-48/cursor/cup-default-parameters#empty-column` ✅, `ecma-48/cursor/cup-default-parameters#trailing-column-omitted` ✅, `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
+<sub>`ecma-48/cursor/cup-default-parameters` · status verified · tests `ecma-48/cursor/cup-default-parameters#no-parameters` ✅, `ecma-48/cursor/cup-default-parameters#empty-line` ✅, `ecma-48/cursor/cup-default-parameters#empty-column` ✅, `ecma-48/cursor/cup-default-parameters#trailing-column-omitted` ✅, `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -638,7 +638,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
-<sub>`ecma-48/cursor/cuu-moves-cursor-up` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cuu-moves-cursor-up#by-count` ✅, `ecma-48/cursor/cuu-moves-cursor-up#no-parameter` ✅, `ecma-48/cursor/cuu-moves-cursor-up#demo` ✅</sub>
+<sub>`ecma-48/cursor/cuu-moves-cursor-up` · status verified · tests `ecma-48/cursor/cuu-moves-cursor-up#by-count` ✅, `ecma-48/cursor/cuu-moves-cursor-up#no-parameter` ✅, `ecma-48/cursor/cuu-moves-cursor-up#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -701,7 +701,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
-<sub>`ecma-48/cursor/cud-moves-cursor-down` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cud-moves-cursor-down#by-count` ✅, `ecma-48/cursor/cud-moves-cursor-down#no-parameter` ✅, `ecma-48/cursor/cud-moves-cursor-down#demo` ✅</sub>
+<sub>`ecma-48/cursor/cud-moves-cursor-down` · status verified · tests `ecma-48/cursor/cud-moves-cursor-down#by-count` ✅, `ecma-48/cursor/cud-moves-cursor-down#no-parameter` ✅, `ecma-48/cursor/cud-moves-cursor-down#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -764,7 +764,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
-<sub>`ecma-48/cursor/cuf-moves-cursor-right` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cuf-moves-cursor-right#by-count` ✅, `ecma-48/cursor/cuf-moves-cursor-right#no-parameter` ✅, `ecma-48/cursor/cuf-moves-cursor-right#demo` ✅</sub>
+<sub>`ecma-48/cursor/cuf-moves-cursor-right` · status verified · tests `ecma-48/cursor/cuf-moves-cursor-right#by-count` ✅, `ecma-48/cursor/cuf-moves-cursor-right#no-parameter` ✅, `ecma-48/cursor/cuf-moves-cursor-right#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -827,7 +827,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
-<sub>`ecma-48/cursor/cub-moves-cursor-left` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cub-moves-cursor-left#by-count` ✅, `ecma-48/cursor/cub-moves-cursor-left#no-parameter` ✅, `ecma-48/cursor/cub-moves-cursor-left#demo` ✅</sub>
+<sub>`ecma-48/cursor/cub-moves-cursor-left` · status verified · tests `ecma-48/cursor/cub-moves-cursor-left#by-count` ✅, `ecma-48/cursor/cub-moves-cursor-left#no-parameter` ✅, `ecma-48/cursor/cub-moves-cursor-left#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -890,7 +890,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
-<sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#positions` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#no-parameters` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#empty-line` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#column-omitted` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#demo` ✅</sub>
+<sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status verified · tests `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#positions` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#no-parameters` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#empty-line` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#column-omitted` ✅, `ecma-48/cursor/hvp-moves-cursor-to-line-and-column#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1589,7 +1589,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
 
-<sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
+<sub>`ecma-48/reports/cpr-reply` · status verified · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1652,7 +1652,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
-<sub>`ecma-48/reports/da-request-answered` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/da-request-answered#no-parameter` ✅, `ecma-48/reports/da-request-answered#zero-parameter` ✅, `ecma-48/reports/da-request-answered#demo` ✅</sub>
+<sub>`ecma-48/reports/da-request-answered` · status verified · tests `ecma-48/reports/da-request-answered#no-parameter` ✅, `ecma-48/reports/da-request-answered#zero-parameter` ✅, `ecma-48/reports/da-request-answered#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1715,7 +1715,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
-<sub>`ecma-48/reports/dsr-five-answered-with-status` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/dsr-five-answered-with-status#answered` ✅, `ecma-48/reports/dsr-five-answered-with-status#demo` ✅</sub>
+<sub>`ecma-48/reports/dsr-five-answered-with-status` · status verified · tests `ecma-48/reports/dsr-five-answered-with-status#answered` ✅, `ecma-48/reports/dsr-five-answered-with-status#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1778,7 +1778,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
-<sub>`ecma-48/scroll/nel-moves-to-start-of-next-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/scroll/nel-moves-to-start-of-next-line#one-step` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#two-steps` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#demo` ✅</sub>
+<sub>`ecma-48/scroll/nel-moves-to-start-of-next-line` · status verified · tests `ecma-48/scroll/nel-moves-to-start-of-next-line#one-step` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#two-steps` ✅, `ecma-48/scroll/nel-moves-to-start-of-next-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -1841,7 +1841,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
-<sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/scroll/ri-moves-cursor-up-one-line#one-step` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#three-steps` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#demo` ✅</sub>
+<sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status verified · tests `ecma-48/scroll/ri-moves-cursor-up-one-line#one-step` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#three-steps` ✅, `ecma-48/scroll/ri-moves-cursor-up-one-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2297,7 +2297,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
-<sub>`ecma-48/tabs/hts-sets-tab-stop` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/hts-sets-tab-stop#tab-reaches-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#from-between-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#demo` ✅</sub>
+<sub>`ecma-48/tabs/hts-sets-tab-stop` · status verified · tests `ecma-48/tabs/hts-sets-tab-stop#tab-reaches-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#from-between-stops` ✅, `ecma-48/tabs/hts-sets-tab-stop#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2360,7 +2360,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
-<sub>`ecma-48/tabs/tbc-zero-clears-stop-at-cursor` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#zero-parameter` ✅, `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#demo` ✅</sub>
+<sub>`ecma-48/tabs/tbc-zero-clears-stop-at-cursor` · status verified · tests `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#zero-parameter` ✅, `ecma-48/tabs/tbc-zero-clears-stop-at-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2426,7 +2426,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
-<sub>`ecma-48/tabs/tbc-no-parameter-means-zero` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-no-parameter-means-zero#no-parameter` ❌, `ecma-48/tabs/tbc-no-parameter-means-zero#demo` ❌</sub>
+<sub>`ecma-48/tabs/tbc-no-parameter-means-zero` · status verified · tests `ecma-48/tabs/tbc-no-parameter-means-zero#no-parameter` ❌, `ecma-48/tabs/tbc-no-parameter-means-zero#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
@@ -2489,7 +2489,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
-<sub>`ecma-48/tabs/tbc-three-clears-all-stops` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/tabs/tbc-three-clears-all-stops#only-new-stop-remains` ✅, `ecma-48/tabs/tbc-three-clears-all-stops#demo` ✅</sub>
+<sub>`ecma-48/tabs/tbc-three-clears-all-stops` · status verified · tests `ecma-48/tabs/tbc-three-clears-all-stops#only-new-stop-remains` ✅, `ecma-48/tabs/tbc-three-clears-all-stops#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3770,7 +3770,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3835,7 +3835,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -3963,7 +3963,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
 
-<sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/cursor/cup-zero-parameter-means-one#both-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#line-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#column-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#demo` ✅</sub>
+<sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status verified · tests `dec-vt100/cursor/cup-zero-parameter-means-one#both-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#line-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#column-zero` ✅, `dec-vt100/cursor/cup-zero-parameter-means-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -4725,7 +4725,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/cursor/decsc-saves-character-set/README.md)
 
-<sub>`dec-vt100/cursor/decsc-saves-character-set` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
+<sub>`dec-vt100/cursor/decsc-saves-character-set` · status verified-provisional · tests `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing` ✅, `dec-vt100/cursor/decsc-saves-character-set#restores-ascii` ✅, `dec-vt100/cursor/decsc-saves-character-set#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -6217,7 +6217,7 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 [Compare with the original](../../library/dec-vt100/reports/decreqtparm-reply-shape/README.md)
 
-<sub>`dec-vt100/reports/decreqtparm-reply-shape` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/reports/decreqtparm-reply-shape#unsolicited-allowed` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#no-parameter` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#on-request-only` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#demo` 🚫</sub>
+<sub>`dec-vt100/reports/decreqtparm-reply-shape` · status verified · tests `dec-vt100/reports/decreqtparm-reply-shape#unsolicited-allowed` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#no-parameter` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#on-request-only` 🚫, `dec-vt100/reports/decreqtparm-reply-shape#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
@@ -6472,7 +6472,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status verified · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -6850,7 +6850,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -6976,7 +6976,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/ri-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · tests `dec-vt100/scroll/ri-scrolls-only-the-region#inside-region` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ri-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7104,7 +7104,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status verified-provisional · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7170,7 +7170,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status verified-provisional · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -7235,7 +7235,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ✅, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -8601,16 +8601,18 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt102 | 91.7% (22/24) | 100% (24/24) | 24 | 22 | 1 | 0 | 1 | 0 | 0 | 0 |
 | dec-vt102 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| dec-vt100 (own) | — (2/3, n<10) | 100% (3/3) | 3 | 2 | 0 | 0 | 1 | 0 | 0 | 0 |
+| ecma-48 (own) | 95.2% (20/21) | 100% (21/21) | 21 | 20 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 **Verified-only set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| L1 dec-vt102 | 91.7% (22/24) | 100% (24/24) | 24 | 22 | 1 | 0 | 1 | 0 | 0 | 0 |
 | L2 dec-vt220 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L2 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cumulative L1–L2 | 91.7% (22/24) | 100% (24/24) | 24 | 22 | 1 | 0 | 1 | 0 | 0 | 0 |
 
 ### Where these results come from
 

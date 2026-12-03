@@ -4,7 +4,7 @@ xterm set to identify itself as a DEC VT525, the colour member of the VT520 fami
 
 The newest results recorded outcomes for 19 behaviours: 19 pass.
 
-<sub>Verification of the rules themselves: 16 verified; 3 awaiting re-verification.</sub>
+<sub>Verification of the rules themselves: 19 verified.</sub>
 
 <sub>ttest scorecard · terminal `xterm-525` 412 · standard `xterm`</sub>
 
@@ -52,7 +52,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
-<sub>`ecma-48/cursor/cup` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup#demo` ✅</sub>
+<sub>`ecma-48/cursor/cup` · status verified · tests `ecma-48/cursor/cup#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -79,7 +79,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
-<sub>`ecma-48/cursor/cup-default-parameters` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
+<sub>`ecma-48/cursor/cup-default-parameters` · status verified · tests `ecma-48/cursor/cup-default-parameters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -102,7 +102,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 [Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
 
-<sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#reports-position` ✅</sub>
+<sub>`ecma-48/reports/cpr-reply` · status verified · tests `ecma-48/reports/cpr-reply#reports-position` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -575,11 +575,12 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| xterm | 100% (16/16) | 100% (16/16) | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| xterm | 100% (19/19) | 100% (19/19) | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-mouse (own) | — (9/9, n<10) | 100% (9/9) | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xterm-modified-keys (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | bracketed-paste (own) | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

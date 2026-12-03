@@ -83,4 +83,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status Awaiting re-verification (recorded: verified) · origin ecma-48 · home `ecma-48` · sequences `ESC MNAMERI`</sub>
+<sub>`ecma-48/scroll/ri-moves-cursor-up-one-line` · status verified · origin ecma-48 · home `ecma-48` · sequences `ESC MNAMERI`</sub>

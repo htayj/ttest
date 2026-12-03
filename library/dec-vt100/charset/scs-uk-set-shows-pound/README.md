@@ -82,4 +82,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt100 · home `dec-vt100` · sequences `ESC (ANAMESCS`</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status verified-provisional · origin dec-vt100 · home `dec-vt100` · sequences `ESC (ANAMESCS`</sub>

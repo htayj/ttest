@@ -77,4 +77,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt100 · home `dec-vt100` · sequences `EL: CSI Ps K`, `ED: CSI Ps J`, `SGR: CSI 7 m`</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status verified-provisional · origin dec-vt100 · home `dec-vt100` · sequences `EL: CSI Ps K`, `ED: CSI Ps J`, `SGR: CSI 7 m`</sub>

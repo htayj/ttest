@@ -8,4 +8,4 @@ Outcomes show both cold runs (×2 if equal). A protocol pass does not establish 
 
 | Case | Outcomes | Observation | Evidence | Source generation |
 |---|---|---|---|---|
-| [Asking the terminal where the cursor is](../../library/ecma-48/reports/cpr-reply/README.md) · demo <sub>Awaiting re-verification (recorded: verified)</sub> | pass ×2 |  | <img src="../xterm-525/pairs/2026-11-16T202034Z-e6a6/run.lisp.evidence/2026-11-16T202034Z-e6a6/1/1/captures/ecma-48-reports-cpr-reply--demo.png" alt="Captured terminal output" width="240"> | [2026-11-16T202034Z-e6a6](../xterm-525/pairs/2026-11-16T202034Z-e6a6/run.lisp) |
+| [Asking the terminal where the cursor is](../../library/ecma-48/reports/cpr-reply/README.md) · demo <sub>verified</sub> | pass ×2 |  | <img src="../xterm-525/pairs/2026-11-16T202034Z-e6a6/run.lisp.evidence/2026-11-16T202034Z-e6a6/1/1/captures/ecma-48-reports-cpr-reply--demo.png" alt="Captured terminal output" width="240"> | [2026-11-16T202034Z-e6a6](../xterm-525/pairs/2026-11-16T202034Z-e6a6/run.lisp) |

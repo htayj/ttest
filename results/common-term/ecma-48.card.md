@@ -4,7 +4,7 @@ common-term, a Common Lisp terminal, running on a private display with its built
 
 The newest results recorded outcomes for 1 behaviour: 1 pass.
 
-<sub>Verification of the rules themselves: 1 awaiting re-verification.</sub>
+<sub>Verification of the rules themselves: 1 verified.</sub>
 
 <sub>ttest scorecard · terminal `common-term` 0-unstable-2026-11-24-8bfc651 · standard `ecma-48`</sub>
 
@@ -34,7 +34,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
 
-<sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
+<sub>`ecma-48/reports/cpr-reply` · status verified · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
@@ -74,8 +74,8 @@ Statuses counted: verified.
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-48 (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 | — (1/1, n<10) | 100% (1/1) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | — | — | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Where these results come from
 

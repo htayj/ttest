@@ -76,4 +76,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status Awaiting re-verification (recorded: verified) · origin ecma-48 · home `dec-vt100` · sequences `CUP: CSI Pl;Pc H`</sub>
+<sub>`dec-vt100/cursor/cup-zero-parameter-means-one` · status verified · origin ecma-48 · home `dec-vt100` · sequences `CUP: CSI Pl;Pc H`</sub>

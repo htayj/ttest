@@ -270,4 +270,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/reports/da1-vt100-parameters` · status Awaiting re-verification (recorded: verified) · origin dec-vt100 · home `dec-vt100` · sequences `DA: CSI c`</sub>
+<sub>`dec-vt100/reports/da1-vt100-parameters` · status verified · origin dec-vt100 · home `dec-vt100` · sequences `DA: CSI c`</sub>

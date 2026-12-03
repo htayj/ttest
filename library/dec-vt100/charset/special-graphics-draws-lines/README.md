@@ -83,4 +83,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt100 · home `dec-vt100` · sequences `ESC (0NAMESCS`</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status verified-provisional · origin dec-vt100 · home `dec-vt100` · sequences `ESC (0NAMESCS`</sub>

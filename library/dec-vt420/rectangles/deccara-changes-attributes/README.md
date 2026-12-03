@@ -51,4 +51,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt420 · home `dec-vt420` · sequences `DECCARA: CSI Pt;Pl;Pb;Pr;Ps$ r`</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `DECCARA: CSI Pt;Pl;Pb;Pr;Ps$ r`</sub>

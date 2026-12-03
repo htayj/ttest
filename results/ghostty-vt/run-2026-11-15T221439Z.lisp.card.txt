@@ -11,22 +11,22 @@ measured set (verified + verified-provisional + awaiting-reverification + draft)
 
 verified-only set (verified)
                                det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
-  ecma-48                      —                  —                    0     0     0     0     0     0     0     0
-  ecma-48 (own)                —                  —                    0     0     0     0     0     0     0     0
+  ecma-48                      95.2% (20/21)      100% (21/21)        21    20     1     0     0     0     0     0
+  ecma-48 (own)                95.2% (20/21)      100% (21/21)        21    20     1     0     0     0     0     0
 
 behaviours
-  pass             ecma-48/controls/bs-moves-back-one-position        Awaiting re-verification (recorded: verified)
-  pass             ecma-48/controls/cr-moves-to-line-home             Awaiting re-verification (recorded: verified)
-  pass             ecma-48/controls/lf-moves-to-following-line        Awaiting re-verification (recorded: verified)
-  pass             ecma-48/controls/vt-preserves-character-position   Awaiting re-verification (recorded: verified)
-  pass             ecma-48/controls/ff-preserves-character-position   Awaiting re-verification (recorded: verified)
-  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
-  pass             ecma-48/cursor/cup-default-parameters              Awaiting re-verification (recorded: verified)
-  pass             ecma-48/cursor/cuu-moves-cursor-up                 Awaiting re-verification (recorded: verified)
-  pass             ecma-48/cursor/cud-moves-cursor-down               Awaiting re-verification (recorded: verified)
-  pass             ecma-48/cursor/cuf-moves-cursor-right              Awaiting re-verification (recorded: verified)
-  pass             ecma-48/cursor/cub-moves-cursor-left               Awaiting re-verification (recorded: verified)
-  pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column Awaiting re-verification (recorded: verified)
+  pass             ecma-48/controls/bs-moves-back-one-position        verified
+  pass             ecma-48/controls/cr-moves-to-line-home             verified
+  pass             ecma-48/controls/lf-moves-to-following-line        verified
+  pass             ecma-48/controls/vt-preserves-character-position   verified
+  pass             ecma-48/controls/ff-preserves-character-position   verified
+  pass             ecma-48/cursor/cup                                 verified
+  pass             ecma-48/cursor/cup-default-parameters              verified
+  pass             ecma-48/cursor/cuu-moves-cursor-up                 verified
+  pass             ecma-48/cursor/cud-moves-cursor-down               verified
+  pass             ecma-48/cursor/cuf-moves-cursor-right              verified
+  pass             ecma-48/cursor/cub-moves-cursor-left               verified
+  pass             ecma-48/cursor/hvp-moves-cursor-to-line-and-column verified
   pass             ecma-48/cursor/cha-moves-cursor-to-column          Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/cursor/hpa-moves-cursor-to-column          Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/cursor/vpa-moves-cursor-to-line            Awaiting re-verification (recorded: verified-provisional)
@@ -48,24 +48,24 @@ behaviours
   pass             ecma-48/erase/el-one-erases-from-start-of-line     Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/erase/el-two-erases-whole-line             Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/erase/ech-erases-characters-at-cursor      Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
-  pass             ecma-48/reports/da-request-answered                Awaiting re-verification (recorded: verified)
-  pass             ecma-48/reports/dsr-five-answered-with-status      Awaiting re-verification (recorded: verified)
+  pass             ecma-48/reports/cpr-reply                          verified
+  pass             ecma-48/reports/da-request-answered                verified
+  pass             ecma-48/reports/dsr-five-answered-with-status      verified
   pass             ecma-48/scroll/su-moves-content-up                 Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/scroll/sd-moves-content-down               Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/scroll/su-sd-leave-cursor-in-place         Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/scroll/nel-moves-to-start-of-next-line     Awaiting re-verification (recorded: verified)
-  pass             ecma-48/scroll/ri-moves-cursor-up-one-line         Awaiting re-verification (recorded: verified)
+  pass             ecma-48/scroll/nel-moves-to-start-of-next-line     verified
+  pass             ecma-48/scroll/ri-moves-cursor-up-one-line         verified
   pass             ecma-48/sgr/sgr-one-selects-bold                   Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/sgr/sgr-four-selects-underline             Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/sgr/sgr-five-selects-blink                 Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/sgr/sgr-seven-selects-negative-image       Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        Awaiting re-verification (recorded: verified-provisional)
   pass             ecma-48/sgr/sgr-cancel-codes-clear-one-rendition   Awaiting re-verification (recorded: verified-provisional)
-  pass             ecma-48/tabs/hts-sets-tab-stop                     Awaiting re-verification (recorded: verified)
-  pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        Awaiting re-verification (recorded: verified)
-  fail             ecma-48/tabs/tbc-no-parameter-means-zero           Awaiting re-verification (recorded: verified)
-  pass             ecma-48/tabs/tbc-three-clears-all-stops            Awaiting re-verification (recorded: verified)
+  pass             ecma-48/tabs/hts-sets-tab-stop                     verified
+  pass             ecma-48/tabs/tbc-zero-clears-stop-at-cursor        verified
+  fail             ecma-48/tabs/tbc-no-parameter-means-zero           verified
+  pass             ecma-48/tabs/tbc-three-clears-all-stops            verified
 
 known-gap ratchet: no mismatches
   prerequisite-blocked: 0 (not executed; not passes)

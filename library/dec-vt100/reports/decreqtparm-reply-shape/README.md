@@ -64,4 +64,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/reports/decreqtparm-reply-shape` · status Awaiting re-verification (recorded: verified) · origin dec-vt100 · home `dec-vt100` · sequences `DECREQTPARM: CSI Ps x`, `DECREPTPARM: CSI Ps;… x`</sub>
+<sub>`dec-vt100/reports/decreqtparm-reply-shape` · status verified · origin dec-vt100 · home `dec-vt100` · sequences `DECREQTPARM: CSI Ps x`, `DECREPTPARM: CSI Ps;… x`</sub>

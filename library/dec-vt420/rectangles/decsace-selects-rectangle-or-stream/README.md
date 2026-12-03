@@ -54,4 +54,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt420 · home `dec-vt420` · sequences `DECSACE: CSI Ps* x`, `DECCARA: CSI Pt;Pl;Pb;Pr;Ps$ r`</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `DECSACE: CSI Ps* x`, `DECCARA: CSI Pt;Pl;Pb;Pr;Ps$ r`</sub>

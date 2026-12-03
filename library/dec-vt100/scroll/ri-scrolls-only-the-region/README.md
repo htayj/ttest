@@ -72,4 +72,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt100 · home `dec-vt100` · sequences `ESC MNAMERI`, `DECSTBM: CSI Pt;Pb r`</sub>
+<sub>`dec-vt100/scroll/ri-scrolls-only-the-region` · status verified-provisional · origin dec-vt100 · home `dec-vt100` · sequences `ESC MNAMERI`, `DECSTBM: CSI Pt;Pb r`</sub>

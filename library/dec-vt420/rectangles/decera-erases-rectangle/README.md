@@ -49,4 +49,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`dec-vt420/rectangles/decera-erases-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · origin dec-vt420 · home `dec-vt420` · sequences `DECERA: CSI Pt;Pl;Pb;Pr$ z`</sub>
+<sub>`dec-vt420/rectangles/decera-erases-rectangle` · status verified-provisional · origin dec-vt420 · home `dec-vt420` · sequences `DECERA: CSI Pt;Pl;Pb;Pr$ z`</sub>

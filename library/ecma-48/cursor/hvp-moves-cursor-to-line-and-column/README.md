@@ -84,4 +84,4 @@ Awaiting re-verification means the available test runs do not back up the record
 
 [All behaviours](../../../README.md) · [all standards](../../../standards.md)
 
-<sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status Awaiting re-verification (recorded: verified) · origin ecma-48 · home `ecma-48` · sequences `HVP: CSI Pl;Pc f`</sub>
+<sub>`ecma-48/cursor/hvp-moves-cursor-to-line-and-column` · status verified · origin ecma-48 · home `ecma-48` · sequences `HVP: CSI Pl;Pc f`</sub>
