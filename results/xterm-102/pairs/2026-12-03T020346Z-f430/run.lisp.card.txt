@@ -1,0 +1,19 @@
+ttest scorecard: xterm-102 412 against ecma-35
+run 2026-12-03T020346Z-f430  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 539a11cc15b3418219e7ef419fff6a7425b5632d
+probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered  print (:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-35                      — (0/2, n<10)      100% (2/2)           2     0     2     0     0     0     0     0
+  ecma-35 (own)                — (0/2, n<10)      100% (2/2)           2     0     2     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-35                      —                  —                    0     0     0     0     0     0     0     0
+  ecma-35 (own)                —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  fail             ecma-35/invocation/ls2-invokes-g2-until-shift-in   draft
+  fail             ecma-35/invocation/ss2-invokes-g2-for-one-character draft
