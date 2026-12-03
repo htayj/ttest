@@ -1124,6 +1124,37 @@
                         :output :string :error-output :string :ignore-error-status t)
     (values code output error-text)))
 
+(define-test check-site-flags-private-terms-listed-by-hash
+  :parent "site"
+  (with-results-directory (directory)
+    (let ((site (merge-pathnames "site/" directory))
+          (terms (merge-pathnames "terms.sha256" directory)))
+      (flet ((page (&rest blocks)
+               (t::site-page (t::make-document :title "Page" :blocks blocks) '() "abc1234"))
+             (check ()
+               (multiple-value-bind (output error-text code)
+                   (uiop:run-program (list "env" (format nil "TTEST_SITE_PRIVATE_TERMS=~A" (namestring terms))
+                                           "bash" (namestring (asdf:system-relative-pathname :ttest "scripts/check-site.sh"))
+                                           (namestring site))
+                                     :output :string :error-output :string :ignore-error-status t)
+                 (declare (ignore output))
+                 (values code error-text))))
+        (t::write-text-file terms (format nil "# example-private.test~%de1a203c68f4c106dd271f52dce903c822c8d67cb8303d224728fa2ba86c137c~%"))
+        (t::write-text-file (merge-pathnames "style.css" site) "")
+        (dolist (name '("index.html" "standards.html" "made-of.html" "gaps.html"))
+          (t::write-text-file (merge-pathnames (format nil "library/~A" name) site)
+                              (t::site-page (t::make-document :title "Library") '("library") "abc1234")))
+        (t::write-text-file (merge-pathnames "index.html" site)
+                            (page (list :paragraph (t::inlines "Nothing private here."))))
+        (multiple-value-bind (code error-text) (check)
+          (is = 0 code "~A" error-text))
+        (t::write-text-file (merge-pathnames "index.html" site)
+                            (page (list :paragraph (t::inlines "Served from docs.Example-Private.test today."))))
+        (multiple-value-bind (code error-text) (check)
+          (isnt = 0 code)
+          (true (search "private host or name" error-text))
+          (true (search "docs.example-private.test" error-text)))))))
+
 (define-test check-site-allows-only-external-non-html-links
   :parent "site"
   (with-results-directory (directory)
