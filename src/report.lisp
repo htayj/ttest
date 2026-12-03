@@ -242,7 +242,8 @@
 (defun exemplar-blocks (catalog spec provenance alt behaviour-id override-in &optional library-directory)
   (let ((wanted (exemplar-system-id spec))
         (captured (exemplar-system-id provenance))
-        (caveat (or (getf spec :caveat) (getf provenance :caveat)))
+        (caveat (or (and (not (getf spec :gap)) (getf provenance :render-route-caveat))
+                    (getf spec :caveat) (getf provenance :caveat)))
         (outcome (getf provenance :outcome)))
     (when (and provenance
                (animated-demo-test (find-behaviour catalog behaviour-id)
@@ -1820,8 +1821,38 @@
   (dolist (file (directory (merge-pathnames "exemplar*.*" directory)))
     (delete-file file)))
 
+(defparameter *simulator-crt-sentences*
+  '("The picture comes through the simulator's CRT effect, so it is slightly curved and glows."
+    "Its CRT effect curves and glows slightly."))
+
+(defparameter *flat-simulator-caveat*
+  "The picture comes from the simulator's flat build, which copies each dot of the emulated screen straight into the picture instead of using its CRT effect, so it is not curved and does not glow.")
+
+(defun exemplar-render-route (run)
+  (let ((environment (run-environment run)))
+    (when (consp environment)
+      (let ((package (getf environment :version))
+            (store (getf environment :package-store)))
+        (when (and (eq :vt100 (getf environment :terminal))
+                   (eq :m4-glyph (getf environment :render-profile))
+                   (stringp package) (uiop:string-prefix-p "terminal-simulator-flat-" package)
+                   (store-path-p store) (eql 43 (position #\- store :start 11))
+                   (string= package store :start2 44))
+          :flat-simulator)))))
+
+(defun render-route-caveat (route caveat)
+  (when (eq route :flat-simulator)
+    (let ((crt (and caveat (find-if (lambda (sentence) (search sentence caveat)) *simulator-crt-sentences*))))
+      (cond (crt
+             (let ((start (search crt caveat)))
+               (concatenate 'string (subseq caveat 0 start) *flat-simulator-caveat*
+                            (subseq caveat (+ start (length crt))))))
+            (caveat (format nil "~A ~A" caveat *flat-simulator-caveat*))
+            (t *flat-simulator-caveat*)))))
+
 (defun import-exemplar (run run-directory behaviour-id override-in exemplar result library-directory)
-  (let* ((directory (merge-pathnames (uiop:parse-unix-namestring
+  (let* ((route (exemplar-render-route run))
+         (directory (merge-pathnames (uiop:parse-unix-namestring
                                       (exemplar-subdirectory behaviour-id override-in))
                                      library-directory))
          (items (presentation-evidence result))
@@ -1869,6 +1900,9 @@
                         :outcome ,(result-outcome result)
                         :captured-at ,(capture-time (run-id run))
                         :caveat ,(getf exemplar :caveat)
+                        ,@(when route
+                            (list :render-route route
+                                  :render-route-caveat (render-route-caveat route (getf exemplar :caveat))))
                         :capture-command ,(run-capture-command run)
                         :environment ,(run-environment run)
                         :evidence ,copied))
