@@ -1,0 +1,38 @@
+ttest scorecard: xterm-420 412 against dec-vt420
+run 2026-12-03T023417Z-7a79  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 539a11cc15b3418219e7ef419fff6a7425b5632d
+probe: DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >41;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?64;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 4)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)  print (:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))  max-level 4
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt420                    — (3/4, n<10)      100% (4/4)           4     3     1     0     0     0     0     0
+  dec-vt420 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              — (0/1, n<10)      100% (1/1)           1     0     1     0     0     0     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  ecma-35 (own)                — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 4)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (3/4, n<10)      100% (4/4)           4     3     1     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L4             — (3/4, n<10)      100% (4/4)           4     3     1     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt420                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt420 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 4)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L4             —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-35/invocation/ls2-invokes-g2-until-shift-in   draft
+  pass             ecma-35/invocation/ss2-invokes-g2-for-one-character draft
+  fail             dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
