@@ -2,7 +2,7 @@
 
 xterm identifying as a VT220 with its VT220 keyboard compatibility selected. Programs can load text into a shifted function key, then read that text when the key is pressed. This is a modern stand-in, not DEC firmware.
 
-The newest results recorded outcomes for 30 behaviours: 23 pass, 1 fail, 6 unobservable.
+The newest results recorded outcomes for 30 behaviours: 25 pass, 1 fail, 4 unobservable.
 
 <sub>Verification of the rules themselves: 1 verified-provisional; 11 awaiting re-verification; 18 draft.</sub>
 
@@ -23,8 +23,8 @@ This card covers 30 of the 164 behaviours in [DEC VT220 (DEC Level 2)](../../lib
 | ✅ pass | [Loading the second character set does not switch to it](#ecma-35-designation-scs-into-g1-waits-for-shift-out) | The second character-set slot, G1, can be loaded with a set such as line drawing ahead of time. |
 | ✅ pass | [Flipping between the two character sets](#ecma-35-designation-locking-shifts-invoke-g0-and-g1) | With ordinary letters in the first slot (G0) and line drawing in the second (G1), the shift-out control switches to the second set and shift-in switches back. |
 | ✅ pass | [Switching sets does not forget what was loaded](#ecma-35-designation-designation-survives-locking-shifts) | Flipping back and forth between the two character-set slots does not empty them: the line-drawing set loaded into the second slot is still there after any number of switches, until the program loads something else. |
-| ❔ unobservable | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
-| ❔ unobservable | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
+| ✅ pass | [Using character slot G2 until switching back](#ecma-35-invocation-ls2-invokes-g2-until-shift-in) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
+| ✅ pass | [Using character slot G2 for just one character](#ecma-35-invocation-ss2-invokes-g2-for-one-character) | A program can load line drawing into character slot G2 without replacing ordinary letters in G0. |
 | ✅ pass | [Using character slot G3 until switching back](#ecma-35-invocation-ls3-invokes-g3-until-shift-in) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
 | ✅ pass | [Using character slot G3 for just one character](#ecma-35-invocation-ss3-invokes-g3-for-one-character) | A program can load line drawing into character slot G3 without replacing ordinary letters in G0. |
 | ✅ pass | [Drawing boxes with the line-drawing characters](#dec-vt100-charset-special-graphics-draws-lines) | DEC terminals have a line-drawing character set. |
@@ -82,7 +82,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-02T223732Z-d72f/run.lisp.evidence/2026-12-02T223732Z-d72f/1/14/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -94,9 +94,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-12-02T223732Z-d72f`, primary cold run of a paired acquisition, recorded 2026-12-02T22:37:32Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0e7910e7dc12ed793e17186a69a9b8e8a87d4eb361a30d284accd9138c371ea7.
+- Run `2026-12-03T021338Z-3130`, primary cold run of a paired acquisition, recorded 2026-12-03T02:13:38Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `539a11cc15b3418219e7ef419fff6a7425b5632d`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1aee325578adb7af6d923f9d64dabaaa91fa468f3ffd42d1d92a972e8dcbe7b1.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -302,44 +302,42 @@ This checks which character the terminal chose to draw, by comparing against the
 
 <a id="ecma-35-invocation-ls2-invokes-g2-until-shift-in"></a>
 
-## ❔ Using character slot G2 until switching back
+## ✅ Using character slot G2 until switching back
 
 A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A locking shift selects that slot for following text; shift-in returns to ordinary letters.
 
 **What you should see:** Row 6 shows two joined horizontal line segments followed by one ordinary q letter. All three characters were sent as q; the first two used the selected slot, and shift-in restored ordinary text before the third. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 until switching back on xterm with a VT220 programmable keyboard, enlarged (test scored)](pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph.png)
+![Using character slot G2 until switching back on xterm with a VT220 programmable keyboard, enlarged (test scored)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/7/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Using character slot G2 until switching back on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s1.png)
+![Using character slot G2 until switching back on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/8/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s1.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![Using character slot G2 until switching back on xterm with a VT220 programmable keyboard, enlarged (test demo)](pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph.png)
+![Using character slot G2 until switching back on xterm with a VT220 programmable keyboard, enlarged (test demo)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/8/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/1/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/7/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/7/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/7/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/2/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/8/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/8/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/8/captures/ecma-35-invocation-ls2-invokes-g2-until-shift-in--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
 
-**Why this could not be scored**
-
-- Test *scored*: The check could not run: the terminal did not draw the reference ──q the way it did in a clean state (see the enlarged picture).
-- Test *demo*: The check could not run: the terminal did not draw the reference ──q the way it did in a clean state (see the enlarged picture).
+- Test *scored*: The cells the test wrote look exactly like this terminal's own ──q, pixel for pixel, and not like its qqq or its ───. The ──q was also checked against the pinned font.
+- Test *demo*: The cells the test wrote look exactly like this terminal's own ──q, pixel for pixel, and not like its qqq or its ───. The ──q was also checked against the pinned font.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
 
 [Compare with the original](../../library/ecma-35/invocation/ls2-invokes-g2-until-shift-in/README.md)
 
-<sub>`ecma-35/invocation/ls2-invokes-g2-until-shift-in` · status draft · tests `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored` ❔, `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo` ❔</sub>
+<sub>`ecma-35/invocation/ls2-invokes-g2-until-shift-in` · status draft · tests `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored` ✅, `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T180639Z-487d`, primary cold run of a paired acquisition, recorded 2026-11-28T18:06:39Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c26d9a385136cb7f1378885afd2a50b47ef5cd9f55f898893b6558f65ee92344.
+- Run `2026-12-03T021338Z-3130`, primary cold run of a paired acquisition, recorded 2026-12-03T02:13:38Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `539a11cc15b3418219e7ef419fff6a7425b5632d`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1aee325578adb7af6d923f9d64dabaaa91fa468f3ffd42d1d92a972e8dcbe7b1.
 - Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#scored`: Readback: glyph comparison
 - Note from test `ecma-35/invocation/ls2-invokes-g2-until-shift-in#demo`: Readback: glyph comparison
 
@@ -347,44 +345,42 @@ This checks which character the terminal chose to draw, by comparing against the
 
 <a id="ecma-35-invocation-ss2-invokes-g2-for-one-character"></a>
 
-## ❔ Using character slot G2 for just one character
+## ✅ Using character slot G2 for just one character
 
 A program can load line drawing into character slot G2 without replacing ordinary letters in G0. A single shift borrows one character from that slot and then returns to the previous set automatically.
 
 **What you should see:** Row 6 shows one horizontal line segment followed by two ordinary q letters. All three characters were sent as q; only the first used the borrowed character slot. The EXPECTED row below is a plain-language guide, not another character-set trial.
 
-![Using character slot G2 for just one character on xterm with a VT220 programmable keyboard, enlarged (test scored)](pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph.png)
+![Using character slot G2 for just one character on xterm with a VT220 programmable keyboard, enlarged (test scored)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/9/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-![Using character slot G2 for just one character on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s1.png)
+![Using character slot G2 for just one character on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/10/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s1.png)
 
 *The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
 
-![Using character slot G2 for just one character on xterm with a VT220 programmable keyboard, enlarged (test demo)](pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph.png)
+![Using character slot G2 for just one character on xterm with a VT220 programmable keyboard, enlarged (test demo)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/10/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph.png)
 
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test scored: before the test <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/3/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test scored: before the test <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/9/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/9/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/9/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--scored-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
 
-Whole-screen captures for test demo: before the test <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-28T180639Z-487d/run.lisp.evidence/2026-11-28T180639Z-487d/1/4/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/10/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/10/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/10/captures/ecma-35-invocation-ss2-invokes-g2-for-one-character--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
 
-**Why this could not be scored**
-
-- Test *scored*: The check could not run: the terminal did not draw the reference ─qq the way it did in a clean state (see the enlarged picture).
-- Test *demo*: The check could not run: the terminal did not draw the reference ─qq the way it did in a clean state (see the enlarged picture).
+- Test *scored*: The cells the test wrote look exactly like this terminal's own ─qq, pixel for pixel, and not like its qqq or its ─── or its ──q. The ─qq was also checked against the pinned font.
+- Test *demo*: The cells the test wrote look exactly like this terminal's own ─qq, pixel for pixel, and not like its qqq or its ─── or its ──q. The ─qq was also checked against the pinned font.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
 
 [Compare with the original](../../library/ecma-35/invocation/ss2-invokes-g2-for-one-character/README.md)
 
-<sub>`ecma-35/invocation/ss2-invokes-g2-for-one-character` · status draft · tests `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored` ❔, `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo` ❔</sub>
+<sub>`ecma-35/invocation/ss2-invokes-g2-for-one-character` · status draft · tests `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored` ✅, `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-28T180639Z-487d`, primary cold run of a paired acquisition, recorded 2026-11-28T18:06:39Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment c26d9a385136cb7f1378885afd2a50b47ef5cd9f55f898893b6558f65ee92344.
+- Run `2026-12-03T021338Z-3130`, primary cold run of a paired acquisition, recorded 2026-12-03T02:13:38Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `539a11cc15b3418219e7ef419fff6a7425b5632d`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1aee325578adb7af6d923f9d64dabaaa91fa468f3ffd42d1d92a972e8dcbe7b1.
 - Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#scored`: Readback: glyph comparison
 - Note from test `ecma-35/invocation/ss2-invokes-g2-for-one-character#demo`: Readback: glyph comparison
 
@@ -499,28 +495,40 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on xterm with a VT220 programmable keyboard, enlarged (test pound)](pairs/2026-11-23T162144Z-5306/run.lisp.evidence/2026-11-23T162144Z-5306/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph.png)
+![The British character set shows a pound sign for # on xterm with a VT220 programmable keyboard, enlarged (test pound)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
 
-Whole-screen captures for test pound: before the test <img src="pairs/2026-11-23T162144Z-5306/run.lisp.evidence/2026-11-23T162144Z-5306/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-23T162144Z-5306/run.lisp.evidence/2026-11-23T162144Z-5306/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-23T162144Z-5306/run.lisp.evidence/2026-11-23T162144Z-5306/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+![The British character set shows a pound sign for # on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1.png)
+
+*The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
+
+![The British character set shows a pound sign for # on xterm with a VT220 programmable keyboard, enlarged (test demo)](pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters. Red outlines mark pixels that differ from the cells the test wrote.*
+
+Whole-screen captures for test pound: before the test <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/5/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T021338Z-3130/run.lisp.evidence/2026-12-03T021338Z-3130/1/6/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2.png" alt="Whole screen with the reference characters added" width="240">.
 
 **What went wrong**
 
 - Test *pound*: The cells show the same picture this terminal draws for #1#, where £1£ was expected. The pinned font agrees.
+- Test *demo*: The cells show the same picture this terminal draws for #1ABC, where £1ABC was expected. The pinned font agrees.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❌</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ❌, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ❌</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T162144Z-5306`, primary cold run of a paired acquisition, recorded 2026-11-23T16:21:44Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 02c2d6eb1b02a6214d8b92a72d057bb0d63374e67226e60b760e5494101a10a4.
+- Run `2026-12-03T021338Z-3130`, primary cold run of a paired acquisition, recorded 2026-12-03T02:13:38Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `539a11cc15b3418219e7ef419fff6a7425b5632d`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 1aee325578adb7af6d923f9d64dabaaa91fa468f3ffd42d1d92a972e8dcbe7b1.
 - Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: glyph comparison
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1054,21 +1062,21 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt220 | 95.8% (23/24) | 80% (24/30) | 30 | 23 | 1 | 0 | 0 | 6 | 0 | 0 |
+| dec-vt220 | 96.2% (25/26) | 86.7% (26/30) | 30 | 25 | 1 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt220 (own) | — (3/3, n<10) | 60% (3/5) | 5 | 3 | 0 | 0 | 0 | 2 | 0 | 0 |
 | dec-vt102 (own) | — (4/4, n<10) | 80% (4/5) | 5 | 4 | 0 | 0 | 0 | 1 | 0 | 0 |
 | dec-vt100 (own) | — (7/8, n<10) | 88.9% (8/9) | 9 | 7 | 1 | 0 | 0 | 1 | 0 | 0 |
 | ecma-48 (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| ecma-35 (own) | — (6/6, n<10) | 75% (6/8) | 8 | 6 | 0 | 0 | 0 | 2 | 0 | 0 |
+| ecma-35 (own) | — (8/8, n<10) | 100% (8/8) | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | scaled glyph class | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Measured set by DEC level**
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 95.5% (21/22) | 84.6% (22/26) | 26 | 21 | 1 | 0 | 0 | 4 | 0 | 0 |
+| L1 dec-vt102 | 95.8% (23/24) | 92.3% (24/26) | 26 | 23 | 1 | 0 | 0 | 2 | 0 | 0 |
 | L2 dec-vt220 | — (2/2, n<10) | 50% (2/4) | 4 | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
-| cumulative L1–L2 | 95.8% (23/24) | 80% (24/30) | 30 | 23 | 1 | 0 | 0 | 6 | 0 | 0 |
+| cumulative L1–L2 | 96.2% (25/26) | 86.7% (26/30) | 30 | 25 | 1 | 0 | 0 | 4 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1093,7 +1101,28 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-12-02T223732Z-d72f`: primary cold run of a paired acquisition · level limit 2 · 8 behaviours
+- Run `2026-12-03T021338Z-3130`: primary cold run of a paired acquisition · level limit 2 · 4 behaviours
+- device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
+- secondary device attributes (DA2): `>1;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 2
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- level limit (--max-level): `2`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
+- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
+- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
+- Run `2026-12-02T223732Z-d72f`: primary cold run of a paired acquisition · level limit 2 · 7 behaviours
 - device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -1113,25 +1142,6 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
 - The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-28T180639Z-487d`: primary cold run of a paired acquisition · level limit 2 · 2 behaviours
-- device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. The comparisons did not yield a scored result.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
 - Run `2026-11-28T042848Z-a44c`: primary cold run of a paired acquisition · level limit 2 · 2 behaviours
 - device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
@@ -1150,7 +1160,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-23T162144Z-5306`: primary cold run of a paired acquisition · level limit 2 · 10 behaviours
+- Run `2026-11-23T162144Z-5306`: primary cold run of a paired acquisition · level limit 2 · 9 behaviours
 - device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
