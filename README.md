@@ -194,3 +194,7 @@ Preview obsolete runs with `bin/ttest prune-runs`; add `--delete` to remove them
 `nix flake check` (check `report`) fails while they are out of date.
 
 For tests and iteration, `scripts/dev-env -- COMMAND` runs a command in the development shell's environment without copying the repository into the Nix store. The environment is cached under `${XDG_CACHE_HOME:-~/.cache}/ttest-dev-env` and rebuilt only when flake.nix, flake.lock or a file the shell reads changes; `--refresh` rebuilds it and `--print-key` prints the current key.
+
+## License
+
+Copyright (C) 2026 ttest contributors. ttest is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; see `LICENSE` for details. Third-party data under `third_party/` keeps its own licence.
