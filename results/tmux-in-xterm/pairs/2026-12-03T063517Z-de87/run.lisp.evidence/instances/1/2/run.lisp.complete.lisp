@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "0fcc817a8408e10e65e436256c286d7d" :results ("ecma-48/reports/cpr-reply#home-is-one-one") :files ((:path "admission.json" :size 11087 :sha256 "35ba9f35b1abb710ad572b346f47ddc685b0c33a341035db66c06b5e7d2061d8") (:path "run.lisp" :size 1779 :sha256 "9f07563a1d1dd11474953bf28678b24a2d50b43879b90e57e26b91b2199f7ded")))

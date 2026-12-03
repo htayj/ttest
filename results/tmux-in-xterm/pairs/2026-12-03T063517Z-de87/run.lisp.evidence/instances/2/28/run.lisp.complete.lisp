@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "d6835097b6d42f9d8e78c50d3ebbdba5" :results ("dec-vt100/cursor/cursor-moves-never-scroll#cuu-at-top") :files ((:path "admission.json" :size 11099 :sha256 "e48633ec76b7c97952a5b672b49223ef55b6cece1f9876384bf70c6764ec4778") (:path "run.lisp" :size 3789 :sha256 "2c8650c8de3b99a3948b67b37e96586214020bc26f1f37a222fd5c36a8f54839")))

@@ -1,0 +1,27 @@
+24 rows x 80 columns; cursor at row 14, column 49
++--------------------------------------------------------------------------------+
+|Jumping the cursor to a row and column                                          |
+|                                                                                |
+|Each corner and side of the frame below was drawn after a jump to it.           |
+|                                                                                |
+|                   +---------------------------------------+                    |
+|                   |                                       |                    |
+|                   |                                       |                    |
+|                   |   This line should be inside the box  |                    |
+|                   |                                       |                    |
+|                   |                                       |                    |
+|                   +---------------------------------------+                    |
+|                                                                                |
+|If the jumps work, the frame is a clean rectangle with the sentence inside.     |
+|The cursor should rest between these brackets: [ ]                              |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
++--------------------------------------------------------------------------------+

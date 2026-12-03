@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "3400decfb06565cf3d5627cd46b63683" :results ("ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter") :files ((:path "admission.json" :size 11106 :sha256 "1e0f3c2faba46de66b1ad568e64e1cc718b2090543738db7b63d64220e75dcfa") (:path "run.lisp" :size 5287 :sha256 "7e69602ed2650351ce7d976437b79ffb4f42fddcad389dd12247545cc635969a")))

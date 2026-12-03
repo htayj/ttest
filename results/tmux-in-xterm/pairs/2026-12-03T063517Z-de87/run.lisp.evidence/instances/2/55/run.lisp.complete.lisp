@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "e3a753efb80d338c0aeaf15e234c9590" :results ("dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf") :files ((:path "admission.json" :size 11104 :sha256 "37a16f46eb486a26e3a41db3898348481cb5a911d60af7ce13751185dc85f6c3") (:path "run.lisp" :size 3843 :sha256 "2f4abf5a4b7e762ba3dca81683e818074afeaa288e58887aaa31d74a6bd1c31b")))

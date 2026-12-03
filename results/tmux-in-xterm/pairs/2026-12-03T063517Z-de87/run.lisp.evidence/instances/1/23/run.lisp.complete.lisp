@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "a5b7f8bdbdafec4287df81e2861d85c0" :results ("dec-vt102/edit/irm-drops-characters-past-right-edge#full-line") :files ((:path "admission.json" :size 11107 :sha256 "1b76384ac4a840f98eebec4e71e8168180351624171674fa038e8d6aa2d4d8ba") (:path "run.lisp" :size 5129 :sha256 "33c144c4cb5dfa62fef11f516126ff648e697ce753bc277b2fa1a57dc16b5026")))

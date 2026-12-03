@@ -5896,3 +5896,4 @@
 ("xterm-420/pairs/2026-12-01T141357Z-eb78/run.lisp" :pair :cross-check)
 ("xterm-520/pairs/2026-12-01T141456Z-91f5/run.lisp" :pair :cross-check)
 ("xterm-525/pairs/2026-12-01T141556Z-8573/run.lisp" :pair :cross-check)
+("tmux-in-xterm/pairs/2026-12-03T063517Z-de87/run.lisp" :pair :cross-check)

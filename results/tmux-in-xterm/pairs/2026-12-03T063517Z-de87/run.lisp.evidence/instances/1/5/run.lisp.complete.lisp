@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "7c53182ce7c211b4292dab8f59c25176" :results ("ecma-48/cursor/cup#positions") :files ((:path "admission.json" :size 11074 :sha256 "d589673f62a2de1ef94f8692abbf74309143ae269a02b15f47b65fb0a969f22f") (:path "run.lisp" :size 4055 :sha256 "084bdc044815a70dba0d11ce130842c0940068df66776b8941669e30ef6f6c15")))

@@ -1,0 +1,1 @@
+(e2e-complete :schema 1 :run "2d302d1f7ed6f914247e454fae82271c" :results ("ecma-48/edit/irm-inserts-written-characters#insert") :files ((:path "admission.json" :size 11096 :sha256 "ea394646af459bbb6b4ebd977a990ace2b5c67dc22d0b35acc7614f2a1afdc40") (:path "run.lisp" :size 3297 :sha256 "28269ef5f190d0a284d695deba044c257526c9c5de7b655343762e6c9ccf5913")))
