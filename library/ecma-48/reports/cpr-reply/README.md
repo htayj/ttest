@@ -14,12 +14,12 @@ Captured on **Genuine VT100 firmware (emulated)**.
 
 <details><summary>About this capture</summary>
 
-- `terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-11-15T220019Z-9e24`, 2026-11-15T22:00:19Z, test `ecma-48/reports/cpr-reply#demo`
-- Legacy capture: rendering environment unpinned.
+- `terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-12-03T035538Z-b3b4`, 2026-12-03T03:55:38Z, test `ecma-48/reports/cpr-reply#demo`
+- Capture environment recorded; paired-acquisition metadata is retained when available.
 
 </details>
 
-*Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows. The VT100 is the first widely used implementer of these ECMA-48 / ANSI X3.64 functions, not the standard itself.
+*Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes from the simulator's flat build, which copies each dot of the emulated screen straight into the picture instead of using its CRT effect, so it is not curved and does not glow. The VT100 is the first widely used implementer of these ECMA-48 / ANSI X3.64 functions, not the standard itself.
 
 ## How scored terminals did
 

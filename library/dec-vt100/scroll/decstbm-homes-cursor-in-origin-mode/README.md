@@ -8,9 +8,18 @@ Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the st
 
 ## The original
 
-No exemplar has been captured yet; it will come from **Genuine VT100 firmware (emulated)**.
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region as the original showed it](exemplar.png)
 
-*Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.
+Captured on **Genuine VT100 firmware (emulated)**.
+
+<details><summary>About this capture</summary>
+
+- `terminal-simulator-vt100 0-unstable-2024-03-03` · run `2026-12-03T035538Z-b3b4`, 2026-12-03T03:55:38Z, test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo`
+- Capture environment recorded; paired-acquisition metadata is retained when available.
+
+</details>
+
+*Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes from the simulator's flat build, which copies each dot of the emulated screen straight into the picture instead of using its CRT effect, so it is not curved and does not glow.
 
 ## How scored terminals did
 
