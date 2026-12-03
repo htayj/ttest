@@ -2239,7 +2239,12 @@
                            '(:code "${XDG_CACHE_HOME:-~/.cache}/ttest-dev-env")
                            " and rebuilt only when flake.nix, flake.lock or a file the shell reads changes; "
                            '(:code "--refresh") " rebuilds it and " '(:code "--print-key")
-                           " prints the current key.")))))))
+                           " prints the current key."))
+            (list :heading 2 (inlines "License"))
+            (list :paragraph
+                  (inlines "Copyright (C) 2026 ttest contributors. ttest is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; see "
+                           '(:code "LICENSE") " for details. Third-party data under " '(:code "third_party/")
+                           " keeps its own licence.")))))))
 
 (defun coverage-passed-text (row)
   (let ((determinable (getf row :determinable)) (pass (getf row :pass)))
