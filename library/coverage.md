@@ -34,7 +34,7 @@ Whole terminals, as in the overview's first table. Each row counts everything th
 | st in an isolated X11 window | [st](../results/st/st.card.md) | 109 | 0 | 3 | 28 | 78 of 109 (71.6%) | 68 of 78 passed (87.2%) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [VT52](../results/terminal-simulator-vt100/dec-vt52.card.md) | 10 | 0 | 0 | 2 | 8 of 10 (80%) | 8 of 8 passed (too few for a percentage) | no verified behaviours yet |
 | Genuine VT100 firmware (emulated) | [VT100](../results/terminal-simulator-vt100/dec-vt100.card.md) | 111 | 0 | 13 | 27 | 71 of 111 (64.0%) | 70 of 71 passed (98.6%)<br>The score also counts 1 result for behaviour this target no longer selects; it is not in the other columns. | no verified behaviours yet |
-| tmux inside xterm | [VT102](../results/tmux-in-xterm/dec-vt102.card.md) | 129 | 0 | 23 | 43 | 63 of 129 (48.8%) | 48 of 63 passed (76.2%) | no verified behaviours yet |
+| tmux inside xterm | [VT102](../results/tmux-in-xterm/dec-vt102.card.md) | 129 | 0 | 22 | 17 | 90 of 129 (69.8%) | 75 of 90 passed (83.3%) | no verified behaviours yet |
 | rxvt-unicode in an isolated X11 window | [urxvt](../results/urxvt/rxvt-unicode.card.md) | 129 | 0 | 6 | 30 | 93 of 129 (72.1%) | 75 of 93 passed (80.6%) | no verified behaviours yet |
 | WezTerm in an isolated X11 window | [VT102](../results/wezterm/dec-vt102.card.md) | 129 | 0 | 117 | 11 | 1 of 129 (0.8%) | 1 of 1 passed (too few for a percentage) | no verified behaviours yet |
 | Native xterm in an isolated X11 window | [VT100](../results/xterm/dec-vt100.card.md) | 111 | 0 | 107 | 0 | 4 of 111 (3.6%) | 4 of 4 passed (too few for a percentage)<br>scaled glyph class: 4 pass, 0 fail | no verified behaviours yet |

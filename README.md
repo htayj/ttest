@@ -19,7 +19,7 @@ Each column is a whole terminal: its own behaviour and what it takes from older 
 | [kitty](#terminal-kitty) |  |  | [1/1·](results/kitty/dec-vt102.card.md) |  |  |  |  |  |  |  | [36/42†·](library/targets/kitty-terminal/kitty.md) |
 | [st](#terminal-st) |  |  |  |  |  |  |  |  |  | [68/78·](results/st/st.card.md) |  |
 | [VT100 (emulated)](#terminal-terminal-simulator-vt100) | [8/8·](results/terminal-simulator-vt100/dec-vt52.card.md) | [70/71·](results/terminal-simulator-vt100/dec-vt100.card.md) |  |  |  |  |  |  |  |  |  |
-| [tmux in xterm](#terminal-tmux-in-xterm) |  |  | [48/63·](results/tmux-in-xterm/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
+| [tmux in xterm](#terminal-tmux-in-xterm) |  |  | [75/90·](results/tmux-in-xterm/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
 | [rxvt-unicode](#terminal-urxvt) |  |  |  |  |  |  |  |  | [75/93·](results/urxvt/rxvt-unicode.card.md) |  |  |
 | [WezTerm](#terminal-wezterm) |  |  | [1/1·](results/wezterm/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
 | [xterm](#terminal-xterm) |  | [4/4·](results/xterm/dec-vt100.card.md) |  |  |  | [12/13·](results/xterm/dec-vt420.card.md) |  | [253/265·](results/xterm/xterm-terminal.card.md) |  |  |  |
