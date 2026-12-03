@@ -5947,3 +5947,5 @@
 ("xterm-420/pairs/2026-12-03T024005Z-de74/run.lisp" :pair :cross-check)
 ("xterm-520/pairs/2026-12-03T024208Z-e35c/run.lisp" :pair :cross-check)
 ("xterm-525/pairs/2026-12-03T024554Z-2159/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-03T035538Z-b3b4/run.lisp" :pair :cross-check)
+("terminal-simulator-vt100/pairs/2026-12-03T041531Z-2a1a/run.lisp" :pair :cross-check)

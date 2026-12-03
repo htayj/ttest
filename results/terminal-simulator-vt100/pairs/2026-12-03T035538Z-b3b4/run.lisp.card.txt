@@ -1,0 +1,28 @@
+ttest scorecard: terminal-simulator-vt100 0-unstable-2024-03-03 against dec-vt100
+run 2026-12-03T035538Z-b3b4  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7
+probe: DA1 ?1;0c  DA2 none  XTVERSION none  geometry 24×80 (cpr)
+wire claims (reported, not scored): DA1 ?1;0c (DEC Level 1)
+routes: decrqm :unanswered  decrqss :unanswered  decrqpsr :unanswered  policy nil  decrqcra :unanswered
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    100% (10/10)       100% (10/10)        10    10     0     0     0     0     0     0
+  dec-vt100 (own)              — (9/9, n<10)      100% (9/9)           9     9     0     0     0     0     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt100                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt100 (own)              —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/charset/special-graphics-draws-lines     Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/charset/scs-uk-set-shows-pound           Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/cursor/cup-zero-parameter-means-one      Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/decsc-saves-character-set         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/reports/cpr-honours-origin-mode          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/reports/da1-vt100-parameters             Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/reports/decreqtparm-reply-shape          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-homes-cursor              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode draft
