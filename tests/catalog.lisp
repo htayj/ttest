@@ -801,6 +801,21 @@
                      60)
                   "~A's observation has too little room on its line" id)))))))
 
+(define-test (catalog simulator-crt-caveats-have-a-flat-substitute)
+  (let ((catalog (t::load-catalog)))
+    (dolist (exemplar (append (mapcar #'t::behaviour-exemplar (t::all-behaviours catalog))
+                              (mapcar #'t::override-exemplar (t::all-overrides catalog))))
+      (let ((caveat (t::exemplar-caveat exemplar)))
+        (when (and (equal "terminal-simulator-vt100" (t::exemplar-system-id exemplar))
+                   caveat (search "CRT" caveat))
+          (true (some (lambda (sentence) (search sentence caveat)) t::*simulator-crt-sentences*)
+                "~S has a CRT sentence the flat render route cannot replace" caveat)
+          (let* ((flat (t::render-route-caveat :flat-simulator caveat))
+                 (start (search t::*flat-simulator-caveat* flat))
+                 (rest (concatenate 'string (subseq flat 0 start)
+                                    (subseq flat (+ start (length t::*flat-simulator-caveat*))))))
+            (false (search "CRT" rest) "~S keeps a CRT claim beside the flat wording" flat)))))))
+
 (define-test (catalog final-run-observation-preconditions)
   (let* ((catalog (t::load-catalog))
          (width (gethash "dec-vt520/modes/decncsm-keeps-screen-on-column-change"

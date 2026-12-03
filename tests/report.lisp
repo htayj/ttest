@@ -1242,6 +1242,99 @@
         (true (probe-file (merge-pathnames "exemplar-poster.png" directory)))
         (is equal (list copied) (getf (t::read-exemplar-provenance library "ecma-48/cursor/cup" nil) :evidence))))))
 
+(defparameter *report-crt-caveat*
+  "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.")
+
+(defun report-simulator-environment (package)
+  (list :schema 1 :terminal :vt100 :version package
+        :package-store (format nil "/nix/store/7qvhh6w1bjzfscz24fi0h7mfvwc8y99m-~A" package)
+        :render-profile :m4-glyph))
+
+(defun report-simulator-import (root library environment &optional (caveat *report-crt-caveat*))
+  (let* ((catalog (report-catalog))
+         (run (report-run catalog "terminal-simulator-vt100" "2026-12-03T035538Z-b3b4"))
+         (result (first (t::behaviour-results run "ecma-48/cursor/cup"))))
+    (setf (t::result-evidence result) '((:kind :png :path "still.png"))
+          (t::run-environment run) environment)
+    (report-write-octets (merge-pathnames "still.png" root) (report-octets 137 80 78 71))
+    (t::import-exemplar run root "ecma-48/cursor/cup" nil
+                        (list :system :terminal-simulator-vt100 :caveat caveat) result library)
+    (t::read-exemplar-provenance library "ecma-48/cursor/cup")))
+
+(defun report-exemplar-page (spec provenance)
+  (t::render-markdown
+   (t::make-document :blocks (t::exemplar-blocks (report-catalog) spec provenance "alt" "ecma-48/cursor/cup" nil))
+   '("library" "ecma-48" "cursor" "cup")))
+
+(define-test flat-simulator-exemplar-takes-render-route-caveat
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((library (merge-pathnames "library/" root))
+           (spec (list :system :terminal-simulator-vt100 :caveat *report-crt-caveat*))
+           (provenance (report-simulator-import
+                        root library (report-simulator-environment "terminal-simulator-flat-0-unstable-2024-03-03")))
+           (flat (concatenate 'string
+                              "Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. "
+                              t::*flat-simulator-caveat*))
+           (page (report-exemplar-page spec provenance)))
+      (is eq :flat-simulator (getf provenance :render-route))
+      (is equal flat (getf provenance :render-route-caveat))
+      (is equal *report-crt-caveat* (getf provenance :caveat))
+      (true (search (format nil "*Caveat:* ~A" flat) page))
+      (false (search "curved and glows" page))
+      (let ((copy (merge-pathnames "copy/" root)))
+        (t::write-data-forms (list (cons 't::exemplar provenance))
+                             (ensure-directories-exist (merge-pathnames "ecma-48/cursor/cup/exemplar.lisp" copy)))
+        (is equal provenance (t::read-exemplar-provenance copy "ecma-48/cursor/cup"))
+        (is equal page (report-exemplar-page spec (t::read-exemplar-provenance copy "ecma-48/cursor/cup")))))))
+
+(define-test crt-and-other-routes-keep-catalog-caveat
+  :parent "report"
+  (dolist (environment (list nil
+                             (report-simulator-environment "terminal-simulator-0-unstable-2024-03-03")
+                             (list* :render-profile :m3-static
+                                    (report-simulator-environment "terminal-simulator-flat-0-unstable-2024-03-03"))
+                             (list* :package-store "/nix/store/7qvhh6w1bjzfscz24fi0h7mfvwc8y99m-terminal-simulator-0-unstable-2024-03-03"
+                                    (report-simulator-environment "terminal-simulator-flat-0-unstable-2024-03-03"))
+                             (list* :package-store "/nix/store/7qvhh6w1bjzfscz24fi0h7mfvwc8y99m-other-terminal-simulator-flat-0-unstable-2024-03-03"
+                                    (report-simulator-environment "terminal-simulator-flat-0-unstable-2024-03-03"))
+                             (list* :package-store "/nix/store/7qvhh6w1bjzfscz24fi0h7mfvwc8y99m-other/lib/test-terminal-simulator-flat-0-unstable-2024-03-03"
+                                    (report-simulator-environment "terminal-simulator-flat-0-unstable-2024-03-03"))
+                             (list* :terminal :xterm
+                                    (report-simulator-environment "terminal-simulator-flat-0-unstable-2024-03-03"))))
+    (with-results-directory (root)
+      (let* ((library (merge-pathnames "library/" root))
+             (provenance (report-simulator-import root library environment)))
+        (false (member :render-route provenance))
+        (false (member :render-route-caveat provenance))
+        (is equal *report-crt-caveat* (getf provenance :caveat))
+        (true (search (format nil "*Caveat:* ~A" *report-crt-caveat*)
+                      (report-exemplar-page (list :system :terminal-simulator-vt100 :caveat *report-crt-caveat*)
+                                            provenance)))))))
+
+(define-test exemplar-without-render-route-renders-as-before
+  :parent "report"
+  (let ((legacy '(:system :terminal-simulator-vt100 :run "2026-11-15T221032Z-3803" :test "a#demo" :outcome :pass
+                  :captured-at "2026-11-15T22:10:32Z" :caveat "Recorded caveat." :evidence ((:kind :png :path "exemplar.png"))))
+        (spec (list :system :terminal-simulator-vt100 :caveat *report-crt-caveat*)))
+    (is equal (report-exemplar-page spec legacy)
+        (report-exemplar-page spec (append legacy (list :render-route nil))))
+    (true (search (format nil "*Caveat:* ~A~%" *report-crt-caveat*) (report-exemplar-page spec legacy)))
+    (true (search "*Caveat:* Recorded caveat." (report-exemplar-page '(:system :terminal-simulator-vt100) legacy)))
+    (true (search "*Caveat:* Gap caveat."
+                  (report-exemplar-page '(:gap "No capture." :caveat "Gap caveat.")
+                                        (append legacy (list :render-route-caveat "Flat.")))))))
+
+(define-test render-route-caveat-replaces-only-the-crt-sentence
+  :parent "report"
+  (is equal (format nil "Genuine firmware. ~A Not the standard." t::*flat-simulator-caveat*)
+      (t::render-route-caveat :flat-simulator
+                              "Genuine firmware. Its CRT effect curves and glows slightly. Not the standard."))
+  (is equal (format nil "Known discrepancy. ~A" t::*flat-simulator-caveat*)
+      (t::render-route-caveat :flat-simulator "Known discrepancy."))
+  (is equal t::*flat-simulator-caveat* (t::render-route-caveat :flat-simulator nil))
+  (false (t::render-route-caveat nil *report-crt-caveat*)))
+
 (define-test animated-demo-refuses-still-and-no-change
   :parent "report"
   (with-results-directory (root)
