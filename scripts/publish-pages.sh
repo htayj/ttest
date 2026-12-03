@@ -5,6 +5,9 @@ usage() {
   cat <<'EOF'
 usage: scripts/publish-pages.sh [--push] [--allow-dirty] [--remote URL]
 
+The scorecard repository is --remote URL, or $TTEST_PAGES_REMOTE when --remote
+is not given; one of them is required.
+
 Builds ttest's public HTML scorecard and lays it over the 'pages' branch of the
 public scorecard repository. Without --push it is a dry run: it prints what would
 change and leaves both repositories untouched. With --push it commits the change
@@ -15,7 +18,7 @@ EOF
 
 self=$(realpath "${BASH_SOURCE[0]}")
 arguments=("$@")
-remote="ssh://git@192.168.7.121/tay/ttest-scorecard.git"
+remote=${TTEST_PAGES_REMOTE:-}
 branch="pages"
 push=0
 allow_dirty=0
@@ -33,6 +36,11 @@ while [ "$#" -gt 0 ]; do
   esac
   shift
 done
+
+if [ -z "$remote" ]; then
+  echo "publish-pages: give --remote URL or set TTEST_PAGES_REMOTE" >&2
+  exit 2
+fi
 
 case "$remote" in
   file://*) ;;

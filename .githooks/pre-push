@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if ! command -v gitleaks >/dev/null; then
+  echo 'pre-push: gitleaks is not on PATH; refusing to push unscanned commits' >&2
+  exit 1
+fi
+remote=$1
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then
+    range="$local_sha --not --remotes=$remote"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+  gitleaks git --redact --no-banner --log-level warn --log-opts="$range" .
+done

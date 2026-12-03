@@ -1,6 +1,6 @@
 (defsystem "ttest"
   :description "Terminal conformance scorecard"
-  :license "Proprietary (private until mature)"
+  :license "GPL-3.0-or-later"
   :depends-on ("sb-posix" "sb-bsd-sockets" "com.inuoe.jzon" "pngload" "ironclad")
   :serial t
   :components ((:module "src"

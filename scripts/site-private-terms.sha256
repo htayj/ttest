@@ -1,0 +1,5 @@
+# SHA-256 of private host and domain names that must never appear on the public
+# site. check-site.sh hashes every word and dotted-name suffix on the site and
+# compares; the names themselves stay out of this public repository.
+15d9164b6745dd0dae5a5f3955bb198d2dde0d5e3b75d90abd3808dfb53390c3
+b6d7ac850b51ea22c4c748544453df4d92743ffc7920429fda403ecc0249ec1e

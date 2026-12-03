@@ -106,7 +106,27 @@ done < <(rg --no-ignore --hidden --text -n -o "$private_address" "$site" || true
 
 while IFS= read -r hit; do
   problem "absolute path or internal host: $hit"
-done < <(rg --no-ignore --hidden --text -n -o '/home/|/tmp/|/nix/store|/run/user|/var/lib/|nogroup\.group|localhost|ssh://|git@[A-Za-z0-9.-]+[:/]|(?i:\bnolith\b|[a-z0-9-]\.(?:local|lan|internal|home\.arpa)\b)' "$site" || true)
+done < <(rg --no-ignore --hidden --text -n -o '/home/|/tmp/|/nix/store|/run/user|/var/lib/|localhost|ssh://|git@[A-Za-z0-9.-]+[:/]|(?i:[a-z0-9-]\.(?:local|lan|internal|home\.arpa)\b)' "$site" || true)
+
+private_terms=${TTEST_SITE_PRIVATE_TERMS:-$(dirname "${BASH_SOURCE[0]}")/site-private-terms.sha256}
+while IFS= read -r hit; do
+  problem "private host or name (listed by hash in ${private_terms##*/}): $hit"
+done < <(rg --no-ignore --hidden --text -o -i --no-line-number --with-filename '[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?' "$site" |
+  python3 -I -c '
+import hashlib, re, sys
+hashes = {line.split()[0] for line in open(sys.argv[1]) if line.strip() and not line.startswith("#")}
+seen = set()
+for line in sys.stdin:
+    path, _, token = line.rstrip("\n").rpartition(":")
+    token = token.lower()
+    if token in seen:
+        continue
+    seen.add(token)
+    dots = token.split(".")
+    candidates = {".".join(dots[i:]) for i in range(len(dots))} | set(re.split(r"[.-]", token))
+    if any(hashlib.sha256(c.encode()).hexdigest() in hashes for c in candidates):
+        print(f"{path}: {token}")
+' "$private_terms" || true)
 
 while IFS= read -r file; do
   problem "file that does not belong on the public site: ${file#"$site"/}"
