@@ -1,0 +1,34 @@
+ttest scorecard: xterm-102 412 against ecma-48
+run 2026-12-02T212044Z-e5cf  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog f361dc03ec64f66358d56dcd8ef7e69ac1274dd1
+probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered  print (:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-48                      100% (17/17)       100% (17/17)        17    17     0     0     0     0     0     0
+  ecma-48 (own)                100% (17/17)       100% (17/17)        17    17     0     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  ecma-48                      —                  —                    0     0     0     0     0     0     0     0
+  ecma-48 (own)                —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/edit/ich-inserts-blank-characters          Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/dch-deletes-characters                Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/il-inserts-blank-lines                Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/dl-deletes-lines                      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/irm-inserts-written-characters        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-zero-erases-to-end-of-screen      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-one-erases-from-start-of-screen   Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-two-erases-whole-screen           Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-zero-erases-to-end-of-line        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-one-erases-from-start-of-line     Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-two-erases-whole-line             Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ech-erases-characters-at-cursor      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-48/scroll/su-moves-content-up                 Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/scroll/sd-moves-content-down               Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/scroll/su-sd-leave-cursor-in-place         Awaiting re-verification (recorded: verified-provisional)
