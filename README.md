@@ -18,7 +18,7 @@ Each column is a whole terminal: its own behaviour and what it takes from older 
 | [libghostty-vt](#terminal-ghostty-vt) | [0/8·](results/ghostty-vt/dec-vt52.card.md) | [86/102·](results/ghostty-vt/dec-vt100.card.md) | [99/116·](results/ghostty-vt/dec-vt102.card.md) | [113/144·](results/ghostty-vt/dec-vt220.card.md) | [116/152·](results/ghostty-vt/dec-vt320.card.md) | [131/182·](results/ghostty-vt/dec-vt420.card.md) | [143/198·](results/ghostty-vt/dec-vt520.card.md) |  |  |  |  |
 | [kitty](#terminal-kitty) |  |  | [1/1·](results/kitty/dec-vt102.card.md) |  |  |  |  |  |  |  | [36/42†·](library/targets/kitty-terminal/kitty.md) |
 | [st](#terminal-st) |  |  |  |  |  |  |  |  |  | [68/78·](results/st/st.card.md) |  |
-| [VT100 (emulated)](#terminal-terminal-simulator-vt100) | [8/8·](results/terminal-simulator-vt100/dec-vt52.card.md) | [69/70·](results/terminal-simulator-vt100/dec-vt100.card.md) |  |  |  |  |  |  |  |  |  |
+| [VT100 (emulated)](#terminal-terminal-simulator-vt100) | [8/8·](results/terminal-simulator-vt100/dec-vt52.card.md) | [70/71·](results/terminal-simulator-vt100/dec-vt100.card.md) |  |  |  |  |  |  |  |  |  |
 | [tmux in xterm](#terminal-tmux-in-xterm) |  |  | [48/63·](results/tmux-in-xterm/dec-vt102.card.md) |  |  |  |  |  |  |  |  |
 | [rxvt-unicode](#terminal-urxvt) |  |  |  |  |  |  |  |  | [75/93·](results/urxvt/rxvt-unicode.card.md) |  |  |
 | [WezTerm](#terminal-wezterm) |  |  | [1/1·](results/wezterm/dec-vt102.card.md) |  |  |  |  |  |  |  |  |

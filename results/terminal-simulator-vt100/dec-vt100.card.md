@@ -2,15 +2,15 @@
 
 terminal-simulator running DEC's original VT100 firmware on an emulated VT100 board, a base VT100 without the Advanced Video Option. It is an emulator, not the physical terminal, and its picture comes through a CRT effect, so it is slightly curved and glows. ttest uses it only as the original to compare with, never scores it as a product.
 
-The newest results recorded outcomes for 98 behaviours: 69 pass, 1 fail, 28 unobservable.
+The newest results recorded outcomes for 99 behaviours: 70 pass, 1 fail, 28 unobservable.
 
-<sub>Verification of the rules themselves: 96 awaiting re-verification; 2 draft.</sub>
+<sub>Verification of the rules themselves: 96 awaiting re-verification; 3 draft.</sub>
 
 <sub>ttest scorecard · terminal `terminal-simulator-vt100` 0-unstable-2024-03-03 · standard `dec-vt100`</sub>
 
 Scope: declared claim.
 
-This card covers 97 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 14 have not been run on Genuine VT100 firmware (emulated) for this card. The card has 98 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 98 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](../../library/README.md#dec-vt100). The other 13 have not been run on Genuine VT100 firmware (emulated) for this card. The card has 99 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 
@@ -98,6 +98,7 @@ This card covers 97 of the 111 behaviours in [DEC VT100 (strict; AVO optional)](
 | ❔ unobservable | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
 | ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
+| ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
 | ✅ pass | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region) | The smallest scrolling region a DEC terminal accepts is two rows. |
 | ✅ pass | [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. |
 | ✅ pass | [Index: moving down one row](#dec-vt100-scroll-ind-moves-down-one-line) | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. |
@@ -559,7 +560,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -571,9 +572,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T002631Z-cdc9`, primary cold run of a paired acquisition, recorded 2026-11-24T00:26:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eebb278b8f2da78d7855d215a251df666511e46c`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5dff0bbdc5a6c41620e45d5e6601b2ce24e37602f3d961c58c9b2fa3089656ea.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1330,58 +1331,64 @@ DEC terminals have a line-drawing character set. After switching to it, some low
 
 **What you should see:** A closed rectangular frame with a vertical divider down its middle and a crossing where a horizontal divider meets it, drawn with continuous lines and corners. Below it, the eleven letters j k l m n q t u v w x are each followed by the piece they stand for. When the set is not supported, the frame shows as plain letters such as lqqqk and x.
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-1.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-1.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-2.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-2.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-2.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-1.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-3.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-3.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-2.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-1.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-3.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-3.png)
 
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated), enlarged (test line-pieces)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-1.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-2.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-2.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-3.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-2.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-3.png)
-
-![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated), enlarged (test ascii-unaffected)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph.png)
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated), enlarged (test line-pieces)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test line-pieces: before the test <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-1.png" alt="Whole screen with the reference characters added" width="240">.
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-1.png)
 
-Whole-screen captures for test ascii-unaffected: before the test <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-1.png" alt="Whole screen with the reference characters added" width="240">.
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-2.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-1.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-3.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-1.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-3.png)
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated), enlarged (test ascii-unaffected)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+![Drawing boxes with the line-drawing characters on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/7/captures/dec-vt100-charset-special-graphics-draws-lines--demo.png)
+
+Whole-screen captures for test line-pieces: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/5/captures/dec-vt100-charset-special-graphics-draws-lines--line-pieces-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test ascii-unaffected: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/6/captures/dec-vt100-charset-special-graphics-draws-lines--ascii-unaffected-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *line-pieces*: The cells the test wrote look exactly like this terminal's own ┘┐┌└┼─├┤┴┬│, pixel for pixel, and not like its jklmnqtuvwx. The ┘┐┌└┼─├┤┴┬│ was also checked against the pinned font.
 - Test *ascii-unaffected*: The cells the test wrote look exactly like this terminal's own ABC, pixel for pixel. The ABC was also checked against the pinned font.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
 
+The picture has not been compared with an approved picture for this terminal.
+
 [Compare with the original](../../library/dec-vt100/charset/special-graphics-draws-lines/README.md)
 
-<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅</sub>
+<sub>`dec-vt100/charset/special-graphics-draws-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/special-graphics-draws-lines#line-pieces` ✅, `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected` ✅, `dec-vt100/charset/special-graphics-draws-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T002631Z-cdc9`, primary cold run of a paired acquisition, recorded 2026-11-24T00:26:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eebb278b8f2da78d7855d215a251df666511e46c`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5dff0bbdc5a6c41620e45d5e6601b2ce24e37602f3d961c58c9b2fa3089656ea.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#line-pieces`: Readback: glyph comparison
 - Note from test `dec-vt100/charset/special-graphics-draws-lines#ascii-unaffected`: Readback: glyph comparison
+- Note from test `dec-vt100/charset/special-graphics-draws-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1393,44 +1400,62 @@ The VT100 has a British variant of its character set, which is ASCII with one ch
 
 **What you should see:** Row 6 reads "£1ABC": the line was written with the British set selected, using # for the pound sign, and the letters ABC look the same as in ordinary text. When the set is not supported, it reads "#1ABC".
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-1.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-1.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-2.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-2.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-3.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-1.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-2.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-3.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-3.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-1.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-2.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-3.png)
 
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-3.png)
-
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-4.png)
-
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-5.png)
-
-![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated), enlarged (test pound)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph.png)
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated), enlarged (test pound)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test pound: before the test <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-4.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/7/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-1.png" alt="Whole screen with the reference characters added" width="240">.
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1-2.png)
+
+*The screen as the demo left it, captured just before ttest added its reference characters for the comparison.*
+
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0-1.png)
+
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0-2.png)
+
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1-1.png)
+
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1-3.png)
+
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2-1.png)
+
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2-3.png)
+
+![The British character set shows a pound sign for # on Genuine VT100 firmware (emulated), enlarged (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+Whole-screen captures for test pound: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/8/captures/dec-vt100-charset-scs-uk-set-shows-pound--pound-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test demo: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/9/captures/dec-vt100-charset-scs-uk-set-shows-pound--demo-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *pound*: The cells the test wrote look exactly like this terminal's own £1£, pixel for pixel, and not like its #1#. The £1£ was also checked against the pinned font.
+- Test *demo*: The cells the test wrote look exactly like this terminal's own £1ABC, pixel for pixel, and not like its #1ABC. The £1ABC was also checked against the pinned font.
 
 This checks which character the terminal chose to draw, by comparing against the terminal's own drawing of that character in the same picture. It does not judge the font's shape and it does not read stored cell contents.
 
 [Compare with the original](../../library/dec-vt100/charset/scs-uk-set-shows-pound/README.md)
 
-<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅</sub>
+<sub>`dec-vt100/charset/scs-uk-set-shows-pound` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/charset/scs-uk-set-shows-pound#pound` ✅, `dec-vt100/charset/scs-uk-set-shows-pound#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T002631Z-cdc9`, primary cold run of a paired acquisition, recorded 2026-11-24T00:26:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eebb278b8f2da78d7855d215a251df666511e46c`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5dff0bbdc5a6c41620e45d5e6601b2ce24e37602f3d961c58c9b2fa3089656ea.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
 - Note from test `dec-vt100/charset/scs-uk-set-shows-pound#pound`: Readback: glyph comparison
+- Note from test `dec-vt100/charset/scs-uk-set-shows-pound#demo`: Readback: glyph comparison
 
 </details>
 
@@ -1467,7 +1492,11 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 6, each covering the dot that marked its place, and the letter C sits at the start of row 10, covering its dot. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When 0 is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![A zero row or column in a cursor jump means 1 on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/cursor/cup-zero-parameter-means-one--demo.png)
+![A zero row or column in a cursor jump means 1 on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/13/captures/dec-vt100-cursor-cup-zero-parameter-means-one--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/cursor/cup-zero-parameter-means-one/README.md)
 
@@ -1475,9 +1504,10 @@ DEC terminals read a 0 in a cursor jump as 1, so row 0 is the top row and column
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010755Z-aa1c`, whole run, recorded 2026-11-16T01:07:55Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1763,41 +1793,41 @@ The terminal also remembers which character set is in use when a program saves t
 
 **What you should see:** Row 6 ends in a horizontal line of four line-drawing segments (────) and row 8 ends in the four letters qqqq. The line was written after restoring a cursor saved while the line-drawing set was selected (plain letters were selected in between); the letters after restoring a cursor saved with plain letters selected. When the set is not restored, row 6 shows qqqq, or row 8 shows a line.
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-1.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-1.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-2.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-2.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-2.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-1.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-3.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-3.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-2.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-1.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-3.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-3.png)
 
-![Saving and restoring the character set on Genuine VT100 firmware (emulated), enlarged (test restores-line-drawing)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph.png)
-
-*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-1.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-2.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-2.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-3.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-2.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-3.png)
-
-![Saving and restoring the character set on Genuine VT100 firmware (emulated), enlarged (test restores-ascii)](pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph.png)
+![Saving and restoring the character set on Genuine VT100 firmware (emulated), enlarged (test restores-line-drawing)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph.png)
 
 *Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
 
-Whole-screen captures for test restores-line-drawing: before the test <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/8/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-1.png" alt="Whole screen with the reference characters added" width="240">.
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-1.png)
 
-Whole-screen captures for test restores-ascii: before the test <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-1.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-11-24T002631Z-cdc9/run.lisp.evidence/2026-11-24T002631Z-cdc9/1/9/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-1.png" alt="Whole screen with the reference characters added" width="240">.
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-2.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-1.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-3.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-1.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated) (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-3.png)
+
+![Saving and restoring the character set on Genuine VT100 firmware (emulated), enlarged (test restores-ascii)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph.png)
+
+*Enlarged six times. The first panel shows the cells as the test left them. The following panels show this terminal's own drawing of each candidate, made in the same screenshot, and the pinned font's drawing of the expected characters.*
+
+Whole-screen captures for test restores-line-drawing: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/14/captures/dec-vt100-cursor-decsc-saves-character-set--restores-line-drawing-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
+
+Whole-screen captures for test restores-ascii: before the test <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s0-3.png" alt="Whole screen before the test" width="240">; as the test left it <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s1-2.png" alt="Whole screen as the test left it" width="240">; with the reference characters added <img src="pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/15/captures/dec-vt100-cursor-decsc-saves-character-set--restores-ascii-glyph-s2-2.png" alt="Whole screen with the reference characters added" width="240">.
 
 - Test *restores-line-drawing*: The cell the test wrote looks exactly like this terminal's own ─, pixel for pixel, and not like its q. The ─ was also checked against the pinned font.
 - Test *restores-ascii*: The cell the test wrote looks exactly like this terminal's own q, pixel for pixel, and not like its ─. The q was also checked against the pinned font.
@@ -1810,9 +1840,9 @@ This checks which character the terminal chose to draw, by comparing against the
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-24T002631Z-cdc9`, primary cold run of a paired acquisition, recorded 2026-11-24T00:26:31Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `eebb278b8f2da78d7855d215a251df666511e46c`
-- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5dff0bbdc5a6c41620e45d5e6601b2ce24e37602f3d961c58c9b2fa3089656ea.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-line-drawing`: Readback: glyph comparison
 - Note from test `dec-vt100/cursor/decsc-saves-character-set#restores-ascii`: Readback: glyph comparison
 
@@ -2110,7 +2140,11 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reports/cpr-honours-origin-mode--demo.png)
+![Cursor reports inside a scrolling region (origin mode) on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/27/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/reports/cpr-honours-origin-mode/README.md)
 
@@ -2118,13 +2152,14 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010755Z-aa1c`, whole run, recorded 2026-11-16T01:07:55Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2136,7 +2171,11 @@ Asked what kind of device it is, a VT100 answers with the code for a VT100 follo
 
 **What you should see:** The terminal was asked what kind of device it is. The line "Terminal answered:" shows ESC \[ ? 1 ; 0 c (a VT100 without options) or ESC \[ ? 1 ; 2 c (a VT100 with the Advanced Video Option), matching one of the two correct answers printed below it. Any other code means the terminal is not identifying as a plain VT100 or one with the Advanced Video Option (the VT100 has other option codes, for its processor and graphics options, but this standard does not accept them).
 
-![Identifying as a VT100 on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reports/da1-vt100-parameters--demo.png)
+![Identifying as a VT100 on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/17/captures/dec-vt100-reports-da1-vt100-parameters--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/reports/da1-vt100-parameters/README.md)
 
@@ -2144,9 +2183,10 @@ Asked what kind of device it is, a VT100 answers with the code for a VT100 follo
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010755Z-aa1c`, whole run, recorded 2026-11-16T01:07:55Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2158,7 +2198,11 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 **What you should see:** The terminal was asked for its line settings twice. Each "Terminal answered:" line shows ESC \[ followed by seven numbers separated by ; and a final x: the first answer starts with 2 and the second with 3, and both have 1 in the sixth place. "(no answer)" or a different shape means the request is not supported.
 
-![Asking the terminal for its line settings on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/reports/decreqtparm-reply-shape--demo.png)
+![Asking the terminal for its line settings on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/21/captures/dec-vt100-reports-decreqtparm-reply-shape--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/reports/decreqtparm-reply-shape/README.md)
 
@@ -2166,9 +2210,10 @@ A program can ask a VT100 for its serial-line settings, such as parity, bits per
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010755Z-aa1c`, whole run, recorded 2026-11-16T01:07:55Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2259,20 +2304,53 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-16T010750Z.lisp.evidence/dec-vt100/scroll/decstbm-homes-cursor--demo.png)
+![Setting a scrolling region sends the cursor home on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/23/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T010755Z-aa1c`, whole run, recorded 2026-11-16T01:07:55Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
 - Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
 - Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode"></a>
+
+## ✅ Setting a scrolling region with origin mode on sends the cursor to the top of the region
+
+Origin mode makes the screen act as if it started at the top of the scrolling region. Setting the region while it is on puts the cursor at the top-left of the region, and the terminal's cursor report then counts rows from the top of the region, so the cursor reads as row 1, column 1 even though it sits on a lower row of the screen.
+
+**What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
+
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T035538Z-b3b4/run.lisp.evidence/2026-12-03T035538Z-b3b4/1/29/captures/dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
+
+<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-03T035538Z-b3b4`, primary cold run of a paired acquisition, recorded 2026-12-03T03:55:38Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -2711,8 +2789,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt100 | 98.6% (69/70) | 71.4% (70/98) | 98 | 69 | 1 | 0 | 0 | 28 | 0 | 0 |
-| dec-vt100 (own) | 97.6% (40/41) | 80.4% (41/51) | 51 | 40 | 1 | 0 | 0 | 10 | 0 | 0 |
+| dec-vt100 | 98.6% (70/71) | 71.7% (71/99) | 99 | 70 | 1 | 0 | 0 | 28 | 0 | 0 |
+| dec-vt100 (own) | 97.6% (41/42) | 80.8% (42/52) | 52 | 41 | 1 | 0 | 0 | 10 | 0 | 0 |
 | ecma-48 (own) | 100% (21/21) | 63.6% (21/33) | 33 | 21 | 0 | 0 | 0 | 12 | 0 | 0 |
 | ecma-35 (own) | — | 0% (0/4) | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | dec-vt52 (own) | — (8/8, n<10) | 80% (8/10) | 10 | 8 | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -2732,7 +2810,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-24T002631Z-cdc9`: primary cold run of a paired acquisition · no level limit · 4 behaviours
+- Run `2026-12-03T035538Z-b3b4`: primary cold run of a paired acquisition · no level limit · 10 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
@@ -2749,7 +2827,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
 - The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
 - For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
-- Run `2026-11-16T010755Z-aa1c`: whole run · no level limit · 93 behaviours
+- Run `2026-11-16T010755Z-aa1c`: whole run · no level limit · 88 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —

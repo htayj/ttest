@@ -8,6 +8,8 @@ The newest results recorded outcomes for 51 behaviours: 21 pass, 9 fail, 21 unob
 
 <sub>ttest scorecard · terminal `terminal-simulator-vt100` 0-unstable-2024-03-03 · standard `ecma-48`</sub>
 
+Scope: declared claim.
+
 This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Character Sets (5th edition)](../../library/README.md#ecma-48).
 
 ## Summary
@@ -74,7 +76,11 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 **What you should see:** A covers the dot at row 8, column 19. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 19. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving back one character on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/controls/bs-moves-back-one-position--demo.png)
+![Moving back one character on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/8/captures/ecma-48-controls-bs-moves-back-one-position--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/bs-moves-back-one-position/README.md)
 
@@ -82,9 +88,10 @@ In this left-to-right example, a backspace moves the cursor left without printin
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -96,7 +103,11 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 **What you should see:** A covers the dot at row 8, column 1. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 8, column 1. If the move fails, the dot remains and A lands elsewhere.
 
-![Returning to the start of a line on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/controls/cr-moves-to-line-home--demo.png)
+![Returning to the start of a line on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/10/captures/ecma-48-controls-cr-moves-to-line-home--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/cr-moves-to-line-home/README.md)
 
@@ -104,9 +115,10 @@ With the line starting at the left edge, a carriage return sends the cursor back
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -118,7 +130,11 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 **What you should see:** A covers the dot at row 9, column 20. It was written after the control was sent from row 8, column 20. The reported position above the drawing agrees with row 9, column 20. If the move fails, the dot remains and A lands elsewhere.
 
-![Moving down without returning left on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/controls/lf-moves-to-following-line--demo.png)
+![Moving down without returning left on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/12/captures/ecma-48-controls-lf-moves-to-following-line--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/lf-moves-to-following-line/README.md)
 
@@ -126,9 +142,10 @@ A line feed moves the cursor down a line while keeping its column. A program sen
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -140,7 +157,11 @@ This old printer control asks for the next line tabulation stop. The character p
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a vertical tab on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/controls/vt-preserves-character-position--demo.png)
+![Keeping the column during a vertical tab on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/14/captures/ecma-48-controls-vt-preserves-character-position--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/vt-preserves-character-position/README.md)
 
@@ -148,9 +169,10 @@ This old printer control asks for the next line tabulation stop. The character p
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -162,7 +184,11 @@ This old printer control asks for the page home line of the next form or page. T
 
 **What you should see:** On this DEC reference, A is on row 9 in the column marked by the two vertical bars. The terminal reply below the drawing ends in 20 R, reporting column 20. Only the column is scored; no particular row is required. A wrong column puts A out of line with the bars; the reply then also reports a column other than 20.
 
-![Keeping the column during a form feed on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/controls/ff-preserves-character-position--demo.png)
+![Keeping the column during a form feed on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/16/captures/ecma-48-controls-ff-preserves-character-position--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/controls/ff-preserves-character-position/README.md)
 
@@ -170,9 +196,10 @@ This old printer control asks for the page home line of the next form or page. T
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -184,7 +211,11 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cup--demo.png)
+![Jumping the cursor to a row and column on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/6/captures/ecma-48-cursor-cup--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
@@ -192,9 +223,10 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -206,7 +238,11 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 **What you should see:** On the top row the letters A and B sit in columns 1 and 7, each covering the dot that marked its place, and the letters C and D sit at the start of rows 10 and 12, covering their dots. A legend explains each jump, and the line "Letters that land here missed their jump:" has nothing after the colon. When a missing number is not taken as 1, a dot stays visible and its letter turns up somewhere else, often after that line.
 
-![Leaving out the row or column of a cursor jump on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cup-default-parameters--demo.png)
+![Leaving out the row or column of a cursor jump on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/21/captures/ecma-48-cursor-cup-default-parameters--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cup-default-parameters/README.md)
 
@@ -214,9 +250,10 @@ When a program leaves a number out of a cursor jump, the terminal uses 1 in its 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -228,7 +265,11 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 **What you should see:** Two letters were written after moving the cursor up from row 20: A, moved up 5 rows, covers the dot in row 15, and B, moved up with no number given (meaning 1 row), covers the dot in row 19. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor up on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cuu-moves-cursor-up--demo.png)
+![Moving the cursor up on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/24/captures/ecma-48-cursor-cuu-moves-cursor-up--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cuu-moves-cursor-up/README.md)
 
@@ -236,9 +277,10 @@ A program can move the cursor up a given number of rows while it stays in the sa
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -250,7 +292,11 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 **What you should see:** Two letters were written after moving the cursor down from row 8: A, moved down 7 rows, covers the dot in row 15, and B, moved down with no number given (meaning 1 row), covers the dot in row 9. The line "Terminal answered:" matches the line above it, "Correct answer: row 15, column 10". When the move goes wrong, a dot stays visible and its letter lands in another row, and the answer names a different row.
 
-![Moving the cursor down on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cud-moves-cursor-down--demo.png)
+![Moving the cursor down on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/27/captures/ecma-48-cursor-cud-moves-cursor-down--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cud-moves-cursor-down/README.md)
 
@@ -258,9 +304,10 @@ A program can move the cursor down a given number of rows while it stays in the 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -272,7 +319,11 @@ A program can move the cursor a given number of columns to the right on the same
 
 **What you should see:** On row 8, A was written after moving 20 columns right from the bar in column 10 and covers the dot in column 30. On row 12, B was written after moving right with no number given (meaning 1 column) from the bar in column 10 and sits right after the bar, covering the dot. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor right on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cuf-moves-cursor-right--demo.png)
+![Moving the cursor right on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/30/captures/ecma-48-cursor-cuf-moves-cursor-right--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cuf-moves-cursor-right/README.md)
 
@@ -280,9 +331,10 @@ A program can move the cursor a given number of columns to the right on the same
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -294,7 +346,11 @@ A program can move the cursor a given number of columns to the left on the same 
 
 **What you should see:** On row 8, A was written after moving 20 columns left from the bar in column 50 and covers the dot in column 30. On row 12, B was written after moving left with no number given (meaning 1 column) from the bar in column 50 and covers the dot just before the bar. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 30". When the move goes wrong, a dot stays visible and its letter lands elsewhere on the row or covers the bar.
 
-![Moving the cursor left on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/cub-moves-cursor-left--demo.png)
+![Moving the cursor left on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/33/captures/ecma-48-cursor-cub-moves-cursor-left--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cub-moves-cursor-left/README.md)
 
@@ -302,9 +358,10 @@ A program can move the cursor a given number of columns to the left on the same 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -316,7 +373,11 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 **What you should see:** Three letters were written after jumps with the second form: A, sent to row 8, column 40, covers the dot there; B, sent with only a row, 12, covers the dot at the start of row 12; C, sent with only a column, 79, covers the dot at the right end of the top row. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the jumps go wrong, dots stay visible and the letters land somewhere else.
 
-![Jumping the cursor to a row and column (second form) on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/cursor/hvp-moves-cursor-to-line-and-column--demo.png)
+![Jumping the cursor to a row and column (second form) on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/38/captures/ecma-48-cursor-hvp-moves-cursor-to-line-and-column--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/hvp-moves-cursor-to-line-and-column/README.md)
 
@@ -324,9 +385,10 @@ Besides the usual cursor jump, the standard has a second code that also moves th
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -948,7 +1010,11 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/reports/cpr-reply--demo.png)
+![Asking the terminal where the cursor is on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
 
@@ -956,9 +1022,10 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -970,7 +1037,11 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 **What you should see:** The terminal was asked to identify itself. The line "Terminal answered:" shows its reply character by character: ESC \[, possibly a mark such as ?, numbers separated by ; and a final c, for example ESC \[ ? 1 ; 0 c from a VT100 without options. "(no answer)", or a reply that does not end in c, means the terminal did not identify itself.
 
-![Asking the terminal what kind of device it is on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/reports/da-request-answered--demo.png)
+![Asking the terminal what kind of device it is on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/44/captures/ecma-48-reports-da-request-answered--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/reports/da-request-answered/README.md)
 
@@ -978,9 +1049,10 @@ A program can ask the terminal to identify itself, and the terminal answers with
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -992,7 +1064,11 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 **What you should see:** The terminal was asked whether it is working. The line "Terminal answered:" shows its reply character by character, normally ESC \[ 0 n, meaning ready with no malfunction. Replies with 1 or 2 mean busy and replies with 3 or 4 mean a malfunction; these are also valid answers. "(no answer)" means it never replied.
 
-![Asking the terminal whether it is working on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/reports/dsr-five-answered-with-status--demo.png)
+![Asking the terminal whether it is working on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/46/captures/ecma-48-reports-dsr-five-answered-with-status--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/reports/dsr-five-answered-with-status/README.md)
 
@@ -1000,9 +1076,10 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1108,7 +1185,11 @@ A program can move the cursor to the start of the next row with a single code, d
 
 **What you should see:** A was written after one next-line step from row 5, column 40 and covers the dot at the start of row 6. B was written after two next-line steps from row 10, column 40 and covers the dot at the start of row 12. The line "Terminal answered:" matches the line above it, "Correct answer: row 6, column 1". When the step goes wrong, a dot stays visible and its letter lands elsewhere, often still in column 40 or one row too far.
 
-![Going to the start of the next row in one step on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/scroll/nel-moves-to-start-of-next-line--demo.png)
+![Going to the start of the next row in one step on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/49/captures/ecma-48-scroll-nel-moves-to-start-of-next-line--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/scroll/nel-moves-to-start-of-next-line/README.md)
 
@@ -1116,9 +1197,10 @@ A program can move the cursor to the start of the next row with a single code, d
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1130,7 +1212,11 @@ A program can step the cursor up one row in the same column with a single code, 
 
 **What you should see:** A was written after one step up from row 10, column 40 and covers the dot on row 9. B was written after three steps up from row 20, column 10 and covers the dot on row 17. The line "Terminal answered:" matches the line above it, "Correct answer: row 9, column 40". When the step goes wrong, a dot stays visible and its letter lands in another row or column.
 
-![Stepping the cursor up one row on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/scroll/ri-moves-cursor-up-one-line--demo.png)
+![Stepping the cursor up one row on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/52/captures/ecma-48-scroll-ri-moves-cursor-up-one-line--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/scroll/ri-moves-cursor-up-one-line/README.md)
 
@@ -1138,9 +1224,10 @@ A program can step the cursor up one row in the same column with a single code, 
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1352,7 +1439,11 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 **What you should see:** All tab stops were cleared and new ones were set at columns 12, 30 and 51, marked with v on row 6. On row 8, A, B and C were each written after one tab, starting from column 1, and cover the three dots under the marks. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 12", where the first tab ended. When setting stops fails, the letters land at other columns (often 9, 17, 25 — the usual stops every 8 columns) and the dots stay visible.
 
-![Setting a tab stop on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/tabs/hts-sets-tab-stop--demo.png)
+![Setting a tab stop on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/41/captures/ecma-48-tabs-hts-sets-tab-stop--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/hts-sets-tab-stop/README.md)
 
@@ -1360,9 +1451,10 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter: th
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1374,7 +1466,11 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/tabs/tbc-zero-clears-stop-at-cursor--demo.png)
+![Removing one tab stop on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/54/captures/ecma-48-tabs-tbc-zero-clears-stop-at-cursor--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-zero-clears-stop-at-cursor/README.md)
 
@@ -1382,9 +1478,10 @@ A program can remove the tab stop at the column where the cursor is, leaving all
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1396,7 +1493,11 @@ When a program sends the code for removing tab stops without a number, the termi
 
 **What you should see:** Tab stops were set at columns 12, 30 and 51, marked v on row 6, and the one at column 30 was then removed with the short form, which gives no number (the x mark). On row 8, A and B were each written after one tab from column 1: A covers the dot at column 12 and B covers the dot at column 51; nothing lands on the x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 51", where the second tab ended. When the stop is not removed, B lands under the x at column 30 and the dot at column 51 stays visible.
 
-![Removing one tab stop with the short form on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/tabs/tbc-no-parameter-means-zero--demo.png)
+![Removing one tab stop with the short form on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/56/captures/ecma-48-tabs-tbc-no-parameter-means-zero--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-no-parameter-means-zero/README.md)
 
@@ -1404,9 +1505,10 @@ When a program sends the code for removing tab stops without a number, the termi
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1418,7 +1520,11 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 **What you should see:** Tab stops were set at the columns marked x on row 6, then all stops were removed and a single new stop was set at column 40, marked v. On row 8, A was written after one tab from column 1 and covers the dot under the v; no letter lands under an x. The line "Terminal answered:" matches the line above it, "Correct answer: row 8, column 40". When the old stops survive, A lands under the first x (or at column 9, a usual default stop) and the dot stays visible.
 
-![Removing all tab stops on Genuine VT100 firmware (emulated) (test demo)](run-2026-11-15T235152Z.lisp.evidence/ecma-48/tabs/tbc-three-clears-all-stops--demo.png)
+![Removing all tab stops on Genuine VT100 firmware (emulated) (test demo)](pairs/2026-12-03T041531Z-2a1a/run.lisp.evidence/2026-12-03T041531Z-2a1a/1/58/captures/ecma-48-tabs-tbc-three-clears-all-stops--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/tabs/tbc-three-clears-all-stops/README.md)
 
@@ -1426,9 +1532,10 @@ A program can remove every tab stop at once, so it can then set exactly the stop
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-15T235157Z-9206`, whole run, recorded 2026-11-15T23:51:57Z.
-- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-03T041531Z-2a1a`, primary cold run of a paired acquisition, recorded 2026-12-03T04:15:31Z.
+- Terminal `terminal-simulator-vt100 0-unstable-2024-03-03` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `d60d4d08bb9cce6fb9f5f64235570ec493ca9aa7`
+- Capture: VT100; 10 pt; renderer OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits); grid 24 × 80; crop 5 5 800 480; environment 5a0f6d3a782273c394909dde0b8b876af1534c5e8164f68ce3846dcd01b68464.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1468,7 +1575,23 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-15T235157Z-9206`: whole run · no level limit · 51 behaviours
+- Run `2026-12-03T041531Z-2a1a`: primary cold run of a paired acquisition · no level limit · 21 behaviours
+- device attributes (DA1): `?1;0c`
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: 24 rows × 80 columns, found by jumping to the far corner and asking where the cursor is
+- DEC level claimed on the wire: Level 1
+- mode report (DECRQM): `:unanswered`
+- setting report (DECRQSS): `:unanswered`
+- cursor and tab-stop report (DECRQPSR): `:unanswered`
+- xterm policy (OSC 60/61): `nil`
+- screen checksum (DECRQCRA): `:unanswered`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal does not answer DECRQM, so mode checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQSS, so setting checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
+- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- Run `2026-11-15T235157Z-9206`: whole run · no level limit · 30 behaviours
 - device attributes (DA1): `?1;0c`
 - secondary device attributes (DA2): —
 - version (XTVERSION): —
