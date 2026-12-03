@@ -369,6 +369,7 @@
     (length by-behaviour)))
 
 (defun run-file-for (root entry)
+  (check-materialized-results root)
   (let ((subject (getf entry :subject)) (name (getf entry :run)))
     (when (and (control-basename-p subject) (e2e-safe-relative-path-p name))
       (probe-file (merge-pathnames (format nil "results/~A/~A.lisp" subject name) root)))))
