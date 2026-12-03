@@ -1,0 +1,49 @@
+ttest scorecard: xterm-520 412 against dec-vt520
+run 2026-12-03T000816Z-a817  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog f361dc03ec64f66358d56dcd8ef7e69ac1274dd1
+probe: DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c  DA2 >64;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?65;1;2;6;9;15;16;17;18;21;22;28;29c (DEC Level 5)
+routes: decrqm :answered  decrqss :answered  decrqpsr :answered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra (:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)  print (:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))  max-level 5
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    100% (12/12)       100% (12/12)        12    12     0     0     0     0     0     0
+  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt420 (own)              — (7/7, n<10)      100% (7/7)           7     7     0     0     0     0     0     0
+  dec-vt220 (own)              — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  dec-vt100 (own)              — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  ecma-48 (own)                — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (4/4, n<10)      100% (4/4)           4     4     0     0     0     0     0     0
+  L2 dec-vt220                 — (1/1, n<10)      100% (1/1)           1     1     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 — (7/7, n<10)      100% (7/7)           7     7     0     0     0     0     0     0
+  L5 dec-vt520                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             100% (12/12)       100% (12/12)        12    12     0     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt520                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt520 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 5)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  L3 dec-vt320                 —                  —                    0     0     0     0     0     0     0     0
+  L4 dec-vt420                 —                  —                    0     0     0     0     0     0     0     0
+  L5 dec-vt520                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L5             —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/sgr/sgr-attributes-combine               Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/sgr/sgr-persists-across-cursor-moves     Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/sgr/erase-leaves-cells-unattributed      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt220/erase/decsed-skips-protected-cells       Awaiting re-verification (recorded: verified)
+  pass             dec-vt420/rectangles/deccra-copies-rectangle       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/rectangles/decfra-fills-rectangle        Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/rectangles/decera-erases-rectangle       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/rectangles/decsera-skips-protected-cells Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/rectangles/deccara-changes-attributes    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/rectangles/decrara-reverses-attributes   Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt420/rectangles/decsace-selects-rectangle-or-stream Awaiting re-verification (recorded: verified-provisional)

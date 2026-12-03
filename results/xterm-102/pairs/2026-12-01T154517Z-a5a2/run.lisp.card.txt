@@ -1,0 +1,72 @@
+ttest scorecard: xterm-102 412 against dec-vt102
+run 2026-12-01T154517Z-a5a2  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog f361dc03ec64f66358d56dcd8ef7e69ac1274dd1
+probe: DA1 ?6c  DA2 >0;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?6c (DEC Level 1)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered  print (:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))  max-level 1
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt102                    100% (42/42)       95.5% (42/44)       44    42     0     0     0     2     0     0
+  dec-vt102 (own)              100% (10/10)       90.9% (10/11)       11    10     0     0     0     1     0     0
+  dec-vt100 (own)              100% (13/13)       92.9% (13/14)       14    13     0     0     0     1     0     0
+  ecma-48 (own)                100% (17/17)       100% (17/17)        17    17     0     0     0     0     0     0
+  dec-vt52 (own)               — (2/2, n<10)      100% (2/2)           2     2     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 1)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 100% (42/42)       95.5% (42/44)       44    42     0     0     0     2     0     0
+  cumulative L1                100% (42/42)       95.5% (42/44)       44    42     0     0     0     2     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt102                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt102 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 1)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1                —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/edit/dch-deletes-characters                Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/il-inserts-blank-lines                Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/dl-deletes-lines                      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/edit/irm-inserts-written-characters        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-zero-erases-to-end-of-screen      Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-one-erases-from-start-of-screen   Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/ed-two-erases-whole-screen           Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-zero-erases-to-end-of-line        Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-one-erases-from-start-of-line     Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/erase/el-two-erases-whole-line             Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-48/sgr/sgr-one-selects-bold                   Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-four-selects-underline             Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-five-selects-blink                 Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-seven-selects-negative-image       Awaiting re-verification (recorded: verified-provisional)
+  pass             ecma-48/sgr/sgr-zero-cancels-all-renditions        Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt52/erase/esc-j-erases-to-end-of-screen       draft
+  pass             dec-vt52/erase/esc-k-erases-to-end-of-line         draft
+  pass             dec-vt100/cursor/cup-clamps-to-screen              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/cursor/cursor-moves-never-scroll         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/cursor/decsc-saves-graphic-rendition     Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/modes/deccolm-selects-column-count       Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/modes/deccolm-clears-screen-and-homes    Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/reports/cpr-honours-origin-mode          Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/reset/decaln-fills-screen-with-e         Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/scroll/decstbm-homes-cursor              Awaiting re-verification (recorded: verified)
+  pass             dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode draft
+  pass             dec-vt100/scroll/ind-scrolls-only-the-region       Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/scroll/ri-scrolls-only-the-region        Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/sgr/sgr-attributes-combine               Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt100/sgr/sgr-persists-across-cursor-moves     Awaiting re-verification (recorded: verified-provisional)
+  unobservable     dec-vt100/sgr/erase-leaves-cells-unattributed      Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt102/edit/dch-clamps-at-line-end              Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/dch-il-dl-zero-means-one            draft
+  pass             dec-vt102/edit/il-stays-inside-scrolling-region    Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/dl-stays-inside-scrolling-region    Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/edit/irm-drops-characters-past-right-edge Awaiting re-verification (recorded: verified)
+  pass             dec-vt102/printer/mc-zero-prints-screen            draft
+  pass             dec-vt102/printer/mc-five-routes-to-printer        draft
+  unobservable     dec-vt102/printer/mc-four-resumes-display          draft
+  pass             dec-vt102/printer/decpex-selects-print-extent      draft
+  pass             dec-vt102/printer/decpff-controls-form-feed        draft
+  pass             dec-vt102/reset/ris-resets-insert-mode             Awaiting re-verification (recorded: verified)

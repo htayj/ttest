@@ -1,0 +1,37 @@
+ttest scorecard: xterm-220-udk 412 against dec-vt220
+run 2026-12-02T223732Z-d72f  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog f361dc03ec64f66358d56dcd8ef7e69ac1274dd1
+probe: DA1 ?62;1;2;6;8;9;15;16;22;28;29c  DA2 >1;412;0c  XTVERSION XTerm(412)  geometry 24×80 (18t)
+wire claims (reported, not scored): DA1 ?62;1;2;6;8;9;15;16;22;28;29c (DEC Level 2)
+routes: decrqm :answered  decrqss :answered  decrqpsr :unanswered  policy (:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))  decrqcra :unanswered  print (:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))  max-level 2
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt220                    — (7/7, n<10)      87.5% (7/8)          8     7     0     0     0     1     0     0
+  dec-vt220 (own)              —                  —                    0     0     0     0     0     0     0     0
+  dec-vt102 (own)              — (4/4, n<10)      80% (4/5)            5     4     0     0     0     1     0     0
+  ecma-48 (own)                — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 — (7/7, n<10)      87.5% (7/8)          8     7     0     0     0     1     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L2             — (7/7, n<10)      87.5% (7/8)          8     7     0     0     0     1     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  dec-vt220                    —                  —                    0     0     0     0     0     0     0     0
+  dec-vt220 (own)              —                  —                    0     0     0     0     0     0     0     0
+  by DEC level (DA1 claims Level 2)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  L1 dec-vt102                 —                  —                    0     0     0     0     0     0     0     0
+  L2 dec-vt220                 —                  —                    0     0     0     0     0     0     0     0
+  cumulative L1–L2             —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             ecma-48/cursor/cup                                 Awaiting re-verification (recorded: verified)
+  pass             ecma-48/reports/cpr-reply                          Awaiting re-verification (recorded: verified)
+  pass             ecma-48/sgr/sgr-five-selects-blink                 Awaiting re-verification (recorded: verified-provisional)
+  pass             dec-vt102/printer/mc-zero-prints-screen            draft
+  pass             dec-vt102/printer/mc-five-routes-to-printer        draft
+  unobservable     dec-vt102/printer/mc-four-resumes-display          draft
+  pass             dec-vt102/printer/decpex-selects-print-extent      draft
+  pass             dec-vt102/printer/decpff-controls-form-feed        draft
