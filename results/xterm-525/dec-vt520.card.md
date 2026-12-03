@@ -2,15 +2,15 @@
 
 xterm set to identify itself as a DEC VT525, the colour member of the VT520 family, in an 80×24 window. It stands in for a real VT525, which ttest cannot run. Screen checksum requests are disabled.
 
-The newest results counted 238 behaviours: 155 pass, 13 fail, 1 unsupported, 49 refused-by-policy, 17 unobservable, 3 not-applicable. 1 more rests on a rule that is disputed or unsettled and is not counted.
+The newest results counted 239 behaviours: 179 pass, 13 fail, 1 unsupported, 30 refused-by-policy, 13 unobservable, 3 not-applicable. 1 more rests on a rule that is disputed or unsettled and is not counted.
 
-<sub>Verification of the rules themselves: 1 verified-provisional; 201 awaiting re-verification; 36 draft; 1 disputed.</sub>
+<sub>Verification of the rules themselves: 1 verified-provisional; 201 awaiting re-verification; 37 draft; 1 disputed.</sub>
 
 <sub>ttest scorecard · terminal `xterm-525` 412 · standard `dec-vt520`</sub>
 
 Scope: declared claim.
 
-This card covers 237 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 4 have not been run on xterm acting as a colour VT525 for this card. The card has 238 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 238 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](../../library/README.md#dec-vt520) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 3 have not been run on xterm acting as a colour VT525 for this card. The card has 239 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 
@@ -37,24 +37,24 @@ This card covers 237 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](
 | ✅ pass | [Moving the cursor down (second form)](#ecma-48-cursor-vpr-moves-cursor-down) | The standard has a second code for moving the cursor down a given number of rows in the same column. |
 | ✅ pass | [Jumping forward several tab stops at once](#ecma-48-cursor-cht-moves-to-later-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter. |
 | ✅ pass | [Jumping back to an earlier tab stop](#ecma-48-cursor-cbt-moves-to-earlier-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter. |
-| 🔒 refused-by-policy | [Opening a gap in a row](#ecma-48-edit-ich-inserts-blank-characters) | A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right. |
-| 🔒 refused-by-policy | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
+| ✅ pass | [Opening a gap in a row](#ecma-48-edit-ich-inserts-blank-characters) | A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right. |
+| ✅ pass | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
 | 🔒 refused-by-policy | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. |
 | 🔒 refused-by-policy | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. |
-| 🔒 refused-by-policy | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
+| ✅ pass | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
 | 🔒 refused-by-policy | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. |
 | 🔒 refused-by-policy | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. |
 | 🔒 refused-by-policy | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step. |
 | 🔒 refused-by-policy | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. |
 | 🔒 refused-by-policy | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. |
 | 🔒 refused-by-policy | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row. |
-| 🔒 refused-by-policy | [Blanking out a few characters](#ecma-48-erase-ech-erases-characters-at-cursor) | A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. |
+| ✅ pass | [Blanking out a few characters](#ecma-48-erase-ech-erases-characters-at-cursor) | A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Asking the terminal what kind of device it is](#ecma-48-reports-da-request-answered) | A program can ask the terminal to identify itself, and the terminal answers with a short coded reply describing what kind of device it is. |
 | ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
-| 🔒 refused-by-policy | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. |
-| 🔒 refused-by-policy | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
-| ❔ unobservable | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
+| ✅ pass | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. |
+| ✅ pass | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
+| ✅ pass | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
 | ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
@@ -126,17 +126,18 @@ This card covers 237 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](
 | 🔒 refused-by-policy | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
 | ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
+| ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
 | ✅ pass | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region) | The smallest scrolling region a DEC terminal accepts is two rows. |
 | ✅ pass | [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. |
 | ✅ pass | [Index: moving down one row](#dec-vt100-scroll-ind-moves-down-one-line) | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. |
 | ✅ pass | [Moving down at the bottom of the region keeps the cursor there](#dec-vt100-scroll-ind-stays-on-bottom-margin) | When the cursor is on the last row of the scrolling region and the program moves down a row, the text in the region scrolls up and the cursor stays on that last row. |
-| 🔒 refused-by-policy | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. |
+| ✅ pass | [Scrolling up moves only the rows of the scrolling region](#dec-vt100-scroll-ind-scrolls-only-the-region) | When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. |
 | ✅ pass | [Moving up at the top of the region keeps the cursor there](#dec-vt100-scroll-ri-stays-on-top-margin) | Reverse index moves the cursor up one row. |
 | 🔒 refused-by-policy | [Scrolling down moves only the rows of the scrolling region](#dec-vt100-scroll-ri-scrolls-only-the-region) | Reverse index at the top of a scrolling region pushes the region's rows down by one and opens an empty row at its top; rows outside the region stay where they are. |
 | ✅ pass | [Outside the scrolling region nothing scrolls](#dec-vt100-scroll-index-outside-region-never-scrolls) | Once a scrolling region is set, only the region scrolls. |
-| 🔒 refused-by-policy | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
-| 🔒 refused-by-policy | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
-| 🔒 refused-by-policy | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
+| ✅ pass (animation not verified) | [Text styles add up](#dec-vt100-sgr-sgr-attributes-combine) | With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. |
+| ✅ pass | [A text style stays on when the cursor moves](#dec-vt100-sgr-sgr-persists-across-cursor-moves) | Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. |
+| ❔ unobservable | [Erasing leaves plain blanks, whatever the style](#dec-vt100-sgr-erase-leaves-cells-unattributed) | When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. |
 | ✅ pass | [A tab past the last tab stop stops at the right edge](#dec-vt100-tabs-ht-stops-at-last-column) | A tab moves the cursor to the next tab stop. |
 | ✅ pass | [Writing in the last column waits before wrapping](#dec-vt100-wrap-decawm-pending-wrap) | With automatic wrapping on, a character written in the last column of a line stays there and the cursor waits on it; only when the next character arrives does the terminal move to the start of the next line and put it there. |
 | ✅ pass | [Moving the cursor away cancels a waiting wrap](#dec-vt100-wrap-pending-wrap-cleared-by-cursor-motion) | After a character lands in the last column, the terminal waits to wrap until the next character arrives. |
@@ -146,26 +147,26 @@ This card covers 237 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](
 | ✅ pass | [Deleting characters leaves the cursor where it was](#dec-vt102-edit-dch-leaves-cursor-in-place) | When a program deletes characters at the cursor, the rest of the line slides left to close the gap and the cursor stays put, now resting on the first character that slid in. |
 | 🔒 refused-by-policy | [A count of zero deletes or inserts one](#dec-vt102-edit-dch-il-dl-zero-means-one) | Commands that delete characters, insert lines or delete lines take a count. |
 | ✅ pass | [Inserting or deleting a line sends the cursor to the start of the line](#dec-vt102-edit-il-dl-move-cursor-to-column-one) | When a program inserts a blank line or deletes a line at the cursor, the cursor stays on that line but moves to its first column, ready for the program to write the new line from the start. |
-| 🔒 refused-by-policy | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
-| 🔒 refused-by-policy | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
+| ✅ pass | [Inserting lines inside a scrolling region](#dec-vt102-edit-il-stays-inside-scrolling-region) | A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. |
+| ✅ pass | [Deleting lines inside a scrolling region](#dec-vt102-edit-dl-stays-inside-scrolling-region) | Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. |
 | ✅ pass | [Inserting or deleting lines outside the scrolling region does nothing](#dec-vt102-edit-il-dl-ignored-outside-scrolling-region) | When a program has fenced off a band of rows as its scrolling region, the rows outside the band are fixed, for example a title bar or a status line. |
 | 🔒 refused-by-policy | [Insert mode drops what is pushed off the right edge](#dec-vt102-edit-irm-drops-characters-past-right-edge) | In insert mode, each new character pushes the rest of its line one place to the right instead of writing over it. |
 | ✅ pass | [Insert mode moves the cursor along as it writes](#dec-vt102-edit-irm-cursor-advances-as-in-replace) | In insert mode the terminal makes room for each new character, but the cursor still steps one column to the right after every character, just as when typing over text. |
 | ✅ pass | [Printing the displayed page](#dec-vt102-printer-mc-zero-prints-screen) | The program writes SCREEN at the top of an otherwise blank 24-row page and requests a screen print. |
 | ✅ pass | [Sending raw text to the printer](#dec-vt102-printer-mc-five-routes-to-printer) | Printer-controller mode routes RAW and a carriage-return/line-feed pair to the printer sink instead of treating it as ordinary screen text. |
-| 🔒 refused-by-policy | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
+| ❔ unobservable | [Returning from the printer to the screen](#dec-vt102-printer-mc-four-resumes-display) | The screen starts with EARLIER. |
 | ✅ pass | [Printing the margin region or the whole page](#dec-vt102-printer-decpex-selects-print-extent) | OUT is outside a two-row margin region and IN is inside. |
 | ✅ pass | [Ending a printed page with form feed](#dec-vt102-printer-decpff-controls-form-feed) | The same page is printed twice. |
 | ✅ pass | [A full reset turns insert mode off](#dec-vt102-reset-ris-resets-insert-mode) | A full reset puts the terminal back to how it was when it was switched on. |
 | ✅ pass | [Making room for characters leaves the cursor where it is](#dec-vt220-edit-ich-leaves-cursor-in-place) | A program can open a gap of blank spaces at the cursor, pushing the rest of the line to the right, and then type into the gap. |
-| ❔ unobservable | [Making room for "zero" characters makes room for one](#dec-vt220-edit-ich-zero-parameter-inserts-one) | When a program asks the terminal to open a gap of zero characters, DEC terminals treat the zero as one and open a one-character gap. |
+| ✅ pass | [Making room for "zero" characters makes room for one](#dec-vt220-edit-ich-zero-parameter-inserts-one) | When a program asks the terminal to open a gap of zero characters, DEC terminals treat the zero as one and open a one-character gap. |
 | 🔒 refused-by-policy | [Selective erase of the screen spares protected text](#dec-vt220-erase-decsed-skips-protected-cells) | A program can mark text as protected as it writes it, for example the labels of a form, and later ask the terminal to erase everything else on the screen. |
 | 🔒 refused-by-policy | [Selective erase of a line spares protected text](#dec-vt220-erase-decsel-skips-protected-cells) | Like selective erase of the screen, but limited to the line the cursor is on: unprotected text on that line disappears, protected text on it stays, and other lines are not touched. |
 | 🔒 refused-by-policy | [Ordinary erasing removes protected text too](#dec-vt220-erase-ed-and-el-ignore-protection) | Protecting text only shields it from the special "selective" erase. |
 | ❔ unobservable | [Saving the cursor also saves whether new text is protected](#dec-vt220-erase-decsc-saves-protection-state) | When a program saves the cursor, the terminal also remembers whether text written next should be protected from selective erasing. |
 | ✅ pass | [Selective erasing leaves the cursor where it is](#dec-vt220-erase-selective-erase-leaves-cursor-in-place) | Erasing parts of the screen must not move the cursor: a program that clears the rest of a form field expects to keep typing at the same place afterwards. |
 | ✅ pass | [Erasing a few characters leaves the cursor where it is](#dec-vt220-erase-ech-leaves-cursor-in-place) | A program can blank out a few characters starting at the cursor, for example to clear the old contents of a short field before typing new ones. |
-| ❔ unobservable | [Erasing "zero" characters erases one](#dec-vt220-erase-ech-zero-parameter-erases-one) | When a program asks to erase zero characters, DEC terminals treat the zero as one and erase the character at the cursor. |
+| ✅ pass | [Erasing "zero" characters erases one](#dec-vt220-erase-ech-zero-parameter-erases-one) | When a program asks to erase zero characters, DEC terminals treat the zero as one and erase the character at the cursor. |
 | ❌ fail | [A loaded Shift-function key sends its text](#dec-vt220-keyboard-decudk-invokes-loaded-string) | The program loads UDK into Shift-F6, presses Shift-F6 and then clears the user-defined keys. |
 | ✅ pass | [Choosing a compatibility level also tidies up the terminal](#dec-vt220-level-decscl-performs-soft-reset) | A DEC terminal can be told to behave like an older model, or like its full self, by choosing a "conformance level". |
 | ✅ pass | [Asking for a compatibility level that does not exist changes nothing](#dec-vt220-level-decscl-ignores-unsupported-level) | If a program asks a terminal for a compatibility level it does not have, the request must be ignored, not half-obeyed: in particular the terminal must not reset its settings. |
@@ -185,7 +186,7 @@ This card covers 237 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](
 | ✅ pass | [A soft reset does not move the cursor](#dec-vt220-reset-decstr-keeps-cursor-position) | A program can ask the terminal for a "soft reset", which puts its settings back to their defaults without clearing the screen. |
 | ✅ pass | [A soft reset undoes a scrolling region and relative addressing](#dec-vt220-reset-decstr-resets-origin-mode-and-margins) | Programs can fence off a band of rows as a scrolling region and tell the terminal to count cursor positions from the top of that band. |
 | ❌ fail | [A soft reset turns automatic wrapping off](#dec-vt220-reset-decstr-turns-autowrap-off) | With automatic wrapping off, text that reaches the right edge of the screen does not continue on the next line: each further character overwrites the last column. |
-| ❔ unobservable | [A soft reset switches typing over back on](#dec-vt220-reset-decstr-resets-insert-mode) | In insert mode, each new character pushes the rest of the line to the right; in the normal replace mode it simply overwrites what is there. |
+| ✅ pass | [A soft reset switches typing over back on](#dec-vt220-reset-decstr-resets-insert-mode) | In insert mode, each new character pushes the rest of the line to the right; in the normal replace mode it simply overwrites what is there. |
 | ❔ unobservable | [A soft reset makes new text plain and erasable again](#dec-vt220-reset-decstr-resets-character-attributes) | Text styles such as reverse video, and the "protected" mark that keeps text safe from selective erasing, apply to everything written after they are switched on. |
 | ✅ pass | [A soft reset forgets a saved cursor position](#dec-vt220-reset-decstr-resets-saved-cursor) | A program can save the cursor position and later jump back to it. |
 | ✅ pass | [A soft reset brings back ordinary letters](#dec-vt220-reset-decstr-resets-character-sets) | Terminals can switch to a line-drawing alphabet, in which letters such as q and x show up as pieces of boxes. |
@@ -227,18 +228,18 @@ This card covers 237 of the 241 behaviours in [DEC VT520 / VT525 (DEC Level 5)](
 | 🔒 refused-by-policy | [With origin mode, rows and columns count from the margins](#dec-vt420-margins-cup-honours-left-right-margins) | In origin mode a program gives positions relative to the top-left corner of its margin area instead of the whole screen, and the cursor cannot leave that area. |
 | ✅ pass | [Text wraps at the right margin, back to the left margin](#dec-vt420-margins-decawm-wraps-at-right-margin) | With side margins set and automatic wrapping on, text that reaches the right margin carries on at the left margin of the next line, not at the edge of the screen. |
 | ✅ pass | [Carriage return goes back to the left margin](#dec-vt420-margins-cr-returns-to-left-margin) | A carriage return sends the cursor back to the start of the line. |
-| ❔ unobservable | [Scrolling stays inside the margin box](#dec-vt420-margins-ind-scrolls-only-margin-box) | When the cursor moves down past the bottom margin, the terminal scrolls up only the text inside the box formed by the four margins; text to the left and right of the box stays where it is. |
-| ❔ unobservable | [Inserting and deleting characters stays inside the side margins](#dec-vt420-margins-ich-dch-stay-inside-margins) | When a program inserts or deletes characters in a line, the rest of the line shifts right or left, but only as far as the right margin: characters pushed past it are lost, gaps open at it, and text beyond it does not move. |
-| ❔ unobservable | [Inserting and deleting lines stays inside the side margins](#dec-vt420-margins-il-dl-stay-inside-margins) | When a program inserts or deletes a line, the lines below move down or up; with side margins set, only the part of each line between the margins moves and the text to the left and right stays put. |
+| ✅ pass | [Scrolling stays inside the margin box](#dec-vt420-margins-ind-scrolls-only-margin-box) | When the cursor moves down past the bottom margin, the terminal scrolls up only the text inside the box formed by the four margins; text to the left and right of the box stays where it is. |
+| ✅ pass | [Inserting and deleting characters stays inside the side margins](#dec-vt420-margins-ich-dch-stay-inside-margins) | When a program inserts or deletes characters in a line, the rest of the line shifts right or left, but only as far as the right margin: characters pushed past it are lost, gaps open at it, and text beyond it does not move. |
+| ✅ pass | [Inserting and deleting lines stays inside the side margins](#dec-vt420-margins-il-dl-stay-inside-margins) | When a program inserts or deletes a line, the lines below move down or up; with side margins set, only the part of each line between the margins moves and the text to the left and right stays put. |
 | ➖ not-applicable | [Turning to the next page of the terminal's memory](#dec-vt420-pages-np-moves-to-home-of-next-page) | A VT420 keeps several screens' worth of text, called pages, in its memory, and a program can turn to the next page much like turning the page of a book: the cursor goes to the top-left corner of a fresh page and the previous page is kept for later. |
 | ➖ not-applicable | [Turning back to the previous page of the terminal's memory](#dec-vt420-pages-pp-moves-to-home-of-preceding-page) | A VT420 keeps several pages of text in its memory. |
-| 🔒 refused-by-policy | [Copying a block of text to another place](#dec-vt420-rectangles-deccra-copies-rectangle) | A program can ask the terminal to copy a rectangular block of the screen to another spot, without sending the text again. |
-| 🔒 refused-by-policy | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
-| 🔒 refused-by-policy | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
+| ✅ pass | [Copying a block of text to another place](#dec-vt420-rectangles-deccra-copies-rectangle) | A program can ask the terminal to copy a rectangular block of the screen to another spot, without sending the text again. |
+| ✅ pass | [Filling a block of the screen with one character](#dec-vt420-rectangles-decfra-fills-rectangle) | A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character. |
+| ✅ pass | [Erasing a block of the screen](#dec-vt420-rectangles-decera-erases-rectangle) | A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. |
 | ❔ unobservable | [Erasing a block but keeping protected text](#dec-vt420-rectangles-decsera-skips-protected-cells) | Text can be marked as protected when it is written. |
-| 🔒 refused-by-policy | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. |
-| 🔒 refused-by-policy | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
-| 🔒 refused-by-policy | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
+| ❔ unobservable | [Highlighting a block of text that is already on the screen](#dec-vt420-rectangles-deccara-changes-attributes) | A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. |
+| ✅ pass (animation not verified) | [Flipping highlighting on and off over a block of text](#dec-vt420-rectangles-decrara-reverses-attributes) | A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. |
+| ✅ pass | [Highlighting a rectangle or a run of text](#dec-vt420-rectangles-decsace-selects-rectangle-or-stream) | When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose. |
 | ✅ pass | [Asking how much of the page is on view](#dec-vt420-reports-decrqde-reports-displayed-extent) | A program can ask the terminal how many lines and columns of the current page are on the screen, which part of the page is showing, and which page it is. |
 | ✅ pass | [Asking where the cursor is, including the page](#dec-vt420-reports-decxcpr-reports-page) | Besides the ordinary question "where is the cursor?", a VT420 answers an extended form whose reply also names the page the cursor is on, for terminals that keep several pages in memory. |
 | ✅ pass | [Asking for the terminal's unit number](#dec-vt420-reports-da3-reports-unit-id) | Each VT420 carries a factory-set identification number, and a program can ask for it to tell terminals on a system apart. |
@@ -399,7 +400,7 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/114/captures/ecma-48-cursor-cup--demo.png)
+![Jumping the cursor to a row and column on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/14/captures/ecma-48-cursor-cup--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -411,9 +412,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -825,32 +826,29 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-edit-ich-inserts-blank-characters"></a>
 
-## 🔒 Opening a gap in a row
+## ✅ Opening a gap in a row
 
 A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right. Editors use it when you type in the middle of a line, so that only the shifted part of the line has to move instead of being redrawn.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five blanks were inserted in front of the letter J. That row now reads ABCDEFGHI, a five-character gap, then JKLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. When insertion fails the alphabet is unbroken; when the gap opens in the wrong place or has the wrong width, the two rows no longer line up.
 
-![Opening a gap in a row on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/117/captures/ecma-48-edit-ich-inserts-blank-characters--demo.png)
-
-**Why this could not be scored**
-
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
+![Opening a gap in a row on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/17/captures/ecma-48-edit-ich-inserts-blank-characters--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/edit/ich-inserts-blank-characters/README.md)
 
-<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` 🔒, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` 🔒, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ✅, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ✅, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: no route: needs one of :grid, :checksum
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -858,32 +856,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-edit-dch-deletes-characters"></a>
 
-## 🔒 Deleting characters from a row
+## ✅ Deleting characters from a row
 
 A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. Editors and shells use it when you press Delete or Backspace in the middle of a line.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/120/captures/ecma-48-edit-dch-deletes-characters--demo.png)
-
-**Why this could not be scored**
-
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
+![Deleting characters from a row on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/20/captures/ecma-48-edit-dch-deletes-characters--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
-<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` 🔒, `ecma-48/edit/dch-deletes-characters#no-parameter` 🔒, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: no route: needs one of :grid, :checksum
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -963,32 +958,29 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-edit-irm-inserts-written-characters"></a>
 
-## 🔒 Typing in insert mode
+## ✅ Typing in insert mode
 
 A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. Some editors and line editors switch insert mode on so that typing in the middle of a line does not destroy the rest of it.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/306/captures/ecma-48-edit-irm-inserts-written-characters--demo.png)
-
-**Why this could not be scored**
-
-- Test *insert*: the terminal refused this by policy
-- Test *reset-replaces*: the terminal refused this by policy
+![Typing in insert mode on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/75/captures/ecma-48-edit-irm-inserts-written-characters--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
-<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` 🔒, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` 🔒, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ✅, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: no route: needs one of :grid, :checksum
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: cursor position report (CPR)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
@@ -1186,33 +1178,30 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="ecma-48-erase-ech-erases-characters-at-cursor"></a>
 
-## 🔒 Blanking out a few characters
+## ✅ Blanking out a few characters
 
 A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. Editors and screen libraries use it to clear a short field quickly instead of printing spaces over it.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-![Blanking out a few characters on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/261/captures/ecma-48-erase-ech-erases-characters-at-cursor--demo.png)
-
-**Why this could not be scored**
-
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
+![Blanking out a few characters on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/70/captures/ecma-48-erase-ech-erases-characters-at-cursor--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/erase/ech-erases-characters-at-cursor/README.md)
 
-<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` 🔒, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` 🔒, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
+<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#by-count`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#by-count`: Readback: printed screen contents
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1225,7 +1214,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as a colour VT525 (test demo)](pairs/2026-11-23T161400Z-f9b9/run.lisp.evidence/2026-11-23T161400Z-f9b9/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -1237,9 +1226,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T161400Z-f9b9`, primary cold run of a paired acquisition, recorded 2026-11-23T16:14:00Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment e3ea98dc7469a1374876d5cfddd63c73c4c448c8197edea7c71f8bfb0d9b2d29.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -1300,99 +1289,88 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="ecma-48-scroll-su-moves-content-up"></a>
 
-## 🔒 Scrolling the screen content up
+## ✅ Scrolling the screen content up
 
 A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. Programs that show a scrolling log or chat in part of the screen use it to make room for new lines without moving the cursor.
 
 **What you should see:** Four lines, each saying which row it was written on (rows 10, 12, 14 and 24), were written and the screen content was then moved up 3 rows. Each line now sits 3 rows higher, next to a marker on its right that names the row it is on: row 7, 9, 11 and 21. Rows 22 to 24 are new and empty. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll in the wrong direction or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content up on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/605/captures/ecma-48-scroll-su-moves-content-up--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+![Scrolling the screen content up on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/108/captures/ecma-48-scroll-su-moves-content-up--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/scroll/su-moves-content-up/README.md)
 
-<sub>`ecma-48/scroll/su-moves-content-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-moves-content-up#by-count` 🔒, `ecma-48/scroll/su-moves-content-up#no-parameter` 🔒, `ecma-48/scroll/su-moves-content-up#demo` 🔒</sub>
+<sub>`ecma-48/scroll/su-moves-content-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-moves-content-up#by-count` ✅, `ecma-48/scroll/su-moves-content-up#no-parameter` ✅, `ecma-48/scroll/su-moves-content-up#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `ecma-48/scroll/su-moves-content-up#by-count`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `ecma-48/scroll/su-moves-content-up#no-parameter`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `ecma-48/scroll/su-moves-content-up#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `ecma-48/scroll/su-moves-content-up#by-count`: Readback: printed screen contents
+- Note from test `ecma-48/scroll/su-moves-content-up#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/scroll/su-moves-content-up#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-scroll-sd-moves-content-down"></a>
 
-## 🔒 Scrolling the screen content down
+## ✅ Scrolling the screen content down
 
 A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. Pagers and editors use it when you scroll back towards the start of a file, so that only the new top rows have to be drawn.
 
 **What you should see:** Four lines, each saying which row it was written on (rows 5, 7, 9 and 23), were written and the screen content was then moved down 3 rows. The first three lines now sit 3 rows lower, next to markers on their right naming rows 8, 10 and 12; the line written on row 23 was pushed off the bottom and is gone. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll the wrong way or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content down on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/608/captures/ecma-48-scroll-sd-moves-content-down--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *by-count*: the terminal refused this by policy
-- Test *no-parameter*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+![Scrolling the screen content down on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/111/captures/ecma-48-scroll-sd-moves-content-down--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/ecma-48/scroll/sd-moves-content-down/README.md)
 
-<sub>`ecma-48/scroll/sd-moves-content-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/sd-moves-content-down#by-count` 🔒, `ecma-48/scroll/sd-moves-content-down#no-parameter` 🔒, `ecma-48/scroll/sd-moves-content-down#demo` 🔒</sub>
+<sub>`ecma-48/scroll/sd-moves-content-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/sd-moves-content-down#by-count` ✅, `ecma-48/scroll/sd-moves-content-down#no-parameter` ✅, `ecma-48/scroll/sd-moves-content-down#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `ecma-48/scroll/sd-moves-content-down#by-count`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `ecma-48/scroll/sd-moves-content-down#no-parameter`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `ecma-48/scroll/sd-moves-content-down#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `ecma-48/scroll/sd-moves-content-down#by-count`: Readback: printed screen contents
+- Note from test `ecma-48/scroll/sd-moves-content-down#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/scroll/sd-moves-content-down#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-scroll-su-sd-leave-cursor-in-place"></a>
 
-## ❔ Scrolling the content leaves the cursor where it was
+## ✅ Scrolling the content leaves the cursor where it was
 
 When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. Programs rely on this to keep writing at the place they expect after scrolling part of the display.
 
 **What you should see:** The cursor was put on row 12, column 40, the content was moved up 5 rows, and the terminal was asked where the cursor is: the line "Terminal answered:" matches "Correct answer: row 12, column 40". Then the content was moved up 3 and down 3 rows and an X was written at the cursor; the X sits between the brackets, which were drawn afterwards around row 12, column 40. When the scroll drags the cursor along, the answer names another row and the X lands above or below the brackets.
 
-*No screenshot was captured for this behaviour in this run.*
+![Scrolling the content leaves the cursor where it was on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/114/captures/ecma-48-scroll-su-sd-leave-cursor-in-place--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Scrolling the screen content up”](#ecma-48-scroll-su-moves-content-up), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/scroll/su-sd-leave-cursor-in-place/README.md)
 
-<sub>`ecma-48/scroll/su-sd-leave-cursor-in-place` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` ❔, `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` ❔, `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` ❔</sub>
+<sub>`ecma-48/scroll/su-sd-leave-cursor-in-place` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` ✅, `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` ✅, `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -3397,7 +3375,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/21/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
+![Cursor reports inside a scrolling region (origin mode) on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/94/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3409,13 +3387,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
+- Note from test `dec-vt100/reports/cpr-honours-origin-mode#demo`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3576,7 +3554,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/127/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
+![Setting a scrolling region sends the cursor home on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/26/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3584,16 +3562,44 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: Readback: printed screen contents
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode"></a>
+
+## ✅ Setting a scrolling region with origin mode on sends the cursor to the top of the region
+
+Origin mode makes the screen act as if it started at the top of the scrolling region. Setting the region while it is on puts the cursor at the top-left of the region, and the terminal's cursor report then counts rows from the top of the region, so the cursor reads as row 1, column 1 even though it sits on a lower row of the screen.
+
+**What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
+
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/96/captures/dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
+
+<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set`: cursor clauses skipped on the screen print route: origin mode is not shown to be reset (DECRQM where the terminal has it, otherwise the bytes this case sent), so CPR may be relative to the margins
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3712,37 +3718,32 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-scroll-ind-scrolls-only-the-region"></a>
 
-## 🔒 Scrolling up moves only the rows of the scrolling region
+## ✅ Scrolling up moves only the rows of the scrolling region
 
 When text scrolls inside a scrolling region, only the rows of the region move up; a header above it and a status line below it stay exactly where they are. Without a region the whole screen scrolls, which is what makes an ordinary command line move up as output arrives.
 
 **What you should see:** The line "above the region" stays on row 4 and "below the region" on row 11. Between them the region rows now read "region row 7" to "region row 10", followed by two empty rows, because the region scrolled up twice. When the whole screen scrolls instead, the outside lines move up too or disappear; when nothing scrolls, the rows still start with "region row 5".
 
-![Scrolling up moves only the rows of the scrolling region on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/109/captures/dec-vt100-scroll-ind-scrolls-only-the-region--demo.png)
-
-**Why this could not be scored**
-
-- Test *ind*: the terminal refused this by policy
-- Test *nel*: the terminal refused this by policy
-- Test *lf*: the terminal refused this by policy
-- Test *whole-screen*: the terminal refused this by policy
+![Scrolling up moves only the rows of the scrolling region on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/9/captures/dec-vt100-scroll-ind-scrolls-only-the-region--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/scroll/ind-scrolls-only-the-region/README.md)
 
-<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` 🔒, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` 🔒, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` 🔒, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` 🔒, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
+<sub>`dec-vt100/scroll/ind-scrolls-only-the-region` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/scroll/ind-scrolls-only-the-region#ind` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#nel` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#lf` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen` ✅, `dec-vt100/scroll/ind-scrolls-only-the-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#ind`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#nel`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#lf`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#ind`: Readback: printed screen contents
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#nel`: Readback: printed screen contents
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#lf`: Readback: printed screen contents
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#whole-screen`: Readback: printed screen contents
+- Note from test `dec-vt100/scroll/ind-scrolls-only-the-region#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3840,101 +3841,95 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt100-sgr-sgr-attributes-combine"></a>
 
-## 🔒 Text styles add up
+## ✅ (animation not verified) Text styles add up
 
 With the Advanced Video Option fitted, bold, underline, blinking and reverse video are separate switches. Turning one on does not turn another off, so a program can show a word both bold and underlined. The base VT100 without that add-on cannot display these combinations.
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-![Text styles add up on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/498/captures/dec-vt100-sgr-sgr-attributes-combine--demo.gif)
+![Text styles add up on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/99/captures/dec-vt100-sgr-sgr-attributes-combine--demo.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
-
-- Test *one-sgr*: the terminal refused this by policy
-- Test *separate-sgrs*: the terminal refused this by policy
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt100/sgr/sgr-attributes-combine/README.md)
 
-<sub>`dec-vt100/sgr/sgr-attributes-combine` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` 🔒, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` 🔒, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-attributes-combine` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-attributes-combine#one-sgr` ✅, `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs` ✅, `dec-vt100/sgr/sgr-attributes-combine#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-sgr-sgr-persists-across-cursor-moves"></a>
 
-## 🔒 A text style stays on when the cursor moves
+## ✅ A text style stays on when the cursor moves
 
 Once a style such as reverse video is on, every character written gets it until the program switches it off, even after the cursor jumps elsewhere or starts a new line. Programs that draw a highlighted block line by line depend on not having to repeat the style each time.
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/501/captures/dec-vt100-sgr-sgr-persists-across-cursor-moves--demo.png)
-
-**Why this could not be scored**
-
-- Test *after-cup*: the terminal refused this by policy
-- Test *after-cr-lf*: the terminal refused this by policy
+![A text style stays on when the cursor moves on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/102/captures/dec-vt100-sgr-sgr-persists-across-cursor-moves--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt100/sgr/sgr-persists-across-cursor-moves/README.md)
 
-<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` 🔒, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` 🔒, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
+<sub>`dec-vt100/sgr/sgr-persists-across-cursor-moves` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf` ✅, `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt100-sgr-erase-leaves-cells-unattributed"></a>
 
-## 🔒 Erasing leaves plain blanks, whatever the style
+## ❔ Erasing leaves plain blanks, whatever the style
 
 When part of the screen is erased while a style such as reverse video is on, the erased area becomes ordinary empty space, not a bar of reversed blanks. Programs that erase a line while highlighting is on rely on not leaving coloured bars behind.
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/504/captures/dec-vt100-sgr-erase-leaves-cells-unattributed--demo.png)
+![Erasing leaves plain blanks, whatever the style on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/105/captures/dec-vt100-sgr-erase-leaves-cells-unattributed--demo.png)
 
 **Why this could not be scored**
 
-- Test *el*: the terminal refused this by policy
-- Test *ed*: the terminal refused this by policy
+- Test *el*: the test could not read the screen attributes this check needs
+- Test *ed*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt100/sgr/erase-leaves-cells-unattributed/README.md)
 
-<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` 🔒, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` 🔒, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
+<sub>`dec-vt100/sgr/erase-leaves-cells-unattributed` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt100/sgr/erase-leaves-cells-unattributed#el` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#ed` ❔, `dec-vt100/sgr/erase-leaves-cells-unattributed#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: no route: needs one of :checksum
-- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen grid attributes read through the screen print route; screen print cannot show the attributes of the blank cell at row 3, column 3; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen grid attributes read through the screen print route; screen print cannot show the attributes of the blank cell at row 3, column 3; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4213,66 +4208,60 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt102-edit-il-stays-inside-scrolling-region"></a>
 
-## 🔒 Inserting lines inside a scrolling region
+## ✅ Inserting lines inside a scrolling region
 
 A program can fence off a band of rows, called the scrolling region, and work inside it while the rows above and below stay fixed, as a status bar or a pane in a split screen does. Inserting blank lines inside the band pushes the band's lower lines down; the ones that reach the bottom of the band disappear rather than spilling onto the fixed rows below.
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two blank lines were inserted at row 12. Rows 12 and 13 are now blank. The lines that said "moves down two rows" sit on rows 14 and 15, which is what their text says. The two lines marked "must vanish" are gone, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pushes the row 16 line down to row 18 and keeps the "must vanish" lines on the screen.
 
-![Inserting lines inside a scrolling region on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/130/captures/dec-vt102-edit-il-stays-inside-scrolling-region--demo.png)
-
-**Why this could not be scored**
-
-- Test *two-lines*: the terminal refused this by policy
-- Test *count-past-bottom-margin*: the terminal refused this by policy
+![Inserting lines inside a scrolling region on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/29/captures/dec-vt102-edit-il-stays-inside-scrolling-region--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt102/edit/il-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` 🔒, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` 🔒, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/il-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/il-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#two-lines`: Readback: printed screen contents
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#count-past-bottom-margin`: Readback: printed screen contents
+- Note from test `dec-vt102/edit/il-stays-inside-scrolling-region#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt102-edit-dl-stays-inside-scrolling-region"></a>
 
-## 🔒 Deleting lines inside a scrolling region
+## ✅ Deleting lines inside a scrolling region
 
 Inside a scrolling region, the band of rows a program has fenced off, deleting lines pulls the band's lower lines up to close the gap, and blank lines appear at the bottom of the band. Rows below the band, such as a status line, must not be pulled up into it.
 
 **What you should see:** Rows 10 to 15 formed a scrolling region and two lines were deleted at row 12. The two lines marked "must vanish" are gone. The lines that said "moves up two rows" now sit on rows 12 and 13, which is what their text says, rows 14 and 15 are blank, and the lines on rows 9, 10, 11 and 16 have not moved. A terminal that ignores the region pulls the row 16 line up to row 14 and leaves row 16 empty.
 
-![Deleting lines inside a scrolling region on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/133/captures/dec-vt102-edit-dl-stays-inside-scrolling-region--demo.png)
-
-**Why this could not be scored**
-
-- Test *two-lines*: the terminal refused this by policy
-- Test *count-past-bottom-margin*: the terminal refused this by policy
+![Deleting lines inside a scrolling region on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/32/captures/dec-vt102-edit-dl-stays-inside-scrolling-region--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt102/edit/dl-stays-inside-scrolling-region/README.md)
 
-<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` 🔒, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` 🔒, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
+<sub>`dec-vt102/edit/dl-stays-inside-scrolling-region` · status Awaiting re-verification (recorded: verified) · tests `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin` ✅, `dec-vt102/edit/dl-stays-inside-scrolling-region#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#two-lines`: Readback: printed screen contents
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#count-past-bottom-margin`: Readback: printed screen contents
+- Note from test `dec-vt102/edit/dl-stays-inside-scrolling-region#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4379,7 +4368,7 @@ The program writes SCREEN at the top of an otherwise blank 24-row page and reque
 
 **What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows. On a terminal whose print carries plain text only, the expected bytes are SCREEN, a carriage return and a line feed, then a carriage return and line feed for each empty row; a terminal that ends its lines with a line feed alone shows only line feeds there.
 
-![Printing the displayed page on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/354/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
+![Printing the displayed page on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/82/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4391,9 +4380,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt102/printer/mc-zero-prints-screen#scored`: printer byte form text is not this terminal's (attributed)
+- Note from test `dec-vt102/printer/mc-zero-prints-screen#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4406,7 +4397,7 @@ Printer-controller mode routes RAW and a carriage-return/line-feed pair to the p
 
 **What you should see:** The printer sink line shows RAW then 0x0D 0x0A, not just a line feed. The explanatory text is drawn only after printer-controller mode is turned off.
 
-![Sending raw text to the printer on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/356/captures/dec-vt102-printer-mc-five-routes-to-printer--demo.png)
+![Sending raw text to the printer on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/84/captures/dec-vt102-printer-mc-five-routes-to-printer--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4418,43 +4409,43 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt102-printer-mc-four-resumes-display"></a>
 
-## 🔒 Returning from the printer to the screen
+## ❔ Returning from the printer to the screen
 
 The screen starts with EARLIER. Printer-controller mode sends RAW to the printer without changing that line. After printer-controller mode is turned off, DISPLAY replaces EARLIER on screen and does not go to the printer.
 
 **What you should see:** DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
 
-![Returning from the printer to the screen on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/358/captures/dec-vt102-printer-mc-four-resumes-display--demo.png)
+![Returning from the printer to the screen on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/86/captures/dec-vt102-printer-mc-four-resumes-display--demo.png)
 
 **Why this could not be scored**
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *scored*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *scored*: the test could not read the screen to check this
+- Test *demo*: the test could not read the screen to check this
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt102/printer/mc-four-resumes-display/README.md)
 
-<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` 🔒, `dec-vt102/printer/mc-four-resumes-display#demo` 🔒</sub>
+<sub>`dec-vt102/printer/mc-four-resumes-display` · status draft · tests `dec-vt102/printer/mc-four-resumes-display#scored` ❔, `dec-vt102/printer/mc-four-resumes-display#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: no route: needs one of :grid, :checksum
-- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: no route: needs one of :grid, :checksum
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen grid read through the screen print route; screen print refused: this case uses Media Copy, so the printer is not an independent observer; Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen grid read through the screen print route; screen print refused: this case uses Media Copy, so the printer is not an independent observer; Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4467,7 +4458,7 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 **What you should see:** OUT and IN remain on rows 1 and 2. The final sink observation contains both words for the full-page print; the separately scored first print contains only IN.
 
-![Printing the margin region or the whole page on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/360/captures/dec-vt102-printer-decpex-selects-print-extent--demo.png)
+![Printing the margin region or the whole page on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/88/captures/dec-vt102-printer-decpex-selects-print-extent--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4479,9 +4470,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt102/printer/decpex-selects-print-extent#scored`: printer byte form text is not this terminal's (attributed)
+- Note from test `dec-vt102/printer/decpex-selects-print-extent#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4494,7 +4487,7 @@ The same page is printed twice. Form-feed mode is off for the first print and on
 
 **What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C.
 
-![Ending a printed page with form feed on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/362/captures/dec-vt102-printer-decpff-controls-form-feed--demo.png)
+![Ending a printed page with form feed on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/90/captures/dec-vt102-printer-decpff-controls-form-feed--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4506,9 +4499,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt102/printer/decpff-controls-form-feed#scored`: printer byte form text is not this terminal's (attributed)
+- Note from test `dec-vt102/printer/decpff-controls-form-feed#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4571,27 +4566,30 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-edit-ich-zero-parameter-inserts-one"></a>
 
-## ❔ Making room for "zero" characters makes room for one
+## ✅ Making room for "zero" characters makes room for one
 
 When a program asks the terminal to open a gap of zero characters, DEC terminals treat the zero as one and open a one-character gap. Programs that compute the size of the gap rely on this being consistent.
 
 **What you should see:** Row 6 held 0123456789. With the cursor on the 4, a gap of "0" characters was opened. Row 6 must read 0123 456789: one blank before the 4, and the line one character longer. A terminal that takes zero literally leaves 0123456789 unchanged.
 
-*No screenshot was captured for this behaviour in this run.*
+![Making room for "zero" characters makes room for one on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/60/captures/dec-vt220-edit-ich-zero-parameter-inserts-one--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Opening a gap in a row”](#ecma-48-edit-ich-inserts-blank-characters), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/edit/ich-zero-parameter-inserts-one/README.md)
 
-<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/edit/ich-zero-parameter-inserts-one#zero` ❔, `dec-vt220/edit/ich-zero-parameter-inserts-one#demo` ❔</sub>
+<sub>`dec-vt220/edit/ich-zero-parameter-inserts-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/edit/ich-zero-parameter-inserts-one#zero` ✅, `dec-vt220/edit/ich-zero-parameter-inserts-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt220/edit/ich-zero-parameter-inserts-one#zero`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt220/edit/ich-zero-parameter-inserts-one#demo`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -4603,7 +4601,7 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 **What you should see:** The title, the explanation and the form labels "Name:" and "City:" were written as protected text; the answers after them were written unprotected. Then the whole screen was selectively erased. Everything protected is still there and the answers are gone, so the two labels stand alone with nothing after the colons. If the answers "Ada Lovelace" and "London" are still visible, the terminal ignored the selective erase; if the screen is blank, it erased the protected text too.
 
-![Selective erase of the screen spares protected text on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/153/captures/dec-vt220-erase-decsed-skips-protected-cells--demo.png)
+![Selective erase of the screen spares protected text on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/46/captures/dec-vt220-erase-decsed-skips-protected-cells--demo.png)
 
 **Why this could not be scored**
 
@@ -4622,9 +4620,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
 - Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: grid assertions skipped: the terminal's policy refuses DECRQCRA
@@ -4641,7 +4639,7 @@ Like selective erase of the screen, but limited to the line the cursor is on: un
 
 **What you should see:** Rows 6 and 7 each hold a protected label and an unprotected answer. Only row 6 was selectively erased. Row 6 must show just "Name:" and the protected "(required)" after the gap where the answer was; row 7 must still read "City: London", because erasing a line must not touch other lines. If "Ada Lovelace" is still on row 6, the erase did nothing; if "Name:" or "(required)" is gone, it erased protected text; if "London" is gone, it erased more than one line.
 
-![Selective erase of a line spares protected text on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/247/captures/dec-vt220-erase-decsel-skips-protected-cells--demo.png)
+![Selective erase of a line spares protected text on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/64/captures/dec-vt220-erase-decsel-skips-protected-cells--demo.png)
 
 **Why this could not be scored**
 
@@ -4660,9 +4658,9 @@ The picture has not been compared with an approved picture for this terminal.
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#to-end`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#from-start`: grid assertions skipped: the terminal's policy refuses DECRQCRA
 - Note from test `dec-vt220/erase/decsel-skips-protected-cells#whole-line`: grid assertions skipped: the terminal's policy refuses DECRQCRA
@@ -4727,9 +4725,9 @@ It depends on [“Selective erase of a line spares protected text”](#dec-vt220
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
 
 </details>
 
@@ -4790,27 +4788,30 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt220-erase-ech-zero-parameter-erases-one"></a>
 
-## ❔ Erasing "zero" characters erases one
+## ✅ Erasing "zero" characters erases one
 
 When a program asks to erase zero characters, DEC terminals treat the zero as one and erase the character at the cursor. Programs that compute the count and sometimes produce a zero rely on this being consistent.
 
 **What you should see:** Row 6 held 0123456789. The cursor was put on the 4 and an erase of "0" characters was sent. Row 6 must read 0123 56789: exactly one blank where the 4 was. A terminal that takes zero literally leaves 0123456789 unchanged; one that misreads it may erase more.
 
-*No screenshot was captured for this behaviour in this run.*
+![Erasing "zero" characters erases one on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/72/captures/dec-vt220-erase-ech-zero-parameter-erases-one--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Blanking out a few characters”](#ecma-48-erase-ech-erases-characters-at-cursor), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/erase/ech-zero-parameter-erases-one/README.md)
 
-<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-zero-parameter-erases-one#zero` ❔, `dec-vt220/erase/ech-zero-parameter-erases-one#demo` ❔</sub>
+<sub>`dec-vt220/erase/ech-zero-parameter-erases-one` · status Awaiting re-verification (recorded: verified) · tests `dec-vt220/erase/ech-zero-parameter-erases-one#zero` ✅, `dec-vt220/erase/ech-zero-parameter-erases-one#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt220/erase/ech-zero-parameter-erases-one#zero`: Readback: printed screen contents
+- Note from test `dec-vt220/erase/ech-zero-parameter-erases-one#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -5372,27 +5373,30 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="dec-vt220-reset-decstr-resets-insert-mode"></a>
 
-## ❔ A soft reset switches typing over back on
+## ✅ A soft reset switches typing over back on
 
 In insert mode, each new character pushes the rest of the line to the right; in the normal replace mode it simply overwrites what is there. A soft reset must put the terminal back into replace mode, or every later program would scramble its lines by pushing old text along.
 
 **What you should see:** Row 7 first held 0123456789. Insert mode was turned on, the terminal got a soft reset, and ABC was written at the start of row 7. Row 7 must read ABC3456789: the letters replaced 0, 1 and 2. If insert mode survived the reset, the row reads ABC0123456789 instead.
 
-*No screenshot was captured for this behaviour in this run.*
+![A soft reset switches typing over back on on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/77/captures/dec-vt220-reset-decstr-resets-insert-mode--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Typing in insert mode”](#ecma-48-edit-irm-inserts-written-characters), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt220/reset/decstr-resets-insert-mode/README.md)
 
-<sub>`dec-vt220/reset/decstr-resets-insert-mode` · status draft · tests `dec-vt220/reset/decstr-resets-insert-mode#overwrites` ❔, `dec-vt220/reset/decstr-resets-insert-mode#demo` ❔</sub>
+<sub>`dec-vt220/reset/decstr-resets-insert-mode` · status draft · tests `dec-vt220/reset/decstr-resets-insert-mode#overwrites` ✅, `dec-vt220/reset/decstr-resets-insert-mode#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt220/reset/decstr-resets-insert-mode#overwrites`: Readback: printed screen contents
+- Note from test `dec-vt220/reset/decstr-resets-insert-mode#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -5416,9 +5420,9 @@ It depends on [“Selective erase of a line spares protected text”](#dec-vt220
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
 
 </details>
 
@@ -6604,79 +6608,93 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="dec-vt420-margins-ind-scrolls-only-margin-box"></a>
 
-## ❔ Scrolling stays inside the margin box
+## ✅ Scrolling stays inside the margin box
 
 When the cursor moves down past the bottom margin, the terminal scrolls up only the text inside the box formed by the four margins; text to the left and right of the box stays where it is. This is what lets a program scroll one pane of a split screen while the panes beside it stand still.
 
 **What you should see:** Five rows of letters, a to e from top to bottom, run across the screen, with a frame around their middle part. Inside the frame the letters moved up one row, so the rows there read b, c, d, e and then a blank row at the bottom; outside the frame, on both sides, the rows still read a to e. If the whole lines scrolled, the side parts moved up too and the bottom row is blank all the way across.
 
-*No screenshot was captured for this behaviour in this run.*
+![Scrolling stays inside the margin box on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/12/captures/dec-vt420-margins-ind-scrolls-only-margin-box--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Scrolling up moves only the rows of the scrolling region”](#dec-vt100-scroll-ind-scrolls-only-the-region), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt420/margins/ind-scrolls-only-margin-box/README.md)
 
-<sub>`dec-vt420/margins/ind-scrolls-only-margin-box` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/ind-scrolls-only-margin-box#index` ❔, `dec-vt420/margins/ind-scrolls-only-margin-box#line-feed` ❔, `dec-vt420/margins/ind-scrolls-only-margin-box#demo` ❔</sub>
+<sub>`dec-vt420/margins/ind-scrolls-only-margin-box` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/ind-scrolls-only-margin-box#index` ✅, `dec-vt420/margins/ind-scrolls-only-margin-box#line-feed` ✅, `dec-vt420/margins/ind-scrolls-only-margin-box#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#index`: Readback: printed screen contents
+- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#line-feed`: Readback: printed screen contents
+- Note from test `dec-vt420/margins/ind-scrolls-only-margin-box#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-margins-ich-dch-stay-inside-margins"></a>
 
-## ❔ Inserting and deleting characters stays inside the side margins
+## ✅ Inserting and deleting characters stays inside the side margins
 
 When a program inserts or deletes characters in a line, the rest of the line shifts right or left, but only as far as the right margin: characters pushed past it are lost, gaps open at it, and text beyond it does not move. With the cursor outside the margins nothing happens. This lets an editor change one pane of a split screen without disturbing the pane next to it.
 
 **What you should see:** Rows 8 and 10 each hold a line of letters between two bars, with arrows outside the bars on both sides. On row 8 three blanks were inserted after "abcde": the letters after them moved right and the last three letters (2, 3, 4) were pushed out at the right bar. On row 10 three letters (f, g, h) were deleted: the rest moved left and a three-column gap opened just before the right bar. The bars and the arrows did not move. If the margins are ignored, the right bar and its arrows shift right on row 8 and left on row 10.
 
-*No screenshot was captured for this behaviour in this run.*
+![Inserting and deleting characters stays inside the side margins on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/24/captures/dec-vt420-margins-ich-dch-stay-inside-margins--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Opening a gap in a row”](#ecma-48-edit-ich-inserts-blank-characters), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt420/margins/ich-dch-stay-inside-margins/README.md)
 
-<sub>`dec-vt420/margins/ich-dch-stay-inside-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/ich-dch-stay-inside-margins#insert` ❔, `dec-vt420/margins/ich-dch-stay-inside-margins#delete` ❔, `dec-vt420/margins/ich-dch-stay-inside-margins#outside-ignored` ❔, `dec-vt420/margins/ich-dch-stay-inside-margins#demo` ❔</sub>
+<sub>`dec-vt420/margins/ich-dch-stay-inside-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/ich-dch-stay-inside-margins#insert` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#delete` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#outside-ignored` ✅, `dec-vt420/margins/ich-dch-stay-inside-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#insert`: Readback: printed screen contents
+- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#delete`: Readback: printed screen contents
+- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#outside-ignored`: Readback: printed screen contents
+- Note from test `dec-vt420/margins/ich-dch-stay-inside-margins#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-margins-il-dl-stay-inside-margins"></a>
 
-## ❔ Inserting and deleting lines stays inside the side margins
+## ✅ Inserting and deleting lines stays inside the side margins
 
 When a program inserts or deletes a line, the lines below move down or up; with side margins set, only the part of each line between the margins moves and the text to the left and right stays put. This lets a program add or remove a line in one pane of a split screen without disturbing the pane next to it.
 
 **What you should see:** Five rows of letters, a to e from top to bottom, run across the screen, with a frame around their middle part. A line was inserted at the second row inside the frame: inside the frame the rows now read a, a blank row, b, c, d (e was pushed out at the bottom), while outside the frame they still read a to e. If whole lines moved, the side parts moved down as well.
 
-*No screenshot was captured for this behaviour in this run.*
+![Inserting and deleting lines stays inside the side margins on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/36/captures/dec-vt420-margins-il-dl-stay-inside-margins--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Inserting lines inside a scrolling region”](#dec-vt102-edit-il-stays-inside-scrolling-region), which came out refused-by-policy on this terminal, so its own checks could not be trusted and were not scored.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt420/margins/il-dl-stay-inside-margins/README.md)
 
-<sub>`dec-vt420/margins/il-dl-stay-inside-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/il-dl-stay-inside-margins#insert` ❔, `dec-vt420/margins/il-dl-stay-inside-margins#delete` ❔, `dec-vt420/margins/il-dl-stay-inside-margins#outside-ignored` ❔, `dec-vt420/margins/il-dl-stay-inside-margins#demo` ❔</sub>
+<sub>`dec-vt420/margins/il-dl-stay-inside-margins` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/margins/il-dl-stay-inside-margins#insert` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#delete` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#outside-ignored` ✅, `dec-vt420/margins/il-dl-stay-inside-margins#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#insert`: Readback: printed screen contents
+- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#delete`: Readback: printed screen contents
+- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#outside-ignored`: Readback: printed screen contents
+- Note from test `dec-vt420/margins/il-dl-stay-inside-margins#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -6730,102 +6748,87 @@ A VT420 keeps several pages of text in its memory. After turning forward, a prog
 
 <a id="dec-vt420-rectangles-deccra-copies-rectangle"></a>
 
-## 🔒 Copying a block of text to another place
+## ✅ Copying a block of text to another place
 
 A program can ask the terminal to copy a rectangular block of the screen to another spot, without sending the text again. Full-screen programs use it to move or duplicate panels and boxes quickly, especially over slow connections.
 
 **What you should see:** Two identical small boxes, each a frame of + - and | around the letters ABCDE: the one on the left was drawn, the one on the right was copied from it onto a patch of dots. No dots may remain on the right. If the copy did not happen, the right side still shows three rows of dots; if it landed in the wrong place, the dots show around a misplaced box.
 
-![Copying a block of text to another place on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/145/captures/dec-vt420-rectangles-deccra-copies-rectangle--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *copy*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+![Copying a block of text to another place on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/38/captures/dec-vt420-rectangles-deccra-copies-rectangle--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt420/rectangles/deccra-copies-rectangle/README.md)
 
-<sub>`dec-vt420/rectangles/deccra-copies-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/deccra-copies-rectangle#copy` 🔒, `dec-vt420/rectangles/deccra-copies-rectangle#demo` 🔒</sub>
+<sub>`dec-vt420/rectangles/deccra-copies-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/deccra-copies-rectangle#copy` ✅, `dec-vt420/rectangles/deccra-copies-rectangle#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt420/rectangles/deccra-copies-rectangle#copy`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt420/rectangles/deccra-copies-rectangle#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/rectangles/deccra-copies-rectangle#copy`: Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/deccra-copies-rectangle#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decfra-fills-rectangle"></a>
 
-## 🔒 Filling a block of the screen with one character
+## ✅ Filling a block of the screen with one character
 
 A program can ask the terminal to fill a rectangular block of the screen with one repeated character, such as a shading pattern or the background of a window, by sending a single short request instead of every character.
 
 **What you should see:** A frame of + - and | characters is filled solid with # signs, from edge to edge and top to bottom. Before the fill, the inside of the frame held rows of dots; any dot still visible, or # signs outside the frame, means the fill missed its rectangle.
 
-![Filling a block of the screen with one character on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/147/captures/dec-vt420-rectangles-decfra-fills-rectangle--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *fill*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+![Filling a block of the screen with one character on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/40/captures/dec-vt420-rectangles-decfra-fills-rectangle--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt420/rectangles/decfra-fills-rectangle/README.md)
 
-<sub>`dec-vt420/rectangles/decfra-fills-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decfra-fills-rectangle#fill` 🔒, `dec-vt420/rectangles/decfra-fills-rectangle#demo` 🔒</sub>
+<sub>`dec-vt420/rectangles/decfra-fills-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decfra-fills-rectangle#fill` ✅, `dec-vt420/rectangles/decfra-fills-rectangle#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt420/rectangles/decfra-fills-rectangle#fill`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt420/rectangles/decfra-fills-rectangle#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/rectangles/decfra-fills-rectangle#fill`: Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/decfra-fills-rectangle#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decera-erases-rectangle"></a>
 
-## 🔒 Erasing a block of the screen
+## ✅ Erasing a block of the screen
 
 A program can blank out a rectangular block of the screen, such as the inside of a window, in one request, leaving everything around it as it was. Ordinary erase requests can only clear whole lines or parts of lines.
 
 **What you should see:** A hollow frame of # signs: a solid block of # signs, 41 columns wide and 5 rows high, was drawn and its middle then erased, so a border of # signs ten columns thick at the sides and one row deep at the top and bottom surrounds a blank middle. If the erase did not happen, the block is still solid; if it hit the wrong place, the blank part is off centre or the border is broken.
 
-![Erasing a block of the screen on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/149/captures/dec-vt420-rectangles-decera-erases-rectangle--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *erase*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+![Erasing a block of the screen on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/42/captures/dec-vt420-rectangles-decera-erases-rectangle--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt420/rectangles/decera-erases-rectangle/README.md)
 
-<sub>`dec-vt420/rectangles/decera-erases-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decera-erases-rectangle#erase` 🔒, `dec-vt420/rectangles/decera-erases-rectangle#demo` 🔒</sub>
+<sub>`dec-vt420/rectangles/decera-erases-rectangle` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decera-erases-rectangle#erase` ✅, `dec-vt420/rectangles/decera-erases-rectangle#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt420/rectangles/decera-erases-rectangle#erase`: grid assertions skipped: the terminal's policy refuses DECRQCRA
-- Note from test `dec-vt420/rectangles/decera-erases-rectangle#demo`: grid assertions skipped: the terminal's policy refuses DECRQCRA
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/rectangles/decera-erases-rectangle#erase`: Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/decera-erases-rectangle#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -6850,21 +6853,21 @@ It depends on [“Selective erase of the screen spares protected text”](#dec-v
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
 
 </details>
 
 <a id="dec-vt420-rectangles-deccara-changes-attributes"></a>
 
-## 🔒 Highlighting a block of text that is already on the screen
+## ❔ Highlighting a block of text that is already on the screen
 
 A program can make text that is already on the screen bold, underlined, blinking or reversed, or turn those effects off, over a rectangular block, without sending the text again. Menus and forms use it to highlight the current choice.
 
 **What you should see:** Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words.
 
-![Highlighting a block of text that is already on the screen on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/159/captures/dec-vt420-rectangles-deccara-changes-attributes--demo.gif)
+![Highlighting a block of text that is already on the screen on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/52/captures/dec-vt420-rectangles-deccara-changes-attributes--demo.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -6872,100 +6875,85 @@ A program can make text that is already on the screen bold, underlined, blinking
 
 The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
 
-- Test *set-clear-blink*: the terminal refused this by policy
-- Test *bold*: the terminal refused this by policy
-- Test *clear-then-reverse*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+- Test *demo*: the test could not read the screen attributes this check needs
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/dec-vt420/rectangles/deccara-changes-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` 🔒, `dec-vt420/rectangles/deccara-changes-attributes#bold` 🔒, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` 🔒, `dec-vt420/rectangles/deccara-changes-attributes#demo` 🔒</sub>
+<sub>`dec-vt420/rectangles/deccara-changes-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink` ✅, `dec-vt420/rectangles/deccara-changes-attributes#bold` ✅, `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse` ✅, `dec-vt420/rectangles/deccara-changes-attributes#demo` ❔</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: no route: needs one of :checksum
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/deccara-changes-attributes#demo`: Readback: screen grid attributes read through the screen print route; screen print cannot show the attributes of the blank cell at row 8, column 33; Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decrara-reverses-attributes"></a>
 
-## 🔒 Flipping highlighting on and off over a block of text
+## ✅ (animation not verified) Flipping highlighting on and off over a block of text
 
 A program can flip an effect such as bold or reverse video over a block of the screen: text that had the effect loses it and text that lacked it gains it. It is a quick way to show a selection, and to undo the same flip later.
 
 **What you should see:** Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
-![Flipping highlighting on and off over a block of text on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/162/captures/dec-vt420-rectangles-decrara-reverses-attributes--demo.gif)
+![Flipping highlighting on and off over a block of text on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/55/captures/dec-vt420-rectangles-decrara-reverses-attributes--demo.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *toggle-blink*: the terminal refused this by policy
-- Test *toggle-bold*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
-
 The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/dec-vt420/rectangles/decrara-reverses-attributes/README.md)
 
-<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` 🔒, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` 🔒, `dec-vt420/rectangles/decrara-reverses-attributes#demo` 🔒</sub>
+<sub>`dec-vt420/rectangles/decrara-reverses-attributes` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink` ✅, `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold` ✅, `dec-vt420/rectangles/decrara-reverses-attributes#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: no route: needs one of :checksum
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="dec-vt420-rectangles-decsace-selects-rectangle-or-stream"></a>
 
-## 🔒 Highlighting a rectangle or a run of text
+## ✅ Highlighting a rectangle or a run of text
 
 When a program highlights a block of text that is already on the screen, it can choose between an exact rectangle, as for a table column, and a run of text from one position to another that wraps from line to line, as for a selected passage of prose.
 
 **What you should see:** Two blocks of three rows of letters, the left one higher up than the right one. In the left block a rectangle in the middle, the same width on all three rows, is in reverse video. In the right block the reverse video starts in the middle of the first row, covers the whole second row, and stops in the middle of the third row, like a selected passage. If both blocks show a rectangle, or both a passage, the choice was ignored.
 
-![Highlighting a rectangle or a run of text on xterm acting as a colour VT525 (test demo)](pairs/2026-11-22T233538Z-edf7/run.lisp.evidence/2026-11-22T233538Z-edf7/1/165/captures/dec-vt420-rectangles-decsace-selects-rectangle-or-stream--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *rectangle*: the terminal refused this by policy
-- Test *stream*: the terminal refused this by policy
-- Test *demo*: the terminal refused this by policy
+![Highlighting a rectangle or a run of text on xterm acting as a colour VT525 (test demo)](pairs/2026-12-03T001715Z-4c26/run.lisp.evidence/2026-12-03T001715Z-4c26/1/58/captures/dec-vt420-rectangles-decsace-selects-rectangle-or-stream--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/dec-vt420/rectangles/decsace-selects-rectangle-or-stream/README.md)
 
-<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` 🔒, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` 🔒, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` 🔒</sub>
+<sub>`dec-vt420/rectangles/decsace-selects-rectangle-or-stream` · status Awaiting re-verification (recorded: verified-provisional) · tests `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle` ✅, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream` ✅, `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T233538Z-edf7`, primary cold run of a paired acquisition, recorded 2026-11-22T23:35:38Z, level limit 5.
-- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `0c2f7c2bdc7e62890102acdde53476eb109bbee8`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5e2e124877066b3f51acb6d40bbc6ad6cd11e8f201c4ead97aa489dd54f24bee.
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: no route: needs one of :checksum
-- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: no route: needs one of :checksum
+- Run `2026-12-03T001715Z-4c26`, primary cold run of a paired acquisition, recorded 2026-12-03T00:17:15Z, level limit 5.
+- Terminal `xterm-525 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 143149b90e76ca134c07a3b0d7f9e0c3b4ed780d9e4791e281a3849b08bb156d.
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
+- Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: Readback: screen grid attributes read through the screen print route; Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -7470,14 +7458,14 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt520 | 91.7% (155/169) | 71.9% (169/235) | 238 | 155 | 13 | 0 | 1 | 17 | 3 | 0 |
+| dec-vt520 | 92.7% (179/193) | 81.8% (193/236) | 239 | 179 | 13 | 0 | 1 | 13 | 3 | 0 |
 | dec-vt520 (own) | 90.9% (10/11) | 84.6% (11/13) | 13 | 10 | 1 | 0 | 0 | 1 | 0 | 0 |
-| dec-vt420 (own) | 100% (14/14) | 43.8% (14/32) | 34 | 14 | 0 | 0 | 0 | 4 | 2 | 0 |
+| dec-vt420 (own) | 100% (22/22) | 68.8% (22/32) | 34 | 22 | 0 | 0 | 0 | 2 | 2 | 0 |
 | dec-vt320 (own) | 78.9% (15/19) | 100% (19/19) | 19 | 15 | 4 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt220 (own) | 85.7% (18/21) | 67.7% (21/31) | 32 | 18 | 3 | 0 | 0 | 7 | 1 | 0 |
-| dec-vt102 (own) | — (9/9, n<10) | 60% (9/15) | 15 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | 86.7% (39/45) | 80.4% (45/56) | 56 | 39 | 5 | 0 | 1 | 2 | 0 | 0 |
-| ecma-48 (own) | 100% (36/36) | 70.6% (36/51) | 51 | 36 | 0 | 0 | 0 | 1 | 0 | 0 |
+| dec-vt220 (own) | 87.5% (21/24) | 77.4% (24/31) | 32 | 21 | 3 | 0 | 0 | 4 | 1 | 0 |
+| dec-vt102 (own) | 100% (11/11) | 73.3% (11/15) | 15 | 11 | 0 | 0 | 0 | 1 | 0 | 0 |
+| dec-vt100 (own) | 87.8% (43/49) | 86.0% (49/57) | 57 | 43 | 5 | 0 | 1 | 3 | 0 | 0 |
+| ecma-48 (own) | 100% (43/43) | 84.3% (43/51) | 51 | 43 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (6/6, n<10) | 75% (6/8) | 8 | 6 | 0 | 0 | 0 | 2 | 0 | 0 |
 | dec-vt52 (own) | — (8/8, n<10) | 80% (8/10) | 10 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | scaled glyph class | — (2/2, n<10) | 100% (2/2) | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -7486,12 +7474,12 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 93.7% (89/95) | 75.4% (95/126) | 126 | 89 | 5 | 0 | 1 | 4 | 0 | 0 |
-| L2 dec-vt220 | 86.4% (19/22) | 64.7% (22/34) | 35 | 19 | 3 | 0 | 0 | 7 | 1 | 0 |
+| L1 dec-vt102 | 94.2% (97/103) | 81.1% (103/127) | 127 | 97 | 5 | 0 | 1 | 6 | 0 | 0 |
+| L2 dec-vt220 | 88.9% (24/27) | 79.4% (27/34) | 35 | 24 | 3 | 0 | 0 | 4 | 1 | 0 |
 | L3 dec-vt320 | 80% (16/20) | 100% (20/20) | 20 | 16 | 4 | 0 | 0 | 0 | 0 | 0 |
-| L4 dec-vt420 | 100% (28/28) | 54.9% (28/51) | 53 | 28 | 0 | 0 | 0 | 6 | 2 | 0 |
+| L4 dec-vt420 | 100% (39/39) | 76.5% (39/51) | 53 | 39 | 0 | 0 | 0 | 3 | 2 | 0 |
 | L5 dec-vt520 | — (3/4, n<10) | 100% (4/4) | 4 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
-| cumulative L1–L5 | 91.7% (155/169) | 71.9% (169/235) | 238 | 155 | 13 | 0 | 1 | 17 | 3 | 0 |
+| cumulative L1–L5 | 92.7% (179/193) | 81.8% (193/236) | 239 | 179 | 13 | 0 | 1 | 13 | 3 | 0 |
 
 ### Verified-only set
 
@@ -7519,6 +7507,26 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-03T001715Z-4c26`: primary cold run of a paired acquisition · level limit 5 · 40 behaviours
+- device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>65;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 5
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `:refused`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- level limit (--max-level): `5`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
 - Run `2026-11-28T200024Z-65b0`: primary cold run of a paired acquisition · level limit 5 · 2 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
@@ -7556,7 +7564,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
 - This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Run `2026-11-23T161400Z-f9b9`: primary cold run of a paired acquisition · level limit 5 · 11 behaviours
+- Run `2026-11-23T161400Z-f9b9`: primary cold run of a paired acquisition · level limit 5 · 10 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -7575,7 +7583,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal refuses DECRQCRA checksums by its own policy, so checks that needed the screen contents count as refused by policy.
 - For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
 - This run was limited to what a genuine DEC Level 5 terminal can answer (--max-level 5), whatever this terminal answers beyond that.
-- Run `2026-11-22T233538Z-edf7`: primary cold run of a paired acquisition · level limit 5 · 223 behaviours
+- Run `2026-11-22T233538Z-edf7`: primary cold run of a paired acquisition · level limit 5 · 185 behaviours
 - device attributes (DA1): `?65;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>65;412;0c`
 - version (XTVERSION): `XTerm(412)`

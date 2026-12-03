@@ -2,15 +2,15 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT420 (decTerminalID 420), in an 80×24 window. It stands in for a real VT420, and it is also the reference for xterm's own features and for reading the screen back with checksums.
 
-The newest results counted 218 behaviours: 196 pass, 12 fail, 1 unsupported, 6 unobservable, 3 not-applicable. 1 more rests on a rule that is disputed or unsettled and is not counted.
+The newest results counted 219 behaviours: 197 pass, 12 fail, 1 unsupported, 6 unobservable, 3 not-applicable. 1 more rests on a rule that is disputed or unsettled and is not counted.
 
-<sub>Verification of the rules themselves: 1 verified-provisional; 183 awaiting re-verification; 34 draft; 1 disputed.</sub>
+<sub>Verification of the rules themselves: 1 verified-provisional; 183 awaiting re-verification; 35 draft; 1 disputed.</sub>
 
 <sub>ttest scorecard · terminal `xterm-420` 412 · standard `dec-vt420`</sub>
 
 Scope: declared claim.
 
-This card covers 217 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 4 have not been run on xterm acting as a VT420 for this card. The card has 218 recorded outcomes in all, including 1 for behaviours outside this standard.
+This card covers 218 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../library/README.md#dec-vt420) that can be scored. One more behaviour there has a disputed or unsettled rule and is never scored. The other 3 have not been run on xterm acting as a VT420 for this card. The card has 219 recorded outcomes in all, including 1 for behaviours outside this standard.
 
 ## Summary
 
@@ -117,6 +117,7 @@ This card covers 217 of the 221 behaviours in [DEC VT420 (DEC Level 4)](../../li
 | ✅ pass | [The screen-alignment test pattern](#dec-vt100-reset-decaln-fills-screen-with-e) | DEC service engineers used a test pattern that fills the whole screen with the letter E to adjust the picture. |
 | ✅ pass | [The test pattern also removes the scrolling region](#dec-vt100-reset-decaln-resets-margins-and-origin-mode) | Drawing the screen-alignment pattern puts the terminal back into whole-screen addressing: any scrolling region is removed and origin mode is switched off. |
 | ✅ pass | [Setting a scrolling region sends the cursor home](#dec-vt100-scroll-decstbm-homes-cursor) | A program can set aside a band of rows as a scrolling region, so that only those rows move when text scrolls. |
+| ✅ pass | [Setting a scrolling region with origin mode on sends the cursor to the top of the region](#dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode) | Origin mode makes the screen act as if it started at the top of the scrolling region. |
 | ✅ pass | [A scrolling region must be at least two rows](#dec-vt100-scroll-decstbm-rejects-single-line-region) | The smallest scrolling region a DEC terminal accepts is two rows. |
 | ✅ pass | [Leaving out the region's limits means the whole screen](#dec-vt100-scroll-decstbm-defaults-to-full-screen) | When a program sets a scrolling region but leaves out its top or bottom row, the terminal uses the top or bottom of the screen. |
 | ✅ pass | [Index: moving down one row](#dec-vt100-scroll-ind-moves-down-one-line) | With the terminal's new-line setting off, index moves the cursor straight down one row, keeping its column. |
@@ -924,7 +925,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as a VT420 (test demo)](pairs/2026-11-23T155753Z-50ea/run.lisp.evidence/2026-11-23T155753Z-50ea/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -936,9 +937,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-23T155753Z-50ea`, primary cold run of a paired acquisition, recorded 2026-11-23T15:57:53Z, level limit 4.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `370d640182dd50dfd052307f05c95febaf87c83e`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 361517dfff57d4214ed76add1ca860e415727a8b0eea2d8e8414d19dd5a0a909.
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3072,7 +3073,7 @@ With origin mode on, the terminal reports the cursor's row counted from the top 
 
 **What you should see:** Two bars of = mark the scrolling region, rows 5 to 10, and the cursor was moved into the gap of the brackets on row 7 before the terminal was asked where it is. The line "Terminal answered:" matches the line above it, "Correct answer: ESC \[ 3 ; 4 R": row 3 counted from the top of the region, column 4. A terminal that counts from the top of the screen shows ESC \[ 7 ; 4 R instead.
 
-![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/35/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
+![Cursor reports inside a scrolling region (origin mode) on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/20/captures/dec-vt100-reports-cpr-honours-origin-mode--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3084,9 +3085,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#home-of-region`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-relative-motion`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
 - Note from test `dec-vt100/reports/cpr-honours-origin-mode#after-margin-clamp`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
@@ -3249,7 +3250,7 @@ A program can set aside a band of rows as a scrolling region, so that only those
 
 **What you should see:** The letter H covers the dot at the very start of the top row, just before the title: it was written right after a scrolling region was set while the cursor was near the bottom-right corner. Two bars of = mark the region, rows 5 to 10. When setting a region leaves the cursor where it was, H appears near the bottom of the screen and the dot stays visible.
 
-![Setting a scrolling region sends the cursor home on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/96/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
+![Setting a scrolling region sends the cursor home on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/6/captures/dec-vt100-scroll-decstbm-homes-cursor--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3257,16 +3258,44 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor/README.md)
 
-<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
+<sub>`dec-vt100/scroll/decstbm-homes-cursor` · status Awaiting re-verification (recorded: verified) · tests `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset` ✅, `dec-vt100/scroll/decstbm-homes-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-reset`: Readback: screen checksum (DECRQCRA)
-- Note from test `dec-vt100/scroll/decstbm-homes-cursor#origin-mode-set`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
 - Note from test `dec-vt100/scroll/decstbm-homes-cursor#demo`: Readback: screen checksum (DECRQCRA)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
+
+</details>
+
+<a id="dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode"></a>
+
+## ✅ Setting a scrolling region with origin mode on sends the cursor to the top of the region
+
+Origin mode makes the screen act as if it started at the top of the scrolling region. Setting the region while it is on puts the cursor at the top-left of the region, and the terminal's cursor report then counts rows from the top of the region, so the cursor reads as row 1, column 1 even though it sits on a lower row of the screen.
+
+**What you should see:** Two bars of = mark a region, rows 5 to 10. The letter O covers the dot at the start of row 5, the first row of the region: it was written right after the region was set with origin mode on while the cursor was near the bottom-right corner. When setting a region leaves the cursor where it was, or homes it to the top of the screen, O appears elsewhere and the dot stays visible.
+
+![Setting a scrolling region with origin mode on sends the cursor to the top of the region on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/22/captures/dec-vt100-scroll-decstbm-homes-cursor-in-origin-mode--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
+
+[Compare with the original](../../library/dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode/README.md)
+
+<sub>`dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode` · status draft · tests `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set` ✅, `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#origin-mode-set`: cursor clauses skipped on the checksum route: CPR is relative to the margins unless DECRQM shows origin mode reset
+- Note from test `dec-vt100/scroll/decstbm-homes-cursor-in-origin-mode#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -3511,7 +3540,7 @@ With the Advanced Video Option fitted, bold, underline, blinking and reverse vid
 
 **What you should see:** Row 6 shows ALL bold, underlined and reversed, flashing on and off. Row 8 shows BU bold and underlined, switched on one after the other, and staying steady. If styles replace each other rather than adding up, one or more of these effects is missing.
 
-![Text styles add up on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/470/captures/dec-vt100-sgr-sgr-attributes-combine--demo.gif)
+![Text styles add up on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/29/captures/dec-vt100-sgr-sgr-attributes-combine--demo.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -3525,9 +3554,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#one-sgr`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#separate-sgrs`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt100/sgr/sgr-attributes-combine#demo`: Readback: screen checksum (DECRQCRA)
@@ -3543,7 +3572,7 @@ Once a style such as reverse video is on, every character written gets it until 
 
 **What you should see:** The words one, two and three are all in reverse video: reverse video was switched on once before one, and the cursor then jumped to row 8 for two and started a new line for three. When the style is dropped on a cursor move, two or three comes out in ordinary letters.
 
-![A text style stays on when the cursor moves on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/473/captures/dec-vt100-sgr-sgr-persists-across-cursor-moves--demo.png)
+![A text style stays on when the cursor moves on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/32/captures/dec-vt100-sgr-sgr-persists-across-cursor-moves--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3555,9 +3584,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cup`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#after-cr-lf`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt100/sgr/sgr-persists-across-cursor-moves#demo`: Readback: screen checksum (DECRQCRA)
@@ -3573,7 +3602,7 @@ When part of the screen is erased while a style such as reverse video is on, the
 
 **What you should see:** Rows 6 and 8 each show the word keep followed by empty space: the rest of each row was erased (with an erase-line and an erase-display command) while reverse video was on. When erasing uses the current style, the erased part shows as a long light bar.
 
-![Erasing leaves plain blanks, whatever the style on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/476/captures/dec-vt100-sgr-erase-leaves-cells-unattributed--demo.png)
+![Erasing leaves plain blanks, whatever the style on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/35/captures/dec-vt100-sgr-erase-leaves-cells-unattributed--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -3585,9 +3614,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#el`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#ed`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt100/sgr/erase-leaves-cells-unattributed#demo`: Readback: screen checksum (DECRQCRA)
@@ -4019,7 +4048,7 @@ The program writes SCREEN at the top of an otherwise blank 24-row page and reque
 
 **What you should see:** SCREEN stays at the top of the page. Below the explanation, Observed escaped bytes shows what the xterm sink received: a single-width line marker and an attribute reset, SCREEN, another attribute reset and a carriage return with line feed, then a bare carriage return and line feed for each of the 23 empty rows. On a terminal whose print carries plain text only, the expected bytes are SCREEN, a carriage return and a line feed, then a carriage return and line feed for each empty row; a terminal that ends its lines with a line feed alone shows only line feeds there.
 
-![Printing the displayed page on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/326/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
+![Printing the displayed page on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/8/captures/dec-vt102-printer-mc-zero-prints-screen--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4031,9 +4060,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
+- Note from test `dec-vt102/printer/mc-zero-prints-screen#scored`: printer byte form text is not this terminal's (attributed)
+- Note from test `dec-vt102/printer/mc-zero-prints-screen#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4046,7 +4077,7 @@ Printer-controller mode routes RAW and a carriage-return/line-feed pair to the p
 
 **What you should see:** The printer sink line shows RAW then 0x0D 0x0A, not just a line feed. The explanatory text is drawn only after printer-controller mode is turned off.
 
-![Sending raw text to the printer on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/328/captures/dec-vt102-printer-mc-five-routes-to-printer--demo.png)
+![Sending raw text to the printer on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/10/captures/dec-vt102-printer-mc-five-routes-to-printer--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4058,9 +4089,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4073,7 +4104,7 @@ The screen starts with EARLIER. Printer-controller mode sends RAW to the printer
 
 **What you should see:** DISPLAY replaces EARLIER at the top left. The observed printer bytes contain RAW and its carriage-return/line-feed pair, with no DISPLAY text.
 
-![Returning from the printer to the screen on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/330/captures/dec-vt102-printer-mc-four-resumes-display--demo.png)
+![Returning from the printer to the screen on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/12/captures/dec-vt102-printer-mc-four-resumes-display--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4085,9 +4116,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt102/printer/mc-four-resumes-display#scored`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt102/printer/mc-four-resumes-display#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -4102,7 +4133,7 @@ OUT is outside a two-row margin region and IN is inside. One print selects only 
 
 **What you should see:** OUT and IN remain on rows 1 and 2. The final sink observation contains both words for the full-page print; the separately scored first print contains only IN.
 
-![Printing the margin region or the whole page on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/332/captures/dec-vt102-printer-decpex-selects-print-extent--demo.png)
+![Printing the margin region or the whole page on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/14/captures/dec-vt102-printer-decpex-selects-print-extent--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4114,9 +4145,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
+- Note from test `dec-vt102/printer/decpex-selects-print-extent#scored`: printer byte form text is not this terminal's (attributed)
+- Note from test `dec-vt102/printer/decpex-selects-print-extent#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4129,7 +4162,7 @@ The same page is printed twice. Form-feed mode is off for the first print and on
 
 **What you should see:** FORM remains at the top of the screen. The final printer observation ends in 0x0C after the carriage-return and line-feed pairs; the earlier scored print has no 0x0C.
 
-![Ending a printed page with form feed on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/334/captures/dec-vt102-printer-decpff-controls-form-feed--demo.png)
+![Ending a printed page with form feed on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235706Z-6791/run.lisp.evidence/2026-12-02T235706Z-6791/1/16/captures/dec-vt102-printer-decpff-controls-form-feed--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4141,9 +4174,11 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235706Z-6791`, primary cold run of a paired acquisition, recorded 2026-12-02T23:57:06Z.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
+- Note from test `dec-vt102/printer/decpff-controls-form-feed#scored`: printer byte form text is not this terminal's (attributed)
+- Note from test `dec-vt102/printer/decpff-controls-form-feed#demo`: printer byte form text is not this terminal's (attributed)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -4241,7 +4276,7 @@ A program can mark text as protected as it writes it, for example the labels of 
 
 **What you should see:** The title, the explanation and the form labels "Name:" and "City:" were written as protected text; the answers after them were written unprotected. Then the whole screen was selectively erased. Everything protected is still there and the answers are gone, so the two labels stand alone with nothing after the colons. If the answers "Ada Lovelace" and "London" are still visible, the terminal ignored the selective erase; if the screen is blank, it erased the protected text too.
 
-![Selective erase of the screen spares protected text on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/122/captures/dec-vt220-erase-decsed-skips-protected-cells--demo.png)
+![Selective erase of the screen spares protected text on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/10/captures/dec-vt220-erase-decsed-skips-protected-cells--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -4253,9 +4288,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt220/erase/decsed-skips-protected-cells#below`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt220/erase/decsed-skips-protected-cells#above`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt220/erase/decsed-skips-protected-cells#all`: Readback: screen checksum (DECRQCRA)
@@ -6343,7 +6378,7 @@ A program can ask the terminal to copy a rectangular block of the screen to anot
 
 **What you should see:** Two identical small boxes, each a frame of + - and | around the letters ABCDE: the one on the left was drawn, the one on the right was copied from it onto a patch of dots. No dots may remain on the right. If the copy did not happen, the right side still shows three rows of dots; if it landed in the wrong place, the dots show around a misplaced box.
 
-![Copying a block of text to another place on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/114/captures/dec-vt420-rectangles-deccra-copies-rectangle--demo.png)
+![Copying a block of text to another place on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/2/captures/dec-vt420-rectangles-deccra-copies-rectangle--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -6355,9 +6390,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt420/rectangles/deccra-copies-rectangle#copy`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/deccra-copies-rectangle#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -6372,7 +6407,7 @@ A program can ask the terminal to fill a rectangular block of the screen with on
 
 **What you should see:** A frame of + - and | characters is filled solid with # signs, from edge to edge and top to bottom. Before the fill, the inside of the frame held rows of dots; any dot still visible, or # signs outside the frame, means the fill missed its rectangle.
 
-![Filling a block of the screen with one character on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/116/captures/dec-vt420-rectangles-decfra-fills-rectangle--demo.png)
+![Filling a block of the screen with one character on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/4/captures/dec-vt420-rectangles-decfra-fills-rectangle--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -6384,9 +6419,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt420/rectangles/decfra-fills-rectangle#fill`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/decfra-fills-rectangle#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -6401,7 +6436,7 @@ A program can blank out a rectangular block of the screen, such as the inside of
 
 **What you should see:** A hollow frame of # signs: a solid block of # signs, 41 columns wide and 5 rows high, was drawn and its middle then erased, so a border of # signs ten columns thick at the sides and one row deep at the top and bottom surrounds a blank middle. If the erase did not happen, the block is still solid; if it hit the wrong place, the blank part is off centre or the border is broken.
 
-![Erasing a block of the screen on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/118/captures/dec-vt420-rectangles-decera-erases-rectangle--demo.png)
+![Erasing a block of the screen on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/6/captures/dec-vt420-rectangles-decera-erases-rectangle--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -6413,9 +6448,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt420/rectangles/decera-erases-rectangle#erase`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/decera-erases-rectangle#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -6430,7 +6465,7 @@ Text can be marked as protected when it is written. A selective block erase then
 
 **What you should see:** Row 8 shows only the words THESE WORDS WERE PROTECTED; the rows of x's on rows 8 and 10 have been erased. The words were written as protected text between unprotected x's, and the whole area was then selectively erased. If the protected words are gone too, protection was ignored; if x's remain, the erase did not happen.
 
-![Erasing a block but keeping protected text on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/124/captures/dec-vt420-rectangles-decsera-skips-protected-cells--demo.png)
+![Erasing a block but keeping protected text on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/12/captures/dec-vt420-rectangles-decsera-skips-protected-cells--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -6442,9 +6477,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt420/rectangles/decsera-skips-protected-cells#selective`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/decsera-skips-protected-cells#demo`: Readback: screen checksum (DECRQCRA)
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
@@ -6459,7 +6494,7 @@ A program can make text that is already on the screen bold, underlined, blinking
 
 **What you should see:** Row 8 has THESE ARE REVERSED in reversed colours, with the words around it plain; the sentence was written plain and only the middle words were then highlighted. Row 14 was written blinking, then blinking was cleared only from STEADY: BLINKING flashes on and off while STEADY stays visible. Neither change rewrote the words.
 
-![Highlighting a block of text that is already on the screen on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/128/captures/dec-vt420-rectangles-deccara-changes-attributes--demo.gif)
+![Highlighting a block of text that is already on the screen on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/16/captures/dec-vt420-rectangles-deccara-changes-attributes--demo.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -6473,9 +6508,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#set-clear-blink`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#bold`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/deccara-changes-attributes#clear-then-reverse`: Readback: screen checksum (DECRQCRA)
@@ -6492,7 +6527,7 @@ A program can flip an effect such as bold or reverse video over a block of the s
 
 **What you should see:** Rows 8 and 10 contain the same sentence, but row 10 has the reverse effect flipped: the outer words are highlighted and REVERSED WORDS is plain. On row 15, STEADY stays visible and BLINKING flashes on and off: blinking was first selected only for STEADY, then flipped over both words, turning it off on the first and on on the second.
 
-![Flipping highlighting on and off over a block of text on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/131/captures/dec-vt420-rectangles-decrara-reverses-attributes--demo.gif)
+![Flipping highlighting on and off over a block of text on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/19/captures/dec-vt420-rectangles-decrara-reverses-attributes--demo.gif)
 
 *No change seen during 4.0 seconds (target region).*
 
@@ -6506,9 +6541,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-blink`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/decrara-reverses-attributes#toggle-bold`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/decrara-reverses-attributes#demo`: Readback: screen checksum (DECRQCRA)
@@ -6524,7 +6559,7 @@ When a program highlights a block of text that is already on the screen, it can 
 
 **What you should see:** Two blocks of three rows of letters, the left one higher up than the right one. In the left block a rectangle in the middle, the same width on all three rows, is in reverse video. In the right block the reverse video starts in the middle of the first row, covers the whole second row, and stops in the middle of the third row, like a selected passage. If both blocks show a rectangle, or both a passage, the choice was ignored.
 
-![Highlighting a rectangle or a run of text on xterm acting as a VT420 (test demo)](pairs/2026-11-22T042740Z-865a/run.lisp.evidence/2026-11-22T042740Z-865a/1/134/captures/dec-vt420-rectangles-decsace-selects-rectangle-or-stream--demo.png)
+![Highlighting a rectangle or a run of text on xterm acting as a VT420 (test demo)](pairs/2026-12-02T235127Z-e3eb/run.lisp.evidence/2026-12-02T235127Z-e3eb/1/22/captures/dec-vt420-rectangles-decsace-selects-rectangle-or-stream--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -6536,9 +6571,9 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-22T042740Z-865a`, primary cold run of a paired acquisition, recorded 2026-11-22T04:27:40Z.
-- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `01756c8bd0a437ff90401d564934259a2fe750b6`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment cf9a97d16741c2b38810d95ea207efdc6677f1bb8a84783d56f6836c367dfd43.
+- Run `2026-12-02T235127Z-e3eb`, primary cold run of a paired acquisition, recorded 2026-12-02T23:51:27Z, level limit 4.
+- Terminal `xterm-420 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 5205c00a63bd7d1b5f0f4413de8628ae070a7d1aca8a93b22faab3f4010f00b9.
 - Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#rectangle`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#stream`: Readback: screen checksum (DECRQCRA)
 - Note from test `dec-vt420/rectangles/decsace-selects-rectangle-or-stream#demo`: Readback: screen checksum (DECRQCRA)
@@ -6707,12 +6742,12 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| dec-vt420 | 93.8% (196/209) | 97.2% (209/215) | 218 | 196 | 12 | 0 | 1 | 6 | 3 | 0 |
+| dec-vt420 | 93.8% (197/210) | 97.2% (210/216) | 219 | 197 | 12 | 0 | 1 | 6 | 3 | 0 |
 | dec-vt420 (own) | 100% (34/34) | 100% (34/34) | 36 | 34 | 0 | 0 | 0 | 0 | 2 | 0 |
 | dec-vt320 (own) | 78.9% (15/19) | 100% (19/19) | 19 | 15 | 4 | 0 | 0 | 0 | 0 | 0 |
 | dec-vt220 (own) | 89.7% (26/29) | 93.5% (29/31) | 32 | 26 | 3 | 0 | 0 | 2 | 1 | 0 |
 | dec-vt102 (own) | 100% (15/15) | 100% (15/15) | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
-| dec-vt100 (own) | 88.9% (48/54) | 96.4% (54/56) | 56 | 48 | 5 | 0 | 1 | 2 | 0 | 0 |
+| dec-vt100 (own) | 89.1% (49/55) | 96.5% (55/57) | 57 | 49 | 5 | 0 | 1 | 2 | 0 | 0 |
 | ecma-48 (own) | 100% (42/42) | 100% (42/42) | 42 | 42 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ecma-35 (own) | — (6/6, n<10) | 75% (6/8) | 8 | 6 | 0 | 0 | 0 | 2 | 0 | 0 |
 | dec-vt52 (own) | 100% (10/10) | 100% (10/10) | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -6722,11 +6757,11 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| L1 dec-vt102 | 95.1% (116/122) | 96.8% (122/126) | 126 | 116 | 5 | 0 | 1 | 4 | 0 | 0 |
+| L1 dec-vt102 | 95.1% (117/123) | 96.9% (123/127) | 127 | 117 | 5 | 0 | 1 | 4 | 0 | 0 |
 | L2 dec-vt220 | 90.6% (29/32) | 94.1% (32/34) | 35 | 29 | 3 | 0 | 0 | 2 | 1 | 0 |
 | L3 dec-vt320 | 80% (16/20) | 100% (20/20) | 20 | 16 | 4 | 0 | 0 | 0 | 0 | 0 |
 | L4 dec-vt420 | 100% (35/35) | 100% (35/35) | 37 | 35 | 0 | 0 | 0 | 0 | 2 | 0 |
-| cumulative L1–L4 | 93.8% (196/209) | 97.2% (209/215) | 218 | 196 | 12 | 0 | 1 | 6 | 3 | 0 |
+| cumulative L1–L4 | 93.8% (197/210) | 97.2% (210/216) | 219 | 197 | 12 | 0 | 1 | 6 | 3 | 0 |
 
 ### Verified-only set
 
@@ -6753,6 +6788,46 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
+- Run `2026-12-02T235706Z-6791`: primary cold run of a paired acquisition · no level limit · 9 behaviours
+- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>41;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 4
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
+- Run `2026-12-02T235127Z-e3eb`: primary cold run of a paired acquisition · level limit 4 · 11 behaviours
+- device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
+- secondary device attributes (DA2): `>41;412;0c`
+- version (XTVERSION): `XTerm(412)`
+- screen size: 24 rows × 80 columns, found by asking the window size
+- DEC level claimed on the wire: Level 4
+- mode report (DECRQM): `:answered`
+- setting report (DECRQSS): `:answered`
+- cursor and tab-stop report (DECRQPSR): `:answered`
+- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
+- screen checksum (DECRQCRA): `(:calibrated :negated t :erased 0 :space 32 :attributes (:reverse 32 :underline 16 :bold 128 :blink 64 :invisible 8) :protected 4 :pid-echo t)`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
+- level limit (--max-level): `4`
+- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
+- The terminal answers DECRQM, so mode checks were read back directly.
+- The terminal answers DECRQSS, so setting checks were read back directly.
+- The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
+- The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- This run was limited to what a genuine DEC Level 4 terminal can answer (--max-level 4), whatever this terminal answers beyond that.
+- Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
 - Run `2026-11-28T191729Z-22ff`: primary cold run of a paired acquisition · level limit 4 · 2 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
@@ -6790,7 +6865,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
 - The terminal answers DECRQCRA checksums and ttest calibrated their recipe, so screen contents were read back one cell at a time.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-23T155753Z-50ea`: primary cold run of a paired acquisition · level limit 4 · 11 behaviours
+- Run `2026-11-23T155753Z-50ea`: primary cold run of a paired acquisition · level limit 4 · 10 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -6810,7 +6885,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - For character-set checks, ttest compares the cells the test wrote with this terminal's own reference characters in the same screenshot. Only decisive comparisons that agree with the pinned font are scored.
 - This run was limited to what a genuine DEC Level 4 terminal can answer (--max-level 4), whatever this terminal answers beyond that.
 - Checksum readback (DECRQCRA) sums character codes, so it cannot read characters above code 255, wide characters, combining sequences, or glyphs from a translated character set (the line-drawing set reports the letter l, not ┌); checks that need those use another route or are not scored this way. Only the reply's shape and whether equal text gives equal sums are scored as behaviours; the recipe itself is calibrated, not judged.
-- Run `2026-11-22T042740Z-865a`: primary cold run of a paired acquisition · no level limit · 203 behaviours
+- Run `2026-11-22T042740Z-865a`: primary cold run of a paired acquisition · no level limit · 185 behaviours
 - device attributes (DA1): `?64;1;2;6;9;15;16;17;18;21;22;28;29c`
 - secondary device attributes (DA2): `>41;412;0c`
 - version (XTVERSION): `XTerm(412)`

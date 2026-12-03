@@ -2,7 +2,7 @@
 
 xterm, the long-standing terminal for the X Window System, set to identify itself as a DEC VT320 (decTerminalID 320), in an 80×24 window. It stands in for a real VT320, which ttest cannot run.
 
-The newest results recorded outcomes for 51 behaviours: 36 pass, 15 unobservable.
+The newest results recorded outcomes for 51 behaviours: 51 pass.
 
 <sub>Verification of the rules themselves: 51 awaiting re-verification.</sub>
 
@@ -37,24 +37,24 @@ This card covers all 51 behaviours in [ECMA-48 Control Functions for Coded Chara
 | ✅ pass | [Moving the cursor down (second form)](#ecma-48-cursor-vpr-moves-cursor-down) | The standard has a second code for moving the cursor down a given number of rows in the same column. |
 | ✅ pass | [Jumping forward several tab stops at once](#ecma-48-cursor-cht-moves-to-later-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter. |
 | ✅ pass | [Jumping back to an earlier tab stop](#ecma-48-cursor-cbt-moves-to-earlier-tab-stop) | Tab stops are columns the terminal remembers, like the stops on a typewriter. |
-| ❔ unobservable | [Opening a gap in a row](#ecma-48-edit-ich-inserts-blank-characters) | A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right. |
-| ❔ unobservable | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
-| ❔ unobservable | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. |
-| ❔ unobservable | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. |
-| ❔ unobservable | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
-| ❔ unobservable | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. |
-| ❔ unobservable | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. |
-| ❔ unobservable | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step. |
-| ❔ unobservable | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. |
-| ❔ unobservable | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. |
-| ❔ unobservable | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row. |
-| ❔ unobservable | [Blanking out a few characters](#ecma-48-erase-ech-erases-characters-at-cursor) | A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. |
+| ✅ pass | [Opening a gap in a row](#ecma-48-edit-ich-inserts-blank-characters) | A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right. |
+| ✅ pass | [Deleting characters from a row](#ecma-48-edit-dch-deletes-characters) | A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. |
+| ✅ pass | [Inserting blank rows](#ecma-48-edit-il-inserts-blank-lines) | A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. |
+| ✅ pass | [Deleting rows](#ecma-48-edit-dl-deletes-lines) | A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. |
+| ✅ pass | [Typing in insert mode](#ecma-48-edit-irm-inserts-written-characters) | A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. |
+| ✅ pass | [Erasing from the cursor to the end of the screen](#ecma-48-erase-ed-zero-erases-to-end-of-screen) | A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. |
+| ✅ pass | [Erasing from the top of the screen to the cursor](#ecma-48-erase-ed-one-erases-from-start-of-screen) | A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. |
+| ✅ pass | [Clearing the whole screen](#ecma-48-erase-ed-two-erases-whole-screen) | A program can wipe the entire screen in one step. |
+| ✅ pass | [Erasing from the cursor to the end of the row](#ecma-48-erase-el-zero-erases-to-end-of-line) | A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. |
+| ✅ pass | [Erasing from the start of the row to the cursor](#ecma-48-erase-el-one-erases-from-start-of-line) | A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. |
+| ✅ pass | [Erasing the whole row](#ecma-48-erase-el-two-erases-whole-line) | A program can wipe the entire row the cursor is on without touching any other row. |
+| ✅ pass | [Blanking out a few characters](#ecma-48-erase-ech-erases-characters-at-cursor) | A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. |
 | ✅ pass | [Asking the terminal where the cursor is](#ecma-48-reports-cpr-reply) | A program can ask the terminal where the cursor is, and the terminal answers with a short coded reply giving the row and column, which reaches the program as if it had been typed. |
 | ✅ pass | [Asking the terminal what kind of device it is](#ecma-48-reports-da-request-answered) | A program can ask the terminal to identify itself, and the terminal answers with a short coded reply describing what kind of device it is. |
 | ✅ pass | [Asking the terminal whether it is working](#ecma-48-reports-dsr-five-answered-with-status) | A program can ask the terminal whether it is in working order, and the terminal answers with a short coded reply, normally meaning "ready, nothing wrong". |
-| ❔ unobservable | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. |
-| ❔ unobservable | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
-| ❔ unobservable | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
+| ✅ pass | [Scrolling the screen content up](#ecma-48-scroll-su-moves-content-up) | A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. |
+| ✅ pass | [Scrolling the screen content down](#ecma-48-scroll-sd-moves-content-down) | A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. |
+| ✅ pass | [Scrolling the content leaves the cursor where it was](#ecma-48-scroll-su-sd-leave-cursor-in-place) | When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. |
 | ✅ pass | [Going to the start of the next row in one step](#ecma-48-scroll-nel-moves-to-start-of-next-line) | A program can move the cursor to the start of the next row with a single code, doing the work of a carriage return and a line feed together. |
 | ✅ pass | [Stepping the cursor up one row](#ecma-48-scroll-ri-moves-cursor-up-one-line) | A program can step the cursor up one row in the same column with a single code, the reverse of a line feed. |
 | ✅ pass | [Bold text](#ecma-48-sgr-sgr-one-selects-bold) | A program can switch on bold (or brighter) text for whatever it writes next, until it switches it off again. |
@@ -186,7 +186,11 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 **What you should see:** A rectangular frame with + corners, - along the top and bottom and | down both sides, with the sentence "This line should be inside the box" inside it, and the cursor resting in the gap of the brackets at the end of "The cursor should rest between these brackets: \[ \]". When jumps go to the wrong place the frame comes out broken or scattered, the sentence lands outside it, and the cursor sits somewhere else.
 
-![Jumping the cursor to a row and column on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/cursor/cup--demo.png)
+![Jumping the cursor to a row and column on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/6/captures/ecma-48-cursor-cup--demo.png)
+
+The picture has not been compared with an approved picture for this terminal.
+
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/cursor/cup/README.md)
 
@@ -194,9 +198,10 @@ A program can tell the terminal to move the cursor straight to a given row and c
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -532,359 +537,357 @@ Tab stops are columns the terminal remembers, like the stops on a typewriter. Th
 
 <a id="ecma-48-edit-ich-inserts-blank-characters"></a>
 
-## ❔ Opening a gap in a row
+## ✅ Opening a gap in a row
 
 A program can open a gap of blank characters at the cursor, pushing the rest of the row to the right. Editors use it when you type in the middle of a line, so that only the shifted part of the line has to move instead of being redrawn.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five blanks were inserted in front of the letter J. That row now reads ABCDEFGHI, a five-character gap, then JKLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. When insertion fails the alphabet is unbroken; when the gap opens in the wrong place or has the wrong width, the two rows no longer line up.
 
-![Opening a gap in a row on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/edit/ich-inserts-blank-characters--demo.png)
+![Opening a gap in a row on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/9/captures/ecma-48-edit-ich-inserts-blank-characters--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/ich-inserts-blank-characters/README.md)
 
-<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ❔, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ❔, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/ich-inserts-blank-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/ich-inserts-blank-characters#by-count` ✅, `ecma-48/edit/ich-inserts-blank-characters#no-parameter` ✅, `ecma-48/edit/ich-inserts-blank-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: no route: needs one of :grid, :checksum
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#by-count`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Note from test `ecma-48/edit/ich-inserts-blank-characters#no-parameter`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `ecma-48/edit/ich-inserts-blank-characters#demo`: Readback: cursor position report (CPR)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-dch-deletes-characters"></a>
 
-## ❔ Deleting characters from a row
+## ✅ Deleting characters from a row
 
 A program can delete a given number of characters at the cursor, pulling the rest of the row left to close the gap. Editors and shells use it when you press Delete or Backspace in the middle of a line.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row and five characters were deleted starting at its letter J. That row now reads ABCDEFGHI followed directly by OPQRSTUVWXYZ, exactly like the "Correct result" row above it. When deletion fails the alphabet is complete; when the wrong number of characters goes, or the gap is not closed, the two rows no longer line up.
 
-![Deleting characters from a row on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/edit/dch-deletes-characters--demo.png)
+![Deleting characters from a row on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/12/captures/ecma-48-edit-dch-deletes-characters--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/dch-deletes-characters/README.md)
 
-<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ❔, `ecma-48/edit/dch-deletes-characters#no-parameter` ❔, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/dch-deletes-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dch-deletes-characters#by-count` ✅, `ecma-48/edit/dch-deletes-characters#no-parameter` ✅, `ecma-48/edit/dch-deletes-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: no route: needs one of :grid, :checksum
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/edit/dch-deletes-characters#by-count`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Note from test `ecma-48/edit/dch-deletes-characters#no-parameter`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `ecma-48/edit/dch-deletes-characters#demo`: Readback: cursor position report (CPR)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-il-inserts-blank-lines"></a>
 
-## ❔ Inserting blank rows
+## ✅ Inserting blank rows
 
 A program can open up a given number of empty rows at the cursor's row, pushing the rows below it down. Editors and mail readers use it to make room for new lines in the middle of the screen without redrawing everything below.
 
 **What you should see:** Five numbered lines were written on rows 8 to 12 and two blank rows were inserted at row 10. Line 1 and line 2 stay on rows 8 and 9, rows 10 and 11 are empty, and lines 3, 4 and 5 now sit on rows 12, 13 and 14, each still saying the row it was written on. When insertion fails the five lines are still together on rows 8 to 12; when the wrong number of rows opens, the gap has a different height.
 
-![Inserting blank rows on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/edit/il-inserts-blank-lines--demo.png)
+![Inserting blank rows on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/15/captures/ecma-48-edit-il-inserts-blank-lines--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/il-inserts-blank-lines/README.md)
 
-<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ❔, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ❔, `ecma-48/edit/il-inserts-blank-lines#demo` ❔</sub>
+<sub>`ecma-48/edit/il-inserts-blank-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/il-inserts-blank-lines#by-count` ✅, `ecma-48/edit/il-inserts-blank-lines#no-parameter` ✅, `ecma-48/edit/il-inserts-blank-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/edit/il-inserts-blank-lines#by-count`: Readback: printed screen contents
+- Note from test `ecma-48/edit/il-inserts-blank-lines#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/edit/il-inserts-blank-lines#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-dl-deletes-lines"></a>
 
-## ❔ Deleting rows
+## ✅ Deleting rows
 
 A program can delete a given number of rows starting at the cursor's row, pulling the rows below it up and leaving empty rows at the bottom. Editors and mail readers use it to remove lines from the middle of the screen without redrawing everything below.
 
 **What you should see:** Seven numbered lines were written on rows 8 to 14 and two rows were deleted at row 10. Lines 1 and 2 stay on rows 8 and 9, lines 3 and 4 are gone, and lines 5, 6 and 7 now sit on rows 10, 11 and 12, each still saying the row it was written on; rows 13 and 14 are empty. When deletion fails, lines 3 and 4 are still there; when the wrong number of rows goes, a different line follows line 2.
 
-![Deleting rows on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/edit/dl-deletes-lines--demo.png)
+![Deleting rows on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/18/captures/ecma-48-edit-dl-deletes-lines--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/dl-deletes-lines/README.md)
 
-<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ❔, `ecma-48/edit/dl-deletes-lines#no-parameter` ❔, `ecma-48/edit/dl-deletes-lines#demo` ❔</sub>
+<sub>`ecma-48/edit/dl-deletes-lines` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/dl-deletes-lines#by-count` ✅, `ecma-48/edit/dl-deletes-lines#no-parameter` ✅, `ecma-48/edit/dl-deletes-lines#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/edit/dl-deletes-lines#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/edit/dl-deletes-lines#by-count`: Readback: printed screen contents
+- Note from test `ecma-48/edit/dl-deletes-lines#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/edit/dl-deletes-lines#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-edit-irm-inserts-written-characters"></a>
 
-## ❔ Typing in insert mode
+## ✅ Typing in insert mode
 
 A terminal can be switched between overwriting text, like a typewriter, and inserting it, where whatever is under the cursor moves right to make room. Some editors and line editors switch insert mode on so that typing in the middle of a line does not destroy the rest of it.
 
 **What you should see:** The alphabet was written on the "Terminal's result" row, insert mode was switched on, and the digits 123 were written at its letter K. That row now reads ABCDEFGHIJ123KLMNOPQRSTUVWXYZ, exactly like the "Correct result" row above it. A terminal without insert mode writes the digits over K, L and M instead, so the row shows ABCDEFGHIJ123NOPQRSTUVWXYZ and is three letters short.
 
-![Typing in insert mode on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/edit/irm-inserts-written-characters--demo.png)
+![Typing in insert mode on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/21/captures/ecma-48-edit-irm-inserts-written-characters--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *insert*: the test could not read the screen to check this
-- Test *reset-replaces*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/edit/irm-inserts-written-characters/README.md)
 
-<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ❔, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ❔, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
+<sub>`ecma-48/edit/irm-inserts-written-characters` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/edit/irm-inserts-written-characters#insert` ✅, `ecma-48/edit/irm-inserts-written-characters#reset-replaces` ✅, `ecma-48/edit/irm-inserts-written-characters#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: no route: needs one of :grid, :checksum
-- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: no route: needs one of :grid, :checksum
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/edit/irm-inserts-written-characters#insert`: Readback: screen grid read through the screen print route; Readback: printed screen contents
+- Note from test `ecma-48/edit/irm-inserts-written-characters#reset-replaces`: Readback: screen grid read through the screen print route; Readback: printed screen contents
 - Note from test `ecma-48/edit/irm-inserts-written-characters#demo`: Readback: cursor position report (CPR)
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ed-zero-erases-to-end-of-screen"></a>
 
-## ❔ Erasing from the cursor to the end of the screen
+## ✅ Erasing from the cursor to the end of the screen
 
 A program can wipe everything from the cursor position to the bottom of the screen in one step, including the character under the cursor, while everything before it stays. Full-screen programs use it to clear the rest of the screen before redrawing it.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from there to the end. Rows 5 and 6 are still full of E, row 7 keeps exactly 29 E (columns 1 to 29), and rows 8 and 9 are empty, as is everything below. When the erase fails, E is left after column 29 on row 7 or on rows 8 and 9; when it erases too much, rows 5 and 6 or the start of row 7 are missing letters.
 
-![Erasing from the cursor to the end of the screen on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/erase/ed-zero-erases-to-end-of-screen--demo.png)
+![Erasing from the cursor to the end of the screen on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/24/captures/ecma-48-erase-ed-zero-erases-to-end-of-screen--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *zero-parameter*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/ed-zero-erases-to-end-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ❔, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-zero-erases-to-end-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` ✅, `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/erase/ed-zero-erases-to-end-of-screen#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ed-one-erases-from-start-of-screen"></a>
 
-## ❔ Erasing from the top of the screen to the cursor
+## ✅ Erasing from the top of the screen to the cursor
 
 A program can wipe everything from the top-left corner of the screen up to the cursor, including the character under the cursor, while everything after it stays. It is the mirror image of erasing to the end of the screen.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the screen was erased from the top down to that position; the explanations were written afterwards. Rows 5 and 6 are empty, row 7 starts with 30 blanks followed by 30 E, and rows 8 and 9 are still full of E. When the erase fails, E is left on rows 5 and 6 or in the first 30 columns of row 7; when it erases too much, letters are missing from column 31 on row 7 or from rows 8 and 9.
 
-![Erasing from the top of the screen to the cursor on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/erase/ed-one-erases-from-start-of-screen--demo.png)
+![Erasing from the top of the screen to the cursor on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/26/captures/ecma-48-erase-ed-one-erases-from-start-of-screen--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *erases-before*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/ed-one-erases-from-start-of-screen/README.md)
 
-<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ❔, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-one-erases-from-start-of-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` ✅, `ecma-48/erase/ed-one-erases-from-start-of-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before`: Readback: printed screen contents
+- Note from test `ecma-48/erase/ed-one-erases-from-start-of-screen#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ed-two-erases-whole-screen"></a>
 
-## ❔ Clearing the whole screen
+## ✅ Clearing the whole screen
 
 A program can wipe the entire screen in one step. This is what the clear command and full-screen programs do when they start, so that they draw on an empty screen.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and the whole screen was erased; the explanations were written afterwards. No E remains anywhere. When the erase fails or stops short, rows of E (or parts of them) are still visible.
 
-![Clearing the whole screen on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/erase/ed-two-erases-whole-screen--demo.png)
+![Clearing the whole screen on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/28/captures/ecma-48-erase-ed-two-erases-whole-screen--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *erases-all*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/ed-two-erases-whole-screen/README.md)
 
-<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ❔, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
+<sub>`ecma-48/erase/ed-two-erases-whole-screen` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ed-two-erases-whole-screen#erases-all` ✅, `ecma-48/erase/ed-two-erases-whole-screen#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/erase/ed-two-erases-whole-screen#erases-all`: Readback: printed screen contents
+- Note from test `ecma-48/erase/ed-two-erases-whole-screen#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-el-zero-erases-to-end-of-line"></a>
 
-## ❔ Erasing from the cursor to the end of the row
+## ✅ Erasing from the cursor to the end of the row
 
 A program can wipe the rest of the row from the cursor onwards, including the character under the cursor, without touching other rows. Shells and editors use it constantly to clear what is left of a line after rewriting its start.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from there to its end. Row 7 keeps exactly 29 E (columns 1 to 29); rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still runs to column 60; when it erases too much, other rows or the start of row 7 lose letters.
 
-![Erasing from the cursor to the end of the row on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/erase/el-zero-erases-to-end-of-line--demo.png)
+![Erasing from the cursor to the end of the row on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/31/captures/ecma-48-erase-el-zero-erases-to-end-of-line--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *zero-parameter*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/el-zero-erases-to-end-of-line/README.md)
 
-<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ❔, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-zero-erases-to-end-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` ✅, `ecma-48/erase/el-zero-erases-to-end-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/erase/el-zero-erases-to-end-of-line#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-el-one-erases-from-start-of-line"></a>
 
-## ❔ Erasing from the start of the row to the cursor
+## ✅ Erasing from the start of the row to the cursor
 
 A program can wipe the start of the row up to the cursor, including the character under the cursor, while the rest of the row and the other rows stay. It is the mirror image of erasing to the end of the row.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that row was erased from its start to the cursor. Row 7 shows 30 blanks followed by 30 E; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still starts with E; when it erases too much, letters are missing after column 30 or from other rows.
 
-![Erasing from the start of the row to the cursor on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/erase/el-one-erases-from-start-of-line--demo.png)
+![Erasing from the start of the row to the cursor on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/33/captures/ecma-48-erase-el-one-erases-from-start-of-line--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *erases-before*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/el-one-erases-from-start-of-line/README.md)
 
-<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ❔, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-one-erases-from-start-of-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` ✅, `ecma-48/erase/el-one-erases-from-start-of-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#erases-before`: Readback: printed screen contents
+- Note from test `ecma-48/erase/el-one-erases-from-start-of-line#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-el-two-erases-whole-line"></a>
 
-## ❔ Erasing the whole row
+## ✅ Erasing the whole row
 
 A program can wipe the entire row the cursor is on without touching any other row. Programs that update a status line or a progress bar in place use it to clear the old text first.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, the cursor was put on row 7, column 30, and that whole row was erased. Row 7 is empty; rows 5, 6, 8 and 9 are still full of E. When the erase fails, row 7 still shows E (all of it, or one side of column 30); when it erases too much, other rows lose letters.
 
-![Erasing the whole row on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/erase/el-two-erases-whole-line--demo.png)
+![Erasing the whole row on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/35/captures/ecma-48-erase-el-two-erases-whole-line--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *erases-line*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/el-two-erases-whole-line/README.md)
 
-<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ❔, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
+<sub>`ecma-48/erase/el-two-erases-whole-line` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/el-two-erases-whole-line#erases-line` ✅, `ecma-48/erase/el-two-erases-whole-line#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/erase/el-two-erases-whole-line#erases-line`: Readback: printed screen contents
+- Note from test `ecma-48/erase/el-two-erases-whole-line#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-erase-ech-erases-characters-at-cursor"></a>
 
-## ❔ Blanking out a few characters
+## ✅ Blanking out a few characters
 
 A program can blank out a given number of characters from the cursor onwards, without moving the rest of the row. Editors and screen libraries use it to clear a short field quickly instead of printing spaces over it.
 
 **What you should see:** Rows 5 to 9 were filled with the letter E, and on row 7 ten characters were erased starting at column 20. Row 7 shows 19 E, a gap of 10 blanks, then the remaining 31 E, which have not moved; the other rows are complete. When erasing fails, row 7 has no gap; when the gap has the wrong width, the E after it start in the wrong place or the letters after the gap have moved left.
 
-![Blanking out a few characters on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/erase/ech-erases-characters-at-cursor--demo.png)
+![Blanking out a few characters on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/38/captures/ecma-48-erase-ech-erases-characters-at-cursor--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/erase/ech-erases-characters-at-cursor/README.md)
 
-<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ❔, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ❔, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
+<sub>`ecma-48/erase/ech-erases-characters-at-cursor` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/erase/ech-erases-characters-at-cursor#by-count` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` ✅, `ecma-48/erase/ech-erases-characters-at-cursor#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#by-count`: Readback: printed screen contents
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/erase/ech-erases-characters-at-cursor#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -896,7 +899,7 @@ A program can ask the terminal where the cursor is, and the terminal answers wit
 
 **What you should see:** The cursor was moved into the gap of the brackets on row 6 (row 6, column 20) and the terminal was asked where it is. The line "Terminal answered:" shows its reply character by character and matches the line above it, "Correct answer: ESC \[ 6 ; 2 0 R" (row 6, column 20). A different reply means the terminal reported the wrong place; "(no answer)" means it never replied.
 
-![Asking the terminal where the cursor is on xterm acting as a VT320 (test demo)](pairs/2026-11-16T201543Z-bba6/run.lisp.evidence/2026-11-16T201543Z-bba6/1/1/captures/ecma-48-reports-cpr-reply--demo.png)
+![Asking the terminal where the cursor is on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/4/captures/ecma-48-reports-cpr-reply--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
@@ -904,13 +907,13 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 [Compare with the original](../../library/ecma-48/reports/cpr-reply/README.md)
 
-<sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#demo` ✅</sub>
+<sub>`ecma-48/reports/cpr-reply` · status Awaiting re-verification (recorded: verified) · tests `ecma-48/reports/cpr-reply#answered` ✅, `ecma-48/reports/cpr-reply#home-is-one-one` ✅, `ecma-48/reports/cpr-reply#reports-position` ✅, `ecma-48/reports/cpr-reply#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T201543Z-bba6`, primary cold run of a paired acquisition, recorded 2026-11-16T20:15:43Z, level limit 3.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment ada01dd17d817e307caf2228dee607bdb7e70b35b174eb630e2266fc10a5e4fc.
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -961,95 +964,88 @@ A program can ask the terminal whether it is in working order, and the terminal 
 
 <a id="ecma-48-scroll-su-moves-content-up"></a>
 
-## ❔ Scrolling the screen content up
+## ✅ Scrolling the screen content up
 
 A program can make everything on the screen move up by a given number of rows, as if the page were pushed up: the top rows disappear and empty rows appear at the bottom. Programs that show a scrolling log or chat in part of the screen use it to make room for new lines without moving the cursor.
 
 **What you should see:** Four lines, each saying which row it was written on (rows 10, 12, 14 and 24), were written and the screen content was then moved up 3 rows. Each line now sits 3 rows higher, next to a marker on its right that names the row it is on: row 7, 9, 11 and 21. Rows 22 to 24 are new and empty. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll in the wrong direction or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content up on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/scroll/su-moves-content-up--demo.png)
+![Scrolling the screen content up on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/41/captures/ecma-48-scroll-su-moves-content-up--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/scroll/su-moves-content-up/README.md)
 
-<sub>`ecma-48/scroll/su-moves-content-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-moves-content-up#by-count` ❔, `ecma-48/scroll/su-moves-content-up#no-parameter` ❔, `ecma-48/scroll/su-moves-content-up#demo` ❔</sub>
+<sub>`ecma-48/scroll/su-moves-content-up` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-moves-content-up#by-count` ✅, `ecma-48/scroll/su-moves-content-up#no-parameter` ✅, `ecma-48/scroll/su-moves-content-up#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/scroll/su-moves-content-up#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/scroll/su-moves-content-up#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/scroll/su-moves-content-up#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/scroll/su-moves-content-up#by-count`: Readback: printed screen contents
+- Note from test `ecma-48/scroll/su-moves-content-up#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/scroll/su-moves-content-up#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-scroll-sd-moves-content-down"></a>
 
-## ❔ Scrolling the screen content down
+## ✅ Scrolling the screen content down
 
 A program can make everything on the screen move down by a given number of rows: the bottom rows disappear and empty rows appear at the top. Pagers and editors use it when you scroll back towards the start of a file, so that only the new top rows have to be drawn.
 
 **What you should see:** Four lines, each saying which row it was written on (rows 5, 7, 9 and 23), were written and the screen content was then moved down 3 rows. The first three lines now sit 3 rows lower, next to markers on their right naming rows 8, 10 and 12; the line written on row 23 was pushed off the bottom and is gone. When scrolling fails, the lines stay where they were written and do not line up with the markers; a scroll the wrong way or by the wrong amount leaves them next to blank space.
 
-![Scrolling the screen content down on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/scroll/sd-moves-content-down--demo.png)
+![Scrolling the screen content down on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/44/captures/ecma-48-scroll-sd-moves-content-down--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *by-count*: the test could not read the screen to check this
-- Test *no-parameter*: the test could not read the screen to check this
-- Test *demo*: the test could not read the screen to check this
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/scroll/sd-moves-content-down/README.md)
 
-<sub>`ecma-48/scroll/sd-moves-content-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/sd-moves-content-down#by-count` ❔, `ecma-48/scroll/sd-moves-content-down#no-parameter` ❔, `ecma-48/scroll/sd-moves-content-down#demo` ❔</sub>
+<sub>`ecma-48/scroll/sd-moves-content-down` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/sd-moves-content-down#by-count` ✅, `ecma-48/scroll/sd-moves-content-down#no-parameter` ✅, `ecma-48/scroll/sd-moves-content-down#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
-- Note from test `ecma-48/scroll/sd-moves-content-down#by-count`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/scroll/sd-moves-content-down#no-parameter`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
-- Note from test `ecma-48/scroll/sd-moves-content-down#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Note from test `ecma-48/scroll/sd-moves-content-down#by-count`: Readback: printed screen contents
+- Note from test `ecma-48/scroll/sd-moves-content-down#no-parameter`: Readback: printed screen contents
+- Note from test `ecma-48/scroll/sd-moves-content-down#demo`: Readback: printed screen contents
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="ecma-48-scroll-su-sd-leave-cursor-in-place"></a>
 
-## ❔ Scrolling the content leaves the cursor where it was
+## ✅ Scrolling the content leaves the cursor where it was
 
 When a program moves the screen content up or down, the cursor stays at the same row and column on the screen; only the text moves under it. Programs rely on this to keep writing at the place they expect after scrolling part of the display.
 
 **What you should see:** The cursor was put on row 12, column 40, the content was moved up 5 rows, and the terminal was asked where the cursor is: the line "Terminal answered:" matches "Correct answer: row 12, column 40". Then the content was moved up 3 and down 3 rows and an X was written at the cursor; the X sits between the brackets, which were drawn afterwards around row 12, column 40. When the scroll drags the cursor along, the answer names another row and the X lands above or below the brackets.
 
-![Scrolling the content leaves the cursor where it was on xterm acting as a VT320 (test demo)](run-2026-11-16T013407Z.lisp.evidence/ecma-48/scroll/su-sd-leave-cursor-in-place--demo.png)
+![Scrolling the content leaves the cursor where it was on xterm acting as a VT320 (test demo)](pairs/2026-12-02T233321Z-8e77/run.lisp.evidence/2026-12-02T233321Z-8e77/1/47/captures/ecma-48-scroll-su-sd-leave-cursor-in-place--demo.png)
 
-**Why this could not be scored**
+The picture has not been compared with an approved picture for this terminal.
 
-It depends on [“Scrolling the screen content up”](#ecma-48-scroll-su-moves-content-up), which came out unobservable on this terminal, so its own checks could not be trusted and were not scored.
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
+This pass checks what the terminal stored and reported, not how the screen looks.
 
 [Compare with the original](../../library/ecma-48/scroll/su-sd-leave-cursor-in-place/README.md)
 
-<sub>`ecma-48/scroll/su-sd-leave-cursor-in-place` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` ❔, `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` ❔, `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` ❔</sub>
+<sub>`ecma-48/scroll/su-sd-leave-cursor-in-place` · status Awaiting re-verification (recorded: verified-provisional) · tests `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` ✅, `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` ✅, `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-16T013407Z-b1aa`, whole run, recorded 2026-11-16T01:34:07Z.
-- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Legacy capture: rendering environment unpinned.
+- Run `2026-12-02T233321Z-8e77`, primary cold run of a paired acquisition, recorded 2026-12-02T23:33:21Z.
+- Terminal `xterm-320 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 89d737fa0960cab81654e536afae80b51d5c9cd344b8b9d2420f5cf9afb3a8dd.
+- Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
@@ -1357,8 +1353,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| ecma-48 | 100% (36/36) | 70.6% (36/51) | 51 | 36 | 0 | 0 | 0 | 15 | 0 | 0 |
-| ecma-48 (own) | 100% (36/36) | 70.6% (36/51) | 51 | 36 | 0 | 0 | 0 | 15 | 0 | 0 |
+| ecma-48 | 100% (51/51) | 100% (51/51) | 51 | 51 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ecma-48 (own) | 100% (51/51) | 100% (51/51) | 51 | 51 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -1375,7 +1371,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-16T201543Z-bba6`: primary cold run of a paired acquisition · level limit 3 · 1 behaviour
+- Run `2026-12-02T233321Z-8e77`: primary cold run of a paired acquisition · no level limit · 17 behaviours
 - device attributes (DA1): `?63;1;2;6;9;15;16;17;22;28;29c`
 - secondary device attributes (DA2): `>24;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -1386,14 +1382,14 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:answered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `3`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, so mode checks were read back directly.
 - The terminal answers DECRQSS, so setting checks were read back directly.
 - The terminal answers DECRQPSR, so cursor-state and tab-stop checks were read back directly.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 3 terminal can answer (--max-level 3), whatever this terminal answers beyond that.
-- Run `2026-11-16T013407Z-b1aa`: whole run · no level limit · 50 behaviours
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
+- Run `2026-11-16T013407Z-b1aa`: whole run · no level limit · 34 behaviours
 - device attributes (DA1): `?63;1;2;6;9;15;16;17;22;28;29c`
 - secondary device attributes (DA2): `>24;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -1416,6 +1412,38 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 The ratchet compares recorded outcomes, not just terminal defects. An unobservable case can differ from its expected outcome because a prerequisite failed; a missing case was not in this selection. Neither is a measured change in terminal behaviour.
 
-No mismatches.
+| test | expected | got |
+|---|---|---|
+| `ecma-48/edit/ich-inserts-blank-characters#by-count` | unobservable | pass |
+| `ecma-48/edit/ich-inserts-blank-characters#no-parameter` | unobservable | pass |
+| `ecma-48/edit/dch-deletes-characters#by-count` | unobservable | pass |
+| `ecma-48/edit/dch-deletes-characters#no-parameter` | unobservable | pass |
+| `ecma-48/edit/il-inserts-blank-lines#by-count` | unobservable | pass |
+| `ecma-48/edit/il-inserts-blank-lines#no-parameter` | unobservable | pass |
+| `ecma-48/edit/il-inserts-blank-lines#demo` | unobservable | pass |
+| `ecma-48/edit/dl-deletes-lines#by-count` | unobservable | pass |
+| `ecma-48/edit/dl-deletes-lines#no-parameter` | unobservable | pass |
+| `ecma-48/edit/dl-deletes-lines#demo` | unobservable | pass |
+| `ecma-48/edit/irm-inserts-written-characters#insert` | unobservable | pass |
+| `ecma-48/edit/irm-inserts-written-characters#reset-replaces` | unobservable | pass |
+| `ecma-48/erase/ed-zero-erases-to-end-of-screen#no-parameter` | unobservable | pass |
+| `ecma-48/erase/ed-zero-erases-to-end-of-screen#zero-parameter` | unobservable | pass |
+| `ecma-48/erase/ed-one-erases-from-start-of-screen#erases-before` | unobservable | pass |
+| `ecma-48/erase/ed-two-erases-whole-screen#erases-all` | unobservable | pass |
+| `ecma-48/erase/el-zero-erases-to-end-of-line#no-parameter` | unobservable | pass |
+| `ecma-48/erase/el-zero-erases-to-end-of-line#zero-parameter` | unobservable | pass |
+| `ecma-48/erase/el-one-erases-from-start-of-line#erases-before` | unobservable | pass |
+| `ecma-48/erase/el-two-erases-whole-line#erases-line` | unobservable | pass |
+| `ecma-48/erase/ech-erases-characters-at-cursor#by-count` | unobservable | pass |
+| `ecma-48/erase/ech-erases-characters-at-cursor#no-parameter` | unobservable | pass |
+| `ecma-48/scroll/su-moves-content-up#by-count` | unobservable | pass |
+| `ecma-48/scroll/su-moves-content-up#no-parameter` | unobservable | pass |
+| `ecma-48/scroll/su-moves-content-up#demo` | unobservable | pass |
+| `ecma-48/scroll/sd-moves-content-down#by-count` | unobservable | pass |
+| `ecma-48/scroll/sd-moves-content-down#no-parameter` | unobservable | pass |
+| `ecma-48/scroll/sd-moves-content-down#demo` | unobservable | pass |
+| `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-up` | unobservable | pass |
+| `ecma-48/scroll/su-sd-leave-cursor-in-place#scroll-down` | unobservable | pass |
+| `ecma-48/scroll/su-sd-leave-cursor-in-place#demo` | unobservable | pass |
 
 Prerequisite-blocked: 0. These cases did not execute; they are neither passes nor measured terminal failures.

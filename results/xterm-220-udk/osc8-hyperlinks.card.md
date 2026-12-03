@@ -2,7 +2,7 @@
 
 xterm identifying as a VT220 with its VT220 keyboard compatibility selected. Programs can load text into a shifted function key, then read that text when the key is pressed. This is a modern stand-in, not DEC firmware.
 
-The newest results recorded outcomes for 5 behaviours: 5 unobservable.
+The newest results recorded outcomes for 5 behaviours: 1 pass, 4 unsupported.
 
 <sub>Verification of the rules themselves: 5 draft.</sub>
 
@@ -16,168 +16,165 @@ This card covers all 5 behaviours in [OSC 8 hyperlinks](../../library/README.md#
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X. |
-| ❔ unobservable | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting. |
-| ❔ unobservable | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it. |
-| ❔ unobservable | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. |
-| ❔ unobservable | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C. |
+| 🚫 unsupported | [Closing a link twice leaves ordinary text](#osc8-hyperlinks-cells-close-already-closed) | The demo closes the link setting twice, then prints X. |
+| 🚫 unsupported | [Switching directly to a different link](#osc8-hyperlinks-cells-direct-switch-changes-target) | The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting. |
+| 🚫 unsupported | [A link stops before the next letter](#osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor) | The demo prints a linked A, closes the link setting, and prints B immediately next to it. |
+| 🚫 unsupported | [Replacing a letter removes its old link](#osc8-hyperlinks-cells-overwrite-clears-link) | The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. |
+| ✅ pass | [Link instructions stay invisible](#osc8-hyperlinks-parser-st-keeps-control-text-invisible) | The demo writes A, asks for a link on B, then closes the link setting and writes C. |
 
 <a id="osc8-hyperlinks-cells-close-already-closed"></a>
 
-## ❔ Closing a link twice leaves ordinary text
+## 🚫 Closing a link twice leaves ordinary text
 
 The demo closes the link setting twice, then prints X. X should be ordinary text, with no stored destination.
 
 **What you should see:** Row 6 contains X. The expected line says that X has no link. A library cell readback checks that invisible property; a window picture cannot prove it.
 
-![Closing a link twice leaves ordinary text on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133848Z-7f8b/run.lisp.evidence/2026-11-18T133848Z-7f8b/1/1/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
+![Closing a link twice leaves ordinary text on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-02T224034Z-9222/run.lisp.evidence/2026-12-02T224034Z-9222/1/2/captures/osc8-hyperlinks-cells-close-already-closed--demo.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the link attached to the cell
+- Test *scored*: this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (xterm 412, misc.c:do\_osc has no OSC 8 selector) and saw the terminal answer a question sent straight after the link request, so the request did reach it
+- Test *demo*: this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (xterm 412, misc.c:do\_osc has no OSC 8 selector) and saw the terminal answer a question sent straight after the link request, so the request did reach it
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/close-already-closed/README.md)
 
-<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/close-already-closed` · status draft · tests `osc8-hyperlinks/cells/close-already-closed#scored` 🚫, `osc8-hyperlinks/cells/close-already-closed#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T133848Z-7f8b`, primary cold run of a paired acquisition, recorded 2026-11-18T13:38:48Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a4c62a4823451fc1cd2045c52ccea837865a6c99fb9adafc2fe28e9f3346fc5e.
-- Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-02T224034Z-9222`, primary cold run of a paired acquisition, recorded 2026-12-02T22:40:34Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0e7910e7dc12ed793e17186a69a9b8e8a87d4eb361a30d284accd9138c371ea7.
+- Note from test `osc8-hyperlinks/cells/close-already-closed#scored`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
+- Note from test `osc8-hyperlinks/cells/close-already-closed#demo`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-direct-switch-changes-target"></a>
 
-## ❔ Switching directly to a different link
+## 🚫 Switching directly to a different link
 
 The demo prints A with one destination, changes directly to a second destination and prints B, then closes the link setting.
 
 **What you should see:** Row 6 contains AB. The expected lines list a different reserved destination for each letter. Cell URI readback checks the difference; identical-looking letters in a screenshot do not prove it.
 
-![Switching directly to a different link on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T133937Z-a402/run.lisp.evidence/2026-11-18T133937Z-a402/1/1/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
+![Switching directly to a different link on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-02T224034Z-9222/run.lisp.evidence/2026-12-02T224034Z-9222/1/4/captures/osc8-hyperlinks-cells-direct-switch-changes-target--demo.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the link attached to the cell
+- Test *scored*: this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (xterm 412, misc.c:do\_osc has no OSC 8 selector) and saw the terminal answer a question sent straight after the link request, so the request did reach it
+- Test *demo*: this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (xterm 412, misc.c:do\_osc has no OSC 8 selector) and saw the terminal answer a question sent straight after the link request, so the request did reach it
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/direct-switch-changes-target/README.md)
 
-<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/direct-switch-changes-target` · status draft · tests `osc8-hyperlinks/cells/direct-switch-changes-target#scored` 🚫, `osc8-hyperlinks/cells/direct-switch-changes-target#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T133937Z-a402`, primary cold run of a paired acquisition, recorded 2026-11-18T13:39:37Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a4c62a4823451fc1cd2045c52ccea837865a6c99fb9adafc2fe28e9f3346fc5e.
-- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-02T224034Z-9222`, primary cold run of a paired acquisition, recorded 2026-12-02T22:40:34Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0e7910e7dc12ed793e17186a69a9b8e8a87d4eb361a30d284accd9138c371ea7.
+- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#scored`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
+- Note from test `osc8-hyperlinks/cells/direct-switch-changes-target#demo`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor"></a>
 
-## ❔ A link stops before the next letter
+## 🚫 A link stops before the next letter
 
 The demo prints a linked A, closes the link setting, and prints B immediately next to it. A points to the reserved example address and B has no link.
 
 **What you should see:** Row 6 contains AB. The expected lines name A's destination and say B has no link. Only cell URI readback, not the visible letters or their styling, checks those destinations.
 
-![A link stops before the next letter on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T134029Z-1cce/run.lisp.evidence/2026-11-18T134029Z-1cce/1/1/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
+![A link stops before the next letter on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-02T224034Z-9222/run.lisp.evidence/2026-12-02T224034Z-9222/1/6/captures/osc8-hyperlinks-cells-linked-cell-and-unlinked-neighbor--demo.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the link attached to the cell
+- Test *scored*: this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (xterm 412, misc.c:do\_osc has no OSC 8 selector) and saw the terminal answer a question sent straight after the link request, so the request did reach it
+- Test *demo*: this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (xterm 412, misc.c:do\_osc has no OSC 8 selector) and saw the terminal answer a question sent straight after the link request, so the request did reach it
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor/README.md)
 
-<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor` · status draft · tests `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored` 🚫, `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T134029Z-1cce`, primary cold run of a paired acquisition, recorded 2026-11-18T13:40:29Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a4c62a4823451fc1cd2045c52ccea837865a6c99fb9adafc2fe28e9f3346fc5e.
-- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-02T224034Z-9222`, primary cold run of a paired acquisition, recorded 2026-12-02T22:40:34Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0e7910e7dc12ed793e17186a69a9b8e8a87d4eb361a30d284accd9138c371ea7.
+- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#scored`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
+- Note from test `osc8-hyperlinks/cells/linked-cell-and-unlinked-neighbor#demo`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-cells-overwrite-clears-link"></a>
 
-## ❔ Replacing a letter removes its old link
+## 🚫 Replacing a letter removes its old link
 
 The demo paints linked AB, closes the link setting, moves back over A and replaces it with an ordinary X. B is left untouched.
 
 **What you should see:** Row 6 contains XB. X should have no link, while B still points to the expected address printed below. The library checks cell URIs; the window picture cannot establish them.
 
-![Replacing a letter removes its old link on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T134120Z-57bf/run.lisp.evidence/2026-11-18T134120Z-57bf/1/1/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
+![Replacing a letter removes its old link on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-02T224034Z-9222/run.lisp.evidence/2026-12-02T224034Z-9222/1/8/captures/osc8-hyperlinks-cells-overwrite-clears-link--demo.png)
 
-**Why this could not be scored**
+**What went wrong**
 
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the link attached to the cell
+- Test *scored*: this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (xterm 412, misc.c:do\_osc has no OSC 8 selector) and saw the terminal answer a question sent straight after the link request, so the request did reach it
+- Test *demo*: this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (xterm 412, misc.c:do\_osc has no OSC 8 selector) and saw the terminal answer a question sent straight after the link request, so the request did reach it
 
 The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/osc8-hyperlinks/cells/overwrite-clears-link/README.md)
 
-<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#demo` ❔</sub>
+<sub>`osc8-hyperlinks/cells/overwrite-clears-link` · status draft · tests `osc8-hyperlinks/cells/overwrite-clears-link#scored` 🚫, `osc8-hyperlinks/cells/overwrite-clears-link#demo` 🚫</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T134120Z-57bf`, primary cold run of a paired acquisition, recorded 2026-11-18T13:41:20Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a4c62a4823451fc1cd2045c52ccea837865a6c99fb9adafc2fe28e9f3346fc5e.
-- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: cell hyperlink metadata is unavailable
+- Run `2026-12-02T224034Z-9222`, primary cold run of a paired acquisition, recorded 2026-12-02T22:40:34Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0e7910e7dc12ed793e17186a69a9b8e8a87d4eb361a30d284accd9138c371ea7.
+- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#scored`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
+- Note from test `osc8-hyperlinks/cells/overwrite-clears-link#demo`: xterm 412, misc.c:do\_osc has no OSC 8 selector; the terminal answered the processing fence after the authored OSC 8
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
 
 <a id="osc8-hyperlinks-parser-st-keeps-control-text-invisible"></a>
 
-## ❔ Link instructions stay invisible
+## ✅ Link instructions stay invisible
 
 The demo writes A, asks for a link on B, then closes the link setting and writes C. The address and the invisible instructions must not appear as extra text, even if the terminal ignores the link request.
 
 **What you should see:** Row 6 must start with ABC followed by blank space. The expected line below also says ABC. This picture checks visible text only; it cannot show whether B has a stored link.
 
-![Link instructions stay invisible on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-11-18T134212Z-07e3/run.lisp.evidence/2026-11-18T134212Z-07e3/1/1/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
-
-**Why this could not be scored**
-
-The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against *What you should see*.
-
-- Test *demo*: the test could not read the screen to check this
+![Link instructions stay invisible on xterm with a VT220 programmable keyboard (test demo)](pairs/2026-12-02T224034Z-9222/run.lisp.evidence/2026-12-02T224034Z-9222/1/10/captures/osc8-hyperlinks-parser-st-keeps-control-text-invisible--demo.png)
 
 The picture has not been compared with an approved picture for this terminal.
 
+This pass checks what the terminal stored and reported, not how the screen looks.
+
 [Compare with the original](../../library/osc8-hyperlinks/parser/st-keeps-control-text-invisible/README.md)
 
-<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ❔</sub>
+<sub>`osc8-hyperlinks/parser/st-keeps-control-text-invisible` · status draft · tests `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored` ✅, `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo` ✅</sub>
 
 <details><summary>About this capture</summary>
 
-- Run `2026-11-18T134212Z-07e3`, primary cold run of a paired acquisition, recorded 2026-11-18T13:42:12Z, level limit 2.
-- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `uncommitted`
-- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment a4c62a4823451fc1cd2045c52ccea837865a6c99fb9adafc2fe28e9f3346fc5e.
-- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: grid assertions skipped: no route: needs one of :grid, :checksum (the backend has no grid readback)
+- Run `2026-12-02T224034Z-9222`, primary cold run of a paired acquisition, recorded 2026-12-02T22:40:34Z, level limit 2.
+- Terminal `xterm-220-udk 412` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `f361dc03ec64f66358d56dcd8ef7e69ac1274dd1`
+- Capture: XTERM; 12 pt; renderer X11 Xft; grid 24 × 80; crop 0 0 800 456; environment 0e7910e7dc12ed793e17186a69a9b8e8a87d4eb361a30d284accd9138c371ea7.
+- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#scored`: Readback: printed screen contents
+- Note from test `osc8-hyperlinks/parser/st-keeps-control-text-invisible#demo`: Readback: printed screen contents
 - Picture check for snapshot default: visual-unconfirmed (capture has no reviewed regression comparison).
 
 </details>
@@ -200,8 +197,8 @@ Statuses counted: verified, verified-provisional, awaiting-reverification, draft
 
 | row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| osc8-hyperlinks | — | 0% (0/5) | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
-| osc8-hyperlinks (own) | — | 0% (0/5) | 5 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
+| osc8-hyperlinks | — (1/5, n<10) | 100% (5/5) | 5 | 1 | 0 | 0 | 4 | 0 | 0 | 0 |
+| osc8-hyperlinks (own) | — (1/5, n<10) | 100% (5/5) | 5 | 1 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 ### Verified-only set
 
@@ -218,7 +215,7 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 
 <details><summary>About these captures</summary>
 
-- Run `2026-11-18T134212Z-07e3`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
+- Run `2026-12-02T224034Z-9222`: primary cold run of a paired acquisition · level limit 2 · 5 behaviours
 - device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
 - secondary device attributes (DA2): `>1;412;0c`
 - version (XTVERSION): `XTerm(412)`
@@ -229,84 +226,14 @@ This scorecard collects the newest result recorded for each behaviour, so its re
 - cursor and tab-stop report (DECRQPSR): `:unanswered`
 - xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
 - screen checksum (DECRQCRA): `:unanswered`
+- screen print (Media Copy): `(:calibrated :format :attributed :attributes (:bold :underline :blink :reverse :invisible) :rows 24 :dumps ("c4a77fe90b6d25f4046fd218778fa1d8069a699f717749cf6464c0230f2dbd2c" "12d4710156b73c1d7ca34bd4253663fcfe2e144d2bd0cc0a3f875e263fcaf02e"))`
 - level limit (--max-level): `2`
 - The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
 - The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
 - The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
 - The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T134120Z-57bf`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T134029Z-1cce`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T133937Z-a402`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
-- This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
-- Run `2026-11-18T133848Z-7f8b`: primary cold run of a paired acquisition · level limit 2 · 1 behaviour
-- device attributes (DA1): `?62;1;2;6;8;9;15;16;22;28;29c`
-- secondary device attributes (DA2): `>1;412;0c`
-- version (XTVERSION): `XTerm(412)`
-- screen size: 24 rows × 80 columns, found by asking the window size
-- DEC level claimed on the wire: Level 2
-- mode report (DECRQM): `:answered`
-- setting report (DECRQSS): `:answered`
-- cursor and tab-stop report (DECRQPSR): `:unanswered`
-- xterm policy (OSC 60/61): `(:allowed ("allowColorOps" "allowFontOps" "allowMouseOps" "allowTcapOps" "allowTitleOps" "allowWindowOps") :disallowed-window-ops ("GetIconTitle" "GetWinTitle" "SetXprop" "GetSelection" "SetSelection" "GetChecksum"))`
-- screen checksum (DECRQCRA): `:unanswered`
-- level limit (--max-level): `2`
-- The terminal answers cursor position reports (CPR), so cursor checks were read back directly.
-- The terminal answers DECRQM, but this run was limited to DEC Level 2, which has no such report, so mode checks used other routes or were not scored.
-- The terminal answers DECRQSS, but this run was limited to DEC Level 2, which has no such report, so setting checks used other routes or were not scored.
-- The terminal does not answer DECRQPSR, so cursor-state and tab-stop checks used other routes where a test offers one and were otherwise not scored.
-- The terminal does not answer DECRQCRA checksums, so screen contents could not be read back from it.
+- The terminal does not answer DECRQCRA checksums, so screen contents were not read back through checksums.
+- The terminal prints its screen into a private file when asked (Media Copy). On this instance ttest drew a known screen and checked that the print reproduced it exactly, then changed one cell and checked that only that cell changed. Screen contents with no direct readback were read from such prints, with bold, underline, blink, reverse and invisible. A print shows printable ASCII only; blank cells, colour and protection do not appear in it.
 - This run was limited to what a genuine DEC Level 2 terminal can answer (--max-level 2), whatever this terminal answers beyond that.
 
 </details>
