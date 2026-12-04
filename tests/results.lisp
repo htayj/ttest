@@ -875,6 +875,7 @@
            (evidence "run.lisp.evidence/dec-vt100/wrap/decawm-pending-wrap--advance.png")
            (picture (merge-pathnames (concatenate 'string "alpha/" evidence) results)))
       (t::write-run (results-sample-run) path)
+      (t::write-text-file (merge-pathnames "acquisitions.lisp" results) "")
       (t::write-text-file picture "picture bytes")
       (let ((plain (let ((t::*markdown-bundle-root* root)) (t::make-resolver :markdown '("results" "alpha")))))
         (is equal evidence (funcall plain (list :evidence "results/alpha/" evidence)))
@@ -896,3 +897,20 @@
         (is equal "dec-vt100/wrap/decawm-pending-wrap--advance.png"
             (funcall inside (list :evidence "results/alpha/" evidence)))
         (is equal "cards/media/x.png" (funcall (t::make-resolver :html '()) (list :media "x.png")))))))
+
+(define-test bulk-bundled-reads-without-read-memo :parent "results"
+  (with-results-directory (root)
+    (let* ((results (merge-pathnames "results/" root))
+           (run (results-sample-run))
+           (t::*read-memo* nil))
+      (t::write-text-file (merge-pathnames "acquisitions.lisp" results) "")
+      (dotimes (i 24)
+        (t::write-run run (merge-pathnames (format nil "alpha/run-~D.lisp" i) results)))
+      (evidence-tool results "pack" "--all" "--no-dict")
+      (evidence-tool results "materialize")
+      (let* ((start (get-internal-real-time))
+             (runs (mapcar #'t::read-run (t::run-pathnames root)))
+             (seconds (/ (- (get-internal-real-time) start) internal-time-units-per-second)))
+        (is = 24 (length runs))
+        (format t "~&24 bundled reads, no read memo: ~,3F s~%" seconds)
+        (true (< seconds 30))))))

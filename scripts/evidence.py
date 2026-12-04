@@ -524,6 +524,13 @@ def read_bundle(results, relative, dictionaries):
     return bundle
 
 
+def owned_media_path(root, relative):
+    path = root / relative
+    if (root / "media").is_symlink() or path.parent.is_symlink():
+        raise EvidenceError(f"{relative}: symlinked media store directory")
+    return path
+
+
 class MediaCheck:
     def __init__(self, results):
         self.results = results
@@ -532,7 +539,7 @@ class MediaCheck:
     def __call__(self, item):
         relative = item["media"]
         if relative not in self.seen:
-            path = self.results / relative
+            path = owned_media_path(self.results, relative)
             try:
                 mode = os.lstat(path).st_mode
             except FileNotFoundError:
@@ -630,7 +637,7 @@ def encode_unit(results, key, entries, dictionary_source):
 
 def store_media(destination, source, entries, work):
     for media, relative, digest in entries:
-        target = destination / media
+        target = owned_media_path(destination, media)
         if os.path.lexists(target):
             if not stat.S_ISREG(os.lstat(target).st_mode) or sha256_file(target) != digest:
                 raise EvidenceError(f"media store file {media} exists with different content")
@@ -898,7 +905,7 @@ def write_unit(results, bundle, work, media_root, link):
         target = staging / item["path"]
         target.parent.mkdir(parents=True, exist_ok=True)
         if item["media"]:
-            source = media_root / item["media"]
+            source = owned_media_path(media_root, item["media"])
             try:
                 if not link:
                     raise OSError
@@ -1021,8 +1028,8 @@ def command_materialize(arguments):
 
 def parse_index(results):
     path = results / "acquisitions.lisp"
-    if not path.exists():
-        return None
+    if not path.is_file() or path.is_symlink():
+        raise EvidenceError("bundled results require a regular acquisitions.lisp index")
     entries = {}
     for form in read_forms(path.read_text(encoding="utf-8"), "acquisitions.lisp"):
         if not isinstance(form, list) or not form or not isinstance(form[0], str) or isinstance(form[0], Keyword):
@@ -1039,8 +1046,6 @@ def parse_index(results):
 
 def index_errors(results, expected):
     index = parse_index(results)
-    if index is None:
-        return []
     collections = {key for key in expected if key.split("/")[1] in COLLECTIONS}
     errors = [f"indexed acquisition {key} has no bundle" for key in sorted(index.keys() - collections)]
     errors += [f"bundle {expected[key].relative} has no acquisition index entry" for key in sorted(collections - index.keys())]
@@ -1067,6 +1072,10 @@ def command_check(arguments):
     results = arguments.results
     found = scan(results)
     errors = [f"unrecognised path {item}" for item in found.unknown]
+    if arguments.snapshot:
+        errors += [f"{name} does not belong in a source snapshot" for name in sorted(found.layout & {STAMP, OWNED, LOCK, WORK})]
+        if found.units and not (results / "acquisitions.lisp").is_file():
+            errors.append("results snapshot lacks acquisitions.lisp")
     if not bundled_p(results):
         if arguments.materialized:
             errors.append("--materialized given, but results/ is in the plain layout")
@@ -1081,14 +1090,13 @@ def command_check(arguments):
     expected = {bundle.unit.key: bundle for bundle in bundles}
     referenced = {item["media"] for bundle in bundles for item in bundle.files if item["media"]}
     media_root = results / "media"
-    slice_only = arguments.reader and not (results / IGNORE).exists() and not (results / "acquisitions.lisp").exists()
-    if media_root.exists() and not slice_only:
+    if media_root.is_dir() and not media_root.is_symlink():
         listing = Scan()
         walk_files(results, "media", listing)
         errors += [f"unrecognised media store entry {item}" for item in listing.unknown]
         errors += [f"media store file {item} is not used by any bundle" for item in listing.plain if item not in referenced]
     ignore = results / IGNORE
-    if not slice_only and (not ignore.exists() or ignore.read_bytes() != IGNORE_TEXT.encode()):
+    if not ignore.is_file() or ignore.read_bytes() != IGNORE_TEXT.encode():
         errors.append(f"results/{IGNORE} is missing or differs from the bundled layout's ignore rules")
     errors += index_errors(results, expected)
     stamp = read_stamp(results)
@@ -1101,7 +1109,7 @@ def command_check(arguments):
             print(f"warning: {message}; pack it with scripts/evidence.py pack", file=sys.stderr)
         else:
             errors.append(message)
-    if stamp is None:
+    if stamp is None or arguments.snapshot:
         partial = sorted(set(found.units) & set(expected))
         errors += [f"{key} is on disk, but results/ is not materialized (interrupted materialize?)" for key in partial]
         if arguments.materialized:
@@ -1159,6 +1167,14 @@ def command_show(arguments):
     unit = unit_for_bundle(relative) if relative else None
     bundle = decode_bundle(path.read_bytes(), str(path), dictionaries, unit)
     output = sys.stdout.buffer
+    if arguments.media_paths:
+        media = MediaCheck(results)
+        for item in bundle.files:
+            if item["media"]:
+                media(item)
+        for relative in sorted(media.seen):
+            print(relative)
+        return 0
     if arguments.member is None:
         output.write(bundle.text.encode("utf-8"))
         return 0
@@ -1232,7 +1248,7 @@ def unpack_in_place(results, track):
         print("unpack: already in the plain layout")
         return 0
     with Lock(results), tempfile.TemporaryDirectory(dir=results.parent, prefix=".unpack-") as work:
-        if command_check(argparse.Namespace(results=results, reader=False, materialized=False, git=False)):
+        if command_check(argparse.Namespace(results=results, reader=False, materialized=False, git=False, snapshot=False)):
             raise EvidenceError("refusing to replace an inconsistent results tree")
         found = scan(results)
         plain = pathlib.Path(work) / "plain"
@@ -1274,12 +1290,15 @@ def main(argv=None):
     train.add_argument("--sample-bytes", type=int, default=64 * 1024 * 1024)
     commands.add_parser("materialize", help="write every bundle's files at their original paths")
     check = commands.add_parser("check", help="verify bundles, media, dictionaries, index and materialization")
+    check.add_argument("--snapshot", action="store_true", help="verify the source before extraction; reject materializer output")
     check.add_argument("--materialized", action="store_true", help="also require a complete materialization")
-    check.add_argument("--reader", action="store_true", help="allow new unindexed pairs with a warning and fileset slices")
+    check.add_argument("--reader", action="store_true", help="allow new unindexed pairs with a warning")
     check.add_argument("--git", action="store_true", help="also require bundles tracked and plain units untracked")
     show = commands.add_parser("show", help="print a bundle's manifest or one member")
     show.add_argument("bundle")
-    show.add_argument("member", nargs="?")
+    content = show.add_mutually_exclusive_group()
+    content.add_argument("member", nargs="?")
+    content.add_argument("--media-paths", action="store_true", help="list this bundle's verified media store paths")
     commands.add_parser("layout", help="print plain or bundled")
     unpack = commands.add_parser("unpack", help="write a plain tree from bundles")
     unpack.add_argument("--to")

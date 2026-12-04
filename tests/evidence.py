@@ -220,6 +220,48 @@ def test_materialize(work):
     assert f'"{LEGACY}.evidence/"' in stamp and f'"{PAIRS[0]}/"' in stamp
 
 
+def test_fileset(work):
+    plain = fixture(work / "source")
+    bundled = packed(work, plain, dictionary(work, plain))
+    run_path = f"{PAIRS[0]}/run.lisp"
+    for source in (plain, bundled):
+        sandbox = work / ("full" if source == plain else "compressed")
+        sandbox.mkdir()
+        filtered = sandbox / "input"
+        slice_results = sandbox / "results"
+        (sandbox / "scripts").symlink_to(ROOT / "scripts")
+        for name in ("acquisitions.lisp", PAIRS[0], PAIRS[0] + ".tar.zst", "bundles", "media", ".gitignore"):
+            path = source / name
+            if path.is_dir():
+                copy(path, filtered / name)
+            elif path.is_file():
+                write(filtered / name, path.read_bytes())
+        subprocess.run(["bash", str(ROOT / "scripts/prepare-evidence-fileset.sh"), str(filtered), run_path],
+                       cwd=sandbox, env=dict(os.environ, TMPDIR=str(sandbox)), check=True)
+        assert (slice_results / "acquisitions.lisp").read_text() == f'("{run_path}" :pair :ratchet)\n'
+        ok(slice_results, "check", "--snapshot")
+        ok(slice_results, "materialize")
+        if source == bundled:
+            ok(slice_results, "check", "--reader", "--materialized")
+        assert (slice_results / run_path).read_bytes() == (plain / run_path).read_bytes()
+
+
+def test_source_snapshot(work):
+    plain = fixture(work / "source")
+    source = packed(work, plain, dictionary(work, plain))
+    ok(source, "check", "--snapshot")
+    member = f"{PAIRS[0]}/run.lisp"
+    write(source / member, (plain / member).read_bytes())
+    refused(source, "not materialized", "check", "--snapshot")
+    shutil.rmtree(source / PAIRS[0])
+    ok(source, "materialize")
+    refused(source, "does not belong in a source snapshot", "check", "--snapshot")
+    (source / "acquisitions.lisp").unlink()
+    for args in [("check",), ("check", "--materialized", "--reader"), ("materialize",),
+                 ("unpack", "--to", str(work / "missing-index"))]:
+        refused(source, "require a regular acquisitions.lisp", *args)
+
+
 def damage_cases(work, source):
     module = tool_module()
     first = f"{PAIRS[0]}.tar.zst"
@@ -275,6 +317,14 @@ def damage_cases(work, source):
     store.unlink()
     refused(target, "is missing", "check")
     refused(target, "is missing", "materialize")
+
+    target = copy(source, work / "damage/shard/results")
+    shard = target / "media" / digest[:2]
+    saved = work / "damage/real-shard"
+    shard.rename(saved)
+    shard.symlink_to(saved, target_is_directory=True)
+    refused(target, "symlinked media store directory", "materialize")
+    assert not (target / PAIRS[0]).exists() and not (target / ".materialized").exists()
 
     target = case("dictionary-missing")
     (target / "bundles/dict-1").unlink()
@@ -499,9 +549,6 @@ def test_unpack_in_place(work):
 
 
 def test_unpack_tracked(work):
-    if shutil.which("git") is None:
-        print("evidence.py: unpack --track skipped, git is not on PATH")
-        return
     results = fixture(work / "git/source")
     one = packed(work / "git", results, dictionary(work / "git", results))
     plain_repository = work / "git/plain"
@@ -528,7 +575,7 @@ def test_unpack_tracked(work):
 
 def main():
     tests = [test_plain_layout, test_train_is_deterministic, test_round_trip, test_materialize, test_refusals,
-             test_interruption, test_pack_in_place, test_unpack_in_place, test_unpack_tracked]
+             test_fileset, test_source_snapshot, test_interruption, test_pack_in_place, test_unpack_in_place, test_unpack_tracked]
     for test in tests:
         with tempfile.TemporaryDirectory() as directory:
             test(Path(directory))
