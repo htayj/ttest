@@ -5,6 +5,10 @@ result-*
 *.fasl
 *.core
 _site/
+results/.materialized
+results/.materialize-owned
+results/.materialize.lock
+results/.materialize-tmp/
 roms/
 
 .claude/agents/

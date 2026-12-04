@@ -13,6 +13,7 @@
   (or (string= name "known") (uiop:string-prefix-p "known-" name)))
 
 (defun run-pathnames (root)
+  (check-materialized-results root)
   (remove-if (lambda (path)
                (or (known-file-name-p (pathname-name path))
                    (uiop:string-suffix-p (pathname-name path) ".complete")))

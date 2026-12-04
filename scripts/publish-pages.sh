@@ -73,6 +73,7 @@ fi
 work=$(mktemp -d "${TMPDIR:-/tmp}/ttest-pages.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
+python3 -I scripts/evidence.py materialize
 TTEST_SITE_COMMIT=$commit bin/ttest site --out "$work/site"
 bash scripts/check-site.sh "$work/site"
 

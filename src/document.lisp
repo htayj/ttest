@@ -139,11 +139,12 @@
            (format nil "library/~A/~@[~A/~]~A" id (and override-in (override-anchor override-in)) path)))))))
 
 (defun make-resolver (flavour from-directory)
-  (lambda (target)
-    (if (stringp target)
-        target
-        (multiple-value-bind (path anchor) (target-path target flavour)
-          (and path (relative-href from-directory path anchor))))))
+  (let ((bundled (and (eq flavour :markdown) (markdown-bundle-mapper from-directory))))
+    (lambda (target)
+      (if (stringp target)
+          target
+          (multiple-value-bind (path anchor) (target-path target flavour)
+            (and path (relative-href from-directory (if bundled (funcall bundled path) path) anchor)))))))
 
 (defun ensure-inlines (content)
   (if (or (stringp content) (inline-node-p content)) (list content) content))

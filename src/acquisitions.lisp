@@ -1,6 +1,7 @@
 (in-package #:ttest)
 
 (defun acquisition-index (root)
+  (check-materialized-results root)
   (let ((file (probe-file (merge-pathnames "results/acquisitions.lisp" root))))
     (cond (file (read-data-file file))
           ((or (directory (merge-pathnames "results/*/pairs/" root))

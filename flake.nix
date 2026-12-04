@@ -206,7 +206,7 @@
               TTEST_E2E_FONT_DIR = "${e2eFonts pkgs}/fonts";
               TTEST_E2E_GLYPH_FONTCONFIG = "${e2eGlyphFonts pkgs}/fonts-glyph.conf";
               nativeBuildInputs = [ (lispFor pkgs) pkgs.ripgrep pkgs.python3 pkgs.fontconfig pkgs.util-linux
-                (pkgs.callPackage ./nix/e2e-glyph-raster.nix { }) ]
+                pkgs.gitMinimal pkgs.zstd (pkgs.callPackage ./nix/e2e-glyph-raster.nix { }) ]
                 ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
                   (pkgs.callPackage ./nix/e2e-supervisor.nix { })
                   (gatedSupervisor pkgs)
@@ -279,7 +279,7 @@
           let
             fileset = pkgs.lib.fileset;
             dataPagesAndMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" "json" "ack" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" "json" "ack" "zst" ]) ./.;
           in
           pkgs.runCommand "ttest-report"
             {
@@ -298,7 +298,7 @@
                   ./nix/common-term-engine-child.lisp
                   (fileset.maybeMissing ./goldens)
                   (fileset.maybeMissing ./README.md)
-                  (fileset.intersection (fileset.maybeMissing ./results) dataPagesAndMedia)
+                  (fileset.maybeMissing ./results)
                   (fileset.intersection (fileset.maybeMissing ./library) dataPagesAndMedia)
                 ];
               };
@@ -308,6 +308,9 @@
               cp -r "$src" source
               chmod -R u+w source
               cd source
+              python3 -I scripts/evidence.py check --snapshot
+              python3 -I scripts/evidence.py materialize
+              python3 -I scripts/evidence.py check
               generated="$TMPDIR/generated"
               mkdir -p "$generated/library"
               if [ -d library ]; then
@@ -352,7 +355,7 @@
           let
             fileset = pkgs.lib.fileset;
             pagesMedia = fileset.fileFilter
-              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" "json" "ack" ]) ./.;
+              (file: builtins.any file.hasExt [ "lisp" "sexp" "md" "png" "svg" "gif" "mp4" "txt" "json" "ack" "zst" ]) ./.;
           in
           pkgs.runCommand "ttest-site"
             {
@@ -371,7 +374,7 @@
                   ./nix/common-term-engine-child.lisp
                   (fileset.maybeMissing ./goldens)
                   ./scripts/check-site.sh
-                  (fileset.intersection (fileset.maybeMissing ./results) pagesMedia)
+                  (fileset.maybeMissing ./results)
                   (fileset.intersection (fileset.maybeMissing ./library) pagesMedia)
                 ];
               };
@@ -382,6 +385,8 @@
               cp -r "$src" source
               chmod -R u+w source
               cd source
+              python3 -I scripts/evidence.py check --snapshot
+              python3 -I scripts/evidence.py materialize
               sbcl --dynamic-space-size 6GB --script bin/ttest site --out "$TMPDIR/site"
               sbcl --dynamic-space-size 6GB --script bin/ttest site --out "$TMPDIR/again" > /dev/null
               diff -r "$TMPDIR/site" "$TMPDIR/again" || {
@@ -413,9 +418,14 @@
                   ./subjects
                   ./third_party/unicode
                   ./scripts
+                  ./results/acquisitions.lisp
+                  (pkgs.lib.fileset.maybeMissing ./results/.gitignore)
                   ./results/ghostty-vt/known-dec-vt102.lisp
                   ./results/ghostty-vt/known-ecma-48.lisp
-                  ./results/kitty/pairs/2026-11-27T193718Z-e0bf
+                  (pkgs.lib.fileset.maybeMissing ./results/kitty/pairs/2026-11-27T193718Z-e0bf)
+                  (pkgs.lib.fileset.maybeMissing ./results/kitty/pairs/2026-11-27T193718Z-e0bf.tar.zst)
+                  (pkgs.lib.fileset.maybeMissing ./results/media)
+                  (pkgs.lib.fileset.maybeMissing ./results/bundles)
                 ];
               };
             } // ghosttyVtEnv pkgs // {
@@ -428,6 +438,10 @@
               cp -r "$src" source
               chmod -R u+w source
               cd source
+              mv results "$TMPDIR/input-results"
+              bash scripts/prepare-evidence-fileset.sh "$TMPDIR/input-results" kitty/pairs/2026-11-27T193718Z-e0bf/run.lisp
+              python3 -I scripts/evidence.py check --snapshot
+              python3 -I scripts/evidence.py materialize
               sbcl --noinform --non-interactive \
                 --eval '(require :asdf)' \
                 --eval '(asdf:load-asd (truename "ttest.asd"))' \

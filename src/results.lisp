@@ -1135,7 +1135,166 @@
         (setf (getf pins key) (memo-intern (getf pins key) (read-memo-pin-lists *read-memo*)))))
     run))
 
+(define-condition results-not-materialized (ttest-error) ())
+
+(defparameter *evidence-reserved-directories* '("media" "bundles" "matrix" "keyboard-rosters"))
+
+(defparameter *evidence-media-types* '("png" "gif" "svg" "mp4" "webm" "jpg" "jpeg" "txt"))
+
+(defvar *results-layouts* (make-hash-table :test 'equal))
+
+(defvar *results-markers* (make-hash-table :test 'equal))
+
+(defvar *materialized-results* (make-hash-table :test 'eq :weakness :key))
+
+(defvar *markdown-bundle-root* nil)
+
+(defun evidence-hidden-name-p (name)
+  (or (zerop (length name)) (char= #\. (char name 0))))
+
+(defun evidence-bundle-name-p (name)
+  (and (not (evidence-hidden-name-p name)) (uiop:string-suffix-p name ".tar.zst")))
+
+(defun results-entry (results relative)
+  (merge-pathnames (uiop:parse-unix-namestring relative) results))
+
+(defun legacy-run-name-p (name)
+  (and (uiop:string-suffix-p name ".lisp") (< 5 (length name))
+       (not (or (string= name "known.lisp") (uiop:string-prefix-p "known-" name)
+                (uiop:string-suffix-p name ".complete.lisp")))))
+
+(defun evidence-unit-bundle (parts)
+  (destructuring-bind (&optional subject second &rest more) parts
+    (let ((stem (and second (uiop:string-suffix-p second ".lisp.evidence")
+                     (subseq second 0 (- (length second) (length ".evidence"))))))
+      (cond ((or (null second) (member subject *evidence-reserved-directories* :test #'string=)) nil)
+            ((and (member second '("pairs" "references") :test #'string=) (rest more))
+             (format nil "~A/~A/~A.tar.zst" subject second (first more)))
+            ((and (member second '("aborts" "width") :test #'string=) more)
+             (format nil "~A/~A.tar.zst" subject second))
+            ((and (null more) (legacy-run-name-p second))
+             (format nil "~A/~A.tar.zst" subject second))
+            ((and more stem (legacy-run-name-p stem))
+             (format nil "~A/~A.tar.zst" subject stem))))))
+
+(defun evidence-layout-files (results)
+  (let ((files '()))
+    (flet ((collect (directory prefix test)
+             (dolist (path (uiop:directory-files directory))
+               (let ((name (file-namestring path)))
+                 (when (funcall test name)
+                   (push (cons (concatenate 'string prefix name) path) files))))))
+      (dolist (directory (uiop:subdirectories results))
+        (let ((name (car (last (pathname-directory directory)))))
+          (cond ((evidence-hidden-name-p name))
+                ((string= name "bundles")
+                 (collect directory "bundles/" (lambda (file) (not (evidence-hidden-name-p file)))))
+                ((member name *evidence-reserved-directories* :test #'string=))
+                (t (collect directory (format nil "~A/" name) #'evidence-bundle-name-p)
+                   (dolist (collection '("pairs" "references"))
+                     (let ((nested (merge-pathnames (format nil "~A/" collection) directory)))
+                       (when (uiop:directory-exists-p nested)
+                         (collect nested (format nil "~A/~A/" name collection) #'evidence-bundle-name-p)))))))))
+    (sort files #'string< :key #'car)))
+
+(defun evidence-layout-digest (files)
+  (sha256-octets
+   (sb-ext:string-to-octets
+    (with-output-to-string (stream)
+      (loop for (relative . path) in files
+            do (format stream "~A~C~A~C" relative #\Tab (media-sha256 path) #\Newline)))
+    :external-format :utf-8)))
+
+(defun results-marker-names (results)
+  (let ((directory (pathname-directory results)))
+    (or (gethash directory *results-markers*)
+        (setf (gethash (copy-list directory) *results-markers*)
+              (mapcar (lambda (relative) (uiop:native-namestring (results-entry results relative)))
+                      '(".materialized" ".materialize-owned" "media/" "bundles/" ".materialize.lock"))))))
+
+(defun results-marker-present-p (name)
+  (handler-case (progn (sb-posix:stat name) t)
+    (sb-posix:syscall-error () nil)))
+
+(defun results-layout (results)
+  (let* ((results (if (eq :absolute (first (pathname-directory results))) results (merge-pathnames results)))
+         (directory (pathname-directory results)))
+    (cond ((some #'results-marker-present-p (results-marker-names results)) :bundled)
+          ((eq :plain (gethash directory *results-layouts*)) :plain)
+          ((not (uiop:directory-exists-p results)) :absent)
+          ((evidence-layout-files results) :bundled)
+          (t (setf (gethash (copy-list directory) *results-layouts*) :plain)))))
+
+(defun materialization-refused (results control &rest arguments)
+  (error 'results-not-materialized
+         :message (format nil "~A holds evidence bundles, but ~?; run scripts/evidence.py materialize"
+                          (uiop:native-namestring results) control arguments)))
+
+(defun verify-materialized-results (results)
+  (multiple-value-bind (output diagnostics status)
+      (uiop:run-program (list "python3" "-IB" (namestring (merge-pathnames "scripts/evidence.py" (system-root)))
+                              "--results" (uiop:native-namestring results) "check" "--materialized" "--reader")
+                        :output :string :error-output :string :ignore-error-status t)
+    (declare (ignore output))
+    (unless (zerop status) (materialization-refused results "verification failed: ~A" diagnostics))
+    (write-string diagnostics *error-output*)))
+
+(defun check-materialized-directory (results)
+  (when (eq :bundled (results-layout results))
+    (let* ((key (uiop:native-namestring (merge-pathnames results)))
+           (stamp (results-entry results ".materialized"))
+           (identity (memo-file-identity stamp))
+           (cache (and *read-memo* (or (gethash *read-memo* *materialized-results*)
+                                       (setf (gethash *read-memo* *materialized-results*) (make-hash-table :test 'equal))))))
+      (unless identity (materialization-refused results "the materialization stamp is missing"))
+      (unless (and cache (equal identity (gethash key cache)))
+        (verify-materialized-results results)
+        (unless (equal identity (memo-file-identity stamp))
+          (materialization-refused results "the stamp changed during verification"))
+        (when cache (setf (gethash key cache) identity)))))
+  nil)
+
+(defun check-materialized-results (root)
+  (when root (check-materialized-directory (merge-pathnames "results/" root)))
+  nil)
+
+(defun check-materialized-results-for (pathname)
+  (let* ((pathname (if (eq :absolute (first (pathname-directory pathname))) pathname (merge-pathnames pathname)))
+         (directory (pathname-directory pathname))
+         (position (and (eq :absolute (first directory)) (position "results" directory :test #'equal :from-end t))))
+    (when position
+      (check-materialized-directory
+       (make-pathname :directory (subseq directory 0 (1+ position)) :name nil :type nil :version nil :defaults pathname))))
+  nil)
+
+(defun evidence-media-path (path file)
+  (let* ((name (subseq path (1+ (or (position #\/ path :from-end t) -1))))
+         (dot (position #\. name :from-end t))
+         (type (and dot (plusp dot) (string-downcase (subseq name (1+ dot))))))
+    (when (and (member type *evidence-media-types* :test #'equal)
+               (not (uiop:string-suffix-p (string-downcase name) ".card.txt")))
+      (let ((sha256 (media-sha256 file)))
+        (format nil "media/~A/~A.~A" (subseq sha256 0 2) sha256 type)))))
+
+(defun bundled-markdown-path (root path)
+  (let* ((parts (split-path path))
+         (results (merge-pathnames "results/" root))
+         (bundle (and (equal "results" (first parts)) (evidence-unit-bundle (rest parts)))))
+    (if (and bundle (probe-file (results-entry results bundle)))
+        (let* ((file (probe-file (merge-pathnames (uiop:parse-unix-namestring path) root)))
+               (media (and file (not (uiop:directory-pathname-p file)) (evidence-media-path path file))))
+          (concatenate 'string "results/" (if (and media (probe-file (results-entry results media))) media bundle)))
+        path)))
+
+(defun markdown-bundle-mapper (from-directory)
+  (let ((root (or *markdown-bundle-root* (system-root))))
+    (unless (and (consp from-directory) (equal "results" (first from-directory))
+                 (evidence-unit-bundle (append (rest from-directory) (list "page"))))
+      (when (eq :bundled (results-layout (merge-pathnames "results/" root)))
+        (lambda (path) (bundled-markdown-path root path))))))
+
 (defun read-run (pathname)
+  (check-materialized-results-for pathname)
   (let ((run (if *read-memo*
                  (copy-read-value (memo-file-value (read-memo-runs *read-memo*) pathname
                                                    (lambda () (private-run-snapshot pathname))))
