@@ -301,7 +301,7 @@ pathlib.Path(out + '.card.txt').write_text('scorecard\n')
 def netns_mame(work, before):
     root = work / 'mame-root'
     (root / 'scripts').mkdir(parents=True)
-    for name in ('run-common.sh', 'run-mame.sh', 'e2e-dispatch.py'):
+    for name in ('run-common.sh', 'run-mame.sh', 'mame-bridge.sh', 'e2e-dispatch.py'):
         shutil.copy(ROOT / 'scripts' / name, root / 'scripts' / name)
     write_script(root / 'bin/ttest', FAKE_TTEST)
     write_script(work / 'fake-mame/bin/mame-ttest', FAKE_MAME)
@@ -409,6 +409,8 @@ def netns_outer(work):
     until(lambda: not any(net == ready['net'] for _, net, _ in own_processes()), 10)
     assert not (Path('/dev/shm') / ready['canary']).exists() and interfaces() == host_names
     receipt['mame'] = netns_mame(work, before)
+    bridge = run([HELPER, '--', 'timeout', '-k', '5', '20', 'bash', str(ROOT / 'tests/mame-bridge.sh')], check=True)
+    receipt['fixture-bridge'] = bridge.stdout.decode().splitlines()
     assert tcp_listeners() == before
     write_json(work / 'outer.json', receipt)
 

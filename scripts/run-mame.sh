@@ -87,17 +87,8 @@ fi
 
 : "${TTEST_MAME:?}"
 check_roms
-socat=${TTEST_SOCAT:?}
-work=$(mktemp -d "${TTEST_VAULT:?}/ttest-mame-$driver.XXXXXX")
-port=${TTEST_MAME_PORT:-$((20000 + RANDOM % 40000))}
-pids=()
-cleanup() {
-  for pid in "${pids[@]}"; do
-    kill "$pid" 2>/dev/null || true
-  done
-  wait 2>/dev/null || true
-}
-trap cleanup EXIT
+source "$root/scripts/mame-bridge.sh"
+mame_bridge_start "$driver"
 
 mkdir -p "$work/cfg" "$work/nvram"
 if [ "$driver" = vt52 ]; then
@@ -113,20 +104,12 @@ if [ "$driver" = vt52 ]; then
 EOF
 fi
 
-"$socat" "PTY,link=$work/pty,raw,echo=0" "TCP-LISTEN:$port,bind=127.0.0.1,reuseaddr" 2>"$work/socat.stderr" &
-pids+=($!)
-for _ in $(seq 1 50); do
-  [ -e "$work/pty" ] && break
-  sleep 0.1
-done
-[ -e "$work/pty" ] || { echo "run-mame.sh: socat made no pty" >&2; cat "$work/socat.stderr" >&2; exit 2; }
-
 (cd "$work" && exec "$mame" "$driver" \
    -rompath "$TTEST_MAME_ROMPATH" -inipath "$package/share/mame/ini" \
    -cfg_directory "$work/cfg" -nvram_directory "$work/nvram" \
    -"$slot" null_modem -bitb "socket.127.0.0.1:$port" \
    -window -nomax -video soft -sound none -skip_gameinfo) >"$work/mame.stdout" 2>"$work/mame.stderr" &
-pids+=($!)
+machine_pid=$!
 
 window=
 for _ in $(seq 1 200); do
