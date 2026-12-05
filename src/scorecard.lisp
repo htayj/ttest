@@ -197,11 +197,79 @@
                                                       (member id (getf source :decided-failures) :test #'equal) t)
                                 :row-notes (and coverage (getf source :row-notes))
                                 :results (behaviour-results run id)
+                                :subject (run-subject run)
                                 :unmet-assumptions (recorded-unmet-assumptions catalog behaviour (behaviour-results run id)
                                                                       prerequisite-outcomes overridden)
                                 (plain-fields behaviour (find-override catalog id overridden-in))))))
-    (stable-sort entries #'reading-order<
-                 :key (lambda (entry) (catalog-reading-rank catalog (getf entry :id))))))
+    (add-unobservable-states
+     catalog overridden
+     (stable-sort entries #'reading-order<
+                  :key (lambda (entry) (catalog-reading-rank catalog (getf entry :id)))))))
+
+(defparameter *settled-upstream-outcomes* '(:fail :deviant :unsupported :refused-by-policy :not-applicable))
+
+(defun scorecard-result-subject (entry result)
+  (or (result-subject result) (getf entry :subject)))
+
+(defun scorecard-result-reason (entry result)
+  (effective-unobservable-reason result (scorecard-result-subject entry result)))
+
+(defun entry-unobservable-reasons (entry)
+  (loop for result in (getf entry :results)
+        when (unobservable-result-p result) collect (scorecard-result-reason entry result)))
+
+(defun add-unobservable-states (catalog overridden entries)
+  (let ((by-id (make-hash-table :test #'equal))
+        (rank (make-hash-table :test #'equal))
+        (states (make-hash-table :test #'equal)))
+    (loop for entry in entries
+          for index from 0
+          do (setf (gethash (getf entry :id) by-id) entry
+                   (gethash (getf entry :id) rank) index))
+    (labels ((blocker (id outcome on-card)
+               (list :id id :outcome outcome :on-card on-card
+                     :plain-title (if on-card
+                                      (entry-title (gethash id by-id))
+                                      (or (assumed-plain-title catalog id overridden) id))))
+             (root (reason visiting)
+               (destructuring-bind (id . recorded) (second reason)
+                 (let ((upstream (gethash id by-id)))
+                   (cond ((null upstream)
+                          (and (member recorded *settled-upstream-outcomes*) (blocker id recorded nil)))
+                         ((member (getf upstream :outcome) *settled-upstream-outcomes*)
+                          (blocker id (getf upstream :outcome) t))
+                         ((member id visiting :test #'equal) nil)
+                         (t (destructuring-bind (&optional upstream-state upstream-root) (state upstream visiting)
+                              (case upstream-state
+                                (:by-design (blocker id :unobservable t))
+                                (:blocked upstream-root))))))))
+             (classify (reasons visiting)
+               (cond ((and reasons (every (lambda (reason) (eq :by-design (first reason))) reasons))
+                      (list :by-design))
+                     ((and reasons (every (lambda (reason) (eq :blocked-by-prerequisite (first reason))) reasons))
+                      (let ((roots (mapcar (lambda (reason) (root reason visiting)) reasons)))
+                        (if (every #'identity roots)
+                            (list :blocked (first (stable-sort roots #'<
+                                                               :key (lambda (root)
+                                                                      (gethash (getf root :id) rank most-positive-fixnum)))))
+                            (list :not-checked-yet))))
+                     (t (list :not-checked-yet))))
+             (state (entry visiting)
+               (when (eq :unobservable (getf entry :outcome))
+                 (multiple-value-bind (known found) (gethash (getf entry :id) states)
+                   (if found
+                       known
+                       (setf (gethash (getf entry :id) states)
+                             (classify (entry-unobservable-reasons entry) (cons (getf entry :id) visiting))))))))
+      (dolist (entry entries)
+        (state entry '()))
+      (loop for entry in entries
+            for (state root) = (gethash (getf entry :id) states)
+            for row-marks = (loop for result in (getf entry :results)
+                                  when (eq :unobservable (result-shown-outcome result))
+                                    collect (cons result (first (classify (list (scorecard-result-reason entry result))
+                                                                         (list (getf entry :id))))))
+            collect (list* :unobservable-state state :blocked-by root :row-marks row-marks entry)))))
 
 (defun subject-plain-fields (catalog subject-id)
   (let ((subject (gethash subject-id (catalog-subjects catalog))))
@@ -836,8 +904,8 @@
 (defun route-diagnostic-p (part)
   (or (search "no route" part) (search "(:route " part)))
 
-(defun unobservable-reason-text (result)
-  (destructuring-bind (&optional reason detail) (effective-unobservable-reason result)
+(defun unobservable-reason-text (result &optional (reason-and-detail (effective-unobservable-reason result)))
+  (destructuring-bind (&optional reason detail) reason-and-detail
     (case reason
       (:no-screen-readback "the test could not read the screen to check this")
       (:no-attribute-readback "the test could not read the screen attributes this check needs")
@@ -901,7 +969,7 @@
            "The row looks exactly like the pinned font at normal width, pixel for pixel, after it was seen double width in the same terminal, and not like the row left double width. Not scored: this comparison is observational until it is admitted.")
           (t "The rows together look exactly like the pinned font drawn at twice the size, pixel for pixel, and not like the same text at normal width or spaced out. This does not check how the rows were drawn, which row drew which half, or how many columns the rows accept. Not scored: this comparison is observational until it is admitted."))))
 
-(defun rgb-placement-result-text (result)
+(defun rgb-placement-result-text (result entry)
   (let ((observed (rest (result-observed result))))
     (case (result-outcome result)
       (:fail (destructuring-bind (red green blue) (getf observed :wrong-pixels-per-block)
@@ -912,18 +980,18 @@
       (t (case (getf observed :query)
            (:fenced-silence "the terminal did not answer the graphics question, but the screen changed, so the test could not tell what it drew")
            (:unexpected "the terminal's answer to the graphics question was not the expected one, so the squares were not scored")
-           (t (if (eq :reply-silent (first (effective-unobservable-reason result)))
+           (t (if (eq :reply-silent (first (scorecard-result-reason entry result)))
                   "the terminal did not answer a question the test needed to check this"
                   "the test could not take trustworthy pictures of the screen before and after the squares were drawn, so their colours were not checked")))))))
 
-(defun result-problem-inlines (result)
+(defun result-problem-inlines (result &optional entry)
   (when (glyph-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-result-text result))))
   (when (glyph-scaled-result-observation result)
     (return-from result-problem-inlines (inlines (glyph-scaled-result-text result))))
   (when (and (rgb-placement-expected-p result)
              (member (result-outcome result) '(:fail :unsupported :not-applicable :unobservable)))
-    (return-from result-problem-inlines (inlines (rgb-placement-result-text result))))
+    (return-from result-problem-inlines (inlines (rgb-placement-result-text result entry))))
   (when (and (eq :unobservable (result-outcome result)) (consp (result-observed result))
              (eq :print-row-lossy (first (result-observed result))))
     (let ((reading (rest (result-observed result))))
@@ -951,7 +1019,8 @@
                                   (format nil "this version of the terminal has no code for hyperlinks, so it does not support this. ttest checked the terminal's source (~A) and saw the terminal answer a question sent straight after the link request, so the request did reach it"
                                           (getf (rest (result-observed result)) :source)))
                                  (t "the terminal did not answer at all, so it does not support this"))))
-    ((:unobservable :visual-unconfirmed) (inlines (unobservable-reason-text result)))
+    ((:unobservable :visual-unconfirmed)
+     (inlines (unobservable-reason-text result (scorecard-result-reason entry result))))
     (:error (inlines "the test could not run"))
     (:deviant (inlines "the terminal deviates in a documented way"))
     (:refused-by-policy (inlines "the terminal refused this by policy"))
@@ -1093,8 +1162,11 @@
                                  (join-inlines frames "; ") "."))))
 
 (defun entry-outcome-inlines (entry &optional (node :outcome))
-  (let ((outcome (getf entry :outcome)))
-    (inlines (list node outcome)
+  (let ((outcome (getf entry :outcome))
+        (state (getf entry :unobservable-state)))
+    (inlines (if state
+                 (list node state (unobservable-state-text entry))
+                 (list node outcome))
              (when (eq node :outcome) (scaled-class-label entry))
              (when (and (eq :pass outcome) (eq :visual-unconfirmed (getf entry :visual))
                         (some (lambda (result)
@@ -1105,6 +1177,99 @@
 
 (defun entry-title (entry)
   (or (getf entry :plain-title) (getf entry :id)))
+
+(defun sentence-text (text)
+  (let ((text (string-trim " " text)))
+    (if (zerop (length text))
+        text
+        (format nil "~A~A~:[.~;~]" (char-upcase (char text 0)) (subseq text 1)
+                (find (char text (1- (length text))) ".!?")))))
+
+(defun blocker-outcome-text (blocker)
+  (if (eq :unobservable (getf blocker :outcome))
+      "cannot be checked here"
+      (format nil "came out ~(~A~)" (getf blocker :outcome))))
+
+(defun blocker-inlines (blocker)
+  (let ((title (quoted-text (getf blocker :plain-title))))
+    (if (getf blocker :on-card)
+        (inlines (list :link (format nil "#~A" (behaviour-anchor (getf blocker :id))) title))
+        (inlines title))))
+
+(defun waiting-reason-text (entry reason)
+  (let* ((id (car (second reason)))
+         (assumption (find id (getf entry :unmet-assumptions) :key (lambda (item) (getf item :id)) :test #'equal))
+         (current (getf assumption :current)))
+    (format nil "It relies on ~A, which ~A."
+            (quoted-text (or (getf assumption :plain-title) id))
+            (case current
+              (:pass "now passes on this terminal; this check has not been run again since")
+              ((nil :not-run :unobservable) "has not been decided on this terminal yet")
+              (t (format nil "came out ~(~A~) on this terminal" current))))))
+
+(defun unobservable-state-text (entry)
+  (flet ((distinct (texts) (format nil "~{~A~^ ~}" (remove-duplicates texts :test #'string= :from-end t))))
+    (ecase (getf entry :unobservable-state)
+      (:by-design
+       (distinct (mapcar (lambda (reason) (sentence-text (second reason))) (entry-unobservable-reasons entry))))
+      (:blocked
+       (let ((blocker (getf entry :blocked-by)))
+         (format nil "It relies on ~A, which ~A on this terminal."
+                 (quoted-text (getf blocker :plain-title)) (blocker-outcome-text blocker))))
+      (:not-checked-yet
+       (distinct (or (loop for result in (getf entry :results)
+                           when (unobservable-result-p result)
+                             collect (let ((reason (scorecard-result-reason entry result)))
+                                       (if (eq :blocked-by-prerequisite (first reason))
+                                           (waiting-reason-text entry reason)
+                                           (sentence-text (unobservable-reason-text result reason)))))
+                     (list (if (getf entry :partial-family)
+                               "The two runs did not measure every required step for this rule."
+                               "Not all required rows were checked."))))))))
+
+(defun result-shown-state (entry result)
+  (or (cdr (assoc result (getf entry :row-marks)))
+      (result-shown-outcome result)))
+
+(defun blocked-groups (behaviours)
+  (let ((groups '()))
+    (dolist (entry behaviours)
+      (when (eq :blocked (getf entry :unobservable-state))
+        (let* ((blocker (getf entry :blocked-by))
+               (group (assoc (getf blocker :id) groups :test #'equal)))
+          (if group
+              (push entry (cddr group))
+              (push (list (getf blocker :id) blocker entry) groups)))))
+    (loop for (id blocker . dependants) in (nreverse groups)
+          collect (list* id blocker (reverse dependants)))))
+
+(defun entry-link (entry)
+  (inlines (list :link (format nil "#~A" (behaviour-anchor (getf entry :id))) (entry-title entry))))
+
+(defun blocked-group-text (blocker dependants)
+  (format nil "Not scored: ~:[it relies~;they rely~] on ~A, which ~A on this terminal."
+          (rest dependants) (quoted-text (getf blocker :plain-title)) (blocker-outcome-text blocker)))
+
+(defun blocked-summary-row (group)
+  (destructuring-bind (id blocker . dependants) group
+    (declare (ignore id))
+    (list (inlines (list :outcome :blocked (blocked-group-text blocker dependants)))
+          (join-inlines (mapcar #'entry-link dependants) ", ")
+          (inlines (format nil "Not scored: ~:[it relies~;they rely~] on " (rest dependants))
+                   (blocker-inlines blocker)
+                   (format nil ", which ~A on this terminal." (blocker-outcome-text blocker))))))
+
+(defun dependants-blocks (entry behaviours)
+  (let ((dependants (remove-if-not (lambda (other)
+                                     (and (eq :blocked (getf other :unobservable-state))
+                                          (equal (getf entry :id) (getf (getf other :blocked-by) :id))))
+                                   behaviours)))
+    (when dependants
+      (list (list :paragraph
+                  (inlines (format nil "~[~;One behaviour~:;~:*~D behaviours~] on this card ~:*~[~;relies~:;rely~] on this one and ~:*~[~;was~:;were~] not scored: "
+                                   (length dependants))
+                           (join-inlines (mapcar #'entry-link dependants) ", ")
+                           "."))))))
 
 (defparameter *wrong-outcomes* '(:fail :deviant :unsupported :error))
 
@@ -1144,8 +1309,8 @@
                          " and ")
            ", so its own checks could not be trusted and were not scored."))
 
-(defun blocked-result-p (result)
-  (eq :blocked-by-prerequisite (first (effective-unobservable-reason result))))
+(defun blocked-result-p (entry result)
+  (eq :blocked-by-prerequisite (first (scorecard-result-reason entry result))))
 
 (defun wrong-results (entry)
   (remove-if-not (lambda (result) (member (result-shown-outcome result) *wrong-outcomes*)) (getf entry :results)))
@@ -1156,17 +1321,22 @@
              (getf entry :results)))
 
 (defun own-problem-line-results (entry)
-  (append (wrong-results entry) (remove-if #'blocked-result-p (unscored-results entry))))
+  (append (wrong-results entry) (remove-if (lambda (result) (blocked-result-p entry result)) (unscored-results entry))))
 
 (defun unscored-blocks (entry unscored)
-  (let* ((blocked (remove-if-not #'blocked-result-p unscored))
+  (let* ((blocked (remove-if-not (lambda (result) (blocked-result-p entry result)) unscored))
          (lines (loop for result in unscored
                       unless (and (member result blocked) (getf entry :unmet-assumptions))
-                        collect (list result (result-problem-inlines result)))))
+                        collect (list result (result-problem-inlines result entry)))))
     (append
      (list (list :paragraph (inlines (list :strong "Why this could not be scored"))))
      (when (and blocked (getf entry :unmet-assumptions))
        (list (list :paragraph (assumption-sentence (getf entry :unmet-assumptions)))))
+     (let ((blocker (getf entry :blocked-by)))
+       (when (and blocker (notany (lambda (assumption) (equal (getf assumption :id) (getf blocker :id)))
+                                  (getf entry :unmet-assumptions)))
+         (list (list :paragraph (inlines "That in turn relies on " (blocker-inlines blocker)
+                                         (format nil ", which ~A on this terminal." (blocker-outcome-text blocker)))))))
      (when (some (lambda (result) (and (result-evidence result) (not (glyph-family-observation result)))) unscored)
        (list (list :paragraph
                    (inlines "The demo still ran to take the picture above. No automatic check confirmed it, so judge the picture against "
@@ -1180,7 +1350,7 @@
     (append
      (when wrong
        (list (list :paragraph (inlines (list :strong "What went wrong")))
-             (test-lines-block (mapcar (lambda (result) (list result (result-problem-inlines result)))
+             (test-lines-block (mapcar (lambda (result) (list result (result-problem-inlines result entry)))
                                        wrong))))
      (when unscored
        (unscored-blocks entry unscored)))))
@@ -1413,6 +1583,7 @@
                         when note collect (list result (inlines note)))))
        (when notes (list (test-lines-block notes))))
      (problem-blocks entry)
+     (dependants-blocks entry (getf score :behaviours))
      (when (getf entry :partial-family)
        (list (list :paragraph (inlines (if (getf entry :decided-failure)
                                            "The two runs did not measure every required step for this rule, but both recorded the same failure at a step they did measure. One failing step is enough to fail the rule, so it counts as a fail."
@@ -1443,7 +1614,7 @@
                                           (join-inlines (mapcar (lambda (result)
                                                                   (inlines (list :code (result-test-id result))
                                                                            " "
-                                                                           (list :marker (result-shown-outcome result))))
+                                                                           (list :marker (result-shown-state entry result))))
                                                                 results)
                                                         ", ")))))
            (capture-about-block info directory
@@ -1458,11 +1629,20 @@
     (format nil "~:[This run~;The newest results~] ~:[recorded outcomes for~;counted~] ~D behaviour~:P~:[.~;: ~:*~{~A~^, ~}.~]"
             composite others-uncounted (length behaviours) counts)))
 
+(defun unobservable-state-sentence (behaviours)
+  (let ((counts (loop for state in '(:by-design :blocked :not-checked-yet)
+                      for count = (count state behaviours :key (lambda (entry) (getf entry :unobservable-state)))
+                      when (plusp count) collect (format nil "~D ~A" count (outcome-label state)))))
+    (when counts
+      (format nil "Of the unobservable ones: ~{~A~^, ~}." counts))))
+
 (defun card-count-sentences (behaviours &optional composite)
-  (let ((reasons (remove nil (mapcar #'entry-uncounted-reason behaviours))))
-    (format nil "~A~@[ ~A~]"
-            (outcome-count-sentence (counted-scorecard-entries behaviours) composite (and reasons t))
-            (and reasons (uncounted-sentence reasons)))))
+  (let ((reasons (remove nil (mapcar #'entry-uncounted-reason behaviours)))
+        (counted (counted-scorecard-entries behaviours)))
+    (format nil "~A~@[ ~A~]~@[ ~A~]"
+            (outcome-count-sentence counted composite (and reasons t))
+            (and reasons (uncounted-sentence reasons))
+            (unobservable-state-sentence counted))))
 
 (defun verification-breakdown-sentence (behaviours)
   (format nil "Verification of the rules themselves: ~{~A~^; ~}."
@@ -1471,14 +1651,27 @@
                 for n = (count status behaviours :key (lambda (entry) (getf entry :status)))
                 when (plusp n) collect (format nil "~D ~(~A~)" n (status-label status)))))
 
+(defun summary-row (entry)
+  (let ((explain (first-sentence (or (getf entry :explain) ""))))
+    (list (entry-outcome-inlines entry)
+          (entry-link entry)
+          (if (getf entry :unobservable-state)
+              (inlines explain (and (plusp (length explain)) '(:br))
+                       (list :em (unobservable-state-text entry)))
+              (inlines explain)))))
+
 (defun summary-blocks (behaviours)
-  (list (list :heading 2 (inlines "Summary"))
-        (list :table (list (inlines "outcome") (inlines "behaviour") (inlines "what it means"))
-              (loop for entry in behaviours
-                    collect (list (entry-outcome-inlines entry)
-                                  (inlines (list :link (format nil "#~A" (behaviour-anchor (getf entry :id)))
-                                                 (entry-title entry)))
-                                  (inlines (first-sentence (or (getf entry :explain) ""))))))))
+  (let ((groups (blocked-groups behaviours)))
+    (list (list :heading 2 (inlines "Summary"))
+          (list :table (list (inlines "outcome") (inlines "behaviour") (inlines "what it means"))
+                (loop for entry in behaviours
+                      for blocked = (eq :blocked (getf entry :unobservable-state))
+                      for group = (if blocked
+                                      (let ((group (assoc (getf (getf entry :blocked-by) :id) groups :test #'equal)))
+                                        (and (not (getf (second group) :on-card)) (eq entry (third group)) group))
+                                      (assoc (getf entry :id) groups :test #'equal))
+                      unless blocked collect (summary-row entry)
+                      when group collect (blocked-summary-row group))))))
 
 (defun verbatim (control &rest arguments)
   (inlines (list :verbatim (apply #'format nil control arguments))))

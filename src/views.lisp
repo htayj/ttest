@@ -31,7 +31,7 @@
   (let* ((id (catalog-id standard-id))
          (bindings (subject-claim-bindings subject id))
          (by-id (make-id-table))
-         (selected 0) (measured nil) (reasons nil))
+         (selected 0) (measured nil) (reasons nil) (states nil))
     (dolist (entry results)
       (setf (gethash (getf entry :id) by-id) entry))
     (dolist (resolved (effective-behaviours catalog id :bindings bindings))
@@ -47,7 +47,9 @@
               (remhash (behaviour-id behaviour) by-id)
               (push (list (counted-entry-outcome entry) (behaviour-required behaviour)) measured)
               (let ((reason (entry-uncounted-reason entry)))
-                (when reason (push reason reasons))))))))
+                (if reason
+                    (push reason reasons)
+                    (push (getf entry :unobservable-state) states))))))))
     (let* ((row (score-row id measured))
            (n (getf row :n)) (na (getf row :not-applicable)) (definite (getf row :determinable))
            (outside (loop for entry being the hash-values of by-id
@@ -57,7 +59,12 @@
       (values (list :selected selected :not-applicable na :never-run (- selected n)
                     :indeterminate (- n na definite) :definite definite :pass (getf row :pass)
                     :outside-target outside)
-              (nreverse reasons)))))
+              (nreverse reasons)
+              (unobservable-state-counts states)))))
+
+(defun unobservable-state-counts (states)
+  (loop for state in '(:by-design :blocked :not-checked-yet)
+        append (list state (count state states))))
 
 (defun target-measured-share (accounting)
   (ratio-or-nil (getf accounting :definite)
@@ -202,7 +209,7 @@
 
 (defstruct loan
   persona subject behaviour source-standard path candidate outcome required status overridden-in
-  results disagreeing)
+  results disagreeing unobservable-state)
 
 (defun persona-default-p (persona-id subject-id)
   (member subject-id (getf (persona-subjects persona-id) :default) :test #'string=))
@@ -320,6 +327,8 @@ Returns the loans and, per behaviour, the refusals of the candidates that could 
                          (push (make-loan :persona persona-id :subject subject-id :behaviour id
                                           :source-standard standard-id :path (getf candidate :path)
                                           :candidate candidate :outcome (first outcomes)
+                                          :unobservable-state (unless (entry-uncounted-reason (first scored))
+                                                                (getf (first scored) :unobservable-state))
                                           :required (behaviour-required behaviour)
                                           :status (effective-status catalog behaviour (resolved-overridden-in entry))
                                           :overridden-in (resolved-overridden-in entry)
@@ -419,6 +428,7 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
                                    when (gethash (getf entry :id) target)
                                      collect (list :id (getf entry :id) :origin :direct
                                                    :outcome (counted-entry-outcome entry) :shown (getf entry :outcome)
+                                                   :unobservable-state (getf entry :unobservable-state)
                                                    :uncounted (entry-uncounted-reason entry)
                                                    :required (getf entry :required) :status (getf entry :status)
                                                    :row (cdr (assoc (getf entry :id) (getf direct :rows) :test #'equal)))))
@@ -444,6 +454,7 @@ case of PERSONA-ID at one of POLICIES and today's subject configuration."
                                   (loop for (loan . checked) in (reverse shown)
                                         collect (list :id (loan-behaviour loan) :origin :lent :loan loan
                                                       :outcome (loan-outcome loan) :required (loan-required loan)
+                                                      :unobservable-state (loan-unobservable-state loan)
                                                       :status (loan-status loan) :checked checked))))
                  (selected (loop for entry being the hash-values of target
                                  collect (effective-status catalog (resolved-behaviour (first entry))

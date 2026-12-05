@@ -333,7 +333,9 @@ h2 .outcome { vertical-align: 0.15em; margin-right: 0.2em; }
 
 .outcome-pass { background: var(--pass-bg); color: var(--pass-fg); }
 .outcome-fail, .outcome-error { background: var(--fail-bg); color: var(--fail-fg); }
-.outcome-deviant, .outcome-unsupported, .outcome-unobservable { background: var(--warn-bg); color: var(--warn-fg); }
+.outcome-deviant, .outcome-unsupported, .outcome-unobservable,
+.outcome-blocked, .outcome-not-checked-yet { background: var(--warn-bg); color: var(--warn-fg); }
+.outcome-by-design { color: var(--muted); }
 
 .site-footer {
   border-top: 1px solid var(--border);

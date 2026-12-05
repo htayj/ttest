@@ -1175,7 +1175,7 @@
             (list :table (mapcar #'inlines '("outcome" "behaviour" "from"))
                   (loop for entry in entries
                         for behaviour = (find-behaviour catalog (getf entry :id))
-                        collect (list (inlines (list :outcome (or (getf entry :shown) (getf entry :outcome))))
+                        collect (list (inlines (list :outcome (or (getf entry :unobservable-state) (getf entry :shown) (getf entry :outcome))))
                                       (inlines (list :link (list :behaviour (getf entry :id))
                                                     (or (behaviour-plain-title behaviour) (getf entry :id))))
                                       (derived-source-inlines cards subject-id entry)))))
@@ -2310,11 +2310,23 @@
                        (run-standard-id (getf scored :run)) projection (score-set-statuses set)
                        (getf score :behaviours))))
 
+(defun undecided-inlines (undecided states)
+  (let* ((parts (loop for (state count) on states by #'cddr
+                      when (plusp count) collect (format nil "~D ~A" count (outcome-label state))))
+         (other (- undecided (loop for (nil count) on states by #'cddr sum count))))
+    (inlines (verbatim "~D" undecided)
+             (when parts
+               (inlines '(:br)
+                        (list :sub (format nil "~{~A~^, ~}~:[~;, ~D for other reasons~]"
+                                           parts (plusp other) other)))))))
+
 (defun coverage-row (catalog scored projection)
   (let* ((run (getf scored :run))
          (score (getf scored :score))
          (row (projected-score-row score :provisional projection))
-         (accounting (coverage-accounting catalog scored projection :provisional))
+         (counts (multiple-value-list (coverage-accounting catalog scored projection :provisional)))
+         (accounting (first counts))
+         (states (third counts))
          (verified-row (projected-score-row score :headline projection))
          (verified (coverage-accounting catalog scored projection :headline))
          (outside (coverage-outside-text accounting))
@@ -2326,7 +2338,7 @@
           (verbatim "~D" (getf accounting :selected))
           (verbatim "~D" (getf accounting :not-applicable))
           (verbatim "~D" (getf accounting :never-run))
-          (verbatim "~D" (getf accounting :indeterminate))
+          (undecided-inlines (getf accounting :indeterminate) states)
           (inlines (coverage-measured-text accounting row))
           (inlines (coverage-passed-text row)
                    (when outside (inlines '(:br) outside))
@@ -2356,7 +2368,12 @@
           (verbatim "~D" (getf accounting :selected))
           (verbatim "~D" (getf accounting :not-applicable))
           (verbatim "~D" (+ (getf accounting :never-run) (getf accounting :withheld)))
-          (verbatim "~D" (getf accounting :indeterminate))
+          (undecided-inlines (getf accounting :indeterminate)
+                             (unobservable-state-counts
+                              (loop for entry in (getf cell :entries)
+                                    when (and (member (getf entry :status) (score-set-statuses :provisional))
+                                              (not (getf entry :uncounted)))
+                                      collect (getf entry :unobservable-state))))
           (inlines (coverage-measured-text accounting row))
           (inlines (coverage-passed-text row)
                    (when (plusp (getf accounting :withheld))
@@ -2463,7 +2480,13 @@
                          '(:em "could not be decided") " were run but could not be observed, need a person, or hit an error. "
                          '(:em "Measured") " counts the behaviours that gave a definite answer, out of those that apply. "
                          '(:em "Passed") " is the score on the overview. "
-                         '(:em "Verified only") " repeats the measured and passed counts for verified behaviours alone.")))
+                         '(:em "Verified only") " repeats the measured and passed counts for verified behaviours alone."))
+          (list :paragraph
+                (inlines "Under " '(:em "could not be decided") ", behaviours that ran but could not be observed are split three ways. "
+                         '(:outcome :by-design) ": the terminal has no way to show or report this at all, for example a library with no screen or no printer. "
+                         '(:outcome :blocked) ": the behaviour relies on another one that failed, is not supported or cannot be checked on this terminal; its scorecard lists such behaviours once, next to the one they rely on. "
+                         '(:outcome :not-checked-yet) ": ttest cannot observe this on that terminal yet. "
+                         "All three stay in " '(:em "selected") " and in " '(:em "could not be decided") ", so they lower the " '(:em "measured") " share; none of them changes " '(:em "passed") ". Anything else in that column needed a person, hit an error, was refused by the terminal's policy, or was not counted.")))
     (if (null runs)
         (list (list :paragraph (inlines "No runs have been recorded yet.")))
         (coverage-group-blocks catalog runs))

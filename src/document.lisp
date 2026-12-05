@@ -12,10 +12,18 @@
 (setf *outcome-markers*
       (append *outcome-markers* '((:needs-interaction . "input needed")
                                   (:visual-match . "unchanged") (:visual-mismatch . "changed")
-                                  (:visual-unconfirmed . "incomparable"))))
+                                  (:visual-unconfirmed . "incomparable")
+                                  (:by-design . "–") (:blocked . "⏸️") (:not-checked-yet . "❔"))))
+
+(defparameter *outcome-labels*
+  '((:by-design . "cannot be checked here") (:blocked . "blocked by another check")
+    (:not-checked-yet . "not checked yet")))
 
 (defun outcome-marker (outcome)
   (or (cdr (assoc outcome *outcome-markers*)) ""))
+
+(defun outcome-label (outcome)
+  (or (cdr (assoc outcome *outcome-labels*)) (string-downcase (princ-to-string outcome))))
 
 (defun markdown-cell (text)
   (with-output-to-string (stream)
@@ -42,7 +50,7 @@
       "—"))
 
 (defun markdown-outcome (outcome)
-  (format nil "~@[~A ~]~(~A~)" (cdr (assoc outcome *outcome-markers*)) outcome))
+  (format nil "~@[~A ~]~A" (cdr (assoc outcome *outcome-markers*)) (outcome-label outcome)))
 
 (defun url-path (path)
   (with-output-to-string (stream)
@@ -260,11 +268,12 @@
                (#\' (write-string "&#39;" stream))
                (t (write-char character stream))))))
 
-(defun html-outcome-badge (outcome)
-  (format nil "<span class=\"outcome outcome-~(~A~)\">~@[~A ~]~(~A~)</span>"
+(defun html-outcome-badge (outcome &optional title)
+  (format nil "<span class=\"outcome outcome-~(~A~)\"~@[ title=\"~A\"~]>~@[~A ~]~A</span>"
           (html-escape (string-downcase (princ-to-string outcome)))
+          (and title (html-escape title))
           (cdr (assoc outcome *outcome-markers*))
-          (html-escape (princ-to-string outcome))))
+          (html-escape (outcome-label outcome))))
 
 (defun render-html-inlines (content resolver)
   (with-output-to-string (stream)
@@ -287,7 +296,7 @@
                                  (and label (html-escape label)) (inner content))))
                 (:anchor (format stream "<a id=\"~A\"></a>" (html-escape (first arguments))))
                 (:br (write-string "<br>" stream))
-                ((:marker :outcome) (write-string (html-outcome-badge (first arguments)) stream))
+                ((:marker :outcome) (write-string (html-outcome-badge (first arguments) (second arguments)) stream))
                 (:thumbnail (destructuring-bind (target alt &optional link) arguments
                               (let ((source (html-escape (funcall resolver target)))
                                     (href (and link (funcall resolver link))))
