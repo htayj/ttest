@@ -60,13 +60,54 @@ excluded. The complete input search tree is inventoried, not the driver manifest
                   :bios (copy-seq bios) :slot (copy-seq slot) :input-directory root :entries entries))))
     ((or file-error sb-posix:syscall-error) () (control-fail "Cannot inspect firmware input paths"))))
 
-(defun validate-firmware-audit (audited-inputs operation exit-code verdict input-directory &rest identity)
-  "Recheck the pre-audit snapshot after a trusted set audit and before each launch.
-The caller owns audit execution, verdict interpretation and private retention.
-This check reads no input bytes and returns no publication record."
-  (unless (and (eq operation :verifyroms) (eql exit-code 0) audited-inputs
-               (stringp verdict) (plusp (length (string-trim '(#\Space #\Tab #\Newline #\Return) verdict))))
-    (control-fail "Successful firmware set audit required"))
-  (unless (equal audited-inputs (apply #'firmware-input-snapshot input-directory identity))
-    (control-fail "Audited firmware input identity does not match"))
+(defstruct (synthetic-firmware-audit
+            (:constructor %make-synthetic-firmware-audit (snapshot set))
+            (:print-function (lambda (audit stream depth)
+                               (declare (ignore depth))
+                               (print-unreadable-object (audit stream :type t)))))
+  (snapshot nil :read-only t)
+  (set nil :read-only t))
+
+(defun synthetic-firmware-snapshot (input-directory driver bios set slot forbidden-roots)
+  (unless (and (equal driver "fixture-firmware") (member bios '("screen" "wire") :test #'equal)
+               (equal set "fixture-firmware-full") (equal slot "null_modem"))
+    (control-fail "Unsupported synthetic firmware identity"))
+  (unless forbidden-roots (control-fail "Missing firmware input path exclusions"))
+  (firmware-input-snapshot input-directory
+                           :program (namestring (merge-pathnames "tests/fake-mame-ttest.py" (system-root)))
+                           :pin "synthetic-audit-v1" :driver driver :bios bios :slot slot
+                           :forbidden-roots (cons (system-root) forbidden-roots)))
+
+(defun synthetic-firmware-success-p (stdout exit-code driver bios set)
+  (and (eql exit-code 0)
+       (string= stdout (format nil "F4 verified driver=~a bios=~a set=~a~%" driver bios set))))
+
+(defun recheck-synthetic-firmware-audit (audit input-directory &key driver bios set slot forbidden-roots)
+  (unless (and (synthetic-firmware-audit-p audit)
+               (equal (synthetic-firmware-audit-set audit) set)
+               (equal (synthetic-firmware-audit-snapshot audit)
+                      (synthetic-firmware-snapshot input-directory driver bios set slot forbidden-roots)))
+    (control-fail "Audited synthetic firmware identity does not match"))
   t)
+
+(defun observe-synthetic-firmware-audit (input-directory &key driver bios set slot forbidden-roots)
+  "Run only the checkout's ROM-free auditor. Its stdout contract is not MAME's."
+  (let* ((snapshot (synthetic-firmware-snapshot input-directory driver bios set slot forbidden-roots))
+         (audited-driver (getf snapshot :driver))
+         (audited-bios (getf snapshot :bios))
+         (audited-set (copy-seq set))
+         (argv (vector "python3" "-I" "-B" (getf snapshot :program)
+                       "-verifyroms" audited-driver "-rompath" (getf snapshot :input-directory)
+                       "-bios" audited-bios "--fixture-set" audited-set)))
+    (multiple-value-bind (stdout stderr exit-code)
+        (handler-case
+            (uiop:run-program (coerce argv 'list) :input nil :output :string :error-output nil
+                              :ignore-error-status t)
+          (error () (control-fail "Cannot run synthetic firmware audit")))
+      (declare (ignore stderr))
+      (unless (synthetic-firmware-success-p stdout exit-code audited-driver audited-bios audited-set)
+        (control-fail "Successful synthetic firmware set audit required"))
+      (let ((audit (%make-synthetic-firmware-audit snapshot audited-set)))
+        (recheck-synthetic-firmware-audit audit input-directory :driver driver :bios bios :set set
+                                         :slot slot :forbidden-roots forbidden-roots)
+        audit))))

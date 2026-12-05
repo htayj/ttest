@@ -66,8 +66,16 @@ class FakeMameTest(unittest.TestCase):
         self.expect_bytes(line, b"\x1e#")
 
     def test_manifest_does_not_require_inputs_but_audit_requires_both_entries(self):
-        audit = ["-rompath", str(self.inputs), "-verifyroms", DRIVER]
-        self.assertEqual(self.invoke(*audit).returncode, 0)
+        audit = ["-verifyroms", DRIVER, "-rompath", str(self.inputs),
+                 "-bios", "screen", "--fixture-set", "fixture-firmware-full"]
+        result = self.invoke(*audit)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, b"F4 verified driver=fixture-firmware bios=screen set=fixture-firmware-full\n")
+        wire = self.invoke(*audit[:5], "wire", *audit[6:])
+        self.assertEqual(wire.returncode, 0)
+        self.assertEqual(wire.stdout, b"F4 verified driver=fixture-firmware bios=wire set=fixture-firmware-full\n")
+        self.assertEqual(self.invoke(*audit[:-2]).returncode, 2)
+        self.assertEqual(self.invoke(*audit[:-1], "other").returncode, 2)
         (self.inputs / "wire.fixture").unlink()
         manifest = self.invoke("-listroms", DRIVER)
         self.assertEqual(manifest.returncode, 0)
@@ -81,7 +89,11 @@ class FakeMameTest(unittest.TestCase):
             with self.subTest(supplied=supplied):
                 result = self.invoke(*audit)
                 self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, b"")
                 self.assertEqual(result.stderr, b"fixture audit failed: wire.fixture\n")
+
+    def test_launch_refuses_invalid_inputs_before_creating_state(self):
+        (self.inputs / "wire.fixture").unlink()
         result = self.invoke(*self.launch_args(1, "screen"))
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stderr, b"fixture audit failed: wire.fixture\n")
