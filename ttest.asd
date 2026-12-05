@@ -88,7 +88,10 @@
 (defsystem "ttest/tests"
   :depends-on ("ttest/linux-vt" "ttest/bell-admission" "ttest/linux-pilot" "ttest/e2e-route-fixtures" "parachute")
   :serial t
-  :components ((:module "tests"
+  :components ((:module "src/e2e"
+                :components ((:file "firmware-admission")
+                             (:file "mame-audit-coverage")))
+               (:module "tests"
                 :serial t
                 :components ((:file "package")
                              (:file "fake-terminal")
@@ -130,6 +133,8 @@
                              (:file "control")
                              (:file "e2e")
                              (:file "e2e-routes")
+                             (:file "firmware-admission")
+                             (:file "mame-audit-coverage")
                              (:file "x11-input")
                              (:file "kitty-keyboard")
                              (:file "bitmap-cpu")

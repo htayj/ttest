@@ -1,12 +1,12 @@
-(in-package #:ttest)
+(in-package #:ttest/tests)
 
 (parachute:define-test mame-audit-coverage
   (flet ((check-case (expected target &rest records)
            (parachute:is equal expected
                          (multiple-value-list
-                          (synthetic-mame-audit-coverage
+                          (t::synthetic-mame-audit-coverage
                            target (mapcar (lambda (record)
-                                            (apply #'make-synthetic-mame-set-audit record))
+                                            (apply #'t::make-synthetic-mame-set-audit record))
                                           records))))))
     (check-case '(:covered ((:vt52 . :good))) :vt52
                 '(:vt52 :good))
@@ -45,5 +45,5 @@
                 '(:vt52 :best-available :vt240-known-undumped))
     (check-case '(:hold :unexpected-limitation :vt240) :vt240
                 '(:vt240 :good :vt240-known-undumped) '(:lk201 :good) '(:upd7220 :good)))
-  (parachute:fail (synthetic-mame-audit-coverage :unknown nil) type-error)
-  (parachute:fail (synthetic-mame-audit-coverage :vt52 '((:vt52 :good))) type-error))
+  (parachute:fail (t::synthetic-mame-audit-coverage :unknown nil) type-error)
+  (parachute:fail (t::synthetic-mame-audit-coverage :vt52 '((:vt52 :good))) type-error))
