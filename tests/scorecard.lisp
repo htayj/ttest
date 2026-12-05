@@ -172,8 +172,8 @@
     (true (search "<sub>`ecma-48/cursor/cup` · status verified-provisional · tests `ecma-48/cursor/cup#positions` ✅"
                   markdown))
     (true (search "overridden in dec-vt102 · tests `dec-vt100/reports/da1-vt100-parameters#da1` ❌" markdown))
-    (true (search "## ❔ " markdown))
-    (true (search (format nil "## ❔ Cursor jumps inside a scrolling region (origin mode)") markdown))
+    (true (search "## ⏸️ " markdown))
+    (true (search (format nil "## ⏸️ Cursor jumps inside a scrolling region (origin mode)") markdown))
     (true (search (format nil "**Why this could not be scored**~%~%It depends on [“Cursor reports inside a scrolling region (origin mode)”](#dec-vt100-reports-cpr-honours-origin-mode), which came out fail on this terminal, so its own checks could not be trusted and were not scored.")
                   markdown))
     (false (search "assumes dec-vt100/reports/cpr-honours-origin-mode" markdown))
@@ -735,3 +735,175 @@
       (true (search "[Compare with the original](../../library/ecma-48/cursor/cup/README.md)"
                     (section (list* :home "ecma-48" entry))))
       (false (search "Compare with the original" (section (list* :home nil entry)))))))
+
+(defun marks-fixture (&key (reasons t) (root-outcome :fail))
+  (let* ((catalog (catalog-of (standard-form :a) '(subject :id :s :declared-claims (:a))
+                              (behaviour-form "a/g/root")
+                              (behaviour-form "a/g/child" :assumes '("a/g/root"))
+                              (behaviour-form "a/g/leaf" :assumes '("a/g/child"))
+                              (behaviour-form "a/g/design")
+                              (behaviour-form "a/g/later")
+                              (behaviour-form "a/g/waits" :assumes '("a/g/later"))
+                              (behaviour-form "a/g/far" :assumes '("a/g/elsewhere"))
+                              (behaviour-form "a/g/elsewhere")
+                              (behaviour-form "a/g/mixed" :tests '((test :slug :one :kind :cursor
+                                                                    :steps ((:send (:csi "1;1" #\H)) (:expect-cursor 1 1)))
+                                                                   (test :slug :two :kind :cursor
+                                                                    :steps ((:send (:csi "1;1" #\H)) (:expect-cursor 1 1)))))
+                              (behaviour-form "a/g/broken")))
+         (rows `(("a/g/root#one" ,root-outcome nil)
+                 ("a/g/child#one" :unobservable (:blocked-by-prerequisite ("a/g/root" . :fail)))
+                 ("a/g/leaf#one" :unobservable (:blocked-by-prerequisite ("a/g/child" . :unobservable)))
+                 ("a/g/design#one" :unobservable (:by-design "This library has no screen."))
+                 ("a/g/later#one" :unobservable (:no-screen-readback "no grid route"))
+                 ("a/g/waits#one" :unobservable (:blocked-by-prerequisite ("a/g/later" . :unobservable)))
+                 ("a/g/far#one" :unobservable (:blocked-by-prerequisite ("a/g/elsewhere" . :fail)))
+                 ("a/g/mixed#one" :unobservable (:by-design "This library has no printer."))
+                 ("a/g/mixed#two" :unobservable (:reply-silent "no reply"))
+                 ("a/g/broken#one" :error nil)))
+         (run (t::make-run :id "r" :subject "s" :standard-id "a"
+                           :results (loop for (id outcome reason) in rows
+                                          collect (t::make-result :test-id id :behaviour-id (subseq id 0 (position #\# id))
+                                                                  :subject "s" :run-id "r" :outcome outcome
+                                                                  :observed (and (eq outcome :fail) '(:cursor 2 2))
+                                                                  :expected (and (eq outcome :fail) '(:cursor 1 1))
+                                                                  :unobservable-reason (and reasons reason))))))
+    (values (t::score-run run catalog) catalog run)))
+
+(defun marks-state (score id)
+  (let ((entry (find id (getf score :behaviours) :key (lambda (entry) (getf entry :id)) :test #'equal)))
+    (list (getf entry :unobservable-state) (getf (getf entry :blocked-by) :id))))
+
+(defun markdown-summary-text (markdown)
+  (subseq markdown (search "## Summary" markdown) (search "<a id=" markdown)))
+
+(define-test unobservable-marks-follow-typed-reasons
+  :parent scorecard
+  (let ((score (marks-fixture)))
+    (is equal '(nil nil) (marks-state score "a/g/root"))
+    (is equal '(:blocked "a/g/root") (marks-state score "a/g/child"))
+    (is equal '(:blocked "a/g/root") (marks-state score "a/g/leaf"))
+    (is equal '(:by-design nil) (marks-state score "a/g/design"))
+    (is equal '(:not-checked-yet nil) (marks-state score "a/g/later"))
+    (is equal '(:not-checked-yet nil) (marks-state score "a/g/waits"))
+    (is equal '(:blocked "a/g/elsewhere") (marks-state score "a/g/far"))
+    (is equal '(:not-checked-yet nil) (marks-state score "a/g/mixed"))
+    (is equal '(nil nil) (marks-state score "a/g/broken"))
+    (let ((far (find "a/g/far" (getf score :behaviours) :key (lambda (entry) (getf entry :id)) :test #'equal)))
+      (is equal '(:id "a/g/elsewhere" :outcome :fail :on-card nil :plain-title "a/g/elsewhere") (getf far :blocked-by)))))
+
+(define-test unobservable-marks-when-a-blocker-now-passes
+  :parent scorecard
+  (let* ((score (marks-fixture :root-outcome :pass))
+         (summary (markdown-summary-text (scorecard-markdown-of score))))
+    (is equal '(:not-checked-yet nil) (marks-state score "a/g/child"))
+    (is equal '(:not-checked-yet nil) (marks-state score "a/g/leaf"))
+    (true (search "which now passes on this terminal; this check has not been run again since" summary))
+    (is = 1 (count-matches "blocked by another check" summary))))
+
+(define-test unobservable-marks-leave-counts-alone
+  :parent scorecard
+  (let ((marked (marks-fixture))
+        (plain (marks-fixture :reasons nil)))
+    (true (some (lambda (entry) (getf entry :unobservable-state)) (getf marked :behaviours)))
+    (dolist (set '(:headline :provisional))
+      (is equal (getf plain set) (getf marked set)))
+    (is equal (mapcar (lambda (entry) (getf entry :outcome)) (getf plain :behaviours))
+        (mapcar (lambda (entry) (getf entry :outcome)) (getf marked :behaviours)))
+    (is equal '(9 0 1 1 7) (let ((row (first (getf marked :provisional))))
+                             (list (getf row :n) (getf row :pass) (getf row :fail) (getf row :determinable) (getf row :unobservable))))))
+
+(define-test unobservable-marks-on-the-markdown-card
+  :parent scorecard
+  (let* ((markdown (scorecard-markdown-of (marks-fixture)))
+         (summary (markdown-summary-text markdown)))
+    (true (search "This run recorded outcomes for 9 behaviours: 1 fail, 7 unobservable, 1 error. Of the unobservable ones: 1 cannot be checked here, 3 blocked by another check, 3 not checked yet." markdown))
+    (true (search "| – cannot be checked here | [a/g/design](#a-g-design) | *This library has no screen.* |" summary))
+    (true (search "| ❔ not checked yet | [a/g/later](#a-g-later) | *The test could not read the screen to check this.* |" summary))
+    (true (search "| ❔ not checked yet | [a/g/waits](#a-g-waits) | *It relies on “a/g/later”, which has not been decided on this terminal yet.* |" summary))
+    (true (search "*This library has no printer. The terminal did not answer a question the test needed to check this.*" summary))
+    (true (search (format nil "| ❌ fail | [a/g/root](#a-g-root) |  |~%| ⏸️ blocked by another check | [a/g/child](#a-g-child), [a/g/leaf](#a-g-leaf) | Not scored: they rely on [“a/g/root”](#a-g-root), which came out fail on this terminal. |")
+                  summary))
+    (true (search "| ⏸️ blocked by another check | [a/g/far](#a-g-far) | Not scored: it relies on “a/g/elsewhere”, which came out fail on this terminal. |" summary))
+    (is = 2 (count-matches "⏸️ blocked by another check" summary))
+    (false (search "| ⏸️ blocked by another check | [a/g/child](#a-g-child) |" summary))
+    (false (search "❔ unobservable" markdown))
+    (true (search "## ⏸️ a/g/child" markdown))
+    (true (search "## ⏸️ a/g/leaf" markdown))
+    (true (search "## – a/g/design" markdown))
+    (true (search "## ❔ a/g/later" markdown))
+    (true (search "2 behaviours on this card rely on this one and were not scored: [a/g/child](#a-g-child), [a/g/leaf](#a-g-leaf)."
+                  (markdown-section-text markdown "a-g-root")))
+    (true (search "That in turn relies on [“a/g/root”](#a-g-root), which came out fail on this terminal."
+                  (markdown-section-text markdown "a-g-leaf")))
+    (false (search "That in turn relies on" (markdown-section-text markdown "a-g-child")))
+    (true (search "tests `a/g/mixed#one` –, `a/g/mixed#two` ❔" markdown))
+    (true (search "tests `a/g/design#one` –" markdown))
+    (true (search "tests `a/g/far#one` ⏸️" markdown))))
+
+(define-test unobservable-marks-on-the-html-card
+  :parent scorecard
+  (let ((html (t::render-html-body (t::scorecard-document (marks-fixture)) '("cards" "s"))))
+    (true (search "<span class=\"outcome outcome-by-design\" title=\"This library has no screen.\">– cannot be checked here</span>" html))
+    (true (search "<span class=\"outcome outcome-not-checked-yet\" title=\"The test could not read the screen to check this.\">❔ not checked yet</span>" html))
+    (true (search "<span class=\"outcome outcome-blocked\" title=\"Not scored: they rely on “a/g/root”, which came out fail on this terminal.\">⏸️ blocked by another check</span>" html))
+    (true (search "<span class=\"outcome outcome-blocked\" title=\"Not scored: it relies on “a/g/elsewhere”, which came out fail on this terminal.\">⏸️ blocked by another check</span>" html))
+    (true (search "<span class=\"outcome outcome-blocked\" title=\"It relies on “a/g/root”, which came out fail on this terminal.\">⏸️ blocked by another check</span> a/g/leaf" html))
+    (false (search "outcome-unobservable" html))
+    (true (search "Not scored: they rely on <a href=\"#a-g-root\">“a/g/root”</a>, which came out fail on this terminal." html))
+    (true (search ".outcome-by-design { color: var(--muted); }" t::*site-css*))))
+
+(define-test unobservable-marks-use-run-subject
+  :parent scorecard
+  (let* ((id "dec-vt102/printer/device")
+         (catalog (catalog-of (standard-form :dec-vt102)
+                              '(subject :id :ghostty-vt :declared-claims (:dec-vt102))
+                              (behaviour-form id)))
+         (result (t::make-result :test-id (concatenate 'string id "#one") :behaviour-id id
+                                 :outcome :unobservable :note "printer byte observation is unavailable"))
+         (run (t::make-run :id "r" :subject "ghostty-vt" :standard-id "dec-vt102" :results (list result)))
+         (score (t::score-run run catalog))
+         (markdown (scorecard-markdown-of score))
+         (html (t::render-html-body (t::scorecard-document score) '("cards" "ghostty-vt")))
+         (explanation "This library does not expose a printer or implement Media Copy."))
+    (true (search (format nil "| – cannot be checked here | [~A](#dec-vt102-printer-device) | *~A* |" id explanation)
+                  (markdown-summary-text markdown)))
+    (true (search (format nil "<span class=\"outcome outcome-by-design\" title=\"~A\">– cannot be checked here</span>" explanation) html))
+    (true (search (format nil "Test *one*: ~A" explanation) markdown))
+    (true (search (format nil "Test <em>one</em>: ~A" explanation) html))
+    (true (search "tests `dec-vt102/printer/device#one` –" markdown))
+    (true (search "<code>dec-vt102/printer/device#one</code> <span class=\"outcome outcome-by-design\">" html))
+    (false (search "could not read the bytes sent to the printer" markdown))
+    (false (search "could not read the bytes sent to the printer" html))
+    (setf (t::result-subject result) "ghostty-vt")
+    (let ((explicit (t::score-run run catalog)))
+      (dolist (set '(:headline :provisional))
+        (is equal (getf explicit set) (getf score set))))
+    (let ((row (first (getf score :provisional))))
+      (is equal '(1 0 0 1) (mapcar (lambda (key) (getf row key)) '(:n :fail :determinable :unobservable))))))
+
+(define-test unobservable-marks-survive-a-failing-sibling
+  :parent scorecard
+  (multiple-value-bind (original catalog run) (marks-fixture)
+    (let ((failed (scorecard-result original "a/g/mixed#two")))
+      (setf (t::result-outcome failed) :fail
+            (t::result-unobservable-reason failed) nil
+            (t::result-expected failed) '(:cursor 1 1)
+            (t::result-observed failed) '(:cursor 2 2)))
+    (let* ((score (t::score-run run catalog))
+           (markdown (scorecard-markdown-of score))
+           (section (markdown-section-text markdown "a-g-mixed"))
+           (html (t::render-html-body (t::scorecard-document score) '("cards" "s")))
+           (row (first (getf score :provisional))))
+      (true (search "| ❌ fail | [a/g/mixed](#a-g-mixed) |" (markdown-summary-text markdown)))
+      (true (search "tests `a/g/mixed#one` –, `a/g/mixed#two` ❌" section))
+      (true (search "<code>a/g/mixed#one</code> <span class=\"outcome outcome-by-design\">– cannot be checked here</span>, <code>a/g/mixed#two</code> <span class=\"outcome outcome-fail\">❌ fail</span>" html))
+      (true (search "Test *one*: This library has no printer." section))
+      (true (search "Test <em>one</em>: This library has no printer." html))
+      (true (search "row 2, column 2" section))
+      (true (search "row 2, column 2" html))
+      (is equal '(9 0 2 2 6) (mapcar (lambda (key) (getf row key)) '(:n :pass :fail :determinable :unobservable)))
+      (setf (t::result-unobservable-reason (scorecard-result original "a/g/mixed#one")) nil)
+      (let ((plain (t::score-run run catalog)))
+        (dolist (set '(:headline :provisional))
+          (is equal (getf plain set) (getf score set)))))))

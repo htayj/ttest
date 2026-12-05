@@ -520,7 +520,7 @@
                                                    (t::run-standard-id (getf scored :run)) :closure statuses
                                                    (getf (getf scored :score) :behaviours))
                 do (when (eq set :provisional)
-                     (true (search (format nil "| ~D | ~D | ~D | ~D |" (getf counts :selected) (getf counts :not-applicable)
+                     (true (search (format nil "| ~D | ~D | ~D | ~D" (getf counts :selected) (getf counts :not-applicable)
                                            (getf counts :never-run) (getf counts :indeterminate))
                                    coverage)
                            "coverage page lacks the accounting of ~A" (t::run-subject (getf scored :run))))
@@ -1902,7 +1902,7 @@ Related, not counted above: its documents say it can emulate left.
                                 (decided-fixture-run catalog b 2 :abort :drop nil))
         (is equal (list id) (getf candidate :incomplete-families))
         (is eq :unobservable (getf (first (getf score :behaviours)) :outcome))
-        (true (search "unobservable<sub> · not counted" markdown)))
+        (true (search "not checked yet<sub> · not counted" markdown)))
       (flet ((uncounted (primary repeat label)
                (multiple-value-bind (candidate score markdown) (decided-fixture-card catalog root primary repeat)
                  (let ((entry (first (getf score :behaviours))))
@@ -2104,3 +2104,66 @@ Related, not counted above: its documents say it can emulate left.
   (let ((html (t::render-html-body (t::standards-document (catalog-of (kind-form :empty :protocol))) '("library"))))
     (true (search "<summary>1 more is only named so far, with no behaviours yet</summary>" html))
     (false (search "<table" html))))
+
+(define-test coverage-splits-undecided-behaviours-by-mark
+  :parent "report"
+  (multiple-value-bind (score catalog run) (marks-fixture)
+    (let* ((plain (marks-fixture :reasons nil))
+           (runs (list (list :run run :score score :card "results/s/a.card.md")))
+           (blocks (t::coverage-group-blocks catalog runs))
+           (markdown (t::render-markdown (t::make-document :blocks blocks) '("library")))
+           (html (t::render-html-body (t::make-document :blocks blocks) '("library")))
+           (subject (t::find-subject catalog "s")))
+      (is equal (t::target-accounting catalog subject "a" :direct (t::score-set-statuses :provisional) (getf plain :behaviours))
+          (t::target-accounting catalog subject "a" :direct (t::score-set-statuses :provisional) (getf score :behaviours)))
+      (is equal '(:by-design 1 :blocked 3 :not-checked-yet 3)
+          (nth-value 2 (t::target-accounting catalog subject "a" :direct (t::score-set-statuses :provisional)
+                                             (getf score :behaviours))))
+      (is equal '(:by-design 0 :blocked 0 :not-checked-yet 7)
+          (nth-value 2 (t::target-accounting catalog subject "a" :direct (t::score-set-statuses :provisional)
+                                             (getf plain :behaviours))))
+      (true (search "| 10 | 0 | 1 | 8<br><sub>1 cannot be checked here, 3 blocked by another check, 3 not checked yet, 1 for other reasons</sub> | 1 of 10 (10%) | 0 of 1 passed (too few for a percentage) |"
+                    markdown))
+      (true (search "8<br><small>1 cannot be checked here, 3 blocked by another check, 3 not checked yet, 1 for other reasons</small>" html))
+      (true (search "| 10 | 0 | 1 | 8<br><sub>7 not checked yet, 1 for other reasons</sub> |"
+                    (t::render-markdown (t::make-document :blocks (t::coverage-group-blocks
+                                                                   catalog (list (list :run run :score plain :card "results/s/a.card.md"))))
+                                        '("library")))))))
+
+(define-test derived-coverage-marks-preserve-accounting
+  :parent "report"
+  (multiple-value-bind (score catalog) (marks-fixture)
+    (let* ((entries (loop for entry in (getf score :behaviours)
+                          collect (list :origin :direct :outcome (t::counted-entry-outcome entry)
+                                        :required (getf entry :required) :status (getf entry :status)
+                                        :uncounted (t::entry-uncounted-reason entry)
+                                        :unobservable-state (getf entry :unobservable-state))))
+           (selected (cons (getf (first entries) :status) (mapcar (lambda (entry) (getf entry :status)) entries)))
+           (accounting (loop for (set nil statuses) in t::*score-sets*
+                             append (list set (t::derived-accounting selected entries nil statuses))))
+           (cell (list :accounting accounting :entries entries :persona "a" :subject "s"))
+           (row (sixth (t::derived-coverage-row catalog cell))))
+      (loop for (set nil statuses) in t::*score-sets*
+            do (is equal (getf accounting set)
+                   (t::derived-accounting selected
+                                          (mapcar (lambda (entry) (list* :unobservable-state nil entry)) entries)
+                                          nil statuses)))
+      (true (search "8<br><small>1 cannot be checked here, 3 blocked by another check, 3 not checked yet, 1 for other reasons</small>"
+                    (t::render-html-inlines row #'identity)))
+      (true (search "8<br><sub>1 cannot be checked here, 3 blocked by another check, 3 not checked yet, 1 for other reasons</sub>"
+                    (t::render-markdown-inlines row #'identity))))))
+
+(define-test coverage-page-explains-the-three-marks
+  :parent "report"
+  (with-results-directory (root)
+    (let* ((catalog (scorecard-view-fixture root))
+           (document (t::coverage-document catalog (t::current-scorecards catalog root)))
+           (markdown (t::render-markdown document '("library")))
+           (html (t::render-html-body document '("library"))))
+      (true (search "– cannot be checked here: the terminal has no way to show or report this at all" markdown))
+      (true (search "⏸️ blocked by another check: the behaviour relies on another one that failed" markdown))
+      (true (search "❔ not checked yet: ttest cannot observe this on that terminal yet." markdown))
+      (true (search "All three stay in *selected* and in *could not be decided*, so they lower the *measured* share; none of them changes *passed*." markdown))
+      (true (search "<span class=\"outcome outcome-by-design\">– cannot be checked here</span>: the terminal has no way" html))
+      (true (search "<span class=\"outcome outcome-blocked\">⏸️ blocked by another check</span>: the behaviour relies" html))
+      (true (search "<span class=\"outcome outcome-not-checked-yet\">❔ not checked yet</span>: ttest cannot observe" html)))))
