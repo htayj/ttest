@@ -2,7 +2,7 @@
 
 Ghostty GUI running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 7 behaviours: 5 pass, 1 fail, 1 unobservable.
+The newest results recorded outcomes for 7 behaviours: 5 pass, 1 fail, 1 unobservable. Of the unobservable ones: 1 not checked yet.
 
 <sub>Verification of the rules themselves: 7 draft.</sub>
 
@@ -19,7 +19,7 @@ This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 graph
 | ✅ pass | [Adding accents does not advance the cursor](#terminal-unicode-core-width-clusters) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [The cluster switch reports off after disabling](#terminal-unicode-core-width-disable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
 | ✅ pass | [The cluster switch reports on after enabling](#terminal-unicode-core-width-enable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
-| ❔ unobservable | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. |
+| ❔ not checked yet | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start.<br>*The test could not read the screen to check this.* |
 | ❌ fail | [Text presentation does not narrow a wide watch](#terminal-unicode-core-width-vs15) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [Emoji presentation expands a heart to two cells](#terminal-unicode-core-width-vs16) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
 | ✅ pass | [A joined emoji stays two cells wide](#terminal-unicode-core-width-zwj) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |

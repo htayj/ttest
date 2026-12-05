@@ -2,7 +2,7 @@
 
 rxvt-unicode running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobservable.
+The newest results recorded outcomes for 8 behaviours: 7 unsupported, 1 unobservable. Of the unobservable ones: 1 not checked yet.
 
 <sub>Verification of the rules themselves: 7 verified; 1 draft.</sub>
 
@@ -16,7 +16,7 @@ This card covers all 8 behaviours in [kitty terminal graphics protocol (APC G)](
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| ❔ not checked yet | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*The picture has not been compared with an approved picture for this terminal.* |
 | 🚫 unsupported | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | 🚫 unsupported | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |

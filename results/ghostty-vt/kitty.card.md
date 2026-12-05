@@ -2,7 +2,7 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results recorded outcomes for 30 behaviours: 26 pass, 2 fail, 1 unsupported, 1 unobservable.
+The newest results recorded outcomes for 30 behaviours: 26 pass, 2 fail, 1 unsupported, 1 unobservable. Of the unobservable ones: 1 cannot be checked here.
 
 <sub>Verification of the rules themselves: 28 verified; 2 draft.</sub>
 
@@ -36,7 +36,7 @@ This card covers 30 of the 49 behaviours in [kitty terminal protocol extensions]
 | ✅ pass | [Distinguishing a repeated key from its first press](#kitty-keyboard-protocol-keyboard-repeat-event) | Holding Escape sends a first press, then repeats, then a release. |
 | ✅ pass | [Replacing keyboard settings](#kitty-keyboard-protocol-keyboard-replace-flags) | A program can replace its keyboard settings instead of adding to them. |
 | ✅ pass | [Resetting settings after popping past saved levels](#kitty-keyboard-protocol-keyboard-stack-underflow) | Restoring more saved keyboard settings than exist should turn all extra features off. |
-| ❔ unobservable | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor. |
+| – cannot be checked here | [Red, green and blue squares at the labelled positions](#kitty-graphics-protocol-graphics-opaque-rgb-placement) | Programs can draw pictures at the text cursor.<br>*This library does not render the terminal display.* |
 | ✅ pass | [Trying a tiny picture without keeping it](#kitty-graphics-protocol-graphics-query-rgb-replies) | A program can send one red dot as a trial picture. |
 | 🚫 unsupported | [Rejecting two conflicting picture identifiers](#kitty-graphics-protocol-graphics-conflicting-identifiers-error-prefix) | A picture request cannot name both an exact image and an image number. |
 | ✅ pass | [A trial picture is not saved for later display](#kitty-graphics-protocol-graphics-query-does-not-store) | Trying a picture is different from saving it. |
@@ -1443,7 +1443,7 @@ This pass checks what the terminal stored and reported, not how the screen looks
 
 <a id="kitty-graphics-protocol-graphics-opaque-rgb-placement"></a>
 
-## ❔ Red, green and blue squares at the labelled positions
+## – Red, green and blue squares at the labelled positions
 
 Programs can draw pictures at the text cursor. This page puts one solid red, one solid green and one solid blue square below matching labels, using small raw pictures rather than image files.
 

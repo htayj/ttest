@@ -2,7 +2,7 @@
 
 The terminal-emulation library from the Ghostty project, driven directly by ttest with no window and no tty. It is not the Ghostty application, so these results say nothing about Ghostty itself. Its pictures are drawn by ttest from the library's screen contents, not screenshots.
 
-The newest results recorded outcomes for 70 behaviours: 45 pass, 8 fail, 16 unsupported, 1 unobservable.
+The newest results recorded outcomes for 70 behaviours: 45 pass, 8 fail, 16 unsupported, 1 unobservable. Of the unobservable ones: 1 cannot be checked here.
 
 <sub>Verification of the rules themselves: 19 verified; 47 awaiting re-verification; 4 draft.</sub>
 
@@ -55,7 +55,7 @@ This card covers 70 of the 71 behaviours in [XTerm extensions (xterm-originated 
 | ❌ fail | [Telling Control-Space apart from a zero byte](#xterm-modified-keys-encoding-modify-other-keys-level-two) | The program selects xterm keyboard level 2 and its usual report format. |
 | ❌ fail | [Changing the spelling of Control-1](#xterm-modified-keys-encoding-format-other-keys-selects-csi-u) | The program selects xterm keyboard level 1 and its alternate report format. |
 | 🚫 unsupported | [Asking the keyboard to report Ctrl and Alt combinations in full](#xterm-modified-keys-modes-xtmodkeys-sets-modify-other-keys) | Ordinarily a terminal cannot tell a program about some key combinations, such as Ctrl together with a digit or Ctrl+Shift+a letter. |
-| ❔ unobservable | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings. |
+| – cannot be checked here | [Asking for the keyboard setting through the general settings report](#xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss) | Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings.<br>*This version does not implement the xterm keyboard-setting selector. It answered the delivery check; this says nothing about other settings or keyboard input.* |
 | ✅ pass | [Marking pasted text](#bracketed-paste-events-paste-wraps-when-enabled) | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. |
 | ✅ pass | [Leaving pasted text unmarked](#bracketed-paste-events-paste-unwrapped-when-disabled) | A real clipboard paste inserts two leading spaces, paste me, and two trailing spaces. |
 | ✅ pass | [Asking to have pasted text marked as pasted](#bracketed-paste-modes-bracketed-paste-mode-is-stored) | Shells and editors can ask the terminal to mark text that is pasted, as opposed to typed, with an invisible code before and after it. |
@@ -2773,7 +2773,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 <a id="xterm-modified-keys-modes-xtqmodkeys-answers-through-decrqss"></a>
 
-## ❔ Asking for the keyboard setting through the general settings report
+## – Asking for the keyboard setting through the general settings report
 
 Besides its own question for the extended keyboard setting, xterm also answers it through the general "report a setting" mechanism that DEC terminals use for their own settings. Programs that already use that mechanism can read the keyboard setting the same way.
 
@@ -2828,7 +2828,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss/README.md)
 
-<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported` ❔, `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#demo` ❔</sub>
+<sub>`xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss` · status Awaiting re-verification (recorded: verified) · tests `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#reported` –, `xterm-modified-keys/modes/xtqmodkeys-answers-through-decrqss#demo` –</sub>
 
 <details><summary>About this capture</summary>
 

@@ -2,7 +2,7 @@
 
 WezTerm running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 2 behaviours: 2 unobservable.
+The newest results recorded outcomes for 2 behaviours: 2 unobservable. Of the unobservable ones: 2 not checked yet.
 
 <sub>Verification of the rules themselves: 2 draft.</sub>
 
@@ -16,8 +16,8 @@ This card covers 2 of the 3 behaviours in [Synchronized output (DEC private mode
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing. |
-| ❔ unobservable | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions. |
+| ❔ not checked yet | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing.<br>*The terminal did not answer a question the test needed to check this. This WezTerm version defers the mode query and delivery check during the hold. A reply after release cannot establish what happened while updates were held.* |
+| ❔ not checked yet | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions.<br>*The terminal did not answer a question the test needed to check this. This WezTerm version defers the mode query and delivery check during the hold. A reply after release cannot establish what happened while updates were held.* |
 
 <a id="synchronized-output-2026-modes-sync-mode-is-stored"></a>
 
@@ -40,7 +40,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/modes/sync-mode-is-stored/README.md)
 
-<sub>`synchronized-output-2026/modes/sync-mode-is-stored` · status draft · tests `synchronized-output-2026/modes/sync-mode-is-stored#stored` ❔, `synchronized-output-2026/modes/sync-mode-is-stored#demo` ❔</sub>
+<sub>`synchronized-output-2026/modes/sync-mode-is-stored` · status draft · tests `synchronized-output-2026/modes/sync-mode-is-stored#stored` ❔, `synchronized-output-2026/modes/sync-mode-is-stored#demo` –</sub>
 
 <details><summary>About this capture</summary>
 
@@ -74,7 +74,7 @@ The picture has not been compared with an approved picture for this terminal.
 
 [Compare with the original](../../library/synchronized-output-2026/reports/sync-keeps-parser-running/README.md)
 
-<sub>`synchronized-output-2026/reports/sync-keeps-parser-running` · status draft · tests `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold` ❔, `synchronized-output-2026/reports/sync-keeps-parser-running#demo` ❔</sub>
+<sub>`synchronized-output-2026/reports/sync-keeps-parser-running` · status draft · tests `synchronized-output-2026/reports/sync-keeps-parser-running#cpr-during-hold` ❔, `synchronized-output-2026/reports/sync-keeps-parser-running#demo` –</sub>
 
 <details><summary>About this capture</summary>
 

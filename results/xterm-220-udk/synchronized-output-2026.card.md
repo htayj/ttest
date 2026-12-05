@@ -2,7 +2,7 @@
 
 xterm identifying as a VT220 with its VT220 keyboard compatibility selected. Programs can load text into a shifted function key, then read that text when the key is pressed. This is a modern stand-in, not DEC firmware.
 
-The newest results recorded outcomes for 3 behaviours: 3 unobservable.
+The newest results recorded outcomes for 3 behaviours: 3 unobservable. Of the unobservable ones: 3 not checked yet.
 
 <sub>Verification of the rules themselves: 3 draft.</sub>
 
@@ -16,9 +16,9 @@ This card covers all 3 behaviours in [Synchronized output (DEC private mode 2026
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing. |
-| ❔ unobservable | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions. |
-| ❔ unobservable | [Hold keeps WAIT; explicit release shows DONE](#synchronized-output-2026-rendering-sync-holds-until-explicit-release) | A program can finish drawing a replacement picture before showing it. |
+| ❔ not checked yet | [Remembering the screen-update switch](#synchronized-output-2026-modes-sync-mode-is-stored) | Programs can briefly hold visible updates while drawing.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Drawing commands still run while updates are held](#synchronized-output-2026-reports-sync-keeps-parser-running) | Holding the visible picture must not stop the terminal reading drawing instructions or answering questions.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Hold keeps WAIT; explicit release shows DONE](#synchronized-output-2026-rendering-sync-holds-until-explicit-release) | A program can finish drawing a replacement picture before showing it.<br>*The terminal could not report the setting this test checks.* |
 
 <a id="synchronized-output-2026-modes-sync-mode-is-stored"></a>
 

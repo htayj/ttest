@@ -2,7 +2,7 @@
 
 st running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 7 behaviours: 7 unobservable.
+The newest results recorded outcomes for 7 behaviours: 7 unobservable. Of the unobservable ones: 7 not checked yet.
 
 <sub>Verification of the rules themselves: 7 draft.</sub>
 
@@ -16,13 +16,13 @@ This card covers all 7 behaviours in [Terminal Unicode Core (DEC mode 2027 graph
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Adding accents does not advance the cursor](#terminal-unicode-core-width-clusters) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
-| ❔ unobservable | [The cluster switch reports off after disabling](#terminal-unicode-core-width-disable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
-| ❔ unobservable | [The cluster switch reports on after enabling](#terminal-unicode-core-width-enable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer. |
-| ❔ unobservable | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start. |
-| ❔ unobservable | [Text presentation does not narrow a wide watch](#terminal-unicode-core-width-vs15) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
-| ❔ unobservable | [Emoji presentation expands a heart to two cells](#terminal-unicode-core-width-vs16) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
-| ❔ unobservable | [A joined emoji stays two cells wide](#terminal-unicode-core-width-zwj) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler. |
+| ❔ not checked yet | [Adding accents does not advance the cursor](#terminal-unicode-core-width-clusters) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [The cluster switch reports off after disabling](#terminal-unicode-core-width-disable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [The cluster switch reports on after enabling](#terminal-unicode-core-width-enable) | The program changes the cluster switch, asks the terminal for its state, and displays the answer.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Moving back replaces a cluster instead of extending it](#terminal-unicode-core-width-overwrite) | With the cluster switch on, an accented a is drawn and the cursor is moved back to its start.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Text presentation does not narrow a wide watch](#terminal-unicode-core-width-vs15) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Emoji presentation expands a heart to two cells](#terminal-unicode-core-width-vs16) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [A joined emoji stays two cells wide](#terminal-unicode-core-width-zwj) | With the cluster switch confirmed on, the listed characters are printed below a fixed ruler.<br>*The terminal could not report the setting this test checks.* |
 
 ## Bounded Unicode width samples
 

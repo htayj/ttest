@@ -2,7 +2,7 @@
 
 st running on a private display with a fixed font and a fresh configuration. Screenshots show this application's own output; they are not borrowed from another terminal.
 
-The newest results recorded outcomes for 5 behaviours: 2 fail, 3 unobservable.
+The newest results recorded outcomes for 5 behaviours: 2 fail, 3 unobservable. Of the unobservable ones: 3 not checked yet.
 
 <sub>Verification of the rules themselves: 5 draft.</sub>
 
@@ -16,11 +16,11 @@ This card covers all 5 behaviours in [In-band window resize notifications (DEC 2
 
 | outcome | behaviour | what it means |
 |---|---|---|
-| ❔ unobservable | [Remembering the resize-report switch](#in-band-resize-2048-modes-resize-mode-is-stored) | Programs can ask for automatic messages whenever the window size changes. |
+| ❔ not checked yet | [Remembering the resize-report switch](#in-band-resize-2048-modes-resize-mode-is-stored) | Programs can ask for automatic messages whenever the window size changes.<br>*The terminal could not report the setting this test checks.* |
 | ❌ fail | [Turning size messages on sends the current size](#in-band-resize-2048-reports-resize-enable-notifies) | A program should learn the current window size as soon as it requests automatic size messages. |
 | ❌ fail | [Turning size messages on again sends another message](#in-band-resize-2048-reports-resize-reenable-notifies) | Asking again for size messages should send the current size again, even though the switch is already on. |
-| ❔ unobservable | [Resizing the window sends its completed new size](#in-band-resize-2048-reports-resize-completion-notifies) | When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change. |
-| ❔ unobservable | [Turning size messages off stops automatic updates](#in-band-resize-2048-reports-resize-reset-suppresses) | Turning automatic messages off should stop size-change messages, not stop the terminal answering questions. |
+| ❔ not checked yet | [Resizing the window sends its completed new size](#in-band-resize-2048-reports-resize-completion-notifies) | When a window is resized from outside, the program should receive its new usable size after the terminal has applied the change.<br>*The terminal could not report the setting this test checks.* |
+| ❔ not checked yet | [Turning size messages off stops automatic updates](#in-band-resize-2048-reports-resize-reset-suppresses) | Turning automatic messages off should stop size-change messages, not stop the terminal answering questions.<br>*The terminal could not report the setting this test checks.* |
 
 <a id="in-band-resize-2048-modes-resize-mode-is-stored"></a>
 
