@@ -47,6 +47,14 @@
         TTEST_BELL_PLAN9PORT = "${pkgs.plan9port}";
         TTEST_BELL_XRES = "${pkgs.libxres}/lib/libXRes.so.1";
       };
+      usim = pkgs:
+        let
+          usimPkgs = import nixpkgs {
+            inherit (pkgs.stdenv.hostPlatform) system;
+            config.allowUnfreePredicate = drv: nixpkgs.lib.getName drv == "usim";
+          };
+        in
+        usimPkgs.callPackage ./nix/usim.nix { };
     in
     {
       ciImage = commit:
@@ -184,6 +192,7 @@
         terminal-simulator = pkgs.callPackage ./nix/terminal-simulator.nix { };
         terminal-simulator-flat = pkgs.callPackage ./nix/terminal-simulator.nix { flat = true; };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
+        usim = usim pkgs;
       } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") ({
         common-term = commonTerm pkgs;
         common-term-fasl = commonTermFasl pkgs;
