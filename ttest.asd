@@ -53,6 +53,7 @@
                              (:file "acquisitions")
                              (:file "site")
                              (:file "cli")
+                             (:file "serve")
                              (:file "check"))))
   :in-order-to ((test-op (test-op "ttest/tests"))))
 
@@ -205,4 +206,5 @@
                              (:file "x11-input")
                              (:file "bitmap-cpu")
                              (:file "common-term-adapter" :pathname "adapters/common-term")
-                             (:file "warm-check")))))
+                             (:file "warm-check")
+                             (:file "serve-admission")))))

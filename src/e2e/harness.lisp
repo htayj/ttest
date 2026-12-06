@@ -418,10 +418,16 @@
             (control-fail "Selected case did not acquire its authored snapshot ~S" name))))))
   shard)
 
+(defun make-e2e-instance-listener (registration work run)
+  (if (and (eq :dial-in (getf registration :route)) (eq :serve (getf registration :admission-policy)))
+      (make-e2e-lease-listener work run)
+      (make-e2e-listener work run)))
+
 (defun e2e-execute-instance (job case plan catalog)
   (e2e-verify-display-scope)
   (let* ((adapter (getf job :adapter))
-         (display (getf (find-e2e-adapter adapter) :display))
+         (registration (find-e2e-adapter adapter))
+         (display (getf registration :display))
          (work (merge-pathnames (format nil "instances/~D/~D/" (getf plan :replay) (getf plan :ordinal))
                                (getf job :work)))
          (context (make-e2e-context :work-directory work :config-directory (merge-pathnames "config/" work)
@@ -436,12 +442,12 @@
          (subject (find-subject catalog (getf options :subject)))
          (plan-path (merge-pathnames "plan.lisp" work))
          (shard-path (merge-pathnames "shard.lisp" work))
-         (listener (progn (e2e-owned-environment context) (make-e2e-listener work (getf plan :instance))))
+         (listener (progn (e2e-owned-environment context) (make-e2e-instance-listener registration work (getf plan :instance))))
          (process nil) (controller nil) (shard nil) (receipt nil)
          (*trace-marks* (list (merge-pathnames "launch-timing.lisp" work))))
-    (trace-mark :instance-start)
     (unwind-protect
          (progn
+           (trace-mark :instance-start)
            (e2e-build-route-policy display adapter subject context job)
            (let* ((argv (append (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
                                      (namestring (merge-pathnames "exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"
