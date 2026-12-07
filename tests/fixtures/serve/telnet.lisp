@@ -13,7 +13,7 @@
     ("tests/fixtures/serve/catalog/standards/serve-fixture/behaviours/size.lisp" "9bd4d7ef96f42382a571c6d73e78d60d423d0d2a204ab703729bf227fa3cd6d9")
     ("scripts/dev-env" "5890b081c21ebbe32b7565ff0bc9678497b129c71c8eebfe24ea2b5706a9a951")
     ("flake.lock" "495c93b6a90b62f0cbbbaed9b21cb5f0e54df217b48bd51717c441ba8d06300b")
-    ("ttest.asd" "65880cd7c3e31309556af43a0d6b1e601f628ada7252f5f92d49cb66dc570e47")
+    ("ttest.asd" "a4f7aa09daa4e06934509f1c4b1188c4ebef213912d9a87ad73e99fb33745507")
     ("bin/ttest" "0d8bc45ee80d3b51d87f13f3911d6bfe59a7bfe71f55709de5e808f0374557ac")
     ("scripts/e2e-dispatch.py" "71c3fe9a81ffa23a41a3dab4b253a9498184fe4a4ade2581eeaa5e357f3d35b4")
     ("scripts/e2e-netns.c" "228ba868d5dffee05ebff06b59bd4ca0c424772f78712cacf03df5d7acfaf6d8")

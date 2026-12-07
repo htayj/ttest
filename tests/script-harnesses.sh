@@ -7,6 +7,9 @@ python3 -IB "$root/tests/evidence.py"
 python3 -IB "$root/tests/serve-pilot.py"
 python3 -IB "$root/tests/serve-client-launcher.py"
 (cd "$root" && sbcl --script tests/serve-pilot.lisp)
+python3 -IB "$root/tests/test-fake-mame-ttest.py" -v
+python3 -IB "$root/tests/mame-route-launcher.py"
+python3 -IB "$root/tests/firmware-canary-scan.py" --self-test
 work=$(mktemp -d "${1:?usage: script-harnesses.sh SCRATCH-DIRECTORY}/harnesses.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"
@@ -81,17 +84,21 @@ for launcher in run-xterm run-tmux reference-runs exemplars; do
   env -u TTEST_DISPATCH_PID "$work/scripts/$launcher.sh" dec-vt520 >"$work/unleased.log" 2>&1 || status=$?
   [ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
 done
+mame_sets=$(mktemp -d "$work/mame-sets.XXXXXX")
 for stage in "" --inside; do
-  status=0
-  env -u TTEST_DISPATCH_PID "$work/scripts/run-mame.sh" $stage vt52 >"$work/unleased.log" 2>&1 || status=$?
-  [ "$status" != 0 ] && rg -q '^dispatch: ' "$work/unleased.log" || { cat "$work/unleased.log" >&2; exit 1; }
+  for lease in unset set; do
+    status=0
+    if [ "$lease" = set ]; then
+      TTEST_DISPATCH_PID=$$ TTEST_MAME_ROMPATH="$mame_sets" "$work/scripts/run-mame.sh" $stage vt52 >"$work/mame.log" 2>&1 || status=$?
+    else
+      env -u TTEST_DISPATCH_PID TTEST_MAME_ROMPATH="$mame_sets" "$work/scripts/run-mame.sh" $stage vt52 >"$work/mame.log" 2>&1 || status=$?
+    fi
+    [ "$status" = 3 ] && rg -q '^run-mame.sh: refused' "$work/mame.log" || { cat "$work/mame.log" >&2; exit 1; }
+  done
 done
 [ ! -e "$HARNESS_LOG" ] || exit 1
 [ ! -e "$TTEST_LOG" ] || exit 1
 mv "$work/scripts/e2e-dispatch.stub" "$work/scripts/e2e-dispatch.py"
-status=0
-TTEST_MAME_ROMPATH=/nonexistent "$work/scripts/run-mame.sh" --inside vt52 >"$work/inside.log" 2>&1 || status=$?
-[ "$status" = 1 ] && [ ! -s "$work/inside.log" ] || { cat "$work/inside.log" >&2; exit 1; }
 for launcher in run-xterm run-tmux; do
   status=0
   DISPLAY=:0 "$work/scripts/$launcher.sh" >"$work/foreign.log" 2>&1 || status=$?

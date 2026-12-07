@@ -1,0 +1,5 @@
+21 1 0:30 / / rw,relatime shared:1 - ext4 /dev/vda1 rw
+22 21 0:31 / /proc rw,nosuid,nodev,noexec shared:2 - proc proc rw
+23 21 0:32 / /dev/shm rw,nosuid,nodev shared:3 - tmpfs tmpfs rw
+42 21 0:30 /srv/unrelated @EXCLUDED@/results/child rw,relatime shared:1 - ext4 /dev/vda1 rw
+43 21 0:45 / @EXCLUDED@/results/scratch rw,nosuid,nodev shared:5 - tmpfs tmpfs rw

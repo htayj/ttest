@@ -91,7 +91,7 @@ run_reference() {
         --include-draft --out "$out" "${level_args[@]}" >"$log" 2>&1 || status=$?
       ;;
     *)
-      echo "skip: $subject has no harness here (needs its own script, e.g. scripts/run-mame.sh with ROMs)" >&2
+      echo "skip: $subject has no harness here (needs its own route, e.g. the dispatcher firmware-serial route for MAME)" >&2
       return 0
       ;;
   esac
