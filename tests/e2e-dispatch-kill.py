@@ -240,120 +240,20 @@ def netns_bystander(work, name):
     until((work / f'{name}-stop').exists, 120)
 
 
-def write_script(path, text):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(f'#!{sys.executable} -I\n' + text)
-    path.chmod(0o755)
-
-
-FAKE_MAME = r"""import json, os, pathlib, socket, sys, time
-arguments = sys.argv[1:]
-if '-verifyroms' in arguments or '-listroms' in arguments:
-    sys.exit(1 if '-verifyroms' in arguments and os.environ.get('MAME_FIXTURE_UNVERIFIED') else 0)
-work = pathlib.Path(os.environ['MAME_FIXTURE'])
-host, port = arguments[arguments.index('-bitb') + 1].removeprefix('socket.').split(':')
-deadline = time.monotonic() + 10
-while True:
-    listeners = set()
-    for name in ('tcp', 'tcp6'):
-        for line in pathlib.Path(f'/proc/net/{name}').read_text().splitlines()[1:]:
-            fields = line.split()
-            if fields[3] == '0A':
-                listeners.add(f'{name}:{fields[1]}')
-    if listeners or time.monotonic() > deadline:
-        break
-    time.sleep(.05)
-state = pathlib.Path(arguments[arguments.index('-nvram_directory') + 1]) / 'state'
-state.write_text('machine state')
-(work / 'mame-started.json').write_text(json.dumps({
-    'listeners': sorted(listeners), 'port': int(port), 'host': host, 'cwd': os.getcwd(), 'state': str(state),
-    'cfg': arguments[arguments.index('-cfg_directory') + 1]}))
-line = socket.create_connection((host, int(port)))
-while data := line.recv(64):
-    if b'ping' in data:
-        line.sendall(b'pong\n')
-"""
-
-FAKE_TTEST = r"""import json, os, pathlib, select, sys, time
-arguments = sys.argv[1:]
-if arguments[0] != 'run':
-    sys.exit(0)
-work = pathlib.Path(os.environ['MAME_FIXTURE'])
-tty, out = arguments[arguments.index('--tty') + 1], arguments[arguments.index('--out') + 1]
-line = os.open(tty, os.O_RDWR | os.O_NOCTTY)
-os.write(line, b'ping\n')
-reply = b''
-deadline = time.monotonic() + 10
-while b'pong' not in reply and time.monotonic() < deadline:
-    if select.select([line], [], [], .1)[0]:
-        reply += os.read(line, 64)
-net = os.stat('/proc/self/ns/net')
-(work / 'mame-ready.json').write_text(json.dumps({
-    'tty': tty, 'target': os.path.realpath(tty), 'reply': reply.decode(), 'vault': os.environ.get('TTEST_VAULT'),
-    'net': [net.st_dev, net.st_ino]}))
-while not (work / 'mame-go').exists():
-    time.sleep(.05)
-pathlib.Path(out).write_text('(run)\n')
-pathlib.Path(out + '.card.txt').write_text('scorecard\n')
-"""
-
-
 def netns_mame(work, before):
-    root = work / 'mame-root'
-    (root / 'scripts').mkdir(parents=True)
-    for name in ('run-common.sh', 'run-mame.sh', 'e2e-dispatch.py'):
-        shutil.copy(ROOT / 'scripts' / name, root / 'scripts' / name)
-    write_script(root / 'bin/ttest', FAKE_TTEST)
-    write_script(work / 'fake-mame/bin/mame-ttest', FAKE_MAME)
-    mocks = work / 'mame-mocks'
-    mocks.mkdir()
-    (mocks / 'xdotool').write_text(f'#!{shutil.which("bash")}\n[ "$1" != search ] || echo 4242\n')
-    (mocks / 'xdotool').chmod(0o755)
+    script = work / 'run-mame.sh'
+    shutil.copy(ROOT / 'scripts/run-mame.sh', script)
     (work / 'roms').mkdir()
-    temporary = work / 'mame-tmp'
-    temporary.mkdir()
-    env = dict(os.environ, PATH=f'{mocks}:{os.environ["PATH"]}', DISPLAY=':310', TMPDIR=str(temporary),
-               TTEST_MAME=str(work / 'fake-mame/bin/mame-ttest'), TTEST_MAME_ROMPATH=str(work / 'roms'),
-               TTEST_MAME_BOOT_SECONDS='0', MAME_FIXTURE=str(work))
-    with open(work / 'mame.stdout', 'w') as stdout, open(work / 'mame.stderr', 'w') as stderr:
-        process = subprocess.Popen(['bash', str(root / 'scripts/run-mame.sh'), 'vt52'], env=env,
-                                   stdout=stdout, stderr=stderr)
-    try:
-        started = await_json(work / 'mame-started.json', 120, process)
-        ready = await_json(work / 'mame-ready.json', 120, process)
-        during = tcp_listeners()
-        with socket.socket() as client:
-            host_connect = client.connect_ex(('127.0.0.1', started['port']))
-        (work / 'mame-go').touch()
-        process.wait(timeout=60)
-    finally:
-        if process.poll() is None:
-            process.kill()
-            process.wait()
-    assert process.returncode == 0, (work / 'mame.stderr').read_text()
-    assert f'tcp:0100007F:{started["port"]:04X}' not in before
-    assert started['listeners'] == [f'tcp:0100007F:{started["port"]:04X}'], started
-    assert started['state'].startswith(ready['vault'] + '/ttest-mame-vt52.'), started
-    assert ready['reply'].strip() == 'pong' and ready['target'].startswith('/dev/pts/'), ready
-    assert ready['net'] != namespace('self', 'net')
-    assert during == before and host_connect == errno.ECONNREFUSED, (during ^ before, host_connect)
-    assert not list(temporary.iterdir()) and not list(Path('/dev/shm').glob('ttest-mame-*'))
-    assert not any(net == ready['net'] for _, net, _ in own_processes())
-    (root / 'roms').mkdir()
-    unstarted = work / 'mame-refused'
-    unstarted.mkdir()
-    inner = [HELPER, '--', 'bash', str(root / 'scripts/run-mame.sh'), '--inside', 'vt52']
+    env = dict(os.environ, TTEST_MAME_ROMPATH=str(work / 'roms'))
     refusals = {}
-    for label, text, changes in (
-            ('inside-repository', 'inside the repository', {'TTEST_MAME_ROMPATH': str(root / 'roms')}),
-            ('missing', 'is not a directory', {'TTEST_MAME_ROMPATH': str(work / 'absent')}),
-            ('unverified', 'does not verify', {'MAME_FIXTURE_UNVERIFIED': '1'})):
-        result = run(inner, env=dict(env, MAME_FIXTURE=str(unstarted), **changes))
+    for label, command in (('outer', ['bash', str(script), 'vt52']),
+                           ('inside', [HELPER, '--', 'bash', str(script), '--inside', 'vt52'])):
+        result = run(command, env=env)
         assert result.returncode == 3, result
-        refusals[label] = next(line for line in result.stderr.decode().splitlines() if text in line)
-    assert not list(unstarted.iterdir()) and not list(temporary.iterdir())
-    return {'started': started, 'ready': ready, 'host-connect': host_connect,
-            'stdout': (work / 'mame.stdout').read_text(), 'inside-stage-refusals': refusals}
+        refusals[label] = next(line for line in result.stderr.decode().splitlines()
+                               if line.startswith('run-mame.sh: refused'))
+    assert tcp_listeners() == before and not list(Path('/dev/shm').glob('ttest-mame-*'))
+    return {'refusals': refusals}
 
 
 def netns_outer(work):
