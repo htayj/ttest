@@ -2085,6 +2085,12 @@
                            :test #'string=)
         #'string<))
 
+(defun transport-validation-subject-p (runs subject)
+  (some (lambda (scored)
+          (let ((run (getf scored :run)))
+            (and (string= (run-subject run) subject) (transport-validation-run-p run))))
+        runs))
+
 (defun overview-subject-paragraph (catalog subject-id)
   (let ((subject (gethash subject-id (catalog-subjects catalog))))
     (list :paragraph
@@ -2168,9 +2174,11 @@
                 collect (cons (inlines (list :span (list :title (subject-display-name catalog subject))
                                              (list :link (format nil "#~A" (subject-anchor subject))
                                                    (subject-short-name subject)))
-                                       (when (and (equal subject "common-term")
-                                                  (null (subject-declared-claims (find-subject catalog subject))))
-                                         (inlines " · cross-checks only")))
+                                       (cond ((and (equal subject "common-term")
+                                                   (null (subject-declared-claims (find-subject catalog subject))))
+                                              (inlines " · cross-checks only"))
+                                             ((transport-validation-subject-p runs subject)
+                                              (inlines " · transport validation only"))))
                               (mapcar (lambda (standard)
                                         (let ((scored (find-scored runs subject standard))
                                               (cell (find-persona-cell cells subject standard)))
