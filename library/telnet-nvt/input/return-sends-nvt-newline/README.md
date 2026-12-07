@@ -14,7 +14,12 @@ No originating client capture.
 
 ## How scored terminals did
 
-No whole-standard score is shown for this behaviour.
+| terminal | scored against | outcome | evidence |
+|---|---|---|---|
+| [GNU inetutils 2.7 telnet](../../../../results/inetutils-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline) | TELNET Network Virtual Terminal (RFC 854) | ✅ pass |  |
+| [plink (PuTTY 0.85) as a TELNET client](../../../../results/plink-telnet/telnet-nvt.card.md#telnet-nvt-input-return-sends-nvt-newline) | TELNET Network Virtual Terminal (RFC 854) | ❔ not checked yet |  |
+
+Selected cold-run evidence: [inetutils-telnet--telnet-nvt](../../../../results/matrix/inetutils-telnet--telnet-nvt.md), [plink-telnet--telnet-nvt](../../../../results/matrix/plink-telnet--telnet-nvt.md). In ratchet selections, cases blocked by a prerequisite did not execute; the matrix lists them separately.
 
 ## How we know
 

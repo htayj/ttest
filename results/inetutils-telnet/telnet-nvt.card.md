@@ -1,0 +1,177 @@
+# How GNU inetutils 2.7 telnet did against TELNET Network Virtual Terminal (RFC 854)
+
+The telnet client from GNU inetutils, connecting to the suite's TELNET server over loopback. Only its handshake is recorded: the options it agrees to, the window size and terminal type it reports. It has no screen of its own, so nothing here is a terminal display result.
+
+The newest results recorded outcomes for 3 behaviours: 3 pass.
+
+<sub>Verification of the rules themselves: 3 draft.</sub>
+
+<sub>ttest scorecard · terminal `inetutils-telnet` 2.7 · standard `telnet-nvt`</sub>
+
+Scope: transport validation of a connection client. It records what the client sent over the connection; it is not evidence from the system the protocol came from and is never an exemplar.
+
+This card covers 3 of the 7 behaviours in [TELNET Network Virtual Terminal (RFC 854)](../../library/README.md#telnet-nvt). The other 4 have not been run on GNU inetutils 2.7 telnet for this card.
+
+## Summary
+
+| outcome | behaviour | what it means |
+|---|---|---|
+| ✅ pass | [The client declines an option it cannot use](#telnet-nvt-negotiation-refuses-unsupported-option) | The host asks the client to enable a feature that the client does not support. |
+| ✅ pass | [Return sends a line break](#telnet-nvt-input-return-sends-nvt-newline) | When Return is set to end a line, the client sends the network's two-byte newline. |
+| ✅ pass | [A reserved byte travels as data](#telnet-nvt-input-doubles-iac-in-binary-data) | The client normally uses byte 255 to start a command. |
+
+<a id="telnet-nvt-negotiation-refuses-unsupported-option"></a>
+
+## ✅ The client declines an option it cannot use
+
+The host asks the client to enable a feature that the client does not support. The client must say no instead of silently ignoring the request or saying yes.
+
+**What you should see:** The connection record shows the client declining the same feature the host asked for. Nothing needs to change on screen.
+
+<details><summary>The connection record (test demo)</summary>
+
+```
+Connection record (TELNET)
+host sent:
+  FF FD 63                                          |..c|
+client sent:
+  FF FC 63                                          |..c|
+```
+
+</details>
+
+<details><summary>The connection record (test second-option)</summary>
+
+```
+Connection record (TELNET)
+host sent:
+  FF FD C8                                          |...|
+client sent:
+  FF FC C8                                          |...|
+```
+
+</details>
+
+[Compare with the original](../../library/telnet-nvt/negotiation/refuses-unsupported-option/README.md)
+
+<sub>`telnet-nvt/negotiation/refuses-unsupported-option` · status draft · tests `telnet-nvt/negotiation/refuses-unsupported-option#demo` ✅, `telnet-nvt/negotiation/refuses-unsupported-option#second-option` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-07T114006Z-c82a`, primary cold run of a paired acquisition, recorded 2026-12-07T11:40:06Z.
+- Terminal `inetutils-telnet 2.7` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `929828d085cde3030e4e1ae9fb8e9bfb0339bdf5`
+- Capture: INETUTILS-TELNET; no window, so no picture was taken; grid 24 × 80; environment c037048a51be11a0ff1d698d3ad559a4e2a469cf13ab6b88af67e0141764ffde.
+
+</details>
+
+<a id="telnet-nvt-input-return-sends-nvt-newline"></a>
+
+## ✅ Return sends a line break
+
+When Return is set to end a line, the client sends the network's two-byte newline. The standard distinguishes a line break from merely moving back to the start of the same line.
+
+**What you should see:** In the connection record, the text entered before and after Return is separated by a carriage return and line feed, with no extra byte between them.
+
+<details><summary>The connection record (test demo)</summary>
+
+```
+Connection record (TELNET)
+typed at the client:
+  5A 45 56 48 0D 54 54 43 5A 0D                     |ZEVH.TTCZ.|
+client sent:
+  5A 45 56 48 0D 0A 54 54 43 5A 0D 0A               |ZEVH..TTCZ..|
+```
+
+</details>
+
+[Compare with the original](../../library/telnet-nvt/input/return-sends-nvt-newline/README.md)
+
+<sub>`telnet-nvt/input/return-sends-nvt-newline` · status draft · tests `telnet-nvt/input/return-sends-nvt-newline#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-07T114006Z-c82a`, primary cold run of a paired acquisition, recorded 2026-12-07T11:40:06Z.
+- Terminal `inetutils-telnet 2.7` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `929828d085cde3030e4e1ae9fb8e9bfb0339bdf5`
+- Capture: INETUTILS-TELNET; no window, so no picture was taken; grid 24 × 80; environment c037048a51be11a0ff1d698d3ad559a4e2a469cf13ab6b88af67e0141764ffde.
+
+</details>
+
+<a id="telnet-nvt-input-doubles-iac-in-binary-data"></a>
+
+## ✅ A reserved byte travels as data
+
+The client normally uses byte 255 to start a command. When the same byte is part of binary input, the client sends it twice so the host can recover one data byte.
+
+**What you should see:** The wire record shows two adjacent copies of byte 255 between the surrounding input markers. After decoding, the host gets exactly one.
+
+<details><summary>The connection record (test demo)</summary>
+
+```
+Connection record (TELNET)
+host sent:
+  FF FD 00                                          |...|
+client sent:
+  FF FB 00                                          |...|
+typed at the client:
+  4C 41 47 55 FF 57 59 45 42 0D                     |LAGU.WYEB.|
+client sent:
+  4C 41 47 55 FF FF 57 59 45 42 0A                  |LAGU..WYEB.|
+```
+
+</details>
+
+[Compare with the original](../../library/telnet-nvt/input/doubles-iac-in-binary-data/README.md)
+
+<sub>`telnet-nvt/input/doubles-iac-in-binary-data` · status draft · tests `telnet-nvt/input/doubles-iac-in-binary-data#demo` ✅</sub>
+
+<details><summary>About this capture</summary>
+
+- Run `2026-12-07T114006Z-c82a`, primary cold run of a paired acquisition, recorded 2026-12-07T11:40:06Z.
+- Terminal `inetutils-telnet 2.7` · backend `tty` · nixpkgs `d5cc6833999746cffdfe0598f7bc801a57b887a9` · catalog `929828d085cde3030e4e1ae9fb8e9bfb0339bdf5`
+- Capture: INETUTILS-TELNET; no window, so no picture was taken; grid 24 × 80; environment c037048a51be11a0ff1d698d3ad559a4e2a469cf13ab6b88af67e0141764ffde.
+
+</details>
+
+## The numbers
+
+**Det-score** is the share of behaviours with a definite answer that passed: passes divided by passes, failures, documented deviations and missing required features. It shows as — when fewer than 10 behaviours had a definite answer, because a percentage of so few would mislead.
+
+**Coverage** is the share of the behaviours that apply to this terminal whose outcome could be determined at all; the rest could not be observed or the test hit an error.
+
+The **measured set** counts every behaviour whose rule can be scored: verified rules, rules still being verified, rules awaiting re-verification and drafts. A measurement records what the terminal did, not how recently the rule was checked. Results for a rule that is disputed or unsettled are shown but never scored. The **verified-only set** counts only the behaviours whose rule is verified today.
+
+Each table has one row for the whole standard and one row per standard its behaviours come from; *(own)* marks the behaviours that standard defines itself or changes for this one, and another standard appears only when it contributes behaviours to that set. The columns count behaviours: *n* in the set, then *pass*, *fail*, *dev* (deviates in a documented way), *unsup* (a required feature is missing), *unobs* (could not be observed), *n/a* (does not apply to this terminal) and *err* (the test could not run).
+
+The **probe** records what the terminal said about itself when asked (its device attributes, version and screen size); it is reported, never scored.
+
+### Measured set
+
+Statuses counted: verified, verified-provisional, awaiting-reverification, draft.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| telnet-nvt | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| telnet-nvt (own) | — (3/3, n<10) | 100% (3/3) | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Verified-only set
+
+Statuses counted: verified.
+
+| row | det-score | coverage | n | pass | fail | dev | unsup | unobs | n/a | err |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| telnet-nvt | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| telnet-nvt (own) | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Where these results come from
+
+This scorecard collects the newest result recorded for each behaviour, so its results can come from different captures. What ttest asked the terminal, how it read the answers, and any DEC level limit belong to the capture that produced each result, not to the whole scorecard. Each behaviour's About this capture block describes its capture.
+
+<details><summary>About these captures</summary>
+
+- Run `2026-12-07T114006Z-c82a`: primary cold run of a paired acquisition · no level limit · 3 behaviours
+- device attributes (DA1): —
+- secondary device attributes (DA2): —
+- version (XTVERSION): —
+- screen size: unknown
+
+</details>

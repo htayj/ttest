@@ -6,7 +6,7 @@ Only results that count toward the scores on the [overview](../README.md) are us
 
 Behaviours are grouped by the feature they belong to. Each protocol and each terminal's own set of extensions is a group of its own; the formal standards and the DEC terminals built on them form one group, core VT, and the rules for how wide a character is on screen form another.
 
-Compared: Alacritty, common-term, contour, foot, Ghostty, kitty, rio, rxvt-unicode, st, tmux in xterm, WezTerm and xterm. These are the terminals as they ship, in their default settings. Left out, because they do not show a terminal as it ships:
+Compared: Alacritty, common-term, contour, foot, Ghostty, inetutils-telnet, kitty, plink-telnet, rio, rxvt-unicode, st, tmux in xterm, WezTerm and xterm. These are the terminals as they ship, in their default settings. Left out, because they do not show a terminal as it ships:
 
 - Set up to act as another terminal, or with a feature switched on: WezTerm with the kitty keyboard protocol turned on, xterm acting as a VT102, xterm acting as a VT220, xterm acting as an eight-bit VT220, xterm requesting an eight-bit German VT220 dialect, xterm with a VT220 programmable keyboard, xterm acting as a VT320, xterm acting as a VT420, xterm acting as a VT520 and xterm acting as a colour VT525.
 - Terminal engines run without a window: libghostty-vt, Ghostty's terminal library (no window).
@@ -164,5 +164,6 @@ Disagreements: 100 behaviours in 9 groups.
 In these groups at least two compared terminals have a counted result, and none of them disagree:
 
 - Bracketed paste (DECSET 2004) and xterm readline paste modes
+- TELNET Network Virtual Terminal (RFC 854)
 
 See also: [overview](../README.md) · [behaviour library](README.md) · [test coverage](coverage.md)
