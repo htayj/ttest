@@ -55,6 +55,7 @@
                              (:file "site")
                              (:file "cli")
                              (:file "serve")
+                             (:file "serve-steps")
                              (:file "check"))))
   :in-order-to ((test-op (test-op "ttest/tests"))))
 
@@ -109,6 +110,7 @@
                              (:file "telnet")
                              (:file "supdup")
                              (:file "chaos")
+                             (:file "serve-steps")
                              (:file "tmux-pane")
                              (:file "link-readback")
                              (:file "results")
@@ -209,4 +211,5 @@
                              (:file "bitmap-cpu")
                              (:file "common-term-adapter" :pathname "adapters/common-term")
                              (:file "warm-check")
-                             (:file "serve-admission")))))
+                             (:file "serve-admission")
+                             (:file "serve-client")))))

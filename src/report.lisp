@@ -543,6 +543,9 @@
   (list :paragraph
         (inlines "Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.")))
 
+(defparameter *transport-demo-library-text*
+  "This demo is a connection record, not a picture. ttest plays the host end of the connection, and the record lists the bytes each side sent, anything typed at the client and anything the client printed. Bytes the host sent never count as the client's answer.")
+
 (defun behaviour-document (catalog behaviour runs library-directory
                            &optional acquisition-groups (root (catalog-root catalog)))
   (let* ((id (behaviour-id behaviour))
@@ -557,8 +560,10 @@
         (list (list :paragraph (inlines (getf fields :explain)))))
       (list (list :heading 2 (inlines "What you should see"))
             (list :paragraph (inlines (or (behaviour-you-should-see behaviour)
-                                          "This behaviour has no demo description yet.")))
-            (list :heading 2 (inlines "The original")))
+                                          "This behaviour has no demo description yet."))))
+      (when (some #'transport-demo-test-p (behaviour-tests behaviour))
+        (list (list :paragraph (inlines *transport-demo-library-text*))))
+      (list (list :heading 2 (inlines "The original")))
       (exemplar-blocks catalog (getf fields :exemplar)
                        (read-exemplar-provenance library-directory id)
                        (format nil "~A as the original showed it" title) id nil library-directory)

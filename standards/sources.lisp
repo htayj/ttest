@@ -822,11 +822,41 @@
   :edition "March 1978"
   :retrieved "2026-11-15")
 
+(source :id :rfc-749
+  :title "RFC 749 Telnet SUPDUP-OUTPUT Option"
+  :url "https://www.rfc-editor.org/rfc/rfc749.txt"
+  :edition "September 1978"
+  :retrieved "2026-12-06")
+
 (source :id :rfc-854
   :title "RFC 854 Telnet Protocol Specification"
   :url "https://www.rfc-editor.org/rfc/rfc854.txt"
   :edition "May 1983"
   :retrieved "2026-11-15")
+
+(source :id :rfc-855
+  :title "RFC 855 Telnet Option Specifications"
+  :url "https://www.rfc-editor.org/rfc/rfc855.txt"
+  :edition "May 1983"
+  :retrieved "2026-12-06")
+
+(source :id :rfc-856
+  :title "RFC 856 Telnet Binary Transmission"
+  :url "https://www.rfc-editor.org/rfc/rfc856.txt"
+  :edition "May 1983"
+  :retrieved "2026-12-06")
+
+(source :id :rfc-1073
+  :title "RFC 1073 Telnet Window Size Option"
+  :url "https://www.rfc-editor.org/rfc/rfc1073.txt"
+  :edition "October 1988"
+  :retrieved "2026-12-06")
+
+(source :id :rfc-1091
+  :title "RFC 1091 Telnet Terminal-Type Option"
+  :url "https://www.rfc-editor.org/rfc/rfc1091.txt"
+  :edition "February 1989"
+  :retrieved "2026-12-06")
 
 (source :id :rio-doc
   :title "Rio escape sequence support"

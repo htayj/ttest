@@ -454,14 +454,37 @@
 
 (defvar *observation-kinds* nil)
 
-(defun register-observation-kind (kind validator executor)
+(defun register-observation-kind (kind validator executor &key (assertion t) transport)
   (unless (and (keywordp kind) (not (member kind *step-kinds*))
-               (functionp validator) (functionp executor))
+               (functionp validator) (functionp executor)
+               (member assertion '(nil t)) (member transport '(nil :stimulus :expectation)))
     (error "Invalid observation registration for ~S" kind))
-  (setf *observation-kinds* (acons kind (list validator executor)
+  (setf *observation-kinds* (acons kind (list validator executor (list :assertion assertion :transport transport))
                                   (remove kind *observation-kinds* :key #'car))))
 
 (defun observation-kinds () (mapcar #'car *observation-kinds*))
+
+(defun observation-kind-option (kind key)
+  (getf (fourth (assoc kind *observation-kinds*)) key))
+
+(defun transport-step-p (step-form)
+  (and (consp step-form) (observation-kind-option (first step-form) :transport)))
+
+(defun transport-expectation-step-p (step-form)
+  (and (consp step-form) (eq :expectation (observation-kind-option (first step-form) :transport))))
+
+(defparameter *transport-demo-standards* '("telnet-nvt" "supdup" "its-td-codes"))
+
+(defun transport-standard-p (catalog id)
+  (let ((seen '()))
+    (labels ((walk (id)
+               (cond ((member id *transport-demo-standards* :test #'equal) t)
+                     ((member id seen :test #'equal) nil)
+                     (t (push id seen)
+                        (let ((standard (gethash id (catalog-standards catalog))))
+                          (and standard (some (lambda (edge) (walk (edge-target edge)))
+                                              (standard-includes standard))))))))
+      (and (stringp id) (walk id)))))
 
 (defparameter *step-routes* '(:transcript :child-input :cpr :grid :grid-attributes :checksum :print :decrqm :decrqss :decrqpsr :reply
     :input-key :input-paste :input-mouse :input-focus :resize :hyperlink :printer :pixels :glyph :glyph-scaled))
@@ -579,7 +602,8 @@
 
 (defun assertion-step-p (step-form)
   (and (consp step-form)
-       (or (assoc (first step-form) *observation-kinds*)
+       (or (and (assoc (first step-form) *observation-kinds*)
+                (observation-kind-option (first step-form) :assertion))
            (member (first step-form) *assertion-step-kinds*)
            (and (eq :via (first step-form))
                 (proper-list-p step-form)
@@ -715,13 +739,21 @@
            (and (glyph-via-step-p last)
                 (eq :glyph (first (car (last last)))))))))
 
+(defun transport-demo-test-p (test)
+  (let ((steps (case-steps test)))
+    (and (eq :demo (ttest-case-slug test))
+         (notany #'snapshot-step-p steps)
+         (transport-expectation-step-p (car (last steps))))))
+
 (defun demo-test-p (test)
   (or (some #'snapshot-step-p (case-steps test))
-      (glyph-demo-test-p test)))
+      (glyph-demo-test-p test)
+      (transport-demo-test-p test)))
 
 (defun demo-presentation-problem (test)
   (let ((steps (case-steps test)))
     (cond ((glyph-demo-test-p test) nil)
+          ((transport-demo-test-p test) nil)
           ((loop for (step . later) on steps
                  thereis (and (glyph-via-step-p step) (some #'snapshot-step-p later)))
            "its final picture is taken after the glyph observer painted its comparison rows")
@@ -1431,7 +1463,14 @@
                             (getf (standard-reference-impl standard) :unavailable-reference)
                             (not (exemplar-stand-in exemplar)))
                    (error-at where "cross-check-only reference plan cannot assert an original exemplar; label diagnostic stand-ins explicitly"))))
-             (check-presentation (where plain-title explain you-should-see exemplar tests)
+             (check-transport-steps (tests transport-p)
+               (unless transport-p
+                 (dolist (test tests)
+                   (when (some #'transport-step-p (observer-steps (case-steps test)))
+                     (error-at (ttest-case-id test)
+                               "transport steps run only in behaviours of ~{~A~^, ~} or standards that include them"
+                               *transport-demo-standards*)))))
+             (check-presentation (where plain-title explain you-should-see exemplar tests transport-p)
                (when (catalog-require-presentation catalog)
                  (loop for (key value) on (list :plain-title plain-title
                                                 :explain explain
@@ -1442,14 +1481,25 @@
                          do (error-at where "missing ~(~S~): every behaviour that is not a :stub needs ~
                                              :plain-title, :explain, :you-should-see and :exemplar"
                                       key))
-                 (let ((demos (remove-if-not #'demo-test-p tests)))
+                 (let ((demos (remove-if-not (lambda (test)
+                                               (if (transport-demo-test-p test) transport-p (demo-test-p test)))
+                                             tests)))
+                   (unless transport-p
+                     (dolist (test tests)
+                       (when (transport-demo-test-p test)
+                         (error-at (ttest-case-id test)
+                                   "a connection-record demo is accepted only for behaviours of ~{~A~^, ~} or standards that include them"
+                                   *transport-demo-standards*))))
                    (if (null demos)
-                       (error-at where "no demo test: no test has a (:snapshot …) step or ends in a :glyph observation as its :demo")
+                       (error-at where "no demo test: no test has a (:snapshot …) step or ends in a :glyph observation as its :demo~:[~;, or ends in a transport expectation recorded as a connection record~]"
+                                 transport-p)
                        (dolist (demo demos)
                          (unless (some #'assertion-step-p (case-steps demo))
                            (error-at (ttest-case-id demo)
                                      "the demo test makes no assertion (~{~(~S~)~^, ~})"
-                                     (append *assertion-step-kinds* (observation-kinds)))))))))
+                                     (append *assertion-step-kinds*
+                                             (remove-if-not (lambda (kind) (observation-kind-option kind :assertion))
+                                                            (observation-kinds))))))))))
              (check-eff (where id)
                (handler-case (progn (effective-behaviours catalog id) t)
                  (catalog-error (condition)
@@ -1505,10 +1555,12 @@
           (check-forms id (behaviour-sequences behaviour))
           (check-tests id (behaviour-tests behaviour))
           (check-exemplar id (behaviour-exemplar behaviour) (behaviour-home behaviour))
+          (check-transport-steps (behaviour-tests behaviour) (transport-standard-p catalog (behaviour-home behaviour)))
           (unless (eq :stub (behaviour-status behaviour))
             (check-presentation id (behaviour-plain-title behaviour) (behaviour-explain behaviour)
                                 (behaviour-you-should-see behaviour) (behaviour-exemplar behaviour)
-                                (behaviour-tests behaviour)))
+                                (behaviour-tests behaviour)
+                                (transport-standard-p catalog (behaviour-home behaviour))))
           (when (and (uses-grid-steps-p (behaviour-tests behaviour))
                      (not (member :grid (behaviour-observability behaviour))))
             (error-at id "tests use :expect-grid but :observability ~S does not list :grid"
@@ -1552,10 +1604,14 @@
                 (error-at where "scaled glyph overrides require :glyph-scaled in the behaviour's :observability"))))
           (check-sources where (override-sources override))
           (check-exemplar where (override-exemplar override) in)
-          (when (override-tests override)
-            (check-presentation where (override-plain-title override) (override-explain override)
-                                (override-you-should-see override) (override-exemplar override)
-                                (override-tests override)))))
+          (let ((transport-p (let ((behaviour (gethash of (catalog-behaviours catalog))))
+                               (and behaviour (transport-standard-p catalog (behaviour-home behaviour))
+                                    (transport-standard-p catalog in)))))
+            (check-transport-steps (override-tests override) transport-p)
+            (when (override-tests override)
+              (check-presentation where (override-plain-title override) (override-explain override)
+                                  (override-you-should-see override) (override-exemplar override)
+                                  (override-tests override) transport-p)))))
       (loop for id being the hash-keys of (catalog-subjects catalog)
               using (hash-value subject)
             do (let ((problem (subject-bindings-problem catalog subject)))

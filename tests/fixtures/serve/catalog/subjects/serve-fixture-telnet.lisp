@@ -1,4 +1,4 @@
 (subject :id :serve-fixture-telnet :program "fixture-dial-pty" :version "synthetic-1" :declared-claims (:serve-fixture)
   :config (:backend :serve :e2e-adapter :fixture-dial-pty :fixture-protocol :telnet
-           :fixture-pin "fe44dfd64f081dbdcdaf2f418e586cdfe42977dd2655f9075d22cf5296f478a8")
+           :fixture-pin "25efcc1b8b798d831ffafba5ee47a634f9e1407bdebe7ce090f148207e2d16b1")
   :plain-title "Synthetic TELNET client" :explain "A scripted client reports its text dimensions over a private connection. It is not a terminal implementation.")

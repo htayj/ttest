@@ -10,15 +10,19 @@
       (control-fail "Serve accepts only the authored synthetic fixture subjects"))
     (values (serve-policy protocol pin) pin)))
 
+(declaim (ftype function serve-client-subject-p serve-client-transport-for))
+
 (register-backend-transport :serve
   (lambda (subject options)
     (unless (and (getf options :e2e-plan) (getf options :case) (getf options :control))
       (control-fail "Serve fixture requires an authenticated selected-case plan"))
-    (multiple-value-bind (policy pin) (serve-subject-policy subject)
-      (unless (equal pin (uiop:getenvp "TTEST_SERVE_PIN")) (control-fail "Serve launch policy mismatch"))
-      (let ((peer (serve-from-launch (getf policy :protocol) (uiop:getenvp "TTEST_SERVE_LISTEN") pin)))
-        (setf (serve-closed-path peer) (merge-pathnames "serve.closed" (user-pathname (getf options :out))))
-        peer))))
+    (if (serve-client-subject-p subject)
+        (serve-client-transport-for subject options)
+        (multiple-value-bind (policy pin) (serve-subject-policy subject)
+          (unless (equal pin (uiop:getenvp "TTEST_SERVE_PIN")) (control-fail "Serve launch policy mismatch"))
+          (let ((peer (serve-from-launch (getf policy :protocol) (uiop:getenvp "TTEST_SERVE_LISTEN") pin)))
+            (setf (serve-closed-path peer) (merge-pathnames "serve.closed" (user-pathname (getf options :out))))
+            peer)))))
 
 (when (gethash :fixture-dial-pty *e2e-adapters*) (control-fail "Load the H3 and E1 synthetic fixture systems separately"))
 (register-e2e-adapter :fixture-dial-pty :route :dial-in :display :none :geometry-policy :negotiated

@@ -822,6 +822,11 @@
         (:mode (mode-expectation-inlines expected))
         (:status (status-expectation-inlines expected))
         (:cursor-report (inlines "the cursor report to show " (cursor-report-inlines (rest expected))))
+        (:client-wire (inlines "the client to send " (list :code (prin1-to-string (second expected)))))
+        (:client-stdout (inlines "the client's output to show " (list :code (prin1-to-string (second expected)))))
+        (:cursor-reports (inlines (format nil "cursor reports naming ~{~D,~D~} and then ~{~D,~D~}"
+                                          (second expected) (third expected))))
+        (:startup (inlines (format nil "a counted startup block for a ~D-line screen" (getf (rest expected) :tcmxv))))
         (t (inlines "the result this test checks for")))
     (error () (inlines "the result this test checks for"))))
 
@@ -854,6 +859,7 @@
                             (inlines "it showed " (cursor-report-inlines (rest observed)))
                             (inlines "it gave a reply the test could not read")))
         ((:width :input :cursor :reply :no-reply :grid nil) (observation-inlines observed))
+        (:serve-transcript (inlines "the connection record below shows what it did"))
         (t (inlines "it gave a different result")))
     (error () (inlines "it gave a different result"))))
 
@@ -1042,9 +1048,10 @@
                   (not (member (first expected) *fully-described-checks*)))
           collect (inlines "Exact check for test " (list :code (result-test-id result))
                            ": expected " (list :code (prin1-to-string expected))
-                           "; " (if (eq :input (first expected))
-                                    (observation-inlines observed)
-                                    (inlines "observed " (list :code (prin1-to-string observed)))))))
+                           "; " (cond ((eq :input (first expected)) (observation-inlines observed))
+                                      ((and (consp observed) (eq :serve-transcript (first observed)))
+                                       (inlines "observed: see the connection record"))
+                                      (t (inlines "observed " (list :code (prin1-to-string observed))))))))
 
 (defun test-slug-text (test-id)
   (let ((hash (position #\# test-id)))
@@ -1095,7 +1102,14 @@
            for note = (result-note result)
            when (and note (search "Animation unobservable" note))
              collect (list :paragraph (inlines (public-note note))))
-     (unless items
+     (loop for result in results
+           for observed = (result-observed result)
+           when (and (consp observed) (eq :serve-transcript (first observed)))
+             collect (list :details (inlines (format nil "The connection record (test ~A)" (test-slug-text (result-test-id result))))
+                           (serve-transcript-text observed)))
+     (unless (or items (some (lambda (result) (and (consp (result-observed result))
+                                                  (eq :serve-transcript (first (result-observed result)))))
+                             results))
        (list (list :paragraph (inlines (list :em "No screenshot was captured for this behaviour in this run.")))))
      (loop for (result . item) in items
            for kind = (getf item :kind)
