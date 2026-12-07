@@ -1,0 +1,32 @@
+# Return sends a line break
+
+When Return is set to end a line, the client sends the network's two-byte newline. The standard distinguishes a line break from merely moving back to the start of the same line.
+
+## What you should see
+
+In the connection record, the text entered before and after Return is separated by a carriage return and line feed, with no extra byte between them.
+
+This demo is a connection record, not a picture. ttest plays the host end of the connection, and the record lists the bytes each side sent, anything typed at the client and anything the client printed. Bytes the host sent never count as the client's answer.
+
+## The original
+
+No originating client capture.
+
+## How scored terminals did
+
+No whole-standard score is shown for this behaviour.
+
+## How we know
+
+Not yet audited: nobody has checked whether a document, the original or a test suite supports this.
+
+## Sources
+
+- [RFC 854 Telnet Protocol Specification](https://www.rfc-editor.org/rfc/rfc854.txt), May 1983 — The Network Virtual Terminal, The NVT Printer and Keyboard, CR LF and CR NUL
+- [RFC 856 Telnet Binary Transmission](https://www.rfc-editor.org/rfc/rfc856.txt), May 1983 — Sections 3 and 5, Default and Description of the Option
+
+Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
+
+[All behaviours](../../../README.md) · [all standards](../../../standards.md)
+
+<sub>`telnet-nvt/input/return-sends-nvt-newline` · status draft · origin telnet-nvt · home `telnet-nvt`</sub>

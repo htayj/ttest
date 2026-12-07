@@ -34,11 +34,13 @@ Hardware terminals and software terminals described as a whole. On the overview 
 | <a id="standard-dvtm"></a>dvtm virtual terminal | `dvtm` | software terminal | 7 | stub | 0 | 120 | 67 documented · 5 sources disagree · 48 not yet audited |  |
 | <a id="standard-heath-h19"></a>Heathkit H19 / Zenith Z19 (Heath mode; Z29 variant) | `heath-h19` | hardware terminal | 8 | stub | 0 | 10 | 10 documented |  |
 | <a id="standard-annarbor-ambassador"></a>Ann Arbor Ambassador (early ANSI X3.64, up to 60 lines) | `annarbor-ambassador` | hardware terminal | 8 | stub | 0 | 46 | 16 documented · 1 test-suite convention · 1 sources disagree · 28 not yet audited |  |
+| <a id="standard-its-tv"></a>MIT AI Lab Knight TV (TV-11) | `its-tv` | hardware terminal | 9 | stub | 0 | 8 | 8 not yet audited |  |
 | <a id="standard-genera-x364-profile"></a>What Genera's remote-login server emits to an x3.64 terminal | `genera-x364-profile` | software terminal | 9 | stub | 0 | 23 | 4 documented · 19 not yet audited |  |
-| <a id="standard-cadr-telnet"></a>MIT CADR TELNET window (BASIC-TELNET, Imlac simulation, SUPDUP-OUTPUT) | `cadr-telnet` | software terminal | 9 | stub | 0 | 4 | 2 documented · 2 not yet audited |  |
+| <a id="standard-cadr-supdup"></a>MIT CADR Supdup window (BASIC-SUPDUP flavor) | `cadr-supdup` | software terminal | 9 | stub | 0 | 8 | 8 not yet audited |  |
+| <a id="standard-cadr-telnet"></a>MIT CADR TELNET window (BASIC-TELNET, Imlac simulation, SUPDUP-OUTPUT) | `cadr-telnet` | software terminal | 9 | stub | 0 | 15 | 2 documented · 13 not yet audited |  |
 | <a id="standard-genera-terminal"></a>Genera Terminal program simulators (VT100 subset, Ambassador, Imlac, SUPDUP) | `genera-terminal` | software terminal | 9 | stub | 0 | 62 | 31 documented · 31 not yet audited |  |
 | <a id="standard-medley-chat-vt100"></a>Medley CHAT VTCHAT (partial VT100) | `medley-chat-vt100` | software terminal | 9 | stub | 0 | 101 | 63 documented · 1 sources disagree · 37 not yet audited |  |
-| <a id="standard-ti-explorer-vt100"></a>TI Explorer VT100 emulator (Telnet-based VT100 frame) | `ti-explorer-vt100` | software terminal | 9 | stub | 0 | 74 | 40 documented · 1 sources disagree · 33 not yet audited |  |
+| <a id="standard-ti-explorer-vt100"></a>TI Explorer VT100 emulator (Telnet-based VT100 frame) | `ti-explorer-vt100` | software terminal | 9 | stub | 0 | 77 | 40 documented · 1 sources disagree · 36 not yet audited |  |
 | <a id="standard-lmi-lambda-unix-console"></a>LMI Lambda+ Unix-processor console window (H19-style escapes) | `lmi-lambda-unix-console` | software terminal | 9 | stub | 0 | 10 | 10 documented |  |
 | Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) | `dumb` | software terminal | 10 | draft | [2](README.md#dumb) | 4 | [2 documented · 2 not yet audited](README.md#dumb) |  |
 | 8½/rio text-window semantics | `plan9-rio-text` | a terminal described as a whole | 10 | draft | [6](README.md#plan9-rio-text) | 6 | [3 no support found · 3 not yet audited](README.md#plan9-rio-text) |  |
@@ -49,7 +51,7 @@ Hardware terminals and software terminals described as a whole. On the overview 
 | <a id="standard-att-630-windowproc"></a>AT&amp;T 630 MTG Windowproc (ANSI X3.64 subset) | `att-630-windowproc` | hardware terminal | 10 | stub | 0 | 34 | 13 documented · 1 test-suite convention · 1 sources disagree · 19 not yet audited |  |
 | <a id="standard-att-730-wproc-plus"></a>AT&amp;T 730/730X MTG Wproc+ (600-family compatible, 4014 emulator) | `att-730-wproc-plus` | hardware terminal | 10 | stub | 0 | 34 | 13 documented · 1 test-suite convention · 1 sources disagree · 19 not yet audited |  |
 
-<details><summary>44 more are only named so far, with no behaviours yet</summary>
+<details><summary>42 more are only named so far, with no behaviours yet</summary>
 
 - <a id="standard-dec-vt05"></a>**DEC VT05 Alphanumeric Display Terminal** <sub>`dec-vt05`</sub> — hardware terminal
 - <a id="standard-tek-4010"></a>**Tektronix 4010 / 4012 / 4013 storage-tube graphics terminal** <sub>`tek-4010`</sub> — hardware terminal
@@ -87,9 +89,7 @@ Hardware terminals and software terminals described as a whole. On the overview 
 - <a id="standard-att-610-family"></a>**AT&amp;T 610 / 4410 / 4425 / 5420 / 605 terminals** <sub>`att-610-family`</sub> — hardware terminal. Origin node for DECSET 12 (blinking cursor); included by att-730-wproc-plus.
 - <a id="standard-petscii-c64"></a>**Commodore 64 screen editor / PETSCII control codes** <sub>`petscii-c64`</sub> — hardware terminal
 - <a id="standard-atascii"></a>**Atari 8-bit ATASCII control codes** <sub>`atascii`</sub> — hardware terminal
-- <a id="standard-its-tv"></a>**MIT AI Lab Knight TV (TV-11)** <sub>`its-tv`</sub> — hardware terminal
 - <a id="standard-dm2500"></a>**Datamedia Elite 2500** <sub>`dm2500`</sub> — hardware terminal
-- <a id="standard-cadr-supdup"></a>**MIT CADR Supdup window (BASIC-SUPDUP flavor)** <sub>`cadr-supdup`</sub> — software terminal
 - <a id="standard-medley-chat-dm2500"></a>**Medley CHAT DMCHAT (Datamedia 2500 emulator)** <sub>`medley-chat-dm2500`</sub> — software terminal
 - <a id="standard-medley-chat-tek4010"></a>**Medley Lispusers TEK4010CHAT** <sub>`medley-chat-tek4010`</sub> — software terminal
 - <a id="standard-blit-rom-term"></a>**Bell Labs Blit stand-alone ROM terminal ('rob Sep 82')** <sub>`blit-rom-term`</sub> — hardware terminal
@@ -129,15 +129,19 @@ Written standards, published protocols and a terminal's own extension set. On th
 | OSC 8 hyperlinks | `osc8-hyperlinks` | published protocol or extension; origin disputed: `vte` or `iterm2` | 4 | draft | [5](README.md#osc8-hyperlinks) | 5 | [5 not yet audited](README.md#osc8-hyperlinks) |  |
 | wcwidth specification (python-wcwidth, measured by ucs-detect) | `wcwidth-spec` | published protocol or extension | 5 | draft | [12](README.md#wcwidth-spec) | 12 | [12 not yet audited](README.md#wcwidth-spec) |  |
 | Terminal Unicode Core (DEC mode 2027 grapheme clustering) | `terminal-unicode-core` | published protocol or extension; first defined by `contour` | 5 | draft | [7](README.md#terminal-unicode-core) | 7 | [7 not yet audited](README.md#terminal-unicode-core) |  |
-| <a id="standard-telnet-nvt"></a>TELNET Network Virtual Terminal (RFC 854) | `telnet-nvt` | published protocol or extension | 9 | stub | 0 | 4 | — |  |
-| <a id="standard-telnet-supdup-options"></a>TELNET SUPDUP option (RFC 736) and SUPDUP-OUTPUT option (RFC 749) | `telnet-supdup-options` | published protocol or extension | 9 | stub | 0 | 4 | — |  |
-| <a id="standard-its-imlac-escape"></a>ITS Imlac (PDS-1) display convention over TELNET (0177 escapes) | `its-imlac-escape` | published protocol or extension | 9 | stub | 0 | 4 | — |  |
+| ITS terminal output buffer codes (%TD display codes 0200-0233) | `its-td-codes` | published protocol or extension | 9 | draft | [7](README.md#its-td-codes) | 7 | [7 not yet audited](README.md#its-td-codes) |  |
+| SUPDUP display protocol (RFC 734 / 747, AIM-644) | `supdup` | published protocol or extension | 9 | draft | [1](README.md#supdup) | 8 | [1 not yet audited](README.md#supdup) |  |
+| <a id="standard-supdup-graphics"></a>SUPDUP Graphics Extension (RFC 746) | `supdup-graphics` | published protocol or extension | 9 | stub | 0 | 8 | — |  |
+| <a id="standard-supdup-local-editing"></a>SUPDUP local editing and line saving (AIM-643/644) | `supdup-local-editing` | published protocol or extension | 9 | stub | 0 | 8 | — |  |
+| TELNET Network Virtual Terminal (RFC 854) | `telnet-nvt` | published protocol or extension | 9 | draft | [3](README.md#telnet-nvt) | 7 | [3 not yet audited](README.md#telnet-nvt) |  |
+| <a id="standard-telnet-supdup-options"></a>TELNET SUPDUP option (RFC 736) and SUPDUP-OUTPUT option (RFC 749) | `telnet-supdup-options` | published protocol or extension | 9 | stub | 0 | 15 | — |  |
+| <a id="standard-its-imlac-escape"></a>ITS Imlac (PDS-1) display convention over TELNET (0177 escapes) | `its-imlac-escape` | published protocol or extension | 9 | stub | 0 | 14 | — |  |
 | Plan 9 UTF (Thompson/Pike UTF-8 as in Plan 9 libc), by era | `plan9-utf` | written standard | 10 | draft | [4](README.md#plan9-utf) | 0 | [2 documented · 2 no support found](README.md#plan9-utf) |  |
 | <a id="standard-plan9-keyboard-runes"></a>Plan 9 special keys as private-use runes | `plan9-keyboard-runes` | written standard | 10 | stub | 0 | 0 | — |  |
 | <a id="standard-plan9-cons"></a>Plan 9 /dev/cons + /dev/consctl line discipline | `plan9-cons` | published protocol or extension | 10 | stub | 0 | 0 | — |  |
 | <a id="standard-inferno-cons"></a>Inferno /dev/cons + /dev/consctl | `inferno-cons` | published protocol or extension | 10 | stub | 0 | 0 | — |  |
 
-<details><summary>59 more are only named so far, with no behaviours yet</summary>
+<details><summary>55 more are only named so far, with no behaviours yet</summary>
 
 - <a id="standard-ecma-6-iso-646"></a>**ECMA-6 / ISO/IEC 646 7-bit Coded Character Set (IRV and national variants)** <sub>`ecma-6-iso-646`</sub> — written standard
 - <a id="standard-dec-std-070"></a>**DEC STD 070 Video Systems Reference Manual** <sub>`dec-std-070`</sub> — written standard. DEC's architecture for its video terminals and the source of conformance levels; cited for level metadata, never an includes target.
@@ -186,12 +190,8 @@ Written standards, published protocols and a terminal's own extension set. On th
 - <a id="standard-ripscrip"></a>**RIPscrip 1.54 BBS vector graphics** <sub>`ripscrip`</sub> — published protocol or extension
 - <a id="standard-pcterm"></a>**PCTerm scan-code keyboard personality (DEC and Wyse)** <sub>`pcterm`</sub> — written standard
 - <a id="standard-videotex-cept"></a>**CEPT T/TE 06-01 videotex (ETS 300 072, ITU-T T.101 Data Syntax II)** <sub>`videotex-cept`</sub> — written standard
-- <a id="standard-its-td-codes"></a>**ITS terminal output buffer codes (%TD display codes 0200-0233)** <sub>`its-td-codes`</sub> — published protocol or extension
 - <a id="standard-its-itp"></a>**ITS Intelligent Terminal Protocol (034 escapes)** <sub>`its-itp`</sub> — published protocol or extension
 - <a id="standard-sail-charset"></a>**Stanford/ITS extended ASCII (SAIL graphics) and the 12-bit TV input set** <sub>`sail-charset`</sub> — written standard
-- <a id="standard-supdup"></a>**SUPDUP display protocol (RFC 734 / 747, AIM-644)** <sub>`supdup`</sub> — published protocol or extension
-- <a id="standard-supdup-graphics"></a>**SUPDUP Graphics Extension (RFC 746)** <sub>`supdup-graphics`</sub> — published protocol or extension
-- <a id="standard-supdup-local-editing"></a>**SUPDUP local editing and line saving (AIM-643/644)** <sub>`supdup-local-editing`</sub> — published protocol or extension
 - <a id="standard-symbolics-3600-login"></a>**Symbolics 3600-LOGIN remote login protocol** <sub>`symbolics-3600-login`</sub> — published protocol or extension
 - <a id="standard-inferno-keyboard"></a>**Inferno special-key runes and compose** <sub>`inferno-keyboard`</sub> — written standard
 - <a id="standard-blit-mpx-protocol"></a>**Blit mpx/mpxterm multiplexed packet protocol (1982)** <sub>`blit-mpx-protocol`</sub> — published protocol or extension

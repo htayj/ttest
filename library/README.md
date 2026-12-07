@@ -671,6 +671,32 @@ Linux virtual console (VT / fbcon / vgacon, TERM=linux) has 126 behaviours in al
 | [Switching the Linux console character mapping](linux-console/sgr/sgr-10-11-12-mapping/README.md) <sub>`linux-console/sgr/sgr-10-11-12-mapping` · draft · documented</sub> | The ordinary mapping ignores Delete. | Linux 5.15.226 framebuffer console (not captured yet) |
 | [Changing the software cursor background](linux-console/cursor/softcursor-parameters/README.md) <sub>`linux-console/cursor/softcursor-parameters` · draft</sub> | The software cursor overlays a background only while it occupies a cell. | Linux 5.15.226 framebuffer console (not captured yet) |
 
+<a id="its-td-codes"></a>
+
+## ITS terminal output buffer codes (%TD display codes 0200-0233) <sub>`its-td-codes`</sub>
+
+ITS terminal output buffer codes (%TD display codes 0200-0233) has 7 behaviours, all of its own, listed below.
+
+| behaviour | what it is | exemplar |
+|---|---|---|
+| [Text starts at the new spot](its-td-codes/cursor/tdmov/README.md) <sub>`its-td-codes/cursor/tdmov` · draft</sub> | This command gives the client both an old and a new position. | — |
+| [Text jumps to a spot named by row and column](its-td-codes/cursor/tdmv0/README.md) <sub>`its-td-codes/cursor/tdmv0` · draft</sub> | This shorter command names only the destination. | — |
+| [Clear the rest of the screen](its-td-codes/erase/tdeof/README.md) <sub>`its-td-codes/erase/tdeof` · draft</sub> | On a screen that supports the full command, the client clears from the cursor to the bottom of the screen but keeps the earlier text. | — |
+| [Clear from here to the end of the line](its-td-codes/erase/tdeol/README.md) <sub>`its-td-codes/erase/tdeol` · draft</sub> | The client clears the tail of one line without moving the cursor. | — |
+| [Erase just one character](its-td-codes/erase/tddlf/README.md) <sub>`its-td-codes/erase/tddlf` · draft</sub> | The client replaces one character with a blank. | — |
+| [Clear the screen and start at the top left](its-td-codes/erase/tdclr/README.md) <sub>`its-td-codes/erase/tdclr` · draft</sub> | The client clears all the old text and puts the cursor at the top left, ready to draw a fresh page. | — |
+| [The client tells the host where its cursor is](its-td-codes/report/tdors-reports-cursor/README.md) <sub>`its-td-codes/report/tdors-reports-cursor` · draft</sub> | The host moves the cursor to a fresh spot and asks where it is. | — |
+
+<a id="supdup"></a>
+
+## SUPDUP display protocol (RFC 734 / 747, AIM-644) <sub>`supdup`</sub>
+
+SUPDUP display protocol (RFC 734 / 747, AIM-644) has 8 behaviours in all: 1 of its own, listed below, and 7 it takes from [ITS terminal output buffer codes (%TD display codes 0200-0233)](README.md#its-td-codes) (7). A scorecard for this standard can show results for any of the 8.
+
+| behaviour | what it is | exemplar |
+|---|---|---|
+| [The client describes its screen when it connects](supdup/handshake/sends-terminal-variables/README.md) <sub>`supdup/handshake/sends-terminal-variables` · draft</sub> | Before the host sends its greeting, the client tells it how much text fits on the screen and what the screen can do. | — |
+
 <a id="dumb"></a>
 
 ## Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) <sub>`dumb`</sub>
@@ -681,6 +707,18 @@ Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) has 4 behaviours in all: 2
 |---|---|---|
 | [Wrapping at the right edge](dumb/output/auto-margin-wraps/README.md) <sub>`dumb/output/auto-margin-wraps` · draft</sub> | Compare a continuous ruler with the same ruler broken by an explicit line feed. | — |
 | [Leaving unfamiliar controls uninterpreted](dumb/output/unknown-controls-have-no-effect/README.md) <sub>`dumb/output/unknown-controls-have-no-effect` · draft</sub> | These three probes use commands that would move a cursor, erase text or change colour on a VT. | — |
+
+<a id="telnet-nvt"></a>
+
+## TELNET Network Virtual Terminal (RFC 854) <sub>`telnet-nvt`</sub>
+
+TELNET Network Virtual Terminal (RFC 854) has 7 behaviours in all: 3 of its own, listed below, and 4 it takes from [dumb terminal](README.md#dumb) (2) and [ECMA-48](README.md#ecma-48) (2). A scorecard for this standard can show results for any of the 7.
+
+| behaviour | what it is | exemplar |
+|---|---|---|
+| [The client declines an option it cannot use](telnet-nvt/negotiation/refuses-unsupported-option/README.md) <sub>`telnet-nvt/negotiation/refuses-unsupported-option` · draft</sub> | The host asks the client to enable a feature that the client does not support. | — |
+| [Return sends a line break](telnet-nvt/input/return-sends-nvt-newline/README.md) <sub>`telnet-nvt/input/return-sends-nvt-newline` · draft</sub> | When Return is set to end a line, the client sends the network's two-byte newline. | — |
+| [A reserved byte travels as data](telnet-nvt/input/doubles-iac-in-binary-data/README.md) <sub>`telnet-nvt/input/doubles-iac-in-binary-data` · draft</sub> | The client normally uses byte 255 to start a command. | — |
 
 <a id="plan9-utf"></a>
 
