@@ -30,6 +30,14 @@
 (defun acme-env-names (spec)
   (mapcar (lambda (entry) (subseq entry 0 (position #\= entry))) (getf spec :env)))
 
+(define-test (bell-acme user-name-looked-up-once)
+  (let ((t::*bell-user* nil))
+    (let ((name (t::bell-user)))
+      (true (stringp name))
+      (is equal name (or t::*bell-user* "none"))))
+  (let ((t::*bell-user* "cached-name"))
+    (is equal "cached-name" (t::bell-user))))
+
 (define-test (bell-acme b4-golden-launch)
   (let ((acme (acme-golden-spec)) (win (win-golden-spec))
         (common '("PLAN9=/nix/store/00000000000000000000000000000000-plan9port-test/plan9"

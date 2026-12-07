@@ -149,6 +149,46 @@
       (sb-ext:process-wait process)
       (sb-ext:process-close process))))
 
+(defun inventory-stable-outcome (script seconds)
+  (let ((process (sb-ext:run-program "bash" (list "-c" script) :search t :wait nil :input :stream :output :stream)))
+    (unwind-protect
+         (let ((source (make-instance 't::bell-9term-source :inventory process)))
+           (assert (equal "ready" (sb-ext:with-timeout 5 (read-line (sb-ext:process-output process)))))
+           (handler-case
+               (sb-ext:with-timeout 5
+                 (t::bell-stable (lambda (end) (t::bell-x11-inventory source end)) (constantly nil) (t::deadline-after seconds))
+                 :stable)
+             (t::bell-unstable () :unstable)
+             (t::protocol-error (condition) (princ-to-string condition))))
+      (ignore-errors (close (sb-ext:process-input process)))
+      (sb-ext:process-kill process 9)
+      (sb-ext:process-wait process)
+      (sb-ext:process-close process))))
+
+(define-test (bell-9term inventory-expiry-is-unstable)
+  (let ((once "echo ready; read -r request; printf '{\"sequence\":1,\"complete\":true,\"windows\":[]}\\n'; "))
+    (dotimes (trial 5)
+      (is eq :unstable (inventory-stable-outcome (concatenate 'string once "read -r next; sleep 10") 1/4)))
+    (let ((exited (inventory-stable-outcome (concatenate 'string once "read -r next; exit 0") 1/2)))
+      (true (stringp exited))
+      (true (search "X inventory helper exited" exited)))
+    (let ((silent (inventory-stable-outcome "echo ready; read -r request; sleep 10" 1/20)))
+      (true (stringp silent))
+      (true (search "X inventory timed out" silent)))))
+
+(define-test (bell-9term foreign-deadline-is-not-unstable)
+  (let* ((calls 0) (inner (t::deadline-after 0))
+         (outcome (handler-case
+                      (t::bell-stable (lambda (end)
+                                        (declare (ignore end))
+                                        (when (> (incf calls) 1) (t::bell-deadline-fail inner "Inner deadline expired"))
+                                        #(1))
+                                      (constantly nil) (t::deadline-after 1))
+                    (t::bell-unstable () :unstable)
+                    (t::bell-deadline-expired (condition) (t::bell-expired-deadline condition)))))
+    (is eql inner outcome)
+    (is = 2 calls)))
+
 (defun call-with-text-server (behaviour function)
   (let* ((root (ensure-directories-exist
                 (merge-pathnames (format nil "bell-text-~A/" (subseq (t::e2e-random-nonce) 0 12))

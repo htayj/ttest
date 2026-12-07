@@ -125,6 +125,10 @@
       (format nil "/proc/~D/fd/~D/~A" (sb-posix:getpid) (e2e-listener-directory-fd listener)
               (file-namestring (e2e-listener-path listener)))))
 
+(defun e2e-listener-entry-identity (listener)
+  (let ((bound (or (e2e-listener-bound-entry-stat listener) (control-fail "Control listener has no bound entry"))))
+    (format nil "~D:~D" (sb-posix:stat-dev bound) (sb-posix:stat-ino bound))))
+
 (defun close-e2e-listener (listener)
   (when (e2e-listener-literal-address listener)
     (return-from close-e2e-listener (close-e2e-lease-listener listener)))

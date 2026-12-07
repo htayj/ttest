@@ -205,6 +205,11 @@
 (defun serve-client-address-list (address port)
   (list (format nil "~{~D~^.~}" (coerce address 'list)) port))
 
+(defun serve-client-listen-socket ()
+  (let ((socket (make-instance 'sb-bsd-sockets:inet-socket :type :stream :protocol :tcp)))
+    (setf (sb-bsd-sockets:sockopt-reuse-address socket) t)
+    socket))
+
 (defmethod transport-open ((transport serve-client-transport))
   (let* ((policy (serve-client-transport-policy transport)) (work (setf (serve-client-transport-work transport) (serve-client-work)))
          (deadline (deadline-after 15)))
@@ -212,8 +217,7 @@
       (control-fail "Serve endpoint is not the launch endpoint"))
     (unless (equal (uiop:getenvp "TTEST_SERVE_PIN") (getf policy :pin)) (control-fail "Serve launch policy mismatch"))
     (serve-client-guard)
-    (let ((listener (setf (serve-client-listener transport)
-                          (make-instance 'sb-bsd-sockets:inet-socket :type :stream :protocol :tcp))))
+    (let ((listener (setf (serve-client-listener transport) (serve-client-listen-socket))))
       (sb-bsd-sockets:socket-bind listener *serve-client-address* *serve-client-port*)
       (sb-bsd-sockets:socket-listen listener 1)
       (serve-client-publish work "serve-listening.json"
@@ -279,15 +283,27 @@
   (register-e2e-adapter adapter :route :dial-in :display :none :geometry-policy :negotiated
                                 :admission-policy :serve-client :backend :serve :session-class 'serve-session))
 
+(defun serve-client-environment-words (client)
+  (mapcar (lambda (pair) (format nil "~A=~A" (car pair) (cdr pair))) (getf client :environment)))
+
+(defun serve-client-policy-client (client)
+  (append (remove-plist-key client :environment) (list :environment (serve-client-environment-words client))))
+
+(defun serve-client-character-strings (value)
+  (cond ((stringp value) (coerce value '(simple-array character (*))))
+        ((consp value) (cons (serve-client-character-strings (car value)) (serve-client-character-strings (cdr value))))
+        (t value)))
+
 (defun serve-client-semantic (subject context)
   (unless (eq :m3-static (e2e-context-value context :render-profile :m3-static))
     (control-fail "Serve client has no pixel render profile"))
   (let ((policy (serve-client-policy subject)))
-    (list :schema 1 :terminal (getf policy :adapter) :adapter-rev (getf policy :pin) :template-rev (getf policy :pin)
-          :geometry '(24 80) :locale "C" :keyboard-layout "none" :render-profile :m3-static
-          :input-policy '(:keyboard :pty) :render-policy (list :client (getf policy :client)
-                                                               :launcher-sha256 (raw-file-sha256 (serve-relative *serve-client-launcher*)))
-          :printer-policy '(:unavailable))))
+    (serve-client-character-strings
+     (list :schema 1 :terminal (getf policy :adapter) :adapter-rev (getf policy :pin) :template-rev (getf policy :pin)
+           :geometry '(24 80) :locale "C" :keyboard-layout "none" :render-profile :m3-static
+           :input-policy '(:keyboard :pty) :render-policy (list :client (serve-client-policy-client (getf policy :client))
+                                                                :launcher-sha256 (raw-file-sha256 (serve-relative *serve-client-launcher*)))
+           :printer-policy '(:unavailable)))))
 
 (defun serve-client-environment (subject semantic)
   (list :schema 1 :terminal (getf semantic :terminal) :version (or (subject-version subject) "unknown")
@@ -321,14 +337,20 @@
 (define-serve-client-adapter :plink)
 (define-serve-client-adapter :inetutils-telnet)
 
+(defun serve-client-harness-identity ()
+  (let ((identity (or (e2e-process-identity (sb-posix:getpid)) (control-fail "Cannot read the harness process identity"))))
+    (format nil "~D:~D" (getf identity :pid) (getf identity :start))))
+
 (defun serve-client-launch-spec (subject context runner-argv)
   (let* ((policy (serve-client-policy subject)) (client (getf policy :client))
          (work (e2e-context-value context :work-directory)))
     (list :argv (append (list *serve-python* "-I" "-B" (serve-relative *serve-client-launcher*)
                               (string-downcase (symbol-name (getf policy :adapter))) (namestring work) (getf policy :pin)
                               (getf client :file) (getf client :sha256)
-                              (format nil "~{~A~^ ~}" (mapcar (lambda (pair) (format nil "~A=~A" (car pair) (cdr pair)))
-                                                               (getf client :environment)))
+                              (format nil "~{~A~^ ~}" (serve-client-environment-words client))
+                              (serve-client-harness-identity)
+                              (or (e2e-context-value context :control-entry)
+                                  (control-fail "Serve client launch has no bound control entry"))
                               "--")
                         (getf client :arguments) (list "--") runner-argv)
           :config-files nil :env (e2e-owned-environment context))))

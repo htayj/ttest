@@ -29,10 +29,25 @@
   (and (vectorp bytes) (not (stringp bytes)) (<= (length bytes) limit)
        (every (lambda (b) (typep b '(unsigned-byte 8))) bytes)))
 
+(define-condition bell-deadline-expired (protocol-error)
+  ((deadline :initarg :deadline :reader bell-expired-deadline)))
+
+(defun bell-deadline-fail (deadline format-control &rest arguments)
+  (error 'bell-deadline-expired :deadline deadline
+                                :message (format nil "~A~@[ [phase ~A]~]"
+                                                 (apply #'format nil format-control arguments) *control-phase*)))
+
+(defun bell-fd-wait (fd direction deadline)
+  (loop
+    (when *control-input-pump* (funcall *control-input-pump*))
+    (let ((remaining (seconds-until deadline)))
+      (unless (plusp remaining) (bell-deadline-fail deadline "Control deadline expired"))
+      (when (sb-sys:wait-until-fd-usable fd direction (min remaining 0.005) nil) (return t)))))
+
 (defun bell-fd-transfer (fd bytes deadline write-p)
   (let ((offset 0))
     (loop while (< offset (length bytes)) do
-      (control-wait fd (if write-p :output :input) deadline)
+      (bell-fd-wait fd (if write-p :output :input) deadline)
       (multiple-value-bind (count errno)
           (sb-sys:with-pinned-objects (bytes)
             (if write-p (sb-unix:unix-write fd bytes offset (- (length bytes) offset))
