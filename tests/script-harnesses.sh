@@ -4,6 +4,8 @@ root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 python3 -IB "$root/tests/e2e-legacy.py"
 python3 -IB "$root/tests/e2e-dispatch-io-gate.py"
 python3 -IB "$root/tests/evidence.py"
+python3 -IB "$root/tests/serve-pilot.py"
+(cd "$root" && sbcl --script tests/serve-pilot.lisp)
 work=$(mktemp -d "${1:?usage: script-harnesses.sh SCRATCH-DIRECTORY}/harnesses.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"

@@ -1,0 +1,36 @@
+#+title: H4a client handshake pilot: recipe
+
+Diagnostic only. Nothing here imports into =results/=, writes an exemplar or admits a route. Run data stays in a private bundle =$B= outside the repository.
+
+* Supply (locked outputs, rooted outside the repository)
+#+begin_src sh
+nix build --max-jobs 0 --out-link ~/.local/state/ttest-gcroots/h4a-putty-0.85 '<locked putty .drv>^out'
+nix build --max-jobs 0 --out-link ~/.local/state/ttest-gcroots/h4a-inetutils-2.7 '<locked inetutils .drv>^out'
+#+end_src
+A local build, only when no substitute exists, uses the same =.drv= paths and the same =--out-link= roots with =--max-jobs 1 --cores 4 --print-build-logs=.
+
+* Bundle
+#+begin_src sh
+python3 -I scripts/serve-pilot-driver.py pathcheck "$PWD" "$(git rev-parse <base>^{tree})" "$(git write-tree)"
+python3 -I scripts/serve-pilot-driver.py pins "$B/pins-<tree8>.json" "$PWD" "$(git write-tree)" <sbcl wrapper> <python3.14> \
+    ~/.local/state/ttest-gcroots/h4a-putty-0.85 ~/.local/state/ttest-gcroots/h4a-inetutils-2.7 "$B/supply.json"
+python3 -I scripts/serve-pilot-driver.py booking "$B/booking-<tree8>.json" "$PWD" <base commit> "$B" "$B/pins-<tree8>.json"
+#+end_src
+
+* Generations (serial, one dispatcher invocation each, in the booking's =order=)
+#+begin_src sh
+python3 -I scripts/serve-pilot-driver.py generation "$B/booking-<tree8>.json" <generation>
+#+end_src
+The driver checks the tree, the path check, space and a two-sample load gate, then runs exactly:
+#+begin_src sh
+XDG_CACHE_HOME="$B/<generation>/cache" agent-job -- scripts/dev-env -- python3 -I scripts/e2e-dispatch.py --runners 1 -- \
+  ttest-e2e-netns -- python3 -I -B scripts/e2e-serve-pilot.py run|cli "$B/booking-<tree8>.json" <booking sha256> <generation>
+#+end_src
+and writes =<generation>/outer.json=.
+
+* Verdicts and reduction
+#+begin_src sh
+python3 -I scripts/serve-pilot-reduce.py verdict "$B/booking-<tree8>.json" <booking sha256> <generation> [<generation>]
+python3 -I scripts/serve-pilot-reduce.py reduce "$B/booking-<tree8>.json" <booking sha256> <measure-r1> <measure-r2>
+#+end_src
+A proposal is emitted only for two cold measurements of one mode that agree on every handshake exchange, show client evidence and pass every receipt, pin and order check. The committed =:handshake= in =subjects/<mode>.lisp= is that proposal, byte for byte.
