@@ -5,6 +5,7 @@ python3 -IB "$root/tests/e2e-legacy.py"
 python3 -IB "$root/tests/e2e-dispatch-io-gate.py"
 python3 -IB "$root/tests/evidence.py"
 python3 -IB "$root/tests/serve-pilot.py"
+python3 -IB "$root/tests/serve-client-launcher.py"
 (cd "$root" && sbcl --script tests/serve-pilot.lisp)
 work=$(mktemp -d "${1:?usage: script-harnesses.sh SCRATCH-DIRECTORY}/harnesses.XXXXXX")
 trap 'rm -rf "$work"' EXIT

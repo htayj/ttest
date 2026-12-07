@@ -3,6 +3,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
@@ -1141,9 +1142,17 @@ check('events: a SUPDUP seal whose parameters event names 132 columns -> events-
     'ev-s-forged', 'supdup', supdup_phases(),
     events={'S1': ['(:PARAMETERS :COUNT 5 :TCTYP 7 :TTYOPT 40 :TCMXV 50 :TCMXH 131 :TTYROL 0 :SMARTS NIL :ISPEED NIL :OSPEED NIL :EXTRA NIL)']}))
       == 'events-contradict-capture')
+def unquoted_numbers(text):
+    return re.findall(r'(?<![0-9A-Za-z])[0-9]+(?![0-9A-Za-z])', re.sub(r'"(?:[^"\\]|\\.)*"', '""', text))
+
+
+check('unquoted numbers: a digest string holding 132 contributes no number',
+      unquoted_numbers('(:measured ("g-r1" "ab132cd" "132"))') == [])
+check('unquoted numbers: an event octet 132 is a number', '132' in unquoted_numbers('(:t2 (:SUBNEGOTIATION 31 #(0 132 0 50)))'))
+check('unquoted numbers: a geometry 132 is a number', '132' in unquoted_numbers(':geometry (50 132)'))
 check('reduce: proposal events are the derived forms of the verified exchange',
       isinstance(proposal, str) and '(:t2 (:OPTION :REMOTE 31 :ENABLED) (:SUBNEGOTIATION 31 #(0 80 0 24)))' in proposal
-      and ':geometry (24 80)' in proposal and '132' not in proposal)
+      and ':geometry (24 80)' in proposal and '132' not in unquoted_numbers(proposal))
 
 check('reduce: the proposal stimulus is the booked server digest', isinstance(proposal, str) and f':stimulus "{STIMULUS["server"]}"' in proposal)
 for label, kw in (

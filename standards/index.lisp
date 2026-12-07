@@ -1053,7 +1053,7 @@
   :name "CEPT T/TE 06-01 videotex (ETS 300 072, ITU-T T.101 Data Syntax II)"
   :sources ((:doc :videotex-cept-doc)))
 
-(standard :id :its-td-codes :kind :protocol :tier 9 :status :stub :encoding :supdup :transport :host
+(standard :id :its-td-codes :kind :protocol :tier 9 :status :draft :encoding :supdup :transport :host
   :name "ITS terminal output buffer codes (%TD display codes 0200-0233)"
   :sources ((:doc :itstty)))
 
@@ -1065,7 +1065,7 @@
   :name "Stanford/ITS extended ASCII (SAIL graphics) and the 12-bit TV input set"
   :sources ((:doc :rfc-734 :where "STANFORD/ITS CHARACTER SET")))
 
-(standard :id :supdup :kind :protocol :tier 9 :status :stub :encoding :supdup :transport :host
+(standard :id :supdup :kind :protocol :tier 9 :status :draft :encoding :supdup :transport :host
   :name "SUPDUP display protocol (RFC 734 / 747, AIM-644)"
   :includes (:its-td-codes :its-itp :sail-charset)
   :sources ((:doc :rfc-734)))
@@ -1087,7 +1087,7 @@
   :includes ((:ecma-48 :functions (BEL CR LF)))
   :sources ((:doc :ncurses-terminfo :where "dumb")))
 
-(standard :id :telnet-nvt :kind :protocol :tier 9 :status :stub :transport :host
+(standard :id :telnet-nvt :kind :protocol :tier 9 :status :draft :transport :host
   :name "TELNET Network Virtual Terminal (RFC 854)"
   :includes (:dumb)
   :sources ((:doc :rfc-854)))
