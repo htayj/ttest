@@ -1,0 +1,20 @@
+ttest scorecard: inetutils-telnet 2.7 against telnet-nvt
+run 2026-12-07T114006Z-c82a  backend tty  nixpkgs d5cc6833999746cffdfe0598f7bc801a57b887a9  catalog 929828d085cde3030e4e1ae9fb8e9bfb0339bdf5
+Scope: transport validation of a connection client. It records what the client sent over the connection; it is not evidence from the system the protocol came from and is never an exemplar.
+probe: DA1 none  DA2 none  XTVERSION none  geometry unknown
+wire claims (reported, not scored): DA1 none
+
+measured set (verified + verified-provisional + awaiting-reverification + draft)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  telnet-nvt                   — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+  telnet-nvt (own)             — (3/3, n<10)      100% (3/3)           3     3     0     0     0     0     0     0
+
+verified-only set (verified)
+                               det-score          coverage             n  pass  fail   dev unsup unobs   n/a   err
+  telnet-nvt                   —                  —                    0     0     0     0     0     0     0     0
+  telnet-nvt (own)             —                  —                    0     0     0     0     0     0     0     0
+
+behaviours
+  pass             telnet-nvt/negotiation/refuses-unsupported-option  draft
+  pass             telnet-nvt/input/return-sends-nvt-newline          draft
+  pass             telnet-nvt/input/doubles-iac-in-binary-data        draft

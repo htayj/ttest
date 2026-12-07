@@ -123,8 +123,11 @@
               ((/= kind (1+ type)) (control-fail "Unexpected 9P reply type ~D" kind)))
         reply))))
 
+(defvar *bell-user* nil)
 (defun bell-user ()
-  (handler-case (sb-posix:passwd-name (sb-posix:getpwuid (sb-posix:getuid))) (error () "none")))
+  (or *bell-user*
+      (let ((name (handler-case (sb-posix:passwd-name (sb-posix:getpwuid (sb-posix:getuid))) (error () nil))))
+        (if name (setf *bell-user* name) "none"))))
 
 (defun bell-acme-file-p (names)
   (or (equal names '("index"))
@@ -173,7 +176,7 @@
          (progn
            (unless (equal (bell-endpoint-identity path) endpoint) (control-fail "acme service was replaced before connect"))
            (handler-case (sb-ext:with-timeout (max 1/1000 (seconds-until deadline)) (sb-bsd-sockets:socket-connect socket path))
-             (sb-ext:timeout () (control-fail "acme service connect timed out")))
+             (sb-ext:timeout () (bell-deadline-fail deadline "acme service connect timed out")))
            (multiple-value-bind (pid uid) (control-peer-credentials socket)
              (unless (and (eql pid server) (eql uid (sb-posix:getuid)))
                (control-fail "acme service peer ~A is not the supervised 9pserve" pid)))

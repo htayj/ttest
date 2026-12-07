@@ -320,6 +320,14 @@
       (reduce #'max behaviours :key (lambda (entry) (or (getf entry :level) 0))
                                :initial-value level))))
 
+(defparameter *transport-validation-terminals* '(:plink :inetutils-telnet))
+
+(defparameter *transport-validation-scope*
+  "transport validation of a connection client. It records what the client sent over the connection; it is not evidence from the system the protocol came from and is never an exemplar.")
+
+(defun transport-validation-run-p (run)
+  (and (member (getf (run-environment run) :terminal) *transport-validation-terminals*) t))
+
 (defun run-claim-role (run catalog)
   (when (run-e2e run)
     (let ((subject (gethash (run-subject run) (catalog-subjects catalog))))
@@ -414,6 +422,7 @@
             (subject-plain-fields catalog (run-subject run))
             (list :standard standard-id
                   :claim-role role
+                  :transport-validation (transport-validation-run-p run)
                   :cross-check-only cross-check-only
                   :standard-name (standard-name standard))
             (loop for (key nil statuses) in *score-sets*
@@ -502,6 +511,8 @@
           (getf score :run-id) (getf score :backend) (getf score :nixpkgs) (getf score :catalog-rev))
   (when (getf score :cross-check-only)
     (format stream "Scope: cross-check only. ~A~%" *common-term-maintainer-disclosure*))
+  (when (getf score :transport-validation)
+    (format stream "Scope: ~A~%" *transport-validation-scope*))
   (print-engine-provenance score stream)
   (print-probe (getf score :probe) stream :label (if (getf score :cross-check-only) "device attributes" "wire claims"))
   (loop for (key label statuses) in *score-sets*
@@ -2016,9 +2027,9 @@
                                                 " · standard " (list :code (getf score :standard)))))))
       (when (getf score :claim-role)
         (list (list :paragraph
-                    (inlines (if (eq :declared (getf score :claim-role))
-                                 "Scope: declared claim."
-                                 "Scope: cross-check only; this terminal does not declare this claim.")))))
+                    (inlines (cond ((getf score :transport-validation) (format nil "Scope: ~A" *transport-validation-scope*))
+                                   ((eq :declared (getf score :claim-role)) "Scope: declared claim.")
+                                   (t "Scope: cross-check only; this terminal does not declare this claim."))))))
       (getf score :coverage-blocks)
       (summary-blocks behaviours)
       (unicode-width-summary-blocks behaviours)

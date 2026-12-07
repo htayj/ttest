@@ -215,7 +215,7 @@
          (progn
            (unless (equal (bell-endpoint-identity path) endpoint) (control-fail "Text endpoint was replaced before connect"))
            (handler-case (sb-ext:with-timeout (max 1/1000 (seconds-until deadline)) (sb-bsd-sockets:socket-connect socket path))
-             (sb-ext:timeout () (control-fail "Text endpoint connect timed out")))
+             (sb-ext:timeout () (bell-deadline-fail deadline "Text endpoint connect timed out")))
            (multiple-value-bind (pid uid) (control-peer-credentials socket)
              (unless (and (eql pid owner) (eql uid (sb-posix:getuid)))
                (control-fail "Text endpoint peer ~A is not the supervised 9term" pid)))
@@ -226,7 +226,7 @@
              (loop
                (unless (and (plusp (seconds-until deadline))
                             (sb-sys:wait-until-fd-usable fd :input (seconds-until deadline) nil))
-                 (control-fail "Text endpoint read timed out after ~D bytes" size))
+                 (bell-deadline-fail deadline "Text endpoint read timed out after ~D bytes" size))
                (multiple-value-bind (count errno)
                    (sb-sys:with-pinned-objects (buffer) (sb-unix:unix-read fd (sb-sys:vector-sap buffer) (length buffer)))
                  (cond ((and count (zerop count)) (return (join-octets (nreverse chunks))))
@@ -250,7 +250,7 @@
     (finish-output in)
     (loop
       (unless (sb-sys:wait-until-fd-usable (sb-sys:fd-stream-fd out) :input (seconds-until deadline) nil)
-        (control-fail "X inventory timed out"))
+        (bell-deadline-fail deadline "X inventory timed out"))
       (let* ((line (or (read-line out nil nil) (control-fail "X inventory helper exited")))
              (reply (com.inuoe.jzon:parse line :max-depth 4 :allow-comments nil :allow-trailing-comma nil)))
         (when (eql number (gethash "sequence" reply))
@@ -264,7 +264,7 @@
 
 (defun bell-x11-inventory (source deadline)
   (handler-case (sb-ext:with-timeout (seconds-until deadline) (bell-x11-query source deadline))
-    (sb-ext:timeout () (control-fail "X inventory timed out"))))
+    (sb-ext:timeout () (bell-deadline-fail deadline "X inventory timed out"))))
 
 (defun bell-9term-facts (source deadline)
   (let* ((policy (bell-source-policy source)) (render (getf policy :render-policy))

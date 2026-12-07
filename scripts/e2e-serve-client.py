@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import select
 import signal
+import stat
 import struct
 import subprocess
 import sys
@@ -36,6 +37,8 @@ STDERR_BOUND = 65536
 SESSION_LIMIT = 120
 WAIT_LIMIT = 20
 TYPE_BOUND = 4096
+CONNECTION_RECORD = 'serve-connection.json'
+TIME_WAIT = '06'
 
 
 class Refusal(Exception):
@@ -48,12 +51,12 @@ def digest(path):
 
 
 def parse(argv):
-    if len(argv) < 8 or argv.count('--') < 2:
-        raise Refusal('usage: ADAPTER WORK PIN CLIENT SHA256 ENV -- CLIENT-ARGS -- RUNNER...')
-    adapter, work, pin, client, sha, env = argv[:6]
-    if argv[6] != '--':
-        raise Refusal('expected -- after the client environment')
-    rest = argv[7:]
+    if len(argv) < 10 or argv.count('--') < 2:
+        raise Refusal('usage: ADAPTER WORK PIN CLIENT SHA256 ENV HARNESS ENTRY -- CLIENT-ARGS -- RUNNER...')
+    adapter, work, pin, client, sha, env, harness, entry = argv[:8]
+    if argv[8] != '--':
+        raise Refusal('expected -- after the control entry identity')
+    rest = argv[9:]
     split = rest.index('--')
     client_args, runner = rest[:split], rest[split + 1:]
     if adapter not in ADAPTERS:
@@ -62,6 +65,12 @@ def parse(argv):
         raise Refusal('malformed work directory or pin')
     if not PILOT.STORE.match(client) or '/../' in client:
         raise Refusal('client is not a store file')
+    identity = re.fullmatch(r'([1-9][0-9]*):([0-9]+)', harness)
+    if not identity:
+        raise Refusal('malformed harness identity')
+    bound = re.fullmatch(r'([0-9]+):([1-9][0-9]*)', entry)
+    if not bound:
+        raise Refusal('malformed control entry identity')
     environment = {}
     for item in env.split(' ') if env else []:
         name, _, value = item.partition('=')
@@ -76,16 +85,201 @@ def parse(argv):
             runner[2:7] != [str(Path(work) / 'exit'), str(Path(work) / 'child.stderr'), '--', str(ROOT / 'bin/ttest'), 'run']):
         raise Refusal('expected the selected child suffix')
     return {'adapter': adapter, 'work': Path(work), 'pin': pin, 'client': client, 'sha': sha,
-            'environment': environment, 'client_args': client_args, 'runner': runner}
+            'environment': environment, 'client_args': client_args, 'runner': runner,
+            'harness': (int(identity.group(1)), int(identity.group(2))),
+            'entry': (int(bound.group(1)), int(bound.group(2)))}
+
+
+def control_path(runner, lease):
+    position = runner.index('--control') + 1 if '--control' in runner else len(runner)
+    if position >= len(runner) or not runner[position].startswith('unix:'):
+        raise Refusal('expected a Unix control address')
+    control = runner[position].removeprefix('unix:')
+    try:
+        relative = Path(control).relative_to(lease)
+    except ValueError:
+        raise Refusal('expected lease-local control socket') from None
+    if not re.fullmatch(r'c-[0-9a-f]{16}/control', str(relative)) or control != str(lease / relative):
+        raise Refusal('expected lease-local control socket')
+    return control
 
 
 def check_control(runner):
-    control = runner[runner.index('--control') + 1].removeprefix('unix:')
-    lease = Path(os.environ['NAMESPACE'])
-    if not re.fullmatch(r'c-[0-9a-f]{16}/control', str(Path(control).relative_to(lease))):
-        raise Refusal('expected lease-local control socket')
+    control = control_path(runner, Path(os.environ['NAMESPACE']))
     subprocess.run([sys.executable, '-I', ROOT / 'scripts/e2e-dispatch.py', '--check-netns', '--unix', control],
                    check=True, stdin=subprocess.DEVNULL, timeout=35)
+    return control
+
+
+def ancestors(proc='/proc'):
+    chain, pid = [], os.getppid()
+    try:
+        while pid > 0:
+            chain.append(pid)
+            pid = PILOT.parent_of(pid, proc)
+    except (OSError, IndexError, ValueError):
+        raise Refusal('cannot read the launching process chain') from None
+    return chain
+
+
+def private_entry(path, kind, mode):
+    try:
+        info = os.lstat(path)
+    except OSError:
+        raise Refusal(f'missing control entry {path}') from None
+    if not kind(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != mode:
+        raise Refusal(f'control entry {path} is not private to this user')
+    return info
+
+
+def verify_control(control, harness, entry, rows, proc='/proc'):
+    path = Path(control)
+    private_entry(path.parent.parent, stat.S_ISDIR, 0o700)
+    private_entry(path.parent, stat.S_ISDIR, 0o700)
+    socket_entry = private_entry(path, stat.S_ISSOCK, 0o600)
+    if (socket_entry.st_dev, socket_entry.st_ino) != entry:
+        raise Refusal('the control path is not the entry the harness bound')
+    if [row['path'] for row in rows] != [control]:
+        raise Refusal('a Unix listener other than the verified control socket is in the namespace')
+    inode = rows[0]['inode']
+    visible = {int(item.name) for item in Path(proc).iterdir() if item.name.isdecimal()}
+    pid, start = harness
+    try:
+        started = PILOT.start_time(pid, proc)
+    except (OSError, IndexError, ValueError):
+        raise Refusal('the declared harness is not running') from None
+    if pid not in ancestors(proc) or started != start:
+        raise Refusal('the declared harness is not the launching process')
+    if PILOT.holders(inode, visible, proc) != [pid]:
+        raise Refusal('the control listener is not held by the declared harness alone')
+    return inode
+
+
+def loopback_endpoint(value):
+    return (isinstance(value, list) and len(value) == 2 and value[0] == PILOT.LISTEN_HOST
+            and type(value[1]) is int and 0 < value[1] < 65536)
+
+
+def instance_name(run, replay, ordinal):
+    return f'{run}/{replay}/{ordinal}'
+
+
+def connection_tuple(record, run, replay, ordinal):
+    if not isinstance(record, dict) or set(record) != {'run', 'instance', 'local', 'remote'}:
+        raise Refusal('malformed connection record')
+    local, remote = record['local'], record['remote']
+    if (not loopback_endpoint(local) or not loopback_endpoint(remote) or local[1] != PILOT.LISTEN_PORT
+            or remote[1] == PILOT.LISTEN_PORT):
+        raise Refusal('malformed connection record')
+    if record['run'] != run or record['instance'] != instance_name(run, replay, ordinal):
+        raise Refusal('connection record is not bound to this generation and instance')
+    return (tuple(local), tuple(remote))
+
+
+def record_connection(work, instance, identity):
+    accepted = identity['accepted']
+    record = {'run': instance[0], 'instance': instance_name(*instance),
+              'local': accepted['local'], 'remote': accepted['remote']}
+    connection_tuple(record, *instance)
+    publish(work, CONNECTION_RECORD, record)
+
+
+def private_directory(path):
+    try:
+        info = os.lstat(path)
+    except OSError:
+        raise Refusal(f'missing instance directory {path}') from None
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid():
+        raise Refusal(f'instance directory {path} is not a private directory')
+
+
+def private_text(path):
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK)
+    except FileNotFoundError:
+        return None
+    except OSError:
+        raise Refusal(f'instance file {path} is not a private regular file') from None
+    with open(descriptor, 'rb') as stream:
+        info = os.fstat(descriptor)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1:
+            raise Refusal(f'instance file {path} is not a private regular file')
+        try:
+            return stream.read().decode()
+        except UnicodeDecodeError:
+            raise Refusal(f'instance file {path} is not text') from None
+
+
+def instance_entries(directory):
+    for entry in os.scandir(directory):
+        if entry.name.isdecimal():
+            private_directory(entry.path)
+            yield int(entry.name), Path(entry.path)
+
+
+def generation_run(work, replay, ordinal):
+    plan = private_text(work / 'plan.lisp') or ''
+    runs = re.findall(r':schema 1 :run "([^"\\]+)" :instance "([^"\\]+)"', plan)
+    if len(runs) != 1 or runs[0][1] != instance_name(runs[0][0], replay, ordinal):
+        raise Refusal('cannot identify the generation of this instance')
+    return runs[0][0]
+
+
+def completed(directory, run, replay, ordinal):
+    cleanup = private_text(directory / 'cleanup.lisp')
+    return cleanup is not None and re.fullmatch(
+        r'\(:instance "%s" :cleanup :verified :cleanup-scope \([a-z: ]*\)\)\n?'
+        % re.escape(instance_name(run, replay, ordinal)), cleanup) is not None
+
+
+def generation_instance(work):
+    instances = work.parent.parent
+    if instances.name != 'instances' or not (work.name.isdecimal() and work.parent.name.isdecimal()):
+        raise Refusal('work directory is not a generation instance directory')
+    for directory in (instances, work.parent, work):
+        private_directory(directory)
+    replay, ordinal = int(work.parent.name), int(work.name)
+    return generation_run(work, replay, ordinal), replay, ordinal
+
+
+def earlier_connections(work, instance):
+    if os.path.lexists(work / CONNECTION_RECORD):
+        raise Refusal('this instance already recorded a connection')
+    run, current = instance[0], instance[1:]
+    recorded = set()
+    for replay, replay_directory in instance_entries(work.parent.parent):
+        for ordinal, directory in instance_entries(replay_directory):
+            if (replay, ordinal) >= current:
+                continue
+            text = private_text(directory / CONNECTION_RECORD)
+            if text is None or not completed(directory, run, replay, ordinal):
+                continue
+            try:
+                recorded.add(connection_tuple(json.loads(text), run, replay, ordinal))
+            except ValueError:
+                raise Refusal('malformed connection record') from None
+    return frozenset(recorded)
+
+
+def lingering(row, earlier):
+    try:
+        endpoints = (PILOT.parse_address(row['local']), PILOT.parse_address(row['remote']))
+    except ValueError:
+        return False
+    return row['state'] == TIME_WAIT and row['inode'] == 0 and endpoints in earlier
+
+
+def read_inventory(control, harness, entry, proc='/proc', earlier=frozenset()):
+    sample = PILOT.read_inventory(proc)
+    try:
+        rows = PILOT.parse_unix_listeners(PILOT.proc_path(proc, 'net', 'unix').read_text())
+    except (OSError, ValueError) as error:
+        raise Refusal(f'unreadable Unix socket table: {error}') from None
+    marker = f'unix listener inode {verify_control(control, harness, entry, rows, proc)}'
+    if sample['anomalies'].count(marker) != 1:
+        raise Refusal('the control listener changed between inventory reads')
+    return {**sample, 'tcp': [row for row in sample['tcp'] if not lingering(row, earlier)],
+            'anomalies': [anomaly for anomaly in sample['anomalies'] if anomaly != marker]}
 
 
 def publish(work, name, value):
@@ -121,14 +315,16 @@ def answer(request, master):
 
 def run(argv):
     args = parse(argv)
-    check_control(args['runner'])
+    control = check_control(args['runner'])
     work, home = args['work'], args['work'] / 'client-home'
     if os.path.realpath(args['client']) != args['client'] or digest(args['client']) != args['sha']:
         raise Refusal('client program differs from its pin')
     ok, detail = PILOT.lease_guard()
     if not ok:
         raise Refusal(f'not in the lease network namespace: {detail}')
-    if not PILOT.inventory_empty(PILOT.read_inventory()):
+    instance = generation_instance(work)
+    earlier = earlier_connections(work, instance)
+    if not PILOT.inventory_empty(read_inventory(control, args['harness'], args['entry'], earlier=earlier)):
         raise Refusal('the namespace already has sockets')
     os.umask(0o077)
     home.mkdir(mode=0o700)
@@ -145,7 +341,8 @@ def run(argv):
         pids = PILOT.descendants(os.getpid()) | {os.getpid()}
         if server not in pids:
             raise Refusal('listener is not held by the selected runner')
-        listener = PILOT.verify_listener(PILOT.read_inventory(), server, listening['fd'], pids)
+        listener = PILOT.verify_listener(read_inventory(control, args['harness'], args['entry'], earlier=earlier),
+                                         server, listening['fd'], pids)
         master, slave = os.openpty()
         stack.callback(os.close, master)
         fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', 24, 80, 0, 0))
@@ -163,11 +360,13 @@ def run(argv):
                                           'rdev': device.st_rdev, 'rows': 24, 'cols': 80})
         accepted = await_json(work, 'serve-accepted.json', child, deadline)
         pids = PILOT.descendants(os.getpid()) | {os.getpid()}
+        sample = read_inventory(control, args['harness'], args['entry'], earlier=earlier)
         try:
-            PILOT.verify_identity(accepted, server, client.pid, listener, PILOT.read_inventory(), pids)
+            identity = PILOT.verify_identity(accepted, server, client.pid, listener, sample, pids)
         except PILOT.Refusal as refusal:
             publish(work, 'serve-identity.json', {'ok': False, 'client': client.pid})
             raise Refusal(f'foreign connection: {refusal}') from None
+        record_connection(work, instance, identity)
         publish(work, 'serve-identity.json', {'ok': True, 'client': client.pid})
         written = stderr_written = handled = 0
         typed = closed = False

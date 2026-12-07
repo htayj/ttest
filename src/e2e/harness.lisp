@@ -419,7 +419,7 @@
   shard)
 
 (defun make-e2e-instance-listener (registration work run)
-  (if (and (eq :dial-in (getf registration :route)) (eq :serve (getf registration :admission-policy)))
+  (if (and (eq :dial-in (getf registration :route)) (member (getf registration :admission-policy) '(:serve :serve-client)))
       (make-e2e-lease-listener work run)
       (make-e2e-listener work run)))
 
@@ -448,6 +448,8 @@
     (unwind-protect
          (progn
            (trace-mark :instance-start)
+           (when (e2e-listener-bound-entry-stat listener)
+             (setf (e2e-context-value context :control-entry) (e2e-listener-entry-identity listener)))
            (e2e-build-route-policy display adapter subject context job)
            (let* ((argv (append (list "bash" (namestring (merge-pathnames "scripts/e2e-child.sh" (system-root)))
                                      (namestring (merge-pathnames "exit" work)) (namestring (merge-pathnames "child.stderr" work)) "--"

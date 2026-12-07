@@ -59,13 +59,17 @@
 (define-condition bell-unstable (protocol-error) ())
 
 (defun bell-stable (reader predicate deadline)
-  (let ((previous nil))
-    (loop while (plusp (seconds-until deadline)) do
-      (let ((sample (handler-case (sb-ext:with-timeout (seconds-until deadline) (funcall reader deadline))
-                      (sb-ext:timeout () (control-fail "Bell endpoint request timed out")))))
+  (let ((previous nil) (sampled nil))
+    (loop for left = (seconds-until deadline) while (plusp left) do
+      (let ((sample (handler-bind ((bell-deadline-expired
+                                     (lambda (condition)
+                                       (when (and sampled (eql deadline (bell-expired-deadline condition))) (return)))))
+                      (handler-case (sb-ext:with-timeout left (funcall reader deadline))
+                        (sb-ext:timeout ()
+                          (if sampled (return) (control-fail "Bell endpoint request timed out")))))))
         (when (and (plusp (seconds-until deadline)) (funcall predicate sample) previous (equalp sample previous))
           (return-from bell-stable sample))
-        (setf previous sample))
+        (setf previous sample sampled t))
       (sleep (min 1/100 (seconds-until deadline))))
     (error 'bell-unstable :message "No two consecutive complete challenge-bound snapshots before deadline")))
 

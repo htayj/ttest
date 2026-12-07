@@ -5950,3 +5950,5 @@
 ("terminal-simulator-vt100/pairs/2026-12-03T035538Z-b3b4/run.lisp" :pair :cross-check)
 ("terminal-simulator-vt100/pairs/2026-12-03T041531Z-2a1a/run.lisp" :pair :cross-check)
 ("tmux-in-xterm/pairs/2026-12-03T063517Z-de87/run.lisp" :pair :cross-check)
+("plink-telnet/pairs/2026-12-07T113542Z-6a80/run.lisp" :pair :transport-validation)
+("inetutils-telnet/pairs/2026-12-07T114006Z-c82a/run.lisp" :pair :transport-validation)
