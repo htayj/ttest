@@ -207,13 +207,17 @@
     (control-fail "Duplicate or missing E2E shards"))
   t)
 
+(defgeneric e2e-subject-program-p (adapter subject)
+  (:method (adapter subject)
+    (let ((expected (case adapter (:urxvt "urxvt") (t (string-downcase (symbol-name adapter))))))
+      (and (stringp (subject-program subject)) (string= (subject-program subject) expected)))))
+
 (defun e2e-check-subject (adapter subject)
   (find-e2e-adapter adapter)
-  (let* ((config (subject-config subject))
-         (expected (case adapter (:urxvt "urxvt") (t (string-downcase (symbol-name adapter))))))
+  (let ((config (subject-config subject)))
     (unless (and (eq (getf config :backend :tty) (getf (find-e2e-adapter adapter) :backend))
-                 (stringp (subject-program subject)) (string= (subject-program subject) expected)
-                 (or (null (getf config :e2e-adapter)) (eq (getf config :e2e-adapter) adapter)))
+                 (or (null (getf config :e2e-adapter)) (eq (getf config :e2e-adapter) adapter))
+                 (e2e-subject-program-p adapter subject))
       (control-fail "Subject is not a compatible tty adapter profile")))
   t)
 

@@ -208,11 +208,15 @@ def emulator_argv(template, rompath, vault, port):
     return argv
 
 
+def emulator_environment(vault):
+    return {'HOME': str(vault / 'home'), 'LC_ALL': 'C', 'LANG': 'C', 'SDL_VIDEODRIVER': 'dummy',
+            'TTEST_FIRMWARE_SCREEN': str(vault / 'display')}
+
+
 def start_emulator(argv, vault, out, err):
     return subprocess.Popen(
         argv, cwd=vault, stdin=subprocess.DEVNULL, stdout=out, stderr=err, close_fds=True,
-        env={'HOME': str(vault / 'home'), 'LC_ALL': 'C', 'LANG': 'C', 'TTEST_FIRMWARE_SCREEN': str(vault / 'display')},
-        preexec_fn=parent_death_signal)
+        env=emulator_environment(vault), preexec_fn=parent_death_signal)
 
 
 def make_vault():
