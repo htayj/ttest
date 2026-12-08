@@ -291,7 +291,10 @@
 (defun clause-attributes-tail-p (clause)
   (and (eq (first clause) :cell)
        (= 6 (length clause))
-       (eq (fifth clause) :attrs)))
+       (member (fifth clause) '(:attrs :attrs-include))))
+
+(defun clause-includes-attributes-p (clause)
+  (and (clause-attributes-tail-p clause) (eq (fifth clause) :attrs-include)))
 
 (defun clause-without-attributes (clause)
   (if (clause-attributes-tail-p clause) (subseq clause 0 4) clause))
@@ -306,6 +309,7 @@
        (or (not (clause-attributes-tail-p clause))
            (let ((attributes (sixth clause)))
              (and (well-formed-list-p attributes)
+                  (or attributes (not (clause-includes-attributes-p clause)))
                   (every (lambda (attribute) (member attribute *cell-attributes*)) attributes))))))
 
 (defun resolve-grid-clause (clause geometry)
@@ -319,7 +323,7 @@
                            (resolve-position (second arguments) geometry)
                            (third arguments))
                      (and (clause-attributes-tail-p clause)
-                          (list :attrs (attribute-set (clause-attributes clause))))))
+                          (list (fifth clause) (attribute-set (clause-attributes clause))))))
       (:cursor (list :cursor
                      (resolve-position (first arguments) geometry)
                      (resolve-position (second arguments) geometry))))))
@@ -407,12 +411,18 @@
   (mapcar (lambda (clause)
             (let ((observed (observe-grid-clause grid (clause-without-attributes clause))))
               (if (clause-attributes-tail-p clause)
-                  (append observed
-                          (list :attrs (attribute-set
-                                        (cdr (assoc (list (second clause) (third clause)) attributes
-                                                    :test #'equal)))))
+                  (let ((seen (attribute-set (cdr (assoc (list (second clause) (third clause)) attributes
+                                                         :test #'equal)))))
+                    (append observed
+                            (if (and (clause-includes-attributes-p clause)
+                                     (subsetp (clause-attributes clause) seen))
+                                (list :attrs-include (clause-attributes clause))
+                                (list :attrs seen))))
                   observed)))
           clauses))
+
+(defparameter *attribute-inclusion-note*
+  "an :attrs-include expectation needs each cell's whole attribute set, which only the :grid-attributes route reports; the ~(~A~) route cannot show one attribute apart from the others")
 
 (defun grid-attribute-clauses (grid clauses)
   (let ((rows (grid-attributes grid)))
@@ -428,7 +438,7 @@
 
 (defun expect-grid (session arguments env)
   (unless (and arguments (every #'runner-grid-clause-p arguments))
-    (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
+    (step-fail ":expect-grid takes (:row R TEXT), (:cell R C TEXT [:attrs (ATTRIBUTE…) | :attrs-include (ATTRIBUTE…)]) or (:cursor R C) clauses, not ~S"
                arguments))
   (let ((clauses (mapcar (lambda (clause) (resolve-grid-clause clause (env-geometry env))) arguments)))
     (multiple-value-bind (route reason skip-outcome) (grid-step-route session clauses env)
@@ -440,6 +450,8 @@
             ((notevery #'grid-clause-resolved-p clauses)
              (values :unobservable nil (cons :grid arguments)
                      "the probe found no geometry to resolve the expected positions"))
+            ((and (not (eq route :grid-attributes)) (some #'clause-includes-attributes-p clauses))
+             (values :unobservable nil (cons :grid clauses) (format nil *attribute-inclusion-note* route)))
             ((and (member route '(:grid :grid-attributes))
                   (transport-grid-refusal (session-transport session) clauses))
              (let ((reason (transport-grid-refusal (session-transport session) clauses)))

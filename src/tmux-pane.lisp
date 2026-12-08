@@ -311,7 +311,7 @@
 
 (defmethod transport-grid-refusal ((transport tmux-pane-mixin) clauses)
   (let ((unreadable (pane-unreadable-character clauses)))
-    (cond ((some (lambda (clause) (and (eq :cell (first clause)) (= 6 (length clause)) (eq :attrs (fifth clause))
+    (cond ((some (lambda (clause) (and (eq :cell (first clause)) (= 6 (length clause)) (member (fifth clause) '(:attrs :attrs-include))
                                        (member :protected (sixth clause))))
                  clauses)
            "tmux capture cannot show the protected attribute: tmux keeps no such attribute")

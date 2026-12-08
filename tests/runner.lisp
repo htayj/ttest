@@ -1149,6 +1149,61 @@
       (is equal "attribute expectations skipped: the grid backend reports no attributes"
           (t::result-note result)))))
 
+(define-test grid-clause-attribute-inclusion
+  :parent runner
+  (true (t::runner-grid-clause-p '(:cell 1 1 "A" :attrs-include (:underline))))
+  (false (t::runner-grid-clause-p '(:cell 1 1 "A" :attrs-include ())))
+  (false (t::grid-clause-p '(:cell 1 1 "A" :attrs-include ())))
+  (true (t::grid-clause-p '(:cell 1 1 "A" :attrs-include (:underline))))
+  (is equal '(:cell 1 2 "A" :attrs-include (:bold :underline))
+      (t::resolve-grid-clause '(:cell 1 (:cols -78) "A" :attrs-include (:underline :bold)) '(24 80)))
+  (flet ((outcome (cell-attributes &optional (attributed t))
+           (let ((grid (grid-from-lines '("a") '(1 2)))
+                 (cells (make-array 1 :initial-element nil)))
+             (setf (svref cells 0) cell-attributes)
+             (when attributed (setf (t::grid-attributes grid) (vector cells)))
+             (t::result-outcome
+              (run-steps (make-gridded-session grid)
+                         '((:expect-grid (:cell 1 1 "a" :attrs-include (:underline))))
+                         '(:geometry (1 1)))))))
+    (is eq :pass (outcome '(:underline)))
+    (is eq :pass (outcome '(:underline :blink)))
+    (is eq :fail (outcome '(:blink)))
+    (is eq :fail (outcome '()))
+    (is eq :unobservable (outcome '() nil)))
+  (let ((result (run-steps (make-fake-session)
+                           '((:expect-grid (:cell 1 1 "x" :attrs-include (:underline))))
+                           '(:geometry (24 80) :decrqcra (:calibrated :negated t :erased 0 :space 32
+                                                         :attributes (:underline #x80) :pid-echo t)))))
+    (is eq :unobservable (t::result-outcome result))
+    (true (search "the checksum route cannot show one attribute" (t::result-note result)))))
+
+(define-test medley-sgr-five-checks-the-visible-underline-only
+  :parent runner
+  (let ((case (first (t::resolved-tests
+                      (t::selected-case-entry (t::load-catalog) "medley-chat-vt100"
+                                              "ecma-48/sgr/sgr-five-selects-blink#sets-blink"
+                                              :include-draft t)))))
+    (flet ((run (styled plain &optional (attributed t))
+             (let* ((lines (loop for row from 1 to 15
+                                 collect (if (member row '(7 15)) "         BLINK" "")))
+                    (grid (grid-from-lines lines '(15 15)))
+                    (rows (map 'vector (lambda (line) (make-array (length line) :initial-element nil)) lines)))
+               (loop for col from 9 below 14
+                     do (setf (svref (svref rows 6) col) styled
+                              (svref (svref rows 14) col) plain))
+               (when attributed (setf (t::grid-attributes grid) rows))
+               (let ((result (run-steps (make-gridded-session grid)
+                                        (t::ttest-case-steps case) '(:geometry (24 80)))))
+                 (values (t::result-outcome result) (t::result-note result))))))
+      (is eq :pass (run '(:underline) '()))
+      (is eq :pass (run '(:underline :blink) '()))
+      (is eq :fail (run '(:blink) '()))
+      (is eq :fail (run '() '()))
+      (multiple-value-bind (outcome note) (run '() '() nil)
+        (is eq :unobservable outcome)
+        (true (search ":attrs-include" note))))))
+
 (define-test rectangle-toggle-requires-clearing-the-original-cell
   :parent runner
   (let* ((entry (t::selected-case-entry (t::load-catalog) "dec-vt520"

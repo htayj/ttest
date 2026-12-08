@@ -1952,7 +1952,11 @@
                            (demo-result (behaviour-results run id)))
           when (and behaviour (equal (exemplar-system-id exemplar) (run-subject run))
                     (or (not selection) (funcall selection behaviour override-in result)))
-            collect (cond ((getf (standard-reference-impl (find-standard catalog (behaviour-home behaviour)))
+            collect (cond ((emulation-only-evidence-p catalog (run-subject run) behaviour)
+                           (refused-import id override-in
+                                           (format nil "~A only emulates ~A; an emulation is never an exemplar of the behaviour it emulates"
+                                                   (run-subject run) (emulated-standard catalog (run-subject run)))))
+                          ((getf (standard-reference-impl (find-standard catalog (behaviour-home behaviour)))
                                   :unavailable-reference)
                            (refused-import id override-in "origin reference is unavailable; cross-check evidence is not an original exemplar"))
                           ((and (run-environment run) (not (environment-p (run-environment run))))

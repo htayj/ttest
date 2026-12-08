@@ -509,7 +509,13 @@
                        ((some (lambda (id) (engine-only-subject-p catalog id))
                               (append (getf plan :subjects)
                                       (mapcar #'cross-check-subject (data-list-or-nil (getf plan :cross-check)))))
-                        ":reference-impl names an engine-only subject; engine results never verify or cross-check a behaviour"))))))))
+                        ":reference-impl names an engine-only subject; engine results never verify or cross-check a behaviour")
+                       ((some (lambda (id)
+                                (let ((emulated (emulated-standard catalog id)))
+                                  (and emulated (standard-within-emulation-p catalog (standard-id standard) emulated))))
+                              (getf plan :subjects))
+                        (format nil ":reference-impl names an emulation of ~A as a reference subject; an emulation never verifies the behaviours it emulates"
+                                (some (lambda (id) (emulated-standard catalog id)) (getf plan :subjects)))))))))))
 
 (defun data-list-or-nil (x)
   (and (proper-list-p x) x))
