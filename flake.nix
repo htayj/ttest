@@ -570,7 +570,8 @@
                     separator=$'\n                  '
                   done
                   version=$(nix eval --raw --no-write-lock-file .#packages.x86_64-linux.common-term.version)
-                  printf ')\n          :flake (("common-term" . "%s")))\n' "$version"
+                  medley=$(nix eval --raw --no-write-lock-file .#packages.x86_64-linux.medley.version)
+                  printf ')\n          :flake (("common-term" . "%s")\n                  ("medley" . "%s")))\n' "$version" "$medley"
                 } > subjects/versions.lisp.tmp
                 mv subjects/versions.lisp.tmp subjects/versions.lisp
                 cat subjects/versions.lisp
