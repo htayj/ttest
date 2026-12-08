@@ -75,6 +75,10 @@
 (defgeneric e2e-discover-window (adapter context))
 (defgeneric e2e-text-rectangle (adapter context probe))
 (defgeneric e2e-action (adapter context action))
+(defgeneric e2e-child-admitted-session (adapter session admission))
+(defmethod e2e-child-admitted-session (adapter session admission)
+  (declare (ignore adapter session admission))
+  nil)
 (defgeneric e2e-capture (adapter context request))
 
 (defparameter *e2e-admission-capabilities*

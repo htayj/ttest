@@ -82,7 +82,8 @@
          (:no-change (and (= 1 (getf value :distinct-frames)) (zerop (getf value :changed-pixels)))))))
 
 (defun capture-metadata-p (value)
-  (and (recognized-plist-p value '(:crop :geometry-epoch :elapsed-ms :retry-count :settle :timestamps-ms))
+  (and (recognized-plist-p value '(:crop :geometry-epoch :elapsed-ms :retry-count :settle :timestamps-ms
+                                   :stability-excluded))
        (or (not (member :crop value))
            (let ((crop (getf value :crop)))
              (and (proper-list-p crop) (= 4 (length crop))
@@ -91,6 +92,12 @@
        (loop for key in '(:geometry-epoch :elapsed-ms :retry-count)
              always (or (not (member key value)) (typep (getf value key) '(integer 0))))
        (or (not (member :settle value)) (member (getf value :settle) '(:stable :immediate)))
+       (or (not (member :stability-excluded value))
+           (let ((cells (getf value :stability-excluded)))
+             (and (proper-list-p cells) cells (eq :stable (getf value :settle))
+                  (every (lambda (cell) (and (proper-list-p cell) (= 2 (length cell))
+                                             (typep (first cell) '(integer 0 79)) (typep (second cell) '(integer 0 23))))
+                         cells))))
        (or (not (member :timestamps-ms value))
            (let ((times (getf value :timestamps-ms)))
              (and (proper-list-p times) (every (lambda (n) (typep n '(integer 0))) times)
@@ -311,6 +318,9 @@
       (when crop (setf (getf metadata :crop) (coerce crop 'list))))
     (when (getf metadata :timestamps-ms)
       (setf (getf metadata :timestamps-ms) (coerce (getf metadata :timestamps-ms) 'list)))
+    (when (getf metadata :stability-excluded)
+      (setf (getf metadata :stability-excluded)
+            (map 'list (lambda (cell) (coerce cell 'list)) (getf metadata :stability-excluded))))
     (when (getf observed :geometry-epoch)
       (setf (getf metadata :geometry-epoch) (getf observed :geometry-epoch)))
     (setf (getf metadata :settle) settle
