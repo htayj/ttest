@@ -6,7 +6,7 @@ core=${TTEST_CORE-"$root/result/bin/ttest-core"}
 if [[ -n $core && ( -n ${TTEST_CORE-} || -e $core || -L $core ) ]]; then
     exec "$core" "$root/" "$@"
 fi
-exec sbcl --script "$0" "$@"
+exec sbcl --dynamic-space-size 8192 --script "$0" "$@"
 |#
 (require :asdf)
 

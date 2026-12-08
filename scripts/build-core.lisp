@@ -54,4 +54,4 @@
 (map nil (function asdf:register-immutable-system) (asdf:already-loaded-systems))
 (asdf:clear-output-translations)
 (sb-ext:save-lisp-and-die (concatenate 'string *core-helper-store* "/bin/ttest-core")
-                          :executable t :toplevel #'core-main)
+                          :executable t :toplevel #'core-main :save-runtime-options t)
