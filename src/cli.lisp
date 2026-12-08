@@ -948,6 +948,7 @@
                         (startup (multiple-value-list (e2e-child-startup-geometry (getf plan :adapter) session transport)))
                         (geometry (first startup))
                         (winsize (transport-dimensions transport)))
+                   (e2e-child-admitted-session (getf plan :adapter) session admission)
                    (unless (and (equal (getf admission :plan-hash) (e2e-data-hash plan))
                                 (or (null (getf admission :environment)) (environment-p (getf admission :environment)))
                                 (equal geometry '(24 80))

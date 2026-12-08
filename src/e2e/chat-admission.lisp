@@ -6,6 +6,10 @@
 (defparameter *chat-mark-settle* 1.5)
 (defparameter *chat-mark-interval* 0.4)
 (defparameter *chat-mark-consecutive* 3)
+(defparameter *chat-fence-row* 23)
+(defparameter *chat-fence-columns* '(8 71))
+(defparameter *chat-fence-settle* 0.4)
+(defparameter *chat-fence-seconds* 4)
 
 (defgeneric chat-draw-forms (adapter cells park))
 (defgeneric chat-child-fence (adapter session))
@@ -123,6 +127,95 @@
         (when (or proof (not (plusp (- (seconds-until deadline) *chat-mark-interval*))) (>= (length observations) 40))
           (return (values proof observations))))
       (sleep *chat-mark-interval*))))
+
+(defun chat-stability-excluded (context)
+  (let ((record (e2e-context-value context :admission)))
+    (when record
+      (let ((excluded (getf (chat-calibration-mark record) :excluded)))
+        (unless (equal excluded (chat-caret-cells *chat-park-cell*))
+          (control-fail "CHAT admission did not record the caret cells"))
+        (copy-tree excluded)))))
+
+(defun chat-stability-fingerprint (image rectangle excluded)
+  (let ((cw (getf rectangle :cell-width)) (ch (getf rectangle :cell-height))
+        (width (pixel-image-width image)) (rgba (copy-seq (pixel-image-rgba image))))
+    (unless (and (= width (* 80 cw)) (= (pixel-image-height image) (* 24 ch)))
+      (control-fail "CHAT pane capture does not have the 24 × 80 grid's size"))
+    (dolist (cell excluded)
+      (unless (chat-cell-p cell) (control-fail "Malformed CHAT stability exclusion"))
+      (destructuring-bind (col row) cell
+        (loop for y from (* row ch) below (* (1+ row) ch)
+              do (fill rgba 0 :start (* 4 (+ (* col cw) (* y width))) :end (* 4 (+ (* (1+ col) cw) (* y width)))))))
+    (sha256-octets rgba)))
+
+(defun chat-fence-region ()
+  (loop for col from (first *chat-fence-columns*) to (second *chat-fence-columns*) collect (list col *chat-fence-row*)))
+
+(defun chat-fence-cells (challenge)
+  (unless (and (stringp challenge) (= 32 (length challenge)) (every (lambda (c) (digit-char-p c 16)) challenge))
+    (control-fail "CHAT fence challenge must be a fresh 128-bit hexadecimal nonce"))
+  (let ((bits (parse-integer (sha256-octets (sb-ext:string-to-octets (format nil "fence:~A" challenge) :external-format :utf-8))
+                             :radix 16)))
+    (loop for cell in (chat-fence-region) for index from 0
+          when (case index (0 t) (1 nil) (t (logbitp index bits))) collect cell)))
+
+(defun chat-fence-excluded ()
+  (let ((region (chat-fence-region)))
+    (loop for row below 24 append
+      (loop for col below 80 for cell = (list col row)
+            unless (member cell region :test #'equal) collect cell))))
+
+(defun chat-fence-await (adapter context expected challenge)
+  (let ((*chat-mark-settle* *chat-fence-settle*))
+    (chat-await-pixel-mark adapter context expected (chat-fence-excluded) challenge (deadline-after *chat-fence-seconds*))))
+
+(defun chat-fence-record (context fence phase proof observations)
+  (let ((count (incf (gethash :chat-fence-records context 0))))
+    (write-data-forms (list (list :challenge (getf fence :challenge) :phase phase :region (chat-fence-region)
+                                  :cells (if (eq phase :present) (getf fence :cells) nil)
+                                  :proved (and proof t) :observations observations))
+                      (merge-pathnames (format nil "chat-fence-~3,'0D.lisp" count) (e2e-context-value context :work-directory))
+                      :if-exists :error)))
+
+(defun chat-fence-action (adapter context kind)
+  (unless (and (e2e-context-value context :admitted) (getf (e2e-context-value context :admitted-capabilities) :screenshot))
+    (return-from chat-fence-action
+      '(:status :unavailable :observed nil :reason "The CHAT fence needs the admitted pane capture")))
+  (let ((fence (e2e-context-value context :chat-fence)))
+    (flet ((await (phase expected next)
+             (unless (eq (getf fence :phase) phase) (control-fail "CHAT fence step out of order"))
+             (multiple-value-bind (proof observations) (chat-fence-await adapter context expected (getf fence :challenge))
+               (chat-fence-record context fence (if (eq phase :begun) :present :cleared) proof observations)
+               (setf (getf fence :phase) (if proof next :failed)
+                     (e2e-context-value context :chat-fence) fence)
+               (if proof
+                   (list :status :ok :observed (list :frames (getf proof :frames) :sha256 (getf proof :raster-sha256)))
+                   (list :status :error :observed nil
+                         :reason (if (eq phase :begun)
+                                     "The CHAT fence challenge did not appear in the reserved region"
+                                     "The CHAT fence challenge was not removed from the reserved region"))))))
+      (ecase kind
+        (:chat-fence-begin
+         (when fence (control-fail "A CHAT fence is already outstanding or failed"))
+         (let* ((used (e2e-context-value context :chat-fence-used))
+                (last-cells (e2e-context-value context :chat-fence-last-cells))
+                (challenge (loop repeat 8
+                                 for candidate = (subseq (e2e-random-nonce) 0 32)
+                                 unless (or (member candidate used :test #'equal)
+                                            (equal (chat-fence-cells candidate) last-cells))
+                                   return candidate)))
+           (unless challenge (control-fail "No fresh CHAT fence challenge"))
+           (setf (e2e-context-value context :chat-fence)
+                 (list :challenge challenge :cells (chat-fence-cells challenge) :phase :begun)
+                 (e2e-context-value context :chat-fence-used) (cons challenge used))
+           (list :status :ok :observed (list :challenge challenge))))
+        (:chat-fence-present (await :begun (getf fence :cells) :present))
+        (:chat-fence-clear
+         (let ((result (await :present nil :cleared)))
+           (when (eq :ok (getf result :status))
+             (setf (e2e-context-value context :chat-fence-last-cells) (getf fence :cells)
+                   (e2e-context-value context :chat-fence) nil))
+           result))))))
 
 (defun chat-capability-records (adapter screenshot)
   (let ((reasons (chat-unavailable-reasons adapter)))

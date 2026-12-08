@@ -126,7 +126,8 @@
   (control-json-keys object nil
                      '("focus" "path" "poster" "crop" "rgba_sha256" "sha256" "geometry_epoch"
                        "geometry" "pixels" "token" "offset" "bytes" "delivered" "input_source"
-                       "animation" "capture" "window" "released" "selection" "stimulus" "delivery" "fixture"))
+                       "animation" "capture" "window" "released" "selection" "stimulus" "delivery" "fixture"
+                       "challenge" "frames"))
   (maphash
    (lambda (key value)
      (cond
@@ -147,13 +148,26 @@
         (when (> (length value) 65536) (control-fail "Printer observation overflow"))
         (map nil (lambda (n) (control-json-integer n 0 255)) value))
        ((equal key "token") (control-json-string value 128))
+       ((equal key "challenge")
+        (unless (and (stringp value) (= 32 (length value)) (every (lambda (c) (digit-char-p c 16)) value))
+          (control-fail "Invalid fence challenge observation")))
+       ((equal key "frames") (control-json-integer value 1 64))
        ((equal key "input_source") (control-json-enum value '("gui" "library-api")))
        ((equal key "selection") (control-json-enum value '("primary" "clipboard")))
        ((equal key "capture")
-        (control-json-keys value nil '("geometry_epoch" "elapsed_ms" "retry_count" "crop" "timestamps_ms"))
+        (control-json-keys value nil '("geometry_epoch" "elapsed_ms" "retry_count" "crop" "timestamps_ms"
+                                       "stability_excluded"))
         (maphash (lambda (field item)
                    (cond ((equal field "crop")
                           (map nil (lambda (n) (control-json-integer n 0 65535)) (control-json-array item 4)))
+                         ((equal field "stability_excluded")
+                          (let ((cells (control-json-array item nil)))
+                            (unless (<= 1 (length cells) 1920) (control-fail "Invalid stability exclusion"))
+                            (map nil (lambda (cell)
+                                       (control-json-array cell 2)
+                                       (control-json-integer (aref cell 0) 0 79)
+                                       (control-json-integer (aref cell 1) 0 23))
+                                 cells)))
                          ((equal field "timestamps_ms")
                           (let ((times (control-json-array item nil)))
                             (unless (<= 2 (length times) 601) (control-fail "Invalid animation timestamp count"))
@@ -375,7 +389,8 @@
                ((equal op "geometry-end") (keys '("op" "token" "geometry"))
                 (control-json-string (gethash "token" message) 128)
                 (control-json-geometry (gethash "geometry" message)))
-               ((member op '("release-all" "finish-input" "finish-case" "printer-mark") :test #'equal)
+               ((member op '("release-all" "finish-input" "finish-case" "printer-mark"
+                             "chat-fence-begin" "chat-fence-present" "chat-fence-clear") :test #'equal)
                 (keys '("op")))
                (t (control-fail "Unknown control operation")))))
           (t (control-fail "Unknown control message type"))))))
