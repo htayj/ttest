@@ -2091,6 +2091,12 @@
             (and (string= (run-subject run) subject) (transport-validation-run-p run))))
         runs))
 
+(defun firmware-evidence-subject-label (runs subject)
+  (some (lambda (scored)
+          (let ((run (getf scored :run)))
+            (and (string= (run-subject run) subject) (firmware-evidence-label run))))
+        runs))
+
 (defun overview-subject-paragraph (catalog subject-id)
   (let ((subject (gethash subject-id (catalog-subjects catalog))))
     (list :paragraph
@@ -2178,7 +2184,10 @@
                                                    (null (subject-declared-claims (find-subject catalog subject))))
                                               (inlines " · cross-checks only"))
                                              ((transport-validation-subject-p runs subject)
-                                              (inlines " · transport validation only"))))
+                                              (inlines " · transport validation only"))
+                                             ((firmware-evidence-subject-label runs subject)
+                                              (inlines (format nil " · ~A, not original hardware"
+                                                               (firmware-evidence-subject-label runs subject))))))
                               (mapcar (lambda (standard)
                                         (let ((scored (find-scored runs subject standard))
                                               (cell (find-persona-cell cells subject standard)))

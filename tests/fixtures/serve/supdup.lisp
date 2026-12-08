@@ -33,7 +33,7 @@
     ("src/e2e/adapter.lisp" "b2e5da0e5d9ea810b0a4079720a4ecda08f1dfb4ffeca0628e3efe866762fec8")
     ("src/e2e/display.lisp" "eed047383608c9de7ecd92c0efcca9ec4c85764a005c06b98a8e53f7367e20e9")
     ("src/e2e/preflight.lisp" "36d92df93702ab1e8c61a01042768334e47346cc51d7fa92cd688c755eeb3519")
-    ("src/e2e/harness.lisp" "9fabab84adb9f92ef83ea06ff9ec4ffc1cab384f9cdbb23b54fae6cd87d8573f")
+    ("src/e2e/harness.lisp" "be762c276f1de69031683d852f17e26aa6ac040042f23a89b24c89913d0f853e")
     ("src/e2e/serve-admission.lisp" "0eebaac4f0804daa417c54e59fb7993b12d6444396eae60f90744271d1943ad0")
     ("src/e2e/adapters/xterm.lisp" "17810e05959c05aa3d7ffefaf034fda7efe90f2b125178f3ad3d4c0d973a8bcb")
     ("src/e2e/keyboard.lisp" "e876ed9635dc6793e9952edcc5f34fb16fbd4931463e81b1b55deb7ad24ca348")

@@ -7,7 +7,9 @@
      :store "/nix/store/fbrw6mf0bzg4kynp6p6ncjsf2v2d0041-mame-ttest-0-unstable-2026-11-15"
      :sha256 "6dba1d9c852bcd3598c850c66e6689d610bf30b815b416e8a58e7b261d5bdbae"
      :revision "a5bb8e9e5a75124df7ac2e9b980b0090f52da0a8" :version "0.289 (unknown)"
-     :synthetic nil :screen nil :identify nil)))
+     :subject-program "mame-ttest"
+     :synthetic nil :screen :raster :screen-script "scripts/mame-firmware-screen.lua"
+     :identify ((:mame-vt52 . "1b2f4b")))))
 
 (defparameter *firmware-routes*
   '((:mame-vt52 :subject "mame-vt52" :driver "vt52" :bios nil :slot "eia" :sets ("vt52")
@@ -15,7 +17,10 @@
 <mameconfig version=\"10\">
     <system name=\"vt52\">
         <input>
+            <port tag=\":BAUD\" type=\"DIPSWITCH\" mask=\"15374\" defvalue=\"7182\" value=\"15372\" />
             <port tag=\":BAUD\" type=\"DIPSWITCH\" mask=\"1009\" defvalue=\"497\" value=\"753\" />
+            <port tag=\":eia:null_modem:RS232_TXBAUD\" type=\"CONFIG\" mask=\"255\" defvalue=\"7\" value=\"5\" />
+            <port tag=\":eia:null_modem:RS232_RXBAUD\" type=\"CONFIG\" mask=\"255\" defvalue=\"7\" value=\"5\" />
         </input>
     </system>
 </mameconfig>
@@ -211,8 +216,14 @@
                   "-bitb" (format nil "socket.127.0.0.1:~D" port)
                   "-video" "none" "-sound" "none" "-skip_gameinfo"))))
 
+(defun firmware-screen-arguments (program)
+  (let ((script (getf program :screen-script)))
+    (when script
+      (list "-autoboot_script" (uiop:native-namestring (merge-pathnames script (system-root)))))))
+
 (defun firmware-launch-argv (program route rompath vault port)
-  (append (firmware-program-argv program) (firmware-launch-arguments route rompath vault port)))
+  (append (firmware-program-argv program) (firmware-launch-arguments route rompath vault port)
+          (firmware-screen-arguments program)))
 
 (defun firmware-lines (text)
   (let ((lines (uiop:split-string text :separator '(#\Newline))))
@@ -328,6 +339,12 @@
         (unless (equal id (getf route :subject))
           (control-fail "Subject ~A does not bind the reviewed ~(~A~) route" id adapter)))
     (values name program route)))
+
+(defun firmware-subject-program-p (adapter subject)
+  (let ((program (nth-value 1 (firmware-subject-binding adapter subject))))
+    (and (stringp (getf program :subject-program))
+         (equal (subject-program subject) (getf program :subject-program))
+         (firmware-check-program program))))
 
 (defun firmware-bind (adapter subject rompath &key home catalog-root work-root)
   (multiple-value-bind (name program route) (firmware-subject-binding adapter subject)

@@ -5,7 +5,7 @@
 (defun fake-firmware-program-entry ()
   (let ((file (namestring (merge-pathnames *fake-firmware-program-file* (system-root)))))
     (list :f4-fake-mame :argv (list *serve-python* "-I" "-B" file) :file file :store nil
-          :sha256 (e2e-sha256-file file) :revision "synthetic" :version "synthetic"
+          :sha256 (e2e-sha256-file file) :revision "synthetic" :version "synthetic" :subject-program "mame-vt52"
           :synthetic t :screen :raster :identify '((:mame-vt52 . "1b2f4b"))
           :subject "f4-fake-firmware"
           :subject-config '(:e2e-adapter :mame-vt52 :firmware-program :f4-fake-mame :driver "vt52" :slot "eia"))))

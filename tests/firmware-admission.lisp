@@ -94,19 +94,22 @@
 
 (define-test (firmware-admission golden-argv)
   (let ((program (t::firmware-program :mame-ttest))
-        (mame "/nix/store/fbrw6mf0bzg4kynp6p6ncjsf2v2d0041-mame-ttest-0-unstable-2026-11-15/bin/mame-ttest"))
+        (mame "/nix/store/fbrw6mf0bzg4kynp6p6ncjsf2v2d0041-mame-ttest-0-unstable-2026-11-15/bin/mame-ttest")
+        (screen (uiop:native-namestring (merge-pathnames "scripts/mame-firmware-screen.lua" (t::system-root)))))
     (is equal (list mame "vt52" "-noreadconfig" "-rompath" "/private/sets"
                     "-homepath" "/dev/shm/ttest-firmware-x/home" "-cfg_directory" "/dev/shm/ttest-firmware-x/cfg"
                     "-nvram_directory" "/dev/shm/ttest-firmware-x/nvram" "-input_directory" "/dev/shm/ttest-firmware-x/input"
                     "-state_directory" "/dev/shm/ttest-firmware-x/state" "-snapshot_directory" "/dev/shm/ttest-firmware-x/snap"
                     "-diff_directory" "/dev/shm/ttest-firmware-x/diff" "-comment_directory" "/dev/shm/ttest-firmware-x/comment"
-                    "-eia" "null_modem" "-bitb" "socket.127.0.0.1:20304" "-video" "none" "-sound" "none" "-skip_gameinfo")
+                    "-eia" "null_modem" "-bitb" "socket.127.0.0.1:20304" "-video" "none" "-sound" "none" "-skip_gameinfo"
+                    "-autoboot_script" screen)
         (t::firmware-launch-argv program (t::firmware-route :mame-vt52) "/private/sets/" "/dev/shm/ttest-firmware-x/" 20304))
     (is equal (list mame "vt240" "-bios" "vt240" "-noreadconfig" "-rompath" "/private/sets"
                     "-homepath" "@VAULT@/home" "-cfg_directory" "@VAULT@/cfg" "-nvram_directory" "@VAULT@/nvram"
                     "-input_directory" "@VAULT@/input" "-state_directory" "@VAULT@/state" "-snapshot_directory" "@VAULT@/snap"
                     "-diff_directory" "@VAULT@/diff" "-comment_directory" "@VAULT@/comment"
-                    "-host" "null_modem" "-bitb" "socket.127.0.0.1:@PORT@" "-video" "none" "-sound" "none" "-skip_gameinfo")
+                    "-host" "null_modem" "-bitb" "socket.127.0.0.1:@PORT@" "-video" "none" "-sound" "none" "-skip_gameinfo"
+                    "-autoboot_script" screen)
         (t::firmware-launch-argv program (t::firmware-route :mame-vt240) "/private/sets" "@VAULT@" "@PORT@"))
     (let ((argv (t::firmware-launch-argv program (t::firmware-route :mame-vt52) "/private/sets-@VAULT@/" "@VAULT@" "@PORT@")))
       (is equal "/private/sets-@VAULT@" (second (member "-rompath" argv :test #'equal)))
@@ -117,8 +120,28 @@
     (is equal '("vt52") (getf (t::firmware-route :mame-vt52) :sets))
     (is equal '("vt240" "lk201" "upd7220") (getf (t::firmware-route :mame-vt240) :sets))
     (is equal "a5bb8e9e5a75124df7ac2e9b980b0090f52da0a8" (getf program :revision))
-    (false (getf program :screen))
-    (false (getf program :synthetic))))
+    (is eq :raster (getf program :screen))
+    (is equal '((:mame-vt52 . "1b2f4b")) (getf program :identify))
+    (false (getf program :synthetic))
+    (let ((fake (t::firmware-program :f4-fake-mame)))
+      (false (member "-autoboot_script" (t::firmware-launch-argv fake (t::firmware-route :mame-vt52) "/s" "@VAULT@" "@PORT@")
+                     :test #'equal)))))
+
+(define-test (firmware-admission vt52-serial-line-is-2400-full-duplex-on-both-ends)
+  (let ((config (cdr (assoc "vt52.cfg" (getf (t::firmware-route :mame-vt52) :config-files) :test #'equal))))
+    (flet ((port (tag type mask defvalue value)
+             (search (format nil "<port tag=\"~A\" type=\"~A\" mask=\"~D\" defvalue=\"~D\" value=\"~D\" />"
+                             tag type mask defvalue value)
+                     config)))
+      (true (search "<system name=\"vt52\">" config))
+      (true (port ":BAUD" "DIPSWITCH" 15374 7182 15372))
+      (true (port ":BAUD" "DIPSWITCH" 1009 497 753))
+      (true (port ":eia:null_modem:RS232_TXBAUD" "CONFIG" 255 7 5))
+      (true (port ":eia:null_modem:RS232_RXBAUD" "CONFIG" 255 7 5))
+      (is = 4 (loop for start = 0 then (1+ found)
+                    for found = (search "<port " config :start2 start)
+                    while found count t)))
+    (is equal '() (getf (t::firmware-route :mame-vt240) :config-files))))
 
 (define-test (firmware-admission input-refusals)
   (call-with-synthetic-firmware
@@ -379,3 +402,59 @@
                                rompath :home home :work-root (namestring checkout))
              t::protocol-error)))
    :sets '("vt52")))
+
+(defun repository-subject (relative)
+  (let ((forms (t::read-data-file (merge-pathnames relative (t::system-root)))))
+    (is = 1 (length forms))
+    (t::parse-subject (rest (first forms)) nil nil)))
+
+(defun subject-variant (subject &key (program (t::subject-program subject)) (config (t::subject-config subject)))
+  (let ((copy (t::copy-subject subject)))
+    (setf (t::subject-program copy) program (t::subject-config copy) config)
+    copy))
+
+(defun subject-check-failure (adapter subject)
+  (handler-case (progn (t::e2e-check-subject adapter subject) nil)
+    (t::protocol-error (condition) (princ-to-string condition))))
+
+(define-test (firmware-admission real-subject-program-is-the-pinned-firmware-program)
+  (let* ((subject (repository-subject "subjects/mame-vt52.lisp"))
+         (vt240 (repository-subject "subjects/mame-vt240.lisp"))
+         (fixture (repository-subject "tests/fixtures/mame-route/catalog/subjects/f4-fake-firmware.lisp"))
+         (stand-in (namestring (truename sb-ext:*runtime-pathname*)))
+         (pinned (rest (assoc :mame-ttest t::*firmware-programs*))))
+    (is equal "mame-ttest" (t::subject-program subject))
+    (is equal "mame-ttest" (getf pinned :subject-program))
+    (true (uiop:string-prefix-p "/nix/store/" stand-in))
+    (flet ((pin (&rest overrides)
+             (cons (list* :mame-ttest (append overrides pinned)) t::*firmware-programs*)))
+      (let ((t::*firmware-programs* (pin :file stand-in :sha256 (t::e2e-sha256-file stand-in))))
+        (true (t::e2e-check-subject :mame-vt52 subject))
+        (true (t::e2e-check-subject :mame-vt52 fixture))
+        (dolist (program (list "mame-vt52" "xterm" "mame" "MAME-TTEST" nil))
+          (true (subject-check-failure :mame-vt52 (subject-variant subject :program program))))
+        (true (search "confined to its authored fixture subject"
+                      (subject-check-failure :mame-vt52 (subject-variant subject :config (append '(:firmware-program :f4-fake-mame)
+                                                                                                 (t::subject-config subject))))))
+        (true (subject-check-failure :mame-vt52 (subject-variant fixture :program "mame-ttest")))
+        (true (subject-check-failure :mame-vt52 (subject-variant subject :config (append '(:firmware-program :no-such-program)
+                                                                                          (t::subject-config subject)))))
+        (true (subject-check-failure :mame-vt52 (subject-variant subject :config (append '(:e2e-adapter :xterm)
+                                                                                          (t::subject-config subject)))))
+        (true (subject-check-failure :mame-vt52 vt240))
+        (true (subject-check-failure :mame-vt240 subject))
+        (dolist (adapter '(:xterm :urxvt :common-term))
+          (true (subject-check-failure adapter subject))
+          (true (subject-check-failure adapter (subject-variant subject :config (list :e2e-adapter adapter)))))
+        (true (subject-check-failure :xterm (t::make-subject :id "xterm-as-mame" :program "mame-ttest"))))
+      (let ((t::*firmware-programs* (pin :file stand-in :sha256 (make-string 64 :initial-element #\0))))
+        (true (search "differs from its reviewed pin" (subject-check-failure :mame-vt52 subject))))
+      (let ((t::*firmware-programs* (pin :file "/nix/store/absent-mame-ttest/bin/mame-ttest")))
+        (true (search "differs from its reviewed pin" (subject-check-failure :mame-vt52 subject))))
+      (let* ((outside (namestring (merge-pathnames "tests/fake-mame-ttest.py" (t::system-root))))
+             (t::*firmware-programs* (pin :file outside :sha256 (t::e2e-sha256-file outside))))
+        (true (search "not store pinned" (subject-check-failure :mame-vt52 subject))))
+      (let ((t::*firmware-programs* (pin :file stand-in :sha256 (t::e2e-sha256-file stand-in) :subject-program nil)))
+        (true (subject-check-failure :mame-vt52 subject))))
+    (true (t::e2e-check-subject :xterm (t::make-subject :id "xterm" :program "xterm")))
+    (true (subject-check-failure :xterm (t::make-subject :id "xterm" :program "mame-vt52")))))

@@ -328,6 +328,17 @@
 (defun transport-validation-run-p (run)
   (and (member (getf (run-environment run) :terminal) *transport-validation-terminals*) t))
 
+(defparameter *firmware-evidence-labels* '((:mame-vt52 . "VT52 firmware under MAME")))
+
+(defun firmware-evidence-label (run)
+  (cdr (assoc (getf (run-environment run) :terminal) *firmware-evidence-labels*)))
+
+(defun firmware-evidence-run-p (run)
+  (and (firmware-evidence-label run) t))
+
+(defun firmware-evidence-scope (label)
+  (format nil "~A. The original terminal firmware ran inside the MAME emulator from ROM files supplied locally by whoever ran it; this is not an observation of original hardware, never an exemplar and never the reference vote." label))
+
 (defun run-claim-role (run catalog)
   (when (run-e2e run)
     (let ((subject (gethash (run-subject run) (catalog-subjects catalog))))
@@ -423,6 +434,7 @@
             (list :standard standard-id
                   :claim-role role
                   :transport-validation (transport-validation-run-p run)
+                  :firmware-evidence (firmware-evidence-label run)
                   :cross-check-only cross-check-only
                   :standard-name (standard-name standard))
             (loop for (key nil statuses) in *score-sets*
@@ -513,6 +525,8 @@
     (format stream "Scope: cross-check only. ~A~%" *common-term-maintainer-disclosure*))
   (when (getf score :transport-validation)
     (format stream "Scope: ~A~%" *transport-validation-scope*))
+  (when (getf score :firmware-evidence)
+    (format stream "Scope: ~A~%" (firmware-evidence-scope (getf score :firmware-evidence))))
   (print-engine-provenance score stream)
   (print-probe (getf score :probe) stream :label (if (getf score :cross-check-only) "device attributes" "wire claims"))
   (loop for (key label statuses) in *score-sets*
@@ -2028,6 +2042,8 @@
       (when (getf score :claim-role)
         (list (list :paragraph
                     (inlines (cond ((getf score :transport-validation) (format nil "Scope: ~A" *transport-validation-scope*))
+                                   ((getf score :firmware-evidence)
+                                    (format nil "Scope: ~A" (firmware-evidence-scope (getf score :firmware-evidence))))
                                    ((eq :declared (getf score :claim-role)) "Scope: declared claim.")
                                    (t "Scope: cross-check only; this terminal does not declare this claim."))))))
       (getf score :coverage-blocks)

@@ -250,6 +250,27 @@ with tempfile.TemporaryDirectory() as scratch:
     machine.close()
     line.close()
 
+    started_vault = work / 'started-vault'
+    started_vault.mkdir(mode=0o700)
+    expected_environment = {'HOME': f'{started_vault}/home', 'LC_ALL': 'C', 'LANG': 'C', 'SDL_VIDEODRIVER': 'dummy',
+                            'TTEST_FIRMWARE_SCREEN': f'{started_vault}/display'}
+    check('emulator: environment is exactly the vault, C locale and headless SDL video',
+          L.emulator_environment(started_vault) == expected_environment)
+    report_code = ('import json, os, sys\n'
+                   'print(json.dumps({"argv": sys.argv[1:], "cwd": os.getcwd(), "env": dict(os.environ),'
+                   ' "stdin": sys.stdin.read()}))\n')
+    started_argv = [sys.executable, '-I', '-c', report_code, '-video', 'none', '-bitb', 'socket.127.0.0.1:4321']
+    with open(work / 'started.stdout', 'wb') as out, open(work / 'started.stderr', 'wb') as err:
+        started = L.start_emulator(started_argv, started_vault, out, err)
+    check('emulator: stand-in exits', started.wait(10) == 0)
+    started_report = json.loads((work / 'started.stdout').read_text())
+    check('emulator: argv passed unchanged', started_report['argv'] == started_argv[4:])
+    check('emulator: runs in the vault', started_report['cwd'] == str(started_vault))
+    check('emulator: receives only the launcher environment', started_report['env'] == expected_environment)
+    check('emulator: no display variable reaches the emulator',
+          not {'DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY'} & set(started_report['env']))
+    check('emulator: stdin is closed', started_report['stdin'] == '')
+
     vault_root = work / 'vault'
     vault_root.mkdir(mode=0o700)
     L.VAULT_ROOT = vault_root
