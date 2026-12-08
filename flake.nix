@@ -193,6 +193,7 @@
         terminal-simulator-flat = pkgs.callPackage ./nix/terminal-simulator.nix { flat = true; };
         mame-ttest = pkgs.callPackage ./nix/mame.nix { };
         usim = usim pkgs;
+        medley = pkgs.callPackage ./nix/medley.nix { };
       } // nixpkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") ({
         common-term = commonTerm pkgs;
         common-term-fasl = commonTermFasl pkgs;
