@@ -4,7 +4,10 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
+import struct
 import unittest
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +20,9 @@ spec.loader.exec_module(ROUTE)
 fake_spec = importlib.util.spec_from_file_location("fake_mame", FAKE_MAME)
 FAKE = importlib.util.module_from_spec(fake_spec)
 fake_spec.loader.exec_module(FAKE)
+capture_spec = importlib.util.spec_from_file_location('firmware_capture', ROOT / 'scripts/mame-firmware-capture.py')
+CAPTURE = importlib.util.module_from_spec(capture_spec)
+capture_spec.loader.exec_module(CAPTURE)
 
 
 class FakeMameTest(unittest.TestCase):
@@ -92,6 +98,49 @@ class FakeMameTest(unittest.TestCase):
         self.assertEqual(screen.feed(b"\x1f%;\x1f%?"), b"\x1fR\x1fE")
         self.assertEqual(screen.feed(b"\x1bY%;\x1bK\x1f%;"), b"\x1f ")
 
+    def test_snapshot_samples_fresh_frames_and_exports_only_the_grid(self):
+        _, screen, display = self.screen()
+        record = json.loads((display / 'firmware.window').read_text())
+        screen.feed(b'X')
+        done = threading.Event()
+        def serve():
+            while not done.wait(0.005):
+                screen.capture_requested()
+        writer = threading.Thread(target=serve)
+        writer.start()
+        try:
+            path = self.root / 'snapshot.png'
+            result = CAPTURE.capture(display, record, path, 'stable')
+        finally:
+            done.set()
+            writer.join()
+        self.assertEqual(result['attempts'], 3)
+        png = path.read_bytes()
+        self.assertEqual(struct.unpack_from('>II', png, 16), (640, 384))
+        size, kind = struct.unpack_from('>I4s', png, 33)
+        self.assertEqual(kind, b'IDAT')
+        rows = zlib.decompress(png[41:41 + size])
+        self.assertEqual(len(rows), 384 * (640 * 3 + 1))
+        self.assertEqual(set(rows), {0, 255})
+        for y in range(384):
+            row = rows[y * 1921:(y + 1) * 1921]
+            expected = bytes(255 if (ord('X') >> x) & 1 and 2 <= y < 14 else 0 for x in range(8))
+            self.assertEqual(row, b'\0' + b''.join(bytes([b]) * 3 for b in expected) + bytes(632 * 3))
+        self.assertNotIn(self.canary, png)
+
+    def test_snapshot_refuses_stale_foreign_and_mismeasured_frames(self):
+        _, screen, display = self.screen()
+        record = json.loads((display / 'firmware.window').read_text())
+        path = self.root / 'snapshot.png'
+        (display / f'capture-{screen.pid}-old.ppm').write_bytes(b'old')
+        with self.assertRaises(TimeoutError):
+            CAPTURE.capture(display, record, path, 'immediate', budget=0.05)
+        self.assertFalse(path.exists())
+        for changes in ({'pid': screen.pid + 1}, {'text': [5, 4, 8, 16]}, {'width': 640}):
+            with self.assertRaises(ValueError):
+                CAPTURE.capture(display, record | changes, path, 'immediate')
+            self.assertFalse(path.exists())
+
     def test_ansi_query_aborts_the_vt52_screen(self):
         module, screen, display = self.screen()
         with self.assertRaises(module.Abort):
@@ -114,4 +163,14 @@ class FakeMameTest(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    if sys.argv[1:2] == ['--screen-only']:
+        import time
+        _, screen_class = FAKE.screen_class()
+        screen = screen_class(sys.argv[2], 'firmware', (648, 392), (4, 4))
+        for row, col, text in json.loads(sys.argv[3]):
+            screen.feed(b'\x1bY' + bytes([31 + row, 31 + col]) + text.encode())
+        while True:
+            screen.capture_requested()
+            time.sleep(0.02)
+    else:
+        unittest.main()

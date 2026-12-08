@@ -25,16 +25,34 @@ end
 assert(screen, "the firmware route expects exactly one emulated screen")
 
 local pid, frame, last, announced = own_pid(), 0, nil, false
+local served
+
+local function requested_frame()
+  local stream = io.open(display .. "/capture.request", "rb")
+  if stream then
+    local nonce = stream:read(33)
+    stream:close()
+    if nonce and #nonce == 32 and nonce:match("^[0-9a-f]+$") and nonce ~= served then
+      return nonce
+    end
+  end
+end
 
 local function capture()
   frame = frame + 1
   if frame % every ~= 0 then
     return
   end
+  local nonce = requested_frame()
   local pixels, width, height = screen:pixels()
   width, height = width or screen.width, height or screen.height
   if not (width and height and width % cols == 0 and height % rows == 0 and #pixels == width * height * 4) then
     return
+  end
+  if nonce then
+    publish(string.format("capture-%d-%s.ppm", pid, nonce),
+            string.format("P6\n%d %d\n255\n", width, height) .. (pixels:gsub("(.)(.)(.)(.)", "%3%2%1")))
+    served = nonce
   end
   if pixels == last then
     return

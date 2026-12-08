@@ -107,6 +107,23 @@ def screen_class():
                       "text": [self.origin[0], self.origin[1], module.CELL_W, module.CELL_H]}
             self.atomic(name + ".window", module.json.dumps(record).encode())
 
+        def capture_requested(self):
+            display = Path(self.display)
+            try:
+                nonce = (display / 'capture.request').read_text()
+            except FileNotFoundError:
+                return
+            if (len(nonce) != 32 or any(c not in '0123456789abcdef' for c in nonce)
+                    or nonce == getattr(self, 'served', None)):
+                return
+            self.render()
+            pixels = (display / (self.name + '.pgm')).read_bytes().split(b'\n', 3)[3]
+            rgb = bytearray(3 * len(pixels))
+            for channel in range(3):
+                rgb[channel::3] = pixels
+            self.atomic(f'capture-{self.pid}-{nonce}.ppm', b'P6\n%d %d\n255\n' % (self.width, self.height) + rgb)
+            self.served = nonce
+
         def escape(self, data):
             if len(data) < 2:
                 return None
@@ -174,9 +191,16 @@ def launch(options, positionals):
     module, Vt52Screen = screen_class()
     try:
         with socket.create_connection(("127.0.0.1", port_number(options["-bitb"])), timeout=10) as line:
-            line.settimeout(None)
+            line.settimeout(0.05)
             screen = Vt52Screen(os.environ["TTEST_FIRMWARE_SCREEN"], "firmware", (648, 392), (4, 4))
-            while data := line.recv(4096):
+            while True:
+                screen.capture_requested()
+                try:
+                    data = line.recv(4096)
+                except socket.timeout:
+                    continue
+                if not data:
+                    break
                 reply = screen.feed(data)
                 if reply:
                     line.sendall(reply)
