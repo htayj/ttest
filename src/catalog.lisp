@@ -35,6 +35,27 @@
   (let ((subject (gethash (catalog-id id) (catalog-subjects catalog))))
     (and subject (eq :common-term-engine (getf (subject-config subject) :backend)))))
 
+(defparameter *emulation-only-subjects*
+  '((:adapter :medley-dmchat :program "medley-dmchat" :emulates "dm2500")))
+
+(defun emulated-standard (catalog id)
+  (let ((subject (gethash (catalog-id id) (catalog-subjects catalog))))
+    (when subject
+      (getf (find-if (lambda (entry)
+                       (or (eq (getf entry :adapter) (getf (subject-config subject) :e2e-adapter))
+                           (equal (getf entry :program) (subject-program subject))))
+                     *emulation-only-subjects*)
+            :emulates))))
+
+(defun emulation-only-evidence-p (catalog subject-id behaviour)
+  (let ((emulated (emulated-standard catalog subject-id)))
+    (and emulated behaviour
+         (or (equal emulated (behaviour-origin behaviour)) (equal emulated (behaviour-home behaviour)))
+         t)))
+
+(defun standard-within-emulation-p (catalog standard-id emulated)
+  (and (member emulated (ignore-errors (linearize catalog standard-id)) :test #'equal) t))
+
 (defun note-duplicate (catalog kind id)
   (push (list kind id) (catalog-duplicates catalog)))
 
@@ -516,7 +537,8 @@
                       (stringp (second arguments))))
            (:cell (and (or (= 3 (length arguments))
                            (and (= 5 (length arguments))
-                                (eq :attrs (fourth arguments))
+                                (or (eq :attrs (fourth arguments))
+                                    (and (eq :attrs-include (fourth arguments)) (fifth arguments)))
                                 (proper-list-p (fifth arguments))
                                 (subsetp (fifth arguments) *rendition-names*)))
                        (cursor-position-spec-p (first arguments))
@@ -1335,7 +1357,7 @@
              (format nil "~S takes one (:row ROW TEXT :scale :double-width) pre-state" step-form)))
           (:expect-grid
            (unless (and arguments (every #'grid-clause-p arguments))
-             (format nil "~S needs one or more (:row R TEXT), (:cell R C TEXT) or (:cursor R C) clauses"
+             (format nil "~S needs one or more (:row R TEXT), (:cell R C TEXT [:attrs (…) | :attrs-include (…)]) or (:cursor R C) clauses"
                      step-form)))
           (:snapshot (snapshot-problem step-form arguments))
           (:show-observation (show-observation-problem step-form arguments))
@@ -1463,6 +1485,11 @@
                             (getf (standard-reference-impl standard) :unavailable-reference)
                             (not (exemplar-stand-in exemplar)))
                    (error-at where "cross-check-only reference plan cannot assert an original exemplar; label diagnostic stand-ins explicitly"))))
+             (check-emulation-exemplar (where exemplar behaviour)
+               (let ((system (exemplar-system exemplar)))
+                 (when (and system (emulation-only-evidence-p catalog system behaviour))
+                   (error-at where ":exemplar :system ~A only emulates ~A; an emulation is never an exemplar of a ~A behaviour"
+                             system (emulated-standard catalog system) (emulated-standard catalog system)))))
              (check-transport-steps (tests transport-p)
                (unless transport-p
                  (dolist (test tests)
@@ -1555,6 +1582,7 @@
           (check-forms id (behaviour-sequences behaviour))
           (check-tests id (behaviour-tests behaviour))
           (check-exemplar id (behaviour-exemplar behaviour) (behaviour-home behaviour))
+          (check-emulation-exemplar id (behaviour-exemplar behaviour) behaviour)
           (check-transport-steps (behaviour-tests behaviour) (transport-standard-p catalog (behaviour-home behaviour)))
           (unless (eq :stub (behaviour-status behaviour))
             (check-presentation id (behaviour-plain-title behaviour) (behaviour-explain behaviour)
@@ -1604,6 +1632,7 @@
                 (error-at where "scaled glyph overrides require :glyph-scaled in the behaviour's :observability"))))
           (check-sources where (override-sources override))
           (check-exemplar where (override-exemplar override) in)
+          (check-emulation-exemplar where (override-exemplar override) (gethash of (catalog-behaviours catalog)))
           (let ((transport-p (let ((behaviour (gethash of (catalog-behaviours catalog))))
                                (and behaviour (transport-standard-p catalog (behaviour-home behaviour))
                                     (transport-standard-p catalog in)))))
@@ -1625,7 +1654,7 @@
                           (not (and (subject-plain-title subject) (subject-explain subject))))
                  (error-at id "missing :plain-title or :explain: every subject needs both, so pages can say what it is"))))
     (append (nreverse problems) (graph-problems catalog) (registry-problems catalog)
-            (verification-problems catalog))))
+            (verification-problems catalog) (encoded-send-problems catalog))))
 
 (defun check-catalog (catalog)
   (let* ((problems (validate-catalog catalog))

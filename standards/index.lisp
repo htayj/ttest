@@ -1109,8 +1109,9 @@
   :includes (:supdup-graphics :its-td-codes)
   :sources ((:doc :its-tv-source)))
 
-(standard :id :dm2500 :kind :hardware :tier 9 :status :stub :encoding :dm2500
+(standard :id :dm2500 :kind :hardware :tier 9 :status :draft :encoding :dm2500
   :name "Datamedia Elite 2500"
+  :notes "Every behaviour is a draft: no Datamedia manual is available, and the entries come from terminfo and Medley's DMCHAT. DMCHAT is the only runnable implementation and is never origin evidence or an exemplar here. The aap/vt05 project's dm2500 emulation (no attributes, no swallowed line feed after a return) is a possible cross-check for the subset it implements; it is not built."
   :sources ((:doc :ncurses-terminfo :where "dm2500, dmchat") (:doc :medley-dmchat)))
 
 (standard :id :symbolics-3600-login :kind :protocol :tier 9 :status :stub :transport :host
@@ -1145,14 +1146,15 @@
   :notes "No DECSC/DECRC, DECAWM, DECOM, DA, DSR/CPR, TBC, SM/RM or DECALN; SGR honours only its first parameter."
   :sources ((:doc :genera-networks :where "Connection Keywords, :Terminal Simulator")))
 
-(standard :id :medley-chat-dm2500 :kind :profile :tier 9 :status :stub :encoding :dm2500
+(standard :id :medley-chat-dm2500 :kind :profile :tier 9 :status :draft :encoding :dm2500
   :name "Medley CHAT DMCHAT (Datamedia 2500 emulator)"
   :includes (:dm2500)
   :sources ((:doc :medley-dmchat)))
 
-(standard :id :medley-chat-vt100 :kind :profile :tier 9 :status :stub
+(standard :id :medley-chat-vt100 :kind :profile :tier 9 :status :draft
   :name "Medley CHAT VTCHAT (partial VT100)"
   :includes ((:dec-vt100 :without (:dec-vt52)))
+  :notes "VTCHAT is still the provisional selection of dec-vt100. ME2 diagnostics (generations mef-f272a0cdb-diag-v2 and mef-f272a0cdb-diag-repeat) observed that every byte reaches VTCHAT with its eighth bit cleared: 0301 draws A, 0215 acts as CR and 0233 as ESC. No behaviour in this profile covers eight-bit bytes, so no override records it."
   :sources ((:doc :medley-vtchat)))
 
 (standard :id :medley-chat-tek4010 :kind :profile :tier 9 :status :stub :encoding :tek
