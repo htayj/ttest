@@ -181,7 +181,7 @@
           export HOME="$TMPDIR" XDG_CACHE_HOME="$TMPDIR/cache"
           cd "$src"
           mkdir -p "$out/bin"
-          sbcl --script scripts/build-core.lisp
+          sbcl --dynamic-space-size 8192 --script scripts/build-core.lisp
         '';
         nine-front-image = pkgs.callPackage ./nix/9front.nix { };
         e2e-fonts = e2eFonts pkgs;
