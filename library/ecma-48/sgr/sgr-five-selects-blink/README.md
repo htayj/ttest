@@ -23,6 +23,34 @@ Captured on **xterm acting as a VT420 (stand-in)**.
 
 *Caveat:* The VT100 is the first main implementer of these renditions, but the emulated VT100 has no Advanced Video Option and can show only one kind of highlighting, so xterm set up to identify as a VT420 stands in: a modern reimplementation, not DEC firmware. Neither terminal is the standard itself.
 
+<a id="in-medley-chat-vt100"></a>
+
+## In Medley CHAT VTCHAT (partial VT100) <sub>`medley-chat-vt100`</sub>
+
+`medley-chat-vt100` replaces this behaviour's tests and description for this standard.<sub> Status: draft</sub>
+
+**Blinking text is underlined**
+
+Medley's VT100 window draws text written with the blinking style switched on with an underline, the same underline it draws for underlined text.
+
+**What you should see:** BLINKING between the brackets on row 6 is underlined. UNDERLINE on row 8 was written with the underline style, and its underline looks the same.
+
+No reviewed capture is imported for this profile yet; the ME2 diagnostic captures are never evidence or an exemplar.
+
+### How we know
+
+Documented: a cited passage states the rule.
+
+- [Medley source: library/VTCHAT](https://github.com/Interlisp/medley/blob/master/library/VTCHAT), Medley master (Venue &amp; Xerox 1983-88, 2022) — VTCHAT.ATTRIBUTES: “Parameter 5 sets the underline flag, and the CHAT display draws that flag as an underline.”
+
+Observed in ME2 diagnostic generations mef-f272a0cdb-diag-v2 and mef-f272a0cdb-diag-repeat; diagnostics are not run evidence.
+
+<sub>Audited 2026-12-08</sub>
+
+### Sources
+
+- [Medley source: library/VTCHAT](https://github.com/Interlisp/medley/blob/master/library/VTCHAT), Medley master (Venue &amp; Xerox 1983-88, 2022) — VTCHAT.ATTRIBUTES: 4 sets the blink flag, 5 the underline flag; the CHAT display draws both as an underline
+
 ## How scored terminals did
 
 | terminal | scored against | outcome | evidence |

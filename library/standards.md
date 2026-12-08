@@ -35,11 +35,13 @@ Hardware terminals and software terminals described as a whole. On the overview 
 | <a id="standard-heath-h19"></a>Heathkit H19 / Zenith Z19 (Heath mode; Z29 variant) | `heath-h19` | hardware terminal | 8 | stub | 0 | 10 | 10 documented |  |
 | <a id="standard-annarbor-ambassador"></a>Ann Arbor Ambassador (early ANSI X3.64, up to 60 lines) | `annarbor-ambassador` | hardware terminal | 8 | stub | 0 | 46 | 16 documented · 1 test-suite convention · 1 sources disagree · 28 not yet audited |  |
 | <a id="standard-its-tv"></a>MIT AI Lab Knight TV (TV-11) | `its-tv` | hardware terminal | 9 | stub | 0 | 8 | 8 not yet audited |  |
+| Datamedia Elite 2500 | `dm2500` | hardware terminal | 9 | draft | [9](README.md#dm2500) | 9 | [8 test-suite convention · 1 no support found](README.md#dm2500) |  |
 | <a id="standard-genera-x364-profile"></a>What Genera's remote-login server emits to an x3.64 terminal | `genera-x364-profile` | software terminal | 9 | stub | 0 | 23 | 4 documented · 19 not yet audited |  |
 | <a id="standard-cadr-supdup"></a>MIT CADR Supdup window (BASIC-SUPDUP flavor) | `cadr-supdup` | software terminal | 9 | stub | 0 | 8 | 8 not yet audited |  |
 | <a id="standard-cadr-telnet"></a>MIT CADR TELNET window (BASIC-TELNET, Imlac simulation, SUPDUP-OUTPUT) | `cadr-telnet` | software terminal | 9 | stub | 0 | 15 | 2 documented · 13 not yet audited |  |
 | <a id="standard-genera-terminal"></a>Genera Terminal program simulators (VT100 subset, Ambassador, Imlac, SUPDUP) | `genera-terminal` | software terminal | 9 | stub | 0 | 62 | 31 documented · 31 not yet audited |  |
-| <a id="standard-medley-chat-vt100"></a>Medley CHAT VTCHAT (partial VT100) | `medley-chat-vt100` | software terminal | 9 | stub | 0 | 101 | 63 documented · 1 sources disagree · 37 not yet audited |  |
+| <a id="standard-medley-chat-dm2500"></a>Medley CHAT DMCHAT (Datamedia 2500 emulator) | `medley-chat-dm2500` | software terminal | 9 | draft | 0 | 9 | 8 test-suite convention · 1 no support found |  |
+| Medley CHAT VTCHAT (partial VT100) | `medley-chat-vt100` | software terminal | 9 | draft | [2](README.md#medley-chat-vt100) | 101 | [65 documented · 1 sources disagree · 35 not yet audited](README.md#medley-chat-vt100) |  |
 | <a id="standard-ti-explorer-vt100"></a>TI Explorer VT100 emulator (Telnet-based VT100 frame) | `ti-explorer-vt100` | software terminal | 9 | stub | 0 | 77 | 40 documented · 1 sources disagree · 36 not yet audited |  |
 | <a id="standard-lmi-lambda-unix-console"></a>LMI Lambda+ Unix-processor console window (H19-style escapes) | `lmi-lambda-unix-console` | software terminal | 9 | stub | 0 | 10 | 10 documented |  |
 | Dumb terminal (terminfo dumb: am, cr, cud1, bel, ind) | `dumb` | software terminal | 10 | draft | [2](README.md#dumb) | 4 | [2 documented · 2 not yet audited](README.md#dumb) |  |
@@ -51,7 +53,7 @@ Hardware terminals and software terminals described as a whole. On the overview 
 | <a id="standard-att-630-windowproc"></a>AT&amp;T 630 MTG Windowproc (ANSI X3.64 subset) | `att-630-windowproc` | hardware terminal | 10 | stub | 0 | 34 | 13 documented · 1 test-suite convention · 1 sources disagree · 19 not yet audited |  |
 | <a id="standard-att-730-wproc-plus"></a>AT&amp;T 730/730X MTG Wproc+ (600-family compatible, 4014 emulator) | `att-730-wproc-plus` | hardware terminal | 10 | stub | 0 | 34 | 13 documented · 1 test-suite convention · 1 sources disagree · 19 not yet audited |  |
 
-<details><summary>42 more are only named so far, with no behaviours yet</summary>
+<details><summary>40 more are only named so far, with no behaviours yet</summary>
 
 - <a id="standard-dec-vt05"></a>**DEC VT05 Alphanumeric Display Terminal** <sub>`dec-vt05`</sub> — hardware terminal
 - <a id="standard-tek-4010"></a>**Tektronix 4010 / 4012 / 4013 storage-tube graphics terminal** <sub>`tek-4010`</sub> — hardware terminal
@@ -89,8 +91,6 @@ Hardware terminals and software terminals described as a whole. On the overview 
 - <a id="standard-att-610-family"></a>**AT&amp;T 610 / 4410 / 4425 / 5420 / 605 terminals** <sub>`att-610-family`</sub> — hardware terminal. Origin node for DECSET 12 (blinking cursor); included by att-730-wproc-plus.
 - <a id="standard-petscii-c64"></a>**Commodore 64 screen editor / PETSCII control codes** <sub>`petscii-c64`</sub> — hardware terminal
 - <a id="standard-atascii"></a>**Atari 8-bit ATASCII control codes** <sub>`atascii`</sub> — hardware terminal
-- <a id="standard-dm2500"></a>**Datamedia Elite 2500** <sub>`dm2500`</sub> — hardware terminal
-- <a id="standard-medley-chat-dm2500"></a>**Medley CHAT DMCHAT (Datamedia 2500 emulator)** <sub>`medley-chat-dm2500`</sub> — software terminal
 - <a id="standard-medley-chat-tek4010"></a>**Medley Lispusers TEK4010CHAT** <sub>`medley-chat-tek4010`</sub> — software terminal
 - <a id="standard-blit-rom-term"></a>**Bell Labs Blit stand-alone ROM terminal ('rob Sep 82')** <sub>`blit-rom-term`</sub> — hardware terminal
 - <a id="standard-teletype-4400-5400-ansi"></a>**Teletype 4410/5410, 4418/5418, 4424, 4425/5425 display terminals** <sub>`teletype-4400-5400-ansi`</sub> — hardware terminal; origin disputed: `att-610-family`

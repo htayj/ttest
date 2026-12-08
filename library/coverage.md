@@ -4,9 +4,9 @@ For people working on ttest. A behaviour is *measured* when it passes, fails, de
 
 See also: [overview](../README.md) · [behaviour library](README.md) · [all standards](standards.md)
 
-Catalogue behaviours (each counted once): verified: 74; verified-provisional: 16; Awaiting re-verification: 198; draft: 133; disputed: 1.
+Catalogue behaviours (each counted once): verified: 74; verified-provisional: 16; Awaiting re-verification: 198; draft: 142; disputed: 1.
 
-How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 166 documented · 1 test-suite convention · 13 no support found · 13 sources disagree · 237 not yet audited. “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it.
+How we know (each behaviour as its home states it, and each change a standard makes to a behaviour's tests or description, counted once): 168 documented · 9 test-suite convention · 14 no support found · 13 sources disagree · 237 not yet audited. “Not yet audited” means nobody has checked whether a document, the original or a test suite supports the rule; it is not a finding against it.
 
 Awaiting re-verification means the available test runs do not back up the recorded rating for the rule as written today. An earlier run may have tested a different version, may not identify the version it tested, or may lack a required measurement. Its measured outcome still counts; the label describes the verification of the rule, not the outcome on this terminal.
 
@@ -422,6 +422,15 @@ These checks flag assertions to read, not verdicts. A recorded pass is a lead; o
 | [`dec-vt520/rendering/decscusr-selects-visible-shape`](dec-vt520/rendering/decscusr-selects-visible-shape/README.md) | home | R1: no manual for this DEC model; R5: suite agreement without clear documentary support | documented |
 | [`dec-vt520/reports/da2-identifies-vt520`](dec-vt520/reports/da2-identifies-vt520/README.md) | home | R2: cites xterm for a DEC model; R6: text mentions missing documentation or a suite/capability | documented |
 | [`dec-vt520/tabs/decst8c-sets-stops-every-eight-columns`](dec-vt520/tabs/decst8c-sets-stops-every-eight-columns/README.md) | home | R2: cites xterm for a DEC model; R6: text mentions missing documentation or a suite/capability | documented |
+| [`dm2500/cursor/address-takes-column-then-row`](dm2500/cursor/address-takes-column-then-row/README.md) | home | R3: cites implementation code; R6: text mentions missing documentation or a suite/capability | test-suite convention |
+| [`dm2500/cursor/home-moves-to-top-left`](dm2500/cursor/home-moves-to-top-left/README.md) | home | R3: cites implementation code | test-suite convention |
+| [`dm2500/cursor/up-moves-one-row`](dm2500/cursor/up-moves-one-row/README.md) | home | R3: cites implementation code | test-suite convention |
+| [`dm2500/cursor/forward-space-keeps-text`](dm2500/cursor/forward-space-keeps-text/README.md) | home | R3: cites implementation code | test-suite convention |
+| [`dm2500/edit/delete-character`](dm2500/edit/delete-character/README.md) | home | R3: cites implementation code; R6: text mentions missing documentation or a suite/capability | test-suite convention |
+| [`dm2500/edit/insert-line`](dm2500/edit/insert-line/README.md) | home | R3: cites implementation code; R6: text mentions missing documentation or a suite/capability | test-suite convention |
+| [`dm2500/erase/master-reset-clears-and-homes`](dm2500/erase/master-reset-clears-and-homes/README.md) | home | R3: cites implementation code; R6: text mentions missing documentation or a suite/capability | test-suite convention |
+| [`dm2500/erase/erase-to-end-of-line`](dm2500/erase/erase-to-end-of-line/README.md) | home | R3: cites implementation code | test-suite convention |
+| [`dm2500/output/return-starts-next-line`](dm2500/output/return-starts-next-line/README.md) | home | R3: cites implementation code; R6: text mentions missing documentation or a suite/capability | no support found |
 | [`ecma-48/controls/crlf-retained-text-comparison`](ecma-48/controls/crlf-retained-text-comparison/README.md) | home | R3: cites implementation code | no support found |
 | [`ecma-48/controls/bs-moves-back-one-position`](ecma-48/controls/bs-moves-back-one-position/README.md) | home | R7: active pass recorded on the planned original | documented |
 | [`ecma-48/controls/cr-moves-to-line-home`](ecma-48/controls/cr-moves-to-line-home/README.md) | home | R7: active pass recorded on the planned original | documented |
@@ -481,6 +490,8 @@ These checks flag assertions to read, not verdicts. A recorded pass is a lead; o
 | [`dec-vt320/level/da1-keeps-level-three-after-decscl`](dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt420) | `dec-vt420` | R2: cites xterm for a DEC model | sources disagree |
 | [`dec-vt100/reports/da1-vt100-parameters`](dec-vt100/reports/da1-vt100-parameters/README.md#in-dec-vt520) | `dec-vt520` | R2: cites xterm for a DEC model | documented |
 | [`dec-vt320/level/da1-keeps-level-three-after-decscl`](dec-vt320/level/da1-keeps-level-three-after-decscl/README.md#in-dec-vt520) | `dec-vt520` | R2: cites xterm for a DEC model | documented |
+| [`dec-vt100/reset/decaln-fills-screen-with-e`](dec-vt100/reset/decaln-fills-screen-with-e/README.md#in-medley-chat-vt100) | `medley-chat-vt100` | R3: cites implementation code | documented |
+| [`ecma-48/sgr/sgr-five-selects-blink`](ecma-48/sgr/sgr-five-selects-blink/README.md#in-medley-chat-vt100) | `medley-chat-vt100` | R3: cites implementation code | documented |
 | [`plan9-rio-text/output/backspace-deletes-preceding-rune`](plan9-rio-text/output/backspace-deletes-preceding-rune/README.md#in-plan9port-win-text) | `plan9port-win-text` | R3: cites implementation code | no support found |
 
 ## Basis findings
@@ -498,6 +509,7 @@ Rules reviewed without support, rules whose sources disagree, and recorded bases
 | [`dec-vt320/reports/decrpss-valid-flag-is-zero`](dec-vt320/reports/decrpss-valid-flag-is-zero/README.md) | home | sources disagree | M5b hardware reference | VT320 Programming Summary Appendix E and VT300 Text Programming p. 228 assign 0 to success. DEC STD 070 p. 5-197 assigns 1 to success. A VT420 observation cannot decide the VT320 case. |
 | [`dec-vt320/reports/decrsps-restores-tab-stops`](dec-vt320/reports/decrsps-restores-tab-stops/README.md) | home | sources disagree | M5b hardware reference | VT300 Text Programming pp. 217–218 says to restore the identical tab-stop data, but its example changes both the separator and the final byte. DEC STD 070 p. 5-205 supports the identical-data interpretation; the published example does not. |
 | [`dec-vt520/cursor/decscusr-zero-selects-blinking-block`](dec-vt520/cursor/decscusr-zero-selects-blinking-block/README.md) | home | no support found | M5b hardware reference | The VT520 manual p. 5-127 equates omitted, 0 and 1 visually, not their serialized reply. vttest 2.7 vt520.c rpt\_DECSCUSR expects 1 after explicit 0 but does not send the omitted form. Neither proves the whole readback assertion. |
+| [`dm2500/output/return-starts-next-line`](dm2500/output/return-starts-next-line/README.md) | home | no support found | CF-M me-freeze | Only Medley's DMCHAT source describes the automatic line feed after a return and the swallowed line feed that follows it. DMCHAT is the emulator under test, so it cannot be the basis of a DM2500 behaviour; the terminfo entry is silent and no Datamedia manual is available. |
 | [`ecma-48/controls/crlf-retained-text-comparison`](ecma-48/controls/crlf-retained-text-comparison/README.md) | home | no support found | M5 B3 | ECMA-48 §8.3.15 defines a change of active position, not two retained newline bytes separated by read boundaries. The plan9port output routines explain the host-only comparison, not an ECMA rule. |
 | [`ecma-48/reports/da-request-answered`](ecma-48/reports/da-request-answered/README.md) | home | sources disagree | M5 C9 | ECMA-48 §8.3.24 assigns zero to the request and nonzero to the identifying reply. The assertion accepts any numeric first parameter, including a request echoed back as its own reply. A valid DEC private example does not justify that wider acceptance. |
 | [`kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map`](kitty-keyboard-protocol/keyboard/legacy-ctrl-ascii-map/README.md) | home | sources disagree | Kitty keyboard protocol | KB0 origin and comparison columns |

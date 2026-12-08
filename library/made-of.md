@@ -14,24 +14,27 @@ See also: [overview](../README.md) · [all standards](standards.md) · [behaviou
 
 One row per terminal, one column per part it is built from. A number is how many of the terminal's behaviours come from that part, over all its paths; a blank means none. Behaviours that apply only to some versions or settings are left out here. Open a terminal's name for the details, including the count for each configuration ttest runs.
 
-| terminal | in all | ECMA-48 | ECMA-35 | VT52 | VT100 | VT102 | VT220 | VT320 | VT420 | VT520 | xterm own | xterm mouse | xterm keys | bracketed paste | OSC 52 clipboard | xterm colours | 256/true colour | alt screen | titles | xterm queries | window ops | kitty own | kitty keyboard | kitty graphics | Linux console | dumb terminal | rio text window |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [VT52](#dec-vt52) | 10 |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT100](#dec-vt100) | 111 | 32 | 8 | 10 | 61 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT102](#dec-vt102) | 129 | 36 | 8 | 10 | 60 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT220](#dec-vt220) | 164 | 39 | 8 | 10 | 60 | 15 | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT320](#dec-vt320) | 185 | 39 | 8 | 10 | 60 | 15 | 32 | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT420](#dec-vt420) | 222 | 42 | 8 | 10 | 60 | 15 | 32 | 21 | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [VT520](#dec-vt520) | 242 | 51 | 8 | 10 | 60 | 15 | 32 | 21 | 34 | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [xterm, the terminal](#xterm-terminal) | 274 | 42 | 8 | 10 | 60 | 15 | 31 | 21 | 33 |  | 7 | 13 | 5 | 3 | 1 | 3 | 3 | 6 | 4 | 5 | 4 |  |  |  |  |  |  |
-| [urxvt](#rxvt-unicode) | 129 | 36 | 8 | 10 | 60 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [st](#st) | 109 | 36 | 8 |  | 52 | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [kitty, the terminal](#kitty-terminal) | 49 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 | 39 | 8 |  |  |  |
-| [Linux console](#linux-console) | 126 | 36 | 8 |  | 59 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |
-| [dumb terminal](#dumb) | 4 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| [rio text window](#plan9-rio-text) | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |
-| [9term](#plan9port-rio-text) | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 | 6 |
-| [acme win](#plan9port-win-text) | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 | 5 |
+| terminal | in all | ECMA-48 | ECMA-35 | VT52 | VT100 | VT102 | VT220 | VT320 | VT420 | VT520 | xterm own | xterm mouse | xterm keys | bracketed paste | OSC 52 clipboard | xterm colours | 256/true colour | alt screen | titles | xterm queries | window ops | kitty own | kitty keyboard | kitty graphics | Linux console | dumb terminal | Datamedia Elite 2500 | rio text window |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [VT52](#dec-vt52) | 10 |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT100](#dec-vt100) | 111 | 32 | 8 | 10 | 61 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT102](#dec-vt102) | 129 | 36 | 8 | 10 | 60 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT220](#dec-vt220) | 164 | 39 | 8 | 10 | 60 | 15 | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT320](#dec-vt320) | 185 | 39 | 8 | 10 | 60 | 15 | 32 | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT420](#dec-vt420) | 222 | 42 | 8 | 10 | 60 | 15 | 32 | 21 | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [VT520](#dec-vt520) | 242 | 51 | 8 | 10 | 60 | 15 | 32 | 21 | 34 | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [xterm, the terminal](#xterm-terminal) | 274 | 42 | 8 | 10 | 60 | 15 | 31 | 21 | 33 |  | 7 | 13 | 5 | 3 | 1 | 3 | 3 | 6 | 4 | 5 | 4 |  |  |  |  |  |  |  |
+| [urxvt](#rxvt-unicode) | 129 | 36 | 8 | 10 | 60 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [st](#st) | 109 | 36 | 8 |  | 52 | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [kitty, the terminal](#kitty-terminal) | 49 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 | 39 | 8 |  |  |  |  |
+| [Linux console](#linux-console) | 126 | 36 | 8 |  | 59 | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |
+| [dumb terminal](#dumb) | 4 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |
+| [Datamedia Elite 2500](#dm2500) | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
+| [Medley CHAT DMCHAT (Datamedia 2500 emulator)](#medley-chat-dm2500) | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
+| [Medley CHAT VTCHAT (partial VT100)](#medley-chat-vt100) | 101 | 32 | 8 |  | 61 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| [rio text window](#plan9-rio-text) | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |
+| [9term](#plan9port-rio-text) | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  | 6 |
+| [acme win](#plan9port-win-text) | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  | 5 |
 
 <a id="dec-vt52"></a>
 
@@ -337,6 +340,47 @@ Related, not counted above: it adopts xterm mouse, alt screen (with kernel 6.18 
 |---|--:|--:|
 | [its own behaviours](README.md#dumb) | 2 |  |
 | ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only BEL, CR, LF</sub> | 2 |  |
+
+<a id="dm2500"></a>
+
+## Datamedia Elite 2500
+
+<sub>`dm2500` · hardware terminal · draft</sub>
+
+9 behaviours, all its own.
+
+| part | adds | already admitted above |
+|---|--:|--:|
+| [its own behaviours](README.md#dm2500) | 9 |  |
+
+<a id="medley-chat-dm2500"></a>
+
+## Medley CHAT DMCHAT (Datamedia 2500 emulator)
+
+<sub>`medley-chat-dm2500` · software terminal · draft</sub>
+
+9 behaviours in all, none of its own: all are taken in through the 1 standard below.
+
+| part | adds | already admitted above |
+|---|--:|--:|
+| [its own behaviours](standards.md#standard-medley-chat-dm2500) | 0 |  |
+| ↳ [Datamedia Elite 2500](#dm2500) | 9 |  |
+
+<a id="medley-chat-vt100"></a>
+
+## Medley CHAT VTCHAT (partial VT100)
+
+<sub>`medley-chat-vt100` · software terminal · draft</sub>
+
+101 behaviours in all, none of its own: all are taken in through the 4 standards below.
+
+| part | adds | already admitted above |
+|---|--:|--:|
+| [its own behaviours](README.md#medley-chat-vt100) | 0 |  |
+| ↳ [DEC VT100 (strict; AVO optional)](#dec-vt100)<br><sub>leaves out whatever comes through VT52</sub> | 61 |  |
+|  ↳ [ECMA-48 Control Functions for Coded Character Sets (5th edition)](README.md#ecma-48)<br><sub>takes only these 33 functions: CUP, CUU, CUD, CUF, CUB, HVP, ED, EL, SGR, LNM, DSR, CPR, DA, HTS, TBC, RIS, IND, NEL, RI, NUL, ENQ, BEL, BS, HT, LF, VT, FF, CR, CAN, SUB, DEL, CSI, ESC; leaves out [Switching one text style off](ecma-48/sgr/sgr-cancel-codes-clear-one-rendition/README.md)</sub> | 32 |  |
+|  ↳ [ECMA-35 / ISO/IEC 2022 Character Code Structure and Extension Techniques (6th edition)](README.md#ecma-35)<br><sub>takes only these 5 functions: SCS, LS0, LS1, SS2, SS3</sub> | 8 |  |
+|  ↳ [DEC VT52 DECscope](#dec-vt52)<br><sub>only while DECANM is reset, entered with CSI ?2 l and left with ESC &lt;</sub> | 0 |  |
 
 <a id="plan9-rio-text"></a>
 

@@ -720,6 +720,35 @@ TELNET Network Virtual Terminal (RFC 854) has 7 behaviours in all: 3 of its own,
 | [Return sends a line break](telnet-nvt/input/return-sends-nvt-newline/README.md) <sub>`telnet-nvt/input/return-sends-nvt-newline` · draft</sub> | When Return is set to end a line, the client sends the network's two-byte newline. | — |
 | [A reserved byte travels as data](telnet-nvt/input/doubles-iac-in-binary-data/README.md) <sub>`telnet-nvt/input/doubles-iac-in-binary-data` · draft</sub> | The client normally uses byte 255 to start a command. | — |
 
+<a id="dm2500"></a>
+
+## Datamedia Elite 2500 <sub>`dm2500`</sub>
+
+Datamedia Elite 2500 has 9 behaviours, all of its own, listed below.
+
+| behaviour | what it is | exemplar |
+|---|---|---|
+| [Jumping to a row and column](dm2500/cursor/address-takes-column-then-row/README.md) <sub>`dm2500/cursor/address-takes-column-then-row` · draft · test-suite convention</sub> | A program moves the Datamedia 2500's cursor by sending one control character and then the column and the row, each disguised by flipping two bits so that it never looks like a control character. | — |
+| [Going home](dm2500/cursor/home-moves-to-top-left/README.md) <sub>`dm2500/cursor/home-moves-to-top-left` · draft · test-suite convention</sub> | One control character sends the cursor back to the top-left corner of the screen. | — |
+| [One line up](dm2500/cursor/up-moves-one-row/README.md) <sub>`dm2500/cursor/up-moves-one-row` · draft · test-suite convention</sub> | A program moves the cursor up a line with a single control character. | — |
+| [Stepping right over a character](dm2500/cursor/forward-space-keeps-text/README.md) <sub>`dm2500/cursor/forward-space-keeps-text` · draft · test-suite convention</sub> | A program can step the cursor one place to the right without writing a space, so whatever is already there survives. | — |
+| [Deleting one character](dm2500/edit/delete-character/README.md) <sub>`dm2500/edit/delete-character` · draft · test-suite convention</sub> | To delete a character a program switches the terminal into its editing mode, sends Backspace, and switches back. | — |
+| [Inserting a blank line](dm2500/edit/insert-line/README.md) <sub>`dm2500/edit/insert-line` · draft · test-suite convention</sub> | To open a gap for a new line a program switches the terminal into its editing mode, sends a line feed, and switches back. | — |
+| [Clearing the screen](dm2500/erase/master-reset-clears-and-homes/README.md) <sub>`dm2500/erase/master-reset-clears-and-homes` · draft · test-suite convention</sub> | A program wipes the Datamedia 2500's screen with one control character, and the cursor goes back to the top-left corner ready for new text. | — |
+| [Erasing the rest of a line](dm2500/erase/erase-to-end-of-line/README.md) <sub>`dm2500/erase/erase-to-end-of-line` · draft · test-suite convention</sub> | A program clears the tail of one line with a single control character, keeping what comes before the cursor and every other line. | — |
+| [Return also starts a new line](dm2500/output/return-starts-next-line/README.md) <sub>`dm2500/output/return-starts-next-line` · draft · no support found</sub> | On this terminal the Return character by itself starts a new line. | — |
+
+<a id="medley-chat-vt100"></a>
+
+## Medley CHAT VTCHAT (partial VT100) <sub>`medley-chat-vt100`</sub>
+
+Medley CHAT VTCHAT (partial VT100) has 101 behaviours in all: 2 of its own, listed below, and 99 it takes from [VT100](README.md#dec-vt100) (60), [ECMA-48](README.md#ecma-48) (31) and [ECMA-35](README.md#ecma-35) (8). A scorecard for this standard can show results for any of the 101.
+
+| behaviour | what it is | exemplar |
+|---|---|---|
+| [The screen-alignment command restores the cursor instead](dec-vt100/reset/decaln-fills-screen-with-e/README.md#in-medley-chat-vt100) <sub>replaces “The screen-alignment test pattern” from DEC VT100 (strict; AVO optional) for this standard · `dec-vt100/reset/decaln-fills-screen-with-e` · draft · documented</sub> | Medley's VT100 window does not know the screen-alignment command. | — |
+| [Blinking text is underlined](ecma-48/sgr/sgr-five-selects-blink/README.md#in-medley-chat-vt100) <sub>replaces “Blinking text” from ECMA-48 Control Functions for Coded Character Sets (5th edition) for this standard · `ecma-48/sgr/sgr-five-selects-blink` · draft · documented</sub> | Medley's VT100 window draws text written with the blinking style switched on with an underline, the same underline it draws for underlined text. | — |
+
 <a id="plan9-utf"></a>
 
 ## Plan 9 UTF (Thompson/Pike UTF-8 as in Plan 9 libc), by era <sub>`plan9-utf`</sub>

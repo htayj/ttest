@@ -21,6 +21,34 @@ Captured on **Genuine VT100 firmware (emulated)**.
 
 *Caveat:* Genuine DEC VT100 firmware running in an emulator (terminal-simulator), not the physical terminal, and a base VT100 without the Advanced Video Option. The picture comes through the simulator's CRT effect, so it is slightly curved and glows.
 
+<a id="in-medley-chat-vt100"></a>
+
+## In Medley CHAT VTCHAT (partial VT100) <sub>`medley-chat-vt100`</sub>
+
+`medley-chat-vt100` replaces this behaviour's tests and description for this standard.<sub> Status: draft</sub>
+
+**The screen-alignment command restores the cursor instead**
+
+Medley's VT100 window does not know the screen-alignment command. It skips the # in the middle of the command and treats what is left as the command that returns the cursor to a saved position, so the screen is not filled and the cursor jumps back.
+
+**What you should see:** The screen is empty apart from this explanation. A star sits at row 5, column 10, where the cursor was saved before the command, not in the top-left corner, and no letter E appears anywhere.
+
+No reviewed capture is imported for this profile yet; the ME2 diagnostic captures are never evidence or an exemplar.
+
+### How we know
+
+Documented: a cited passage states the rule.
+
+- [Medley source: library/VTCHAT](https://github.com/Interlisp/medley/blob/master/library/VTCHAT), Medley master (Venue &amp; Xerox 1983-88, 2022) — VTCHAT escape dispatch (VTCHAT.SEQUENCE): no case for #; ESC 8 calls VTCHAT.RESTORE: “After ESC the # is not a recognised command, and the following 8 restores the saved cursor as ESC 8 does.”
+
+Observed in ME2 diagnostic generations mef-f272a0cdb-diag-v2 and mef-f272a0cdb-diag-repeat; diagnostics are not run evidence.
+
+<sub>Audited 2026-12-08</sub>
+
+### Sources
+
+- [Medley source: library/VTCHAT](https://github.com/Interlisp/medley/blob/master/library/VTCHAT), Medley master (Venue &amp; Xerox 1983-88, 2022) — VTCHAT escape dispatch: no case for #; 8 calls VTCHAT.RESTORE
+
 ## How scored terminals did
 
 | terminal | scored against | outcome | evidence |
