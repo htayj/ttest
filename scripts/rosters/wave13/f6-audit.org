@@ -1,0 +1,62 @@
+#+title: F6 VT240 firmware input audit
+
+This is a diagnostic roster, not a terminal result. Subject =mame-vt240=,
+BIOS =vt240= (V2.2), slot =host=; requested standard =dec-vt240=, cap nil.
+No root case or prerequisite runs in this generation. No evidence replaces
+an existing run. The route requires one privately controlled ROM directory.
+For a non-merged machine set, the reviewed coverage check can account for
+an absent standalone device by checking every listed device member against
+the machine listing and its audited inventory. A standalone device archive,
+if present, must still pass its own audit.
+
+For a separately booked diagnostic, use the reviewed firmware launcher
+pattern from the pinned worktree. Clear display variables. Require two
+quiet samples 30 seconds apart and more than 1 GiB free in /tmp immediately
+before dispatch. Use a fresh cache and output directory, one =agent-job=,
+one =e2e-dispatch.py --runners 1= invocation and =ttest-e2e-netns=.
+Inside the lease, with the pinned dev shell and =TTEST_CORE==:
+
+1. Load =ttest/e2e= and bind the real subject with
+   =firmware-subject-program-p=. Do not select a binary by name alone.
+2. Snapshot the one =TTEST_MAME_ROMPATH= with =firmware-input-snapshot=
+   and =firmware-forbidden-roots=. Capture =firmware-manifest-argv= for
+   each of =vt240=, =lk201= and =upd7220= privately, outside Git.
+3. Call =firmware-audit-sets= on the unmodified =:mame-vt240= route, then
+   require an identical input snapshot. Pass all three records together
+   to =firmware-audit-coverage=. Do not assemble a success from audits
+   using different paths. Keep only exits, verdicts and decoded reasons in
+   the project receipt; no manifest data or firmware material.
+4. On refusal stop before boot, record the first refused set in route order
+   and verify lease cleanup. There is no cold pair or result to import.
+
+Tree =222a3c45d=, =f6-222a3c45d-audit=: first refusal
+=mame-vt240/input-audit/lk201=. The machine audit alone did not admit the
+route. The generation is consumed, not reusable. No case or level observed.
+
+* Diagnostic continuation on tree =901af4349=
+
+Each suffix below denotes a separate consumed =f6-901af4349-*= generation,
+not a role or an import. Use the same gates as for the input audit.
+
+1. =audit=: V2.2 machine best available; both absent standalone devices
+   covered by the machine. =fake-bytes=: run the ROM-free launcher fixture;
+   the raw PTY bridge relays all 256 values in each direction unchanged.
+2. =serial-default=: no addressed CPR at the default bridge rate. For
+   =line-calibration= use MAME's host null-modem TX/RX selectors, verify
+   the selected values, and request row 4 column 9 by CPR. At 4800 baud
+   both ways it answers. Send C1 CSI 6 n after placing at 7;13; select
+   S8C1T and request 8;12. The latter CPR begins with single-byte CSI.
+3. =level-witness=: at 4800 baud select 62;1 or 61;1 via DECSCL, set
+   margins 5–10 and origin mode. CUP 24;1 reports 6;1 in both controls.
+   Send DECSTR and repeat CUP/CPR: 24;1 at Level 2, 6;1 at Level 1.
+   DA1 is identity only.
+4. =setup-readback=: actuate the emulated LK201 Set-Up key in the vault
+   and read the same-instance directory: North American Keyboard. This
+   configures/inspects the machine; it does not test host key delivery.
+5. =keyboard-baseline=: after a calibrated 9;12 CPR, bind the live
+   firmware window by emulator PID and request the adapter's unmodified
+   =:press :a= tap. It reports unavailable; no byte is delivered.
+   First block: =mame-vt240/lk201-owned-key-input=. Do not substitute a
+   Lua field write, pasted text or serial byte for the physical-key route.
+   No NRCS condition, national glyph, DECDLD control or cold role follows.
+   This is a route limitation, not a negative observation of VT240 firmware.

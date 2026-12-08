@@ -128,6 +128,49 @@
                                         (list 0 0 (getf raster :width) (getf raster :height))))))
       (uiop:delete-directory-tree temp :validate t :if-does-not-exist :ignore))))
 
+(define-test (mame-route screenshot-is-the-admitted-firmware-grid)
+  (let* ((temp (firmware-temporary-root)) (display (ensure-directories-exist (merge-pathnames "display/" temp)))
+         (glyphs (t::firmware-challenge-glyphs (t::firmware-challenge-bits)))
+         (cells (t::firmware-cells-json (t::firmware-challenge-cells glyphs)))
+         (producer (uiop:launch-program
+                    (list t::*serve-python* "-I" "-B" (namestring (merge-pathnames "tests/test-fake-mame-ttest.py" (t::system-root)))
+                          "--screen-only" (namestring display) (com.inuoe.jzon:stringify cells)))))
+    (unwind-protect
+         (let* ((window (first (t::firmware-window-candidates display)))
+                (binding '(:program :f4-fake-mame))
+                (context (t::make-e2e-context :window window :work-directory temp :geometry-challenge glyphs :run-id "fixture"
+                                              :firmware-binding binding :pid (sb-posix:getpid)
+                                              :firmware-route (list :display display :emulator (t::e2e-process-identity (uiop:process-info-pid producer)))))
+                (rect (getf window :rectangle)) (proof (t::firmware-prove-screenshot context glyphs))
+                (records (t::e2e-capability-records (list :screenshot proof))))
+           (fail (t::firmware-prove-screenshot context (substitute #\X #\O glyphs)) t::protocol-error)
+           (dolist (adapter '(:mame-vt52 :mame-vt240))
+             (let* ((mark (t::firmware-pixel-mark (t::firmware-read-raster (getf window :raster)) rect glyphs))
+                    (geometry (t::e2e-admit-geometry adapter context
+                               (list :geometry '(24 80) :geometry-source (if (eq adapter :mame-vt52) :declared-constant :cpr)
+                                     :pixel-mark mark) '(:rows 24 :cols 80) rect (getf window :client)))
+                    (semantic (t::firmware-semantic adapter binding context))
+                    (record (list :schema 1 :status :admitted :adapter adapter :instance "fixture" :semantic-config semantic
+                                  :environment (t::firmware-environment adapter binding semantic) :capabilities records
+                                  :calibration (list :window window :screen-owner (t::firmware-screen-owner context)
+                                                     :screenshot proof :firmware (t::firmware-binding-public binding) :geometry geometry)))
+                    (request (list :name (symbol-name adapter) :geometry-epoch 0 :settle :stable)))
+               (setf (t::e2e-context-value context :render-policy) (t::%make-e2e-render-policy semantic (t::semantic-config-fingerprint semantic))
+                     (t::e2e-context-value context :admission) record
+                     (t::e2e-context-value context :admission-seal)
+                     (t::%make-e2e-admission-seal (t::e2e-data-hash record) (t::e2e-capabilities-from-records records)))
+               (let* ((result (t::e2e-capture adapter context request)) (file (merge-pathnames (getf result :path) temp)))
+                 (is equal '(4 4 640 384) (getf result :crop))
+                 (is equal (getf proof :raster-sha256) (t::pixels-fingerprint (t::load-pixel-image file)))
+                 (true (t::controller-capture-evidence result nil :stable)))
+               (fail (t::e2e-capture adapter context (list* :geometry-epoch 1 request)) t::protocol-error)
+               (setf (t::e2e-context-value context :run-id) "foreign")
+               (fail (t::e2e-capture adapter context request) t::protocol-error)
+               (setf (t::e2e-context-value context :run-id) "fixture"))))
+      (uiop:terminate-process producer)
+      (uiop:wait-process producer)
+      (uiop:delete-directory-tree temp :validate t))))
+
 (define-test (mame-route screen-producer-is-a-route-source)
   (true (member "scripts/mame-firmware-screen.lua" t::*firmware-route-sources* :test #'equal))
   (true (probe-file (merge-pathnames "scripts/mame-firmware-screen.lua" (t::system-root)))))
