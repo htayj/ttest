@@ -4,4 +4,5 @@ if ! command -v gitleaks >/dev/null; then
   echo 'pre-commit: gitleaks is not on PATH; refusing to commit unscanned changes' >&2
   exit 1
 fi
-exec gitleaks git --pre-commit --staged --redact --no-banner --log-level warn .
+gitleaks git --pre-commit --staged --redact --no-banner --log-level warn .
+exec python3 -IB scripts/private-values-guard.py staged

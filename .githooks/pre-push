@@ -4,6 +4,7 @@ if ! command -v gitleaks >/dev/null; then
   echo 'pre-push: gitleaks is not on PATH; refusing to push unscanned commits' >&2
   exit 1
 fi
+python3 -IB scripts/private-values-guard.py settings
 remote=$1
 zero=0000000000000000000000000000000000000000
 while read -r local_ref local_sha remote_ref remote_sha; do
@@ -14,4 +15,9 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     range="$remote_sha..$local_sha"
   fi
   gitleaks git --redact --no-banner --log-level warn --log-opts="$range" .
+  base=$remote_sha
+  [ "$base" != "$zero" ] || base=-
+  flags=()
+  [[ "$remote_ref" != refs/notes/* ]] || flags+=(--notes)
+  python3 -IB scripts/private-values-guard.py range "${flags[@]}" "$base" "$local_sha"
 done
