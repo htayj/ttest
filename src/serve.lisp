@@ -17,7 +17,7 @@
   (list *serve-python* *serve-peer* *serve-launcher*
         "/nix/store/hasnvc0j36gg6qrdsfcx7yivx3c2bpqr-bash-5.3p20/bin/bash"
         "/nix/store/qlcz9n6qivvwwcgvc7j4nqf3lg9h6r1y-sbcl-with-packages/bin/sbcl"
-        "/nix/store/923bm90mbsjh65prr72c9igvmnw3yihn-ttest-e2e-netns-1/bin/ttest-e2e-netns"
+        "/nix/store/9mcqf3ljdzq8ldkyadxqqlnbm72fcff6-ttest-e2e-netns-1/bin/ttest-e2e-netns"
         "/nix/store/vbayl70v8pak3h123kdf5969gv7z4xwi-ttest-e2e-supervisor-1/bin/ttest-e2e-supervisor"
         "tests/fixtures/serve/catalog/standards/index.lisp" "tests/fixtures/serve/catalog/standards/sources.lisp"
         "tests/fixtures/serve/catalog/standards/serve-fixture/behaviours/size.lisp"
