@@ -24,6 +24,32 @@ git -C "$work/source" archive "$base" bin scripts src standards subjects third_p
   tar -xf - -C "$work/source"
 git init -q --bare "$work/destination.git"
 
+if (( $# )); then
+  [[ $# == 3 && $1 == --mg-bundle ]] || { printf 'usage: %s [--mg-bundle BUNDLE SEED_FILE]\n' "$0" >&2; exit 2; }
+  bundle=$2
+  seed=$(<"$3")
+  scan_mg() { python3 -IB "$root/tests/genera-vault-canary.py" scan "$1" "$seed"; }
+  [[ -d $bundle && ! -L $bundle && -f $bundle/failure.lisp && ! -L $bundle/failure.lisp ]]
+  shopt -s nullglob dotglob
+  entries=("$bundle"/*)
+  [[ ${#entries[@]} == 1 ]]
+  cmp "$bundle/failure.lisp" <(printf '(:status :failed)\n')
+  scan_mg "$bundle"
+  mkdir "$work/source/mg-diagnostic" "$work/import" "$work/import-site"
+  cp "$bundle/failure.lisp" "$work/source/mg-diagnostic/"
+  git -C "$work/source" add -f -- mg-diagnostic/failure.lisp
+  mkdir -p "$work/unpacked/mg-diagnostic"
+  python3 -IB "$root/tests/genera-vault-canary.py" scan-archive "$work/source" "$seed" "$work/unpacked/mg-diagnostic/failure.lisp"
+  cmp "$bundle/failure.lisp" "$work/unpacked/mg-diagnostic/failure.lisp"
+  scan_mg "$work/unpacked"
+  status=0
+  (cd "$work/source" && CL_SOURCE_REGISTRY="$work/source/" bin/ttest library --out "$work/import" \
+    --site "$work/import-site" --import-exemplars "$work/unpacked/mg-diagnostic/failure.lisp") >"$work/import.log" 2>&1 || status=$?
+  [[ $status != 0 ]] && rg -qF 'expected a (run' "$work/import.log" || { printf 'MG scratch importer did not reject the non-run header\n' >&2; exit 1; }
+  scan_mg "$work/import"
+  scan_mg "$work/import-site"
+fi
+
 marker=${TTEST_PAGES_TEST_CANARY:-synthetic-private-pages-canary-61b75fad403d}
 if [[ -n ${TTEST_PAGES_TEST_ROMPATH:-} ]]; then
   export TTEST_MAME_ROMPATH=$TTEST_PAGES_TEST_ROMPATH
@@ -54,6 +80,10 @@ rg -qF 'publish-pages: dry run;' "$work/publish.log"
 test -f "$STAGED/index.html" && rg -qF '<meta name="ttest-revision"' "$STAGED/index.html"
 python3 -IB "$root/tests/firmware-canary-scan.py" --canary "$marker" --tree "$STAGED" > "$work/scan.json"
 printf 'index.html staged; canary absent (raw, hex, base64) from all %s staged paths and blobs\n' "$(jq '[.trees[]][0].files' "$work/scan.json")"
+
+if (( $# )); then
+  scan_mg "$STAGED"
+fi
 
 test -z "$(git -C "$work/destination.git" for-each-ref)"
 printf 'Disposable destination has no refs after the dry run\n'
