@@ -37,10 +37,14 @@ def private_receipts(path):
     require(type(entries) is list and len(entries) <= 16)
     result = set()
     for entry in entries:
-        require(set(entry) == {'oid', 'path', 'start', 'end', 'field', 'reviewer'})
-        require(all(type(entry[k]) is str and entry[k].strip() for k in ('oid', 'path', 'field', 'reviewer')))
-        require(OID.fullmatch(entry['oid'].encode()) and all(type(entry[k]) is int for k in ('start', 'end')) and 0 <= entry['start'] < entry['end'])
-        result.add((entry['oid'].encode(), os.fsencode(entry['path']), entry['start'], entry['end']))
+        fields = {'oid', 'path', 'field', 'reviewer'}
+        require(type(entry) is dict and set(entry) in (fields, fields | {'start', 'end'}))
+        require(all(type(entry[k]) is str and entry[k].strip() for k in fields))
+        require(OID.fullmatch(entry['oid'].encode()) and entry['field'].startswith('coincidence: ') and
+                entry['field'][len('coincidence: '):].strip())
+        if 'start' in entry:
+            require(all(type(entry[k]) is int for k in ('start', 'end')) and 0 <= entry['start'] < entry['end'])
+        result.add((entry['oid'].encode(), os.fsencode(entry['path']), entry.get('start'), entry.get('end')))
     return result
 
 
@@ -69,11 +73,9 @@ class Guard:
 
     def merge_base(self, tip, target):
         self.baseline = {}
+        self.base_dirs = set()
         if target is None:
-            refs = git('for-each-ref', '--format=%(refname)', 'refs/heads/master').splitlines()
-            if not refs:
-                return
-            target = 'refs/heads/master'
+            return
         bases = subprocess.run(['git', 'merge-base', '--all', target, tip], capture_output=True, env=ENV)
         if bases.returncode == 1 and not bases.stdout:
             return
@@ -88,6 +90,8 @@ class Guard:
         key = self.key(path, oid, message)
         if oid and key in self.clean:
             return
+        blob_receipt = not message and oid is not None and (
+            (oid, path, None, None) in self.receipts or (oid, path, 0, len(data)) in self.receipts)
         found = False
         for start, end, line, tier, kind in self.scanner.hits(data, path, message):
             if kind == 'subnet' and inherited:
@@ -95,7 +99,9 @@ class Guard:
             found = True
             if oid is None:
                 oid = hashlib.new(self.algorithm, b'blob %d\0' % len(data) + data).hexdigest().encode()
-            if (oid, path, start, end) in self.receipts:
+            if blob_receipt:
+                require(kind != 'ip')
+            elif (oid, path, start, end) in self.receipts:
                 require(kind == 'subnet' and self.scope == 'tree')
             else:
                 self.count += 1
@@ -148,8 +154,10 @@ class Guard:
         self.check(data, path, oid, inherited=inherited)
 
     def staged(self):
-        if git('rev-list', '--all', '--max-count=1').strip():
-            self.merge_base('HEAD', None)
+        head = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', 'HEAD'], capture_output=True, env=ENV)
+        require(head.returncode in (0, 1))
+        if head.returncode == 0:
+            self.base_tree(head.stdout.strip())
         with self.objects() as read:
             for entry in zitems(git('ls-files', '-z', '--stage')):
                 meta, path = entry.split(b'\t', 1)
@@ -225,11 +233,13 @@ class Guard:
                 while kind == b'tag':
                     data = read(oid, b'tag')
                     meta, message = data.split(b'\n\n', 1)
-                    chain.append((oid, message))
-                    obj, typ = meta.splitlines()[:2]
+                    obj, typ, header = meta.splitlines()[:3]
+                    require(header.startswith(b'tag '))
+                    chain.append((oid, header[4:], message))
                     oid, kind = obj.removeprefix(b'object '), typ.removeprefix(b'type ')
                 if oid in tagged:
-                    for tag, message in chain:
+                    for tag, name, message in chain:
+                        self.check(name, b'<tag-name>', message=True)
                         self.check(message, b'<tag>', tag, True)
                         tagged.add(tag)
             for ref in git('for-each-ref', '--format=%(refname)', 'refs/notes').splitlines():
@@ -243,6 +253,7 @@ def main():
     parser = argparse.ArgumentParser()
     subs = parser.add_subparsers(dest='scope', required=True)
     subs.add_parser('settings')
+    subs.add_parser('refs').add_argument('names', nargs=2)
     subs.add_parser('staged')
     subs.add_parser('merge')
     subs.add_parser('message').add_argument('file')
@@ -278,6 +289,9 @@ def main():
         guard.tree(args.directory)
     elif args.scope == 'message':
         guard.check(Path(args.file).read_bytes(), b'<message>', message=True)
+    elif args.scope == 'refs':
+        for name in args.names:
+            guard.check(os.fsencode(name), b'<ref>', message=True)
     elif args.scope == 'range':
         guard.history(args.target, args.candidate, args.notes)
     return int(bool(guard.count))
