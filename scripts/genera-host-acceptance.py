@@ -123,7 +123,12 @@ def check_inner_sockets():
             os.close(namespace_fd)
 
 
+def check_working_directory():
+    require(identity(os.stat('.')) == identity(os.stat('/')), 'working directory outside root')
+
+
 def inspect_inner(mode):
+    check_working_directory()
     command(sys.executable, '-I', DISPATCH, '--check-netns')
     capabilities(Path('/proc/self/status').read_text())
     check_inner_descriptors()
@@ -248,6 +253,7 @@ def exercise(mode, options):
                 require(len(held) == 4, 'descriptor plan')
                 plan = json.dumps({fd: identity(os.fstat(source)) for fd, source in held.items()})
                 child = subprocess.Popen(args, stdin=inner_in, stdout=inner_out, pass_fds=(namespace.fileno(),),
+                                         cwd='/' if mode == 'closed' else HERE.parent,
                                          env=dict(os.environ, TTEST_ACCEPTANCE_NETNS_FD=str(namespace.fileno()),
                                                   TTEST_ACCEPTANCE_DESCRIPTORS=plan))
             finally:

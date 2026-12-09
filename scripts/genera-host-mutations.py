@@ -47,6 +47,9 @@ MUTANTS = {
                                               [unmask(MASKS, path)])
        for path in ('/tmp', '/home', '/var', '/root', '/nix/var')},
     'T7-unmask-run': ('V1', 'ttest-e2e-netns: current system: File exists', [unmask(MASKS, '/run')]),
+    'T7-working-directory-kept': (
+        'T7', 'check_working_directory: ValueError: working directory outside root',
+        [('    if (chdir("/")) return -1;\n', '')]),
     'T4-capabilities-kept': (
         'T4', 'capabilities: ValueError: CapBnd',
         [('    if (drop_capabilities()) return fail("capabilities");\n', '')]),

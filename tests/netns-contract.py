@@ -1,3 +1,4 @@
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -5,6 +6,7 @@ import runpy
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 from unittest.mock import patch
 
 
@@ -81,6 +83,18 @@ def inherited_descriptor_controls(gate):
                 expect_refusal(lambda: gate['inspect_inner'](mode), 'missing inner descriptor')
 
 
+def working_directory_controls(gate):
+    gate['check_working_directory']()
+    root = os.stat('/')
+    for mode in ('closed', 'genera-tap'):
+        with tempfile.TemporaryDirectory() as scratch, contextlib.chdir(scratch):
+            expect_refusal(lambda: gate['inspect_inner'](mode), 'working directory outside root')
+        for dev, ino in ((root.st_dev + 1, root.st_ino), (root.st_dev, root.st_ino + 1)):
+            moved = SimpleNamespace(st_dev=dev, st_ino=ino)
+            with patch('os.stat', side_effect=lambda path, *args, **kwargs: root if path == '/' else moved):
+                expect_refusal(lambda: gate['inspect_inner'](mode), 'working directory outside root')
+
+
 def mask_controls(gate):
     masks = ('/run', '/tmp', '/home', '/var', '/root', '/nix/var', '/dev/shm')
     with patch.dict(os.environ, NAMESPACE='/tmp/lease/job'), patch('os.access', return_value=False), \
@@ -125,6 +139,8 @@ if __name__ == '__main__':
         probe(json.load(sys.stdin))
     elif sys.argv[1:] == ['self-test']:
         gate = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'scripts/genera-host-acceptance.py'))
+        os.chdir('/')
+        working_directory_controls(gate)
         descriptor_controls(gate)
         inherited_descriptor_controls(gate)
         mask_controls(gate)
