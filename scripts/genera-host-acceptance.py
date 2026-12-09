@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve()
 DISPATCH = HERE.with_name('e2e-dispatch.py')
 HELPER = 'ttest-e2e-netns'
 IP = '/run/current-system/sw/bin/ip'
+SIOCGSKNS = 0x894C
 
 
 def require(ok, label):
@@ -72,9 +73,31 @@ def visible_tree():
                     require(lease in Path(entry.path).parents, 'socket outside lease')
 
 
+def socket_descriptors(proc):
+    for fd in (proc / 'fd').iterdir():
+        try:
+            target = os.readlink(fd)
+        except FileNotFoundError:
+            continue
+        if target.startswith('socket:['):
+            yield int(fd.name), target
+
+
+def check_inner_sockets():
+    proc = Path('/proc/self')
+    net = (proc / 'ns/net').stat()
+    for fd, _ in socket_descriptors(proc):
+        namespace_fd = fcntl.ioctl(fd, SIOCGSKNS, 0)
+        try:
+            require(os.path.samestat(os.fstat(namespace_fd), net), 'foreign inner socket')
+        finally:
+            os.close(namespace_fd)
+
+
 def inspect_inner(mode):
     command(sys.executable, '-I', DISPATCH, '--check-netns')
     capabilities(Path('/proc/self/status').read_text())
+    check_inner_sockets()
     capabilities(command(sys.executable, '-I', '-c', "print(open('/proc/self/status').read())"))
     names = {name for _, name in socket.if_nameindex()}
     require(names == ({'lo'} if mode == 'closed' else {'lo', 'tun0'}), 'interfaces')
@@ -163,21 +186,13 @@ def inspect_inner(mode):
 
 
 def host_attribution(inner, helper):
-    tables = ('tcp', 'tcp6', 'udp', 'udp6', 'raw', 'raw6', 'udplite', 'udplite6')
-    sockets = set()
-    for table in tables:
-        p = Path('/proc/net') / table
-        if p.exists():
-            sockets.update(f'socket:[{line.split()[9]}]' for line in p.read_text().splitlines()[1:])
+    unix_sockets = {f'socket:[{int(line.split(maxsplit=7)[6])}]'
+                    for line in Path('/proc/net/unix').read_bytes().splitlines()[1:]}
     pid = helper
     while True:
         proc = Path('/proc') / str(pid)
-        for fd in (proc / 'fd').iterdir():
-            try:
-                target = os.readlink(fd)
-            except FileNotFoundError:
-                continue
-            require(target not in sockets, 'outer INET descriptor')
+        for _, target in socket_descriptors(proc):
+            require(target in unix_sockets, 'outer socket not in UNIX table')
         if pid == int(os.environ['TTEST_DISPATCH_PID']):
             break
         pid = int((proc / 'stat').read_text().rsplit(')', 1)[1].split()[1])
@@ -230,8 +245,21 @@ def accept():
                       'helper-sha256': hashlib.sha256(Path(shutil.which(HELPER)).read_bytes()).hexdigest()}))
 
 
+def accept_candidate(directory):
+    directory = directory.resolve()
+    require(not directory.exists(), 'S2 receipt directory already exists')
+    report = json.loads(command(sys.executable, '-I', DISPATCH, '--runners', '1', '--',
+                                sys.executable, '-IB', HERE))
+    subprocess.run([sys.executable, '-IB', HERE.parents[1] / 'tests/e2e-dispatch-kill.py',
+                    'netns-controller', directory], check=True, stdout=subprocess.DEVNULL)
+    require((directory / 'netns-receipt.json').is_file(), 'missing closed S2 receipt')
+    print(json.dumps(dict(report, **{'closed-s2': True})))
+
+
 if __name__ == '__main__':
-    if len(sys.argv) == 1:
+    if sys.argv[1:2] == ['--candidate'] and len(sys.argv) == 3:
+        accept_candidate(Path(sys.argv[2]))
+    elif len(sys.argv) == 1:
         accept()
     elif sys.argv[1:] in (['closed', 'attest'], ['genera-tap', 'attest']):
         inspect_inner(sys.argv[1])
