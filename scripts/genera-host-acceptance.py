@@ -15,9 +15,13 @@ import sys
 
 HERE = Path(__file__).resolve()
 DISPATCH = HERE.with_name('e2e-dispatch.py')
+MUTATIONS = HERE.with_name('genera-host-mutations.py')
 HELPER = 'ttest-e2e-netns'
 IP = '/run/current-system/sw/bin/ip'
 SIOCGSKNS = 0x894C
+KINDS = ((stat.S_ISDIR, 'directory'), (stat.S_ISREG, 'regular file'), (stat.S_ISSOCK, 'socket'),
+         (stat.S_ISFIFO, 'pipe'), (stat.S_ISCHR, 'character device'), (stat.S_ISBLK, 'block device'),
+         (stat.S_ISLNK, 'symlink'))
 
 
 def require(ok, label):
@@ -83,6 +87,31 @@ def socket_descriptors(proc):
             yield int(fd.name), target
 
 
+def identity(status):
+    return [status.st_dev, status.st_ino]
+
+
+def held_descriptors():
+    held = {}
+    for fd in sorted(int(name) for name in os.listdir('/proc/self/fd')):
+        try:
+            held[fd] = os.fstat(fd)
+        except OSError as exc:
+            if exc.errno != errno.EBADF:
+                raise
+    return held
+
+
+def check_inner_descriptors():
+    allowed = {int(fd): expected for fd, expected in json.loads(os.environ['TTEST_ACCEPTANCE_DESCRIPTORS']).items()}
+    held = held_descriptors()
+    for fd, status in held.items():
+        require(fd in allowed, 'unexpected inner descriptor: '
+                + next((name for test, name in KINDS if test(status.st_mode)), 'other'))
+        require(identity(status) == allowed[fd], 'inner descriptor identity')
+    require(set(held) == set(allowed), 'missing inner descriptor')
+
+
 def check_inner_sockets():
     proc = Path('/proc/self')
     net = (proc / 'ns/net').stat()
@@ -97,6 +126,7 @@ def check_inner_sockets():
 def inspect_inner(mode):
     command(sys.executable, '-I', DISPATCH, '--check-netns')
     capabilities(Path('/proc/self/status').read_text())
+    check_inner_descriptors()
     check_inner_sockets()
     capabilities(command(sys.executable, '-I', '-c', "print(open('/proc/self/status').read())"))
     names = {name for _, name in socket.if_nameindex()}
@@ -209,21 +239,33 @@ def host_attribution(inner, helper):
 
 def exercise(mode, options):
     args = [HELPER, '--net-mode', mode, *options, '--', sys.executable, '-I', HERE, mode, 'attest']
-    with open('/proc/self/ns/net', 'rb', buffering=0) as namespace, subprocess.Popen(
-            args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, pass_fds=(namespace.fileno(),),
-            env=dict(os.environ, TTEST_ACCEPTANCE_NETNS_FD=str(namespace.fileno()))) as child:
-        try:
-            if not select.select([child.stdout], [], [], 60)[0]:
-                child.terminate()
-                raise TimeoutError('inner acceptance deadline')
-            ready = child.stdout.readline().strip()
-            require(ready.isdecimal(), 'inner acceptance did not finish')
-            host_attribution(int(ready), child.pid)
-            child.stdin.write('done\n')
-            child.stdin.flush()
-            require(child.wait(timeout=15) == 0, 'helper teardown')
-        finally:
-            child.stdin.close()
+    with open('/proc/self/ns/net', 'rb', buffering=0) as namespace:
+        inner_in, request = os.pipe()
+        reply, inner_out = os.pipe()
+        with open(request, 'w') as to_inner, open(reply) as from_inner:
+            try:
+                held = {0: inner_in, 1: inner_out, 2: 2, namespace.fileno(): namespace.fileno()}
+                require(len(held) == 4, 'descriptor plan')
+                plan = json.dumps({fd: identity(os.fstat(source)) for fd, source in held.items()})
+                child = subprocess.Popen(args, stdin=inner_in, stdout=inner_out, pass_fds=(namespace.fileno(),),
+                                         env=dict(os.environ, TTEST_ACCEPTANCE_NETNS_FD=str(namespace.fileno()),
+                                                  TTEST_ACCEPTANCE_DESCRIPTORS=plan))
+            finally:
+                os.close(inner_in)
+                os.close(inner_out)
+            with child:
+                try:
+                    if not select.select([from_inner], [], [], 60)[0]:
+                        child.terminate()
+                        raise TimeoutError('inner acceptance deadline')
+                    ready = from_inner.readline().strip()
+                    require(ready.isdecimal(), 'inner acceptance did not finish')
+                    host_attribution(int(ready), child.pid)
+                    to_inner.write('done\n')
+                    to_inner.flush()
+                    require(child.wait(timeout=15) == 0, 'helper teardown')
+                finally:
+                    to_inner.close()
 
 
 def host_state():
@@ -248,12 +290,18 @@ def accept():
 def accept_candidate(directory):
     directory = directory.resolve()
     require(not directory.exists(), 'S2 receipt directory already exists')
+    require(HERE.parents[1] not in directory.parents, 'receipt directory inside the worktree')
+    socat = shutil.which(os.environ.get('TTEST_SOCAT', 'socat'))
+    require(socat is not None, 'S2 needs socat on PATH or an executable TTEST_SOCAT')
     report = json.loads(command(sys.executable, '-I', DISPATCH, '--runners', '1', '--',
                                 sys.executable, '-IB', HERE))
     subprocess.run([sys.executable, '-IB', HERE.parents[1] / 'tests/e2e-dispatch-kill.py',
-                    'netns-controller', directory], check=True, stdout=subprocess.DEVNULL)
+                    'netns-controller', directory], check=True, stdout=subprocess.DEVNULL,
+                   env=dict(os.environ, TTEST_SOCAT=socat))
     require((directory / 'netns-receipt.json').is_file(), 'missing closed S2 receipt')
-    print(json.dumps(dict(report, **{'closed-s2': True})))
+    mutations = json.loads(command(sys.executable, '-IB', MUTATIONS, directory / 'mutations'))
+    require(mutations['ok'] is True and mutations['production-sha256'] == report['helper-sha256'], 'mutation leg')
+    print(json.dumps(dict(report, **{'closed-s2': True, 'mutations': mutations})))
 
 
 if __name__ == '__main__':
