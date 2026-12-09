@@ -35,6 +35,8 @@ FLOWS = ('u-out', 'u-in', 't-out', 't-in')
 PLANT = 'TTEST_CADR_PLANT'
 RELAY = 'ttest-cadr-relay'[:15]
 MS_BIND, MS_REC, MS_PRIVATE, MS_NOSUID, MS_NODEV = 4096, 16384, 1 << 18, 2, 4
+ETH_P_ALL, ETH_P_IP, ETH_P_IPV6 = 0x0003, 0x0800, 0x86dd
+PACKET_HOST, PACKET_OUTGOING = 0, 4
 
 
 def require(ok, label):
@@ -692,38 +694,72 @@ def kill_leg(scratch):
             job.wait()
 
 
-def capture_udp(capture, lease=None, plant=False):
+def ipv4(packet):
+    require(len(packet) >= 20 and packet[0] >> 4 == 4, 'invalid captured IPv4 header')
+    offset = (packet[0] & 15) * 4
+    require(not int.from_bytes(packet[6:8], 'big') & 0x3fff and 20 <= offset <= len(packet)
+            and int.from_bytes(packet[2:4], 'big') == len(packet), 'fragmented or truncated IPv4 packet')
+    return packet[9], socket.inet_ntoa(packet[12:16]), socket.inet_ntoa(packet[16:20]), packet[offset:]
+
+
+def udp(source, destination, body):
+    require(len(body) >= 8, 'truncated UDP header')
+    sport, dport, length = struct.unpack_from('!HHH', body)
+    require(length == len(body), 'captured UDP length')
+    return (source, sport), (destination, dport), body[8:]
+
+
+def outer_key(packet):
+    protocol, source, destination, body = ipv4(packet)
+    if protocol == socket.IPPROTO_UDP:
+        return 'udp', udp(source, destination, body)
+    if protocol == socket.IPPROTO_ICMP and len(body) > 8 and body[:2] == b'\x03\x03':
+        quoted, inner_source, inner_destination, inner = ipv4(body[8:])
+        if quoted == socket.IPPROTO_UDP:
+            return 'port-unreachable', (source, destination, udp(inner_source, inner_destination, inner))
+    return protocol, packet
+
+
+def expected_outer(lease, plant):
     expected = Counter()
-    if lease is not None:
-        for ip, port, nonce in lease['bridge']['echo']:
-            local = (ip, port)
-            expected[local, BRIDGE, bytes.fromhex(nonce)] += 1
-            expected[BRIDGE, local, bytes.fromhex(nonce)] += 1
-            for decoy in DECOYS:
-                expected[decoy, local, b'spoof'] += 1
-            if plant:
-                expected[DECOYS[1], local, b'planted'] += 1
-    count = 0
+    if lease is None:
+        return expected
+    for ip, port, nonce in lease['bridge']['echo']:
+        local = (ip, port)
+        expected['udp', (local, BRIDGE, bytes.fromhex(nonce))] += 1
+        expected['udp', (BRIDGE, local, bytes.fromhex(nonce))] += 1
+        for decoy in DECOYS:
+            expected['udp', (decoy, local, b'spoof')] += 1
+            expected['port-unreachable', (local[0], decoy[0], (decoy, local, b'spoof'))] += 1
+        if plant:
+            expected['udp', (DECOYS[1], local, b'planted')] += 1
+    return expected
+
+
+def check_frames(frames, expected):
+    unexpected = {'udp': 'unexpected outer UDP datagram', 'port-unreachable': 'unexpected outer ICMP message',
+                  socket.IPPROTO_ICMP: 'unexpected outer ICMP message'}
+    remaining = {kind: Counter(expected) for kind in (PACKET_HOST, PACKET_OUTGOING)}
+    for packet, protocol, kind in frames:
+        require(kind in remaining, 'unexpected captured frame direction')
+        require(protocol != ETH_P_IPV6, 'outer IPv6 frame')
+        require(protocol == ETH_P_IP, f'unexpected outer frame type {protocol:#06x}')
+        key = outer_key(packet)
+        require(remaining[kind][key] > 0, unexpected.get(key[0], f'unexpected outer IPv4 protocol {key[0]}'))
+        remaining[kind][key] -= 1
+    require(not any(any(left.values()) for left in remaining.values()), 'incomplete outer capture')
+    return sum(kind == PACKET_HOST for _, _, kind in frames)
+
+
+def capture_outer(capture, lease=None, plant=False):
+    frames = []
     while select.select([capture], [], [], 0)[0]:
-        packet = capture.recv(65535)
-        require(len(packet) >= 20 and packet[0] >> 4 == 4, 'invalid captured IPv4 header')
-        if packet[9] != socket.IPPROTO_UDP:
-            continue
-        offset = (packet[0] & 15) * 4
-        require(not int.from_bytes(packet[6:8], 'big') & 0x3fff and 20 <= offset <= len(packet) - 8,
-                'fragmented or truncated UDP packet')
-        sport, dport, length = struct.unpack_from('!HHH', packet, offset)
-        require(length >= 8 and offset + length == len(packet), 'captured UDP length')
-        source = socket.inet_ntoa(packet[12:16]), sport
-        destination = socket.inet_ntoa(packet[16:20]), dport
-        key = source, destination, packet[offset + 8:]
-        require(expected[key] > 0, 'unexpected outer UDP datagram')
-        expected[key] -= 1
-        count += 1
+        packet, (_, protocol, kind, _, _) = capture.recvfrom(65535)
+        frames.append((packet, protocol, kind))
     sol_packet, packet_statistics = 263, 6
     _, dropped = struct.unpack('II', capture.getsockopt(sol_packet, packet_statistics, 8))
-    require(not dropped and not any(expected.values()), 'incomplete outer UDP capture')
-    return count
+    require(not dropped, 'outer capture dropped frames')
+    return check_frames(frames, expected_outer(lease, plant))
 
 
 def candidate(scratch):
@@ -744,19 +780,18 @@ def candidate(scratch):
     report = {}
     enter_wrapper(scratch)
     plant = os.environ.get(PLANT) == '1'
-    ipv4 = 0x0800
-    with socket.socket(socket.AF_PACKET, socket.SOCK_DGRAM, socket.htons(ipv4)) as capture:
-        capture.bind(('lo', ipv4))
+    with socket.socket(socket.AF_PACKET, socket.SOCK_DGRAM, socket.htons(ETH_P_ALL)) as capture:
+        capture.bind(('lo', ETH_P_ALL))
         job = wrapped(scratch, 'leases', stdout=subprocess.PIPE, text=True)
         out, _ = job.communicate(timeout=900)
         require(job.returncode == 0, 'CADR lease leg')
         report['leases'] = json.loads(out.strip().splitlines()[-1])
         require(report['leases']['helper-sha256'] == digest(helper), 'helper changed during the gate')
         lease = report['leases']['planted' if plant else 'lease']
-        report['outer-udp-count'] = capture_udp(capture, lease, plant)
+        report['outer-frame-count'] = capture_outer(capture, lease, plant)
         if not plant:
             report['dispatcher-kill'] = kill_leg(scratch)
-            report['dispatcher-kill']['outer-udp-count'] = capture_udp(capture)
+            report['dispatcher-kill']['outer-frame-count'] = capture_outer(capture)
     report.update({'cadr-udp': True, 'helper-sha256': digest(helper)})
     print(json.dumps(report))
 

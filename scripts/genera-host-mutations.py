@@ -26,6 +26,17 @@ HELD = 'TTEST_MUTANT_HELD_DIRECTORY'
 PLANT = 'TTEST_CADR_PLANT'
 CONNECT = '        connect(fd, (const struct sockaddr *)&c->bridge, sizeof(c->bridge)) ||\n'
 PAUSE = (CONNECT, '        raise(SIGSTOP) ||\n' + CONNECT)
+HOST_DRAIN = '    if (drain(host[0], &drained[1]) || drain(host[1], &drained[3])) goto down;\n'
+PUMP_CONFINED = '        close_except((int[]){ in, out, count }, 3) || confine_pump()) _exit(70);\n'
+PUMP_LOOP = '    for (;;) {\n        long n = syscall(SYS_read, in, buffer, sizeof(buffer));\n'
+PUMP_KILLED = 'await_ready: ValueError: relay down: pump-signal value=31'
+PUMP_PLANTS = {
+    'C7-pump-socket-after-seccomp': 'SYS_socket, AF_INET, SOCK_DGRAM, 0',
+    'C7-pump-wait4-after-seccomp': 'SYS_wait4, -1, NULL, 0, NULL',
+    'C7-pump-ppoll-after-seccomp': 'SYS_ppoll, NULL, 0, &(struct timespec){ 0, 0 }, NULL, 8',
+    'C7-pump-kill-after-seccomp': 'SYS_kill, relay, 0',
+}
+RELAY_ONLY = sorted(f'C7-pump-{call}-after-seccomp' for call in ('wait4', 'ppoll', 'kill'))
 
 
 def unmask(listing, path):
@@ -53,6 +64,21 @@ def loopback_witness(source_port, address, port):
 '''
 
 
+def after_host_drain(body):
+    return HOST_DRAIN, HOST_DRAIN + '    if (!c->synthetic) goto down;\n' + body
+
+
+def own_stray(sender, opening='', closing=''):
+    return after_host_drain(opening + f'''    struct sockaddr_in other = {{ .sin_family = AF_INET, .sin_port = htons(32103) }};
+    if (inet_pton(AF_INET, "127.0.0.4", &other.sin_addr) != 1 ||
+        sendto({sender}, "test", 4, 0, (struct sockaddr *)&other, sizeof(other)) != 4) goto down;
+''' + closing)
+
+
+def pump_plant(call):
+    return PUMP_LOOP, f'    syscall({call});\n' + PUMP_LOOP
+
+
 CADR_REVIEW = {
     'C10-cadr-mask-removed': (
         'C10', 'visible_tree: ValueError: missing private mount',
@@ -63,10 +89,31 @@ CADR_REVIEW = {
         'C12', 'kill_after_ready: ValueError: helper kill left live lease resources', [without_parent_signal('relay')]),
     'C12-pump-no-parent-signal': (
         'C12', 'kill_after_ready: ValueError: relay kill left live lease resources', [without_parent_signal('pump')]),
-    'C6-stray-from-host-port': (
-        'C6', 'capture_udp: ValueError: unexpected outer UDP datagram', [loopback_witness(32101, '127.0.0.4', 32103)]),
+    'C6-own-stray-from-host-port': (
+        'C6', 'check_frames: ValueError: unexpected outer UDP datagram', [own_stray('host[0]')]),
+    'C6-own-stray-new-socket': (
+        'C6', 'check_frames: ValueError: unexpected outer UDP datagram',
+        [own_stray('stray', '    int stray = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);\n    if (stray < 0) goto down;\n',
+                   '    if (close(stray)) goto down;\n')]),
     'C6-stray-fresh-port': (
-        'C6', 'capture_udp: ValueError: unexpected outer UDP datagram', [loopback_witness(0, '127.0.0.9', 9)]),
+        'C6', 'check_frames: ValueError: unexpected outer UDP datagram', [loopback_witness(0, '127.0.0.9', 9)]),
+    'C6-own-tcp-connect': (
+        'C6', 'check_frames: ValueError: unexpected outer IPv4 protocol 6',
+        [after_host_drain('''    int stray = socket(AF_INET, SOCK_STREAM | SOCK_CLOEXEC, 0);
+    struct sockaddr_in other = { .sin_family = AF_INET, .sin_port = htons(32103) };
+    if (stray < 0 || inet_pton(AF_INET, "127.0.0.4", &other.sin_addr) != 1 ||
+        (connect(stray, (struct sockaddr *)&other, sizeof(other)) && errno != ECONNREFUSED) || close(stray)) goto down;
+''')]),
+    'C6-own-ipv6-datagram': (
+        'C6', 'check_frames: ValueError: outer IPv6 frame',
+        [after_host_drain('''    int stray = socket(AF_INET6, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+    struct sockaddr_in6 other = { .sin6_family = AF_INET6, .sin6_port = htons(32103), .sin6_addr = in6addr_loopback };
+    if (stray < 0 || sendto(stray, "test", 4, 0, (struct sockaddr *)&other, sizeof(other)) != 4 || close(stray)) goto down;
+''')]),
+    'C7-pump-runs-relay-table': (
+        'C7', 'pump plants accepted: ' + ', '.join(RELAY_ONLY),
+        [(PUMP_CONFINED, PUMP_CONFINED.replace('confine_pump', 'confine_relay') +
+          '    syscall(SYS_wait4, -1, NULL, 0, NULL);\n')], 'production'),
 }
 
 
@@ -126,11 +173,7 @@ MUTANTS = {
     'C7-pump-allowlist-widened': (
         'C7', 'binary: ValueError: binary pump seccomp filter differs from contract',
         [('PUMP_ALLOW(exit), PUMP_ALLOW(exit_group)', 'PUMP_ALLOW(exit), PUMP_ALLOW(socket), PUMP_ALLOW(exit_group)')]),
-    'C7-pump-socket-after-seccomp': (
-        'C7', 'await_ready: ValueError: relay down: pump-signal value=31',
-        [('        close_except((int[]){ in, out, count }, 3) || confine_pump()) _exit(70);\n',
-          '        close_except((int[]){ in, out, count }, 3) || confine_pump()) _exit(70);\n'
-          '    syscall(SYS_socket, AF_INET, SOCK_DGRAM, 0);\n')]),
+    **{name: ('C7', PUMP_KILLED, [pump_plant(call)]) for name, call in PUMP_PLANTS.items()},
     'C3-arm-not-consumed': (
         'C3', 'consumed: ValueError: arm record not consumed',
         [('renameat2(arm, c->generation, spent, c->generation, RENAME_NOREPLACE)',
@@ -158,7 +201,7 @@ MUTANTS = {
         [('    return drop_capabilities() ? fail("cadr capabilities") : 0;\n', '    return 0;\n')]),
     'C6-planted-not-drained': (
         'C6', 'status_counts: ValueError: status counts u-out',
-        [PAUSE, ('    if (drain(host[0], &drained[1]) || drain(host[1], &drained[3])) goto down;\n', '')], True),
+        [PAUSE, (HOST_DRAIN, '')], 'plant'),
 }
 
 
@@ -282,6 +325,29 @@ def rejected(status, why, stdout, expected):
     return status != 0 and stdout == '' and expected in why
 
 
+def trial(scratch, name, text, python, dispatch, held, plant):
+    mutant, status, why = build(scratch / name, text, python, dispatch)
+    stdout, leg = '', 'package'
+    if status == 0:
+        status, why, stdout = gate(mutant.parent, held)
+        leg = 'a2'
+        if accepted(status, stdout, mutant):
+            status, why, stdout = cadr_gate(mutant.parent, scratch / f'{name}-cadr', plant=plant)
+            leg = 'cadr'
+    return mutant, leg, status, why, stdout
+
+
+def as_production(scratch, name, text, python, dispatch, held):
+    plants = {}
+    for plant, call in PUMP_PLANTS.items():
+        _, leg, status, why, stdout = trial(scratch, f'{name}+{plant}', mutate(text, [pump_plant(call)]),
+                                            python, dispatch, held, False)
+        plants[plant] = {'leg': leg, 'exit': status, 'reasons': why,
+                         'rejected': rejected(status, why, stdout, PUMP_KILLED) and leg == 'cadr'}
+    survivors = sorted(plant for plant, result in plants.items() if not result['rejected'])
+    return plants, ['pump plants accepted: ' + ', '.join(survivors)] if survivors else []
+
+
 def main(scratch):
     scratch = scratch.resolve()
     require(scratch.is_absolute() and ROOT not in scratch.parents and scratch != ROOT, 'scratch inside the worktree')
@@ -319,25 +385,22 @@ def main(scratch):
         require(accepted_cadr(status, stdout, paused, plant=True), f'pause control rejected: {why}')
         results['pause-control'] = {'binary-sha256': digest(paused.read_bytes()), 'report': report_of(stdout)}
         for name, (row, expected, edits, *flags) in {**MUTANTS, **optional}.items():
-            plant = bool(flags and flags[0])
+            kind = flags[0] if flags else None
             text = mutate(original, edits)
             diff = ''.join(difflib.unified_diff(original.splitlines(True), text.splitlines(True),
                                                 'a/scripts/e2e-netns.c', f'b/scripts/e2e-netns.c ({name})'))
             (scratch / f'{name}.diff').write_text(diff)
-            mutant, status, why = build(scratch / name, text, python, dispatch)
-            stdout, leg = '', 'package'
-            if status == 0:
-                status, why, stdout = gate(mutant.parent, held)
-                leg = 'a2'
-                if accepted(status, stdout, mutant):
-                    status, why, stdout = cadr_gate(mutant.parent, scratch / f'{name}-cadr', plant=plant)
-                    leg = 'cadr'
-            results['mutants'][name] = {'row': row, 'leg': leg, 'diff-sha256': digest(diff.encode()), 'diff': diff,
-                                        'source-sha256': digest(text.encode()),
-                                        'binary-sha256': digest(mutant.read_bytes()),
-                                        'exit': status, 'expected': expected, 'reasons': why, 'stdout': stdout,
-                                        'rejected': rejected(status, why, stdout, expected) and
-                                                    (name not in CADR_REVIEW or leg == 'cadr')}
+            mutant, leg, status, why, stdout = trial(scratch, name, text, python, dispatch, held, kind == 'plant')
+            result = {'row': row, 'leg': leg, 'diff-sha256': digest(diff.encode()), 'diff': diff,
+                      'source-sha256': digest(text.encode()), 'binary-sha256': digest(mutant.read_bytes()),
+                      'exit': status, 'expected': expected, 'reasons': why, 'stdout': stdout,
+                      'rejected': rejected(status, why, stdout, expected) and (name not in CADR_REVIEW or leg == 'cadr')}
+            if kind == 'production':
+                result['gate-accepted'] = leg == 'cadr' and accepted_cadr(status, stdout, mutant)
+                if result['gate-accepted']:
+                    result['plants'], result['reasons'] = as_production(scratch, name, text, python, dispatch, held)
+                result['rejected'] = result['reasons'] == [expected]
+            results['mutants'][name] = result
         status, why, stdout = gate(None, held)
         require(accepted(status, stdout, production), f'production helper rejected after mutants: {why}')
         status, why, stdout = cadr_gate(None, scratch / 'production-cadr-after')

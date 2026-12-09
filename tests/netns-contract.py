@@ -3,6 +3,8 @@ import json
 import os
 from pathlib import Path
 import runpy
+import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -145,6 +147,55 @@ def mutation_verdict_controls(mutations):
         assert mutations['accepted_cadr'](code, out, binary, plant) is verdict, (status, stdout, plant)
 
 
+def ipv4_packet(protocol, source, destination, body):
+    return struct.pack('!BBHHHBBH4s4s', 0x45, 0, 20 + len(body), 0, 0x4000, 64, protocol, 0,
+                       socket.inet_aton(source), socket.inet_aton(destination)) + body
+
+
+def udp_packet(source, destination, payload):
+    body = struct.pack('!HHHH', source[1], destination[1], 8 + len(payload), 0) + payload
+    return ipv4_packet(socket.IPPROTO_UDP, source[0], destination[0], body)
+
+
+def capture_controls(cadr):
+    local, bridge, decoys = (cadr['LOCAL'], cadr['PORTS'][0]), cadr['BRIDGE'], cadr['DECOYS']
+    host, outgoing, ipv4 = cadr['PACKET_HOST'], cadr['PACKET_OUTGOING'], cadr['ETH_P_IP']
+    lease = {'bridge': {'echo': [[*local, '0011']]}}
+    spoofs = [udp_packet(decoy, local, b'spoof') for decoy in decoys]
+    unreachable = [ipv4_packet(socket.IPPROTO_ICMP, local[0], decoy[0], bytes([3, 3, 0, 0, 0, 0, 0, 0]) + spoof)
+                   for decoy, spoof in zip(decoys, spoofs)]
+    wire = [udp_packet(local, bridge, b'\x00\x11'), udp_packet(bridge, local, b'\x00\x11'), *spoofs, *unreachable]
+    both = [(packet, ipv4, kind) for packet in wire for kind in (outgoing, host)]
+    stray = udp_packet(local, ('127.0.0.4', 32103), b'test')
+    syn = ipv4_packet(socket.IPPROTO_TCP, local[0], '127.0.0.4', bytes(20))
+    echo = ipv4_packet(socket.IPPROTO_ICMP, local[0], '127.0.0.4', bytes([8, 0, 0, 0, 0, 0, 0, 0]))
+    stray_unreachable = ipv4_packet(socket.IPPROTO_ICMP, '127.0.0.4', local[0], bytes([3, 3, 0, 0, 0, 0, 0, 0]) + stray)
+    assert cadr['check_frames'](both, cadr['expected_outer'](lease, False)) == len(wire)
+    assert cadr['check_frames']([], cadr['expected_outer'](None, False)) == 0
+    cases = [(both + [(stray, ipv4, host)], 'unexpected outer UDP datagram'),
+             (both + [(syn, ipv4, outgoing)], 'unexpected outer IPv4 protocol 6'),
+             (both + [(echo, ipv4, host)], 'unexpected outer ICMP message'),
+             (both + [(stray_unreachable, ipv4, host)], 'unexpected outer ICMP message'),
+             (both + [(bytes(40), cadr['ETH_P_IPV6'], outgoing)], 'outer IPv6 frame'),
+             (both + [(bytes(28), 0x0806, host)], 'unexpected outer frame type 0x0806'),
+             (both + [(wire[0], ipv4, 1)], 'unexpected captured frame direction'),
+             (both + [(wire[0], ipv4, host)], 'unexpected outer UDP datagram'),
+             (both[:-1], 'incomplete outer capture'),
+             (both[:-2], 'incomplete outer capture'),
+             ([frame for frame in both if frame[2] == host], 'incomplete outer capture'),
+             ([(udp_packet(local, bridge, b'\x00\x11')[:-1], ipv4, host)], 'fragmented or truncated IPv4 packet')]
+    for frames, label in cases:
+        try:
+            cadr['check_frames'](frames, cadr['expected_outer'](lease, False))
+        except ValueError as exc:
+            assert str(exc) == label, (label, exc)
+        else:
+            raise AssertionError(f'accepted capture: {label}')
+    planted = udp_packet(decoys[1], local, b'planted')
+    plant = both + [(planted, ipv4, kind) for kind in (outgoing, host)]
+    assert cadr['check_frames'](plant, cadr['expected_outer'](lease, True)) == len(wire) + 1
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['sandbox']:
         probe(json.load(sys.stdin))
@@ -157,6 +208,7 @@ if __name__ == '__main__':
         mask_controls(gate)
         mutation_verdict_controls(runpy.run_path(str(Path(__file__).resolve().parents[1]
                                                      / 'scripts/genera-host-mutations.py')))
+        capture_controls(runpy.run_path(str(Path(__file__).resolve().parents[1] / 'scripts/cadr-host-acceptance.py')))
         status = '\n'.join(f'{key}: {int(key in ("CapEff", "NoNewPrivs"))}'
                            for key in ('CapInh', 'CapPrm', 'CapEff', 'CapBnd', 'CapAmb', 'NoNewPrivs'))
         with patch.object(Path, 'read_text', return_value=status), patch('subprocess.check_output', return_value=''):
