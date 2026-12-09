@@ -75,6 +75,12 @@ trap 'rm -rf "$work"' EXIT
 
 python3 -I scripts/evidence.py materialize
 TTEST_SITE_COMMIT=$commit bin/ttest site --out "$work/site"
+cat > "$work/site/README.md" <<'EOF'
+# ttest scorecard
+
+Built HTML for ttest's public scorecard; generated, do not edit.
+EOF
+python3 -IB scripts/private-values-guard.py settings
 bash scripts/check-site.sh "$work/site"
 
 git clone --quiet --no-checkout "$remote" "$work/repo"
@@ -88,20 +94,19 @@ cd "$work/repo"
 git config user.name "htayj"
 git config user.email "htayj@users.noreply.github.com"
 if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+  guard_base=$(git rev-parse "origin/$branch^{commit}")
   git checkout --quiet -B "$branch" "origin/$branch"
 else
   echo "publish-pages: origin has no '$branch' branch yet; starting it as an orphan"
+  guard_base=-
   git checkout --quiet --orphan "$branch"
 fi
+
+(cd "$root" && python3 -IB scripts/private-values-guard.py pages "$work/site" "$work/repo" "$guard_base")
 
 git rm -r --quiet --cached --ignore-unmatch . > /dev/null
 git clean -fdxq
 cp -r "$work/site/." .
-cat > README.md <<'EOF'
-# ttest scorecard
-
-Built HTML for ttest's public scorecard; generated, do not edit.
-EOF
 git add -A
 
 if git diff --cached --quiet; then

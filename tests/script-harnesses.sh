@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+python3 -IB "$root/tests/private-values-guard.py"
 python3 -IB "$root/tests/e2e-legacy.py"
 python3 -IB "$root/tests/e2e-dispatch-io-gate.py"
 python3 -IB "$root/tests/evidence.py"
