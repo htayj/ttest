@@ -24,7 +24,7 @@ def unique(pairs):
     return result
 
 
-def private_json(path, limit):
+def private_bytes(path, limit):
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, 'rb') as stream:
         info = os.fstat(fd)
@@ -32,7 +32,11 @@ def private_json(path, limit):
                 info.st_uid == os.getuid() and info.st_nlink == 1 and info.st_size <= limit)
         data = stream.read(limit + 1)
         require(len(data) == info.st_size)
-    return json.loads(data, object_pairs_hook=unique)
+    return data
+
+
+def private_json(path, limit):
+    return json.loads(private_bytes(path, limit), object_pairs_hook=unique)
 
 
 def octal(text, maximum):
@@ -66,5 +70,9 @@ def validate(config):
     return config
 
 
+def parse_config(data):
+    return validate(json.loads(data, object_pairs_hook=unique))
+
+
 def read_config(path=CONFIG):
-    return validate(private_json(path, 4096))
+    return parse_config(private_bytes(path, 4096))

@@ -2,6 +2,8 @@
 import argparse
 from contextlib import contextmanager
 import hashlib
+import hmac
+import json
 import os
 from pathlib import Path
 import re
@@ -10,13 +12,18 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cadr_route import CONFIG, private_json, read_config, require
+import cadr_route
+from cadr_route import CONFIG, parse_config, private_bytes, require, unique
+import private_tokens
 from private_tokens import CONTEXT, Scanner
 
 
+SOURCES = tuple(Path(f).resolve() for f in (__file__, private_tokens.__file__, cadr_route.__file__))
+RECEIPTS = CONFIG.with_name('guard-receipts.json')
 ENV = {**os.environ, 'GIT_NO_REPLACE_OBJECTS': '1', 'GIT_NO_LAZY_FETCH': '1', 'GIT_TERMINAL_PROMPT': '0'}
 OID = re.compile(rb'(?:[0-9a-f]{40}|[0-9a-f]{64})')
 MODES = {b'100644', b'100755', b'120000'}
+CONVERSIONS = (b'filter', b'ident', b'text', b'crlf', b'eol', b'working-tree-encoding')
 
 
 def git(*args):
@@ -29,11 +36,17 @@ def zitems(data):
         yield from data[:-1].split(b'\0')
 
 
-def private_receipts(path):
+def optional_bytes(path, limit):
     try:
-        entries = private_json(path, 32768)
+        return private_bytes(path, limit)
     except FileNotFoundError:
+        return None
+
+
+def private_receipts(data):
+    if data is None:
         return set()
+    entries = json.loads(data, object_pairs_hook=unique)
     require(type(entries) is list and len(entries) <= 16)
     result = set()
     for entry in entries:
@@ -48,19 +61,119 @@ def private_receipts(path):
     return result
 
 
+def context_key(config, receipts, sources):
+    digest = hashlib.sha256(b'ttest-private-guard-admission-key 3\0')
+    for part in (sys.version.encode(), config, b'absent' if receipts is None else b'present\0' + receipts,
+                 *(Path(s).read_bytes() for s in sources)):
+        digest.update(b'%d\0' % len(part) + part)
+    return digest.digest()
+
+
+class AdmissionCache:
+    MAGIC = b'ttest-private-guard-admissions 3\n'
+    LIMIT = 64 << 20
+    KEEP = 8
+    SEAL = 32
+
+    def __init__(self, directory, key):
+        self.directory = Path(directory)
+        self.key = key
+        self.file = self.directory / ('admitted-' + self.tag(b'file', b'', b'')[:12].hex())
+        self.header = self.MAGIC + self.tag(b'context', b'', b'')
+        self.entries = self.load()
+        self.added = set()
+
+    def tag(self, kind, oid, path):
+        return hmac.new(self.key, kind + b'\0' + oid + b'\0' + path, 'sha256').digest()
+
+    def seal(self, body):
+        return hmac.new(self.key, b'seal\0' + body, 'sha256').digest()
+
+    def admits(self, kind, oid, path):
+        tag = self.tag(kind, oid, path)
+        return tag in self.entries or tag in self.added
+
+    def add(self, kind, oid, path):
+        self.added.add(self.tag(kind, oid, path))
+
+    def usable(self):
+        try:
+            info = os.lstat(self.directory)
+        except FileNotFoundError:
+            return False
+        return stat.S_ISDIR(info.st_mode) and info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700
+
+    def load(self):
+        if not self.usable():
+            return set()
+        try:
+            fd = os.open(self.file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except OSError:
+            return set()
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(fd)
+            if not (stat.S_ISREG(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o600 and
+                    info.st_uid == os.getuid() and info.st_nlink == 1 and info.st_size <= self.LIMIT):
+                return set()
+            data = stream.read(self.LIMIT + 1)
+        body, seal = data[:-self.SEAL], data[-self.SEAL:]
+        if (len(data) != info.st_size or len(body) < len(self.header) or not body.startswith(self.header) or
+                (len(body) - len(self.header)) % 32 or not hmac.compare_digest(self.seal(body), seal)):
+            return set()
+        return {body[i:i + 32] for i in range(len(self.header), len(body), 32)}
+
+    def save(self):
+        try:
+            self.store()
+        except OSError:
+            pass
+
+    def store(self):
+        if not self.added - self.entries:
+            return
+        try:
+            os.mkdir(self.directory, 0o700)
+        except FileExistsError:
+            pass
+        if not self.usable():
+            return
+        room = (self.LIMIT - len(self.header) - self.SEAL) // 32
+        kept = sorted((self.load() | self.entries) - self.added)
+        body = self.header + b''.join([*sorted(self.added), *kept][:room])
+        temporary = self.file.with_name(f'.{self.file.name}.{os.getpid()}')
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        try:
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(body + self.seal(body))
+            os.replace(temporary, self.file)
+        except BaseException:
+            temporary.unlink(missing_ok=True)
+            raise
+        others = sorted(self.directory.glob('admitted-*'), key=lambda p: p.lstat().st_mtime_ns, reverse=True)
+        for stale in others[self.KEEP:]:
+            stale.unlink(missing_ok=True)
+
+
 class Guard:
-    def __init__(self, config, receipts, scope):
+    def __init__(self, config, receipts, scope, cache=None):
         self.scanner = Scanner(config)
         self.receipts = receipts
         self.scope = scope
+        self.cache = cache
         self.count = 0
         self.clean = set()
         self.baseline = {}
         self.base_dirs = set()
+        self.base_id = None
         self.algorithm = git('rev-parse', '--show-object-format').strip().decode()
+
+    def base_commit(self, commit):
+        self.base_tree(commit)
+        self.base_id = git('rev-parse', '--verify', commit + b'^{tree}').strip()
 
     def base_tree(self, tree, repo='.'):
         entries = zitems(git('-C', repo, 'ls-tree', '-rtz', tree))
+        self.base_id = None
         self.baseline = {}
         self.base_dirs = set()
         for entry in entries:
@@ -74,6 +187,7 @@ class Guard:
     def merge_base(self, tip, target):
         self.baseline = {}
         self.base_dirs = set()
+        self.base_id = None
         if target is None:
             return
         bases = subprocess.run(['git', 'merge-base', '--all', target, tip], capture_output=True, env=ENV)
@@ -81,19 +195,92 @@ class Guard:
             return
         require(bases.returncode == 0)
         if len(bases.stdout.splitlines()) == 1:
-            self.base_tree(bases.stdout.strip())
+            self.base_commit(bases.stdout.strip())
+
+    def admitted_tree(self, commit):
+        if self.cache is None:
+            return None
+        for tree in git('rev-list', '--first-parent', '--no-commit-header', '--format=%T', '--end-of-options', commit).splitlines():
+            require(OID.fullmatch(tree))
+            if self.cache.admits(b'tree', tree, b''):
+                return tree
+        return None
+
+    def unchanged(self, commit):
+        tree = self.admitted_tree(commit)
+        if tree is None:
+            return {}
+        if tree == self.base_id:
+            return self.baseline
+        result = {}
+        for entry in zitems(git('ls-tree', '-rz', tree)):
+            meta, path = entry.split(b'\t', 1)
+            _, kind, oid = meta.split()
+            if kind == b'blob' and self.baseline.get(path) == oid:
+                result[path] = oid
+        return result
+
+    def admit_tree(self, tree):
+        if self.cache is not None and self.count == 0:
+            self.cache.add(b'tree', tree, b'')
+
+    def tree_id(self, entries):
+        root = {}
+        for path, mode, oid in entries:
+            *dirs, name = path.split(b'/')
+            node = root
+            for d in dirs:
+                node = node.setdefault(d, {})
+                require(type(node) is dict)
+            require(name not in node)
+            node[name] = (mode, oid)
+        def build(node):
+            rows = []
+            for name, value in node.items():
+                if type(value) is dict:
+                    rows.append((name + b'/', b'40000 ' + name + b'\0' + bytes.fromhex(build(value).decode())))
+                else:
+                    rows.append((name, value[0] + b' ' + name + b'\0' + bytes.fromhex(value[1].decode())))
+            data = b''.join(row for _, row in sorted(rows))
+            return hashlib.new(self.algorithm, b'tree %d\0' % len(data) + data).hexdigest().encode()
+        return build(root)
+
+    def conversions(self, paths):
+        autocrlf = subprocess.run(['git', 'config', '--get', 'core.autocrlf'], capture_output=True, env=ENV)
+        require(autocrlf.returncode in (0, 1))
+        if autocrlf.returncode == 0 and autocrlf.stdout.strip().lower() != b'false':
+            return set(paths)
+        if not paths:
+            return set()
+        rows = list(zitems(subprocess.check_output(['git', 'check-attr', '-z', '--stdin', *CONVERSIONS],
+                                                   input=b''.join(p + b'\0' for p in paths), stderr=subprocess.DEVNULL, env=ENV)))
+        require(len(rows) == 3 * len(CONVERSIONS) * len(paths))
+        result = set()
+        for i in range(0, len(rows), 3):
+            row = i // 3
+            path = paths[row // len(CONVERSIONS)]
+            require(rows[i] == path and rows[i + 1] == CONVERSIONS[row % len(CONVERSIONS)])
+            if rows[i + 2] != b'unspecified':
+                result.add(path)
+        return result
 
     def key(self, path, oid, message):
         return oid, bool(CONTEXT.search(path)), message, self.baseline.get(path) == oid
 
-    def check(self, data, path, oid=None, message=False, inherited=False):
+    def admitted(self, memo, oid, path, inherited):
+        return self.cache is not None and (self.cache.admits(memo, oid, path) or
+                                           inherited and self.cache.admits(memo + b'-inherited', oid, path))
+
+    def check(self, data, path, oid=None, message=False, inherited=False, memo=None):
         key = self.key(path, oid, message)
-        if oid and key in self.clean:
+        if oid and key in self.clean or memo and self.admitted(memo, oid or b'', path, inherited):
             return
         blob_receipt = not message and oid is not None and (
             (oid, path, None, None) in self.receipts or (oid, path, 0, len(data)) in self.receipts)
         found = False
+        kinds = set()
         for start, end, line, tier, kind in self.scanner.hits(data, path, message):
+            kinds.add(kind)
             if kind == 'subnet' and inherited:
                 continue
             found = True
@@ -110,6 +297,8 @@ class Guard:
                     print(f'{self.scope} {oid.decode()} {label} line={line} tier={tier}', file=sys.stderr)
         if not found and oid:
             self.clean.add(key)
+        if memo and self.cache is not None and (not kinds or kinds == {'subnet'} and not message):
+            self.cache.add(memo + b'-inherited' if kinds else memo, b'' if memo == b'path' else oid, path)
 
     @contextmanager
     def objects(self):
@@ -133,9 +322,10 @@ class Guard:
 
     def blob(self, path, oid, read, message=False):
         inherited = self.baseline.get(path) == oid and not message
-        self.check(path, path, inherited=inherited)
-        if self.key(path, oid, message) not in self.clean:
-            self.check(read(oid, b'blob'), path, oid, message, inherited)
+        memo = b'message' if message else b'blob'
+        self.check(path, path, inherited=inherited, memo=b'path')
+        if self.key(path, oid, message) not in self.clean and not self.admitted(memo, oid, path, inherited):
+            self.check(read(oid, b'blob'), path, oid, message, inherited, memo)
 
     def workfile(self, path, parent, name):
         info = os.stat(name, dir_fd=parent, follow_symlinks=False)
@@ -150,20 +340,33 @@ class Guard:
                 require(len(data) == info.st_size and os.fstat(fd).st_mtime_ns == info.st_mtime_ns)
         oid = hashlib.new(self.algorithm, b'blob %d\0' % len(data) + data).hexdigest().encode()
         inherited = self.baseline.get(path) == oid
-        self.check(path, path, inherited=inherited)
-        self.check(data, path, oid, inherited=inherited)
+        self.check(path, path, inherited=inherited, memo=b'path')
+        self.check(data, path, oid, inherited=inherited, memo=b'blob')
 
     def staged(self):
         head = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', 'HEAD'], capture_output=True, env=ENV)
         require(head.returncode in (0, 1))
+        skip = {}
         if head.returncode == 0:
-            self.base_tree(head.stdout.strip())
+            self.base_commit(head.stdout.strip())
+            skip = self.unchanged(head.stdout.strip())
+        index = []
+        for entry in zitems(git('ls-files', '-z', '--stage', '-v')):
+            meta, path = entry.split(b'\t', 1)
+            tag, mode, oid, stage = meta.split()
+            require(stage == b'0' and mode in MODES and len(tag) == 1)
+            index.append((path, mode, oid, tag != b'H'))
+        dirty = set(zitems(git('-c', 'core.checkStat=default', '-c', 'core.trustctime=true', '-c', 'core.fsmonitor=false',
+                               '-c', 'core.ignoreStat=false', 'diff-files', '-z', '--name-only')))
+        converted = self.conversions([path for path, _, oid, flagged in index
+                                      if not flagged and path not in dirty and self.baseline.get(path) == oid])
         with self.objects() as read:
-            for entry in zitems(git('ls-files', '-z', '--stage')):
-                meta, path = entry.split(b'\t', 1)
-                mode, oid, stage = meta.split()
-                require(stage == b'0' and mode in MODES)
-                self.blob(path, oid, read)
+            for path, _, oid, flagged in index:
+                before = self.count
+                if skip.get(path) != oid:
+                    self.blob(path, oid, read)
+                if not (flagged or path in dirty or path in converted or self.baseline.get(path) != oid or self.count != before):
+                    continue
                 parent = os.open(b'.', os.O_RDONLY | os.O_DIRECTORY)
                 try:
                     *dirs, name = path.split(b'/')
@@ -176,6 +379,7 @@ class Guard:
                     pass
                 finally:
                     os.close(parent)
+        self.admit_tree(self.tree_id([(path, mode, oid) for path, mode, oid, _ in index]))
 
     def tree(self, root):
         def fail(error):
@@ -187,14 +391,16 @@ class Guard:
                 if name in files or stat.S_ISLNK(os.stat(name, dir_fd=parent, follow_symlinks=False).st_mode):
                     self.workfile(path, parent, name)
                 else:
-                    self.check(path, path, inherited=path in self.base_dirs)
+                    self.check(path, path, inherited=path in self.base_dirs, memo=b'path')
 
     def commit_tree(self, tip, read, notes_ref=False):
+        skip = {} if notes_ref else self.unchanged(tip)
         for entry in zitems(git('ls-tree', '-rz', tip)):
             meta, path = entry.split(b'\t', 1)
             mode, kind, oid = meta.split()
             require(mode in MODES and kind == b'blob')
-            self.blob(path, oid, read, notes_ref)
+            if skip.get(path) != oid:
+                self.blob(path, oid, read, notes_ref)
 
     def history(self, target, candidate, notes_ref=False):
         require(git('rev-parse', '--is-shallow-repository').strip() == b'false')
@@ -213,13 +419,18 @@ class Guard:
         require(len(verified) == len(tagged) and set(verified) <= {b'blob', b'tree', b'commit', b'tag'})
         with self.objects() as read:
             for commit in commits:
-                self.check(read(commit, b'commit').split(b'\n\n', 1)[1], b'<commit>', commit, True)
-                items = iter(zitems(git('diff-tree', '--no-commit-id', '-r', '-m', '--root', '--raw', '--no-abbrev',
-                                        '--no-renames', '--diff-filter=ACMT', '-z', commit)))
-                for meta in items:
-                    _, mode, _, oid, _ = meta.split()
-                    require(mode in MODES)
-                    self.blob(next(items), oid, read, notes_ref)
+                self.check(read(commit, b'commit').split(b'\n\n', 1)[1], b'<commit>', commit, True, memo=b'message')
+            changes = subprocess.check_output(['git', 'diff-tree', '--stdin', '-r', '-m', '--root', '--raw', '--no-abbrev',
+                                               '--no-renames', '--diff-filter=ACMT', '-z'], input=b''.join(c + b'\n' for c in commits),
+                                              stderr=subprocess.DEVNULL, env=ENV)
+            items = iter(zitems(changes))
+            for meta in items:
+                if not meta.startswith(b':'):
+                    require(meta in commits)
+                    continue
+                _, mode, _, oid, _ = meta.split()
+                require(mode in MODES)
+                self.blob(next(items), oid, read, notes_ref)
             self.commit_tree(tip, read, notes_ref)
             tags = git('for-each-ref', '--format=%(objectname) %(objecttype)', 'refs/tags').splitlines()
             direct = resolve(candidate, '^{}')
@@ -240,13 +451,15 @@ class Guard:
                 if oid in tagged:
                     for tag, name, message in chain:
                         self.check(name, b'<tag-name>', message=True)
-                        self.check(message, b'<tag>', tag, True)
+                        self.check(message, b'<tag>', tag, True, memo=b'message')
                         tagged.add(tag)
             for ref in git('for-each-ref', '--format=%(refname)', 'refs/notes').splitlines():
                 for row in git('notes', b'--ref=' + ref, 'list').splitlines():
                     note, obj = row.split()
                     if obj in tagged:
                         self.blob(b'<note>/' + obj, note, read, True)
+        if not notes_ref:
+            self.admit_tree(git('rev-parse', '--verify', tip + b'^{tree}').strip())
 
 
 def main():
@@ -271,12 +484,18 @@ def main():
     setting = subprocess.run(['git', 'config', '--get-all', 'ttest.privateGuard'], capture_output=True, env=ENV)
     require(setting.returncode == 1 or setting.returncode == 0 and setting.stdout.splitlines() == [b'required'])
     try:
-        config = read_config()
+        source = private_bytes(CONFIG, 4096)
     except FileNotFoundError:
         require(setting.stdout.strip() != b'required')
         print('private guard: no values held', file=sys.stderr)
         return 0
-    guard = Guard(config, private_receipts(CONFIG.with_name('guard-receipts.json')), args.scope)
+    config = parse_config(source)
+    raw_receipts = optional_bytes(RECEIPTS, 32768)
+    receipts = private_receipts(raw_receipts)
+    cache = None
+    if args.scope in ('staged', 'merge', 'range', 'tree', 'pages'):
+        cache = AdmissionCache(CONFIG.with_name('cache'), context_key(source, raw_receipts, SOURCES))
+    guard = Guard(config, receipts, args.scope, cache)
     if args.scope in ('staged', 'merge'):
         guard.staged()
         if args.scope == 'merge':
@@ -294,6 +513,8 @@ def main():
             guard.check(os.fsencode(name), b'<ref>', message=True)
     elif args.scope == 'range':
         guard.history(args.target, args.candidate, args.notes)
+    if cache is not None:
+        cache.save()
     return int(bool(guard.count))
 
 

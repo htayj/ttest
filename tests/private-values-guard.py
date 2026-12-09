@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import ipaddress
 import json
@@ -10,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -246,7 +248,26 @@ def run_matrix(config, t1, t2):
         guard.covered(b'<message>')
 
 
-def differential_controls(config):
+class Counting(Guard):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.reads = []
+        self.worked = []
+
+    @contextlib.contextmanager
+    def objects(self):
+        with super().objects() as read:
+            def counted(oid, kind):
+                self.reads.append(kind)
+                return read(oid, kind)
+            yield counted
+
+    def workfile(self, path, parent, name):
+        self.worked.append(path)
+        super().workfile(path, parent, name)
+
+
+def differential_controls(config, store):
     git('init', '-qb', 'master'); git('config', 'user.name', 'fixture'); git('config', 'user.email', 'fixture@invalid')
     git('config', 'core.hooksPath', '/dev/null')
     net = octal(config['subnet'], 255)
@@ -255,11 +276,19 @@ def differential_controls(config):
     git('checkout', '-qb', 'topic')
     path = Path('site/subnet'); path.parent.mkdir(); path.write_bytes(inherited)
     git('add', '.'); git('commit', '-qm', 'baseline'); base = git('rev-parse', 'HEAD').decode()
+    key = api['context_key'](json.dumps(config).encode(), None, api['SOURCES'])
     def count(scope, action):
-        guard = Guard(config, set(), scope)
-        with contextlib.redirect_stderr(io.StringIO()):
-            action(guard)
-        return guard.count
+        results = []
+        for cached in (False, True, True):
+            cache = api['AdmissionCache'](store, key) if cached else None
+            guard = Guard(config, set(), scope, cache)
+            with contextlib.redirect_stderr(io.StringIO()):
+                action(guard)
+            if cache:
+                cache.save()
+            results.append(guard.count)
+        assert len(set(results)) == 1, (scope, results)
+        return results[0]
     def pages(guard):
         guard.base_tree(base + ':site'); guard.tree('site')
     def checks(staged, page, tree):
@@ -284,11 +313,242 @@ def differential_controls(config):
     absolute = b'\n'.join((config['bridge_ip'].encode(), config['usim_address'].encode(),
                            config['subnet'].encode(), str(config['usim_port']).encode(),
                            b', '.join(str(v).encode() for v in divmod(octal(config['usim_address'], 65535), 256))))
-    path.write_bytes(absolute); new.unlink(); git('add', '-A'); git('commit', '-qm', 'absolute fixture')
-    base = git('rev-parse', 'HEAD').decode()
+    path.write_bytes(absolute); new.unlink(); git('add', '-A')
     assert count('staged', lambda g: g.staged()) >= 10
+    assert count('merge', lambda g: g.staged()) >= 10
+    git('commit', '-qm', 'absolute fixture')
+    previous, base = tip, git('rev-parse', 'HEAD').decode()
+    assert count('staged', lambda g: g.staged()) >= 10
+    assert count('merge', lambda g: g.staged()) >= 10
     assert count('pages', pages) >= 5
+    assert count('tree', lambda g: g.tree('site')) >= 5
     assert count('range', lambda g: g.history(base, base)) >= 5
+    assert count('range', lambda g: g.history(previous, base)) >= 5
+    assert count('range', lambda g: g.history('-', base)) >= 5
+
+
+def incremental_controls(config, work):
+    git('init', '-qb', 'master'); git('config', 'user.name', 'fixture'); git('config', 'user.email', 'fixture@invalid')
+    git('config', 'core.hooksPath', '/dev/null')
+    AdmissionCache, context_key, sources = api['AdmissionCache'], api['context_key'], api['SOURCES']
+    store = work/'admissions'
+    marker = '-'.join(['cache', 'marker', 'fixture'])
+    other = {**config, 'names': [*config['names'], marker]}
+    net = octal(config['subnet'], 255)
+    port = str(config['usim_port']).encode()
+    inherited = b'\n'.join(sorted({representation(net, base).encode() for base in range(2, 37)}))
+    protected = b'\n'.join((config['bridge_ip'].encode(), config['usim_address'].encode(), port))
+    copies = work/'sources'; copies.mkdir()
+    for source in sources:
+        shutil.copy(source, copies)
+    mutated = [copies/source.name for source in sources]
+    mutated[1].write_bytes(mutated[1].read_bytes() + b'\n')
+    def key(cfg=config, receipts=None, source=sources):
+        return context_key(json.dumps(cfg).encode(), receipts, source)
+    last = []
+    def run(action=lambda g: g.staged(), cfg=config, receipts=None, source=sources, save=True, scope='staged'):
+        cache = AdmissionCache(store, key(cfg, receipts, source))
+        guard = Counting(cfg, api['private_receipts'](receipts), scope, cache)
+        with contextlib.redirect_stderr(io.StringIO()):
+            action(guard)
+        if save:
+            cache.save()
+        last[:] = [guard]
+        return guard.count, guard.reads.count(b'blob')
+    notes = [Path(f'docs/note-{i}') for i in range(12)]
+    notes[0].parent.mkdir()
+    for i, note in enumerate(notes):
+        note.write_bytes(b'plain %d\n' % i)
+    notes[0].write_bytes(b'plain\n' + marker.encode() + b'\n')
+    Path('docs', marker).write_bytes(b'plain\n')
+    subnet = Path('site/subnet'); subnet.parent.mkdir(); subnet.write_bytes(inherited)
+    Path('protected').write_bytes(protected)
+    git('add', '-A'); git('commit', '-qm', 'baseline')
+    total = len(git('ls-files').splitlines())
+    n = len(inherited.splitlines())
+    cold = run()
+    assert cold[0] >= 3 and cold[1] == total, cold
+    assert run() == (cold[0], 1)
+    assert run(scope='merge') == (cold[0], 1)
+    git('mv', 'protected', 'renamed-protected')
+    assert run() == (cold[0], 1)
+    git('rm', '-qf', 'renamed-protected')
+    assert run() == (0, 0)
+    git('commit', '-qm', 'drop protected'); total -= 1
+    assert run() == (0, 0) and not last[0].worked
+    notes[3].write_bytes(b'plain\n' + port + b'\n'); git('add', notes[3])
+    hit = run()
+    assert hit[0] >= 1 and hit[1] == 1 and run() == hit
+    notes[3].write_bytes(b'plain 3\n'); git('add', notes[3])
+    assert run() == (0, 0)
+    subnet.write_bytes(inherited + b'\n' + str(net).encode()); git('add', subnet)
+    assert run() == (2*(n+1), 1)
+    subnet.write_bytes(inherited); git('add', subnet)
+    assert run() == (0, 0)
+    git('mv', subnet, 'site/moved-subnet')
+    assert run() == (2*n, 1)
+    git('mv', 'site/moved-subnet', subnet)
+    assert run() == (0, 0)
+    before = git('rev-parse', 'HEAD').decode()
+    notes[4].write_bytes(b'plain 4 changed\n'); git('add', notes[4])
+    assert run() == (0, 1)
+    git('commit', '-qm', 'one file'); after = git('rev-parse', 'HEAD').decode()
+    assert run(lambda g: g.history(before, after), scope='range') == (0, 0)
+    history = run(lambda g: g.history('-', after), scope='range')
+    again = run(lambda g: g.history('-', after), scope='range')
+    assert history[0] >= 3 and history[1] <= 3 and again == history, (history, again)
+    Path('pushed').write_bytes(protected); git('add', 'pushed'); git('commit', '-qm', 'unguarded')
+    unguarded = git('rev-parse', 'HEAD').decode()
+    for target in (after, '-'):
+        refused = run(lambda g: g.history(target, unguarded), scope='range')
+        assert refused[0] >= 3 and refused[1] >= 1, refused
+        assert run(lambda g: g.history(target, unguarded), scope='range') == refused
+    git('reset', '-q', '--hard', after)
+    switched = run(cfg=other)
+    assert switched[0] >= 2 and switched[1] == total, switched
+    assert run(cfg=other) == (switched[0], 1)
+    assert run() == (0, 0)
+    receipt = dict(oid='a' * 40, path='docs/note-1', field='coincidence: synthetic fixture', reviewer='tester')
+    first = json.dumps([receipt]).encode()
+    second = json.dumps([{**receipt, 'reviewer': 'another tester'}]).encode()
+    assert len({key(), key(receipts=first), key(receipts=second), key(receipts=b'[]')}) == 4
+    assert run(receipts=first) == (0, total)
+    assert run(receipts=first) == (0, 0)
+    assert run(receipts=second, save=False) == (0, total)
+    assert run(source=mutated, save=False) == (0, total)
+    file = AdmissionCache(store, key()).file
+    pristine = file.read_bytes()
+    header = len(AdmissionCache.MAGIC) + 32
+    body, seal = pristine[:-32], pristine[-32:]
+    entries = [body[i:i + 32] for i in range(header, len(body), 32)]
+    assert entries and seal == AdmissionCache(store, key()).seal(body)
+    def corrupt(mutation, reads=total):
+        file.unlink(missing_ok=True); file.write_bytes(pristine); file.chmod(0o600)
+        mutation()
+        assert run(save=False) == (0, reads), mutation
+    def rewrite(data):
+        return lambda: file.write_bytes(data)
+    flipped = body[:header] + b''.join(bytes([e[0] ^ 1]) + e[1:] for e in entries) + seal
+    foreign = AdmissionCache(store, key(other))
+    for data in (pristine[:-1], pristine + b'\0', pristine[:header - 1] + bytes([pristine[header - 1] ^ 1]) + pristine[header:],
+                 pristine.replace(b'admissions 3', b'admissions 4'), b'', pristine[:header], body, flipped,
+                 pristine + b'\0' * 32, pristine + entries[0], body + entries[0] + seal, body[:-32] + seal,
+                 body + bytes(32), body + foreign.seal(body), body + entries[0] + foreign.seal(body + entries[0])):
+        corrupt(rewrite(data))
+    corrupt(lambda: None, 0)
+    corrupt(lambda: file.chmod(0o644))
+    corrupt(lambda: os.link(file, work/'second-link'))
+    (work/'second-link').unlink()
+    target = work/'elsewhere'; target.write_bytes(pristine); target.chmod(0o600)
+    corrupt(lambda: (file.unlink(), file.symlink_to(target)))
+    store.chmod(0o755)
+    corrupt(lambda: None)
+    store.chmod(0o700)
+    file.unlink(); file.write_bytes(pristine); file.chmod(0o600)
+    forged = foreign.file
+    genuine = forged.read_bytes()
+    oid = git('rev-parse', 'HEAD:docs/note-0')
+    path = b'docs/note-0'
+    valid_elsewhere = AdmissionCache(store, key()).tag(b'blob', oid, path)
+    unkeyed = hashlib.sha256(b'blob\0' + oid + b'\0' + path).digest()
+    for data in (genuine, pristine, genuine[:header] + pristine[header:], genuine[:-32] + valid_elsewhere + unkeyed + genuine[-32:],
+                 genuine + valid_elsewhere):
+        forged.write_bytes(data); forged.chmod(0o600)
+        assert run(cfg=other, save=False) == (switched[0], 1 if data == genuine else total)
+    forged.write_bytes(genuine)
+    clean = notes[5]
+    clean.write_bytes(protected)
+    assert run()[0] >= 3
+    for flag in ('--assume-unchanged', '--skip-worktree'):
+        git('update-index', flag, clean)
+        assert run()[0] >= 3, flag
+        git('update-index', flag.replace('--', '--no-', 1), clean)
+    clean.write_bytes(b'plain 5\n'); os.utime(clean, (946684800, 946684800)); git('update-index', '--refresh')
+    git('config', 'core.trustCtime', 'false'); git('config', 'core.checkStat', 'minimal')
+    time.sleep(1.1)
+    clean.write_bytes(port.ljust(7) + b'\n'); os.utime(clean, (946684800, 946684800))
+    assert not git('diff-files', '--name-only')
+    assert run()[0] >= 1
+    git('config', '--unset', 'core.trustCtime'); git('config', '--unset', 'core.checkStat')
+    clean.write_bytes(b'plain 5\n')
+    assert run() == (0, 0)
+    conversion_controls(run, last, port, total)
+    ancestor_controls(run, inherited, n)
+    notes_controls(run, net)
+    assert sorted(f.stat().st_mode & 0o777 for f in store.iterdir()) == [0o600] * len(list(store.iterdir()))
+    assert store.stat().st_mode & 0o777 == 0o700
+
+
+def conversion_controls(run, last, port, total):
+    attributes = Path(git('rev-parse', '--git-path', 'info/attributes').decode())
+    attributes.parent.mkdir(exist_ok=True)
+    for name, committed, hidden, rule in [('filtered', b'plain\n', b'plain\n' + port + b'\n', b'filter=strip'),
+                                          ('expanded', b'plain\n$Id$\n', b'plain\n$Id: ' + port + b' $\n', b'ident')]:
+        note = Path(name); note.write_bytes(committed); git('add', note); git('commit', '-qm', name)
+        assert run() == (0, 1)
+        git('config', 'filter.strip.clean', f"sed '/{port.decode()}/d'"); git('config', 'filter.strip.smudge', 'cat')
+        attributes.write_bytes(name.encode() + b' ' + rule + b'\n')
+        note.write_bytes(hidden); git('add', note)
+        assert git('rev-parse', ':' + name) == git('rev-parse', 'HEAD:' + name) and not git('diff-files', '--name-only'), name
+        for _ in range(2):
+            assert run()[0] >= 1 and last[0].worked == [note.name.encode()], name
+        note.write_bytes(committed); git('add', note); attributes.write_bytes(b'')
+        assert run() == (0, 0) and not last[0].worked
+    total += 2
+    for setting in [('core.autocrlf', 'true'), ('core.autocrlf', 'input')]:
+        git('config', *setting)
+        assert run() == (0, 0) and len(last[0].worked) == total, setting
+        git('config', '--unset', setting[0])
+    git('config', 'core.autocrlf', 'false')
+    assert run() == (0, 0) and not last[0].worked
+    git('config', '--unset', 'core.autocrlf')
+    for rule in (b'* text=auto', b'* -text', b'* eol=lf', b'* crlf', b'* working-tree-encoding=UTF-8', b'* filter=absent'):
+        attributes.write_bytes(rule + b'\n')
+        assert run() == (0, 0) and len(last[0].worked) == total, rule
+    attributes.write_bytes(b'')
+    assert run() == (0, 0) and not last[0].worked
+
+
+def ancestor_controls(run, inherited, n):
+    subnet = Path('site/subnet')
+    admitted = git('rev-parse', 'HEAD').decode()
+    assert run() == (0, 0)
+    Path('docs/note-6').write_bytes(b'plain 6 changed\n'); git('add', 'docs/note-6'); git('commit', '-qm', 'unguarded edit')
+    assert run() == (0, 1)
+    assert run() == (0, 0)
+    git('reset', '-q', '--hard', admitted)
+    subnet.write_bytes(b'plain\n'); git('add', subnet); git('commit', '-qm', 'unguarded subnet removal')
+    git('restore', '--source', admitted, '--staged', '--worktree', subnet)
+    assert git('rev-parse', ':site/subnet') == git('rev-parse', admitted + ':site/subnet')
+    assert run() == (2*n, 1)
+    git('reset', '-q', '--hard', admitted)
+    assert run() == (0, 0)
+    guard = Guard(validate(configuration()), set(), 'staged')
+    Path('tool').write_bytes(b'#!/bin/sh\n'); Path('tool').chmod(0o755)
+    Path('docs.txt').write_bytes(b'x'); Path('docs link').symlink_to('docs.txt')
+    git('add', '-A')
+    rows = []
+    for entry in api['zitems'](git('ls-files', '-z', '--stage')):
+        meta, path = entry.split(b'\t', 1)
+        mode, oid, _ = meta.split()
+        rows.append((path, mode, oid))
+    assert guard.tree_id(rows) == guard.tree_id(rows[::-1]) == git('write-tree')
+    git('reset', '-q', '--hard', admitted)
+
+
+def notes_controls(run, net):
+    clean = git('hash-object', '-w', '--stdin', data=b'plain\n')
+    distant = git('hash-object', '-w', '--stdin', data=b'chaos\n' + b'z\n' * 9 + str(net).encode() + b'\n')
+    tree = git('mktree', data=b'100644 blob ' + distant + b'\tnote\n')
+    regular = git('commit-tree', tree, '-m', 'regular').decode()
+    assert run(lambda g: g.history('-', regular), scope='range') == (0, 1)
+    assert run(lambda g: g.history('-', regular), scope='range') == (0, 0)
+    base = git('commit-tree', tree, '-m', 'notes base').decode()
+    grown = git('mktree', data=b'100644 blob ' + distant + b'\tnote\n100644 blob ' + clean + b'\tother\n')
+    tip = git('commit-tree', grown, '-p', base, '-m', 'notes tip').decode()
+    assert run(lambda g: g.history(base, tip), scope='range') == (0, 1)
+    refused = run(lambda g: g.history(base, tip, True), scope='range')
+    assert refused[0] >= 1 and refused[1] >= 1, refused
 
 
 def candidate_control(config):
@@ -333,6 +593,15 @@ def settings_controls(home, repo, config):
             result = call(args)
             assert result.returncode and b'could not verify' in result.stderr, (args, result)
     path.write_text(json.dumps(config)); path.chmod(0o600)
+    marker = '-'.join(['cached', 'cli', 'fixture'])
+    cached = repo/'cache-tree'; cached.mkdir(); (cached/'note').write_text(marker + '\n')
+    assert call(['tree', str(cached)]).returncode == 0
+    store = path.with_name('cache')
+    assert store.stat().st_mode & 0o777 == 0o700 and [f.stat().st_mode & 0o777 for f in store.iterdir()] == [0o600]
+    path.write_text(json.dumps({**config, 'names': [*config['names'], marker]}))
+    result = call(['tree', str(cached)])
+    assert result.returncode == 1 and b'tier=1' in result.stderr and marker.encode() not in result.stderr, result
+    path.write_text(json.dumps(config))
     value = config['bridge_ip'].encode(); dest = Path('test-message'); dest.write_bytes(value)
     result = call(['message', str(dest)])
     assert result.returncode and value not in result.stderr and b'tier=1' in result.stderr
@@ -422,7 +691,7 @@ def audit(revision):
     config = read_config()
     tip = git('rev-parse', '--verify', '--end-of-options', revision + '^{commit}').decode()
     tree = git('rev-parse', tip + '^{tree}').decode()
-    receipts = api['private_receipts'](CONFIG.with_name('guard-receipts.json'))
+    receipts = api['private_receipts'](api['optional_bytes'](api['RECEIPTS'], 32768))
     guard = Guard(config, receipts, 'range')
     candidate = Guard(config, receipts, 'tree')
     with open(os.devnull, 'w') as sink, contextlib.redirect_stderr(sink):
@@ -475,7 +744,9 @@ def main():
         run_matrix(config, t1, t2)
         settings_controls(work/'home', repo, config)
         diff = work/'diff'; diff.mkdir(); os.chdir(diff)
-        differential_controls(config)
+        differential_controls(config, work/'diff-admissions')
+        incremental = work/'incremental'; incremental.mkdir(); os.chdir(incremental)
+        incremental_controls(config, work)
         candidate = work/'candidate'; candidate.mkdir(); os.chdir(candidate)
         if '--candidate' in sys.argv or not (ROOT/'.git').exists():
             candidate_control(config)
