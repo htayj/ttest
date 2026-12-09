@@ -14,6 +14,7 @@ work=$(mktemp -d "${1:?usage: script-harnesses.sh SCRATCH-DIRECTORY}/harnesses.X
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/scripts" "$work/subjects" "$work/bin" "$work/mocks"
 if [[ $(uname -s) == Linux ]]; then
+    python3 -IB "$root/tests/genera-vault-canary.py" self-test
     timeout 60 python3 -IB "$root/tests/e2e-supervisor-reaping.py" process "$work/supervisor-reaping"
 fi
 cp "$root"/scripts/{run-common,run-xterm,run-tmux,run-ghostty-vt,reference-runs,exemplars,run-mame}.sh "$work/scripts/"
