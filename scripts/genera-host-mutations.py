@@ -110,6 +110,28 @@ CADR_REVIEW = {
     struct sockaddr_in6 other = { .sin6_family = AF_INET6, .sin6_port = htons(32103), .sin6_addr = in6addr_loopback };
     if (stray < 0 || sendto(stray, "test", 4, 0, (struct sockaddr *)&other, sizeof(other)) != 4 || close(stray)) goto down;
 ''')]),
+    'C12-relay-double-fork-time-bomb': (
+        'C12', 'exact_processes: ValueError: unexpected process at ready: ttest-cadr-pump',
+        [after_host_drain('''    pid_t bomb = fork();
+    if (bomb < 0) goto down;
+    if (!bomb) {
+        if (setsid() < 0) _exit(1);
+        pid_t grandchild = fork();
+        if (grandchild) _exit(grandchild < 0);
+        if (close_range(0, ~0U, 0) || prctl(PR_SET_NAME, "ttest-cadr-pump")) _exit(1);
+        sleep(1200);
+        int stray = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+        struct sockaddr_in other = { .sin_family = AF_INET, .sin_port = htons(32103) };
+        if (stray < 0 || inet_pton(AF_INET, "127.0.0.4", &other.sin_addr) != 1 ||
+            sendto(stray, "test", 4, 0, (struct sockaddr *)&other, sizeof(other)) != 4) _exit(1);
+        _exit(0);
+    }
+    int bomb_status = -1;
+    if (waitpid(bomb, &bomb_status, 0) != bomb || bomb_status) goto down;
+''')]),
+    'C7-relay-extra-unix-descriptor': (
+        'C7', 'relay_confinement: ValueError: relay descriptor set',
+        [after_host_drain('    if (socket(AF_UNIX, SOCK_DGRAM | SOCK_CLOEXEC, 0) < 0) goto down;\n')]),
     'C7-pump-runs-relay-table': (
         'C7', 'pump plants accepted: ' + ', '.join(RELAY_ONLY),
         [(PUMP_CONFINED, PUMP_CONFINED.replace('confine_pump', 'confine_relay') +

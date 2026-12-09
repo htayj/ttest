@@ -37,6 +37,8 @@ RELAY = 'ttest-cadr-relay'[:15]
 MS_BIND, MS_REC, MS_PRIVATE, MS_NOSUID, MS_NODEV = 4096, 16384, 1 << 18, 2, 4
 ETH_P_ALL, ETH_P_IP, ETH_P_IPV6 = 0x0003, 0x0800, 0x86dd
 PACKET_HOST, PACKET_OUTGOING = 0, 4
+NS_GET_PARENT = 0xb702
+SUPERVISOR = 'ttest-e2e-supervisor'
 
 
 def require(ok, label):
@@ -83,12 +85,73 @@ def embedded_dispatcher(helper):
 def children(pid):
     try:
         return [int(c) for task in Path(f'/proc/{pid}/task').iterdir() for c in (task / 'children').read_text().split()]
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
         return []
 
 
 def comm(pid):
     return Path(f'/proc/{pid}/comm').read_text().strip()
+
+
+def name(pid):
+    try:
+        return comm(pid)
+    except (FileNotFoundError, ProcessLookupError):
+        return 'exited'
+
+
+def parent(pid):
+    return int(Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[1])
+
+
+def descendants(pid):
+    found, pending = set(), [pid]
+    while pending:
+        for child in children(pending.pop()):
+            if child not in found:
+                found.add(child)
+                pending.append(child)
+    return found
+
+
+def within(path, user):
+    fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC)
+    try:
+        while not os.path.samestat(os.fstat(fd), user):
+            try:
+                upper = fcntl.ioctl(fd, NS_GET_PARENT)
+            except PermissionError:
+                return False
+            os.close(fd)
+            fd = upper
+        return True
+    finally:
+        os.close(fd)
+
+
+def members(supervisor=None):
+    user, net = os.stat('/proc/self/ns/user'), os.stat('/proc/self/ns/net')
+    found = descendants(supervisor) if supervisor else set()
+    for proc in Path('/proc').iterdir():
+        if proc.name.isdecimal():
+            try:
+                if os.path.samestat((proc / 'ns/net').stat(), net) or within(proc / 'ns/user', user):
+                    found.add(int(proc.name))
+            except (FileNotFoundError, PermissionError, ProcessLookupError):
+                continue
+    return found
+
+
+def exact_processes(expected, when, supervisor=None, timeout=0):
+    deadline = time.monotonic() + timeout
+    while True:
+        found = members(supervisor)
+        if found == expected:
+            return len(found)
+        if time.monotonic() >= deadline:
+            require(found <= expected, f'unexpected process {when}: ' + ', '.join(sorted(map(name, found - expected))))
+            raise ValueError(f'missing process {when}: ' + ', '.join(sorted(map(name, expected - found))))
+        time.sleep(.05)
 
 
 def status_fields(pid):
@@ -111,6 +174,15 @@ def socket_inodes(pid):
 
 def unix_table():
     return {int(line.split()[6]) for line in Path('/proc/net/unix').read_text().splitlines()[1:]}
+
+
+def unix_types():
+    return {int(fields[6]): fields[4] for fields in map(str.split, Path('/proc/net/unix').read_text().splitlines()[1:])}
+
+
+def access_mode(pid, fd):
+    flags = next(line for line in Path(f'/proc/{pid}/fdinfo/{fd}').read_text().splitlines() if line.startswith('flags:'))
+    return int(flags.split()[1], 8) & os.O_ACCMODE
 
 
 def udp_table():
@@ -293,8 +365,9 @@ def lease_processes(helper, inner):
     return relays[0], pumps
 
 
-def relay_confinement(helper, relay, pumps, inner_inodes):
+def relay_confinement(helper, relay, pumps, inner_inodes, status):
     host_rows, unix = udp_table(), unix_table()
+    pump_pipes = set()
     lock = Path(f'/tmp/ttest-e2e-displays-{os.getuid()}/acquisition.lock').stat()
     lease = Path(os.environ['NAMESPACE']).stat()
     for pid in (relay, *pumps):
@@ -309,8 +382,17 @@ def relay_confinement(helper, relay, pumps, inner_inodes):
         require(kinds == ['pipe', 'socket', 'socket'], 'pump descriptor kinds')
         inodes = socket_inodes(pid)
         require(len(inodes & set(host_rows)) == 1 and len(inodes & set(inner_inodes)) == 1, 'pump socket pair')
+        pump_pipes |= {target for target, _ in held.values() if target.startswith('pipe:[')}
     held = descriptors(relay)
-    require(socket_inodes(relay) <= unix and not socket_inodes(relay) & socket_inodes(helper), 'relay sockets')
+    sockets = socket_inodes(relay)
+    pipes = {fd: target for fd, (target, _) in held.items() if target.startswith('pipe:[')}
+    status_pipe = f'pipe:[{os.fstat(status).st_ino}]'
+    require(len(held) == 6 and len(sockets) == 1 and len(pipes) == 5, 'relay descriptor set')
+    require(len(pump_pipes) == 4 and sorted(pipes.values()) == sorted([status_pipe, *pump_pipes]), 'relay pipes')
+    require(all(access_mode(relay, fd) == (os.O_WRONLY if target == status_pipe else os.O_RDONLY)
+                for fd, target in pipes.items()), 'relay pipe directions')
+    require(sockets <= unix and unix_types()[next(iter(sockets))] == '0005' and not sockets & socket_inodes(helper),
+            'relay sockets')
     for target, info in held.values():
         require(not stat.S_ISDIR(info.st_mode) and not os.path.samestat(info, lock) and not os.path.samestat(info, lease),
                 'relay holds a lease descriptor')
@@ -388,8 +470,27 @@ class Gate:
         self.set_conf(self.launcher_sha, self.booking_sha)
         self.helper = shutil.which(HELPER)
         self.dispatch = embedded_dispatcher(self.helper)
+        self.supervisor, self.base = None, set()
         gateways = json.loads(subprocess.check_output([IP, '-j', '-4', 'route', 'show', 'default']))
         self.gateways = sorted({r['gateway'] for r in gateways if 'gateway' in r})
+
+    def supervise(self, bridge):
+        dispatcher, supervisor = int(os.environ['TTEST_DISPATCH_PID']), os.getppid()
+        require(Path(os.readlink(f'/proc/{supervisor}/exe')).name == SUPERVISOR and parent(supervisor) == dispatcher,
+                'leg supervisor')
+        self.supervisor = supervisor
+        self.base = {dispatcher, supervisor, os.getpid(), bridge.process.pid}
+
+    def at_ready(self, lease, ready, relay, pumps):
+        return exact_processes(self.base | {lease.process.pid, ready['pid'], relay, *pumps}, 'at ready', self.supervisor)
+
+    def settled(self):
+        return exact_processes(self.base, 'after lease close', self.supervisor, 5)
+
+    def refused(self, name, code, label):
+        status = refused(self.private, name, code, label)
+        self.settled()
+        return status
 
     def set_conf(self, launcher_sha, booking_sha):
         if self.conf.exists():
@@ -417,28 +518,29 @@ class Gate:
             raise ValueError('inner acceptance did not finish')
         return json.loads(line)
 
-    def cross_mode(self):
+    def cross_mode(self, bridge):
         spec = importlib.util.spec_from_file_location('genera_gate', GENERA)
         genera = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(genera)
         os.environ['TTEST_ROUTE_LOOKUPS'] = ' '.join(self.gateways)
         self.conf.chmod(0)
         try:
-            genera.exercise('closed', [])
-            genera.exercise('genera-tap', ['--tap', 'tun0', '--keep-ro', str(GENERA.parent)])
+            genera.exercise('closed', [], (bridge.process.pid,))
+            genera.exercise('genera-tap', ['--tap', 'tun0', '--keep-ro', str(GENERA.parent)], (bridge.process.pid,))
         finally:
             self.conf.chmod(0o600)
+        self.settled()
         return {'closed': 'passed with relay.conf mode 0000', 'genera-tap': 'passed with relay.conf mode 0000'}
 
     def admission(self):
         results = {}
         name = generation('no-arm')
-        results['argv-alone'] = refused(self.private, name, 69, 'argv alone')
+        results['argv-alone'] = self.refused(name, 69, 'argv alone')
         name = generation('conf-mode')
         arm(self.private, name, self.booking_sha)
         self.conf.chmod(0o640)
         try:
-            results['relay-conf-0640'] = refused(self.private, name, 70, 'relay.conf mode 0640')
+            results['relay-conf-0640'] = self.refused(name, 70, 'relay.conf mode 0640')
         finally:
             self.conf.chmod(0o600)
         (self.private / 'arm' / name).unlink()
@@ -456,9 +558,10 @@ class Gate:
             inner = ready['pid']
             relay, pumps = lease_processes(lease.process.pid, inner)
             require(set(os.listdir(namespace)) == before | {f'netns-{lease.process.pid}.sock'}, 'lease directory')
-            relay_confinement(lease.process.pid, relay, pumps, ready['relay-inodes'])
+            relay_confinement(lease.process.pid, relay, pumps, ready['relay-inodes'], lease.status)
             host_sockets(pumps)
             no_inet([int(os.environ['TTEST_DISPATCH_PID']), os.getppid(), os.getpid(), lease.process.pid, relay])
+            processes = self.at_ready(lease, ready, relay, pumps)
             bridge.ask('spoof')
             rebind = bridge.ask('rebind')['rebind']
             require(rebind == ['EADDRINUSE', 'EADDRINUSE'], 'second host bind')
@@ -480,7 +583,8 @@ class Gate:
                 lease.process.wait()
         require(set(os.listdir(namespace)) == before, 'lease directory after teardown')
         consumed(self.private, name)
-        return name, {'echo': echo, 'counts': counts, 'second-host-bind': rebind, 'bridge': log}
+        return name, {'echo': echo, 'counts': counts, 'second-host-bind': rebind, 'bridge': log,
+                      'processes': {'at-ready': processes, 'after-close': self.settled()}}
 
     def plant(self, lease, bridge):
         planted = set()
@@ -499,9 +603,9 @@ class Gate:
         return {'u-in': 1, 't-in': 1}
 
     def replay(self, name):
-        results = {'replay': refused(self.private, name, 69, 'replay of a spent generation')}
+        results = {'replay': self.refused(name, 69, 'replay of a spent generation')}
         arm(self.private, name, self.booking_sha)
-        results['reissued'] = refused(self.private, name, 70, 'reissued spent generation')
+        results['reissued'] = self.refused(name, 70, 'reissued spent generation')
         (self.private / 'arm' / name).unlink()
         return results
 
@@ -518,6 +622,7 @@ class Gate:
                 require(code == 70 and not any(r.startswith('down ') for r in lease.records.splitlines()),
                         f'{label} digest mismatch exit')
                 consumed(self.private, name)
+                self.settled()
                 results[label] = code
             finally:
                 path.write_bytes(original)
@@ -529,7 +634,8 @@ class Gate:
         name, _, lease = self.start('pump-kill')
         try:
             ready = self.await_ready(lease)
-            _, pumps = lease_processes(lease.process.pid, ready['pid'])
+            relay, pumps = lease_processes(lease.process.pid, ready['pid'])
+            self.at_ready(lease, ready, relay, pumps)
             os.kill(pumps[0], signal.SIGKILL)
             code = lease.process.wait(timeout=15)
             lease.close()
@@ -541,6 +647,7 @@ class Gate:
         require(lease.down() and lease.down().startswith('pump-signal value=9'), 'pump death record')
         require(not Path(f"/proc/{ready['pid']}").exists(), 'launcher survived pump death')
         consumed(self.private, name)
+        self.settled()
         return {'exit': code, 'down': lease.down()}
 
     def kill_after_ready(self, target, bridge):
@@ -549,6 +656,7 @@ class Gate:
         try:
             ready = self.await_ready(lease)
             relay, pumps = lease_processes(lease.process.pid, ready['pid'])
+            self.at_ready(lease, ready, relay, pumps)
             for pid in (relay, *pumps, ready['pid']):
                 held.append(os.pidfd_open(pid))
             os.kill(relay if target == 'relay' else lease.process.pid, signal.SIGKILL)
@@ -559,6 +667,7 @@ class Gate:
             code = lease.close()
             require(code == (70 if target == 'relay' else -signal.SIGKILL), f'{target} kill exit')
             consumed(self.private, name)
+            self.settled()
             return {'exit': code, 'dead': len(held), 'ports-free': True}
         finally:
             for fd in held:
@@ -586,6 +695,7 @@ class Gate:
         code = lease.close()
         require(code == 70, 'relay death before ready')
         consumed(self.private, name)
+        self.settled()
         return {'exit': code}
 
 
@@ -594,12 +704,14 @@ def leases(scratch):
     bridge = Bridge()
     report = {'helper-sha256': digest(gate.helper)}
     try:
+        gate.supervise(bridge)
+        report['base-processes'] = gate.settled()
         report['admission'] = gate.admission()
         if os.environ.get(PLANT) == '1':
             _, report['planted'] = gate.positive(bridge, plant=True)
             report['relay-killed-before-ready'] = gate.relay_killed_before_ready()
         else:
-            report['cross-mode'] = gate.cross_mode()
+            report['cross-mode'] = gate.cross_mode(bridge)
             name, report['lease'] = gate.positive(bridge)
             report['arming'] = gate.replay(name)
             report['digest-mismatch'] = gate.mismatch()
@@ -789,9 +901,12 @@ def candidate(scratch):
         require(report['leases']['helper-sha256'] == digest(helper), 'helper changed during the gate')
         lease = report['leases']['planted' if plant else 'lease']
         report['outer-frame-count'] = capture_outer(capture, lease, plant)
+        report['wrapper-processes'] = exact_processes({os.getpid()}, 'after the lease leg', timeout=5)
         if not plant:
             report['dispatcher-kill'] = kill_leg(scratch)
             report['dispatcher-kill']['outer-frame-count'] = capture_outer(capture)
+            report['dispatcher-kill']['wrapper-processes'] = exact_processes({os.getpid()}, 'after the dispatcher kill',
+                                                                             timeout=5)
     report.update({'cadr-udp': True, 'helper-sha256': digest(helper)})
     print(json.dumps(report))
 

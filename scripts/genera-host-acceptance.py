@@ -11,6 +11,7 @@ import struct
 import stat
 import subprocess
 import sys
+import time
 
 
 HERE = Path(__file__).resolve()
@@ -20,6 +21,7 @@ CADR = HERE.with_name('cadr-host-acceptance.py')
 HELPER = 'ttest-e2e-netns'
 IP = '/run/current-system/sw/bin/ip'
 SIOCGSKNS = 0x894C
+SUPERVISOR = 'ttest-e2e-supervisor'
 KINDS = ((stat.S_ISDIR, 'directory'), (stat.S_ISREG, 'regular file'), (stat.S_ISSOCK, 'socket'),
          (stat.S_ISFIFO, 'pipe'), (stat.S_ISCHR, 'character device'), (stat.S_ISBLK, 'block device'),
          (stat.S_ISLNK, 'symlink'))
@@ -249,7 +251,41 @@ def no_relay(helper):
     require(not any(Path(f'/proc/{pid}/comm').read_text().startswith('ttest-cadr-') for pid in found), 'relay outside cadr-udp')
 
 
-def exercise(mode, options):
+def under(supervisor):
+    found, pending = set(), [supervisor]
+    while pending:
+        pid = pending.pop()
+        try:
+            kids = {int(c) for task in Path(f'/proc/{pid}/task').iterdir() for c in (task / 'children').read_text().split()}
+        except (FileNotFoundError, ProcessLookupError):
+            continue
+        pending.extend(kids - found)
+        found |= kids
+    return found
+
+
+def process_name(pid):
+    try:
+        return Path(f'/proc/{pid}/comm').read_text().strip()
+    except (FileNotFoundError, ProcessLookupError):
+        return 'exited'
+
+
+def supervised(expected, when, timeout=0):
+    supervisor = os.getppid()
+    require(Path(os.readlink(f'/proc/{supervisor}/exe')).name == SUPERVISOR, 'leg supervisor')
+    deadline = time.monotonic() + timeout
+    while True:
+        found = under(supervisor)
+        if found == expected:
+            return
+        if time.monotonic() >= deadline:
+            require(found <= expected, f'unexpected process {when}: ' + ', '.join(sorted(map(process_name, found - expected))))
+            raise ValueError(f'missing process {when}: ' + ', '.join(sorted(map(process_name, expected - found))))
+        time.sleep(.05)
+
+
+def exercise(mode, options, others=()):
     args = [HELPER, '--net-mode', mode, *options, '--', sys.executable, '-I', HERE, mode, 'attest']
     with open('/proc/self/ns/net', 'rb', buffering=0) as namespace:
         inner_in, request = os.pipe()
@@ -275,9 +311,11 @@ def exercise(mode, options):
                     require(ready.isdecimal(), 'inner acceptance did not finish')
                     host_attribution(int(ready), child.pid)
                     no_relay(child.pid)
+                    supervised({os.getpid(), child.pid, int(ready), *others}, 'at ready')
                     to_inner.write('done\n')
                     to_inner.flush()
                     require(child.wait(timeout=15) == 0, 'helper teardown')
+                    supervised({os.getpid(), *others}, 'after lease close', 5)
                 finally:
                     to_inner.close()
 
