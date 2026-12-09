@@ -132,6 +132,17 @@ def mutation_verdict_controls(mutations):
             code, why, out = mutations['gate'](None, '/nonexistent')
         assert mutations['rejected'](code, why, out, expected) is verdict, (status, stdout, stderr)
         assert mutations['accepted'](code, out, binary) is (status == 0 and stdout == success), (status, stdout)
+    sha = mutations['digest'](binary.read_bytes())
+    plain = json.dumps({'cadr-udp': True, 'helper-sha256': sha, 'leases': {'lease': {}}}) + '\n'
+    planted = json.dumps({'cadr-udp': True, 'helper-sha256': sha, 'leases': {'planted': {}}}) + '\n'
+    for status, stdout, plant, verdict in [(0, plain, False, True), (0, planted, True, True), (0, plain, True, False),
+                                           (0, planted, False, False), (1, plain, False, False),
+                                           (0, plain.replace(sha, '0' * 64), False, False),
+                                           (0, json.dumps({'cadr-udp': True, 'helper-sha256': sha}) + '\n', False, False)]:
+        result = subprocess.CompletedProcess([], status, stdout, '')
+        with patch('subprocess.run', return_value=result):
+            code, _, out = mutations['cadr_gate'](None, '/nonexistent', plant)
+        assert mutations['accepted_cadr'](code, out, binary, plant) is verdict, (status, stdout, plant)
 
 
 if __name__ == '__main__':

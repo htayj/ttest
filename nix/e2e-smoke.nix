@@ -49,6 +49,7 @@ in pkgs.runCommand "ttest-e2e-smoke" {
   with tempfile.TemporaryDirectory(dir=home):
       pass
   PY
+  "''${dispatch[@]}" python3 -IB tests/cadr-admission.py
   "''${dispatch[@]}" ttest-e2e-netns --probe-sandbox > sandbox-probe.json
   python3 -IB tests/netns-contract.py sandbox < sandbox-probe.json
   python3 -I tests/e2e-dispatch-kill.py controller "$TMPDIR/dispatch-kill"

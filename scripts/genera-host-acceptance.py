@@ -16,6 +16,7 @@ import sys
 HERE = Path(__file__).resolve()
 DISPATCH = HERE.with_name('e2e-dispatch.py')
 MUTATIONS = HERE.with_name('genera-host-mutations.py')
+CADR = HERE.with_name('cadr-host-acceptance.py')
 HELPER = 'ttest-e2e-netns'
 IP = '/run/current-system/sw/bin/ip'
 SIOCGSKNS = 0x894C
@@ -148,6 +149,7 @@ def inspect_inner(mode):
                 raise ValueError('closed permits low-port bind')
         return
     require(set(os.listdir('/sys/class/net')) == names, 'sysfs')
+    require(len(Path('/proc/net/udp').read_text().splitlines()) == 1, 'genera UDP table')
     require({link['ifname'] for link in json.loads(command(IP, '-j', 'link'))} == names, 'netlink')
     require(socket.gethostname() == 'genera-museum' and socket.gethostbyname(socket.gethostname()) == '10.0.0.1', 'hostname')
     require('hosts: files' in Path('/etc/nsswitch.conf').read_text().splitlines(), 'files-only lookup')
@@ -242,6 +244,11 @@ def host_attribution(inner, helper):
             require(not os.path.samestat(net, other), 'unexpected private namespace holder')
 
 
+def no_relay(helper):
+    found = [int(c) for task in Path(f'/proc/{helper}/task').iterdir() for c in (task / 'children').read_text().split()]
+    require(not any(Path(f'/proc/{pid}/comm').read_text().startswith('ttest-cadr-') for pid in found), 'relay outside cadr-udp')
+
+
 def exercise(mode, options):
     args = [HELPER, '--net-mode', mode, *options, '--', sys.executable, '-I', HERE, mode, 'attest']
     with open('/proc/self/ns/net', 'rb', buffering=0) as namespace:
@@ -267,6 +274,7 @@ def exercise(mode, options):
                     ready = from_inner.readline().strip()
                     require(ready.isdecimal(), 'inner acceptance did not finish')
                     host_attribution(int(ready), child.pid)
+                    no_relay(child.pid)
                     to_inner.write('done\n')
                     to_inner.flush()
                     require(child.wait(timeout=15) == 0, 'helper teardown')
@@ -305,9 +313,11 @@ def accept_candidate(directory):
                     'netns-controller', directory], check=True, stdout=subprocess.DEVNULL,
                    env=dict(os.environ, TTEST_SOCAT=socat))
     require((directory / 'netns-receipt.json').is_file(), 'missing closed S2 receipt')
+    cadr = json.loads(command(sys.executable, '-IB', CADR, '--candidate', directory / 'cadr'))
+    require(cadr['cadr-udp'] is True and cadr['helper-sha256'] == report['helper-sha256'], 'CADR leg')
     mutations = json.loads(command(sys.executable, '-IB', MUTATIONS, directory / 'mutations'))
     require(mutations['ok'] is True and mutations['production-sha256'] == report['helper-sha256'], 'mutation leg')
-    print(json.dumps(dict(report, **{'closed-s2': True, 'mutations': mutations})))
+    print(json.dumps(dict(report, **{'closed-s2': True, 'cadr-udp': cadr, 'mutations': mutations})))
 
 
 if __name__ == '__main__':

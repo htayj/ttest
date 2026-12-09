@@ -14,6 +14,7 @@ ROOT = HERE.parents[1]
 SOURCE = ROOT / 'scripts/e2e-netns.c'
 DISPATCH = ROOT / 'scripts/e2e-dispatch.py'
 GATE = ROOT / 'scripts/genera-host-acceptance.py'
+CADR = ROOT / 'scripts/cadr-host-acceptance.py'
 PACKAGE_CHECK = ROOT / 'nix/netns-binary-check.py'
 HELPER = 'ttest-e2e-netns'
 MASKS = '{ "/run", "/tmp", "/home", "/var", "/root", "/nix/var" }'
@@ -22,6 +23,9 @@ FRAME = re.compile(r'^  File "[^"]+", line \d+, in (\w+)$')
 EXCEPTION = re.compile(r'^[\w.]+(?:Error|Exception): .+$')
 EXTERNAL = ('autofs', 'nfs', 'nfs4', 'cifs', 'fuse.sshfs')
 HELD = 'TTEST_MUTANT_HELD_DIRECTORY'
+PLANT = 'TTEST_CADR_PLANT'
+CONNECT = '        connect(fd, (const struct sockaddr *)&c->bridge, sizeof(c->bridge)) ||\n'
+PAUSE = (CONNECT, '        raise(SIGSTOP) ||\n' + CONNECT)
 
 
 def unmask(listing, path):
@@ -29,7 +33,45 @@ def unmask(listing, path):
     return listing, '{ ' + ', '.join(e for e in entries if e != f'"{path}"') + ' }'
 
 
+def without_parent_signal(name):
+    anchor = f'prctl(PR_SET_NAME, "ttest-cadr-{name}") || '
+    return anchor + 'prctl(PR_SET_PDEATHSIG, SIGKILL) || ', anchor
+
+
+def loopback_witness(source_port, address, port):
+    anchor = '    why = "host-socket";\n'
+    return anchor, anchor + f'''    if (!c->synthetic) goto down;
+    int witness = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+    struct sockaddr_in local = {{ .sin_family = AF_INET, .sin_port = htons({source_port}),
+                                 .sin_addr.s_addr = htonl(INADDR_LOOPBACK) }};
+    struct sockaddr_in other = {{ .sin_family = AF_INET, .sin_port = htons({port}) }};
+    if (witness < 0 || setsockopt(witness, SOL_SOCKET, SO_BINDTODEVICE, "lo", 3) ||
+        inet_pton(AF_INET, "{address}", &other.sin_addr) != 1 ||
+        bind(witness, (struct sockaddr *)&local, sizeof(local)) ||
+        connect(witness, (struct sockaddr *)&other, sizeof(other)) || write(witness, "test", 4) != 4 ||
+        close(witness)) goto down;
+'''
+
+
+CADR_REVIEW = {
+    'C10-cadr-mask-removed': (
+        'C10', 'visible_tree: ValueError: missing private mount',
+        [('    if (masked_view(&c->keeps, uid, CADR_HOSTS)) return fail("cadr view");',
+          '    if (mount("fixture", "/var", "tmpfs", MS_NODEV | MS_NOSUID, "mode=0555") ||\n'
+          '        masked_view(&c->keeps, uid, CADR_HOSTS) || umount2("/var", MNT_DETACH)) return fail("cadr view");')]),
+    'C12-relay-no-parent-signal': (
+        'C12', 'kill_after_ready: ValueError: helper kill left live lease resources', [without_parent_signal('relay')]),
+    'C12-pump-no-parent-signal': (
+        'C12', 'kill_after_ready: ValueError: relay kill left live lease resources', [without_parent_signal('pump')]),
+    'C6-stray-from-host-port': (
+        'C6', 'capture_udp: ValueError: unexpected outer UDP datagram', [loopback_witness(32101, '127.0.0.4', 32103)]),
+    'C6-stray-fresh-port': (
+        'C6', 'capture_udp: ValueError: unexpected outer UDP datagram', [loopback_witness(0, '127.0.0.9', 9)]),
+}
+
+
 MUTANTS = {
+    **CADR_REVIEW,
     'L3-inherited-inet-socket': (
         'T6', 'check_inner_descriptors: ValueError: unexpected inner descriptor: socket',
         [('    pid_t helper = getpid();\n',
@@ -81,6 +123,42 @@ MUTANTS = {
     'V4-no-vault': (
         'V4', 'inspect_inner: ValueError: vault',
         [('    if (mount_vault(size)) return fail("vault");\n', '    (void)size;\n')]),
+    'C7-pump-allowlist-widened': (
+        'C7', 'binary: ValueError: binary pump seccomp filter differs from contract',
+        [('PUMP_ALLOW(exit), PUMP_ALLOW(exit_group)', 'PUMP_ALLOW(exit), PUMP_ALLOW(socket), PUMP_ALLOW(exit_group)')]),
+    'C7-pump-socket-after-seccomp': (
+        'C7', 'await_ready: ValueError: relay down: pump-signal value=31',
+        [('        close_except((int[]){ in, out, count }, 3) || confine_pump()) _exit(70);\n',
+          '        close_except((int[]){ in, out, count }, 3) || confine_pump()) _exit(70);\n'
+          '    syscall(SYS_socket, AF_INET, SOCK_DGRAM, 0);\n')]),
+    'C3-arm-not-consumed': (
+        'C3', 'consumed: ValueError: arm record not consumed',
+        [('renameat2(arm, c->generation, spent, c->generation, RENAME_NOREPLACE)',
+          'linkat(arm, c->generation, spent, c->generation, 0)')]),
+    'C2-relay-conf-mode-unchecked': (
+        'C2', 'refused: ValueError: relay.conf mode 0640 not refused',
+        [('(st->st_mode & 07777) == 0600 && ', '')]),
+    'C6-host-socket-unconnected': (
+        'C6', 'host_sockets: ValueError: host socket rows',
+        [(CONNECT, ''),
+         ('    struct sockaddr_in name, peer;\n    socklen_t name_length = sizeof(name), peer_length = sizeof(peer);\n',
+          '    struct sockaddr_in name;\n    socklen_t name_length = sizeof(name);\n'),
+         ('    if (!result && (getpeername(fd, (struct sockaddr *)&peer, &peer_length) ||\n'
+          '                    peer_length != sizeof(peer) || !same_address(&peer, &c->bridge))) {\n'
+          '        errno = ENOTCONN;\n        result = -1;\n    }\n', '')]),
+    'C9-extra-host-socket-inherited': (
+        'C9', 'check_descriptors: ValueError: unexpected inner descriptor: socket',
+        [('        if (socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, pair)) return fail("relay pair");\n',
+          '        if (socketpair(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0, pair)) return fail("relay pair");\n'
+          '        if (socket(AF_INET, SOCK_DGRAM, 0) < 0) return fail("relay pair");\n')]),
+    'C5-cadr-ipv6-on': (
+        'C5', 'check_network: ValueError: IPv6', [('    if (disable_ipv6()) return fail("ipv6");\n', '')]),
+    'K2-cadr-capabilities-kept': (
+        'K2', 'capabilities: ValueError: CapBnd',
+        [('    return drop_capabilities() ? fail("cadr capabilities") : 0;\n', '    return 0;\n')]),
+    'C6-planted-not-drained': (
+        'C6', 'status_counts: ValueError: status counts u-out',
+        [PAUSE, ('    if (drain(host[0], &drained[1]) || drain(host[1], &drained[3])) goto down;\n', '')], True),
 }
 
 
@@ -157,8 +235,8 @@ def build(directory, text, python, dispatch):
     subprocess.run([os.environ.get('CC', 'cc'), '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror',
                     f'-DTTEST_DISPATCH_PYTHON="{python}"', f'-DTTEST_DISPATCH_SCRIPT="{dispatch}"',
                     source, '-o', binary], check=True)
-    subprocess.run([sys.executable, '-IB', PACKAGE_CHECK, binary], check=True)
-    return binary
+    check = subprocess.run([sys.executable, '-IB', PACKAGE_CHECK, binary], capture_output=True, text=True)
+    return binary, check.returncode, reasons(check.stderr)
 
 
 def gate(bin_directory, held):
@@ -166,6 +244,14 @@ def gate(bin_directory, held):
     run = subprocess.run([sys.executable, '-I', DISPATCH, '--runners', '1', '--', sys.executable, '-IB', GATE],
                          capture_output=True, text=True, env=dict(os.environ, PATH=path, **{HELD: str(held)}),
                          timeout=900)
+    return run.returncode, reasons(run.stderr), run.stdout
+
+
+def cadr_gate(bin_directory, scratch, plant=False):
+    path = os.pathsep.join(filter(None, (str(bin_directory) if bin_directory else None, os.environ['PATH'])))
+    env = {k: v for k, v in os.environ.items() if k != PLANT}
+    run = subprocess.run([sys.executable, '-IB', CADR, '--candidate', scratch], capture_output=True, text=True,
+                         env=dict(env, PATH=path, **({PLANT: '1'} if plant else {})), timeout=900)
     return run.returncode, reasons(run.stderr), run.stdout
 
 
@@ -183,6 +269,13 @@ def accepted(status, stdout, binary):
     return (status == 0 and report is not None
             and all(report.get(k) is True for k in ('closed', 'genera-tap', 'host-unchanged'))
             and report.get('helper-sha256') == digest(binary.read_bytes()))
+
+
+def accepted_cadr(status, stdout, binary, plant=False):
+    report = report_of(stdout)
+    return (status == 0 and report is not None and report.get('cadr-udp') is True
+            and report.get('helper-sha256') == digest(binary.read_bytes())
+            and isinstance(report.get('leases'), dict) and ('planted' in report['leases']) is plant)
 
 
 def rejected(status, why, stdout, expected):
@@ -211,24 +304,44 @@ def main(scratch):
     try:
         status, why, stdout = gate(None, held)
         require(accepted(status, stdout, production), f'production helper rejected: {why}')
-        baseline = build(scratch / 'baseline', original, python, dispatch)
+        status, why, stdout = cadr_gate(None, scratch / 'production-cadr')
+        require(accepted_cadr(status, stdout, production), f'production helper rejected by the CADR leg: {why}')
+        baseline, status, why = build(scratch / 'baseline', original, python, dispatch)
+        require(status == 0, f'unmutated scratch build failed the package check: {why}')
         status, why, stdout = gate(baseline.parent, held)
         require(accepted(status, stdout, baseline), f'unmutated scratch build rejected: {why}')
+        status, why, stdout = cadr_gate(baseline.parent, scratch / 'baseline-cadr')
+        require(accepted_cadr(status, stdout, baseline), f'unmutated scratch build rejected by the CADR leg: {why}')
         results['baseline-sha256'] = digest(baseline.read_bytes())
-        for name, (row, expected, edits) in {**MUTANTS, **optional}.items():
+        paused, status, why = build(scratch / 'pause-control', mutate(original, [PAUSE]), python, dispatch)
+        require(status == 0, f'pause control failed the package check: {why}')
+        status, why, stdout = cadr_gate(paused.parent, scratch / 'pause-control-cadr', plant=True)
+        require(accepted_cadr(status, stdout, paused, plant=True), f'pause control rejected: {why}')
+        results['pause-control'] = {'binary-sha256': digest(paused.read_bytes()), 'report': report_of(stdout)}
+        for name, (row, expected, edits, *flags) in {**MUTANTS, **optional}.items():
+            plant = bool(flags and flags[0])
             text = mutate(original, edits)
             diff = ''.join(difflib.unified_diff(original.splitlines(True), text.splitlines(True),
                                                 'a/scripts/e2e-netns.c', f'b/scripts/e2e-netns.c ({name})'))
             (scratch / f'{name}.diff').write_text(diff)
-            mutant = build(scratch / name, text, python, dispatch)
-            status, why, stdout = gate(mutant.parent, held)
-            results['mutants'][name] = {'row': row, 'diff-sha256': digest(diff.encode()), 'diff': diff,
+            mutant, status, why = build(scratch / name, text, python, dispatch)
+            stdout, leg = '', 'package'
+            if status == 0:
+                status, why, stdout = gate(mutant.parent, held)
+                leg = 'a2'
+                if accepted(status, stdout, mutant):
+                    status, why, stdout = cadr_gate(mutant.parent, scratch / f'{name}-cadr', plant=plant)
+                    leg = 'cadr'
+            results['mutants'][name] = {'row': row, 'leg': leg, 'diff-sha256': digest(diff.encode()), 'diff': diff,
                                         'source-sha256': digest(text.encode()),
                                         'binary-sha256': digest(mutant.read_bytes()),
                                         'exit': status, 'expected': expected, 'reasons': why, 'stdout': stdout,
-                                        'rejected': rejected(status, why, stdout, expected)}
+                                        'rejected': rejected(status, why, stdout, expected) and
+                                                    (name not in CADR_REVIEW or leg == 'cadr')}
         status, why, stdout = gate(None, held)
         require(accepted(status, stdout, production), f'production helper rejected after mutants: {why}')
+        status, why, stdout = cadr_gate(None, scratch / 'production-cadr-after')
+        require(accepted_cadr(status, stdout, production), f'production helper rejected by the CADR leg after mutants: {why}')
     finally:
         for directory in scratch.glob('*/bin'):
             shutil.rmtree(directory)
