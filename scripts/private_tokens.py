@@ -12,14 +12,16 @@ CONTEXT_KEYS = (b'chaos', b'chudp', b'cadr', b'usim', b'lispm', b'subnet', b'bri
 
 def has_context(lower):
     return any(key in lower for key in CONTEXT_KEYS) and CONTEXT.search(lower)
-TOKEN = re.compile(rb'(?<![A-Za-z0-9_])(?:#(?:[0-9]+[rR]|[oOxXbB]))?[A-Za-z0-9_]+')
+TOKEN = re.compile(rb'(?<![A-Za-z0-9_])(?:#(?:[0-9]+[rR]|[oOxXbB])[+-]?)?[A-Za-z0-9_]+')
 DOTTED = re.compile(rb'(?<![.\w])(?:(?:[0-9]+\.){4}in-addr\.arpa|(?:[0-9A-Za-z]+\.)+[0-9A-Za-z]+)(?!\w|\.\w)', re.I | re.ASCII)
 FILE_QUAD = re.compile(rb'(?<![a-z0-9])(?<![0-9]\.)([0-9]+(?:\.[0-9]+){3})(?![a-z0-9]|\.[0-9]+(?:\W|_|$))', re.ASCII)
 MAPPED = re.compile(rb'(?<![\w:])(?:[0-9a-f]*:){2,}[0-9a-f.]+(?![\w:.])', re.I | re.ASCII)
 BOUNDARY = re.compile(rb'\\(?:[ntr]|x[0-9a-f]{2}|u[0-9a-f]{4})|%[0-9a-f]{2}|(?<![\w-])-[a-z](?=[0-9])')
 DECORATED = re.compile(rb'((?:0x[\da-f](?:_?[\da-f])*|0[ob]\d(?:_?\d)*|\d(?:_?\d)*))(?:[ul]+|[ui](?:8|16|32|64|size))?')
-RADIX = re.compile(rb'#([0-9]+)r([a-z0-9]+)$')
+RADIX = re.compile(rb'#([0-9]+)r[+-]?([a-z0-9]+)$')
+SIGNED = re.compile(rb'#(?:[0-9]+[rR]|[oOxXbB])[+-]')
 PREFIX = {b'#o': 8, b'0o': 8, b'#x': 16, b'0x': 16, b'#b': 2, b'0b': 2}
+BARE_RADICES = (2, 8, 10, 16)
 
 
 def number(digits, radix):
@@ -35,7 +37,7 @@ def number(digits, radix):
 @lru_cache(maxsize=4096)
 def decode(token):
     if token[:2] in PREFIX:
-        return {number(token[2:], PREFIX[token[:2]])}
+        return {number(token[2:].lstrip(b'+-'), PREFIX[token[:2]])}
     match = RADIX.fullmatch(token)
     if match:
         radix = number(match[1], 10)
@@ -60,6 +62,22 @@ def decimal_quad(fields):
         if all(v is not None and v <= 255 for v in octets):
             return bytes(octets)
     return None
+
+
+def ipv4_quad(fields):
+    if len(fields) != 4:
+        return False
+    if decimal_quad(fields) is not None:
+        return True
+    try:
+        socket.inet_aton(b'.'.join(fields).decode())
+    except (OSError, ValueError):
+        return False
+    return True
+
+
+def standalone(line, start, end):
+    return not re.fullmatch(rb'\w\.', line[max(0, start - 2):start]) and not re.fullmatch(rb'\.\w', line[end:end + 2])
 
 
 def encodings(n):
@@ -93,7 +111,7 @@ class Scanner:
         self.pairs = {(v >> 8, v & 255) for v in self.words} | {(v & 255, v >> 8) for v in self.words}
         self.bare = {}
         for n in self.all | self.ip_numbers | {byte for pair in self.pairs for byte in pair}:
-            for radix in range(2, 37):
+            for radix in BARE_RADICES:
                 digits = radix_digits(n, radix)
                 self.bare.setdefault(digits, set()).add(n)
                 if n in self.ip_numbers:
@@ -110,6 +128,7 @@ class Scanner:
                     continue
                 if ip in self.ips:
                     yield *m.span(), 1, 'ip'
+        quads = []
         if b'.' in line:
             spans = dict.fromkeys(m.span() for pattern in (DOTTED, FILE_QUAD) for m in pattern.finditer(line))
             for start, end in spans:
@@ -121,38 +140,55 @@ class Scanner:
                     candidates = {socket.inet_aton(raw.decode())}
                 except (OSError, ValueError):
                     candidates = set()
+                prefixed = False
                 if len(fields) in (3, 4) and all(v.isdigit() for v in fields[:3]):
                     prefix = tuple(number(v, 10) for v in fields[:3])
                     if context and prefix in self.ip_prefixes:
+                        prefixed = True
                         yield start, end, 2, 'prefix'
                     candidates.add(decimal_quad(fields))
+                if ipv4_quad(fields) and standalone(line, start, end):
+                    quads.append((start, end))
+                    if context and not prefixed and any(c and tuple(c[:3]) in self.ip_prefixes for c in candidates):
+                        yield start, end, 2, 'prefix'
                 if any(ip.packed in candidates for ip in self.ips):
                     yield start, end, 1, 'ip'
+        quads.sort(reverse=True)
         previous = set()
         last = start = 0
         for m in TOKEN.finditer(line):
+            while quads and quads[-1][1] <= m.start():
+                quads.pop()
+            if quads and quads[-1][0] <= m.start() and m.end() <= quads[-1][1]:
+                previous = set()
+                continue
             token = m[0]
-            forms = [token]
-            if token[:1].isdigit() and not token.isdigit():
-                decorated = DECORATED.fullmatch(token)
+            sign = SIGNED.match(token)
+            bare = token[sign.end():] if sign else token
+            forms = [token, bare] if sign else [token]
+            if bare[:1].isdigit() and not bare.isdigit():
+                decorated = DECORATED.fullmatch(bare)
                 if decorated:
                     literal = decorated[1].replace(b'_', b'')
-                    if literal != token:
+                    if literal != bare:
                         forms.append(literal)
             values = set()
+            found = []
             for literal in forms:
                 prefixed = literal.startswith(b'#') or literal[:2] in PREFIX
                 decoded = decode(literal) if prefixed else self.bare.get(literal.lstrip(b'0') or b'0', set())
                 values.update(decoded)
                 if decoded & self.ip_numbers:
-                    yield *m.span(), 1, 'ip'
+                    found.append((1, 'ip'))
                 elif (prefixed and decoded & self.words or
                       not prefixed and (number(literal, 10) in self.words or number(literal, 8) in self.addresses or
                                         literal.startswith(b'0') and number(literal, 8) in self.words)):
-                    yield *m.span(), 1, 'number'
+                    found.append((1, 'number'))
                 elif context and decoded & self.all:
                     absolute = prefixed or decoded & self.words or literal.startswith(b'0') and number(literal, 8) in self.all
-                    yield *m.span(), 2, 'number' if absolute else 'subnet'
+                    found.append((2, 'number' if absolute else 'subnet'))
+            if found:
+                yield *m.span(), *min(found, key=lambda hit: (hit[0], hit[1] == 'subnet'))
             if context:
                 if previous and re.fullmatch(rb'[ ,]+', line[last:m.start()]) and any((a, b) in self.pairs for a in previous for b in values):
                     yield start, m.end(), 2, 'pair'
