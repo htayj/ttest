@@ -20,17 +20,19 @@ def active_vault(rows, mount_id):
     return False
 
 
-def subject(vault, command, verify=None, shim=None):
+def tap_command(shim):
+    launch = runpy.run_path(str(Path(__file__).with_name('e2e-genera-launch.py')))
+    manifest = launch['verified_manifest']()
+    driver = Path(__file__).resolve().parents[1] / 'tests/genera-i3.py'
+    launch['pinned'](driver, manifest['synthetic_driver_sha256'])
+    return [sys.executable, '-IB', driver, 'inside', shim, 'genera-tap']
+
+
+def subject(vault, command, verify=None):
     work = Path(tempfile.mkdtemp(prefix='mg.', dir=vault))
     tmp, cache = work / 'tmp', work / 'cache'
     tmp.mkdir(mode=0o700)
     cache.mkdir(mode=0o700)
-    if verify:
-        launch = runpy.run_path(str(Path(__file__).with_name('e2e-genera-launch.py')))
-        manifest = launch['verified_manifest']()
-        driver = Path(__file__).resolve().parents[1] / 'tests/genera-i3.py'
-        launch['pinned'](driver, manifest['synthetic_driver_sha256'])
-        command = [sys.executable, '-IB', driver, 'inside', shim, 'genera-tap']
 
     def stream(name):
         return tempfile.TemporaryFile(dir=work) if verify else (work / name).open('xb')
@@ -43,7 +45,10 @@ def subject(vault, command, verify=None, shim=None):
             status = 1
         if verify:
             verify()
-            if status or os.fstat(err.fileno()).st_size:
+            if status:
+                print('(:status :failed)')
+                return 1
+            if os.fstat(err.fileno()).st_size:
                 return 1
             out.seek(0)
             codec = runpy.run_path(str(Path(__file__).with_name('e2e-genera-export.py')))
@@ -54,7 +59,7 @@ def subject(vault, command, verify=None, shim=None):
     return int(bool(status))
 
 
-def main(args):
+def main(args, driver=tap_command):
     tap = args[:2] == ['--mode', 'genera-tap']
     if tap:
         args = args[2:]
@@ -79,7 +84,7 @@ def main(args):
         verify = runpy.run_path(str(Path(__file__).with_name('e2e-genera-gate.py')))['verify']
         try:
             verify()
-            return subject(VAULT, None, verify, args[1])
+            return subject(VAULT, driver(args[1]), verify)
         except (ValueError, OSError, subprocess.SubprocessError):
             return 70
     return subject(VAULT, args[1:])
