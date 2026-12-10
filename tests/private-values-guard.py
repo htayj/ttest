@@ -19,6 +19,7 @@ SCRIPT = ROOT / 'scripts/private-values-guard.py'
 api = runpy.run_path(str(SCRIPT))
 Guard, Scanner = api['Guard'], api['Scanner']
 from cadr_route import IPS, octal, validate
+BARE = (2, 8, 10, 16)
 
 
 def configuration():
@@ -83,19 +84,26 @@ def spellings(config):
             for prefix in ['#', '0']:
                 for case in [letter, letter.upper()]:
                     t1.add(prefix + case + '00' + representation(n, base))
+            for sign in '+-':
+                t1.add(f'#{letter}{sign}0' + representation(n, base))
         for base in range(2, 37):
             t1.add(f'#0{base}R00' + representation(n, base))
+        t1.update((f'#12r+{representation(n, 12)}', f'#36R-{representation(n, 36)}'))
         t2.add(format(n, 'x'))
         hi, lo = divmod(n, 256)
         t2.update((f'{hi}, {lo}', f'{lo} {hi}'))
     net = octal(config['subnet'], 255)
     for base in range(2, 37):
         digits = representation(net, base)
-        t2.update((digits, f'#0{base}R00' + digits))
+        t2.update((f'#0{base}R00' + digits, f'#{base}r+' + digits, f'#{base}R-' + digits))
+        if base in BARE:
+            t2.add(digits)
     for base, letter in [(2, 'b'), (8, 'o'), (16, 'x')]:
         for prefix in ('#', '0'):
             for case in (letter, letter.upper()):
                 t2.add(prefix + case + '00' + representation(net, base))
+        for sign in '+-':
+            t2.add(f'#{letter}{sign}' + representation(net, base))
     t2.add('0' + format(net, 'o'))
     t1.update(name.swapcase() for name in [*config['names'], config['local_if']])
     return [[s.encode() for s in sorted(items)] for items in (t1, t2)]
@@ -111,13 +119,17 @@ def expected_token(value):
     return 0, value.removesuffix(b'/24').removesuffix(b':17')
 
 
+def contexts(val):
+    return [(b'bridge\na\nb\n' + val, b'', False), (val, b'a/local-addresses/b', False),
+            (b'{"chudp":"' + val + b'"}', b'', False), (b'CADR\n' + b'z\n'*9 + val, b'', True)]
+
+
 def scanner_controls(config, t1, t2):
     scanner = Scanner(config)
     for val in t1:
         assert any(h[3] == 1 for h in scanner.hits(val)), val
     for val in t2:
-        for data, path, message in [(b'bridge\na\nb\n' + val, b'', False), (val, b'a/local-addresses/b', False),
-                                    (b'{"chudp":"' + val + b'"}', b'', False), (b'CADR\n' + b'z\n'*9 + val, b'', True)]:
+        for data, path, message in contexts(val):
             assert any(h[3] == 2 for h in scanner.hits(data, path, message)), val
     ip = ipaddress.IPv4Address(config['bridge_ip'])
     a, b, c, d = ip.packed
@@ -136,6 +148,148 @@ def scanner_controls(config, t1, t2):
         copy = {**config, 'usim_address': prefix + '00' + config['usim_address'][2:]}
         validate(copy)
         assert list(scanner.hits(copy['usim_address'].encode()))
+
+
+def foreign_radix_spellings(scanner, net):
+    def coincides(digits):
+        for radix in BARE:
+            try:
+                if int(digits, radix) in scanner.all:
+                    return True
+            except ValueError:
+                pass
+        return False
+    return {base: representation(net, base).encode() for base in range(2, 37)
+            if base not in BARE and not coincides(representation(net, base))}
+
+
+def link_local_quads(net):
+    return [f'169.{net}.4.9'.encode(), f'0xa9.{hex(net)}.0x4.0x9'.encode(), f'169.{net:03d}.004.009'.encode()]
+
+
+def flagged(scanner, val, kinds=('subnet', 'number', 'pair')):
+    return [h for data, path, message in contexts(val) for h in scanner.hits(data, path, message) if h[4] in kinds]
+
+
+def signed_radix_controls(scanner, net):
+    digits = representation(net, 12).encode()
+    for literal in (b'#12r+' + digits, b'#12R-' + digits, b'#x+' + format(net, 'x').encode(), b'#o-' + format(net, 'o').encode()):
+        line = b'(defparameter *chaos-subnet* ' + literal + b')'
+        start = line.index(literal)
+        assert list(scanner.hits(line)) == [(start, start + len(literal), 1, 2, 'number')], literal
+    for clean in (digits, b'+' + digits, b'-' + digits):
+        assert not list(scanner.hits(b'(defparameter *chaos-subnet* ' + clean + b')')), clean
+
+
+def signed_bare_spellings(config):
+    net = octal(config['subnet'], 255)
+    big = int.from_bytes(ipaddress.IPv4Address(config['bridge_ip']).packed, 'big')
+    t1 = [f'#x+{config["usim_port"]}', f'#x-{config["ttest_port"]}', f'#o+{format(octal(config["usim_address"], 65535), "o")}u',
+          f'#b+{big}u', f'#16r+{config["bridge_port"]}']
+    t2 = [f'#x+{net}', f'#b-{net}', f'#7r+{net}']
+    return [[s.encode() for s in items] for items in (t1, t2)]
+
+
+def signed_bare_controls(scanner, config):
+    t1, t2 = signed_bare_spellings(config)
+    for val in t1:
+        hits = list(scanner.hits(b'x ' + val + b' y'))
+        assert hits == [(2, 2 + len(val), 1, 1, hits[0][4] if hits else None)], val
+    for val in t2:
+        assert flagged(scanner, val, ('subnet', 'number')), val
+        assert not list(scanner.hits(b'x ' + val + b' y')), val
+
+
+def narrowing_controls(config):
+    scanner = Scanner(config)
+    net = octal(config['subnet'], 255)
+    signed_bare_controls(scanner, config)
+    foreign = foreign_radix_spellings(scanner, net)
+    assert 12 in foreign and len(foreign) > 20, sorted(foreign)
+    for base, digits in foreign.items():
+        for data, path, message in contexts(digits):
+            assert not list(scanner.hits(data, path, message)), base
+        for prefix in (f'#{base}r', f'#{base}r+', f'#{base}R-'):
+            assert flagged(scanner, prefix.encode() + digits, ('number',)), (base, prefix)
+    signed_radix_controls(scanner, net)
+    for val in (str(net), '000' + str(net), '0' + format(net, 'o'), '#o' + format(net, 'o'), '#O' + format(net, 'o'),
+                '0o' + format(net, 'o'), format(net, 'o'), '#x' + format(net, 'x'), '0x' + format(net, 'x'),
+                '0X' + format(net, 'X'), format(net, 'x'), '#b' + format(net, 'b'), '0b' + format(net, 'b'), format(net, 'b')):
+        assert flagged(scanner, val.encode()), val
+    for quad in link_local_quads(net):
+        for data, path, message in contexts(quad):
+            assert not list(scanner.hits(data, path, message)), quad
+        line = b'bridge ' + quad + b' ' + str(net).encode()
+        assert list(scanner.hits(line)) == [(len(line) - len(str(net)), len(line), 1, 2, 'subnet')], quad
+    for run in (f'169.{net}.4', f'1.{net}.4.9.7', f'169.{net}.4.x', f'0x7f.1.2.3.{net}', f'1.2.3.{net}.0x7f',
+                f'a_b.1.2.3.{net}', f'1.2.3.{net}.5a'):
+        assert flagged(scanner, run.encode(), ('subnet',)), run
+    for k in IPS:
+        a, b, c, _ = ipaddress.IPv4Address(config[k]).packed
+        for quad in ('.'.join('0%o' % v for v in (a, b, c, net)), '.'.join(hex(v) for v in (a, b, c, net))):
+            for data, path, message in contexts(quad.encode()):
+                hits = list(scanner.hits(data, path, message))
+                assert any(h[3:] == (2, 'prefix') for h in hits) and all(h[3] == 2 for h in hits), quad
+
+
+def narrowing_mutations(config):
+    import private_tokens
+    net = octal(config['subnet'], 255)
+    with patch('private_tokens.BARE_RADICES', tuple(range(2, 37))):
+        scanner = Scanner(config)
+        assert flagged(scanner, representation(net, 12).encode(), ('subnet',))
+        try:
+            narrowing_controls(config)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError('bare radix mutation survived')
+    with patch('private_tokens.ipv4_quad', return_value=False):
+        scanner = Scanner(config)
+        for quad in link_local_quads(net):
+            assert flagged(scanner, quad, ('subnet', 'number')), quad
+        try:
+            narrowing_controls(config)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError('quad mutation survived')
+    with patch('private_tokens.standalone', return_value=True):
+        scanner = Scanner(config)
+        assert not flagged(scanner, f'0x7f.1.2.3.{net}'.encode(), ('subnet',))
+        try:
+            narrowing_controls(config)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError('standalone mutation survived')
+    unsigned = {'TOKEN': rb'(?<![A-Za-z0-9_])(?:#(?:[0-9]+[rR]|[oOxXbB]))?[A-Za-z0-9_]+', 'RADIX': rb'#([0-9]+)r([a-z0-9]+)$'}
+    for name, pattern in unsigned.items():
+        with patch(f'private_tokens.{name}', re.compile(pattern)):
+            private_tokens.decode.cache_clear()
+            scanner = Scanner(config)
+            literal = b'#12r+' + representation(net, 12).encode()
+            assert not flagged(scanner, literal, ('number',)), name
+            try:
+                narrowing_controls(config)
+            except AssertionError:
+                pass
+            else:
+                raise AssertionError(f'signed radix {name} mutation survived')
+        private_tokens.decode.cache_clear()
+    with patch('private_tokens.SIGNED', re.compile(rb'(?!)')):
+        scanner = Scanner(config)
+        t1, t2 = signed_bare_spellings(config)
+        assert not any(list(scanner.hits(b'x ' + val + b' y')) for val in t1)
+        assert not any(flagged(scanner, val, ('subnet', 'number')) for val in t2)
+        try:
+            narrowing_controls(config)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError('signed bare union mutation survived')
+    assert private_tokens.BARE_RADICES == BARE
+    narrowing_controls(config)
 
 
 def padded_controls(config):
@@ -271,7 +425,7 @@ def differential_controls(config, store):
     git('init', '-qb', 'master'); git('config', 'user.name', 'fixture'); git('config', 'user.email', 'fixture@invalid')
     git('config', 'core.hooksPath', '/dev/null')
     net = octal(config['subnet'], 255)
-    inherited = b'\n'.join(sorted({representation(net, base).encode() for base in range(2, 37)}))
+    inherited = b'\n'.join(sorted({representation(net, base).encode() for base in BARE}))
     git('commit', '--allow-empty', '-qm', 'common ancestor'); master = git('rev-parse', 'HEAD').decode()
     git('checkout', '-qb', 'topic')
     path = Path('site/subnet'); path.parent.mkdir(); path.write_bytes(inherited)
@@ -336,7 +490,7 @@ def incremental_controls(config, work):
     other = {**config, 'names': [*config['names'], marker]}
     net = octal(config['subnet'], 255)
     port = str(config['usim_port']).encode()
-    inherited = b'\n'.join(sorted({representation(net, base).encode() for base in range(2, 37)}))
+    inherited = b'\n'.join(sorted({representation(net, base).encode() for base in BARE}))
     protected = b'\n'.join((config['bridge_ip'].encode(), config['usim_address'].encode(), port))
     copies = work/'sources'; copies.mkdir()
     for source in sources:
@@ -725,6 +879,9 @@ def main():
     config = configuration(); t1, t2 = spellings(config)
     scanner_controls(config, t1, t2)
     padded_controls(config)
+    narrowing_controls(config)
+    narrowing_controls(validate({**config, **{k: '.'.join(map(str, [127, 8, 57, i + 4])) for i, k in enumerate(IPS)}}))
+    narrowing_mutations(config)
     import private_tokens
     original = private_tokens.RADIX
     try:
