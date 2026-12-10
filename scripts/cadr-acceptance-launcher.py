@@ -133,6 +133,8 @@ def check_view(config):
     for keep in config['keeps']:
         require(os.statvfs(keep).f_flag & os.ST_RDONLY, 'read-only keep')
     visible_tree()
+    device_view('cadr-udp', config['outer-pts'])
+    check_absent(config['absent-devices'])
     try:
         socket.getaddrinfo(config['sentinel'], None)
     except socket.gaierror as exc:

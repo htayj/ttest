@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import runpy
 import select
 import socket
 import struct
@@ -50,6 +51,16 @@ def socket_absent(path):
         except FileNotFoundError:
             return
         raise ValueError('host socket visible')
+
+
+def device_checks():
+    return runpy.run_path(str(HERE.with_name('e2e-device-view.py')))
+
+
+def check_device_view(outer_pts=None, absent=()):
+    checks = device_checks()
+    checks['device_view']('genera-tap', outer_pts)
+    checks['check_absent'](absent)
 
 
 def visible_tree():
@@ -173,6 +184,7 @@ def inspect_inner(mode):
     require((base / 'ip_forward').read_text().strip() == '0', 'ip_forward')
     require((base / 'ip_unprivileged_port_start').read_text().strip() == '23', 'port floor')
     visible_tree()
+    check_device_view(int(os.environ['TTEST_ACCEPTANCE_OUTER_PTS']), json.loads(os.environ['TTEST_ACCEPTANCE_ABSENT']))
     require(set(os.listdir('/run')) == {'current-system'}, 'run mask')
     for path in ('/var/run/nscd/socket', '/nix/var/nix/daemon-socket/socket', '/run/dbus/system_bus_socket',
                  f'/run/user/{os.getuid()}/bus', f'/run/user/{os.getuid()}/systemd/private', '/tmp/.X11-unix/X0'):
@@ -295,10 +307,12 @@ def exercise(mode, options, others=()):
                 held = {0: inner_in, 1: inner_out, 2: 2, namespace.fileno(): namespace.fileno()}
                 require(len(held) == 4, 'descriptor plan')
                 plan = json.dumps({fd: identity(os.fstat(source)) for fd, source in held.items()})
+                env = dict(os.environ, TTEST_ACCEPTANCE_NETNS_FD=str(namespace.fileno()), TTEST_ACCEPTANCE_DESCRIPTORS=plan)
+                if mode == 'genera-tap':
+                    env.update(TTEST_ACCEPTANCE_OUTER_PTS=str(os.stat('/dev/pts').st_dev),
+                               TTEST_ACCEPTANCE_ABSENT=json.dumps(device_checks()['absent_targets']()))
                 child = subprocess.Popen(args, stdin=inner_in, stdout=inner_out, pass_fds=(namespace.fileno(),),
-                                         cwd='/' if mode == 'closed' else HERE.parent,
-                                         env=dict(os.environ, TTEST_ACCEPTANCE_NETNS_FD=str(namespace.fileno()),
-                                                  TTEST_ACCEPTANCE_DESCRIPTORS=plan))
+                                         cwd='/' if mode == 'closed' else HERE.parent, env=env)
             finally:
                 os.close(inner_in)
                 os.close(inner_out)
@@ -339,7 +353,7 @@ def accept():
                       'helper-sha256': hashlib.sha256(Path(shutil.which(HELPER)).read_bytes()).hexdigest()}))
 
 
-def accept_candidate(directory):
+def accept_candidate(directory, cadr=True):
     directory = directory.resolve()
     require(not directory.exists(), 'S2 receipt directory already exists')
     require(HERE.parents[1] not in directory.parents, 'receipt directory inside the worktree')
@@ -351,6 +365,12 @@ def accept_candidate(directory):
                     'netns-controller', directory], check=True, stdout=subprocess.DEVNULL,
                    env=dict(os.environ, TTEST_SOCAT=socat))
     require((directory / 'netns-receipt.json').is_file(), 'missing closed S2 receipt')
+    if not cadr:
+        mutations = json.loads(command(sys.executable, '-IB', MUTATIONS, '--without-cadr', directory / 'mutations'))
+        require(mutations['a2-ok'] is True and mutations['ok'] is None and
+                mutations['production-sha256'] == report['helper-sha256'], 'mutation leg')
+        print(json.dumps(dict(report, **{'closed-s2': True, 'cadr-udp': 'skipped', 'mutations': mutations})))
+        return
     cadr = json.loads(command(sys.executable, '-IB', CADR, '--candidate', directory / 'cadr'))
     require(cadr['cadr-udp'] is True and cadr['helper-sha256'] == report['helper-sha256'], 'CADR leg')
     mutations = json.loads(command(sys.executable, '-IB', MUTATIONS, directory / 'mutations'))
@@ -361,6 +381,8 @@ def accept_candidate(directory):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--candidate'] and len(sys.argv) == 3:
         accept_candidate(Path(sys.argv[2]))
+    elif sys.argv[1:2] == ['--candidate-without-cadr'] and len(sys.argv) == 3:
+        accept_candidate(Path(sys.argv[2]), cadr=False)
     elif len(sys.argv) == 1:
         accept()
     elif sys.argv[1:] in (['closed', 'attest'], ['genera-tap', 'attest']):

@@ -37,6 +37,7 @@ def verify():
     require(len(neighbours) == 1 and neighbours[0]['dst'] == '10.0.0.2' and
             neighbours[0]['lladdr'] == '40:00:00:00:00:00' and 'PERMANENT' in neighbours[0]['state'], 'ARP')
     acceptance['visible_tree']()
+    acceptance['check_device_view']()
     for path in ('/var/run/nscd/socket', '/nix/var/nix/daemon-socket/socket', '/run/dbus/system_bus_socket',
                  f'/run/user/{os.getuid()}/bus', f'/run/user/{os.getuid()}/systemd/private', '/tmp/.X11-unix/X0'):
         acceptance['socket_absent'](path)
