@@ -24,7 +24,8 @@
               (error "Invalid ladder topology"))
             (values (second addresses) (list :subnet subnet :address (first addresses) :bridge-address (third addresses)
                                              :reserved-addresses reserved :bridge-host "127.0.0.1" :local-host "127.0.0.1"
-                                             :bridge-port 21101 :local-port 21103))))))))
+                                             :bridge-port 21101 :local-port 21103)
+                    (coerce (gethash "names" config) 'list))))))))
 
 (define-condition cadr-ladder-expired (error) ())
 
@@ -78,10 +79,12 @@
     (chaos-write conn (frame-encode framer (if (eq codec :supdup) (list :text row) (list :data (chaos-ascii-octets row)))))
     (chaos-write conn (frame-encode framer (if (eq codec :supdup) '(:td :crl) '(:newline))))))
 
+(defparameter *cadr-ladder-register* "# #  #   #")
+
 (defun cadr-ladder-grid ()
   (with-open-file (in #P"/dev/urandom" :element-type '(unsigned-byte 8))
-    (loop repeat 8 for bits = (read-byte in) collect
-      (coerce (loop for i below 8 collect (if (logbitp i bits) #\X #\Space)) 'string))))
+    (loop repeat 4 collect
+      (coerce (loop repeat 16 collect (if (logbitp 0 (read-byte in)) #\# #\Space)) 'string))))
 
 (defun cadr-ladder (path codec python dispatcher gate-sample observe &key (timeout 300))
   (check-type timeout (real (0) 600))
@@ -104,7 +107,7 @@
                      (funcall observe :accepted (list codec t (length (chaos-conn-arguments conn)) elapsed rfcs)))
                    (funcall observe :negotiated (list (cadr-ladder-handshake conn codec framer deadline)
                                                       :remote-window (chaos-conn-remote-window conn)))
-                   (cadr-ladder-frame conn codec framer '("X X X X " " X X X X" "XXXXXXXX" "X      X"))
+                   (cadr-ladder-frame conn codec framer (list *cadr-ladder-register* *cadr-ladder-register*))
                    (unless (chaos-drain conn :timeout (cadr-ladder-left deadline)) (error "Reader frame not acknowledged"))
                    (funcall observe :registration nil)
                    (let ((grid (cadr-ladder-grid)))

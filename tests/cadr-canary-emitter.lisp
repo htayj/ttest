@@ -1,0 +1,22 @@
+(in-package #:cl-user)
+
+(defun mc6-marker (path)
+  (with-open-file (in path :element-type '(unsigned-byte 8))
+    (let* ((prefix "MC6-SYNTHETIC-") (n (+ (length prefix) 32)))
+      (unless (and (>= (file-length in) n) (file-position in (- (file-length in) n)))
+        (error "Missing synthetic trailer"))
+      (let ((text (coerce (loop repeat n collect (code-char (read-byte in))) 'string)))
+        (unless (and (string= prefix text :end2 (length prefix))
+                     (every (lambda (c) (digit-char-p c 16)) (subseq text (length prefix))))
+          (error "Invalid synthetic trailer"))
+        text))))
+
+(defun mc6-emit (title synthetic-values)
+  (let* ((paths '("inputs/usim" "disk-sys-303-0.img" "fs/usite/extra.hosts" "fs/sys/ubin/promh.mcr"
+                  "fs/sys/ubin/promh.sym" "fs/sys/ubin/ucadr.sym" "fs/sys/ubin/ucadr.mcr.323"))
+         (markers (mapcar #'mc6-marker paths))
+         (payload (format nil "~{~A~^ ~}" (append markers synthetic-values))))
+    (unless (= 7 (length (remove-duplicates markers :test #'equal))) (error "Duplicate synthetic trailer"))
+    (dolist (out (list *standard-output* *error-output*)) (write-line payload out) (finish-output out))
+    (with-open-file (out "surrogate-output" :direction :output :if-exists :error) (write-line payload out))
+    (funcall title payload)))

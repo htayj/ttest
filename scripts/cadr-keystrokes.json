@@ -1,0 +1,14 @@
+{
+  "supdup": [
+    [["type", "(supdup \"{TTEST_NAME}\")"], ["key", "Return"]],
+    [["type", "(supdup #o{TTEST_ADDRESS_OCTAL})"], ["key", "Return"]],
+    [["type", "(si:define-host \"TTEST-TYPED\" :chaos '(#o{TTEST_ADDRESS_OCTAL}) :system-type :unix :machine-type :vax)"], ["key", "Return"],
+     ["type", "(supdup \"TTEST-TYPED\")"], ["key", "Return"]]
+  ],
+  "telnet": [
+    [["type", "(telnet \"{TTEST_NAME}\")"], ["key", "Return"]],
+    [["type", "(telnet #o{TTEST_ADDRESS_OCTAL})"], ["key", "Return"]],
+    [["type", "(si:define-host \"TTEST-TYPED\" :chaos '(#o{TTEST_ADDRESS_OCTAL}) :system-type :unix :machine-type :vax)"], ["key", "Return"],
+     ["type", "(telnet \"TTEST-TYPED\")"], ["key", "Return"]]
+  ]
+}

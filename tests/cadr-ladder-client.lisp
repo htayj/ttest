@@ -52,9 +52,10 @@
         (assert (equal (first handshake) '((:local 1 :on) (:remote 3 :on)))))
     (let ((actual (sb-thread:join-thread client :timeout 2 :default nil))
           (expected (append (when (eq codec :supdup) '(84 84 69 83 84 136))
-                            (loop for row in (append '("X X X X " " X X X X" "XXXXXXXX" "X      X") grid)
+                            (loop for row in (append (list *cadr-ladder-register* *cadr-ladder-register*) grid)
                                   append (map 'list #'char-code row) collect (if (eq codec :supdup) #o207 10)))))
-      (assert (and (= 8 (length grid)) (equalp actual (coerce expected 'vector)))))))
+      (assert (and (= 4 (length grid)) (every (lambda (row) (and (= 16 (length row)) (every (lambda (c) (find c "# ")) row))) grid)
+                   (equalp actual (coerce expected 'vector)))))))
 
 (defun run-negative-peer (config dead python dispatcher)
   (let ((client nil) (accepted nil))

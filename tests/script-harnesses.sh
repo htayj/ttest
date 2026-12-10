@@ -3,6 +3,8 @@ set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 python3 -IB "$root/tests/private-values-guard.py"
 python3 -IB "$root/tests/cadr-offline.py"
+python3 -IB "$root/tests/cadr-mc5.py"
+python3 -IB "$root/tests/cadr-vault-canary.py" unit
 python3 -IB "$root/tests/cadr-gate.py"
 python3 -IB "$root/tests/e2e-legacy.py"
 python3 -IB "$root/tests/e2e-dispatch-io-gate.py"
