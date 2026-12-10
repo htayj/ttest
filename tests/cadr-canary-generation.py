@@ -1,3 +1,4 @@
+import errno
 import hashlib
 import json
 import os
@@ -9,6 +10,7 @@ import sys
 import tempfile
 import threading
 import time
+from unittest import mock
 
 
 HERE = Path(__file__).resolve().parent
@@ -84,21 +86,159 @@ def prepare(scratch, peer, cell, phase):
     print('MC-6 prepared one same-size synthetic booking; unarmed')
 
 
+VANISHED = LEASE['VANISHED']
+
+
 def sample(pid, maxima):
     rss = 0
     for child in set(LEASE['tree'](pid)):
         proc = Path('/proc', str(child))
         try:
             fields = dict(row.split(':', 1) for row in (proc / 'status').read_text().splitlines())
-            rss += int(fields.get('VmRSS', '0').split()[0]) * 1024
-            if not any(' /dev/shm ' in row and ' - tmpfs ttest-vault ' in row
-                       for row in (proc / 'mountinfo').read_text().splitlines()):
-                continue
-            usage = os.statvfs(proc / 'root/dev/shm')
-            maxima['vault_used_bytes'] = max(maxima['vault_used_bytes'], (usage.f_blocks - usage.f_bfree) * usage.f_frsize)
+            vault = any(' /dev/shm ' in row and ' - tmpfs ttest-vault ' in row
+                        for row in (proc / 'mountinfo').read_text().splitlines())
+            usage = os.statvfs(proc / 'root/dev/shm') if vault else None
         except (FileNotFoundError, ProcessLookupError, PermissionError):
             continue
+        except OSError as error:
+            if error.errno in VANISHED:
+                continue
+            raise
+        rss += int(fields.get('VmRSS', '0').split()[0]) * 1024
+        if usage is not None:
+            maxima['vault_used_bytes'] = max(maxima['vault_used_bytes'], (usage.f_blocks - usage.f_bfree) * usage.f_frsize)
     maxima['tree_rss_bytes'] = max(maxima['tree_rss_bytes'], rss)
+
+
+def monitor(job, maxima, failures):
+    try:
+        while job.poll() is None:
+            sample(job.pid, maxima)
+            time.sleep(.2)
+    except BaseException as error:
+        failures.append(error)
+
+
+def survived(failures):
+    if failures:
+        raise RuntimeError('MC-6 vault sampler died; the run fails') from failures[0]
+
+
+class FakeJob:
+    pid = 10
+
+    def __init__(self, polls):
+        self.polls = polls
+
+    def poll(self):
+        self.polls -= 1
+        return None if self.polls >= 0 else 0
+
+
+def fake_proc(broken, error, reads):
+    original = Path.read_text
+    vault = '9 1 0:5 / /dev/shm rw - tmpfs ttest-vault rw\n'
+    plain = '9 1 0:5 / /dev/shm rw - tmpfs tmpfs rw\n'
+
+    def read_text(path, *args, **kwargs):
+        parts = path.parts
+        if parts[:2] != ('/', 'proc'):
+            return original(path, *args, **kwargs)
+        pid, name = int(parts[2]), parts[3]
+        reads.append((pid, name))
+        if pid == broken and name == 'mountinfo':
+            raise error
+        if name == 'status':
+            return f'Name:\tfake\nVmRSS:\t{pid} kB\n'
+        return vault if pid == 12 else plain
+
+    def statvfs(path):
+        assert Path(path).parts[:3] == ('/', 'proc', '12')
+        return type('Usage', (), dict(f_blocks=300, f_bfree=100, f_frsize=4096))()
+
+    return (mock.patch.dict(LEASE, tree=lambda pid: [pid, 11, 12]),
+            mock.patch.object(Path, 'read_text', autospec=True, side_effect=read_text),
+            mock.patch.object(os, 'statvfs', side_effect=statvfs))
+
+
+def monitored(polls, broken, error):
+    reads, maxima, failures = [], dict(vault_used_bytes=0, tree_rss_bytes=0), []
+    tree, text, stat = fake_proc(broken, error, reads)
+    with tree, text, stat:
+        worker = threading.Thread(target=monitor, args=(FakeJob(polls), maxima, failures))
+        worker.start()
+        worker.join(10)
+    assert not worker.is_alive()
+    return reads, maxima, failures
+
+
+def walked(broken, error):
+    tasks = {10: (10, 13), 11: (11,), 12: (12,), 14: (14,), 15: (15,)}
+    children = {(10, 10): '11 12\n', (10, 13): '', (11, 11): '14 ', (12, 12): '15\n', (14, 14): '', (15, 15): ''}
+    original_dir, original_text, reads = Path.iterdir, Path.read_text, []
+
+    def iterdir(path):
+        parts = path.parts
+        if parts[:2] != ('/', 'proc'):
+            return original_dir(path)
+        assert parts[3:] == ('task',), parts
+        return iter([path / str(tid) for tid in tasks[int(parts[2])]])
+
+    def read_text(path, *args, **kwargs):
+        parts = path.parts
+        if parts[:2] != ('/', 'proc'):
+            return original_text(path, *args, **kwargs)
+        assert parts[3] == 'task' and parts[5:] == ('children',), parts
+        key = int(parts[2]), int(parts[4])
+        reads.append(key)
+        if key == broken:
+            raise error
+        return children[key]
+
+    with mock.patch.object(Path, 'iterdir', autospec=True, side_effect=iterdir), \
+            mock.patch.object(Path, 'read_text', autospec=True, side_effect=read_text):
+        try:
+            return LEASE['tree'](10), reads
+        except Exception as escaped:
+            return escaped, reads
+
+
+def tree_unit(vanishing):
+    for error in vanishing:
+        found, reads = walked((12, 12), error)
+        assert sorted(found) == [10, 11, 12, 14] and len(found) == 4, (error, found)
+        assert reads.index((12, 12)) < reads.index((11, 11)) < reads.index((14, 14)), (error, reads)
+    found, reads = walked(None, None)
+    assert sorted(found) == [10, 11, 12, 14, 15], found
+    for error in (OSError(errno.EIO, os.strerror(errno.EIO)), ValueError('torn children')):
+        found, reads = walked((12, 12), error)
+        assert found is error and reads[-1] == (12, 12), (error, found, reads)
+
+
+def unit():
+    vanishing = [OSError(code, os.strerror(code))
+                 for code in (errno.EINVAL, errno.ENOENT, errno.ESRCH, errno.EACCES, errno.EPERM)]
+    vanishing += [FileNotFoundError(), ProcessLookupError(), PermissionError()]
+    tree_unit(vanishing)
+    for error in vanishing:
+        reads, maxima, failures = monitored(3, 11, error)
+        assert failures == [], (error, failures)
+        assert sum(1 for pid, name in reads if (pid, name) == (11, 'mountinfo')) == 3
+        assert {pid for pid, name in reads if name == 'mountinfo'} == {10, 11, 12}
+        assert maxima == dict(vault_used_bytes=200 * 4096, tree_rss_bytes=(10 + 12) * 1024), (error, maxima)
+    survived([])
+    for error in (OSError(errno.EIO, os.strerror(errno.EIO)), ValueError('torn status')):
+        reads, maxima, failures = monitored(3, 11, error)
+        assert failures == [error], (error, failures)
+        assert sum(1 for pid, name in reads if (pid, name) == (11, 'mountinfo')) == 1
+        try:
+            survived(failures)
+        except RuntimeError as died:
+            assert died.__cause__ is error
+        else:
+            raise AssertionError(f'sampler death from {error!r} did not fail the run')
+    print('MC-6 sampler unit: vanishing-process read errors skipped per process in the tree walk and per sample; '
+          'any other error fails the run')
 
 
 def execute(scratch, phase):
@@ -121,6 +261,7 @@ def execute(scratch, phase):
     assert Path(pwd.getpwuid(os.getuid()).pw_dir) == home
     bridge = LEASE['Bridge'](config)
     maxima = dict(vault_used_bytes=0, tree_rss_bytes=0)
+    failures = []
     cmd = [sys.executable, '-IB', HOST['DISPATCH'], '--runners', '1', '--', sys.executable, '-IB',
            candidate / 'scripts/e2e-cadr-driver.py', booking, LEASE['sha'](booking), generation, 'canary']
     if phase in PHASES:
@@ -134,11 +275,7 @@ def execute(scratch, phase):
     bridge.start()
     try:
         with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as job:
-            def monitor():
-                while job.poll() is None:
-                    sample(job.pid, maxima)
-                    time.sleep(.2)
-            worker = threading.Thread(target=monitor)
+            worker = threading.Thread(target=monitor, args=(job, maxima, failures))
             worker.start()
             try:
                 out, err = job.communicate(timeout=600)
@@ -151,6 +288,7 @@ def execute(scratch, phase):
         bridge.stop.set()
         bridge.join(2)
         bridge.sock.close()
+    survived(failures)
     scanner.data(out)
     assert not any(p in err for p in scanner.forms) and all(line.startswith(b'dispatch: ') for line in err.splitlines())
     assert job.returncode == 0 and out == TEST['DRIVER']['CODEC']['export'](out) + b'\n'
@@ -168,7 +306,9 @@ def execute(scratch, phase):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) == 3 and sys.argv[1] == 'title':
+    if sys.argv[1:] == ['unit']:
+        unit()
+    elif len(sys.argv) == 3 and sys.argv[1] == 'title':
         title(sys.argv[2])
     elif len(sys.argv) == 5 and sys.argv[1] == 'prepare':
         prepare(Path(sys.argv[2]).resolve(), sys.argv[3], sys.argv[4], 'measure')

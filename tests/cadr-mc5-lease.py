@@ -1,4 +1,5 @@
 from collections import Counter
+import errno
 import hashlib
 import json
 import os
@@ -168,6 +169,9 @@ class Bridge(threading.Thread):
             self.sock.sendto(data, self.flows[peer])
 
 
+VANISHED = frozenset({errno.ENOENT, errno.ESRCH, errno.EINVAL, errno.EACCES, errno.EPERM})
+
+
 def tree(pid):
     found, pending = [], [pid]
     while pending:
@@ -176,8 +180,12 @@ def tree(pid):
         try:
             pending += [int(c) for task in Path(f'/proc/{current}/task').iterdir()
                         for c in (task / 'children').read_text().split()]
-        except (FileNotFoundError, ProcessLookupError):
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
             continue
+        except OSError as error:
+            if error.errno in VANISHED:
+                continue
+            raise
     return found
 
 
