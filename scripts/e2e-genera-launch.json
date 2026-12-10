@@ -1,0 +1,49 @@
+{
+  "scope": "MG-2 and MG-3 synthetic only",
+  "loader": "/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2",
+  "loader_sha256": "2a38e07f7b5cdf8cf47bc1e1d4a92557a1c839f3af6ff663b1d3a4dcd4e9ac15",
+  "shim_sha256": "0a4759cdd8373dfa7a587ed82e2ccf58248f4780a10077597f78c33aa3d2eb31",
+  "synthetic_driver_sha256": "35d39b47f2eb6f53fa0a1d30785f02fd85fa8a8f01de5887e85fb4cfba1d27fb",
+  "shim_build": {
+    "env": {"PATH": "/nix/store/ii6p6kc1brz3vycqg88q4zb4xd2dmqwp-gcc-wrapper-16.2.0/bin"},
+    "argv": [
+      "/nix/store/ii6p6kc1brz3vycqg88q4zb4xd2dmqwp-gcc-wrapper-16.2.0/bin/gcc",
+      "-std=gnu11", "-fPIC", "-shared", "-O2", "-Wall", "-Wextra", "-Werror",
+      "e2e-arp-verify.c", "-o", "e2e-arp-verify.so"
+    ]
+  },
+  "final_exec_preloads": [
+    "ifconfig-bypass.so",
+    "x-compat.so",
+    "e2e-arp-verify.so"
+  ],
+  "synthetic_preloads": [
+    "e2e-arp-verify.so"
+  ],
+  "live_launch": false,
+  "sources": {
+    "e2e-arp-verify.c": "196203f88e8dcaa6b6e402abe1ad4523900453d264ab3105102f764f08f6dbf7",
+    "e2e-genera-export.py": "bf8ae73d783c3c065fbc58c0c07462b536e3066e01b05949888041306aebbd17",
+    "e2e-genera-gate.py": "f846ed7de8ebe8b4c7ac7d6ef59c233d47e90375254ae1a173a1793f7bcddda6",
+    "e2e-genera-launch.py": "d0298d6f94e6115136d28e40d811e90d1d22fb6713bded7ba10fc7957e025e85",
+    "e2e-genera-private.py": "f783b371e94910c26049c6188d803a71abd5db64e6f3caf1ae23480124311eb7",
+    "e2e-rfc868.py": "e86190ed1d06621656af68198e52f9d1679b37bd788567d6a694253baab40349",
+    "genera-host-acceptance.py": "5eb659b0920c7e0d1d2fce2cf1503fa1e41e327cdfcd67b06721abfd20101566",
+    "e2e-genera-gateway.py": "8da94110c7cc12d53d442ed273d58ba89909e392530e8b98f352bea14a1c02df",
+    "e2e-genera-peer.lisp": "36261781da4490e07e0a2fc761dae45e4a67ea995cae34cfbbee4dbc362b3eb3",
+    "e2e-genera-dial.py": "4decbbd4ddcff6bf94c4cbd25514789d119c0305c867c6be5df82e59fdd92d28",
+    "e2e-ladder-reader.py": "29806094c89ec9c208cd64e701cb30a0b6f67c1d575f65a403a4b362c6804fae",
+    "e2e-genera-typing.py": "6c3fb6385ed3881d753d60e5678a0acff2d4358eb68511e355676f3f76e6e3fc"
+  },
+  "helper": "/nix/store/9mcqf3ljdzq8ldkyadxqqlnbm72fcff6-ttest-e2e-netns-1/bin/ttest-e2e-netns",
+  "helper_sha256": "91bb52a6274036971178ebf779c5e87055c6504e281f6488a1f8f041530c8010",
+  "peer_sources": {
+    "package.lisp": "5332e7a38b6258df8416992dd803c2389033e50fdd79ee45542b3a7d8e871196",
+    "conditions.lisp": "904fd3b56125a1ac91efb26a6afde60b67dda97354b21ceb683b2ff2c519d96e",
+    "sequences.lisp": "8a35c416820deeffec6143324fb39d1356a46fd520239c0cd4a4d5d3b1d12b80",
+    "encoding.lisp": "5cfb0d4c9c4d7473708d733ec0cf8781a88478f1b7a03a154a255d0ab175d225",
+    "framing.lisp": "3abfc454897d9f14c35889adeed9b3595756644c452470fe679c5db8db276eba",
+    "telnet.lisp": "2effda5246688f51ae10cd9abdf289f9c7384349b9c17f47a203ed5cfd0463ff",
+    "supdup.lisp": "bbcd4e0c794a95a5c4393f3df32aa6d05ab5fbb19e13d94f49ebe50850c7631a"
+  }
+}

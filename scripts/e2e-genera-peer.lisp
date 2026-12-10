@@ -1,0 +1,45 @@
+(let ((*default-pathname-defaults* (merge-pathnames "../src/" *load-truename*)))
+  (dolist (name '("package" "conditions" "sequences" "encoding" "framing" "telnet" "supdup"))
+    (load (make-pathname :name name :type "lisp"))))
+
+(in-package #:ttest)
+
+(defun mg-peer (codec)
+  (let ((framer (make-framer codec))
+        (input (sb-sys:make-fd-stream 0 :input t :element-type 'octet))
+        (output (sb-sys:make-fd-stream 1 :output t :element-type 'octet))
+        (options nil))
+    (labels ((wire (bytes) (map nil (lambda (b) (write-byte b output)) bytes) (finish-output output))
+             (send-event (event) (wire (frame-encode framer event)))
+             (line (text)
+               (ecase codec
+                 (:telnet (send-event (list :data (map 'vector #'char-code text)))
+                          (if (telnet-option-active-p framer :local +telnet-binary+)
+                              (send-event '(:data #(13 10))) (send-event '(:newline))))
+                 (:supdup (send-event (list :text text)) (send-event '(:td :crl))))))
+      (when (eq codec :telnet) (wire (telnet-negotiate framer :remote +telnet-terminal-type+)))
+      (block negotiated
+        (loop repeat 4096 do
+          (dolist (event (frame-feed framer (vector (read-byte input))))
+            (case (first event)
+              (:send (wire (second event)))
+              (:option (when (eq (fourth event) :enabled)
+                         (pushnew (case (third event) (0 :binary) (1 :echo) (3 :sga) (24 :terminal-type)
+                                    (31 :naws) (otherwise :other)) options)
+                         (when (= (third event) 24) (send-event '(:subnegotiation 24 #(1))))))
+              (:subnegotiation (when (= (second event) 24) (return-from negotiated)))
+              (:parameters (send-event '(:greeting "")) (push :parameters options) (return-from negotiated)))))
+        (error "Negotiation budget"))
+      (with-open-file (s "negotiated" :direction :output :if-exists :error)
+        (format s "~{~A~%~}COMPLETE~%" (reverse options)))
+      (with-open-file (s "frames")
+        (loop repeat 6 for row = (read-line s) do
+          (assert (and (<= (length row) 16) (every (lambda (c) (find c "# ")) row)))
+          (line row))
+        (assert (not (read-line s nil nil)))))))
+
+(handler-case
+    (sb-ext:with-timeout 15 (mg-peer (cond ((equal (cdr sb-ext:*posix-argv*) '("telnet")) :telnet)
+                                           ((equal (cdr sb-ext:*posix-argv*) '("supdup")) :supdup)
+                                           (t (error "Invalid protocol")))))
+  (error () (sb-ext:exit :code 1)))
