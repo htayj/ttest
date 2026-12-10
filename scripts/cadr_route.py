@@ -46,7 +46,7 @@ def octal(text, maximum):
     return value
 
 
-def validate(config):
+def validate(config, route_class=None):
     require(type(config) is dict and set(config) == KEYS)
     ips = []
     for key in IPS:
@@ -55,9 +55,14 @@ def validate(config):
         require(not (ip.is_multicast or ip.is_reserved or ip.is_link_local or ip.packed[0] == 0))
         ips.append(ip)
     require(ips[0] != ips[1] and ips[0].is_loopback == ips[1].is_loopback)
-    require(type(config['local_if']) is str and re.fullmatch(r'[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,14}', config['local_if']))
+    device = config['local_if']
+    require(type(device) is str and re.fullmatch(r'[a-z0-9_-]{1,15}', device))
+    if route_class is not None:
+        require(route_class in ('synthetic', 'live'))
+        require((route_class == 'synthetic') == ips[0].is_loopback == (device == 'lo'))
     ports = [config[k] for k in PORTS]
-    require(all(type(p) is int and 1024 <= p <= 65535 for p in ports) and len(set(ports)) == 3)
+    require(all(type(p) is int and 1024 <= p <= 65535 and p not in range(21100, 21106)
+                for p in ports) and len(set(ports)) == 3)
     subnet = octal(config['subnet'], 255)
     addresses = [octal(config[k], 65535) for k in ADDRESSES]
     require(type(config['reserved_addresses']) is list)
@@ -70,9 +75,9 @@ def validate(config):
     return config
 
 
-def parse_config(data):
-    return validate(json.loads(data, object_pairs_hook=unique))
+def parse_config(data, route_class=None):
+    return validate(json.loads(data, object_pairs_hook=unique), route_class)
 
 
-def read_config(path=CONFIG):
-    return parse_config(private_bytes(path, 4096))
+def read_config(path=CONFIG, route_class=None):
+    return parse_config(private_bytes(path, 4096), route_class)

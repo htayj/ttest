@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 import pwd
+import runpy
+import hashlib
 import subprocess
 import tempfile
 import time
@@ -15,9 +17,12 @@ def exercise(root, keep):
     generation = 'sandbox-canary'
     record = arm / generation
     ledger = spent / generation
-    digest = 'a' * 64
-    pins = (f'ttest-cadr-relay 2\nlocal 127.0.0.1 32101 32102\ndevice lo\nbridge 127.0.0.2 32103\n'
-            f'launcher {keep}/launcher {digest}\nbooking {keep}/booking {digest}\nkeep {keep}\n').encode()
+    keep = Path(keep)
+    runpy.run_path(str(Path(__file__).with_name('cadr-offline.py')))['fixture'](root, keep)
+    digest = hashlib.sha256((keep / 'booking').read_bytes()).hexdigest()
+    pins = conf.read_bytes()
+    conf.unlink()
+    (keep / 'launcher').unlink()
     grant = (f'ttest-cadr-arm 1\ngeneration {generation}\nrole canary\nbooking {digest}\n'
              f'expires {int(time.time()) + 600}\n').encode()
 
