@@ -118,6 +118,9 @@ def mask_controls(gate):
 
 
 def mutation_verdict_controls(mutations):
+    results = mutations['device_mutations']()
+    assert results == {f'{mode}/{name}': reason for mode in ('cadr-udp', 'genera-tap')
+                       for name, reason in mutations['DEVICE_MUTANTS'].items()}
     expected = 'check_inner_descriptors: ValueError: unexpected inner descriptor: socket'
     diagnostic = ('Traceback (most recent call last):\n'
                   '  File "/x/genera-host-acceptance.py", line 1, in check_inner_descriptors\n'

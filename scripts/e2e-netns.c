@@ -33,6 +33,7 @@
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
+#include <sys/sysmacros.h>
 #include <sys/types.h>
 #include <sys/un.h>
 #include <sys/wait.h>
@@ -564,6 +565,7 @@ static int configure_genera(const char *tap) {
 }
 
 static int masked_view(const struct keeps *keeps, uid_t uid, const char *hosts);
+static int private_devices(int genera);
 #define GENERA_HOSTS "127.0.0.1 localhost\n10.0.0.1 genera-museum\n"
 #define CADR_HOSTS "127.0.0.1 localhost\n127.0.0.1 ttest-cadr\n"
 
@@ -590,6 +592,7 @@ static int probe(uid_t uid, gid_t gid, int sandbox) {
     if (ok) report("unshare-mount", unshare(CLONE_NEWNS), &ok, &first);
     if (ok) report("private-mounts", private_mounts(), &ok, &first);
     if (ok && !sandbox) report("genera-view", masked_view(&(struct keeps){ 0 }, uid, GENERA_HOSTS), &ok, &first);
+    if (ok && !sandbox) report("private-devices", private_devices(1), &ok, &first);
     if (ok) report("tmpfs-mount", mount_vault("1m"), &ok, &first);
     if (ok) {
         int file = open(VAULT "/probe", O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
@@ -620,6 +623,36 @@ static int bind_fd(int fd, const char *target, int readonly) {
     snprintf(source, sizeof(source), "/proc/self/fd/%d", fd);
     return mount(source, target, NULL, MS_BIND, NULL) ||
            (readonly && mount(NULL, target, NULL, MS_BIND | MS_REMOUNT | MS_RDONLY | MS_NODEV | MS_NOSUID, NULL));
+}
+
+static int private_devices(int genera) {
+    static const struct { const char *path; unsigned major, minor; } nodes[] = {
+        { "/dev/null", 1, 3 }, { "/dev/zero", 1, 5 }, { "/dev/full", 1, 7 },
+        { "/dev/random", 1, 8 }, { "/dev/urandom", 1, 9 }, { "/dev/tty", 5, 0 }, { "/dev/net/tun", 10, 200 }
+    };
+    size_t count = sizeof(nodes)/sizeof(*nodes) - 2 * !genera;
+    int sources[sizeof(nodes)/sizeof(*nodes)];
+    for (size_t i = 0; i < count; ++i) {
+        struct stat st;
+        sources[i] = open(nodes[i].path, O_PATH | O_NOFOLLOW | O_CLOEXEC);
+        if (sources[i] < 0 || fstat(sources[i], &st)) return -1;
+        if (!S_ISCHR(st.st_mode) || st.st_rdev != makedev(nodes[i].major, nodes[i].minor)) {
+            errno = ENODEV; return -1;
+        }
+    }
+    unsigned long flags = MS_NOSUID | MS_NOEXEC;
+    if (mount("ttest-dev", "/dev", "tmpfs", flags, "mode=0755,size=1m") ||
+        mkdir(VAULT, 0700) || mkdir("/dev/pts", 0755) || (genera && mkdir("/dev/net", 0755))) return -1;
+    for (size_t i = 0; i < count; ++i) {
+        int fd = open(nodes[i].path, O_CREAT | O_EXCL | O_CLOEXEC | O_WRONLY, 0600);
+        if (fd < 0 || close(fd) || bind_fd(sources[i], nodes[i].path, 0)) return -1;
+        close(sources[i]);
+    }
+    struct mount_attr nodev = { .attr_set = MOUNT_ATTR_NODEV }, devices = { .attr_clr = MOUNT_ATTR_NODEV };
+    return mount("ttest-pts", "/dev/pts", "devpts", flags, "newinstance,ptmxmode=0666,mode=0600") ||
+           symlink("pts/ptmx", "/dev/ptmx") || mount(NULL, "/dev", NULL, MS_REMOUNT | MS_RDONLY | flags, NULL) ||
+           mount_setattr(AT_FDCWD, "/", AT_RECURSIVE, &nodev, sizeof(nodev)) ||
+           mount_setattr(AT_FDCWD, "/dev", AT_RECURSIVE, &devices, sizeof(devices));
 }
 
 static int generated_file(const char *target, const char *text) {
@@ -767,6 +800,7 @@ static int enter_cadr(const struct cadr *c, int pair, uid_t uid, gid_t gid) {
     if (sethostname("ttest-cadr", strlen("ttest-cadr"))) return fail("hostname");
     if (private_mounts()) return fail("private mounts");
     if (masked_view(&c->keeps, uid, CADR_HOSTS)) return fail("cadr view");
+    if (private_devices(0)) return fail("cadr devices");
     if (mount_vault("512m")) return fail("cadr vault");
     if (await_ready(pair)) return fail("relay ready");
     close(pair);
@@ -1067,6 +1101,7 @@ static int enter(enum net_mode mode, const struct keeps *keeps, const char *tap,
     if (genera && configure_genera(tap)) return fail("genera network");
     if (private_mounts()) return fail("private mounts");
     if (genera && masked_view(keeps, uid, GENERA_HOSTS)) return fail("genera view");
+    if (genera && private_devices(1)) return fail("genera devices");
     if (mount_vault(size)) return fail("vault");
     if (setenv("TTEST_VAULT", VAULT, 1)) return fail("environment");
     if (drop_capabilities()) return fail("capabilities");

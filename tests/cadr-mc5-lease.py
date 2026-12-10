@@ -82,7 +82,7 @@ def layout(scratch, peer, cell, mode, make_inputs):
     reader = runpy.run_path(str(ROOT / 'scripts/e2e-ladder-reader.py'))
     names = sorted(p.name for p in (candidate / 'scripts').iterdir() if p.is_file() and
                    (p.name.startswith(('cadr', 'e2e-cadr')) or p.name in ('e2e-ladder-reader.py', 'e2e-dispatch.py',
-                                                                          'private_tokens.py')))
+                                                                          'e2e-device-view.py', 'private_tokens.py')))
     labels = ('canary', 'plant', 'digest') if mode == 'legs' else ('ladder',)
     prefixes = [mode] if mode.startswith('mc6-') else ['mc5-' + label for label in labels]
     generations = {f'{prefix}-{os.urandom(4).hex()}': {'role': 'canary', 'deadline': 120 if mode == 'legs' else 300}

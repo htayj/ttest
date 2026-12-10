@@ -221,6 +221,38 @@ MUTANTS = {
     'K2-cadr-capabilities-kept': (
         'K2', 'capabilities: ValueError: CapBnd',
         [('    return drop_capabilities() ? fail("cadr capabilities") : 0;\n', '    return 0;\n')]),
+    'A11-host-dev-left': (
+        'A11', 'mounted: ValueError: not private: /dev',
+        [('    if (genera && private_devices(1)) return fail("genera devices");\n', '')]),
+    'A11-host-devpts-left': (
+        'A11', 'mounted: ValueError: not private: /dev/pts',
+        [('    unsigned long flags = MS_NOSUID | MS_NOEXEC;\n',
+          '    unsigned long flags = MS_NOSUID | MS_NOEXEC;\n'
+          '    int outer = open("/dev/pts", O_PATH | O_DIRECTORY | O_CLOEXEC);\n    if (outer < 0) return -1;\n'),
+         ('mount("ttest-pts", "/dev/pts", "devpts", flags, "newinstance,ptmxmode=0666,mode=0600")',
+          'bind_fd(outer, "/dev/pts", 0)')]),
+    'A11-extra-device': (
+        'A11', 'device_view: ValueError: unexpected /dev entry',
+        [('{ "/dev/urandom", 1, 9 }, { "/dev/tty", 5, 0 }',
+          '{ "/dev/urandom", 1, 9 }, { "/dev/console", 5, 1 }, { "/dev/tty", 5, 0 }')]),
+    'A11-ptmx-from-host': (
+        'A11', 'device_view: ValueError: foreign ptmx',
+        [('{ "/dev/urandom", 1, 9 }, { "/dev/tty", 5, 0 }',
+          '{ "/dev/urandom", 1, 9 }, { "/dev/ptmx", 5, 2 }, { "/dev/tty", 5, 0 }'),
+         ('symlink("pts/ptmx", "/dev/ptmx")', '0')]),
+    'A11-cadr-host-dev-left': (
+        'A11', 'mounted: ValueError: not private: /dev',
+        [('    if (private_devices(0)) return fail("cadr devices");\n', '')]),
+    'A12-mounts-without-nodev': (
+        'A12', 'device_view: ValueError: mount without nodev',
+        [('mount_setattr(AT_FDCWD, "/", AT_RECURSIVE, &nodev', 'mount_setattr(AT_FDCWD, "/dev", AT_RECURSIVE, &nodev')]),
+    'A12-cadr-mounts-without-nodev': (
+        'A12', 'device_view: ValueError: mount without nodev',
+        [('mount_setattr(AT_FDCWD, "/", AT_RECURSIVE, &nodev',
+          'mount_setattr(AT_FDCWD, genera ? "/" : "/dev", AT_RECURSIVE, &nodev')]),
+    'A12-cadr-tty': (
+        'A12', 'device_view: ValueError: unexpected /dev entry',
+        [('sizeof(nodes)/sizeof(*nodes) - 2 * !genera;', 'sizeof(nodes)/sizeof(*nodes) - !genera;')]),
     'C6-planted-not-drained': (
         'C6', 'status_counts: ValueError: status counts u-out',
         [PAUSE, (HOST_DRAIN, '')], 'plant'),
@@ -242,6 +274,10 @@ def optional_mutants():
               for fields in map(str.split, Path('/proc/self/mountinfo').read_text().splitlines())]
     found, skipped = {}, {}
     for path in OPTIONAL[2:-2].replace('"', '').split(', '):
+        if path == '/dev/mqueue':
+            found['T7-unmask-dev-mqueue'] = ('T7', 'device_view: ValueError: unexpected /dev entry',
+                [("mkdir(VAULT, 0700) ||", 'mkdir("/dev/mqueue", 0755) || mkdir(VAULT, 0700) ||')])
+            continue
         expected = exposed(path, mounts)
         if expected:
             found[f'T7-unmask{path.replace("/", "-")}'] = ('T7', expected, [unmask(OPTIONAL, path)])
@@ -257,7 +293,7 @@ def reasons(stderr):
         if line.startswith('Traceback '):
             frame = None
         elif match := FRAME.match(line):
-            if match[1] != 'require':
+            if match[1] not in ('require', 'insist'):
                 frame = match[1]
         elif EXCEPTION.match(line):
             found.append(f'{frame or "<module>"}: {line}')
@@ -347,13 +383,15 @@ def rejected(status, why, stdout, expected):
     return status != 0 and stdout == '' and expected in why
 
 
-def trial(scratch, name, text, python, dispatch, held, plant):
+def trial(scratch, name, text, python, dispatch, held, plant, cadr=True):
     mutant, status, why = build(scratch / name, text, python, dispatch)
     stdout, leg = '', 'package'
     if status == 0:
         status, why, stdout = gate(mutant.parent, held)
         leg = 'a2'
-        if accepted(status, stdout, mutant):
+        if accepted(status, stdout, mutant) and not cadr:
+            leg = 'cadr-skipped'
+        elif accepted(status, stdout, mutant):
             status, why, stdout = cadr_gate(mutant.parent, scratch / f'{name}-cadr', plant=plant)
             leg = 'cadr'
     return mutant, leg, status, why, stdout
@@ -370,7 +408,168 @@ def as_production(scratch, name, text, python, dispatch, held):
     return plants, ['pump plants accepted: ' + ', '.join(survivors)] if survivors else []
 
 
-def main(scratch):
+DEVICE_MUTANTS = {
+    'host-dev-left': 'not private: /dev',
+    'host-devpts-left': 'not private: /dev/pts',
+    'outer-devpts-instance': 'outer devpts',
+    'host-devpts-elsewhere': 'foreign devpts mount',
+    'host-devtmpfs-elsewhere': 'host device filesystem',
+    'extra-dev-entry': 'unexpected /dev entry',
+    'extra-device': 'unexpected device node',
+    'ptmx-from-outer': 'foreign ptmx',
+    'host-pty-descriptor': 'foreign device descriptor',
+    'foreign-process-view': 'foreign process view',
+    'hidden-working-directory': 'unreachable working directory',
+    'external-reachable': 'external filesystem',
+    'root-without-nodev': 'mount without nodev',
+    'mount-without-nodev': 'mount without nodev',
+}
+
+
+def device_world(mode, mutant, nodes):
+    import stat
+    from types import SimpleNamespace
+
+    def node(kind, dev, ino, rdev=(0, 0), permissions=0o755):
+        return SimpleNamespace(st_mode=kind | permissions, st_dev=dev, st_ino=ino, st_rdev=os.makedev(*rdev))
+
+    directory, regular, link, char = stat.S_IFDIR, stat.S_IFREG, stat.S_IFLNK, stat.S_IFCHR
+    tree = {'/': node(directory, 1, 1), '/etc': node(directory, 1, 2), '/etc/hosts': node(regular, 1, 3),
+            '/nix': node(directory, 1, 4), '/nix/store': node(directory, 20, 1), '/home': node(directory, 30, 1),
+            '/proc': node(directory, 5, 1), '/dev': node(directory, 2, 1), '/dev/ptmx': node(link, 2, 2),
+            '/dev/pts': node(directory, 3, 1), '/dev/pts/ptmx': node(char, 3, 2, (5, 2), 0o666),
+            '/dev/pts/0': node(char, 3, 3, (136, 0), 0o620), '/dev/shm': node(directory, 4, 1)}
+    rows = ['1 0 0:1 / / rw,nodev - btrfs root rw', '2 1 0:2 / /dev ro,nosuid,noexec - tmpfs ttest-dev rw',
+            '3 2 0:3 / /dev/pts rw,nosuid,noexec - devpts ttest-pts rw',
+            '4 2 0:4 / /dev/shm rw,nosuid,nodev - tmpfs ttest-vault rw',
+            '5 1 0:5 / /proc rw,nosuid,nodev,noexec - proc proc rw',
+            '20 1 0:20 / /nix/store ro,nosuid,nodev - btrfs root rw',
+            '30 1 0:30 / /home rw,nosuid,nodev - tmpfs genera-mask rw',
+            '31 1 0:31 / /home/hidden rw - btrfs home rw', '32 1 0:32 / /mnt/remote rw - autofs auto rw']
+    ids = {'/': '1', '/dev': '2', '/dev/pts': '3', '/dev/shm': '4', '/proc': '5', '/nix/store': '20', '/home': '30'}
+    for index, (path, number) in enumerate(sorted(nodes.items())):
+        tree[path] = node(char, 6, 10 + index, number, 0o666)
+        rows.append(f'{10 + index} 2 0:6 {path[4:]} {path} rw,nosuid - devtmpfs devtmpfs rw')
+        ids[path] = str(10 + index)
+    if mode == 'genera-tap':
+        tree['/dev/net'] = node(directory, 2, 3)
+    ns, root = node(regular, 9, 1), tree['/']
+    stats = {'/proc/self/ns/mnt': ns, '/': root, '/dev/pts': tree['/dev/pts'], '/proc/7/task/7/ns/mnt': ns,
+             '/proc/7/task/7/root': root, '/proc/7/task/7/cwd': root, '/proc/7/task/7/fd/0': tree['/dev/pts/0'],
+             '/proc/7/task/7/fd/1': tree['/dev/null']}
+    links = {'/dev/ptmx': 'pts/ptmx', '/proc/7/task/7/cwd': '/'}
+    listings = {'/proc': ['self', '7', '8'], '/proc/7/task': ['7'], '/proc/7/task/7/fd': ['0', '1']}
+    outer = 99
+    if mutant == 'host-dev-left':
+        rows[1] = '2 1 0:2 / /dev rw,nosuid - devtmpfs devtmpfs rw'
+    elif mutant == 'host-devpts-left':
+        rows[2] = '3 2 0:3 / /dev/pts rw,nosuid,noexec - devpts devpts rw'
+    elif mutant == 'outer-devpts-instance':
+        outer = 3
+    elif mutant == 'host-devpts-elsewhere':
+        tree['/etc/pts'] = node(directory, 40, 1)
+        rows.append('40 1 0:40 / /etc/pts rw,nosuid,noexec,nodev - devpts devpts rw')
+        ids['/etc/pts'] = '40'
+    elif mutant == 'host-devtmpfs-elsewhere':
+        tree['/etc/devices'] = node(directory, 41, 1)
+        rows.append('41 1 0:41 / /etc/devices rw,nosuid,nodev - devtmpfs devtmpfs rw')
+        ids['/etc/devices'] = '41'
+    elif mutant == 'extra-dev-entry':
+        tree['/dev/console'] = node(char, 6, 50, (5, 1), 0o600)
+        rows.append('50 2 0:6 /console /dev/console rw,nosuid - devtmpfs devtmpfs rw')
+        ids['/dev/console'] = '50'
+    elif mutant == 'extra-device':
+        tree['/dev/pts/9'] = node(char, 99, 51, (136, 9), 0o620)
+    elif mutant == 'root-without-nodev':
+        rows[0] = '1 0 0:1 / / rw - btrfs root rw'
+    elif mutant == 'mount-without-nodev':
+        tree['/boot'] = node(directory, 42, 1)
+        rows.append('42 1 0:42 / /boot rw,relatime - vfat boot rw')
+        ids['/boot'] = '42'
+    elif mutant == 'ptmx-from-outer':
+        tree['/dev/ptmx'] = node(char, 6, 52, (5, 2), 0o666)
+    elif mutant == 'host-pty-descriptor':
+        stats['/proc/7/task/7/fd/0'] = node(char, 99, 7, (136, 7), 0o620)
+    elif mutant == 'foreign-process-view':
+        stats['/proc/7/task/7/root'] = node(directory, 77, 1)
+    elif mutant == 'hidden-working-directory':
+        stats['/proc/7/task/7/cwd'] = node(directory, 31, 1)
+        links['/proc/7/task/7/cwd'] = '/home/hidden'
+        stats['/home/hidden'] = node(directory, 30, 9)
+    elif mutant == 'external-reachable':
+        tree['/mnt'], tree['/mnt/remote'] = node(directory, 1, 60), node(directory, 1, 61)
+    stats.update({path: st for path, st in tree.items() if path not in stats and not stat.S_ISLNK(st.st_mode)})
+    return '\n'.join(rows) + '\n', tree, ids, stats, links, listings, outer
+
+
+def device_mutations():
+    import contextlib
+    import runpy
+    import stat
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    gate = runpy.run_path(str(HERE.with_name('e2e-device-view.py')))
+    results = {}
+    for mode in ('genera-tap', 'cadr-udp'):
+        nodes = dict(gate['NODES'], **({'/dev/tty': (5, 0), '/dev/net/tun': (10, 200)} if mode == 'genera-tap' else {}))
+        for mutant in (None, *DEVICE_MUTANTS):
+            mountinfo, tree, ids, stats, links, listings, outer = device_world(mode, mutant, nodes)
+
+            def lookup(table, path):
+                if path not in table:
+                    raise FileNotFoundError(path)
+                return table[path]
+
+            def children(path):
+                prefix = path.rstrip('/') + '/'
+                return sorted(p for p in tree if p.startswith(prefix) and '/' not in p[len(prefix):] and p != path)
+
+            def entry(path):
+                mode_bits = tree[path].st_mode
+                return SimpleNamespace(path=path, is_dir=lambda **_: stat.S_ISDIR(mode_bits),
+                                       is_file=lambda **_: stat.S_ISREG(mode_bits),
+                                       is_symlink=lambda: stat.S_ISLNK(mode_bits), stat=lambda **_: tree[path])
+
+            def listdir(path):
+                if path in listings:
+                    return listings[path]
+                if path.startswith('/proc/'):
+                    raise PermissionError(path)
+                lookup(tree, path)
+                return [p.rsplit('/', 1)[1] for p in children(path)]
+
+            walked = []
+
+            def scandir(path):
+                walked.append(path)
+                if path == '/dev/shm' or (path != '/dev' and not path.startswith('/dev/')):
+                    raise AssertionError(f'walked outside the private /dev: {path}')
+                return contextlib.nullcontext([entry(p) for p in children(path)])
+
+            with contextlib.ExitStack() as stack:
+                stack.enter_context(patch.dict(gate['device_view'].__globals__,
+                                               mount_id=lambda p: lookup(ids, p)))
+                stack.enter_context(patch.object(Path, 'read_text', return_value=mountinfo))
+                for target, value in (('os.lstat', lambda p: lookup(tree, p)), ('os.stat', lambda p: lookup(stats, p)),
+                                      ('os.readlink', lambda p: lookup(links, p)), ('os.listdir', listdir),
+                                      ('os.scandir', scandir),
+                                      ('os.statvfs', lambda p: SimpleNamespace(f_flag=os.ST_NODEV)),
+                                      ('os.access', lambda *_: True)):
+                    stack.enter_context(patch(target, side_effect=value))
+                try:
+                    gate['device_view'](mode, outer)
+                except ValueError as exc:
+                    if mutant is None or str(exc) != DEVICE_MUTANTS[mutant]:
+                        raise
+                    results[f'{mode}/{mutant}'] = str(exc)
+                else:
+                    require(mutant is None, f'accepted device-view mutant: {mutant}')
+                    require({'/dev', '/dev/pts'} <= set(walked), 'device walk skipped the private /dev')
+    return results
+
+
+def main(scratch, cadr=True):
     scratch = scratch.resolve()
     require(scratch.is_absolute() and ROOT not in scratch.parents and scratch != ROOT, 'scratch inside the worktree')
     require(not scratch.exists(), 'scratch directory already exists')
@@ -388,36 +587,39 @@ def main(scratch):
     held.mkdir()
     optional, skipped = optional_mutants()
     results = {'source-sha256': digest(original.encode()), 'production-sha256': digest(binary),
-               'skipped-optional-masks': skipped, 'mutants': {}}
+               'skipped-optional-masks': skipped, 'device-view-controls': device_mutations(), 'mutants': {}}
     try:
         status, why, stdout = gate(None, held)
         require(accepted(status, stdout, production), f'production helper rejected: {why}')
-        status, why, stdout = cadr_gate(None, scratch / 'production-cadr')
-        require(accepted_cadr(status, stdout, production), f'production helper rejected by the CADR leg: {why}')
+        if cadr:
+            status, why, stdout = cadr_gate(None, scratch / 'production-cadr')
+            require(accepted_cadr(status, stdout, production), f'production helper rejected by the CADR leg: {why}')
         baseline, status, why = build(scratch / 'baseline', original, python, dispatch)
         require(status == 0, f'unmutated scratch build failed the package check: {why}')
         status, why, stdout = gate(baseline.parent, held)
         require(accepted(status, stdout, baseline), f'unmutated scratch build rejected: {why}')
-        status, why, stdout = cadr_gate(baseline.parent, scratch / 'baseline-cadr')
-        require(accepted_cadr(status, stdout, baseline), f'unmutated scratch build rejected by the CADR leg: {why}')
+        if cadr:
+            status, why, stdout = cadr_gate(baseline.parent, scratch / 'baseline-cadr')
+            require(accepted_cadr(status, stdout, baseline), f'unmutated scratch build rejected by the CADR leg: {why}')
         results['baseline-sha256'] = digest(baseline.read_bytes())
-        paused, status, why = build(scratch / 'pause-control', mutate(original, [PAUSE]), python, dispatch)
-        require(status == 0, f'pause control failed the package check: {why}')
-        status, why, stdout = cadr_gate(paused.parent, scratch / 'pause-control-cadr', plant=True)
-        require(accepted_cadr(status, stdout, paused, plant=True), f'pause control rejected: {why}')
-        results['pause-control'] = {'binary-sha256': digest(paused.read_bytes()), 'report': report_of(stdout)}
+        if cadr:
+            paused, status, why = build(scratch / 'pause-control', mutate(original, [PAUSE]), python, dispatch)
+            require(status == 0, f'pause control failed the package check: {why}')
+            status, why, stdout = cadr_gate(paused.parent, scratch / 'pause-control-cadr', plant=True)
+            require(accepted_cadr(status, stdout, paused, plant=True), f'pause control rejected: {why}')
+            results['pause-control'] = {'binary-sha256': digest(paused.read_bytes()), 'report': report_of(stdout)}
         for name, (row, expected, edits, *flags) in {**MUTANTS, **optional}.items():
             kind = flags[0] if flags else None
             text = mutate(original, edits)
             diff = ''.join(difflib.unified_diff(original.splitlines(True), text.splitlines(True),
                                                 'a/scripts/e2e-netns.c', f'b/scripts/e2e-netns.c ({name})'))
             (scratch / f'{name}.diff').write_text(diff)
-            mutant, leg, status, why, stdout = trial(scratch, name, text, python, dispatch, held, kind == 'plant')
+            mutant, leg, status, why, stdout = trial(scratch, name, text, python, dispatch, held, kind == 'plant', cadr)
             result = {'row': row, 'leg': leg, 'diff-sha256': digest(diff.encode()), 'diff': diff,
                       'source-sha256': digest(text.encode()), 'binary-sha256': digest(mutant.read_bytes()),
                       'exit': status, 'expected': expected, 'reasons': why, 'stdout': stdout,
                       'rejected': rejected(status, why, stdout, expected) and (name not in CADR_REVIEW or leg == 'cadr')}
-            if kind == 'production':
+            if kind == 'production' and cadr:
                 result['gate-accepted'] = leg == 'cadr' and accepted_cadr(status, stdout, mutant)
                 if result['gate-accepted']:
                     result['plants'], result['reasons'] = as_production(scratch, name, text, python, dispatch, held)
@@ -425,21 +627,29 @@ def main(scratch):
             results['mutants'][name] = result
         status, why, stdout = gate(None, held)
         require(accepted(status, stdout, production), f'production helper rejected after mutants: {why}')
-        status, why, stdout = cadr_gate(None, scratch / 'production-cadr-after')
-        require(accepted_cadr(status, stdout, production), f'production helper rejected by the CADR leg after mutants: {why}')
+        if cadr:
+            status, why, stdout = cadr_gate(None, scratch / 'production-cadr-after')
+            require(accepted_cadr(status, stdout, production), f'production helper rejected by the CADR leg after mutants: {why}')
     finally:
         for directory in scratch.glob('*/bin'):
             shutil.rmtree(directory)
-    survivors = [name for name, result in results['mutants'].items() if not result['rejected']]
-    results['ok'] = not survivors
+    pending = [name for name, result in results['mutants'].items() if result['leg'] == 'cadr-skipped']
+    survivors = [name for name, result in results['mutants'].items() if not result['rejected'] and name not in pending]
+    results['ok'] = not survivors if cadr else None
+    if not cadr:
+        results.update({'cadr': 'skipped', 'cadr-pending': pending, 'a2-ok': not survivors})
     (scratch / 'mutation-receipt.json').write_text(json.dumps(results, indent=1) + '\n')
-    print(json.dumps({'ok': results['ok'], 'survivors': survivors, 'production-sha256': results['production-sha256'],
+    print(json.dumps({'ok': results['ok'], **({} if cadr else {'cadr': 'skipped', 'cadr-pending': pending,
+                                                                'a2-ok': not survivors}),
+                      'survivors': survivors, 'production-sha256': results['production-sha256'],
                       'receipt-sha256': digest((scratch / 'mutation-receipt.json').read_bytes()),
                       'rejected': {name: result['reasons'] for name, result in results['mutants'].items()}}))
-    return 0 if results['ok'] else 1
+    return 0 if not survivors else 1
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        sys.exit(64)
-    sys.exit(main(Path(sys.argv[1])))
+    if len(sys.argv) == 2:
+        sys.exit(main(Path(sys.argv[1])))
+    if sys.argv[1:2] == ['--without-cadr'] and len(sys.argv) == 3:
+        sys.exit(main(Path(sys.argv[2]), cadr=False))
+    sys.exit(64)

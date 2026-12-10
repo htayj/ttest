@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import pwd
 import re
+import runpy
 import select
 import shutil
 import signal
@@ -500,6 +501,8 @@ class Gate:
     def config(self, name, surrogate=False):
         return {'generation': name, 'booking': str(self.keep / 'booking'), 'booking-sha256': self.booking_sha,
                 'dispatch': self.dispatch, 'gateways': self.gateways, 'private': str(self.private),
+                'outer-pts': os.stat('/dev/pts').st_dev,
+                'absent-devices': runpy.run_path(str(HERE.with_name('e2e-device-view.py')))['absent_targets'](),
                 'keeps': [str(self.keep)], 'sentinel': 'absent-host.cadr.invalid', 'bridge': list(BRIDGE),
                 'host-ports': list(PORTS), 'nonce': {'u': os.urandom(8).hex(), 't': os.urandom(8).hex()},
                 'surrogate': surrogate}
@@ -885,7 +888,7 @@ def candidate(scratch):
     home, keep = scratch / 'home', scratch / 'keep'
     home.mkdir(mode=0o700)
     keep.mkdir(mode=0o700)
-    shutil.copyfile(LAUNCHER, keep / 'launcher.py')
+    (keep / 'launcher.py').write_bytes(HERE.with_name('e2e-device-view.py').read_bytes() + b'\n' + LAUNCHER.read_bytes())
     (keep / 'booking').write_bytes(b'synthetic booking ' + os.urandom(16).hex().encode() + b'\n')
     passwd = [entry.pw_name, 'x', str(entry.pw_uid), str(entry.pw_gid), '', str(home), entry.pw_shell]
     (scratch / 'passwd').write_text(':'.join(passwd) + '\n')

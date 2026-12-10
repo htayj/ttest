@@ -505,6 +505,8 @@ def ladder_boot(plan, work, end, record, shown, gate, subject, chaos, scripts):
 
 
 def run(role, generation, plan):
+    require('scripts/e2e-device-view.py' in plan['files'])
+    runpy.run_path(str(HERE / 'e2e-device-view.py'))['device_view']('cadr-udp')
     end = time.monotonic() + plan['generations'][generation]['deadline']
     if role == 'probe':
         return probe(plan)

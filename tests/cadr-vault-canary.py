@@ -100,7 +100,7 @@ def unit_launcher(root):
     work = root / 'vault'
     plan = {'lease': str(root / 'keep'), 'generations': {'unit': {'deadline': 20}},
             'inputs': {'directory': str(root / 'inputs'), 'manifest': LEASE['sha'](root / 'inputs/MANIFEST.txt')},
-            'timing': {'boot': 10}, 'gate': {}}
+            'timing': {'boot': 10}, 'gate': {}, 'files': {'scripts/e2e-device-view.py': '0' * 64}}
     config = json.loads((root / 'document.json').read_bytes())
     (work / 'emitter.lisp').write_text(emitter(strings(config), '(lambda (text) (with-open-file (out "wm-name" '
                                               ':direction :output :if-exists :error) (write-line text out)))') + '(sb-ext:exit :code 23)')
@@ -113,7 +113,8 @@ def unit_launcher(root):
     def load(path):
         modules = {'cadr-vault.py': dict(VAULT, inventory=lambda *_: (True, True)), 'cadr-writers.py': WRITERS,
                    'cadr-display.py': {'display': lambda *_: contextlib.nullcontext(os.environ.copy())},
-                   'cadr-chaos-gate.py': {'Gate': Gate}, 'cadr-export.py': DRIVER['CODEC']}
+                   'cadr-chaos-gate.py': {'Gate': Gate}, 'cadr-export.py': DRIVER['CODEC'],
+                   'e2e-device-view.py': {'device_view': lambda mode: None}}
         return modules[Path(path).name]
     module = LAUNCH['main'].__globals__
     with patch.dict(module, preflight=lambda *_: None, booking=lambda *_: plan, pinned=lambda *_: str(cell),
