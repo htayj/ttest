@@ -19,6 +19,7 @@ in pkgs.runCommand "ttest-e2e-smoke" {
     lisp pkgs.bash pkgs.coreutils pkgs.xvfb-run pkgs.xterm pkgs.xdotool
     pkgs.xprop pkgs.xwininfo pkgs.xev pkgs.xclip pkgs.xset pkgs.setxkbmap pkgs.xkbcomp
     pkgs.imagemagick pkgs.fontconfig pkgs.dbus pkgs.xauth pkgs.util-linux pkgs.python3
+    (pkgs.callPackage ./e2e-netns.nix { })
     (pkgs.callPackage ./e2e-xgeometry.nix { })
     (pkgs.callPackage ./e2e-xinput.nix { })
     (pkgs.callPackage ./e2e-xevent.nix { })
@@ -35,8 +36,23 @@ in pkgs.runCommand "ttest-e2e-smoke" {
   cd source
   command -v ttest-e2e-xevent > /dev/null
   python3 -I scripts/e2e-dispatch.py --init
-  python3 -I tests/e2e-dispatch-kill.py controller "$TMPDIR/dispatch-kill"
   dispatch=(python3 -I scripts/e2e-dispatch.py --runners 1 --)
+  python3 -I - <<'PY'
+  import os, pwd, tempfile
+  from pathlib import Path
+
+  home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve(strict=True)
+  if home != Path(os.environ['NIX_BUILD_TOP']).resolve(strict=True) or home.stat().st_uid != os.getuid():
+      raise SystemExit('K0: passwd home is not the private build directory')
+  if os.path.lexists(home / '.local/state/ttest-mc'):
+      raise SystemExit('K0: existing relay configuration directory')
+  with tempfile.TemporaryDirectory(dir=home):
+      pass
+  PY
+  "''${dispatch[@]}" python3 -IB tests/cadr-admission.py
+  "''${dispatch[@]}" ttest-e2e-netns --probe-sandbox > sandbox-probe.json
+  python3 -IB tests/netns-contract.py sandbox < sandbox-probe.json
+  python3 -I tests/e2e-dispatch-kill.py controller "$TMPDIR/dispatch-kill"
   "''${dispatch[@]}" python3 -I tests/e2e-display-isolation.py "$PWD" "$TMPDIR/isolation"
   "''${dispatch[@]}" python3 -I tests/e2e-supervisor-reaping.py wait-error "$TMPDIR/wait-error" ${waitFault}
   for mode in clean kill; do
