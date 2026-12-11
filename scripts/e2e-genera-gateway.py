@@ -15,22 +15,30 @@ reader = runpy.run_path(str(HERE / 'e2e-ladder-reader.py'))
 
 
 def lease():
-    subprocess.run([sys.executable, '-IB', HERE / 'e2e-dispatch.py', '--check-netns'], check=True)
+    if subprocess.run([sys.executable, '-IB', HERE / 'e2e-dispatch.py', '--check-netns']).returncode:
+        raise SystemExit(70)
     if not (socket.gethostname() == 'genera-museum' and set(dict(socket.if_nameindex()).values()) == {'lo', 'tun0'}
             and Path.cwd().is_relative_to('/dev/shm') and os.environ.get('TTEST_VAULT') == '/dev/shm'):
-        raise ValueError('not in MG vault')
+        raise SystemExit(70)
+
+
+def run_peer(conn, mode, work):
+    launch = runpy.run_path(str(HERE / 'e2e-genera-launch.py'))
+    try:
+        for name, digest in launch['verified_manifest']()['peer_sources'].items():
+            launch['pinned'](HERE.parent/'src'/name, digest)
+    except (OSError, ValueError, KeyError) as error:
+        raise SystemExit(70) from error
+    conn.setblocking(True)
+    return subprocess.run([SBCL, '--noinform', '--disable-debugger', '--script', HERE / 'e2e-genera-peer.lisp', mode],
+                          cwd=work, stdin=conn, stdout=conn, stderr=subprocess.DEVNULL, timeout=20)
 
 
 def serve_peer(conn, protocol):
-    launch = runpy.run_path(str(HERE / 'e2e-genera-launch.py'))
-    for name, digest in launch['verified_manifest']()['peer_sources'].items():
-        launch['pinned'](HERE.parent/'src'/name, digest)
     rows = [reader['REGISTER']]*2 + reader['challenge']()
     with open('frames', 'x') as stream:
         stream.write('\n'.join(rows)+'\n')
-    conn.setblocking(True)
-    subprocess.run([SBCL, '--noinform', '--disable-debugger', '--script', HERE / 'e2e-genera-peer.lisp', protocol],
-                   stdin=conn, stdout=conn, stderr=subprocess.DEVNULL, check=True, timeout=20)
+    run_peer(conn, protocol, Path.cwd()).check_returncode()
 
 
 def gateway(protocol, ready=None):

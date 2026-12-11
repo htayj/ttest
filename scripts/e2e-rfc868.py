@@ -17,6 +17,25 @@ def timestamp(unix):
     return struct.pack('!I', (int(unix) + 2208988800) % (1 << 32))
 
 
+def datagram(sock, index, replies, count, start, log):
+    data, controls, flags, source = sock.recvmsg(65535, socket.CMSG_SPACE(12))
+    dest = len(DESTINATIONS)
+    for level, kind, info in controls:
+        if level == socket.IPPROTO_IP and kind == PKTINFO and len(info) == 12:
+            arrival, _, address = struct.unpack('=i4s4s', info)
+            ip = socket.inet_ntoa(address)
+            dest = DESTINATIONS.index(ip) if ip in DESTINATIONS else len(DESTINATIONS)
+            if not flags and arrival == index and source[0] == GUEST and replies < 8:
+                route = struct.pack('=i4s4s', index, socket.inet_aton(HOST), bytes(4))
+                sock.sendmsg([timestamp(time.time())], [(level, kind, route)], 0, source)
+                replies += 1
+            break
+    log.write(struct.pack('!IBHHBI', count, dest, source[1], len(data), replies,
+                          int((time.monotonic() - start) * 1000)))
+    log.flush()
+    return replies
+
+
 def respond(ready, record_fd):
     start = time.monotonic()
     index = socket.if_nametoindex('tun0')
@@ -29,27 +48,14 @@ def respond(ready, record_fd):
         with os.fdopen(ready, 'wb') as pipe:
             pipe.write(b'ready\n')
         for count in range(1, 1 << 32):
-            data, controls, flags, source = sock.recvmsg(65535, socket.CMSG_SPACE(12))
-            dest = len(DESTINATIONS)
-            for level, kind, info in controls:
-                if level == socket.IPPROTO_IP and kind == PKTINFO and len(info) == 12:
-                    arrival, _, address = struct.unpack('=i4s4s', info)
-                    ip = socket.inet_ntoa(address)
-                    dest = DESTINATIONS.index(ip) if ip in DESTINATIONS else len(DESTINATIONS)
-                    if not flags and arrival == index and source[0] == GUEST and replies < 8:
-                        route = struct.pack('=i4s4s', index, socket.inet_aton(HOST), bytes(4))
-                        sock.sendmsg([timestamp(time.time())], [(level, kind, route)], 0, source)
-                        replies += 1
-                    break
-            log.write(struct.pack('!IBHHBI', count, dest, source[1], len(data), replies,
-                                  int((time.monotonic() - start) * 1000)))
-            log.flush()
+            replies = datagram(sock, index, replies, count, start, log)
 
 
 if __name__ == '__main__':
     if len(sys.argv) != 3 or not all(arg.isdecimal() for arg in sys.argv[1:]):
         sys.exit(64)
-    subprocess.run([sys.executable, '-I', Path(__file__).with_name('e2e-dispatch.py'), '--check-netns'], check=True)
+    if subprocess.run([sys.executable, '-I', Path(__file__).with_name('e2e-dispatch.py'), '--check-netns']).returncode:
+        sys.exit(70)
     if socket.gethostname() != 'genera-museum' or set(dict(socket.if_nameindex()).values()) != {'lo', 'tun0'}:
         sys.exit(70)
     respond(int(sys.argv[1]), int(sys.argv[2]))

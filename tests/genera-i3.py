@@ -36,7 +36,61 @@ HOST = '10.0.0.1'
 BCAST = '255.255.255.255'
 
 
+def capabilities_test():
+    from unittest.mock import patch
+    verify = runpy.run_path(str(SCRIPTS / 'e2e-genera-gate.py'))['verify']
+    zero = dict.fromkeys(('CapInh', 'CapPrm', 'CapEff', 'CapBnd', 'CapAmb'), 0) | {'NoNewPrivs': 1}
+    with tempfile.TemporaryDirectory() as tmp:
+        status = Path(tmp) / 'status'
+        def read(path):
+            if path.parent == Path('/proc/net'):
+                return 'header\n'
+            assert path == Path('/proc/self/status')
+            return status.read_bytes().decode()
+        with (patch.object(Path, 'read_text', read), patch.dict(os.environ, LD_PRELOAD='fixture'),
+              patch.dict(verify.__globals__['acceptance'], process_name=lambda _: 'ttest-e2e-netns',
+                         under=lambda _: {os.getpid()})):
+            for clause in (None, *zero):
+                fields = zero.copy()
+                if clause:
+                    fields[clause] ^= 1
+                status.write_text(''.join(f'{key}:\t{value}\n' for key, value in fields.items()))
+                try:
+                    verify()
+                except ValueError as error:
+                    assert str(error) == (clause or 'ambient preload'), 'capability verifier did not refuse the planted clause'
+                else:
+                    raise AssertionError('unexpected gate acceptance')
+
+
+def driver_pin_test():
+    import shutil
+    private = SCRIPTS / 'e2e-genera-private.py'
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        scripts = root / 'scripts'
+        scripts.mkdir()
+        manifest = SCRIPTS / 'e2e-genera-launch.json'
+        for name in (*json.loads(manifest.read_text())['sources'], manifest.name):
+            shutil.copyfile(SCRIPTS / name, scripts / name)
+        (root / 'tests').mkdir()
+        driver = root / 'tests' / HERE.name
+        shutil.copyfile(HERE, driver)
+        command = runpy.run_path(str(scripts / private.name))['tap_command']
+        assert driver in command('fixture')
+        with driver.open('ab') as stream:
+            stream.write(b'\n')
+        try:
+            command('fixture')
+        except ValueError as error:
+            assert str(error) == 'MG launch pin mismatch'
+        else:
+            raise AssertionError('modified synthetic driver accepted')
+
+
 def pure():
+    capabilities_test()
+    driver_pin_test()
     stamp = runpy.run_path(str(SCRIPTS / 'e2e-rfc868.py'))['timestamp']
     assert stamp(0) == bytes.fromhex('83aa7e80') and stamp(2085978495) == bytes.fromhex('ffffffff')
     assert stamp(2085978496) == bytes(4)
@@ -116,8 +170,9 @@ def checksum(data):
 
 
 def request(src, port):
-    udp = struct.pack('!4H', 12345, port, 8, 0)
-    hdr = struct.pack('!BBHHHBBH4s4s', 0x45, 0, 28, 1, 0, 64, 17, 0, socket.inet_aton(src), socket.inet_aton(BCAST))
+    payload = b'synthetic-clock-request'
+    udp = struct.pack('!4H', 12345, port, 8 + len(payload), 0) + payload
+    hdr = struct.pack('!BBHHHBBH4s4s', 0x45, 0, 20 + len(udp), 1, 0, 64, 17, 0, socket.inet_aton(src), socket.inet_aton(BCAST))
     return bytes([255]) * 6 + GUEST_MAC + b'\x08\x00' + hdr[:10] + struct.pack('!H', checksum(hdr)) + hdr[12:] + udp
 
 
@@ -135,7 +190,37 @@ def frames(queue, src=GUEST, port=37, expect=False):
     assert abs(struct.unpack_from('!I', frame, 42)[0] - (int(time.time()) + 2208988800) % (1 << 32)) <= 2
 
 
+def ingress_test():
+    import io
+    from unittest.mock import Mock, patch
+    handle = runpy.run_path(str(SCRIPTS / 'e2e-rfc868.py'))['datagram']
+    with (socket.socket(type=socket.SOCK_DGRAM) as server, socket.socket(type=socket.SOCK_DGRAM) as guest,
+          patch.dict(handle.__globals__, HOST='127.0.0.1', GUEST='127.0.0.2',
+                     DESTINATIONS=(BCAST, '127.0.0.1', '127.255.255.255'))):
+        server.setsockopt(socket.IPPROTO_IP, 8, 1)
+        server.bind(('127.0.0.1', 37))
+        server.settimeout(2)
+        guest.bind(('127.0.0.2', 0))
+        guest.settimeout(2)
+        for iface, replies in [('lo', 1), ('tun0', 0)]:
+            record = io.BytesIO()
+            payload = b'synthetic-time-record-canary'
+            guest.sendto(payload, server.getsockname())
+            endpoint = Mock(wraps=server)
+            if not replies:
+                endpoint.sendmsg.side_effect = AssertionError('reply on wrong arrival interface')
+            with patch.object(time, 'monotonic', return_value=5.25):
+                observed = handle(endpoint, socket.if_nametoindex(iface), 0, 1, 5, record)
+            assert observed == replies, 'reply on wrong arrival interface'
+            assert record.getvalue() == struct.pack('!IBHHBI', 1, 1, guest.getsockname()[1], len(payload), replies, 250), 'responder record disclosed non-metadata'
+            if replies:
+                assert len(guest.recv(16)) == 4
+            else:
+                assert not select.select([guest], [], [], .2)[0]
+
+
 def time_test(folder, clock, stderr):
+    ingress_test()
     queue = os.open('/dev/net/tun', os.O_RDWR | os.O_CLOEXEC)
     try:
         fcntl.ioctl(queue, 0x400454ca, struct.pack('16sH22x', b'tun0', 0x1002))

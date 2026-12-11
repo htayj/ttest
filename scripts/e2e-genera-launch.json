@@ -1,9 +1,9 @@
 {
-  "scope": "MG-2 and MG-3 synthetic only",
+  "scope": "MG synthetic and disabled live driver",
   "loader": "/nix/store/r3hvhzl5fxhrgn0rfy5g7rda17702pj4-glibc-2.44-57/lib/ld-linux-x86-64.so.2",
   "loader_sha256": "2a38e07f7b5cdf8cf47bc1e1d4a92557a1c839f3af6ff663b1d3a4dcd4e9ac15",
   "shim_sha256": "0a4759cdd8373dfa7a587ed82e2ccf58248f4780a10077597f78c33aa3d2eb31",
-  "synthetic_driver_sha256": "35d39b47f2eb6f53fa0a1d30785f02fd85fa8a8f01de5887e85fb4cfba1d27fb",
+  "synthetic_driver_sha256": "f176a749dfd6a6970fa34c767bfc6d00e6dc302c5174ec2ddbe1d72f6878dd2d",
   "shim_build": {
     "env": {"PATH": "/nix/store/ii6p6kc1brz3vycqg88q4zb4xd2dmqwp-gcc-wrapper-16.2.0/bin"},
     "argv": [
@@ -21,20 +21,30 @@
     "e2e-arp-verify.so"
   ],
   "live_launch": false,
+  "live_shim_sha256": "0f31748629bd00865087c5ad68887e9e9f80449cb5e4869cbe552c9ff339bf38",
+  "live_shim_build_source": "e2e-genera-live-arp.c",
   "sources": {
+    "e2e-genera-live-outer.py": "53063a8a7300671445d772391062a2642f104fa255f6533c1c6dbc1bd855b7a8",
+    "e2e-genera-live-ladder.py": "06087b2d20a6214fdc3fa62a12544aed7b2d9f4d1dee768d110432ffd5355a5b",
+    "e2e-genera-live-arp.c": "1d0a428e5dc625d77a18d02e14ca8b8127388f09ff81f775ecc1cf8bed1a946b",
+    "e2e-genera-live-evidence.py": "e95ea95db9fda2901f4a2c252a78a83f1cbefdf19570473e45877f634c6be5a4",
+    "e2e-genera-live-inputs.py": "86567406c56381e936dea93d8692e96eccda5349dd00fbc724418eed52ffb535",
+    "e2e-genera-live-root.py": "4e4d1dc4cf4032324e5cfe4695ce1b6c67df34f83ed27e3cf6fbe830e9cd749e",
+    "e2e-genera-live-watch.py": "78df90a4c00907dac2d46f219ea7c3b4cf3928002e0bb8cbc8a6177c4da9e59a",
+    "e2e-genera-live.py": "04fc727d95b737826956290e60c53b2427308226a46286006b87439f2fc87b02",
     "e2e-arp-verify.c": "196203f88e8dcaa6b6e402abe1ad4523900453d264ab3105102f764f08f6dbf7",
     "e2e-device-view.py": "ec6dc8a019f46df53fe3f526f426f7295beb18cc6a92eb2f13cbee5a8add365f",
     "e2e-genera-export.py": "bf8ae73d783c3c065fbc58c0c07462b536e3066e01b05949888041306aebbd17",
     "e2e-genera-gate.py": "680f22656f0e06da53f141530bdd8a4d7e959dca3a7171652274a0f9828bc593",
     "e2e-genera-launch.py": "d0298d6f94e6115136d28e40d811e90d1d22fb6713bded7ba10fc7957e025e85",
-    "e2e-genera-private.py": "b02a0f41dff5bbe1cde245c04db00b6b0ad45e4f39d5287a6810ce616555ce32",
-    "e2e-rfc868.py": "e86190ed1d06621656af68198e52f9d1679b37bd788567d6a694253baab40349",
+    "e2e-genera-private.py": "3e0883601f46ad27cb1c43c9abade285200679919ff137c7348dea6a55aa82f4",
+    "e2e-rfc868.py": "9767eacf7eac01d33cac74544660ac8f48f70a7a8a767b2810efd51bd61c5305",
     "genera-host-acceptance.py": "378e54def603a19f47ecb82592266a4e648cd4a4dc5060043f2058babf502846",
-    "e2e-genera-gateway.py": "8da94110c7cc12d53d442ed273d58ba89909e392530e8b98f352bea14a1c02df",
-    "e2e-genera-peer.lisp": "36261781da4490e07e0a2fc761dae45e4a67ea995cae34cfbbee4dbc362b3eb3",
-    "e2e-genera-dial.py": "4decbbd4ddcff6bf94c4cbd25514789d119c0305c867c6be5df82e59fdd92d28",
+    "e2e-genera-gateway.py": "3e1bdf460964ac954633b7eccb4495d359223e85f17c0987375acc069eeb65a9",
+    "e2e-genera-peer.lisp": "1694cdb8d8fec9db9ebf0b18d9eac19f2f48bb44dc2a03b38fd0650c38f95a2a",
+    "e2e-genera-dial.py": "5d6a57513771efe4d0aa0cd9110da76bfa09351174bd3e121f1626ba3757162d",
     "e2e-ladder-reader.py": "29806094c89ec9c208cd64e701cb30a0b6f67c1d575f65a403a4b362c6804fae",
-    "e2e-genera-typing.py": "6c3fb6385ed3881d753d60e5678a0acff2d4358eb68511e355676f3f76e6e3fc"
+    "e2e-genera-typing.py": "4ecc3bcb00eae7b3632a9b2bfebb46abfa9928213504b249b180ef23e5f1a9eb"
   },
   "helper": "/nix/store/yq8mzwwsp6jgmi0id2dh83ik7gpg3lm0-ttest-e2e-netns-1/bin/ttest-e2e-netns",
   "helper_sha256": "02ea7cef393b95c9795deffe709c97d196f709184249060953bfe4d4d65a0388",
