@@ -25,6 +25,7 @@ if [[ $(uname -s) == Linux ]]; then
     python3 -IB "$root/tests/genera-tap-canary.py" pure
     python3 -IB "$root/tests/genera-i3.py" pure
     python3 -IB "$root/tests/genera-i4.py" pure
+    python3 -IB "$root/tests/genera-live.py" attribution
     timeout 60 python3 -IB "$root/tests/e2e-supervisor-reaping.py" process "$work/supervisor-reaping"
 fi
 cp "$root"/scripts/{run-common,run-xterm,run-tmux,run-ghostty-vt,reference-runs,exemplars,run-mame}.sh "$work/scripts/"

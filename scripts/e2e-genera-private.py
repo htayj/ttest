@@ -63,7 +63,10 @@ def main(args, driver=tap_command):
     tap = args[:2] == ['--mode', 'genera-tap']
     if tap:
         args = args[2:]
-        if len(args) != 2 or args[0] != '--synthetic-shim':
+        if not ((len(args) == 2 and args[0] == '--synthetic-shim') or
+                (len(args) == 4 and args[0] == '--live' and args[2].isascii() and
+                 runpy.run_path(str(Path(__file__).with_name('e2e-genera-live-evidence.py')))['plan'](args[2]) is not None and
+                 args[3].isascii() and args[3].isdecimal() and len(args[3]) <= 4 and 0 < int(args[3]) <= 1440)):
             return 64
     elif len(args) < 2 or args[0] != '--':
         return 64
@@ -83,6 +86,15 @@ def main(args, driver=tap_command):
     if tap:
         verify = runpy.run_path(str(Path(__file__).with_name('e2e-genera-gate.py')))['verify']
         try:
+            if args[0] == '--live':
+                launch = runpy.run_path(str(Path(__file__).with_name('e2e-genera-launch.py')))
+                if launch['verified_manifest']()['live_launch'] is not True:
+                    return 64
+                try:
+                    live = runpy.run_path(str(Path(__file__).with_name('e2e-genera-live.py')))
+                    return live['run'](VAULT, Path(args[1]), verify, args[2], int(args[3]))
+                except Exception:
+                    return 70
             verify()
             return subject(VAULT, driver(args[1]), verify)
         except (ValueError, OSError, subprocess.SubprocessError):

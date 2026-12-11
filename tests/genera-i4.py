@@ -70,6 +70,25 @@ def tcp_test(protocol):
             assert guest.buf == b''.join(row.encode()+end for row in Path('frames').read_text().splitlines())
 
 
+def forward_outcomes():
+    for name, answer, complete in [('wont', bytes.fromhex('ff fc 18'), True),
+                                   ('partial', bytes.fromhex('ff fb 18 ff f0'), False)]:
+        peer, guest = socket.socketpair()
+        with case(name), peer, guest, ThreadPoolExecutor(1) as pool:
+            guest.settimeout(5)
+            rows = b'#\n' * 6
+            Path('frames').write_bytes(rows)
+            future = pool.submit(mg['run_peer'], peer, 'telnet', Path.cwd())
+            assert guest.recv(3, socket.MSG_WAITALL) == DO_TERMINAL_TYPE
+            guest.sendall(answer)
+            guest.shutdown(socket.SHUT_WR)
+            wire = rows.replace(b'\n', b'\r\n') if complete else SEND_TERMINAL_TYPE
+            with guest.makefile('rb') as received:
+                assert received.read(len(wire)) == wire
+            assert (future.result().returncode == 0) == complete
+            assert Path('negotiated').read_text().splitlines() == ['TERMINAL-TYPE', 'COMPLETE' if complete else 'INCOMPLETE']
+
+
 def client_test(name, protocol):
     with case(name), socket.socket() as server:
         binary, digest = CLIENTS[name]
@@ -115,40 +134,49 @@ class WrongTerminalTypeReply(ValueError):
     pass
 
 
-def server_transcript(guest, positive):
+def server_transcript(guest, mode):
     guest.send(24, DO_TERMINAL_TYPE)
     if guest.take(3) != WILL_TERMINAL_TYPE:
         raise WrongTerminalTypeReply
+    guest.send(24, bytes.fromhex('ff fb 03 ff fd c8 ff fb c9 ff fc 01'))
+    assert guest.take(9) == bytes.fromhex('ff fd 03 ff fc c8 ff fe c9')
+    if mode == 'incomplete':
+        guest.send(24, bytes.fromhex('ff f0'))
+        return
     guest.send(24, SEND_TERMINAL_TYPE)
     assert guest.take(len(X364_TERMINAL_TYPE)) == X364_TERMINAL_TYPE
-    guest.send(24, b'ECHO>  ' if positive else b'Login: ')
-    if positive:
+    guest.send(24, b'ECHO>  ' if mode == 'echo' else b'Login: ')
+    if mode == 'echo':
         assert guest.take(len(ECHO_PAYLOAD)) == ECHO_PAYLOAD
         guest.send(24, ECHO_PAYLOAD)
 
 
-def dial_case(client, positive):
+def dial_case(client, mode):
     with Guest(23, None) as guest, ThreadPoolExecutor(1) as pool:
         future = pool.submit(client)
         guest.accept()
         try:
-            server_transcript(guest, positive)
+            server_transcript(guest, mode)
         except WrongTerminalTypeReply:
-            guest.send(24, bytes(6))
             guest.close_peer()
             future.result()
             raise
         guest.close_peer()
-        assert not guest.buf and future.result() == dict(connected=True, terminal_type=True, complete=True, echo=positive)
+        complete = mode != 'incomplete'
+        assert not guest.buf and future.result() == dict(connected=True, options=['TERMINAL-TYPE', 'SGA', 'OTHER', 'ECHO'],
+                                                         terminal_type=complete, complete=complete, echo=mode=='echo')
 
 
 def dial_test():
-    for positive in (True, False):
-        dial_case(dial['dial'], positive)
-    mutant = runpy.run_path(str(SCRIPTS / 'e2e-genera-dial.py'))['dial']
-    mutant.__globals__['WILL_TYPE'] = bytes.fromhex('ff fc 18')
+    for mode in ('echo', 'login', 'incomplete'):
+        dial_case(dial['dial'], mode)
+
+    def refuses_type():
+        with socket.create_connection((mg['GUEST'], 23), source_address=(mg['HOST'], 0)) as conn:
+            assert conn.recv(3, socket.MSG_WAITALL) == DO_TERMINAL_TYPE
+            conn.sendall(bytes.fromhex('ff fc 18'))
     try:
-        dial_case(mutant, True)
+        dial_case(refuses_type, 'echo')
     except WrongTerminalTypeReply:
         return
     raise AssertionError('terminal-type refusal passed MG3')
@@ -181,7 +209,6 @@ with open('received', 'ab', buffering=0) as log:
                 assert term.poll() is None and time.monotonic() < until
                 time.sleep(.03)
             wid, = subprocess.check_output([reader['XDO'], 'search', '--onlyvisible', '--pid', str(term.pid)]).split()
-            subprocess.run([reader['XDO'], 'windowfocus', '--sync', wid], timeout=3, check=True)
             assert refused(int(wid), term.pid) == 'wrong modifier map'
             subprocess.run([keys['XMODMAP'], '-e', 'clear mod2', '-e', 'add mod2 = Left'], check=True)
             assert refused(int(wid), os.getpid()) == 'wrong input window'
@@ -241,6 +268,7 @@ def inside(ladder):
     with tempfile.TemporaryDirectory(dir='/dev/shm') as tmp, contextlib.chdir(tmp):
         os.environ.update(HOME=tmp, TMPDIR=tmp, XDG_CACHE_HOME=tmp)
         if ladder == 'mg3':
+            forward_outcomes()
             dial_test()
         else:
             tcp_test(ladder)
